@@ -479,6 +479,36 @@
     "status_changed": null,
     "type": "Retail"
   },
+  "pid:160": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential Development. Location: 1604 Purefoy Dr, Unit 20-21, Chapel Hill, NC, 27516, USA. Applications: Conditional Zoning (Under Staff Review).",
+    "first_seen": "2026-12-13",
+    "group": "homes",
+    "hearing_date": null,
+    "id": 160,
+    "key": "pid:160",
+    "kind": "Homes",
+    "lat": 35.959560301257675,
+    "link": "https://www.chapelhillnc.gov/Projects/St.-Paul-Townhomes",
+    "link_label": "Town project page",
+    "lon": -79.08358721026767,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "St Paul Townhomes",
+    "non_res_sq_ft": null,
+    "number": 160,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Homes"
+  },
   "pid:1609": {
     "baseline": true,
     "dates": {
@@ -2488,5 +2518,35 @@
     "status": "Completed",
     "status_changed": null,
     "type": "Institutional"
+  },
+  "pid:970": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential Development. Location: 970 Martin Luther King Jr Blvd, Chapel Hill, NC, 27514, USA. Applications: Conditional Zoning (Under Staff Review).",
+    "first_seen": "2026-12-13",
+    "group": "homes",
+    "hearing_date": null,
+    "id": 970,
+    "key": "pid:970",
+    "kind": "Homes",
+    "lat": 35.933133501585296,
+    "link": "https://www.chapelhillnc.gov/Projects/Atlas-Chapel-Hill",
+    "link_label": "Town project page",
+    "lon": -79.05489059132053,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Atlas Chapel Hill",
+    "non_res_sq_ft": null,
+    "number": 970,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Homes"
   }
 }
