@@ -4991,8 +4991,31 @@
       "title": "Town Council Work Session 2026-12-08",
       "url": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=781374",
       "web_checked": true
+    },
+    "bb781574": {
+      "baseline": false,
+      "board": "Town Council Regular",
+      "canceled": false,
+      "first_seen": "2026-12-15",
+      "id": "bb781574",
+      "items": [],
+      "meeting_date": "2026-12-17",
+      "ti": true,
+      "time": "19:00",
+      "title": "Town Council Regular 2026-12-17",
+      "url": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=781574",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": []
+  "meetings": [
+    {
+      "board": "Town Council Regular",
+      "canceled": false,
+      "date": "2026-12-17",
+      "time": "19:00",
+      "title": "Town Council Regular",
+      "url": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=781574"
+    }
+  ]
 }

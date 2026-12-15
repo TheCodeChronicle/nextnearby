@@ -496,12 +496,12 @@
   "betts farm estates": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-09",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-06-10"
     },
-    "description": "Construction Drawings are in review for Betts Farm Estates, to be located at 1210 Phelps West Road. This residential subdivision features 13 single-family lots with 3.45 acres of open space and .39 acres of common green space on 7.67 total acres.",
+    "description": "Construction Drawings have been approved for Betts Farm Estates, to be located at 1210 Phelps West Road. This residential subdivision features 13 single-family lots with 3.45 acres of open space and .39 acres of common green space on 7.67 total acres.",
     "first_seen": "2026-12-02",
     "group": "homes",
     "id": 283,
@@ -514,9 +514,9 @@
     "mf_units": null,
     "name": "Betts Farm Estates",
     "non_res_sq_ft": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-15",
     "type": "Residential"
   },
   "bexford amenity center": {
@@ -1562,12 +1562,12 @@
   "lightbridge academy": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-11-23",
       "completed": null,
-      "construction_start": null,
+      "construction_start": "2026-12-08",
       "proposed": "2026-05-08"
     },
-    "description": "A site plan is in review for Lightbridge Academy, to be located at 16001 Royal Creek Drive. The proposed site includes a 12,625 square-foot childcare facility, 6,800 square-foot playground area, and 39 parking spaces (including 2 ADA accessible spaces) on 1.3 acres.",
+    "description": "Construction is underway for Lightbridge Academy, to be located at 16001 Royal Creek Drive. The proposed site includes a 12,625 square-foot childcare facility, 6,800 square-foot playground area, and 39 parking spaces (including 2 ADA accessible spaces) on 1.3 acres.",
     "first_seen": "2026-12-02",
     "group": "business",
     "id": 343,
@@ -1580,9 +1580,9 @@
     "mf_units": null,
     "name": "Lightbridge Academy",
     "non_res_sq_ft": "12625",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Under Construction",
+    "status_changed": "2026-12-15",
     "type": "Non-Residential"
   },
   "little ceasars": {
@@ -1874,12 +1874,12 @@
   "panda express": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-08",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-10-20"
     },
-    "description": "A site plan is in review for Panda Express, to be located at 1950 Cinema Drive. The proposed site includes a 2693 square-foot restaurant with 26 parking spaces (including 2 ADA accessible spaces) on a total of .732 acres.",
+    "description": "A site plan has been approved for Panda Express, to be located at 1950 Cinema Drive. The proposed site includes a 2693 square-foot restaurant with 26 parking spaces (including 2 ADA accessible spaces) on a total of .732 acres.",
     "first_seen": "2026-12-02",
     "group": "business",
     "id": 318,
@@ -1892,9 +1892,9 @@
     "mf_units": null,
     "name": "Panda Express",
     "non_res_sq_ft": "2693",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-15",
     "type": "Non-Residential"
   },
   "parker station plaza": {
@@ -2004,12 +2004,12 @@
   "project main street": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-09",
       "completed": null,
       "construction_start": null,
       "proposed": "2026-02-10"
     },
-    "description": "A site plan is in review for Project Main Street, to be located at 100 N Main Street, spanning two (2) lots. Lot 1 includes a 27,276 square foot parking deck with 442 spaces (including 16 ADA accessible spaces) on .68 acres. Lot 2 includes 22,085 square feet of retail and 287,755 square feet of multifamily, including 187 one-bedroom apartments and 77 two-bedroom apartments, on 3.7 acres.",
+    "description": "A site plan has been approved for Project Main Street, to be located at 100 N Main Street, spanning two (2) lots. Lot 1 includes a 27,276 square foot parking deck with 442 spaces (including 16 ADA accessible spaces) on .68 acres. Lot 2 includes 22,085 square feet of retail and 287,755 square feet of multifamily, including 187 one-bedroom apartments and 77 two-bedroom apartments, on 3.7 acres.",
     "first_seen": "2026-12-02",
     "group": "business",
     "id": 335,
@@ -2022,9 +2022,9 @@
     "mf_units": "264",
     "name": "Project Main Street",
     "non_res_sq_ft": "22085",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-15",
     "type": "Non-Residential"
   },
   "providence oaks": {
@@ -2312,6 +2312,32 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Residential"
+  },
+  "south park community center renovation": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-11"
+    },
+    "description": "A site plan is in review for the South Park Community Center Renovation, to be located at 820 South Main Street. The proposed project includes a 3,205 square foot building addition with a new concrete plaza, and 154 parking spaces (including 8 ADA accessible spaces) on 8.61 acres.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "id": 374,
+    "lat": 35.57299972,
+    "link": "https://www.fuquay-varina.org/1949/South-Park-Community-Center-Renovation",
+    "link_label": "Town project page",
+    "lon": -78.80270291,
+    "lots": "1",
+    "master_plan": null,
+    "mf_units": null,
+    "name": "South Park Community Center Renovation",
+    "non_res_sq_ft": null,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Business & Expansion"
   },
   "southland preserves": {
     "baseline": true,

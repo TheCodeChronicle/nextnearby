@@ -9908,15 +9908,5 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Board of Adjustment",
-      "canceled": false,
-      "category": "Board of Adjustment",
-      "date": "2026-12-14",
-      "time": "13:00",
-      "title": "Board of Adjustment",
-      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=51e761e2-f610-425d-8437-141bd0e1e63b&lang=English"
-    }
-  ]
+  "meetings": []
 }

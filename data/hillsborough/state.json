@@ -1127,14 +1127,5 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Board of Commissioners",
-      "canceled": false,
-      "date": "2026-12-14",
-      "time": "19:00",
-      "title": "Board of Commissioners Regular Meeting",
-      "url": "https://mccmeetings.blob.core.usgovcloudapi.net/hillsbronc-pubu/MEET-Agenda-ccfcad1f838242248adfb16679b397c4.pdf"
-    }
-  ]
+  "meetings": []
 }
