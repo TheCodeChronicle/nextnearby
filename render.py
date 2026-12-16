@@ -279,6 +279,9 @@ def effective_status(p):
 
 
 def dev_card(p, today):
+    from business_names import mentions, title_mentions
+    names = title_mentions(p)
+    references = [n for n in mentions(p) if n not in names]
     st = effective_status(p)
     stage = STATUS_STAGE.get(st, -1)
     label = STATUS_LABEL.get(st, p["status"] or "Status unknown")
@@ -302,6 +305,10 @@ def dev_card(p, today):
         when = f'<span class="sd">{fmt(date.fromisoformat(d))}</span>' if d else ""
         steps.append(f'<li class="{cls}"><span class="mk"></span><span class="sl">{lab}</span>{when}</li>')
     facts = []
+    if names:
+        facts.append("Business named in project title: " + esc(", ".join(names)))
+    if references:
+        facts.append("Business mentioned in description (relationship unverified): " + esc(", ".join(references)))
     if p.get("lots"):
         facts.append(f"Lots: {esc(p['lots'])}")
     if p.get("mf_units"):
