@@ -2068,5 +2068,185 @@
     "status": "Completed",
     "status_changed": null,
     "type": "Homes"
+  },
+  "rolesville dairy co.": {
+    "name": "Rolesville Dairy Co.",
+    "status": "Status unknown",
+    "description": "519 S Main Street; new ice cream and candy shop announced December 15, 2026.",
+    "link": "https://www.wunc.org/business-economy/2026-12-15/rolesville-ice-cream-dairy-co-greenway-beer-wine-building",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "dumont creamery": {
+    "name": "Dumont Creamery",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "lime & lemon fusion grill": {
+    "name": "Lime & Lemon Fusion Grill",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "sushi nami": {
+    "name": "Sushi Nami",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "fifth third bank": {
+    "name": "Fifth Third Bank",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "chase bank": {
+    "name": "Chase Bank",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "chipotle": {
+    "name": "Chipotle",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "7-eleven": {
+    "name": "7-Eleven",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "the learning experience": {
+    "name": "The Learning Experience",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by town economic development; individual opening date unconfirmed.",
+    "link": "https://www.rolesvillenc.gov/downtown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "pnc bank – wallbrook": {
+    "name": "PNC Bank – Wallbrook",
+    "status": "approved",
+    "description": "Site development approval reported for 800 S Main Street.",
+    "link": "https://www.rolesvillenc.gov/project/wallbrook-0",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
