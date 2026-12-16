@@ -6,9 +6,10 @@
       "name": "Lowes Foods — Academy Village",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
-      "reported_stage": "Signed lease reported by developer; opening status not independently verified",
+      "reported_stage": "Signed lease; town projects opening in 2027, not independently verified",
       "opening_verified": false,
-      "source_freshness": "Developer announcement September 3, 2026; reviewed December 15, 2026"
+      "source_freshness": "Developer announcement September 3, 2026; reviewed December 15, 2026",
+      "additional_source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects"
     },
     {
       "name": "Potbelly Sandwich Shop — Academy Village",
@@ -86,17 +87,17 @@
       "name": "Sprouts Shopping Center",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://www.fuquay-varina.org/1897/Sprouts-Shopping-Center",
-      "reported_stage": "Town lists site plan in review; proposed grocery and retail buildings",
+      "reported_stage": "Town confirms proposed site plan in review at 900 Casburn Woods Dr",
       "opening_verified": false,
-      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion"
+      "source_freshness": "Town status page rechecked December 15, 2026"
     },
     {
       "name": "Gold Leaf Crossing Lot 8",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://www.fuquay-varina.org/1924/Gold-Leaf-Crossing-Lot-8",
-      "reported_stage": "Proposed 9,908 sq ft shopping center",
+      "reported_stage": "Town confirms construction underway at 3400 Gold Ring Road; 9,908 sq ft",
       "opening_verified": false,
-      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion"
+      "source_freshness": "Town status page rechecked December 15, 2026"
     },
     {
       "name": "Lakestone Commons Phase II",
@@ -118,9 +119,10 @@
       "name": "Downtown mixed-use development",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://www.fuquay-varina.org/695/Downtown-Mixed-Use-Development",
-      "reported_stage": "Proposal includes approximately 20,000 sq ft retail space",
+      "reported_stage": "Town Board approved development and incentive agreements; 20,000 sq ft retail and restaurant space; opening unverified",
       "opening_verified": false,
-      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion"
+      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion",
+      "additional_source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects"
     }
   ]
 }
