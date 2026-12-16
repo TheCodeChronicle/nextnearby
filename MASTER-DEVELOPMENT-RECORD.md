@@ -96,3 +96,28 @@ Generate the key once. Do not store it with the archive or lose it. Verify with 
 ### Verification
 
 96 Python tests passed locally. CLI key generation, archive, verification and restore passed on a disposable database. Tests covered wrong keys, modified ciphertext, file permissions, no overwrite, factor replay, restart and rotation. Chromium checked owner login with and without a code, member recovery and public Search at 320, 390 and 1280 CSS pixels (owner login at 390). Comparison checks included shares, CSV parsing, formula neutralization, duplicate locations and empty results. Both workflow YAML files parsed. Hosted run results were unavailable. Billing and public enforcement remain disabled.
+
+## 2026-12-16 • milestone timelines and Fayetteville historical staging
+
+### f8bb73a • verified on GitHub Pages
+
+Search → NextNearby Intelligence → Monthly activity now supports proposals, approvals, construction starts and completions for the last six or twelve complete calendar months against the preceding equal period. Select a month for matching project records. Filters apply to the current inventory, including current stage. This is a retrospective count of available dates for current records. It cannot reconstruct earlier inventory snapshots or prove openings. See Updates separately for first-seen and status-change observations.
+
+The publication workflow runs publish_search.py and stages docs. Search requests milestones.json only on opening Intelligence. Mismatched IDs and unavailable feeds produce a retry control without blocking search. The new file uses existing IDs. The regenerated projects.json was byte-identical to the previous file. All 2,282 IDs matched and 1,796 records had at least one usable date. Excluded 56 placeholder values, along with any invalid, absent or future dates. No date is inferred from current status. Overlapping municipal coverage remains possible.
+
+| Milestone | Dec 2025–May 2026 | Jun–Nov 2026 |
+| --- | ---: | ---: |
+| Proposal | 351 | 419 |
+| Approval | 243 | 271 |
+| Construction start | 26 | 72 |
+| Completion | 2 | 13 |
+
+Live directory and explicit Search HTML, script, stylesheet and milestone data matched the tested files. The timeline payload was 140,078 bytes before compression.
+
+### Fayetteville • reviewed in staging only
+
+Use python municipal_stage.py fayetteville-permits --year 2025 --summary for one year or python municipal_stage.py fayetteville-permits --all-years for the aggregate review. The default year remains 2026. Annual live reads returned 324, 361, 419, 382, 454, 499, 421 and 82 rows respectively for 2019 through 2026. The combined review of 2,942 source identities found no missing permit references and eight repeated reference groups across 16 rows (three groups in 2019, five in 2020). These are not necessarily duplicate projects. No rows were merged or published. Do not interpret the 2026 partial feed as a full-year slowdown. Outstanding work includes resolving ambiguous references, completeness, source overlap and commercial reuse.
+
+### QA
+
+116 local unittest cases passed, including newly recovered history, discovery, navigation and saved-record tests. Node syntax passed. Chromium at 320, 390 and 1280 CSS pixels checked the monthly results against independent calculations, location filtering, month selection, deferred loading and the previous Search features. The 390-pixel test also simulated a missing feed and verified retry. Private portal browser checks passed. Hosted CI results unavailable. Billing and enforcement remain disabled.

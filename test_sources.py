@@ -86,3 +86,41 @@ class Sources(unittest.TestCase):
             rows=collect(root,timeline,date(2026,1,1))
             self.assertEqual(timeline,{rows[0]["id"]:{"approved":"2024-02"}})
             self.assertEqual(rows,collect(root))
+
+    def test_permit_years_and_pagination(self):
+        from municipal_stage import stage_fayetteville,review
+        calls=[]
+        def request(params):
+            if "where" in params:
+                self.assertEqual(params["where"],"Year=2024")
+                return {"objectIds":list(range(1,103))}
+            ids=params["objectIds"].split(",")
+            calls.append(len(ids))
+            return {"features":[dict(attributes=dict(OBJECTID=int(k),Construction_Type="Test",
+                    Sub_Type="Sample",Pemit_Number="R"+k,Year=2024)) for k in ids]}
+        rows=stage_fayetteville(True,request,year=2024)
+        self.assertEqual(calls,[100,2])
+        self.assertEqual(review(rows)["records"],102)
+        self.assertEqual(rows[0]["stage"],"Permit record (2024)")
+        for value in [2018,2027,"2024",True]:
+            with self.assertRaises(ValueError):stage_fayetteville(True,request,year=value)
+
+    def test_reference_review(self):
+        from municipal_stage import review
+        rows=[dict(source="one",source_id=str(i),reference=ref) for i,ref in enumerate([" A ", "a", None])]
+        rows.append(dict(source="two",source_id="1",reference="A"))
+        result=review(rows)
+        self.assertEqual(result["missing_reference"],1)
+        self.assertEqual(result["repeated_reference_groups"],1)
+        self.assertEqual(result["rows_with_repeated_reference"],2)
+        with self.assertRaises(ValueError):review(rows+rows)
+
+    def test_combined_years(self):
+        from municipal_stage import permit_review
+        def loader(permits,year):
+            return [dict(source="test",source_id=str(year),reference="one")]
+        summary=permit_review(loader)
+        self.assertEqual(len(summary["years"]),8)
+        self.assertEqual(summary["combined"]["rows_with_repeated_reference"],8)
+        with self.assertRaises(ValueError):
+            permit_review(lambda permits,year:[] if year==2020 else loader(permits,year))
