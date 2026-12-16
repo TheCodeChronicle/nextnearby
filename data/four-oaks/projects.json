@@ -16,5 +16,23 @@
     "baseline": true,
     "first_seen": "2026-12-15",
     "kind": "Commercial development"
+  },
+  "booyahs bistro": {
+    "name": "Booyahs Bistro",
+    "status": "Status unknown",
+    "description": "Upcoming restaurant at 104 S. Main Street, listed by county tourism office; opening date unconfirmed.",
+    "link": "https://www.johnstoncountync.org/listing/booyahs-bistro-%26-pub/7078/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
