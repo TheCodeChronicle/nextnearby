@@ -198,6 +198,18 @@ with sync_playwright() as p:
    target.goto(base+"/search/#watches")
    target.wait_for_selector("#watch-list article")
    assert target.locator("#watch-list article").count()==1
+   target.evaluate("""()=>{const k='nextnearby-searches-v1',w=JSON.parse(localStorage[k]),id=JSON.parse(localStorage['nextnearby-saved-v1'])[0];w[0].seen[id]='Earlier';localStorage[k]=JSON.stringify(w);localStorage['nextnearby-snapshot-v1']=JSON.stringify({towns:['cary'],stages:w[0].seen})}""")
+   target.goto(base+"/saved/")
+   target.locator("#update-inbox summary").click()
+   target.wait_for_selector("#update-feed a")
+   assert target.locator("#update-feed a").count()==1
+   for choice in ("town","alert"):
+    target.locator("#update-filter").select_option(choice)
+    assert target.locator("#update-feed a").count()==1
+   target.locator("#update-filter").select_option("saved")
+   assert target.locator("#update-feed a").count()==0
+   target.goto(base+"/search/#town-updates")
+   target.wait_for_selector("#town-updates[open]")
    target.close()
    source.close()
   a.close()

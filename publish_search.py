@@ -100,7 +100,7 @@ def generate(root=ROOT):
 <div id="comparison" aria-live="polite"></div><button id="compare-download" disabled type="button">Download comparison CSV</button>
 <p>Includes your search terms and filter settings. Review before sharing.</p></section><div class="rankings"><section><h2>Top locations</h2><div id="locations"></div></section><section><h2>Reported stages</h2><div id="stages"></div></section></div>
 </details>
-<details class="intel"><summary>My town updates<span id="update-count"></span></summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
+<details class="intel" id="town-updates"><summary>My town updates<span id="update-count"></span></summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
 <div id="updates" role="status"></div><button id="snapshot" type="button">Start tracking</button> <button id="forget" type="button" hidden>Clear snapshot</button></details>
 <p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
 <p id="save-feedback" role="status"></p><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""

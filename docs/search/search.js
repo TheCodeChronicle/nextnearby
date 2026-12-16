@@ -390,6 +390,7 @@
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
   savedSearches();
+  if(location.hash==="#town-updates"&&byId("town-updates")){byId("town-updates").open=true;byId("town-updates").scrollIntoView();}
   if(location.hash==="#watches"&&byId("watches")){byId("watches").open=true;byId("watches").scrollIntoView();}
  }catch(e){count.textContent="Search records could not load. Please use the town directory or try again.";}
 })();

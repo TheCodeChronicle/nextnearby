@@ -63,3 +63,10 @@
 #saved-results summary{cursor:pointer;padding:12px 0}
 #saved-results article>div{margin-top:8px}
 #followed-towns,#watches{scroll-margin-top:82px}
+#update-feed>div{border-top:1px solid var(--line);padding:12px 0}
+#update-feed small,#update-feed a{display:block}
+#update-feed small{color:var(--muted)}
+#update-feed a{font-weight:700;padding:6px 0}
+#update-feed p{margin:0}
+#update-filter{width:100%;margin-bottom:12px}
+#town-updates{scroll-margin-top:82px}

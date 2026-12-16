@@ -54,6 +54,60 @@
    const seen=read();delete seen[id];save(seen);
   }));
  }
+ const inbox=el("update-inbox"),feed=el("update-feed"),filter=el("update-filter");
+ let feedLimit=10;
+ function renderUpdates(items){
+  if(!inbox)return;
+  try{
+   const snapshot=JSON.parse(localStorage.getItem("nextnearby-snapshot-v1")||"null");
+   const alerts=JSON.parse(localStorage.getItem("nextnearby-searches-v1")||"[]");
+   const towns=new Set(NextNearbyTowns.read().map(t=>t.slug));
+   const tracked=new Set((snapshot?.towns||[]).filter(t=>towns.has(t)));
+   const normalize=s=>s==="propsoed"?"proposed":s;
+   const updates=new Map();
+   function include(id,name,town,source,label,change){
+    if(!updates.has(id))updates.set(id,{name,town,sources:new Set(),labels:new Set(),changes:new Set()});
+    const entry=updates.get(id);
+    entry.sources.add(source);entry.labels.add(label);entry.changes.add(change);
+   }
+   for(const item of items)for(const change of item.changes)
+    include(item.id,item.current.name,item.current.town,"saved","Saved project",change);
+   const rules=alerts.map(({name,filters:f,seen})=>({name,f,seen,terms:f.query.toLowerCase().trim().split(/\s+/).filter(Boolean)}));
+   for(const r of byId.values()){
+    const stage=normalize(r.stage);
+    function event(old,source,label){
+     old=normalize(old);
+     if(old!==stage)include(r.id,r.name,r.town,source,label,(old||"New match")+" → "+stage);
+    }
+    if(tracked.has(r.slug))event(snapshot.stages[r.id],"town","My Towns");
+    let text;
+    for(const {name,f,seen,terms} of rules){
+     if((f.location&&f.location!==r.town)||(f.stage&&normalize(f.stage)!==stage)||
+        (f.following&&!towns.has(r.slug))||(f.opening&&!r.opening_source)||
+        (f.category&&f.category!==r.group)||(f.type&&!r.business_categories?.includes(f.type)))continue;
+     if(terms.length)text??=[r.name,r.description,r.town,r.county,stage].join(" ").toLowerCase();
+     if(terms.every(term=>text.includes(term)))event(seen[r.id],"alert","Alert · "+name);
+    }
+   }
+   const entries=[...updates.values()];
+   el("update-total").textContent=entries.length? " · "+entries.length:"";
+   const selected=entries.filter(x=>filter.value==="all"||x.sources.has(filter.value));
+   feed.replaceChildren();
+   if(!selected.length)add(feed,"p","No changes in this view.");
+   for(const item of selected.slice(0,feedLimit)){
+    const row=add(feed,"div","");
+    add(row,"small",[...item.labels].join(" / "));
+    const a=add(row,"a",item.name);
+    a.href="../search/?"+new URLSearchParams({town:item.town,q:item.name});
+    add(row,"p",[item.town,...item.changes].filter(Boolean).join(" · "));
+   }
+   el("update-next").hidden=selected.length<=feedLimit;
+   el("update-next").onclick=()=>{feedLimit+=10;renderUpdates(items);};
+   filter.onchange=()=>{feedLimit=10;renderUpdates(items);};
+  }catch{
+   feed.textContent="Updates unavailable. Check device storage.";
+  }
+ }
  function show(){
   const ids=NextNearbyFavorites.read(),seen=read(),next={};
   const items=ids.map(id=>{
@@ -75,6 +129,7 @@
   if(JSON.stringify(seen)!==JSON.stringify(next)){
    try{save(next);}catch{writable=false;}
   }
+  renderUpdates(items);
   const term=query.value.trim().toLowerCase();
   const matches=items.filter(({current:c,changes})=>
    (c.name+" "+c.town).toLowerCase().includes(term)&&
@@ -91,7 +146,7 @@
   more.hidden=matches.length<=limit;
  }
  try{
-  if(!NextNearbyFavorites.read().length){show();return;}
+  if(!NextNearbyFavorites.read().length&&!localStorage.getItem("nextnearby-searches-v1")&&!localStorage.getItem("nextnearby-snapshot-v1")){show();return;}
   const response=await fetch("../search/projects.json");
   if(!response.ok)throw Error();
   const rows=await response.json();
@@ -101,6 +156,8 @@
   review.onclick=()=>acknowledge(visible.filter(i=>i.changes.length));
   more.onclick=()=>{limit+=24;show();};
   show();
+  window.addEventListener("storage",e=>{if(!e.key||e.key.startsWith("nextnearby-"))show();});
+  if(!NextNearbyFavorites.read().length)return;
   try{
    const h=await fetch("../updates/history.json");
    if(h.ok){const data=await h.json();if(data&&typeof data==="object"){history=data;show();}}
