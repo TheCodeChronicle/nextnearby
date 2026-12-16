@@ -1,0 +1,37 @@
+name: Research validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'research/**'
+      - 'research_queue.py'
+      - 'test_research_queue.py'
+      - '.github/workflows/research-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run verification tests
+        run: python3 -m unittest -v test_research_queue
+      - name: Audit repository research inventory
+        run: python3 research_queue.py --output "$RUNNER_TEMP/research-review.json"
+      - name: Check publication guard
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+          queue = json.loads((Path(os.environ["RUNNER_TEMP"]) / "research-review.json").read_text())
+          assert queue["publication_allowed"] is False
+          assert queue["record_count"] > 0
+          assert not queue["errors"]
+          print("Research records:", queue["record_count"])
+          print("Research files:", queue["files_examined"])
+          print("Review flags:", queue["flags"])
+          PY
