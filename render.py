@@ -591,7 +591,7 @@ def render_page(state, today):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NextNearby | What's Coming to {T['name']}</title>
-<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="../nextnearby-icon-v2.svg" type="image/svg+xml"><link rel="icon" href="../nextnearby-favicon-v2.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../nextnearby-touch-v2.png">
 <meta name="description" content="New businesses, homes, rezonings and developments headed to {T['name']}, and where each one stands in the approval process.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
@@ -659,7 +659,7 @@ def render_index(towns, today):
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NextNearby | North Carolina Triangle</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="nextnearby-icon-v2.svg" type="image/svg+xml"><link rel="icon" href="nextnearby-favicon-v2.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="nextnearby-touch-v2.png">
 <meta name="description" content="New businesses, homes and rezonings headed to towns across the NC Triangle, and where each one stands in the approval process.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
