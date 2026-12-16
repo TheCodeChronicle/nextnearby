@@ -208,6 +208,20 @@ with sync_playwright() as p:
     assert target.locator("#update-feed a").count()==1
    target.locator("#update-filter").select_option("saved")
    assert target.locator("#update-feed a").count()==0
+   target.locator("#update-filter").select_option("town")
+   target.locator("#update-feed button").click()
+   assert target.locator("#update-feed a").count()==0
+   target.locator("#update-filter").select_option("alert")
+   assert target.locator("#update-feed a").count()==1
+   target.locator("#undo-review").click()
+   target.locator("#update-filter").select_option("town")
+   assert target.locator("#update-feed a").count()==1
+   target.locator("#update-filter").select_option("all")
+   target.locator("#review-visible").click()
+   assert target.locator("#update-feed a").count()==0
+   target.reload()
+   target.wait_for_selector("#saved-results article")
+   assert target.locator("#update-total").text_content()==""
    target.goto(base+"/search/#town-updates")
    target.wait_for_selector("#town-updates[open]")
    target.close()

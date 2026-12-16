@@ -7,8 +7,10 @@ def generate(root=ROOT):
     folder.mkdir(parents=True,exist_ok=True)
     body="""<nav class="saved-links" aria-label="Saved shortcuts"><a href="#followed-towns">My Towns</a><a href="../search/?openings=1">Opening reports</a><a href="../search/#watches">Search alerts</a></nav>
 <details class="intel" id="update-inbox"><summary>My updates<span id="update-total"></span></summary>
-<p>Each project appears once. Review saved changes below, or mark updates seen in <a href="../search/#town-updates">My Towns</a> or <a href="../search/#watches">search alerts</a>.</p>
+<p>Each project appears once. Review affects only the selected source. Choose “All updates” to review every matching source. Manage <a href="../search/#town-updates">My Towns</a> or <a href="../search/#watches">search alerts</a>.</p>
 <label for="update-filter">Update source</label><select id="update-filter"><option value="all">All updates</option><option value="saved">Saved projects</option><option value="town">My Towns</option><option value="alert">Search alerts</option></select>
+<button type="button" id="review-visible" hidden>Review shown</button>
+<p role="status" id="review-note"></p><button type="button" id="undo-review" hidden>Undo last review</button>
 <div id="update-feed" role="status">Checking this device…</div><button id="update-next" type="button" hidden>Show more updates</button></details>
 <details class="intel" id="transfer"><summary>Move saved items between devices</summary>
 <p>Download your saved projects, followed towns and search alerts. The file contains private search terms in plain text. Keep it private. Review history and town snapshots stay here.</p>

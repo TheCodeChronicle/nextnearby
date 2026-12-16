@@ -56,37 +56,81 @@
  }
  const inbox=el("update-inbox"),feed=el("update-feed"),filter=el("update-filter");
  let feedLimit=10;
+ const reviewKeys=[key,"nextnearby-snapshot-v1","nextnearby-searches-v1"];
+ const state=()=>reviewKeys.map(k=>localStorage.getItem(k));
+ function commit(before,after){
+  if(state().some((v,i)=>v!==before[i]))throw Error("Stale data");
+  const write=(i,v)=>v===null?localStorage.removeItem(reviewKeys[i]):localStorage.setItem(reviewKeys[i],v);
+  const changed=[];
+  try{
+   after.forEach((v,i)=>{if(v!==before[i]){write(i,v);changed.push(i);}});
+  }catch(error){
+   for(const i of changed.reverse())write(i,before[i]);
+   throw error;
+  }
+ }
+ function markUpdates(entries,before){
+  const message=el("review-note"),undo=el("undo-review");
+  undo.hidden=true;
+  try{
+   const values=before.map(v=>JSON.parse(v));
+   const touched=new Set();
+   for(const entry of entries){
+    for(const edit of entry.edits){
+     if(filter.value!=="all"&&edit.source!==filter.value)continue;
+     const i=edit.source==="saved"?0:edit.source==="town"?1:2;
+     const target=i===0?values[0]:i===1?values[1].stages:values[2][edit.index].seen;
+     target[entry.id]=edit.value;
+     touched.add(i);
+    }
+   }
+   const after=before.map((v,i)=>touched.has(i)?JSON.stringify(values[i]):v);
+   commit(before,after);
+   show();
+   message.textContent=entries.length+" project"+(entries.length===1?"":"s")+" reviewed.";
+   undo.hidden=false;
+   undo.onclick=()=>{
+    undo.hidden=true;
+    try{commit(after,before);show();message.textContent="Review undone.";}
+    catch{message.textContent="Could not undo. Check for newer changes or storage limits.";}
+   };
+  }catch{
+   message.textContent="Could not save reviews. Refresh and check browser storage.";
+  }
+ }
  function renderUpdates(items){
   if(!inbox)return;
   try{
+   const before=state();
    const snapshot=JSON.parse(localStorage.getItem("nextnearby-snapshot-v1")||"null");
    const alerts=JSON.parse(localStorage.getItem("nextnearby-searches-v1")||"[]");
    const towns=new Set(NextNearbyTowns.read().map(t=>t.slug));
    const tracked=new Set((snapshot?.towns||[]).filter(t=>towns.has(t)));
    const normalize=s=>s==="propsoed"?"proposed":s;
    const updates=new Map();
-   function include(id,name,town,source,label,change){
-    if(!updates.has(id))updates.set(id,{name,town,sources:new Set(),labels:new Set(),changes:new Set()});
+   function include(id,name,town,source,label,change,value,index){
+    if(!updates.has(id))updates.set(id,{id,edits:[],name,town,sources:new Set(),labels:new Set(),changes:new Set()});
     const entry=updates.get(id);
+    entry.edits.push({source,value,index});
     entry.sources.add(source);entry.labels.add(label);entry.changes.add(change);
    }
    for(const item of items)for(const change of item.changes)
-    include(item.id,item.current.name,item.current.town,"saved","Saved project",change);
-   const rules=alerts.map(({name,filters:f,seen})=>({name,f,seen,terms:f.query.toLowerCase().trim().split(/\s+/).filter(Boolean)}));
+    include(item.id,item.current.name,item.current.town,"saved","Saved project",change,item.current);
+   const rules=alerts.map(({name,filters:f,seen},index)=>({index,name,f,seen,terms:f.query.toLowerCase().trim().split(/\s+/).filter(Boolean)}));
    for(const r of byId.values()){
     const stage=normalize(r.stage);
-    function event(old,source,label){
+    function event(old,source,label,index){
      old=normalize(old);
-     if(old!==stage)include(r.id,r.name,r.town,source,label,(old||"New match")+" → "+stage);
+     if(old!==stage)include(r.id,r.name,r.town,source,label,(old||"New match")+" → "+stage,stage,index);
     }
     if(tracked.has(r.slug))event(snapshot.stages[r.id],"town","My Towns");
     let text;
-    for(const {name,f,seen,terms} of rules){
+    for(const {index,name,f,seen,terms} of rules){
      if((f.location&&f.location!==r.town)||(f.stage&&normalize(f.stage)!==stage)||
         (f.following&&!towns.has(r.slug))||(f.opening&&!r.opening_source)||
         (f.category&&f.category!==r.group)||(f.type&&!r.business_categories?.includes(f.type)))continue;
      if(terms.length)text??=[r.name,r.description,r.town,r.county,stage].join(" ").toLowerCase();
-     if(terms.every(term=>text.includes(term)))event(seen[r.id],"alert","Alert · "+name);
+     if(terms.every(term=>text.includes(term)))event(seen[r.id],"alert","Alert · "+name,index);
     }
    }
    const entries=[...updates.values()];
@@ -94,12 +138,19 @@
    const selected=entries.filter(x=>filter.value==="all"||x.sources.has(filter.value));
    feed.replaceChildren();
    if(!selected.length)add(feed,"p","No changes in this view.");
-   for(const item of selected.slice(0,feedLimit)){
+   const batch=selected.slice(0,feedLimit);
+   const scope={all:"all sources",town:"My Towns",alert:"search alerts",saved:"saved projects"}[filter.value];
+   const bulk=el("review-visible");
+   bulk.hidden=!batch.length;
+   bulk.textContent="Review shown ("+batch.length+") · "+scope;
+   bulk.onclick=()=>markUpdates(batch,before);
+   for(const item of batch){
     const row=add(feed,"div","");
     add(row,"small",[...item.labels].join(" / "));
     const a=add(row,"a",item.name);
     a.href="../search/?"+new URLSearchParams({town:item.town,q:item.name});
     add(row,"p",[item.town,...item.changes].filter(Boolean).join(" · "));
+    button(row,"Mark reviewed · "+scope,()=>markUpdates([item],before));
    }
    el("update-next").hidden=selected.length<=feedLimit;
    el("update-next").onclick=()=>{feedLimit+=10;renderUpdates(items);};
