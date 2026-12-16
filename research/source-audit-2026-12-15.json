@@ -4993,6 +4993,214 @@
       ],
       "notes": "Layer-specific endpoint; overlaps existing parent service, not a separate underlying dataset.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Johnston planning board searchable archive",
+      "url": "https://www.johnstonnc.com/hplansearch.cfm",
+      "kind": "official_directory",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Searchable agendas, packets and minutes; distinguish county jurisdiction from municipal cases.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Four Oaks planning board agendas",
+      "url": "https://www.fouroaks-nc.com/agendas-1",
+      "kind": "official_directory",
+      "scope": [
+        "four-oaks"
+      ],
+      "notes": "Indexed archive; latest posting date needs checking.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Four Oaks planning board minutes",
+      "url": "https://fouroaks-nc.com/minutes-1",
+      "kind": "official_directory",
+      "scope": [
+        "four-oaks"
+      ],
+      "notes": "Decisions and recommendations, not necessarily final approval.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Four Oaks public notices",
+      "url": "https://fouroaks-nc.com/public-notices",
+      "kind": "official_directory",
+      "scope": [
+        "four-oaks"
+      ],
+      "notes": "Public hearing notices.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Kenly planning and zoning",
+      "url": "https://townofkenly.com/business/planning-and-zoning/",
+      "kind": "official_directory",
+      "scope": [
+        "kenly"
+      ],
+      "notes": "Historical records indexed; current posting cadence unclear.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett planning board",
+      "url": "https://www.harnett.org/planning/planning-board-.asp",
+      "kind": "official_directory",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "County planning cases; check municipal jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs utility permitting",
+      "url": "https://hollyspringsnc.gov/2610/Utility-Permitting",
+      "kind": "routing",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Identifies CityView application portal; no public utility record feed verified.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs development review updates",
+      "url": "https://hollyspringsnc.gov/2938/Development-Review-Process-Updates",
+      "kind": "routing",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Official process updates and sewer permit routing.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC GovWatch water sewer agenda index",
+      "url": "https://www.ncgovwatch.com/items?topic=water-sewer",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Use public agenda links to corroborate summaries; actual coverage varies by jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Sanford long range planning",
+      "url": "https://sanfordnc.net/270/Long-Range-Planning",
+      "kind": "routing",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Utility extension and annexation process; not a permit feed.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs Daily development news",
+      "url": "https://hollyspringsdaily.com/twin-springs-duncan-cook-road-rezoning-planning-board/",
+      "kind": "news",
+      "scope": [
+        "holly-springs",
+        "fuquay-varina"
+      ],
+      "notes": "Individual article example dated December 2026; discover recurring publication.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Four Oaks commissioners agendas",
+      "url": "https://fouroaks-nc.com/agendas",
+      "kind": "official_directory",
+      "scope": [
+        "four-oaks"
+      ],
+      "notes": "Board agenda archive; compare with existing adapter.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Four Oaks commissioners minutes",
+      "url": "https://fouroaks-nc.com/minutes",
+      "kind": "official_directory",
+      "scope": [
+        "four-oaks"
+      ],
+      "notes": "Approved board minutes; useful for decision verification.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs pre-submittal meetings",
+      "url": "https://www.hollyspringsnc.gov/2468/Pre-Submittal-Meetings",
+      "kind": "routing",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Pre-application process information only.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs Update example",
+      "url": "https://www.hollyspringsupdate.com/p/holly-springs-nc-town-council-puts",
+      "kind": "news",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Dated local reporting example; verify against town decisions.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15",
