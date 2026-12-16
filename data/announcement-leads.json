@@ -1,0 +1,22 @@
+{
+  "generated": "2026-12-16T01:42:01.166996+00:00",
+  "sources": {
+    "Triangle Food Blog": {
+      "status": "source_error",
+      "count": 0
+    },
+    "JoCo Report": {
+      "status": "source_error",
+      "count": 0
+    },
+    "QSR Magazine": {
+      "status": "empty_source",
+      "count": 0
+    },
+    "NC Commerce": {
+      "status": "source_error",
+      "count": 0
+    }
+  },
+  "items": []
+}

@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 18,
+    "available": 17,
     "empty_source": 1,
-    "source_error": 0,
+    "source_error": 1,
     "not_connected": 4,
     "unknown": 17
   },
@@ -239,7 +239,7 @@
     {
       "area": "Harnett County",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/harnett/"
     },
     {
