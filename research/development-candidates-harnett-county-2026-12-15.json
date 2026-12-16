@@ -1,0 +1,32 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Byrd Industrial Sites",
+      "source": "https://harnettedc.org/press-releases.asp?bid=3249",
+      "reported_stage": "September 2026 grant of $500,000 for site readiness; local match up to $125,000 approved May 2026; no tenant opening confirmed",
+      "jurisdiction": "harnett-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Western Harnett Innovation Park",
+      "source": "https://harnettedc.org/press-releases.asp?bid=2960",
+      "reported_stage": "February 12 2026 grant of $656,051 for site development",
+      "jurisdiction": "harnett-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Harnett Advanced Technology Training Center",
+      "source": "https://harnett.org/publicinfo/press-releases.asp?bid=2962&btid=13",
+      "reported_stage": "County reports opening ceremony February 13 2026; historical completed project",
+      "jurisdiction": "harnett-county",
+      "opening_verified": true,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    }
+  ]
+}
