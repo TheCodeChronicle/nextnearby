@@ -20,7 +20,7 @@ jobs:
       - run: python3 -m unittest test_scrape test_public_api
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro
+      - run: python3 scrape.py
         if: github.event_name == 'push'
       - name: Validate Harnett county permit adapter
         run: python3 -c 'from datetime import date; from public_api import fetch_harnett_permits; print("Harnett qualifying county permits:", len(fetch_harnett_permits(date.today())))'
