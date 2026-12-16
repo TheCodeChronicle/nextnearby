@@ -313,6 +313,66 @@
       "opening_verified": false,
       "source_freshness": "Town detail page retrieved December 15, 2026",
       "deduplication": "Check address aliases before public promotion"
+    },
+    {
+      "name": "NC 55 Extension (U-5751)",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.ncdot.gov/projects/nc-55-extension-fuquay-varina/Pages/default.aspx",
+      "reported_stage": "Planned intersection improvements and connector from NC 55 to Judd Parkway; construction schedule unverified",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "NC 55 Widening — Harnett and Wake",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.ncdot.gov/projects/nc-55-widening-harnett-wake/Pages/default.aspx",
+      "reported_stage": "Construction underway on divided four-lane corridor; $154.8 million overall estimate includes segments and bypass",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "Sunset Lake Road Widening Phase II",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.fuquay-varina.org/1327/Sunset-Lake-Rd-Widening---Phase-2",
+      "reported_stage": "Design ongoing; anticipated construction Q1 2027 to Q3 2028",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "Bass Lake / Sunset Lake / Hilltop Needmore Intersection",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.fuquay-varina.org/1626/BassLake-SunsetLake-HilltopNeedmore-OI",
+      "reported_stage": "Estimated $5.2 million; anticipated construction Q2 2027 to Q2 2028",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "East Academy Street Extension",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.fuquay-varina.org/1316/East-Academy-Street-Extension",
+      "reported_stage": "Town reports under construction; approximately 600 feet connecting Judd Parkway and Purfoy Road",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "Old Honeycutt Road / NC 55 Operational Improvements",
+      "jurisdiction": "Fuquay-Varina",
+      "category": "Transportation",
+      "source": "https://www.fuquay-varina.org/bids.aspx?PRINT=YES&bidID=176",
+      "reported_stage": "Bids solicited with November 16, 2026 deadline; award and construction commencement not verified",
+      "opening_verified": false,
+      "source_freshness": "Official agency page retrieved December 15, 2026",
+      "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
     }
   ]
 }
