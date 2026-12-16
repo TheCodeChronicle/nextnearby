@@ -36,21 +36,32 @@ def parse_permits(raw,category,today):
     blocks=[]
     current={}
     for row in parser.rows:
-        if len(row)!=2: continue
-        label=row[0].lower().strip(" :")
-        if label not in ("permit number","permit date","township"): continue
-        if label in current:
-            blocks.append(current)
-            current={}
-        current[label]=row[1]
+        fields=[]
+        for i,cell in enumerate(row):
+            match=re.fullmatch(r"(permit number|permit date|township)\s*:\s*(.+)",cell,re.I)
+            if match:
+                fields.append((match.group(1).lower(),match.group(2).strip()))
+            elif i==0 and len(row)==2 and cell.lower().strip(" :") in ("permit number","permit date","township"):
+                fields.append((cell.lower().strip(" :"),row[1]))
+        for label,value in fields:
+            if label=="permit number":
+                if current: blocks.append(current)
+                current={label:value}
+            elif current and label not in current:
+                current[label]=value
     if current: blocks.append(current)
     records=[]
     for b in blocks:
         ref=b.get("permit number","")
-        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 /-]{1,40}",ref): continue
-        try:
-            issued=datetime.strptime(b.get("permit date",""),"%m/%d/%Y").date()
-        except ValueError: continue
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 /-]{1,40}",ref) or not any(c.isdigit() for c in ref): continue
+        issued=None
+        value=b.get("permit date","").strip()
+        for fmt in ("%m/%d/%Y","%m/%d/%Y %H:%M:%S","%Y-%m-%d","%d-%b-%Y","%B %d, %Y","%m/%d/%y"):
+            try:
+                issued=datetime.strptime(value,fmt).date()
+                break
+            except ValueError: pass
+        if issued is None: continue
         if not today-timedelta(days=30)<=issued<=today: continue
         township=b.get("township","")
         if not re.fullmatch(r"[A-Za-z .-]{1,60}",township): township=""
@@ -61,8 +72,8 @@ def parse_permits(raw,category,today):
             "link":ENDPOINT.replace("worktypelookupbydate","Worktypelookup"),
             "link_label":"Official county permit search",
             "dates":dict.fromkeys(("proposed","approved","construction_start","completed"))})
-    if not records: raise RuntimeError("No validated permit rows; response requires review")
-    return records
+    if not records: raise RuntimeError(f"No validated permit rows; {len(blocks)} candidate blocks; {sum(bool(b.get('permit date')) for b in blocks)} with date labels")
+    return list({r["key"]:r for r in records}.values())
 
 def fetch_johnston(today):
     robots=RobotFileParser("https://www.johnstonnc.gov/robots.txt")
