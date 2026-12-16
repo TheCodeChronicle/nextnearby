@@ -766,5 +766,5 @@
     }
   ],
   "project_coverage": "available",
-  "supplement_coverage": "source_error"
+  "supplement_coverage": "available"
 }

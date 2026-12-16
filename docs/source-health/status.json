@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-16",
   "counts": {
-    "available": 30,
+    "available": 31,
     "empty_source": 3,
-    "source_error": 3,
+    "source_error": 2,
     "not_connected": 13,
     "unknown": 0
   },
@@ -79,7 +79,7 @@
     {
       "area": "Cary",
       "source": "Plan supplement",
-      "status": "source_error",
+      "status": "available",
       "url": "../cary/"
     },
     {
