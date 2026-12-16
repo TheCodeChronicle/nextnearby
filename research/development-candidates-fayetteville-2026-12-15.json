@@ -9,6 +9,39 @@
       "opening_verified": false,
       "source_freshness": "Official city release reviewed December 15 2026",
       "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "jurisdiction": "Fayetteville",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "127 Dunn Road",
+      "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+      "event_date": "2026-11-23",
+      "event_type": "rezoning_approved",
+      "reported_stage": "City Council approved rezoning from Heavy Industrial to Community Commercial; tenant and construction status unverified"
+    },
+    {
+      "jurisdiction": "Fayetteville",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "Raeford Road — 10-acre portion",
+      "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+      "event_date": "2026-11-23",
+      "event_type": "rezoning_approved",
+      "reported_stage": "City Council approved rezoning from Office and Institutional/Limited Commercial to Mixed Residential 5; tenant and construction status unverified"
+    },
+    {
+      "jurisdiction": "Fayetteville",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "2014 Progress Street",
+      "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+      "event_date": "2026-11-23",
+      "event_type": "rezoning_approved",
+      "reported_stage": "City Council approved rezoning from Single-Family Residential 6 to Mixed Residential 5; tenant and construction status unverified"
     }
   ],
   "monitoring_sources": [
