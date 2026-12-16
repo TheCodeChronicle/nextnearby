@@ -10,6 +10,15 @@
 </details><details class="intel" id="intel"><summary>NextNearby Intelligence</summary>
 <p>Record counts reflect your search filters. Coverage varies by source. Records may overlap.</p>
 <div id="metrics"></div>
+<section class="trends" aria-labelledby="trend-heading">
+<h2 id="trend-heading">Monthly activity</h2>
+<p>Dates reported for projects in your filtered results. Missing dates and changes in coverage can affect the totals. Completion does not confirm an opening. <a href="../updates/">See recent record changes</a></p>
+<div class="filter-grid"><div><label for="trend-event">Milestone</label><select id="trend-event"><option value="proposed">Proposals</option><option value="approved">Approvals</option><option value="construction_start">Construction starts</option><option value="completed">Completions</option></select></div>
+<div><label for="trend-span">Full months</label><select id="trend-span"><option value="6">Last 6</option><option value="12">Last 12</option></select></div></div>
+<p role="status" id="trend-summary">Open Intelligence to load monthly data.</p>
+<div id="trend-chart"></div><div id="trend-detail"></div>
+<button type="button" id="trend-retry" hidden>Retry timeline</button>
+</section>
 <section class="compare"><h2>Compare locations</h2><p>Uses all search filters except Location. Counts can include overlapping records.</p>
 <div class="filter-grid"><div><label for="compare-a">First location</label><select id="compare-a"></select></div><div><label for="compare-b">Second location</label><select id="compare-b"></select></div></div>
 <div class="filter-grid"><div><label for="compare-dimension">Breakdown</label><select id="compare-dimension"><option value="category">Category</option><option value="stage">Reported stage</option></select></div>

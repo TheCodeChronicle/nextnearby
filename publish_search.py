@@ -11,7 +11,24 @@ from business_categories import tags, CATEGORIES
 
 ROOT = Path(__file__).resolve().parent
 
-def collect(root):
+def milestone_months(project, today):
+    """Retain each independently reported milestone, never infer missing events."""
+    result = {}
+    for _, key in render.STAGES:
+        value = render.real_date((project.get("dates") or {}).get(key))
+        if not isinstance(value, str):
+            continue
+        try:
+            day = date.fromisoformat(value)
+        except ValueError:
+            continue
+        if day.isoformat() == value and day <= today:
+            result[key] = value[:7]
+    return result
+
+
+def collect(root, timeline=None, today=None):
+    today = today or date.today()
     rows = []
     reviews = load_reviews(root)
     for path in sorted((root / "towns").glob("*.json")):
@@ -31,13 +48,21 @@ def collect(root):
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
-            rows[-1].update(evidence(reviews, rows[-1], p, date.today()))
+            rows[-1].update(evidence(reviews, rows[-1], p, today))
+            if timeline is not None:
+                timeline[rows[-1]["id"]] = milestone_months(p,today)
     return sorted(rows, key=lambda r: (r["name"].casefold(), r["town"]))
 
 def generate(root=ROOT):
     folder = root / "docs" / "search"
     folder.mkdir(parents=True, exist_ok=True)
-    rows = collect(root)
+    from datetime import datetime
+    from zoneinfo import ZoneInfo
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    timeline = {}
+    rows = collect(root,timeline,today)
+    history = {"as_of":today.isoformat(), "months":timeline}
+    (folder / "milestones.json").write_text(json.dumps(history,separators=(",",":")),encoding="utf-8")
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())
     body = """<p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
@@ -52,6 +77,15 @@ def generate(root=ROOT):
 </details><details class="intel" id="intel"><summary>NextNearby Intelligence</summary>
 <p>Record counts reflect your search filters. Coverage varies by source. Records may overlap.</p>
 <div id="metrics"></div>
+<section class="trends" aria-labelledby="trend-heading">
+<h2 id="trend-heading">Monthly activity</h2>
+<p>Dates reported for projects in your filtered results. Missing dates and changes in coverage can affect the totals. Completion does not confirm an opening. <a href="../updates/">See recent record changes</a></p>
+<div class="filter-grid"><div><label for="trend-event">Milestone</label><select id="trend-event"><option value="proposed">Proposals</option><option value="approved">Approvals</option><option value="construction_start">Construction starts</option><option value="completed">Completions</option></select></div>
+<div><label for="trend-span">Full months</label><select id="trend-span"><option value="6">Last 6</option><option value="12">Last 12</option></select></div></div>
+<p role="status" id="trend-summary">Open Intelligence to load monthly data.</p>
+<div id="trend-chart"></div><div id="trend-detail"></div>
+<button type="button" id="trend-retry" hidden>Retry timeline</button>
+</section>
 <section class="compare"><h2>Compare locations</h2><p>Uses all search filters except Location. Counts can include overlapping records.</p>
 <div class="filter-grid"><div><label for="compare-a">First location</label><select id="compare-a"></select></div><div><label for="compare-b">Second location</label><select id="compare-b"></select></div></div>
 <div class="filter-grid"><div><label for="compare-dimension">Breakdown</label><select id="compare-dimension"><option value="category">Category</option><option value="stage">Reported stage</option></select></div>

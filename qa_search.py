@@ -4,7 +4,21 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import threading, os, json, csv
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent/'docs')
-total=len(json.loads(Path('search/projects.json').read_text()))
+projects=json.loads(Path('search/projects.json').read_text())
+total=len(projects)
+history=json.loads(Path("search/milestones.json").read_text())
+def monthly(event,span,place=None):
+ year,month=map(int,history["as_of"][:7].split("-"))
+ end=year*12+month-1
+ series=[0]*span
+ for row in projects:
+  if place and row["town"]!=place:continue
+  value=history["months"][row["id"]].get(event)
+  if value:
+   y,m=map(int,value.split("-"))
+   n=y*12+m-1-end
+   if -span<=n<0:series[n]+=1
+ return series if any(series) else []
 class Quiet(SimpleHTTPRequestHandler):
  def log_message(self,*args): pass
 srv=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
@@ -18,7 +32,23 @@ with sync_playwright() as p:
   a.on("pageerror",lambda e: errors.append(str(e)))
   a.goto(f'http://127.0.0.1:{srv.server_port}/search/')
   a.wait_for_selector('article',timeout=4000)
+  assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('milestones.json'))")
   a.locator('#intel summary').click()
+  a.wait_for_selector(".trend-stats")
+  for event,span in [("proposed",6),("approved",12),("construction_start",6),("completed",6)]:
+   a.locator("#trend-event").select_option(event)
+   a.locator("#trend-span").select_option(str(span))
+   actual=a.locator(".trend-row strong").all_text_contents()
+   assert [int(x.replace(",","")) for x in actual]==monthly(event,span)
+  a.locator("#trend-event").select_option("proposed")
+  a.locator(".trend-row:enabled").first.click()
+  assert a.locator("#trend-detail a").count()>0
+  a.locator("#town").select_option(label="Raleigh")
+  assert not a.locator("#trend-detail a").count()
+  assert [int(x) for x in a.locator(".trend-row strong").all_text_contents()]==monthly("proposed",6,"Raleigh")
+  a.locator("#town").select_option("")
+  assert a.evaluate("document.body.scrollWidth")<=width
+
   a.wait_for_selector('meter')
   print(width,a.locator('#metrics').inner_text(),a.evaluate('document.body.scrollWidth'),errors)
   a.locator("#compare-a").select_option(label="Zebulon")
@@ -82,6 +112,16 @@ with sync_playwright() as p:
   a.locator('#forget').click()
   assert a.locator('#updates a').count()==0
   assert a.evaluate('document.body.scrollWidth')<=width
+  if width==390:
+   a.route("**/milestones.json",lambda route:route.fulfill(status=503,body="Unavailable"))
+   a.reload()
+   a.locator("#intel summary").click()
+   a.wait_for_selector("#trend-retry")
+   assert a.locator("#results article").count()>0
+   a.unroute("**/milestones.json")
+   a.locator("#trend-retry").click()
+   a.wait_for_selector(".trend-stats")
+   assert not errors
   a.close()
  b.close()
 srv.shutdown()

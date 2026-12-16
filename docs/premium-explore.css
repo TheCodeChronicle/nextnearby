@@ -32,3 +32,21 @@
 #comparison p,.compare>button+p{margin:12px 0 0}
 #compare-download:disabled{opacity:.55;cursor:default}
 @media(max-width:420px){#comparison th:first-child{width:38%}.compare .filter-grid{gap:6px}.compare select{padding-inline:6px}}
+.trends{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.trends h2,.trends h3{font-size:16px;margin:0 0 6px}
+.trends h3{scroll-margin-top:90px}
+.trends #trend-summary,.trends #trend-chart p{margin:12px 0}
+.trend-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.trend-stats>div{padding:12px;border-radius:12px;background:var(--bg)}
+.trend-stats strong{display:block;font-size:24px}
+.trend-stats>div:first-child strong{color:var(--brand)}
+.trend-stats span{color:var(--muted);font-size:13px}
+.trends button.trend-row{width:100%;display:grid;grid-template-columns:5.5em 1fr 3em;align-items:center;gap:6px;text-align:left;padding:6px 10px;margin:2px 0;font-size:14px;border:1px solid transparent}
+.trend-row strong{text-align:right;font-variant-numeric:tabular-nums}
+.trend-row meter{width:100%;height:18px;min-width:0}
+.trend-row meter::-webkit-meter-optimum-value{background:var(--brand)}
+.trends .trend-row[aria-pressed=true]{border-color:var(--brand);background:var(--bg)}
+#trend-detail:not(:empty){padding:14px;background:var(--bg);border-radius:12px;margin-top:10px}
+#trend-detail ul{padding-left:18px;font-size:14px}
+#trend-detail li{margin-bottom:10px}
+.trends button[hidden]{display:none}

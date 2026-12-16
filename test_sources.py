@@ -60,3 +60,29 @@ class Sources(unittest.TestCase):
         self.assertNotIn("omit",str(rows))
         year=2025
         with self.assertRaises(ValueError):stage_fayetteville(True,feed)
+
+    def test_milestone_months(self):
+        from publish_search import milestone_months
+        dates=dict(proposed="2025-06-10",approved="2025-02-29",
+                   construction_start="2026-01-01",completed="2026-01-02")
+        day=date(2026,1,1)
+        self.assertEqual(milestone_months({"dates":dates},day),{"construction_start":"2026-01"})
+        self.assertEqual(milestone_months({"status":"completed","dates":None},day),{})
+        dates.update(proposed="2024-02-29",approved="2024-02-29",completed=2025)
+        self.assertEqual(milestone_months({"dates":dates},day),dict(
+            proposed="2024-02",approved="2024-02",construction_start="2026-01"))
+
+    def test_timeline_identity(self):
+        from publish_search import collect
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            for folder in ("towns","data/demo","docs/demo"):
+                (root/folder).mkdir(parents=True)
+            (root/"towns/demo.json").write_text('{"name":"Demo","slug":"demo"}')
+            (root/"docs/demo/index.html").touch()
+            record=dict(name="Example",group="business",status="approved",dates={"approved":"2024-02-29"})
+            (root/"data/demo/projects.json").write_text(json.dumps({"A":record,"B":dict(record,name="")}))
+            timeline={}
+            rows=collect(root,timeline,date(2026,1,1))
+            self.assertEqual(timeline,{rows[0]["id"]:{"approved":"2024-02"}})
+            self.assertEqual(rows,collect(root))

@@ -84,10 +84,102 @@
    const bar=node("meter","",line);bar.max=list[0][1];bar.value=n;bar.setAttribute("aria-label",name);
   }
  }
+ const eventSelect=byId("trend-event"),spanSelect=byId("trend-span"),summary=byId("trend-summary");
+ const chart=byId("trend-chart"),detail=byId("trend-detail"),retry=byId("trend-retry");
+ let historyData=null,loading=false,failed=false;
+ async function loadHistory(){
+  if(loading||failed)return;
+  loading=true;
+  summary.textContent="Loading milestone dates…";
+  try{
+   const response=await fetch("milestones.json",{cache:"no-cache"});
+   if(!response.ok)throw Error();
+   const data=await response.json();
+   if(!/^\d{4}-\d{2}-\d{2}$/.test(data.as_of)||!data.months||
+      Object.keys(data.months).length!==rows.length||
+      rows.some(r=>!Object.hasOwn(data.months,r.id)||!data.months[r.id]))throw Error();
+   historyData=data;
+   drawHistory();
+  }catch{
+   failed=true;historyData=null;chart.replaceChildren();detail.replaceChildren();
+   summary.textContent="Milestone data unavailable or out of sync. Search and comparisons are still available.";
+   retry.hidden=false;
+  }finally{loading=false;}
+ }
+ function drawHistory(){
+  if(!summary)return;
+  if(!historyData){loadHistory();return;}
+  chart.replaceChildren();detail.replaceChildren();
+  const [year,month]=historyData.as_of.split("-").map(Number);
+  const period=Number(spanSelect.value),event=eventSelect.value;
+  const buckets=new Map();
+  const label=new Intl.DateTimeFormat("en-US",{month:"short",year:"numeric",timeZone:"UTC"});
+  for(let i=period*2;i>0;i--){
+   const start=new Date(Date.UTC(year,month-1-i,1));
+   buckets.set(start.toISOString().slice(0,7),{label:label.format(start),projects:[]});
+  }
+  let dated=0;
+  for(const row of filtered){
+   const key=historyData.months[row.id][event];
+   if(key)dated++;
+   buckets.get(key)?.projects.push(row);
+  }
+  const bins=[...buckets.values()],recent=bins.slice(period);
+  const total=items=>items.reduce((sum,b)=>sum+b.projects.length,0);
+  const count=total(recent),previous=total(bins.slice(0,period));
+  summary.textContent=dated.toLocaleString()+" of "+filtered.length.toLocaleString()+
+   " matches have a date for this milestone across all years. Index dated "+historyData.as_of+".";
+  if(!dated)return;
+  const stats=node("div","",chart);stats.className="trend-stats";
+  for(const [items,n] of [[recent,count],[bins.slice(0,period),previous]]){
+   const cell=node("div","",stats);
+   node("strong",n.toLocaleString(),cell);
+   node("span",items[0].label+" – "+items.at(-1).label,cell);
+  }
+  if(!count){
+   node("p","No recorded milestones in these full months.",chart);
+   return;
+  }
+  node("p","Select a month to review matching records.",chart);
+  const peak=Math.max(...recent.map(b=>b.projects.length));
+  for(const bin of recent){
+   const n=bin.projects.length;
+   const button=node("button","",chart);
+   button.type="button";button.className="trend-row";button.disabled=!n;
+   button.setAttribute("aria-pressed","false");
+   node("span",bin.label,button);
+   const bar=node("meter","",button);bar.max=peak;bar.value=n;bar.setAttribute("aria-hidden","true");
+   node("strong",n.toLocaleString(),button);
+   button.onclick=()=>{
+    const close=button.getAttribute("aria-pressed")==="true";
+    for(const b of chart.querySelectorAll("button"))b.setAttribute("aria-pressed","false");
+    detail.replaceChildren();
+    if(close)return;
+    button.setAttribute("aria-pressed","true");
+    const title=node("h3",bin.label+" · "+eventSelect.selectedOptions[0].text,detail);
+    title.tabIndex=-1;
+    const list=node("ul","",detail);
+    const next=node("button","Show more records",detail);next.type="button";
+    let offset=0;
+    function append(){
+     for(const r of bin.projects.slice(offset,offset+10)){
+      const li=node("li",r.town+" · ",list);
+      node("a",r.name,li).href="?"+new URLSearchParams({town:r.town,q:r.name});
+     }
+     offset+=10;next.hidden=offset>=n;
+    }
+    next.onclick=append;append();title.focus();
+   };
+  }
+ }
+ if(summary){
+  eventSelect.onchange=spanSelect.onchange=drawHistory;
+  retry.onclick=()=>{failed=false;retry.hidden=true;loadHistory();};
+ }
  function insights(){
   if(!byId("intel")?.open)return;
   byId("metrics").textContent=filtered.length.toLocaleString()+" records · "+filtered.filter(r=>r.group==="business").length.toLocaleString()+" business · "+filtered.filter(r=>r.group==="homes").length.toLocaleString()+" housing";
-  compare();
+  compare();drawHistory();
   rank("town",byId("locations"));rank("stage",byId("stages"));
  }
  function updates(){
