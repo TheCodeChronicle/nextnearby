@@ -7,25 +7,72 @@
  const byId=id=>document.getElementById(id);
  const stage=byId("stage-filter"),left=byId("compare-a"),right=byId("compare-b");
  let cohort=[];
+ const normalizeStage=value=>value==="propsoed"?"proposed":value;
+ const measure=byId("compare-measure"),dimension=byId("compare-dimension"),download=byId("compare-download");
  function compare(){
   const target=byId("comparison");
   if(!target||!left||!right)return;
   target.replaceChildren();
+  if(download)download.disabled=true;
   if(!left.value||!right.value||left.value===right.value){
    target.textContent="Choose two different locations.";
    return;
   }
+  const locations=[left.value,right.value];
+  const groups=locations.map(place=>cohort.filter(r=>r.town===place));
+  const stages=dimension?.value==="stage";
+  const percent=measure?.value==="share";
+  const fields=stages?[...new Set(rows.map(r=>r.stage))].sort().map(s=>[s[0].toUpperCase()+s.slice(1),s]):
+    [["Business","business"],["Housing","homes"],["Other","other"]];
+  const title=stages?"Stage":"Category";
   const table=node("table","",target);
   const header=node("tr","",node("thead","",table));
-  for(const title of ["Records",left.value,right.value])node("th",title,header).scope="col";
+  for(const label of [title,...locations])node("th",label,header).scope="col";
   const body=node("tbody","",table);
-  const groups=[left,right].map(control=>cohort.filter(r=>r.town===control.value));
-  for(const [label,key] of [["Total",""],["Business","business"],["Housing","homes"],["Other","other"]]){
+  const data=[[title,...locations]];
+  for(const [label,key] of [["Total",""],...fields]){
    const row=node("tr","",body);
    node("th",label,row).scope="row";
-   for(const records of groups)node("td",records.filter(r=>!key||r.group===key).length.toLocaleString(),row);
+   const values=[label];
+   for(const records of groups){
+    const n=key?records.filter(r=>r[stages?"stage":"group"]===key).length:records.length;
+    const ratio=records.length?n/records.length:null;
+    const share=percent&&key;
+    const value=share?(ratio===null?"—":(100*ratio).toFixed(1)+"%"):n.toLocaleString();
+    const cell=node("td",value,row);
+    if(key&&ratio!==null){
+     const meter=node("meter","",cell);
+     meter.max=1;meter.value=ratio;
+     meter.setAttribute("aria-hidden","true");
+     cell.title=n+" of "+records.length+" records";
+    }
+    values.push(share?value:n);
+   }
+   data.push(values);
   }
+  node("p","Bars show the share of matching records in each location. Totals are counts. A dash means no matching records.",target);
+  if(!download)return;
+  download.disabled=false;
+  download.onclick=()=>{
+   const f=currentFilters();
+   const meta=[["NextNearby Intelligence","Municipal record summary"],
+    ["Generated UTC",new Date().toISOString()],["Measure",percent?"Share within location":"Count"],
+    ["Query",f.query],["Category",f.category],["Business type",f.type],["Stage",f.stage],
+    ["Followed towns only",f.following?"Yes":"No"],["Coverage","May overlap. Not proof of openings."],[]];
+   function csv(value){
+    let s=String(value).replace(/[\r\n\t]/g," ");
+    if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;
+    return '"'+s.replaceAll('"','""')+'"';
+   }
+   const text=[...meta,...data].map(row=>row.map(csv).join(",")).join("\r\n");
+   const link=document.createElement("a");
+   link.href=URL.createObjectURL(new Blob(["\ufeff",text],{type:"text/csv;charset=utf-8"}));
+   link.download="NextNearby-comparison.csv";
+   link.click();
+   setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+  };
  }
+ for(const control of [dimension,measure])if(control)control.onchange=compare;
  function rank(key,target){
   const counts=new Map();
   for(const r of filtered)counts.set(r[key],(counts.get(r[key])||0)+1);
@@ -64,7 +111,7 @@
     out.replaceChildren();
     if(!current.length){out.textContent="Follow towns with available records from Discover to get updates.";return;}
     if(!old){out.textContent="Ready to track "+current.length+" records.";return;}
-    const changes=current.filter(r=>old.towns.includes(r.slug)&&old.stages[r.id]!==r.stage);
+    const changes=current.filter(r=>old.towns.includes(r.slug)&&normalizeStage(old.stages[r.id])!==r.stage);
     if(badge&&changes.length)badge.textContent=" · "+changes.length;
     node("p",changes.length+(changes.length===1?" update":" updates")+" since your last snapshot",out);
     if(current.some(r=>!old.towns.includes(r.slug)))node("p","Mark as seen to include newly followed towns.",out);
@@ -107,6 +154,7 @@
    const all=JSON.parse(localStorage.getItem(key)||"[]");
    if(!Array.isArray(all)||all.length>10||all.some(w=>!w||typeof w.name!=="string"||
      !w.filters||typeof w.filters.query!=="string"||!w.seen||typeof w.seen!=="object"))throw Error();
+   for(const w of all)w.filters.stage=normalizeStage(w.filters.stage);
    return all;
   }
   function snapshot(matches){
@@ -135,7 +183,7 @@
     let total=0;
     for(const watch of all){
      const matches=selectRecords(watch.filters);
-     const changed=matches.filter(r=>r.id&&watch.seen[r.id]!==r.stage);
+     const changed=matches.filter(r=>r.id&&normalizeStage(watch.seen[r.id])!==r.stage);
      total+=changed.length;
      const card=node("article","",list);
      node("h3",watch.name,card);
@@ -215,6 +263,7 @@
  try{
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
+  for(const row of rows)row.stage=normalizeStage(row.stage);
   index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage].join(" ").toLowerCase());
   byId("intel")?.addEventListener("toggle",insights);
   updates();
@@ -222,7 +271,7 @@
   const params=new URLSearchParams(location.search);q.value=params.get("q")||"";const initial=params.get("category");if(["business","homes","other"].includes(initial))cat.value=initial;const place=params.get("town");if([...town.options].some(o=>o.value===place))town.value=place;
   if(stage){
    for(const value of [...new Set(rows.map(r=>r.stage))].sort())node("option",value,stage).value=value;
-   stage.value=params.get("stage")||"";
+   stage.value=normalizeStage(params.get("stage")||"");
    if(stage.selectedIndex<0)stage.selectedIndex=0;
    stage.onchange=()=>{limit=40;show();};
   }

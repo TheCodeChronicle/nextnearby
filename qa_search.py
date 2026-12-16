@@ -1,7 +1,7 @@
 """Run from a checkout with Playwright Chromium installed."""
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
-import threading, os, json
+import threading, os, json, csv
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent/'docs')
 total=len(json.loads(Path('search/projects.json').read_text()))
@@ -25,6 +25,25 @@ with sync_playwright() as p:
   a.locator("#compare-b").select_option(label="Cary")
   expected=a.evaluate("""async()=>{const r=await (await fetch("projects.json")).json();return ["Zebulon","Cary"].map(t=>r.filter(x=>x.town===t).length.toLocaleString())}""")
   assert a.locator("#comparison tbody tr").first.locator("td").all_text_contents()==expected
+  a.locator("#compare-dimension").select_option("stage")
+  a.locator("#compare-measure").select_option("share")
+  assert a.locator("#comparison tbody tr").first.locator("td").all_text_contents()==expected
+  assert "propsoed" not in a.locator("#comparison").inner_text()
+  shares=a.locator("#comparison tbody tr:not(:first-child) td:nth-child(2)").all_text_contents()
+  assert abs(sum(float(x.rstrip("%")) for x in shares)-100)<0.5
+  a.locator("#compare-b").select_option(label="Zebulon")
+  assert a.locator("#compare-download").is_disabled()
+  a.locator("#compare-b").select_option(label="Cary")
+  a.locator("#project-query").fill('=1+1')
+  assert "—" in a.locator("#comparison").inner_text()
+  with a.expect_download() as result:
+   a.locator("#compare-download").click()
+  with result.value.path().open(encoding="utf-8-sig",newline="") as f:
+   exported=list(csv.reader(f))
+  assert ["Query","'=1+1"] in exported
+  assert ["Stage","Zebulon","Cary"] in exported
+  a.locator("#project-query").fill("")
+  assert a.evaluate("document.body.scrollWidth")<=width
   a.locator("#stage-filter").select_option(index=1)
   assert a.locator("#results article").count()>0
   a.locator("#reset-filters").click()

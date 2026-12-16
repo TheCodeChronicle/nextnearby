@@ -27,3 +27,8 @@
 #watch-list button{font-size:14px;min-height:44px}
 #watch-list button[hidden]{display:none}
 #watch-note{margin:8px 0;color:var(--brand)}
+#comparison meter{display:block;width:100%;height:10px;margin-top:5px}
+#comparison meter::-webkit-meter-optimum-value{background:var(--brand)}
+#comparison p,.compare>button+p{margin:12px 0 0}
+#compare-download:disabled{opacity:.55;cursor:default}
+@media(max-width:420px){#comparison th:first-child{width:38%}.compare .filter-grid{gap:6px}.compare select{padding-inline:6px}}

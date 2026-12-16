@@ -54,7 +54,10 @@ def generate(root=ROOT):
 <div id="metrics"></div>
 <section class="compare"><h2>Compare locations</h2><p>Uses all search filters except Location. Counts can include overlapping records.</p>
 <div class="filter-grid"><div><label for="compare-a">First location</label><select id="compare-a"></select></div><div><label for="compare-b">Second location</label><select id="compare-b"></select></div></div>
-<div id="comparison" aria-live="polite"></div></section><div class="rankings"><section><h2>Top locations</h2><div id="locations"></div></section><section><h2>Reported stages</h2><div id="stages"></div></section></div>
+<div class="filter-grid"><div><label for="compare-dimension">Breakdown</label><select id="compare-dimension"><option value="category">Category</option><option value="stage">Reported stage</option></select></div>
+<div><label for="compare-measure">Show</label><select id="compare-measure"><option value="count">Record count</option><option value="share">Share (%)</option></select></div></div>
+<div id="comparison" aria-live="polite"></div><button id="compare-download" disabled type="button">Download comparison CSV</button>
+<p>Includes your search terms and filter settings. Review before sharing.</p></section><div class="rankings"><section><h2>Top locations</h2><div id="locations"></div></section><section><h2>Reported stages</h2><div id="stages"></div></section></div>
 </details>
 <details class="intel"><summary>My town updates<span id="update-count"></span></summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
 <div id="updates" role="status"></div><button id="snapshot" type="button">Start tracking</button> <button id="forget" type="button" hidden>Clear snapshot</button></details>
