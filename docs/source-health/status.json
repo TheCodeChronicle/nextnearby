@@ -407,7 +407,7 @@
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
-      "status": "empty_source",
+      "status": "source_error",
       "url": "../announcement-leads/",
       "manual_url": null
     }

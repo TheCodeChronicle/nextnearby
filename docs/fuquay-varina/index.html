@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NextNearby | What's Coming to Fuquay-Varina</title>
 <link rel="icon" href="../nextnearby-icon-v2.svg" type="image/svg+xml"><link rel="icon" href="../nextnearby-favicon-v2.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../nextnearby-touch-v2.png">
 <meta name="description" content="New businesses, homes, rezonings and developments headed to Fuquay-Varina, and where each one stands in the approval process.">
@@ -93,14 +93,14 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 .links{margin:12px 0 0;font-size:.88rem}
 .changes{background:var(--brand-soft);border-radius:14px;padding:12px 18px;margin:20px 0 0}
 .changes h3{margin:0 0 6px;font-size:1rem} .changes ul{margin:0;padding-left:18px} .changes .when{color:var(--mute);font-size:.85rem}
-</style></head><body><div class="wrap">
-<header>
-<p class="kicker"><a href="../" style="text-decoration:none">&larr; NextNearby</a> &nbsp;&middot;&nbsp; Fuquay-Varina, North Carolina</p>
+</style><link rel="stylesheet" href="../premium-town.css"></head><body class="premium-town"><div class="wrap">
+<div class="town-top"><a class="town-brand" href="../">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
+<p class="kicker">Fuquay-Varina, North Carolina &middot; Development records</p>
 <h1>What&rsquo;s coming to Fuquay-Varina</h1>
 <p class="sub">NextNearby &middot; Discover what&rsquo;s next, nearby.</p>
-<p class="lede">New businesses, neighborhoods, and zoning changes show up in town records long before anything opens. This page gathers them in one place and shows how far along each one is.</p>
-<div class="stats"><div class="stat"><b>72</b><span>business projects tracked</span></div><div class="stat"><b>23</b><span>being built now</span></div></div>
-<p class="checked">Last checked Dec 16, 2026. Updated every morning.</p>
+<p class="lede">Explore local businesses, neighborhoods and development proposals. Follow their progress in public records.</p>
+<div class="stats"><div class="stat"><b>72</b><span>business projects tracked</span></div><div class="stat"><b>23</b><span>recorded under construction</span></div></div>
+<p class="checked">Last checked Dec 16, 2026. Scheduled daily refresh.</p>
 <nav class="nav" aria-label="Sections"><a href="#businesses">Businesses</a><a href="#homes">Homes</a><a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>
 <div class="changes"><h3>Changed in the last 30 days</h3><ul><li><span class='when'>Dec 15, 2026</span> <b>South Park Community Center Renovation</b> was added (Proposed)</li><li><span class='when'>Dec 15, 2026</span> <b>Project Main Street</b> moved from Proposed to Approved</li><li><span class='when'>Dec 15, 2026</span> <b>Panda Express</b> moved from Proposed to Approved</li><li><span class='when'>Dec 15, 2026</span> <b>Lightbridge Academy</b> moved from Proposed to Under Construction</li><li><span class='when'>Dec 15, 2026</span> <b>Betts Farm Estates</b> moved from Proposed to Approved</li></ul></div>
 <details class="how"><summary>How does a project get approved?</summary>
@@ -135,7 +135,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
 <footer>
 <p>Built automatically from public records: the town&rsquo;s <a href="https://www.fuquay-varina.org/304/Whats-Coming-to-Fuquay-Varina">What&#x27;s Coming map</a>, its meeting calendar, and agendas on its <a href="https://www.fuquay-varina.org/AgendaCenter">agenda site</a>. Unofficial, and the town&rsquo;s data can lag or contain mistakes, so confirm details with the town Planning Department (919-552-1429).</p>
 </footer>
-</div><script>
+</div><nav class="town-bottom" aria-label="Main navigation"><a href="../"><span aria-hidden="true">&#8962;</span>Discover</a><a href="../map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="../search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="../regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav><script>
 (function(){
   [].slice.call(document.querySelectorAll('.fsec')).forEach(function(sec){
     var cards=[].slice.call(sec.querySelectorAll('.card')),btns=[].slice.call(sec.querySelectorAll('.filters button')),
@@ -157,4 +157,4 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);color:v
       var d=b.previousElementSibling,open=d.classList.toggle('open');b.textContent=open?'Show less':'Read more';});
   });
 })();
-</script></body></html>
+</script><script src="../premium-town.js" defer></script></body></html>
