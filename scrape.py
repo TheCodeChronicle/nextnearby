@@ -717,6 +717,19 @@ def run_town(slug, today):
         state["project_coverage"] = "source_error"
         print(f"! development map failed: {e}", file=sys.stderr)
         merged = prev
+    # Supplemental permit records must not replace the development map or curated history.
+    if slug == "raleigh":
+        old_permits = {k:v for k,v in prev.items() if v.get("source_adapter") == "raleigh_permits"}
+        merged = {**old_permits, **merged}
+        try:
+            permits = public_api.fetch_raleigh_permits(today)
+            fresh, _ = devmap.merge(old_permits, permits, today)
+            merged.update(fresh)
+            state["permit_coverage"] = "available" if permits else "empty_source"
+            print(f"Raleigh commercial permits: {len(permits)} records")
+        except Exception as e:
+            state["permit_coverage"] = "source_error"
+            print(f"! Raleigh permits failed: {e}", file=sys.stderr)
     state["projects"] = merged
 
     data_dir.mkdir(parents=True, exist_ok=True)
