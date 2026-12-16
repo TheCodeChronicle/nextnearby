@@ -6,6 +6,7 @@ on:
     paths:
       - 'qa_*.py'
       - 'command_admin.py'
+      - 'owner_history.py'
       - 'member_directory.py'
       - 'member_portal.py'
       - 'partner_review.py'

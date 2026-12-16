@@ -1,4 +1,5 @@
 """Loopback-only test administration. Use synthetic records; never expose online."""
+import owner_history
 import partner_review
 import argparse
 import html
@@ -110,6 +111,7 @@ def handler(store,auth,port):
                 name,role,token=(self.user[k] for k in ("username","role","csrf"))
                 extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
                 if role=="owner":
+                    extra+=owner_history.panel(store,token,getattr(self,"audit_state",None))
                     extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token,getattr(self,"directory_state",None))
                 elif role in ("customer","partner"):
                     if isinstance(auth,Directory):extra+=security_forms(token)
@@ -192,6 +194,13 @@ def handler(store,auth,port):
                     if self.user["role"] not in ("customer","partner"):
                         return self.send_error(403)
                     self.preview_code=one("code")
+                    return self.send_page()
+                if kind=="history":
+                    if self.user["role"]!="owner":return self.send_error(403)
+                    try:
+                        self.audit_state=owner_history.parse(lambda k:one("audit_"+k) if "audit_"+k in fields else "")
+                    except ValueError:
+                        return self.send_page(400,"Check audit filters and date range.")
                     return self.send_page()
                 if kind=="directory":
                     if self.user["role"]!="owner":return self.send_error(403)

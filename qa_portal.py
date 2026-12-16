@@ -123,6 +123,15 @@ if __name__ == "__main__":
                 print("Owner directory passed")
                 partner.close()
                 print("Partner proposal and owner review passed")
+                owner.get_by_role("button",name="View audit timeline").click()
+                owner.get_by_label("Account or record ID").fill("partner")
+                owner.get_by_label("Event type").select_option("proposal")
+                owner.get_by_role("button",name="Filter history").click()
+                assert "2 matching events" in owner.locator("#audit").inner_text()
+                owner.locator("#audit summary").first.click()
+                assert "approved" in owner.locator("#audit").inner_text()
+                assert owner.evaluate("document.body.scrollWidth")<=390
+                print("Owner timeline passed")
                 owner.close()
                 print("Privileged MFA passed")
                 for size in sizes:

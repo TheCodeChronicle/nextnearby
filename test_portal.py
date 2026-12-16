@@ -325,3 +325,30 @@ class Portal(unittest.TestCase):
         expired=panel(self.store,"partner","test",today+timedelta(days=1))
         self.assertIn("HALF ended",expired)
         self.assertIn("Monthly preview $3.99",expired)
+
+    def test_timeline_access(self):
+        for role in ("admin","customer","partner"):
+            self.assertNotIn("View audit timeline",self.login(role))
+            self.request(403,action="history",token=self.token,audit_page=0)
+        self.login("owner")
+        self.request(403,action="history",token="bad",audit_page=0)
+        args=dict(action="history",token=self.token,audit_page=0)
+        self.request(400,**args,audit_start="2026-12-17",audit_end="2026-12-16")
+        self.request(400,**args,audit_kind="secret")
+        page=self.request(**args,audit_kind="identity",audit_record="PARTNER",audit_actor="operator")
+        self.assertIn("1 matching event",page)
+        self.assertIn("partner · create",page)
+        self.assertNotIn("test-password",page)
+
+    def test_timeline_pages(self):
+        for i in range(22):
+            assign(self.store,"customer","owner",i,"plus" if i%2 else "explorer","",True,"",date.today())
+        self.login("owner")
+        args=dict(action="history",token=self.token,audit_kind="member",audit_actor="OWNER")
+        first=self.request(**args,audit_page=0).split('id="audit"')[1].split("</section>")[0]
+        self.assertIn("22 matching events",first)
+        self.assertIn("customer · v22",first)
+        self.assertNotIn("customer · v2</summary>",first)
+        page=self.request(**args,audit_page=1)
+        self.assertIn("customer · v2</summary>",page)
+        self.assertIn("0 matching events",self.request(**args,audit_page=0,audit_record="%"))
