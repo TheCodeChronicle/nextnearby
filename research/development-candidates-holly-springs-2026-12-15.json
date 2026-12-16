@@ -1,0 +1,76 @@
+{
+  "as_of": "2026-12-15",
+  "status": "dated_evidence_not_current_completion_confirmation",
+  "records": [
+    {
+      "name": "Genentech manufacturing facility",
+      "category": "Industrial",
+      "event_date": "January 2026",
+      "reported_stage": "Increased announced investment to approximately $2 billion",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Ypsomed manufacturing facility",
+      "category": "Industrial",
+      "event_date": "October 2025",
+      "reported_stage": "Announced $195.4 million investment",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Amgen expansion",
+      "category": "Industrial",
+      "event_date": "December 2024",
+      "reported_stage": "Announced $1 billion expansion and 370 jobs",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Fujifilm manufacturing expansion",
+      "category": "Industrial",
+      "event_date": "April 2024",
+      "reported_stage": "Announced $1.2 billion expansion and nearly 700 jobs",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Eagles Landing Park",
+      "category": "Parks",
+      "event_date": "May 2025",
+      "reported_stage": "Groundbreaking reported for 56-acre recreation park",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Utley Creek Water Reclamation Facility expansion",
+      "category": "Utilities",
+      "event_date": "April 2026",
+      "reported_stage": "Groundbreaking reported",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    },
+    {
+      "name": "Avent Ferry sidewalk connection",
+      "category": "Transportation",
+      "event_date": "March 2026",
+      "reported_stage": "Town reports completed connection; historical record, not upcoming",
+      "jurisdiction": "Holly Springs",
+      "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
+      "opening_verified": false,
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+    }
+  ]
+}
