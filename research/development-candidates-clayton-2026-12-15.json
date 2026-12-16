@@ -1,0 +1,72 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 173,
+  "records": [
+    {
+      "name": "Steel 70 Industrial",
+      "category": "Industrial",
+      "source": "https://townofclaytonnc.org/CivicAlerts.aspx?AID=892&ARC=1937",
+      "reported_stage": "Town reports development milestone February 10 2026; current occupancy not verified",
+      "jurisdiction": "clayton",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Ramblewood Industrial",
+      "category": "Industrial",
+      "source": "https://townofclaytonnc.org/m/newsflash/home/detail/1003",
+      "reported_stage": "October 19 2026 rezoning hearing notice; database has approved records; reconcile dated decisions",
+      "jurisdiction": "clayton",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "oid:165",
+        "oid:190"
+      ]
+    },
+    {
+      "name": "Southwest Public Safety Complex",
+      "category": "Public facilities",
+      "source": "https://townofclaytonnc.org/m/NewsFlash/Home/Detail/1079",
+      "reported_stage": "October 19 2026 annexation hearing notice; existing project records proposed and approved",
+      "jurisdiction": "clayton",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "oid:106",
+        "oid:138"
+      ]
+    },
+    {
+      "name": "Pritchard Woods / Dominium",
+      "category": "Mixed-use",
+      "source": "https://www.townofclaytonnc.org/m/newsflash/Archive/Item/689?arcId=1424",
+      "reported_stage": "Historical rezoning proposal includes 167 senior housing units and 6405 sq ft commercial building; later renamed Pritchard Woods",
+      "jurisdiction": "clayton",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "oid:203",
+        "oid:6",
+        "oid:89",
+        "oid:95",
+        "oid:96"
+      ]
+    },
+    {
+      "name": "Copper District",
+      "category": "Mixed-use",
+      "source": "https://www.townofclaytonnc.org/DocumentCenter/View/7077/2025-Town-of-Clayton-Economic-Development-Strategic-Plan-PDF#page=6",
+      "reported_stage": "Strategic plan search excerpt describes proposed master development; current phases require verification",
+      "jurisdiction": "clayton",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "oid:159",
+        "oid:160"
+      ]
+    }
+  ],
+  "additional_monitoring_source": "https://town-clayton-nc-projects.cleargov.com/"
+}
