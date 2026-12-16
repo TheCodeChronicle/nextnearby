@@ -1,4 +1,5 @@
 """Loopback-only test administration. Use synthetic records; never expose online."""
+import partner_review
 import argparse
 import html
 import json
@@ -107,7 +108,7 @@ def handler(store,auth,port):
                 name,role,token=(self.user[k] for k in ("username","role","csrf"))
                 extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
                 if role=="owner":
-                    extra+=account_panel(store,auth,token)
+                    extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token)
                 elif role in ("customer","partner"):
                     if isinstance(auth,Directory):extra+=security_forms(token)
                     _,d,features=effective(store,name,date.today())
@@ -117,9 +118,7 @@ def handler(store,auth,port):
                     if d["until"]:extra+="Benefit through "+html.escape(d["until"])
                     extra+="</article>"
                     if role=="partner":
-                        for c in store.list("campaign"):
-                            if c["id"]==d["campaign"]:
-                                extra+="<h2>Your test campaign</h2><pre>"+html.escape(json.dumps(c["record"],indent=2))+"</pre>"
+                        extra+=partner_review.partner_panel(store,name,token)
                 body=page(store,token,message,role,extra)
             data=body.encode()
             self.send_response(code)
@@ -186,6 +185,12 @@ def handler(store,auth,port):
                     auth.logout(self.sid)
                     self.user=None
                     return self.send_page(cookie="")
+                if kind in ("propose","decide"):
+                    try:
+                        partner_review.apply(store,self.user,kind,one)
+                    except PermissionError:
+                        return self.send_error(403)
+                    return self.send_page(message="Partner request saved. Nothing published.")
                 if kind=="member":
                     if self.user["role"]!="owner":return self.send_error(403)
                     name=one("name")

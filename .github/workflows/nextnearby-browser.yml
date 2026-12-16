@@ -6,6 +6,7 @@ on:
     paths:
       - 'qa_*.py'
       - 'command_admin.py'
+      - 'partner_review.py'
       - 'identity_store.py'
       - 'local_auth.py'
       - 'privileged_mfa.py'

@@ -62,6 +62,9 @@ def inspect(path):
             elif kind=="offer":
                 raw.pop("duration_days",None)
                 if normalize_offer(raw,config)["code"]!=key:raise ValueError("Offer identity mismatch")
+            elif kind=="proposal":
+                from partner_review import validate as validate_proposal
+                validate_proposal(key,raw)
             elif kind=="member":
                 from accounts import validate_member
                 validate_member(key,raw,config)

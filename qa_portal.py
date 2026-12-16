@@ -58,6 +58,13 @@ if __name__ == "__main__":
         auth.factors.clock=lambda:330
         for size in sizes:
             auth.add(f"user-{size}", "synthetic-only", "customer")
+        from accounts import assign
+        from datetime import date
+        auth.add("partner","synthetic-partner","partner")
+        store.save("campaign",dict(id="demo",package="town",scope="town",target="cary",
+            sponsor="Example",headline="Original",description="Sample",url="https://example.com",
+            start="2026-12-16",duration_days=31,state="draft",mode="test",publish=False),0)
+        assign(store,"partner","owner",0,"explorer","",True,"demo",date.today())
         server.RequestHandlerClass = handler(store, auth, server.server_port)
         Thread(target=server.serve_forever, daemon=True).start()
         try:
@@ -74,6 +81,28 @@ if __name__ == "__main__":
                 assert "unavailable" in owner.get_by_role("status").inner_text()
                 sign_in(code_at(keys[0],11))
                 assert "Command Center" in owner.locator("h1").inner_text()
+                partner=browser.new_page(viewport={"width":320,"height":820})
+                partner.set_default_timeout(5000)
+                owner.set_default_timeout(5000)
+                def partner_login():
+                    partner.goto(f"http://127.0.0.1:{server.server_port}/")
+                    partner.get_by_label("Test username",exact=True).first.fill("partner")
+                    partner.get_by_label("Password",exact=True).first.fill("synthetic-partner")
+                    partner.get_by_role("button",name="Sign in").click()
+                partner_login()
+                partner.get_by_label("Headline").fill("Revised headline")
+                partner.get_by_role("button",name="Submit for owner review").click()
+                assert "pending" in partner.locator("main").inner_text()
+                owner.goto(f"http://127.0.0.1:{server.server_port}/")
+                owner.get_by_label("Feedback").fill("Looks good")
+                owner.get_by_role("button",name="Apply test copy").click()
+                partner.goto(f"http://127.0.0.1:{server.server_port}/")
+                assert "Revised headline" in partner.locator("article").last.inner_text()
+                assert "Looks good" in partner.locator("main").inner_text()
+                assert partner.evaluate("document.body.scrollWidth")<=320
+                assert store.list("campaign")[0]["record"]["publish"] is False
+                partner.close()
+                print("Partner proposal and owner review passed")
                 owner.close()
                 print("Privileged MFA passed")
                 for size in sizes:

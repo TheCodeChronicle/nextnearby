@@ -174,3 +174,70 @@ class Portal(unittest.TestCase):
         key=b"12345678901234567890"
         self.assertEqual(code_at(key,59//30),"287082")
         self.assertEqual(code_at(key,1111111109//30),"081804")
+
+    def prepare_review(self):
+        self.store.save("campaign",dict(id="demo",package="town",scope="town",target="cary",
+            sponsor="Demo",headline="Original",description="Original copy",url="https://example.com",
+            start="2026-12-16",duration_days=31,state="draft",mode="test",publish=False),0)
+        assign(self.store,"partner","owner",0,"explorer","",True,"demo",date.today())
+        self.login("partner")
+        self.partner_session=self.cookie
+        return dict(action="propose",token=self.token,request_id="partner:demo:1",revision=0,
+                    base=1,headline="New headline",description="<script>Example</script>")
+
+    def test_review_and_restore(self):
+        draft=self.prepare_review()
+        self.request(403,**dict(draft,request_id="partner:other:1"))
+        self.request(403,**dict(draft,action="decide"))
+        self.request(400,**dict(draft,headline="x"*101))
+        self.request(**dict(draft,publish="true",url="https://unrelated.example"))
+        self.request(400,**draft)
+        self.assertEqual(self.store.list("campaign")[0]["version"],1)
+        self.login("admin")
+        self.request(403,action="decide",token=self.token)
+        body=self.login("owner")
+        self.assertIn("Partner requests (1)",body)
+        self.assertNotIn("<script>Example</script>",body)
+        decision=dict(action="decide",token=self.token,request_id=draft["request_id"],
+                      revision=1,decision="approved",note="Good")
+        self.request(400,**dict(decision,note="x"*251))
+        self.assertEqual(len(self.store.history("campaign","demo")),1)
+        self.request(**decision)
+        self.request(400,**decision)
+        record=self.store.list("campaign")[0]["record"]
+        self.assertEqual(record["headline"],draft["headline"])
+        self.assertEqual(record["url"],"https://example.com")
+        self.assertFalse(record["publish"])
+        backup(self.store.path,self.root/"archive")
+        restore(self.root/"archive",self.root/"restored")
+        restored=Store(self.root/"restored")
+        history=restored.history("proposal",draft["request_id"])
+        self.assertEqual([e["actor"] for e in history],["partner","owner"])
+
+    def test_return_resubmit_and_stale_campaign(self):
+        draft=self.prepare_review()
+        self.request(**draft)
+        self.cookie=""
+        self.login("owner")
+        owner=self.cookie
+        decision=dict(action="decide",token=self.token,request_id=draft["request_id"],
+                      revision=1,decision="returned",note="Please revise")
+        self.request(**decision)
+        self.cookie=self.partner_session
+        self.assertIn("Please revise",self.request())
+        self.request(**dict(draft,revision=2))
+        self.cookie=owner
+        record=self.store.list("campaign")[0]["record"]
+        record.pop("duration_days",None)
+        self.store.save("campaign",dict(record,headline="Owner revision"),1)
+        self.request(400,**dict(decision,decision="approved",revision=3))
+        self.assertEqual(self.store.list("campaign")[0]["record"]["headline"],"Owner revision")
+
+    def test_review_assignment_revocation(self):
+        draft=self.prepare_review()
+        self.request(**draft)
+        assign(self.store,"partner","owner",1,"explorer","",True,"",date.today())
+        self.request(403,**dict(draft,revision=1))
+        self.login("owner")
+        self.request(400,action="decide",token=self.token,request_id=draft["request_id"],
+                     revision=1,decision="approved",note="")
