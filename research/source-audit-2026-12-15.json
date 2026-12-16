@@ -5910,6 +5910,277 @@
       ],
       "notes": "Located in public web search; recurring pages and individual examples distinguished during integration. Check dates, access and reuse terms; no automated ingestion tested.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC electronic Vendor Portal",
+      "url": "https://evp.nc.gov/solicitations/",
+      "kind": "public_procurement",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Official solicitations; mostly public infrastructure, not private openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh current contracting opportunities",
+      "url": "https://raleighnc.gov/doing-business/services/procurement/current-bidding-and-contracting-opportunities",
+      "kind": "public_procurement",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Routes to state eVP; overlapping feed.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh project pipeline",
+      "url": "https://raleighnc.gov/doing-business/services/business-engagement-and-opportunities-program/project-pipeline",
+      "kind": "public_procurement",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Public construction pipeline.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Apex purchasing",
+      "url": "https://www.apexnc.org/158/Purchasing",
+      "kind": "public_procurement",
+      "scope": [
+        "apex"
+      ],
+      "notes": "Official bid routing.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Sanford bid postings",
+      "url": "https://www.sanfordnc.net/Bids.aspx",
+      "kind": "public_procurement",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Candidate official portal; verify active listings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC eProcurement participating entities",
+      "url": "https://eprocurement.nc.gov/entities-using-nc-eprocurement",
+      "kind": "routing",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Identifies participating public agencies.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Triangle Business Journal Crane Watch",
+      "url": "https://www.bizjournals.com/triangle/feature/crane-watch",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Commercial developments; may require subscription.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Hey Durham development tracker",
+      "url": "https://heydurham.com/projects/leesville-storage-two-initial",
+      "kind": "secondary_index",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Example project; corroborate with city records.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "OpenNorthCarolina Durham development tracker",
+      "url": "https://durham.opennorthcarolina.org/development/leesville-storage-two",
+      "kind": "secondary_index",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Example planning case; corroborate with original decisions.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "SpanVor Raleigh supply pipeline",
+      "url": "https://spanvor.com/supply-demand/raleigh/supply",
+      "kind": "secondary_index",
+      "scope": [
+        "raleigh",
+        "morrisville",
+        "fuquay-varina"
+      ],
+      "notes": "Unnamed projects require original permit verification.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Pet Age",
+      "url": "https://www.petage.com/",
+      "kind": "trade_news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Veterinary facility opening reports; check actual dates.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "TradeMark Patterson Place",
+      "url": "https://www.trademarkproperties.com/properties/patterson-place%2C-durham",
+      "kind": "developer",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Leasing directory; vacancy not evidence of upcoming opening.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Regency SouthPoint Crossing",
+      "url": "https://www.regencycenters.com/property/detail/158/SouthPoint-Crossing",
+      "kind": "developer",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Tenant and leasing verification.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15",
