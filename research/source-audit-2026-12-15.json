@@ -1,0 +1,860 @@
+{
+  "date": "2026-12-15",
+  "jurisdictions": {
+    "wake": [
+      "apex",
+      "cary",
+      "fuquay-varina",
+      "garner",
+      "holly-springs",
+      "knightdale",
+      "morrisville",
+      "raleigh",
+      "rolesville",
+      "wake-forest",
+      "wendell",
+      "zebulon"
+    ],
+    "durham": [
+      "durham",
+      "durham-county"
+    ],
+    "johnston": [
+      "archer-lodge",
+      "benson",
+      "clayton",
+      "four-oaks",
+      "kenly",
+      "selma",
+      "smithfield"
+    ],
+    "orange": [
+      "carrboro",
+      "chapel-hill",
+      "hillsborough"
+    ],
+    "chatham": [
+      "pittsboro"
+    ],
+    "harnett": [
+      "angier",
+      "coats",
+      "dunn",
+      "lillington"
+    ],
+    "lee": [
+      "sanford",
+      "broadway",
+      "lee-county"
+    ]
+  },
+  "disclaimer": "Candidate source registry. Existing adapters may overlap. No new automated integration implied. Verify public access, licensing and coverage before ingestion; secondary sources require confirmation.",
+  "sources": [
+    {
+      "county": "wake",
+      "name": "Wake County Open Data",
+      "url": "https://data-wake.opendata.arcgis.com/",
+      "kind": "gis",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "County-issued permits do not cover every municipal issuer",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Cary permit applications",
+      "url": "https://townofcary.opendatasoft.com/explore/dataset/permit-applications/table/",
+      "kind": "open_data",
+      "scope": [
+        "cary"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Morrisville permit dashboard",
+      "url": "https://data.morrisvillenc.gov/pages/permit_app/",
+      "kind": "open_data",
+      "scope": [
+        "morrisville"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh development approvals",
+      "url": "https://raleighnc.gov/planning/services/development-approvals",
+      "kind": "official_directory",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Knightdale project list",
+      "url": "https://www.knightdalenc.gov/development-services/development-activity/project-list",
+      "kind": "official_directory",
+      "scope": [
+        "knightdale"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Fuquay economic development",
+      "url": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "kind": "official_directory",
+      "scope": [
+        "fuquay-varina"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest new businesses",
+      "url": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+      "kind": "official_directory",
+      "scope": [
+        "wake-forest"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Rolesville downtown",
+      "url": "https://www.rolesvillenc.gov/downtown",
+      "kind": "official_directory",
+      "scope": [
+        "rolesville"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest development partnership",
+      "url": "https://www.discoverwakeforest.org/development-activity",
+      "kind": "official_directory",
+      "scope": [
+        "wake-forest"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Land Development Office",
+      "url": "https://ldo4.durhamnc.gov/durhamweb/",
+      "kind": "permit_portal",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Durham GIS",
+      "url": "https://www.durhamnc.gov/1455/Interactive-Maps",
+      "kind": "gis",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Building permit search",
+      "url": "https://www.johnstonnc.gov/insp/content.cfm?pageid=91",
+      "kind": "permit_portal",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Check issuer routing; Four Oaks issues its own",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Permit jurisdiction guide",
+      "url": "https://www.johnstonnc.gov/insp/content.cfm?pageid=164",
+      "kind": "routing",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Food establishment plan review",
+      "url": "https://www.johnstonnc.gov/envhealth/content.cfm?pd=reststand",
+      "kind": "official_directory",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Public record availability not established",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Orange permit portal",
+      "url": "https://www.orangecountync.gov/2396/Permitting-Information-Portal-PIP",
+      "kind": "permit_portal",
+      "scope": [
+        "carrboro",
+        "chapel-hill",
+        "hillsborough"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Carrboro private projects",
+      "url": "https://www.carrboronc.gov/830/Private-Development-Projects",
+      "kind": "official_directory",
+      "scope": [
+        "carrboro"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Chapel Hill active development",
+      "url": "https://www.chapelhillnc.gov/Business-and-Development/Active-Development",
+      "kind": "official_directory",
+      "scope": [
+        "chapel-hill"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Hillsborough development projects",
+      "url": "https://www.hillsboroughnc.gov/community/development-projects",
+      "kind": "official_directory",
+      "scope": [
+        "hillsborough"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Pittsboro development map",
+      "url": "https://pittsboronc.gov/551/Interactive-Development-Map",
+      "kind": "gis",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham planning",
+      "url": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning",
+      "kind": "official_directory",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham OpenGov",
+      "url": "https://chathamcountync.portal.opengov.com/",
+      "kind": "permit_portal",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett eTRAKiT",
+      "url": "https://permits.harnett.org/eTRAKiT/",
+      "kind": "permit_portal",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "Angier Dunn Lillington have municipal permitting; check routing",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett planning",
+      "url": "https://harnett.org/planning/",
+      "kind": "official_directory",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Technical review submissions 2026",
+      "url": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "kind": "official_directory",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Monthly permit reports",
+      "url": "https://www.sanfordnc.net/241/Monthly-Permit-Reports",
+      "kind": "official_directory",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Joint development map",
+      "url": "https://sanfordnc.net/869/Development-Tracking-Interactive-Map",
+      "kind": "gis",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Online permits",
+      "url": "https://sanfordnc.net/247/Online-Permits-Plan-Reviews-Inspections",
+      "kind": "permit_portal",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC Commerce",
+      "url": "https://www.commerce.nc.gov/news/press-releases",
+      "kind": "official_news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Triangle Food Blog",
+      "url": "https://trianglefoodblog.com/restaurants/",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Triangle Business Journal",
+      "url": "https://www.bizjournals.com/triangle/news/commercial-real-estate/retail-development",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "P&Z Radar",
+      "url": "https://raleigh.pnzradar.com/permits",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "MPV Properties",
+      "url": "https://mpvre.com/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Proffitt Dixon",
+      "url": "https://www.proffittdixon.com/news",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Kane Realty",
+      "url": "https://kanerealtycorp.com/our-expertise/retail-leasing/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Target future stores",
+      "url": "https://corporate.target.com/about/locations/about-our-stores/south-atlantic-region",
+      "kind": "corporate",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Wegmans future stores",
+      "url": "https://www.wegmans.com/about-us/future-store-locations",
+      "kind": "corporate",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC food plan review",
+      "url": "https://ehs.dph.ncdhhs.gov/faf/food/planreview/index.htm",
+      "kind": "official_directory",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Scope is discovery, not guaranteed coverage",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Eastern Wake Local",
+      "url": "https://www.easternwakelocal.com/projects",
+      "kind": "secondary_index",
+      "scope": [
+        "rolesville",
+        "wendell",
+        "zebulon",
+        "knightdale"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest Journal",
+      "url": "https://wakeforestjournal.com/new-businesses/",
+      "kind": "news",
+      "scope": [
+        "wake-forest"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "JoCo Report",
+      "url": "https://jocoreport.com/",
+      "kind": "news",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "",
+      "status": "identified_not_integrated"
+    }
+  ]
+}
