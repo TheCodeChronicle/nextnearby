@@ -1,10 +1,10 @@
 {
   "slug": "chapel-hill",
   "name": "Chapel Hill",
-  "business": 44,
+  "business": 41,
   "building": 15,
   "meetings": 0,
   "agenda_items": 19,
   "commercial_leads": 0,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }

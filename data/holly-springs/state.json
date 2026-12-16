@@ -480,14 +480,6 @@
   "baseline": false,
   "meetings": [
     {
-      "board": "Town Council",
-      "canceled": false,
-      "date": "2026-12-15",
-      "time": "19:00",
-      "title": "Town Council Business Meeting",
-      "url": "https://hollyspringsnc.portal.civicclerk.com/event/649/files"
-    },
-    {
       "board": "Planning Board",
       "canceled": false,
       "date": "2026-12-16",
@@ -615,5 +607,6 @@
       "title": "Land Use Advisory Committee",
       "url": "https://hollyspringsnc.portal.civicclerk.com/event/848/files"
     }
-  ]
+  ],
+  "project_coverage": "available"
 }

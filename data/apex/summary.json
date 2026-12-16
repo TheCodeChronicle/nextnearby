@@ -1,10 +1,10 @@
 {
   "slug": "apex",
   "name": "Apex",
-  "business": 101,
+  "business": 98,
   "building": 42,
-  "meetings": 3,
+  "meetings": 5,
   "agenda_items": 0,
   "commercial_leads": 0,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }

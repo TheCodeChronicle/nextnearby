@@ -1,10 +1,10 @@
 {
   "slug": "wake-forest",
   "name": "Wake Forest",
-  "business": 45,
+  "business": 37,
   "building": 14,
-  "meetings": 1,
+  "meetings": 0,
   "agenda_items": 7,
   "commercial_leads": 0,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }

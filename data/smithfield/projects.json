@@ -1,20 +1,20 @@
 {
   "downtown community flex building": {
-    "name": "Downtown community flex building",
-    "status": "proposed",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Proposed three-story commercial building on Market Street between Sixth and Seventh streets; council approved some economic incentives, not necessarily the site plan.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://smithfieldweeklysun.com/archives2026/11-19-26.html",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Downtown community flex building",
+    "status": "proposed",
+    "type": "Non-Residential"
   }
 }

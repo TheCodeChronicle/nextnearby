@@ -1,6 +1,690 @@
 {
-  "baseline": true,
-  "agendas": {},
+  "agendas": {
+    "112": {
+      "baseline": true,
+      "board": "Planning Board",
+      "first_seen": "2026-12-16",
+      "id": "112",
+      "items": [],
+      "meeting_date": "2026-01-13",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_01132026-112",
+      "web_checked": true
+    },
+    "113": {
+      "baseline": true,
+      "board": "Planning Board",
+      "first_seen": "2026-12-16",
+      "id": "113",
+      "items": [],
+      "meeting_date": "2026-02-10",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_02102026-113",
+      "web_checked": true
+    },
+    "126": {
+      "baseline": true,
+      "board": "Board of Adjustment",
+      "first_seen": "2026-12-16",
+      "id": "126",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Portable carports and the like shall be permitted as an accessory structure in any nonresi",
+          "context": "Portable carports and the like shall be permitted as an accessory structure in any nonresidential zoning district in the rear yard only. Board Decision: If Board approves Special Use Permit: Applicant will be allowed to proceed with a land use permit to place an accessory structure on the property I",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "1192 Rawls Church Rd",
+          "case": "SUP Special Use Permit Application Applicant: Jordan Franco Garcia Location of Property: 1192",
+          "context": "Special Use Permit Application Applicant: Jordan Franco Garcia Location of Property: 1192 Rawls Church Rd Angier, NC Special Use Request: Install an 8 ft fence in residential zone area Mayor Jusnes opened the Public Hearing. Planning Director Jeff Jones presented the special use permit request to th",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N Broad Street",
+          "case": "SUP Special Use Permit Application Applicant: Lis Boyles Location of Property: 16 N Broad Stre",
+          "context": "Special Use Permit Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier NC Special Use Request: Accessory Building in Central Business District",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP That the special use shall, in all other respects, conform to the applicable regulations o",
+          "context": "That the special use shall, in all other respects, conform to the applicable regulations of the district in which it is located, except as such regulations may, in each instance, be modified by the board of adjustment. Board Action: The Board of Adjustment voted to approve the Special Use Permit bas",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR That The Special Use Shall, In All Other Respects, Conform To The Applicable Regulations O",
+          "context": "That The Special Use Shall, In All Other Respects, Conform To The Applicable Regulations Of The District In Which It Is Located, Except as such regulations may, in each instance, be modified by the board of adjustment. Variance Approval Criteria: Such variances may be granted in such individual case",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The hardship did not result from actions taken by the applicant or the property owner. The",
+          "context": "The hardship did not result from actions taken by the applicant or the property owner. The act of purchasing property with knowledge that circumstances exist that may justify the granting of a variance shall not be regarded as a self-created hardship",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The hardship results from conditions that are peculiar to the property, such as location",
+          "context": "The hardship results from conditions that are peculiar to the property, such as location, size, or topography. Hardships resulting from personal circumstances, as well as hardships resulting from conditions that are common to the neighborhood or the general public, may not be the basis for granting ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The requested variance is consistent with the spirit and purpose, and intent of the ordina",
+          "context": "The requested variance is consistent with the spirit and purpose, and intent of the ordinance, such that public safety is secured, and substantial justice is achieved. Board Action: The Board of Adjustment voted to approve the variance request submitted by DRB Group of North Carolina LLC based on va",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The requested variance is consistent with the spirit, purpose, and intent of the ordinance",
+          "context": "The requested variance is consistent with the spirit, purpose, and intent of the ordinance, such that public safety is secured, and substantial justice is achieved",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR Variance Application Applicant: Kerry Buckner of DRB Group, North Carolina LLC Location of",
+          "context": "Variance Application Applicant: Kerry Buckner of DRB Group, North Carolina LLC Location of Property: 327 Creekhaven, Angier NC Variance Request: Reduce the front setback by 2.7 ft Mayor Jusnes opened the public hearing. Planning Director Jeff Jones presented the variance request to the Board of Adju",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N Broad Street",
+          "case": "VAR Variance Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier",
+          "context": "Variance Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier NC Variance Request: Materials used for an Accessory Building",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-28",
+      "ti": true,
+      "title": "Board of Adjustment Meeting April 28, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_04282026-126",
+      "web_checked": true
+    },
+    "127": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "127",
+      "items": [],
+      "meeting_date": "2026-04-28",
+      "ti": true,
+      "title": "Board of Commissioners Special Called Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_04282026-127",
+      "web_checked": true
+    },
+    "130": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "130",
+      "items": [],
+      "meeting_date": "2026-05-05",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_05052026-130",
+      "web_checked": true
+    },
+    "132": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "132",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Nik Dominguez Approval of Agenda Board Action: The Town Board voted to approve the agenda",
+          "context": "Nik Dominguez Approval of Agenda Board Action: The Town Board voted to approve the agenda as written. Motion: Mayor Pro Tem Sheveil Harmon Vote: 4-0, unanimous. Board Action: The Town Board voted to amend the Consent Agenda by removing the Rules of Decorum item and placing it under Old Business. Mot",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-07",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda April 7, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_04072026-132",
+      "web_checked": true
+    },
+    "133": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "133",
+      "items": [],
+      "meeting_date": "2026-05-11",
+      "ti": true,
+      "title": "Board of Commissioners Budget Workshop Meeting",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_05112026-133",
+      "web_checked": true
+    },
+    "141": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "141",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP We had our monthly meeting with WithersRavenel. The final site plan was submitted on May 1",
+          "context": "We had our monthly meeting with WithersRavenel. The final site plan was submitted on May 15th along with the remaining permits needed to be ready for the bidding process. Hopefully phase one of the park will be completed by the end of 2027",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-06-02",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_06022026-141",
+      "web_checked": true
+    },
+    "142": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "142",
+      "items": [],
+      "meeting_date": "2026-06-09",
+      "ti": true,
+      "title": "BOC Special Called Meeting June 9, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_06092026-142",
+      "web_checked": true
+    },
+    "144": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "144",
+      "items": [],
+      "meeting_date": "2026-06-16",
+      "ti": true,
+      "title": "Board of Commissioners Workshop Meeting June 16, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_06162026-144",
+      "web_checked": true
+    },
+    "145": {
+      "baseline": true,
+      "board": "Board of Adjustment",
+      "first_seen": "2026-12-16",
+      "id": "145",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Fences with a height above six feet may be approved on residential properties with the app",
+          "context": "Fences with a height above six feet may be approved on residential properties with the approval of a special use permit issued by the board of adjustment. Case Summary: Applicant would like to install a higher fence along the property line and the future Highway 55 Bypass Board Decision: If Board ap",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Portable carports and the like shall be permitted as an accessory structure in any nonresi",
+          "context": "Portable carports and the like shall be permitted as an accessory structure in any nonresidential zoning district in the rear yard only. Board Decision: If Board approves Special Use Permit: Applicant will be allowed to proceed with a land use permit to place an accessory structure on the property I",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N. Broad Street",
+          "case": "SUP Special Use Permit Application - 16 N. Broad Street Applicant: Lis Boyles Request: Special",
+          "context": "Special Use Permit Application - 16 N. Broad Street Applicant: Lis Boyles Request: Special Use Permit for an accessory building located within the Central Business District (CBD)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N Broad Street",
+          "case": "SUP Special Use Permit Application Applicant: Lis Boyles Location of Property: 16 N Broad Stre",
+          "context": "Special Use Permit Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier NC Special Use Request: Accessory Building in Central Business District",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "1192 Rawls Church Rd",
+          "case": "SUP Special Use Permit Application Applicant: Walker Lozaw Location of Property: 1192 Rawls Ch",
+          "context": "Special Use Permit Application Applicant: Walker Lozaw Location of Property: 1192 Rawls Church Rd, Angier NC Special Use Request: To construct an 8-foot-high fence along the rear of lots 144-161",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR That The Special Use Shall, In All Other Respects, Conform To The Applicable Regulations O",
+          "context": "That The Special Use Shall, In All Other Respects, Conform To The Applicable Regulations Of The District In Which It Is Located, Except as such regulations may, in each instance, be modified by the board of adjustment. Variance Approval Criteria: Such variances may be granted in such individual case",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The hardship did not result from actions taken by the applicant or the property owner. The",
+          "context": "The hardship did not result from actions taken by the applicant or the property owner. The act of purchasing property with knowledge that circumstances exist that may justify the granting of a variance shall not be regarded as a self-created hardship",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The hardship results from conditions that are peculiar to the property, such as location",
+          "context": "The hardship results from conditions that are peculiar to the property, such as location, size, or topography. Hardships resulting from personal circumstances, as well as hardships resulting from conditions that are common to the neighborhood or the general public, may not be the basis for granting ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "VAR The requested variance is consistent with the spirit, purpose, and intent of the ordinance",
+          "context": "The requested variance is consistent with the spirit, purpose, and intent of the ordinance, such that public safety is secured, and substantial justice is achieved. Town of Angier BOARD OF ADJUSTMENT April 22, 2025 Staff Contact: Jeff Jones, AICP (919) 639-2071 jajones@angier.org A",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N. Broad Street",
+          "case": "VAR Variance Application - 16 N. Broad Street Applicant: Lis Boyles Request: Variance for mate",
+          "context": "Variance Application - 16 N. Broad Street Applicant: Lis Boyles Request: Variance for materials proposed to be used on the accessory structure at 16 N. Broad Street. PUBLIC HEARING Mayor Bob Jusnes opened the public hearing. Planning Director Jeff Jones presented both applications and informed the B",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "16 N Broad Street",
+          "case": "VAR Variance Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier",
+          "context": "Variance Application Applicant: Lis Boyles Location of Property: 16 N Broad Street, Angier NC Variance Request: Materials used for an Accessory Building",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-06-23",
+      "ti": true,
+      "title": "Board of Adjustment Meeting June 23, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_06232026-145",
+      "web_checked": true
+    },
+    "146": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "146",
+      "items": [],
+      "meeting_date": "2026-07-07",
+      "ti": true,
+      "title": "Board of Commissioners Regular Scheduled Meeting, July 7, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_07072026-146",
+      "web_checked": true
+    },
+    "147": {
+      "baseline": true,
+      "board": "Board of Adjustment",
+      "first_seen": "2026-12-16",
+      "id": "147",
+      "items": [
+        {
+          "acres": null,
+          "address": "1192 Rawls Church Rd",
+          "case": "SUP Finding D - Approved (7-0) The Special Use Permit and Variance requests were approved. Spe",
+          "context": "Finding D - Approved (7-0) The Special Use Permit and Variance requests were approved. Special Use Permit Request- 1192 Rawls Church Rd. A Public Hearing for this request was opened by Chairman, Bob Jusnes. The Board considered a Special Use Permit request for property located at 1192 Rawls Church R",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "28 N. Raleigh St",
+          "case": "SUP Finding E - Approved (7-0) Town of Angier Board of Adjustment June 23, 2026, Meeting Minut",
+          "context": "Finding E - Approved (7-0) Town of Angier Board of Adjustment June 23, 2026, Meeting Minutes 6:30 PM 28 N. Raleigh St. Angier, NC 27501 The Special Use Permit was approved. Adjournment A motion to adjourn was made by Jennifer Sloan. Vote",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "140 S Dunn Street",
+          "case": "SUP Special Use Permit Application Applicant: Charles Bryan Location of Property: 140 S Dunn S",
+          "context": "Special Use Permit Application Applicant: Charles Bryan Location of Property: 140 S Dunn Street, Angier NC Special Use Request: Covert a Residential Property to Office Space",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "28 N. Raleigh St",
+          "case": "VAR Finding E - Approved (7-0) Findings of Fact - Variance Town of Angier Board of Adjustment",
+          "context": "Finding E - Approved (7-0) Findings of Fact - Variance Town of Angier Board of Adjustment June 23, 2026, Meeting Minutes 6:30 PM 28 N. Raleigh St. Angier, NC 27501 The Board considered each required finding of fact",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-28",
+      "ti": true,
+      "title": "Board of Adjustment Meeting July 28, 20026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_07282026-147",
+      "web_checked": true
+    },
+    "149": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "149",
+      "items": [],
+      "meeting_date": "2026-08-04",
+      "ti": true,
+      "title": "Board of Commissioners Regular Scheduled Meeting, August 4, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_08042026-149",
+      "web_checked": true
+    },
+    "150": {
+      "baseline": true,
+      "board": "Planning Board",
+      "first_seen": "2026-12-16",
+      "id": "150",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ An increase in conditional zoning requests, as conditional zoning requires explicit proper",
+          "context": "An increase in conditional zoning requests, as conditional zoning requires explicit property owner consent",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Hotels, motels, and inns that include an accessory use that requires a special use permit",
+          "context": "Hotels, motels, and inns that include an accessory use that requires a special use permit in the zoning district in which the use is located shall be required to obtain such prior to approval of the primary use. 4.6.4 Office, Professional",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-11",
+      "ti": true,
+      "title": "Planning Board Agenda - August 11, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_08112026-150",
+      "web_checked": true
+    },
+    "152": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "152",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Hotels, motels, and inns that include an accessory use that requires a special use permit",
+          "context": "Hotels, motels, and inns that include an accessory use that requires a special use permit in the zoning district in which the use is located shall be required to obtain such prior to approval of the primary use. 4.6.4 Office, Professional",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-01",
+      "ti": true,
+      "title": "BOC Regular Meeting Agenda - September 1, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_09012026-152",
+      "web_checked": true
+    },
+    "154": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "154",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Amberwood Subdivision Offsite Sewer Development Agreement New Business",
+          "context": "Amberwood Subdivision Offsite Sewer Development Agreement New Business",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-06",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda- October 6, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_10062026-154",
+      "web_checked": true
+    },
+    "156": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "156",
+      "items": [],
+      "meeting_date": "2026-10-20",
+      "ti": true,
+      "title": "Board of Commissioners Workshop Meeting Agenda- October 20, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_10202026-156",
+      "web_checked": true
+    },
+    "157": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "157",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Amberwood Subdivision Offsite Sewer Development Agreement Mayor Bob Jusnes opened the publ",
+          "context": "Amberwood Subdivision Offsite Sewer Development Agreement Mayor Bob Jusnes opened the public hearing regarding the Amberwood Subdivision Offsite Sewer Development Agreement. The Board was informed that the developer was not present and wished to adjust before proceeding with the public hearing. Mayo",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Plans reviewed Myrtle Village water and sewer extensions, Town park permitting (water and",
+          "context": "Plans reviewed Myrtle Village water and sewer extensions, Town park permitting (water and sewer), Amberwood Subdivision permitting (water and sewer),",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-02",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda- November 2, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157",
+      "web_checked": true
+    },
+    "159": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "159",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Annexation Petition a.) Direct the Town Clerk to investigate the sufficiency of",
+          "context": "Voluntary Annexation Petition a.) Direct the Town Clerk to investigate the sufficiency of the petition submitted by R & R Dev",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Amberwood Subdivision Offsite Sewer Development Agreement New Business",
+          "context": "Amberwood Subdivision Offsite Sewer Development Agreement New Business",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Plans reviewed Myrtle Village water and sewer extensions, Town park permitting (water and",
+          "context": "Plans reviewed Myrtle Village water and sewer extensions, Town park permitting (water and sewer), Amberwood Subdivision permitting (water and sewer),",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-01",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting- December 1, 2026",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159",
+      "web_checked": true
+    },
+    "77": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "77",
+      "items": [],
+      "meeting_date": "2026-01-16",
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_01162026-77",
+      "web_checked": true
+    },
+    "81": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "81",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Consider adoption of conditional zoning and architectural standards",
+          "context": "Consider adoption of conditional zoning and architectural standards",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Evaluate the Planned Development section of the Ordinance. Planned Development is a use th",
+          "context": "Evaluate the Planned Development section of the Ordinance. Planned Development is a use that is allowed by Special Use Permit in all but one zoning district. Having planned development as a use and not a separate zoning district circumvents the legislative process with zone map amendments, and inste",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Update the Town\u2019s Comprehensive Master Plan. The plan met the needs of the Town in 2017; h",
+          "context": "Update the Town\u2019s Comprehensive Master Plan. The plan met the needs of the Town in 2017; however in the last 7 years, the vision of the Town has changed. Updating the plan will establish how the Town of Angier will grow by acting as a guide for future developments. Until the Town has an updated Comp",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB An official of an agency of the State or Federal Government, or any political subdivision",
+          "context": "An official of an agency of the State or Federal Government, or any political subdivision of the State, may inspect any portion of a personnel file when such inspection is deemed by the Town Manager to be necessary and essential to the pursuit of a proper function of the inspecting agency, but no in",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Such employee gives clear written notice she/he has no intention of returning to work. Sec",
+          "context": "Such employee gives clear written notice she/he has no intention of returning to work. Section 25. Civil Leave A full-time Town employee called for jury duty or as a court witness for the federal or state governments, or a subdivision thereof, shall receive leave with pay for such duty during the re",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The first day of re-employment in any position in any local government in North Carolina.",
+          "context": "The first day of re-employment in any position in any local government in North Carolina. Notwithstanding the provisions of subdivision (c) of this section, any North Carolina local government employer may employ retired officers in a public safety position in a capacity not requiring participation ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Evaluate Multifamily Regulations in the Ordinance. Currently, in R-6, R-10 and R-15, 19 To",
+          "context": "Evaluate Multifamily Regulations in the Ordinance. Currently, in R-6, R-10 and R-15, 19 Townhomes can be approved administratively. This type of dense project may not lend itself to established neighborhoods. 20 or more Multifamily units does require a Special Use Permit (SUP), but the requirements ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-01-30",
+      "ti": true,
+      "title": "Board of Commissioners Workshop Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_01302026-81",
+      "web_checked": true
+    },
+    "82": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "82",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX This is a survey of an existing parcel(s) of land. This is an Annexation Plat",
+          "context": "This is a survey of an existing parcel(s) of land. This is an Annexation Plat",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Annexation Petition Submitted by David and Faye Lipscomb",
+          "context": "Voluntary Annexation Petition Submitted by David and Faye Lipscomb",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-02-03",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_02032026-82",
+      "web_checked": true
+    },
+    "85": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "85",
+      "items": [],
+      "meeting_date": "2026-02-23",
+      "ti": true,
+      "title": "Board of Commissioners Workshop Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_02232026-85",
+      "web_checked": true
+    },
+    "86": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "86",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Consideration and approval of voluntary annexation petition submitted by David & Faye Lips",
+          "context": "Consideration and approval of voluntary annexation petition submitted by David & Faye Lipscomb for property located at Harnett PIN: 0684-43-3841, 0684-34-8451, and 0684-54-1350. Presentations",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Annexation Petition Submitted by David and Faye Lipscomb",
+          "context": "Voluntary Annexation Petition Submitted by David and Faye Lipscomb",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Annexation application submitted by David and Faye Lipscomb (Jeff)",
+          "context": "Voluntary Annexation application submitted by David and Faye Lipscomb (Jeff)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-03-03",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_03032026-86",
+      "web_checked": true
+    },
+    "89": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "89",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX This is a survey of an existing parcel(s) of land. This is an Annexation Plat",
+          "context": "This is a survey of an existing parcel(s) of land. This is an Annexation Plat",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Annexation Petition",
+          "context": "Voluntary Annexation Petition",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-01-06",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Agenda",
+      "url": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_01062026-89",
+      "web_checked": true
+    }
+  },
+  "baseline": false,
   "meetings": [],
   "project_coverage": "not_connected"
 }

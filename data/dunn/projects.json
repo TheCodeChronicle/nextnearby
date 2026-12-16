@@ -1,20 +1,20 @@
 {
   "east end at harnett crossing": {
-    "name": "East End at Harnett Crossing",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Proposed eight retail spaces; tenants unconfirmed",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "East End at Harnett Crossing",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

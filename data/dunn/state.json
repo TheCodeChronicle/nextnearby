@@ -1,6 +1,6 @@
 {
-  "baseline": true,
   "agendas": {},
+  "baseline": false,
   "meetings": [],
   "project_coverage": "not_connected"
 }

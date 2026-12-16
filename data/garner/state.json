@@ -905,15 +905,6 @@
   "baseline": false,
   "meetings": [
     {
-      "board": "Town Council",
-      "canceled": false,
-      "category": "Town Council Regular Meeting",
-      "date": "2026-12-15",
-      "time": "18:00",
-      "title": "Town Council Regular Meeting",
-      "url": "https://pub-townofgarner.escribemeetings.com/Meeting.aspx?Id=4af6dfb4-c963-4643-985f-a2db81ed8993&lang=English"
-    },
-    {
       "board": "Planning Commission",
       "canceled": false,
       "category": "Planning Commission",
@@ -1057,5 +1048,6 @@
       "title": "Planning Commission",
       "url": "https://pub-townofgarner.escribemeetings.com/Meeting.aspx?Id=4ba2730f-ea94-46ca-a5df-ebcb2833d636&lang=English"
     }
-  ]
+  ],
+  "project_coverage": "available"
 }

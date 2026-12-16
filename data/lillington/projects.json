@@ -1,20 +1,20 @@
 {
-  "publix – lillington village": {
-    "name": "Publix – Lillington Village",
-    "status": "Status unknown",
+  "publix \u2013 lillington village": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "2028 target; shopping center planned",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://rebusinessonline.com/branch-properties-acquires-site-in-lillington-north-carolina-for-publix-anchored-shopping-center/",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Publix \u2013 Lillington Village",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

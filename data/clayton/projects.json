@@ -5188,23 +5188,5 @@
     "status": "Approved",
     "status_changed": null,
     "type": "Mixed use"
-  },
-  "target – west edge": {
-    "name": "Target – West Edge",
-    "status": "Status unknown",
-    "description": "Target purchased land at West Edge; store opening date not announced.",
-    "link": "https://www.newsobserver.com/news/business/article316160063.html",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
   }
 }

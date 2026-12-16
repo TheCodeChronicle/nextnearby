@@ -1,10 +1,10 @@
 {
   "slug": "garner",
   "name": "Garner",
-  "business": 67,
+  "business": 66,
   "building": 17,
-  "meetings": 5,
+  "meetings": 4,
   "agenda_items": 54,
   "commercial_leads": 2,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }

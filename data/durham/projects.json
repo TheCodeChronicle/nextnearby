@@ -187,7 +187,7 @@
       "construction_start": null,
       "proposed": "2026-07-30"
     },
-    "description": "A request for an mSUP for an alternate street design to provide a two-lane private right-of-way with on-street parking. UDO § 16.4.3E.2.h provides that alternate street designs in design districts may be approved by the Board of Adjustment with a Minor Special Use Permit. Minor Special Use Permit; planner Leigha Larkins.",
+    "description": "A request for an mSUP for an alternate street design to provide a two-lane private right-of-way with on-street parking. UDO \u00a7 16.4.3E.2.h provides that alternate street designs in design districts may be approved by the Board of Adjustment with a Minor Special Use Permit. Minor Special Use Permit; planner Leigha Larkins.",
     "first_seen": "2026-12-05",
     "group": "other",
     "hearing_date": null,
@@ -1589,6 +1589,36 @@
     "status_changed": null,
     "type": "Annexation"
   },
+  "case:BDG2600017": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-14"
+    },
+    "description": "90 single family lots Consolidated Annexation; planner Aaron Cain.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "hearing_date": null,
+    "id": 22907,
+    "key": "case:BDG2600017",
+    "kind": "Annexation",
+    "lat": 36.090311779578904,
+    "link": null,
+    "link_label": "Town project page",
+    "lon": -78.93963334159214,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Guess Road",
+    "non_res_sq_ft": null,
+    "number": "BDG2600017",
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Annexation"
+  },
   "case:D2400290": {
     "baseline": true,
     "dates": {
@@ -2909,36 +2939,6 @@
     "status_changed": null,
     "type": "Site plan"
   },
-  "case:D2500181": {
-    "baseline": true,
-    "dates": {
-      "approved": "2025-12-15",
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2025-07-29"
-    },
-    "description": "Proposed playground within existing public park. Level 4 - Administrative Site Plan; planner PEYTON BLANCHARD.",
-    "first_seen": "2026-12-05",
-    "group": "other",
-    "hearing_date": null,
-    "id": 21527,
-    "key": "case:D2500181",
-    "kind": "Site plan",
-    "lat": 36.02340477295393,
-    "link": null,
-    "link_label": "Town project page",
-    "lon": -78.97252260885658,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "American Village Playground",
-    "non_res_sq_ft": null,
-    "number": "D2500181",
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
-    "type": "Site plan"
-  },
   "case:D2500182": {
     "baseline": true,
     "dates": {
@@ -2964,36 +2964,6 @@
     "name": "River Forest and Old Farm Road Park",
     "non_res_sq_ft": null,
     "number": "D2500182",
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
-    "type": "Site plan"
-  },
-  "case:D2500186": {
-    "baseline": true,
-    "dates": {
-      "approved": "2025-12-15",
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2025-07-30"
-    },
-    "description": "Verizon to add antennas, lines, equipment cabinet/pad and new electrical service to existing tower with no changes to tower height or ground space. Level 2 - Administrative Site Plan; planner PEYTON BLANCHARD.",
-    "first_seen": "2026-12-05",
-    "group": "other",
-    "hearing_date": null,
-    "id": 21531,
-    "key": "case:D2500186",
-    "kind": "Site plan",
-    "lat": 36.04787668267372,
-    "link": null,
-    "link_label": "Town project page",
-    "lon": -78.91839845117441,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "Guess Kirkwood-2108 Elk River-WCF",
-    "non_res_sq_ft": null,
-    "number": "D2500186",
     "previous_status": null,
     "status": "Approved",
     "status_changed": null,
@@ -11647,7 +11617,7 @@
       "construction_start": null,
       "proposed": "2026-08-11"
     },
-    "description": "Habitat for Humanity of Durham (“HFHD”), as applicant, requests a text modification to the approvedNichols Village development plan to replace the existing commitment to donate a completed townhouseunit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by the Developer,Greenwood Homes, to HFHD. Zoning Map Change; planner Aaron Cain.",
+    "description": "Habitat for Humanity of Durham (\u201cHFHD\u201d), as applicant, requests a text modification to the approvedNichols Village development plan to replace the existing commitment to donate a completed townhouseunit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by the Developer,Greenwood Homes, to HFHD. Zoning Map Change; planner Aaron Cain.",
     "first_seen": "2026-12-05",
     "group": "other",
     "hearing_date": null,
@@ -11677,7 +11647,7 @@
       "construction_start": null,
       "proposed": "2026-08-11"
     },
-    "description": "Habitat for Humanity of Durham (“HFHD”), as applicant, requests a text modification to the approvedMassey Chapel Townhouses development plan to replace the existing commitment to donate a completedtownhouse unit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by theDeveloper, Greenwood Homes, to HFHD. No other changes to the development plan are proposed. Thejurisdiction, development tier, place type, zoning district, overlay, unit count, and site design areunchanged Zoning Map Change; planner Aaron Cain.",
+    "description": "Habitat for Humanity of Durham (\u201cHFHD\u201d), as applicant, requests a text modification to the approvedMassey Chapel Townhouses development plan to replace the existing commitment to donate a completedtownhouse unit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by theDeveloper, Greenwood Homes, to HFHD. No other changes to the development plan are proposed. Thejurisdiction, development tier, place type, zoning district, overlay, unit count, and site design areunchanged Zoning Map Change; planner Aaron Cain.",
     "first_seen": "2026-12-05",
     "group": "other",
     "hearing_date": null,
@@ -11707,7 +11677,7 @@
       "construction_start": null,
       "proposed": "2026-08-11"
     },
-    "description": "Habitat for Humanity of Durham (“HFHD”), as applicant, requests a text modification to the approvedTownes at Sherron development plan to replace the existing commitment to donate a completedtownhouse unit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by theDeveloper, Greenwood Homes, to HFHD. No other changes to the development plan are proposed. Thejurisdiction, development tier, place type, zoning district, overlay, unit count, and site design areunchanged. Zoning Map Change; planner Aaron Cain.",
+    "description": "Habitat for Humanity of Durham (\u201cHFHD\u201d), as applicant, requests a text modification to the approvedTownes at Sherron development plan to replace the existing commitment to donate a completedtownhouse unit(s) to Habitat for Humanity with a payment in lieu of unit donation, payable by theDeveloper, Greenwood Homes, to HFHD. No other changes to the development plan are proposed. Thejurisdiction, development tier, place type, zoning district, overlay, unit count, and site design areunchanged. Zoning Map Change; planner Aaron Cain.",
     "first_seen": "2026-12-05",
     "group": "other",
     "hearing_date": null,
@@ -12269,130 +12239,34 @@
     "status_changed": null,
     "type": "Rezoning"
   },
-  "publix – southwest durham": {
-    "name": "Publix – southwest Durham",
-    "status": "Status unknown",
-    "description": "Former movie theater redevelopment; opening date unknown.",
-    "link": "https://www.axios.com/local/raleigh/2026/11/19/publix-southwest-durham-amc-theater-mlk-parkway",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
+  "case:Z2600044A": {
+    "baseline": false,
     "dates": {
-      "proposed": null,
       "approved": null,
+      "completed": null,
       "construction_start": null,
-      "completed": null
+      "proposed": "2026-12-14"
     },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "miniso": {
-    "name": "MINISO",
-    "status": "Status unknown",
-    "description": "Retail store planned on N Pointe Drive; opening date unknown.",
-    "link": "https://www.golocalraleigh.com/posts/business-watch-yardi-signs-for-two-floors-at-north-hills-miniso-plans-a-durham-store-and-hightide-buys-a-downtown-warehouse",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "target – ellerbe square": {
-    "name": "Target – Ellerbe Square",
-    "status": "Status unknown",
-    "description": "Announced anchor at former Northgate Mall; opening unknown.",
-    "link": "https://www.newsobserver.com/news/business/article315240739.html",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "restaurant cornelia": {
-    "name": "Restaurant Cornelia",
-    "status": "Status unknown",
-    "description": "Washington Street; spring 2027 target.",
-    "link": "https://www.axios.com/local/raleigh/2026/09/01/durham-cornelia-vintner-baker-washington-street",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "compa pizza & pasta": {
-    "name": "Compa Pizza & Pasta",
-    "status": "Status unknown",
-    "description": "Latta Park; December 2026 target, opening not verified.",
-    "link": "https://www.croslandsoutheast.com/post/two-durham-restaurant-favorites-head-north-as-latta-park-development-takes-shape",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "bull city burger outpost": {
-    "name": "Bull City Burger Outpost",
-    "status": "Status unknown",
-    "description": "Latta Park; early 2027 target.",
-    "link": "https://www.croslandsoutheast.com/post/two-durham-restaurant-favorites-head-north-as-latta-park-development-takes-shape",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "carolina labs at heritage square": {
-    "name": "Carolina Labs at Heritage Square",
-    "status": "Status unknown",
-    "description": "Mixed use development; developer targets construction completion in 2027.",
-    "link": "https://carolinaresearchsquare.com/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "description": "90 single family lots Initial Zoning Map Change; planner Aaron Cain.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "hearing_date": null,
+    "id": 22910,
+    "key": "case:Z2600044A",
+    "kind": "Rezoning",
+    "lat": 36.09311743369834,
+    "link": null,
+    "link_label": "Town project page",
+    "lon": -78.93993452267726,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Guess Road Initial",
+    "non_res_sq_ft": null,
+    "number": "Z2600044A",
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Rezoning"
   }
 }

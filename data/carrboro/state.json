@@ -168,5 +168,6 @@
     }
   },
   "baseline": false,
-  "meetings": []
+  "meetings": [],
+  "project_coverage": "available"
 }

@@ -202,14 +202,6 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Board of Commissioners",
-      "canceled": false,
-      "date": "2026-12-15",
-      "time": null,
-      "title": "Board of Commissioners",
-      "url": "https://www.wakeforestnc.gov/sites/default/files/uploads/agendas/12-15-26_bocagenda.pdf"
-    }
-  ]
+  "meetings": [],
+  "project_coverage": "available"
 }

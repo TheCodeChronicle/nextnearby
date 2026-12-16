@@ -1,38 +1,38 @@
 {
   "unnamed retail development": {
-    "name": "Unnamed retail development",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Construction industry listing identifies a proposed retail development with a March 2027 date; tenant, schedule and approval remain unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://projects.constructconnect.com/details/7457826-retail-new-construction%26find_loc%3Dnorth-carolina-27504",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Unnamed retail development",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   },
   "vulcan elements manufacturing expansion": {
-    "name": "Vulcan Elements manufacturing expansion",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "State announcement dated November 18, 2025 describes a planned magnet manufacturing facility; current construction and opening status not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://governor.nc.gov/news/press-releases/2025/11/18/governor-stein-announces-vulcan-elements-selects-johnston-county-1000-job-magnet-factory-investing-0",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Vulcan Elements manufacturing expansion",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

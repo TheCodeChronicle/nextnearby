@@ -5878,59 +5878,5 @@
     "status": "Propsoed",
     "status_changed": null,
     "type": "Commercial"
-  },
-  "brick & basil": {
-    "name": "Brick & Basil",
-    "status": "Status unknown",
-    "description": "1801 Chatham Flats Drive suite 4; Italian restaurant targeting spring 2027.",
-    "link": "https://hoodline.com/2026/11/apex-food-truck-chef-trades-rolling-deep-for-brick-basil-targets-2027/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "crowe & company": {
-    "name": "Crowe & Company",
-    "status": "Status unknown",
-    "description": "116 N Salem Street; home furnishings retailer reported coming soon November 19, operating status unverified.",
-    "link": "https://apex.suburbanlivingmag.com/whats-new-whats-coming-to-apex-5/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "magic sushi": {
-    "name": "Magic Sushi",
-    "status": "Status unknown",
-    "description": "1120 Beaver Creek Commons Drive; reported proposed restaurant in former Chili's, opening unverified.",
-    "link": "https://apex.suburbanlivingmag.com/whats-new-whats-coming-to-apex-5/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
   }
 }

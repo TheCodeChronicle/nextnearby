@@ -1,20 +1,20 @@
 {
-  "abbvie – project glass": {
-    "name": "AbbVie – Project Glass",
-    "status": "Status unknown",
+  "abbvie \u2013 project glass": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "County approved performance-based incentives July 13, 2026 for a planned drug production campus at Parmer Edge. Incentive approval is not construction approval; also tracked by city jurisdiction.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://dconc.gov/DurhamCo-News/Board-of-County-Commissioners-Regular-Session-Highlights-from-July-13-2026.htm",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "AbbVie \u2013 Project Glass",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

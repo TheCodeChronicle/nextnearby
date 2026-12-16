@@ -1,56 +1,56 @@
 {
-  "oakdale village – remaining outparcel": {
-    "name": "Oakdale Village – remaining outparcel",
-    "status": "approved",
+  "oakdale village \u2013 remaining outparcel": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Commercial parcel at Old NC 86 and Oakdale Drive; tenant and opening date not confirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Oakdale Village \u2013 remaining outparcel",
+    "status": "approved",
+    "type": "Non-Residential"
   },
   "shops at waterstone": {
-    "name": "Shops at Waterstone",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Road and parcel development to support future commercial uses at Old NC 86 and Waterstone Drive; tenants not confirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Shops at Waterstone",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   },
   "waterstone south": {
-    "name": "Waterstone South",
-    "status": "approved",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Approved mixed-use rezoning includes medical offices and neighborhood commercial space alongside housing.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/130/152",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Waterstone South",
+    "status": "approved",
+    "type": "Non-Residential"
   }
 }

@@ -2548,59 +2548,5 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Homes"
-  },
-  "homesense – university place": {
-    "name": "HomeSense – University Place",
-    "status": "Status unknown",
-    "description": "Spring 2027 target; space under construction as of September.",
-    "link": "https://chapelboro.com/news/business/barnes-noble-at-university-place-opens-to-the-public-hosts-ribbon-cutting",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "yeti bowls": {
-    "name": "Yeti Bowls",
-    "status": "Status unknown",
-    "description": "153 E Franklin Street; announced, opening not verified.",
-    "link": "https://chapelboro.com/news/mind-your-business/mind-your-business-local-openings-closings-and-updates-in-july-september-2026",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "306 west franklin street redevelopment": {
-    "name": "306 West Franklin Street redevelopment",
-    "status": "Status unknown",
-    "description": "New mixed-use plans submitted in 2026 with ground-floor retail; proposed.",
-    "link": "https://chapelboro.com/news/mind-your-business/mind-your-business-local-openings-closings-and-updates-in-july-september-2026",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
   }
 }

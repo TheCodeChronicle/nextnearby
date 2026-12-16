@@ -1,20 +1,20 @@
 {
   "rhetson commercial development": {
-    "name": "Rhetson commercial development",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Approval reported April 9 2026; tenant unconfirmed",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://boardwalkai.com/development/north-carolina/harnett/",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "name": "Rhetson commercial development",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

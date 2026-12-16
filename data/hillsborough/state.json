@@ -1124,8 +1124,32 @@
       "title": "Board of Commissioners Regular Meeting",
       "url": "https://hillsborough-nc.municodemeetings.com/",
       "web_checked": true
+    },
+    "mm20270111boardofcommissionersregularmeeting": {
+      "baseline": false,
+      "board": "Board of Commissioners",
+      "canceled": false,
+      "first_seen": "2026-12-16",
+      "id": "mm20270111boardofcommissionersregularmeeting",
+      "items": [],
+      "meeting_date": "2027-01-11",
+      "ti": true,
+      "time": "19:00",
+      "title": "Board of Commissioners Regular Meeting",
+      "url": "https://hillsborough-nc.municodemeetings.com/",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": []
+  "meetings": [
+    {
+      "board": "Board of Commissioners",
+      "canceled": false,
+      "date": "2027-01-11",
+      "time": "19:00",
+      "title": "Board of Commissioners Regular Meeting",
+      "url": "https://hillsborough-nc.municodemeetings.com/"
+    }
+  ],
+  "project_coverage": "not_connected"
 }

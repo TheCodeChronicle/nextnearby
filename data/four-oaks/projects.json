@@ -1,38 +1,38 @@
 {
-  "potential pharmaceutical manufacturing site": {
-    "name": "Potential pharmaceutical manufacturing site",
-    "status": "Status unknown",
-    "description": "Town approved annexation of approximately 70 acres on NC 96 South in September 2025. Manufacturing tenant and construction remain unconfirmed.",
-    "link": "https://jocoreport.com/four-oaks-approves-annexation-of-site-eyed-for-pharmaceutical-development/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
   "booyahs bistro": {
-    "name": "Booyahs Bistro",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Upcoming restaurant at 104 S. Main Street, listed by county tourism office; opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://www.johnstoncountync.org/listing/booyahs-bistro-%26-pub/7078/",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+    "name": "Booyahs Bistro",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "potential pharmaceutical manufacturing site": {
     "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town approved annexation of approximately 70 acres on NC 96 South in September 2025. Manufacturing tenant and construction remain unconfirmed.",
     "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://jocoreport.com/four-oaks-approves-annexation-of-site-eyed-for-pharmaceutical-development/",
+    "link_label": "Research source",
+    "name": "Potential pharmaceutical manufacturing site",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

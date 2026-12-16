@@ -1,74 +1,74 @@
 {
-  "springhill suites by marriott": {
-    "name": "SpringHill Suites by Marriott",
-    "status": "Status unknown",
-    "description": "Hotel announced for Eastfield Crossing; developer interview anticipates groundbreaking in 2027, not an opening date.",
-    "link": "https://www.prosperahospitality.com/hotel-portfolio/development/springhill-suites-by-marriott",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+  "eastfield crossing \u2013 future phases": {
     "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "eastfield crossing – future phases": {
-    "name": "Eastfield Crossing – future phases",
-    "status": "Status unknown",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Additional mixed-use commercial and hospitality development; first retail phase already opened in 2024.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://adventuredev.com/eastfield-crossing",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "wawa – jr road": {
-    "name": "Wawa – JR Road",
+    "name": "Eastfield Crossing \u2013 future phases",
     "status": "Status unknown",
-    "description": "25 JR Road. Scheduled grand opening December 18, 2026.",
-    "link": "https://jocoreport.com/wawa-to-open-new-selma-store-december-18/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "type": "Non-Residential"
   },
   "piebar": {
-    "name": "PieBar",
-    "status": "Status unknown",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Restaurant lease announced at Raiford Hall; expected in 2027.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://www.activateselmanc.com/2026/12/2/38877/the-selma-hibachi-guy-alan-tran",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+    "name": "PieBar",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "springhill suites by marriott": {
     "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Hotel announced for Eastfield Crossing; developer interview anticipates groundbreaking in 2027, not an opening date.",
     "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.prosperahospitality.com/hotel-portfolio/development/springhill-suites-by-marriott",
+    "link_label": "Research source",
+    "name": "SpringHill Suites by Marriott",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "wawa \u2013 jr road": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "25 JR Road. Scheduled grand opening December 18, 2026.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://jocoreport.com/wawa-to-open-new-selma-store-december-18/",
+    "link_label": "Research source",
+    "name": "Wawa \u2013 JR Road",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }

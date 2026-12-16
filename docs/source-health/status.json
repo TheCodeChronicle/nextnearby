@@ -17,19 +17,19 @@
     {
       "area": "Apex",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../apex/"
     },
     {
       "area": "Archer Lodge",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../archer-lodge/"
     },
     {
       "area": "Benson",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../benson/"
     },
     {
@@ -41,7 +41,7 @@
     {
       "area": "Carrboro",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../carrboro/"
     },
     {
@@ -59,13 +59,13 @@
     {
       "area": "Chapel Hill",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../chapel-hill/"
     },
     {
       "area": "Clayton",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../clayton/"
     },
     {
@@ -83,49 +83,49 @@
     {
       "area": "Durham County",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../durham-county/"
     },
     {
       "area": "Durham",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../durham/"
     },
     {
       "area": "Four Oaks",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../four-oaks/"
     },
     {
       "area": "Fuquay-Varina",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../fuquay-varina/"
     },
     {
       "area": "Garner",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../garner/"
     },
     {
       "area": "Hillsborough",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../hillsborough/"
     },
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../holly-springs/"
     },
     {
       "area": "Kenly",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../kenly/"
     },
     {
@@ -197,19 +197,19 @@
     {
       "area": "Selma",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../selma/"
     },
     {
       "area": "Smithfield",
       "source": "Development map",
-      "status": "unknown",
+      "status": "not_connected",
       "url": "../smithfield/"
     },
     {
       "area": "Wake Forest",
       "source": "Development map",
-      "status": "unknown",
+      "status": "available",
       "url": "../wake-forest/"
     },
     {
@@ -247,6 +247,30 @@
       "source": "County development leads",
       "status": "available",
       "url": "../county-leads/orange/"
+    },
+    {
+      "area": "Triangle Food Blog",
+      "source": "Announcement RSS",
+      "status": "source_error",
+      "url": "../announcement-leads/"
+    },
+    {
+      "area": "JoCo Report",
+      "source": "Announcement RSS",
+      "status": "source_error",
+      "url": "../announcement-leads/"
+    },
+    {
+      "area": "QSR Magazine",
+      "source": "Announcement RSS",
+      "status": "empty_source",
+      "url": "../announcement-leads/"
+    },
+    {
+      "area": "NC Commerce",
+      "source": "Announcement RSS",
+      "status": "source_error",
+      "url": "../announcement-leads/"
     }
   ]
 }

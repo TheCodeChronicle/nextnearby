@@ -227,5 +227,6 @@
     }
   },
   "baseline": false,
-  "meetings": []
+  "meetings": [],
+  "project_coverage": "not_connected"
 }
