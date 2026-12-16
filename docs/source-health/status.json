@@ -3,7 +3,7 @@
   "counts": {
     "available": 27,
     "empty_source": 2,
-    "source_error": 1,
+    "source_error": 2,
     "not_connected": 14,
     "unknown": 0
   },
@@ -119,7 +119,7 @@
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "available",
+      "status": "source_error",
       "url": "../holly-springs/"
     },
     {
