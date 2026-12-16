@@ -1,0 +1,50 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Fearrington Preserve",
+      "source": "https://northcarolinarecord.org/chathamcounty/meetings",
+      "reported_stage": "Secondary meeting archive reports rezoning and 574-lot plat denied November 16 2026",
+      "jurisdiction": "chatham-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "Floresta Springs",
+      "source": "https://northcarolinarecord.org/chathamcounty/meetings",
+      "reported_stage": "Secondary meeting archive reports zoning approved November 16 2026",
+      "jurisdiction": "chatham-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "Whispering Creek",
+      "source": "https://northcarolinarecord.org/chathamcounty/meetings",
+      "reported_stage": "Secondary meeting archive reports 238-lot plan approved September 21 2026",
+      "jurisdiction": "chatham-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "North Village elementary school",
+      "source": "https://chathamjournal.com/2026/11/15/growth-votes-school-delays-and-farmland-protections-converge-on-chathams-nov-16-agenda/",
+      "reported_stage": "Proposed capital plan shifts school to fiscal 2030; final adoption unverified",
+      "jurisdiction": "chatham-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "FY2028–2034 Capital Improvement Plan",
+      "source": "https://chathamnc.legistar.com/LegislationDetail.aspx?G=4B928CDD-81EA-4353-807D-AA8CEB756487&GUID=CC549A34-8DBB-43FF-9696-6EA455A122E7&ID=8307410&Options=&Search=",
+      "reported_stage": "Official legislation item describes proposed revised school, college, sheriff and park project timelines; adoption outcome not verified",
+      "jurisdiction": "chatham-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    }
+  ]
+}
