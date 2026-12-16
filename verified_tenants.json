@@ -1,0 +1,22 @@
+{
+  "Holly Springs": {
+    "18-DP-15": [
+      {
+        "id": "lowes-home-improvement",
+        "name": "Lowe's Home Improvement",
+        "status": "open",
+        "location": "2240 Ralph Stephens Road",
+        "source": "https://www.lowes.com/store/NC-Holly-Springs/3316",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "wegmans",
+        "name": "Wegmans",
+        "status": "coming_soon",
+        "location": "NC 55 and Ralph Stephens Road",
+        "source": "https://www.wegmans.com/about-us/future-store-locations?embedded_webview=true",
+        "verified": "2026-12-16"
+      }
+    ]
+  }
+}

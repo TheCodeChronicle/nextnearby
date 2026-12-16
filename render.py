@@ -305,8 +305,13 @@ def dev_card(p, today):
         when = f'<span class="sd">{fmt(date.fromisoformat(d))}</span>' if d else ""
         steps.append(f'<li class="{cls}"><span class="mk"></span><span class="sl">{lab}</span>{when}</li>')
     from business_evidence import opening_label
+    from verified_tenants import tenants
+    businesses = tenants(T.get('name'),p,today)
+    tenant_html = ''
+    if businesses:
+        tenant_html = '<div class="tenant-status"><p><strong>Individual business statuses</strong></p>' + ''.join(f'<p><strong>{esc(b["name"])}</strong> — {esc(b["label"])}<br>{esc(b["location"])} · Verified {esc(b["verified"])} · <a href="{esc(b["source"])}" rel="noopener" target="_blank">Official source</a></p>' for b in businesses) + '<p>The stage above applies to the municipal application, not each business.</p></div>'
     facts = []
-    if grp == 'business':
+    if grp == 'business' and not businesses:
         facts.append(esc(opening_label(p)))
     if names:
         facts.append("Business named in project title: " + esc(", ".join(names)))
@@ -335,7 +340,7 @@ def dev_card(p, today):
         f'<div class="row"><span class="chip t-{CHIP[grp]}">{esc(kind)}</span>'
         f'<span class="status s-{group}">{esc(label)}</span>{badges}{number}</div>'
         f'<h3>{esc(p["name"])}</h3>'
-        f'<ol class="stages">{"".join(steps)}</ol>'
+        f'<ol class="stages">{"".join(steps)}</ol>{tenant_html}'
         f'<p class="desc">{desc}</p><button type="button" class="more">Read more</button>'
         f'{("<p class=facts>" + " &middot; ".join(facts) + "</p>") if facts else ""}'
         f'<p class="links">{" &nbsp;&middot;&nbsp; ".join(links)}</p></article>'

@@ -6,6 +6,7 @@ from opening_reviews import load_reviews, load_reports, publication, report_heal
 from pathlib import Path
 import render
 from business_evidence import opening_label
+from verified_tenants import tenants
 from publish_regions import page
 from business_categories import tags, CATEGORIES
 
@@ -50,6 +51,10 @@ def collect(root, timeline=None, today=None):
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
             rows[-1].update(publication(reviews, reports, rows[-1], p, today))
+            businesses=tenants(town["name"],p,today,root)
+            if businesses:
+                rows[-1]["businesses"]=businesses
+                rows[-1]["opening"]="Individual business statuses differ; see details."
             if timeline is not None:
                 timeline[rows[-1]["id"]] = milestone_months(p,today)
     return sorted(rows, key=lambda r: (r["name"].casefold(), r["town"]))
