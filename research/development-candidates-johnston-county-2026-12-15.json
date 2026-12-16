@@ -1,0 +1,23 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Four Oaks workforce training facility",
+      "source": "https://www.johnstonnc.gov/pressreleases.cfm",
+      "reported_stage": "December 2026 county announcement describes new Johnston Community College facility preparing manufacturing workers",
+      "jurisdiction": "johnston-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Benson industrial waterline",
+      "source": "https://www.johnstonnc.com/content.cfm?id=1.",
+      "reported_stage": "November 16 hearing notice describes proposed appropriation up to $900,000 for waterline serving Crosspoint corridor; outcome unverified",
+      "jurisdiction": "johnston-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    }
+  ]
+}
