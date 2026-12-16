@@ -15,13 +15,14 @@
       "name": "Timber Thompson Commercial",
       "category": "Commercial",
       "source": "https://www.garnernc.gov/Home/Components/News/News/2564/17",
-      "reported_stage": "Annexation petition listed for September 1 2026 public hearing; outcome not verified",
+      "reported_stage": "Secondary meeting index reports annexation approved September 1 2026; primary minutes pending",
       "jurisdiction": "Garner",
       "opening_verified": false,
       "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
       "potential_existing_keys": [
         "oid:184"
-      ]
+      ],
+      "additional_source": "https://garner.opennorthcarolina.org/development"
     },
     {
       "name": "Garner Affordable Housing Plan",
@@ -31,6 +32,189 @@
       "jurisdiction": "Garner",
       "opening_verified": false,
       "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Downtown Opportunity Site",
+      "category": "Mixed-use",
+      "event_date": "2026-11-03",
+      "reported_stage": "Agreement authorized; 102 apartments, commercial space and public parking; $32 million reported",
+      "source": "https://garner.opennorthcarolina.org/development/downtown-opportunity-site-master",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Garner Innovation Park",
+      "category": "Industrial",
+      "event_date": "2026-11-09",
+      "reported_stage": "Under review in meeting index",
+      "source": "https://garner.opennorthcarolina.org/development?type=other",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Latino Community Credit Union",
+      "category": "Commercial",
+      "event_date": "2026-10-06",
+      "reported_stage": "Annexation approval reported; 5005 Old Stage Road",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:183"
+      ]
+    },
+    {
+      "name": "Auburn-Knightdale Road Apartments",
+      "category": "Residential",
+      "event_date": "2026-10-19",
+      "reported_stage": "Under review; 4800 Auburn Knightdale Road",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:190",
+        "oid:217"
+      ]
+    },
+    {
+      "name": "White Oak Storage",
+      "category": "Commercial",
+      "event_date": "2026-08-18",
+      "reported_stage": "Annexation approval reported",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:205"
+      ]
+    },
+    {
+      "name": "Bennett Commercial",
+      "category": "Commercial",
+      "event_date": "2026-07-28",
+      "reported_stage": "Rezoning review reported",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:68"
+      ]
+    },
+    {
+      "name": "South Garner Park Lights",
+      "category": "Parks",
+      "event_date": "2026-07-23",
+      "reported_stage": "Variance approval reported; 1210 Poole Drive",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Gregory Poole Equipment HQ2",
+      "category": "Industrial",
+      "event_date": "2026-05-19",
+      "reported_stage": "Annexation approval reported; 5100 Raynor Road",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Wrennmoor Pines",
+      "category": "Residential",
+      "event_date": "2026-06-30",
+      "reported_stage": "Annexation approval reported",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:143"
+      ]
+    },
+    {
+      "name": "Timber Drive East Mixed Use",
+      "category": "Mixed-use",
+      "event_date": "2026-06-16",
+      "reported_stage": "Conditional use conditions required",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:104",
+        "oid:84"
+      ]
+    },
+    {
+      "name": "Primrose School",
+      "category": "Education",
+      "event_date": "2026-02-03",
+      "reported_stage": "Pending rezoning in secondary index",
+      "source": "https://garner.opennorthcarolina.org/development?type=rezone",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:187"
+      ]
+    },
+    {
+      "name": "Convenience Store — TV Tower Road",
+      "category": "Commercial",
+      "event_date": "2026-08-25",
+      "reported_stage": "Rezoning pending in index; 4901 TV Tower Road",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": [
+        "oid:202"
+      ]
+    },
+    {
+      "name": "Cencar Properties",
+      "category": "Planning",
+      "event_date": "2026-10-12",
+      "reported_stage": "Zoning amendment under review",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Longleaf Industrial",
+      "category": "Industrial",
+      "event_date": "2026-04-07",
+      "reported_stage": "Conditional use approval reported; 500 North Greenfield Parkway",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Las Carolinas",
+      "category": "Residential",
+      "event_date": "2026-10-06",
+      "reported_stage": "Annexation approval reported; 4905 and 4917 Guy Road",
+      "source": "https://garner.opennorthcarolina.org/development",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
       "potential_existing_keys": []
     }
   ]
