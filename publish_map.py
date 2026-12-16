@@ -1,0 +1,63 @@
+"""Publish a map of existing municipal development records with reported coordinates."""
+import json
+import math
+from pathlib import Path
+import render
+from business_evidence import opening_label
+from publish_regions import page
+
+ROOT = Path(__file__).resolve().parent
+
+def coordinates(p):
+    try:
+        if isinstance(p.get("lat"), bool) or isinstance(p.get("lon"), bool):
+            return None
+        lat, lon = float(p["lat"]), float(p["lon"])
+    except (KeyError, TypeError, ValueError, OverflowError):
+        return None
+    # Broad NC envelope for rejecting obvious bad coordinates, not a boundary test.
+    if not (math.isfinite(lat) and math.isfinite(lon) and 33.7 <= lat <= 36.7 and -84.5 <= lon <= -75.3):
+        return None
+    return [lat, lon]
+
+def collect(root):
+    rows, skipped = [], 0
+    for path in sorted((root / "towns").glob("*.json")):
+        town = json.loads(path.read_text())
+        slug = town["slug"]
+        source = root / "data" / slug / "projects.json"
+        if not source.is_file() or not (root / "docs" / slug / "index.html").is_file():
+            continue
+        for key, p in json.loads(source.read_text()).items():
+            group = render.project_group(p)
+            if not p.get("name") or group not in {"business", "homes", "other"}:
+                continue
+            point = coordinates(p)
+            if point is None:
+                skipped += 1
+                continue
+            rows.append(dict(name=p["name"], town=town["name"], slug=slug, group=group,
+                             stage=render.effective_status(p) or "unknown",
+                             opening=opening_label(p) if group == "business" else "",
+                             coordinates=point))
+    return {"records": rows, "missing_or_invalid_coordinates": skipped}
+
+def generate(root=ROOT):
+    folder = root / "docs" / "map"
+    folder.mkdir(parents=True, exist_ok=True)
+    data = collect(root)
+    (folder / "projects.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    body = """<p>Explore reported municipal project locations. Map pins may be approximate; a completed development does not establish a business opening.</p>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>#development-map{height:clamp(320px,55vh,650px);border-radius:16px;background:#e6eef3;margin:12px 0;isolation:isolate}select,button{font:inherit;min-height:44px}#map-list{max-height:360px;overflow:auto}#map-list button{margin:3px 0;cursor:pointer} .map-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.map-controls label{display:block;font-weight:600}</style>
+<div class="map-controls"><div><label for="map-town">Town</label><select id="map-town"><option value="">All locations</option></select></div><div><label for="map-category">Category</label><select id="map-category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="map-stage">Status</label><select id="map-stage"><option value="">All statuses</option></select></div><button id="map-fit" type="button">Fit results</button></div>
+<label for="map-query">Search projects</label><input id="map-query" type="search" placeholder="Project name or town">
+<p id="map-count" role="status">Loading mapped records…</p><div id="development-map" aria-label="Interactive development map"></div>
+<p>Green: business · Blue: housing · Purple: other. Only records with reported coordinates are mapped.</p>
+<h2>Matching locations</h2><div id="map-list"></div><p><button id="map-more" hidden type="button">Show more</button></p><p><a href="../search/">Search all published development records, including those without coordinates</a>.</p>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="map.js" defer></script>"""
+    (folder / "index.html").write_text(page("Explore development map", body, "../"), encoding="utf-8")
+    print("Mapped records:", len(data["records"]), "without usable coordinates:", data["missing_or_invalid_coordinates"])
+
+if __name__ == "__main__":
+    generate()
