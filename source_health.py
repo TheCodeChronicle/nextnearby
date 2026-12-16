@@ -23,6 +23,11 @@ def main():
         path = ROOT/"data"/"county-leads"/(slug+".json")
         d = json.loads(path.read_text()) if path.exists() else {}
         rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})
+    announcement_path = ROOT/"data"/"announcement-leads.json"
+    if announcement_path.exists():
+        announcement = json.loads(announcement_path.read_text())
+        for name, outcome in announcement.get("sources",{}).items():
+            rows.append({"area":name,"source":"Announcement RSS","status":outcome.get("status","unknown"),"url":"../announcement-leads/"})
     target = ROOT/"docs"/"source-health"
     target.mkdir(parents=True,exist_ok=True)
     counts = {k:sum(r["status"]==k for r in rows) for k in LABELS}
