@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 2,
+  "records": [
+    {
+      "name": "Planters Ridge Phase III",
+      "source": "https://www.hubpro.com/construction-projects/north-carolina/four-oaks",
+      "reported_stage": "Secondary directory reports 35 units; primary plan and stage unverified",
+      "jurisdiction": "four-oaks",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Harper House Road residential",
+      "source": "https://www.hubpro.com/construction-projects/north-carolina/four-oaks",
+      "reported_stage": "Secondary directory lead dated August 31 2026; exact name and stage unverified",
+      "jurisdiction": "four-oaks",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
