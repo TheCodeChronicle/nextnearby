@@ -1,0 +1,55 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 13,
+  "records": [
+    {
+      "name": "South Green",
+      "source": "https://www.carrboronc.gov/3040/South-Green",
+      "reported_stage": "Conditional rezoning, SUP-A and construction plans approved",
+      "jurisdiction": "carrboro",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "oid:6"
+      ]
+    },
+    {
+      "name": "Newbury Subdivision",
+      "source": "https://www.carrboronc.gov/3019/Newbury-Subdvision",
+      "reported_stage": "Approved residential project; construction plans under review",
+      "jurisdiction": "carrboro",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "oid:3"
+      ]
+    },
+    {
+      "name": "Shelton Street Multi-Use Path",
+      "source": "https://www.carrboronc.gov/3391/Shelton-Street-Multi-Use-Path",
+      "reported_stage": "Environmental assessment fieldwork September 2026",
+      "jurisdiction": "carrboro",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "2026 Street Resurfacing",
+      "source": "https://www.carrboronc.gov/3365/2026-Street-Resurfacing",
+      "reported_stage": "Approximately 1.1 miles planned; completion unverified",
+      "jurisdiction": "carrboro",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Westwood Cemetery improvements",
+      "source": "https://www.carrboronc.gov/2966/Westwood-Cemetery-Master-Plan",
+      "reported_stage": "Town news index announces construction activities beginning June 15; completion unverified",
+      "jurisdiction": "carrboro",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
