@@ -6,7 +6,13 @@
   "agendas": {
     "type": "pdflist",
     "page": "https://fouroaks-nc.com/agendas",
-    "board": "Board of Commissioners"
+    "board": "Board of Commissioners",
+    "additional_pages": [
+      {
+        "page": "https://www.fouroaks-nc.com/agendas-1",
+        "board": "Planning Board"
+      }
+    ]
   },
   "meetings": {
     "type": "pdflist"
@@ -26,6 +32,10 @@
       [
         "commissioners",
         "Board of Commissioners"
+      ],
+      [
+        "planning",
+        "Planning Board"
       ]
     ],
     "agenda_note": null
