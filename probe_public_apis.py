@@ -13,7 +13,48 @@ SOURCES = {
     "cary": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer",
 }
 
+def dashboard_layers():
+    import re
+    root = "https://www.arcgis.com/sharing/rest/content/items/"
+    seeds = {"pittsboro":"51d4dbd98a49432ca27d2e6f7aa8a4d0","orange":"c7ffe5a2fa8243aab13692148f36db28"}
+    for name, seed in seeds.items():
+        queue, seen, urls = [seed], set(), set()
+        while queue and len(seen)<20:
+            item = queue.pop(0)
+            if item in seen:
+                continue
+            seen.add(item)
+            try:
+                meta = fetch_json(root+item+"?f=json")
+                data = fetch_json(root+item+"/data?f=json")
+                print(json.dumps({"dashboard":name,"item":item,"title":meta.get("title"),"type":meta.get("type")}))
+                def walk(v):
+                    if isinstance(v,dict):
+                        for k,x in v.items():
+                            if isinstance(x,str):
+                                if k.lower() in {"itemid","webmapid","portalitemid","mapid"} and re.fullmatch("[a-fA-F0-9]{32}",x):
+                                    queue.append(x)
+                                if x.startswith("https://") and re.search(r"/(?:FeatureServer|MapServer)(?:/\d+)?/?$",x):
+                                    urls.add(x.rstrip("/"))
+                            else:
+                                walk(x)
+                    elif isinstance(v,list):
+                        for x in v:
+                            walk(x)
+                walk(meta)
+                walk(data)
+            except Exception as e:
+                print(json.dumps({"dashboard":name,"item":item,"error":str(e)}))
+        print(json.dumps({"dashboard":name,"candidate_layers":sorted(urls)}))
+        for url in sorted(urls)[:15]:
+            try:
+                m = fetch_json(url+"?f=json")
+                print(json.dumps({"dashboard":name,"layer":url,"title":m.get("name"),"fields":[f["name"] for f in m.get("fields",[])],"layers":m.get("layers",[])}))
+            except Exception as e:
+                print(json.dumps({"dashboard":name,"layer":url,"error":str(e)}))
+
 def main():
+    dashboard_layers()
     for name, url in SOURCES.items():
         try:
             m = fetch_json(url + "?f=json")
