@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['render.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**']
+    paths: ['render.py', 'hollymap.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**']
 concurrency:
   group: wake-watch-data-main
   cancel-in-progress: false
@@ -23,7 +23,7 @@ jobs:
         if: github.event_name == 'push'
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks
+      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks holly-springs
         if: github.event_name == 'push'
       - run: python3 rebuild_cached.py
         if: github.event_name == 'push'
