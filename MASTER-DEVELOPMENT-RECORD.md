@@ -151,3 +151,11 @@ Saved now groups changes from saved projects, followed-town snapshots and saved 
 Local verification passed 118 Python tests, JavaScript syntax checks and Chromium regression runs at 320, 390 and 1280 CSS pixels. The transfer test used a second browser context to simulate overlapping town and saved search changes, confirmed one combined entry and tested source filters and the My Towns deep link. Regenerating Search left the 2,282-record project index byte-identical. Hosted CI result unavailable. Billing and enforcement remain off.
 
 Pages verification passed. Live Saved and Search HTML, both page scripts and shared explore CSS matched the tested build.
+
+## 2026-12-16 • fa53271 • review directly in My Updates
+
+Saved → My updates supports reviewing a single project or just the entries currently displayed. The source filter limits writes to that source. All updates acknowledges every matching source for each displayed project. It does not remove saved projects, unfollow towns or delete alerts. Undo last review restores the previous local review state before navigating away or refreshing. A later review replaces the undo opportunity. Conflicting storage changes block stale writes and undo.
+
+118 local Python tests passed. Chromium regression runs passed at 320, 390 and 1280 CSS pixels. The separate 320-pixel browser context checked source isolation, undo, combined acknowledgment and persistence across reload. A Node check confirmed stale undo rejection. Four committed files matched local versions. No account, billing, public access or municipal data changes.
+
+Live Saved HTML and JavaScript matched the tested files. Hosted CI results unavailable.
