@@ -205,3 +205,11 @@ Local synthetic Command Center only. View audit timeline combines identity, memb
 Private loopback portal users can inspect their own current and other sessions, end a single other session or end all other sessions. Browser estimates are derived from the user agent without retaining the raw header. The panel shows UTC sign-in time and remaining lifetime. Separate random references identify revocation targets. Session cookies and other sessions' CSRF credentials are excluded. Revocation applies on the next server request. The browser may still display an already loaded page. Sessions remain process-local and do not survive restart.
 
 132 local Python tests passed. Separate Chromium contexts verified remote logout at 320, 390 and 1280 CSS pixels. Tests cover cross-account rejection, CSRF, stale references, current session protection, expiration and single-session revocation. The initial session count on login now uses the newly issued session. All five files matched main. Hosted CI status unavailable. No production portal deployment, billing or public changes.
+
+## 2026-12-16 • ac03447 • Discover update count
+
+Discover and Saved share a single project-change calculation. The homepage shows a count of distinct changed projects, a Saved navigation badge capped visually at 99+, and a direct link that opens My updates. Only counts appear on the homepage. Reading the summary does not mark updates reviewed. Device-local changes refresh across tabs. On return to a visible page or storage changes, the homepage reuses its in-memory index for up to five minutes. There is no background polling, push delivery or account synchronization. A fresh browser with no tracking skips the project index request. Saved favorites still require the first Saved visit to establish a baseline.
+
+132 Python tests passed locally. Chromium regression tests passed at 320, 390 and 1280 pixels. A two-tab test verified one project matching multiple sources, opening the inbox, and clearing the badge after review. Also checked the absence of a project index download on an unconfigured homepage. All ten committed files matched local versions. Hosted CI status unavailable. No changes to billing, access, branding assets or municipal data.
+
+Live Discover and Saved pages, three scripts and the shared stylesheet matched the tested files at their normal URLs.
