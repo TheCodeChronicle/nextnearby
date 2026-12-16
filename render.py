@@ -584,7 +584,7 @@ def render_page(state, today):
 <ol><li><b>In review.</b> A property owner or business applies to the town with a site plan, rezoning, or development plan.</li>
 <li><b>Approved.</b> Planning staff, the Planning Board, or the {T['governing']} approves it. Larger changes like rezonings get a public hearing.</li>
 <li><b>Building.</b> Construction starts after permits are issued.</li>
-<li><b>Done.</b> The project is finished and open.</li></ol>
+<li><b>Done.</b> The recorded development stage is complete; a business opening requires separate confirmation.</li></ol>
 <p>Meetings are at {T['meeting_place']}. Residents can speak at public hearings.</p></details>
 </header>
 
@@ -648,5 +648,6 @@ def render_index(towns, today):
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
+<section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/orange/">Orange County development leads</a></div></section>
 <footer><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
 </div></body></html>"""
