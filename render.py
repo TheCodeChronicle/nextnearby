@@ -530,6 +530,9 @@ def render_page(state, today):
         for g, l in GROUPS
     )
     leads = commercial_agenda_leads(state, today)
+    lead_cases = {p["case"] for p in leads}
+    recent = [p for p in recent if p["case"] not in lead_cases]
+    earlier = [p for p in earlier if p["case"] not in lead_cases]
     coverage = state.get("project_coverage", "unknown")
     lead_html = (
         '<section id="commercial-leads"><h2>Potential upcoming businesses</h2>'
@@ -542,7 +545,7 @@ def render_page(state, today):
     biz_html = dev_section(
         "businesses", "Businesses & commercial projects",
         "New stores, offices, and business expansions, with where each one stands. "
-        "Status comes from the town&rsquo;s own development map.", biz, today) if biz else ""
+        "Status and evidence come from public records and linked research sources.", biz, today) if biz else ""
     homes_html = dev_section(
         "homes", "Homes & neighborhoods",
         "New subdivisions and housing developments, with the same progress tracker.", homes, today) if homes else ""
