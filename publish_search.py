@@ -44,11 +44,16 @@ def generate(root=ROOT):
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
+<div class="filter-grid"><div><label for="stage-filter">Reported stage</label><select id="stage-filter"><option value="">All stages</option></select></div>
+<div><label for="reset-filters">Search controls</label><button type="button" id="reset-filters">Clear filters</button></div></div>
 <p><label class="following-filter"><input type="checkbox" id="following-only"> Only show my towns</label></p><details class="intel" id="intel"><summary>NextNearby Intelligence</summary>
 <p>Record counts reflect your search filters. Coverage varies by source. Records may overlap.</p>
-<div id="metrics"></div><div class="rankings"><section><h2>Top locations</h2><div id="locations"></div></section><section><h2>Reported stages</h2><div id="stages"></div></section></div>
+<div id="metrics"></div>
+<section class="compare"><h2>Compare locations</h2><p>Uses all search filters except Location. Counts can include overlapping records.</p>
+<div class="filter-grid"><div><label for="compare-a">First location</label><select id="compare-a"></select></div><div><label for="compare-b">Second location</label><select id="compare-b"></select></div></div>
+<div id="comparison" aria-live="polite"></div></section><div class="rankings"><section><h2>Top locations</h2><div id="locations"></div></section><section><h2>Reported stages</h2><div id="stages"></div></section></div>
 </details>
-<details class="intel"><summary>My town updates</summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
+<details class="intel"><summary>My town updates<span id="update-count"></span></summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
 <div id="updates" role="status"></div><button id="snapshot" type="button">Start tracking</button> <button id="forget" type="button" hidden>Clear snapshot</button></details>
 <p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
 <p id="save-feedback" role="status"></p><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""

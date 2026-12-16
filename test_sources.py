@@ -33,3 +33,30 @@ class Sources(unittest.TestCase):
             self.assertFalse(evidence({},row,project,today))
             path.write_text(json.dumps([review,review]))
             with self.assertRaises(ValueError):load_reviews(root)
+
+    def test_fayetteville(self):
+        from municipal_stage import stage_fayetteville
+        def feed(params):
+            if "where" in params:
+                return {"objectIds":[1,2]}
+            return {"features":[{"attributes":dict(OBJECTID=i,projname="Road",projtype="Roadway",
+                projstatus="Proposed",projid="shared")} for i in (1,2)]}
+        rows=stage_fayetteville(request=feed)
+        self.assertEqual([r["source_id"] for r in rows],["1","2"])
+        self.assertTrue(all(r["review_required"] for r in rows))
+
+    def test_permit_scope(self):
+        from municipal_stage import stage_fayetteville
+        def feed(params):
+            if "where" in params:
+                self.assertEqual(params["where"],"Year=2026")
+                return {"objectIds":[1]}
+            self.assertNotIn("Owner",params["outFields"])
+            self.assertNotIn("Contractor",params["outFields"])
+            return {"features":[{"attributes":dict(OBJECTID=1,Year=year,Construction_Type="New",
+                Sub_Type="Commercial",Pemit_Number="123",Owner="omit")} ]}
+        year=2026
+        rows=stage_fayetteville(True,feed)
+        self.assertNotIn("omit",str(rows))
+        year=2025
+        with self.assertRaises(ValueError):stage_fayetteville(True,feed)
