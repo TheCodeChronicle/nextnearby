@@ -4230,6 +4230,309 @@
       ],
       "notes": "Candidate from public web search; confirm access, terms and jurisdiction. Grants, vacancies and directories alone do not confirm future openings.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh pending building permits",
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Building_Permits_Pending/FeatureServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Public service metadata verified; query operation advertised; ingestion not tested.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh building permits",
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Building_Permits/FeatureServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Official metadata corroborates endpoint; query not tested.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh recent issued permits",
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Building_Permits_Issued_Past_180_Days/FeatureServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Endpoint reported by data catalog; verify query.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh non-building permits",
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Permits_Other_Than_Buildings/FeatureServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Endpoint reported by data catalog; verify query.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Durham inspections permit layer",
+      "url": "https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/arcgis/rest/services/Inspections/FeatureServer/12",
+      "kind": "arcgis_api",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "Reported by third-party API catalog; direct access failed during audit.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh GIS and open data",
+      "url": "https://raleighnc.gov/apps-maps-and-open-data/services/gis-and-open-data",
+      "kind": "official_directory",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Official API discovery.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "WithersRavenel portfolio",
+      "url": "https://withersravenel.com/our-portfolio/",
+      "kind": "engineering_portfolio",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Historical and active projects mixed.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "HagerSmith Oakview Commons",
+      "url": "https://hagersmith.com/projects/oakview-commons/",
+      "kind": "engineering_portfolio",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Future hotel and retail described; check latest dates.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Atlas Stark",
+      "url": "https://www.atlasstark.com/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Development announcements.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "McAdams Hub RTP",
+      "url": "https://mcadamsco.com/projects/hub-rtp",
+      "kind": "engineering_portfolio",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "Long-term master plan not evidence of imminent opening.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Triad Design Group retail",
+      "url": "https://www.triad-designgroup.com/retail",
+      "kind": "engineering_portfolio",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Check project dates.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Duda Paine project news",
+      "url": "https://www.dudapaine.com/noteworthy/groundbreaking-horseshoe-hub-rtp/",
+      "kind": "engineering_portfolio",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "Historical announcement example.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Business North Carolina",
+      "url": "https://businessnc.com/urban-renewal/",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Example article; find recurring coverage.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "International Franchise Association",
+      "url": "https://www.franchise.org/2024/05/jetset-pilates-signs-initial-deal-in-north-carolina-and-eyes-further-expansion/",
+      "kind": "trade_news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Historical example; do not infer upcoming locations.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Statnorth Raleigh pending permits catalog",
+      "url": "https://statnorth.us/data/building-permits-under-review-uxvdk3",
+      "kind": "secondary_index",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Prefer official API.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15",
