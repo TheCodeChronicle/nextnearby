@@ -1,0 +1,28 @@
+name: Regional catalog validation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'regions.json'
+      - 'validate_regions.py'
+      - 'test_validate_regions.py'
+      - '.github/workflows/regions-validation.yml'
+  pull_request:
+    paths:
+      - 'regions.json'
+      - 'validate_regions.py'
+      - 'test_validate_regions.py'
+      - '.github/workflows/regions-validation.yml'
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 validate_regions.py
+      - run: python3 -m unittest -v test_validate_regions
