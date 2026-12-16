@@ -1,6 +1,8 @@
 """Durable synthetic identities for the single-process loopback portal."""
 from contextlib import closing
 import re
+import hashlib
+import secrets
 from datetime import datetime, timezone
 from local_auth import Auth, PERMISSIONS
 
@@ -21,8 +23,9 @@ def check_identities(db):
             "SELECT name,role,version,action,actor FROM identity_events ORDER BY seq"):
         if (version != events.get(name, (None, 0))[1]+1
                 or (version == 1 and action not in ("create","link"))
-                or (version > 1 and (action != "reset" or events[name][0] != role))
-                or actor != "operator"):
+                or (version > 1 and (action not in ("reset","change","recover") or events[name][0] != role))
+                or (action in ("change","recover") and role not in ("customer","partner"))
+                or actor != (name if action in ("change","recover") else "operator")):
             raise ValueError("Invalid identity history")
         events[name] = (role, version)
     if identities != events or (identities and "owner" not in identities):
@@ -33,6 +36,7 @@ class Directory(Auth):
     def __init__(self, store):
         super().__init__()
         self.store = store
+        self.recovery = {}
         with closing(store.connect()) as db:
             db.executescript("""
                 CREATE TABLE IF NOT EXISTS identities (
@@ -61,12 +65,54 @@ class Directory(Auth):
         candidate.add(username,password,self.accounts[username][0])
         self._write(username,candidate.accounts[username],"reset")
 
+    def _reauth(self, name, current):
+        if self.accounts[name][0] not in ("customer","partner"):
+            raise ValueError("Operator reset required")
+        token = self.login(name,current)
+        if not token:
+            raise ValueError("Reauthentication failed")
+        self.logout(token)
+
+    def issue_code(self, name, current):
+        self._reauth(name,current)
+        code = secrets.token_urlsafe(32)
+        self.recovery[name] = (hashlib.sha256(code.encode()).digest(),self.clock()+900,5)
+        return code
+
+    def recover(self, name, code, password):
+        entry = self.recovery.get(name)
+        if not entry:
+            return False
+        digest, expiry, tries = entry
+        if self.clock() >= expiry:
+            self.recovery.pop(name)
+            return False
+        if not secrets.compare_digest(hashlib.sha256(code.encode()).digest(),digest):
+            if tries==1:
+                self.recovery.pop(name)
+            else:
+                self.recovery[name]=(digest,expiry,tries-1)
+            return False
+        self._replace_password(name,password,"recover")
+        return True
+
+    def change(self, name, current, password):
+        self._reauth(name,current)
+        if current == password:
+            raise ValueError("Choose a different password")
+        self._replace_password(name,password,"change")
+
+    def _replace_password(self, name, password, action):
+        candidate=Auth()
+        candidate.add(name,password,self.accounts[name][0])
+        self._write(name,candidate.accounts[name],action)
+
     def _write(self, name, entry, action):
         role, salt, digest = entry
         with closing(self.store.connect()) as db:
             db.execute("BEGIN IMMEDIATE")
             row = db.execute("SELECT version,role FROM identities WHERE name=?",(name,)).fetchone()
-            if action == "reset":
+            if action in ("reset","change","recover"):
                 if not row or row[1] != role:
                     raise ValueError("Identity changed")
                 version = row[0]+1
@@ -79,8 +125,9 @@ class Directory(Auth):
                 version = 1
                 db.execute("INSERT INTO identities VALUES (?,?,?,?,?)",(name,role,salt,digest,version))
             db.execute("INSERT INTO identity_events(at,actor,name,role,version,action) VALUES (?,?,?,?,?,?)",
-                       (datetime.now(timezone.utc).isoformat(),"operator",name,role,version,action))
+                       (datetime.now(timezone.utc).isoformat(),name if action in ("change","recover") else "operator",name,role,version,action))
             db.commit()
+        self.recovery.pop(name,None)
         self.accounts[name] = entry
         self.sessions = {k:v for k,v in self.sessions.items() if v[0] != name}
 

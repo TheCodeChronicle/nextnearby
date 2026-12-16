@@ -6,7 +6,7 @@ from threading import Thread
 from tempfile import TemporaryDirectory
 from urllib.parse import urlencode
 from http.client import HTTPConnection
-from command_admin import HTTPServer, handler, Store, Auth
+from command_admin import HTTPServer, handler, Store, Directory
 from accounts import effective, assign
 from commercial_backup import backup, restore
 
@@ -17,7 +17,7 @@ class Portal(unittest.TestCase):
         self.addCleanup(tmp.cleanup)
         self.root=Path(tmp.name)
         self.store=Store(self.root/"test.db")
-        self.auth=Auth()
+        self.auth=Directory(self.store)
         for role in ("owner","customer","admin","partner"):
             self.auth.add(role,"test-password",role)
         server=HTTPServer(("127.0.0.1",0),None)
@@ -110,3 +110,30 @@ class Portal(unittest.TestCase):
         self.assertNotIn("unrelated headline",body)
         self.request(403,action="campaign",token=self.token)
         self.assertNotIn("assigned headline",self.login("customer"))
+
+    def test_self_recovery(self):
+        self.login("customer")
+        old=self.cookie
+        body=self.request(action="issue",token=self.token,current="test-password")
+        code=re.search(r"15 minutes\) ([a-zA-Z0-9_-]{43})",body)[1]
+        self.cookie=""
+        reset=dict(action="recover",username="customer",code=code,new="changed-password",repeat="changed-password")
+        self.request(400,**dict(reset,username="partner"))
+        self.request(**reset)
+        self.request(400,**reset)
+        self.cookie=old
+        self.assertIn("Sign in",self.request())
+        self.request(401,action="login",username="customer",password="test-password")
+        self.assertIn("Account security",self.request(action="login",username="customer",password="changed-password"))
+        self.assertNotIn(code,str(self.auth.history()))
+
+    def test_change(self):
+        self.login("owner")
+        self.request(403,action="issue",token=self.token,current="test-password")
+        self.login("partner")
+        data=dict(action="change",token=self.token,current="test-password",new="changed-password",repeat="changed-password")
+        self.request(400,**dict(data,current="incorrect"))
+        self.request(403,**dict(data,token="invalid"))
+        self.assertIn("Sign in",self.request(**data))
+        self.assertIn("Account security",self.request(action="login",username="partner",password="changed-password"))
+        backup(self.store.path,self.root/"after-change")

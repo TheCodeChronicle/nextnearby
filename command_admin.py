@@ -56,8 +56,23 @@ def page(store,token,message="",role="owner",extra=""):
         example=({"id":"demo","package":"town","scope":"town","target":"fuquay-varina","sponsor":"Example sponsor","headline":"Sample creative","description":"Synthetic test campaign","url":"https://example.com","start":"2026-12-16","duration_days":30,"state":"draft","mode":"test","publish":False} if kind=="campaign" else {"code":"DEMO50","kind":"percent","plan":"plus","value":50,"start":"2026-12-16","duration_days":30,"state":"draft","mode":"test","enabled_live":False})
         sections.append(f'<section><h2>{kind.title()}s</h2><details><summary>Create test {kind}</summary>{form(kind,example,token,0)}</details>{"".join(cards)}</section>')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby Command Admin</title><style>
-    *{{box-sizing:border-box}}body{{background:#0b1524;color:#f2f7fc;font:16px/1.5 system-ui;margin:0}}main{{max-width:1000px;margin:auto;padding:20px}}h1{{color:#40d9b0}}article,details{{background:#17273a;border:1px solid #304256;border-radius:14px;padding:16px;margin:12px 0}}textarea{{display:block;width:100%;min-height:270px;background:#0b1524;color:white;border:1px solid #587087;padding:12px;font:14px monospace;border-radius:8px}}button{{min-height:44px;padding:8px 18px;background:#40d9b0;border:0;border-radius:10px;color:#0b1524;font-weight:700;margin-top:8px}} .form-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}}label{{display:grid;gap:5px;font-size:14px}}input,select{{width:100%;min-height:44px;background:#0b1524;color:white;border:1px solid #587087;border-radius:8px;padding:9px;font:inherit}} .feature-checks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}}.feature-checks label{{display:flex;align-items:center;gap:8px}}.feature-checks input{{width:20px;min-height:20px;accent-color:#40d9b0}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}summary{{cursor:pointer}}.notice{{color:#b2c1d2}}
+    *{{box-sizing:border-box}}body{{background:#0b1524;color:#f2f7fc;font:16px/1.5 system-ui;margin:0}}main{{max-width:1000px;margin:auto;padding:20px}}h1{{color:#40d9b0}}article,details{{background:#17273a;border:1px solid #304256;border-radius:14px;padding:16px;margin:12px 0}}textarea{{display:block;width:100%;min-height:270px;background:#0b1524;color:white;border:1px solid #587087;padding:12px;font:14px monospace;border-radius:8px}}button{{min-height:44px;padding:8px 18px;background:#40d9b0;border:0;border-radius:10px;color:#0b1524;font-weight:700;margin-top:8px}} .form-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}}label{{display:grid;gap:5px;font-size:14px}}input,select{{width:100%;min-height:44px;background:#0b1524;color:white;border:1px solid #587087;border-radius:8px;padding:9px;font:inherit}} .feature-checks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}}.feature-checks label{{display:flex;align-items:center;gap:8px}}.feature-checks input{{width:20px;min-height:20px;accent-color:#40d9b0}}[role=status]{{overflow-wrap:anywhere}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}summary{{cursor:pointer}}.notice{{color:#b2c1d2}}
     </style></head><body><main><h1>NextNearby. {"Command Center" if role in ("owner","admin") else role.title()+" portal"}</h1><p class="notice">Local test mode only. Synthetic data only. No real customer accounts, payments or ad publication. Do not expose this application online.</p><p role="status">{esc(message)}</p>{"".join(sections)}</main></body></html>"""
+
+NEW_PASSWORD = """<label>New test password<input type="password" name="new" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+<label>Repeat new password<input type="password" name="repeat" autocomplete="new-password" required></label>"""
+
+
+def security_forms(token):
+    hidden=f'<input type="hidden" name="token" value="{token}">'
+    current='<label>Current password<input type="password" name="current" autocomplete="current-password" required></label>'
+    return f"""<details><summary>Account security</summary>
+        <form method="post">{hidden}{current}{NEW_PASSWORD}
+        <button name="action" value="change">Change password and sign out everywhere</button></form>
+        <p>A recovery code works once for 15 minutes while this server runs. Generating a new code replaces the old one.</p>
+        <form method="post">{hidden}{current}<button name="action" value="issue">Generate recovery code</button></form>
+        </details>"""
+
 
 def handler(store,auth,port):
     class Handler(BaseHTTPRequestHandler):
@@ -81,13 +96,17 @@ def handler(store,auth,port):
                 <input type="hidden" name="action" value="login">
                 <label>Test username<input required name="username" autocomplete="username"></label>
                 <label>Password<input required type="password" name="password" autocomplete="current-password"></label>
-                <button>Sign in</button></form>""")
+                <button>Sign in</button></form>""" + (f"""<details><summary>Use recovery code</summary>
+                <form method="post"><label>Test username<input name="username" autocomplete="username" required></label>
+                <label>Recovery code<input name="code" type="password" autocomplete="off" required></label>
+                {NEW_PASSWORD}<button name="action" value="recover">Reset password</button></form></details>""" if isinstance(auth,Directory) else ""))
             else:
                 name,role,token=(self.user[k] for k in ("username","role","csrf"))
                 extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
                 if role=="owner":
                     extra+=account_panel(store,auth,token)
                 elif role in ("customer","partner"):
+                    if isinstance(auth,Directory):extra+=security_forms(token)
                     _,d,features=effective(store,name,date.today())
                     extra+=f"""<article><h2>{html.escape(d['plan'].title())}</h2>
                     <p>Monthly preview ${d['cents']/100:.2f} · Billing disabled</p>
@@ -128,6 +147,15 @@ def handler(store,auth,port):
                     value,=fields[key]
                     return value
                 kind=one("action")
+                if kind in ("change","recover"):
+                    if one("new")!=one("repeat") or not 12<=len(one("new"))<=128:
+                        return self.send_page(400,"Enter matching passwords of 12–128 characters.")
+                if kind=="recover":
+                    if (self.user or not isinstance(auth,Directory)
+                            or not member(store,one("username"))[1]["active"]
+                            or not auth.recover(one("username"),one("code"),one("new"))):
+                        return self.send_page(400,"Recovery unavailable. Check the code or contact the local operator.")
+                    return self.send_page(message="Password reset. Sign in again.",cookie="")
                 if kind=="login":
                     sid=auth.login(one("username"),one("password"))
                     if not sid or not member(store,one("username"))[1]["active"]:
@@ -138,6 +166,19 @@ def handler(store,auth,port):
                     return self.send_page(cookie=sid)
                 if not self.user or not secrets.compare_digest(one("token"),self.user["csrf"]):
                     return self.send_error(403)
+                if kind in ("change","issue"):
+                    if not isinstance(auth,Directory) or self.user["role"] not in ("partner","customer"):
+                        return self.send_error(403)
+                    name=self.user["username"]
+                    try:
+                        if kind=="issue":
+                            code=auth.issue_code(name,one("current"))
+                            return self.send_page(message="One-time code (15 minutes) "+code)
+                        auth.change(name,one("current"),one("new"))
+                    except ValueError:
+                        return self.send_page(400,"Check your current password and use a different new password.")
+                    self.user=None
+                    return self.send_page(message="Password changed. Sign in again.",cookie="")
                 if kind=="logout":
                     auth.logout(self.sid)
                     self.user=None
@@ -151,6 +192,7 @@ def handler(store,auth,port):
                     assign(store,name,self.user["username"],int(one("version")),one("plan"),one("code"),
                            one("active")=="active",one("campaign") if role=="partner" else "",date.today())
                     if one("active")=="suspended":
+                        if isinstance(auth,Directory):auth.recovery.pop(name,None)
                         auth.sessions={k:v for k,v in auth.sessions.items() if v[0]!=name}
                     return self.send_page(message="Test membership saved.")
                 if not auth.permits(self.sid,kind+"_write"):return self.send_error(403)

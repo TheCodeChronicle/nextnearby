@@ -65,3 +65,22 @@ class IdentityTests(unittest.TestCase):
         plans[1]["monthly_cents"]=599
         upgraded.save_pricing(plans,1,actor="owner")
         self.assertEqual([r["actor"] for r in upgraded.history("pricing","membership")],["legacy","owner"])
+
+    def test_expiry_and_revocation(self):
+        self.auth.add("user","test-only-user","customer")
+        self.auth.clock=lambda:100
+        def issue():
+            return self.auth.issue_code("user","test-only-user")
+        def recover(code):
+            return self.auth.recover("user",code,"other-password")
+        first=issue()
+        second=issue()
+        self.assertFalse(recover(first))
+        self.auth.clock=lambda:1000
+        self.assertFalse(recover(second))
+        third=issue()
+        for _ in range(5):self.assertFalse(recover("incorrect"))
+        self.assertFalse(recover(third))
+        last=issue()
+        self.auth.reset("user","reset-password")
+        self.assertFalse(recover(last))
