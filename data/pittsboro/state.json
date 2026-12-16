@@ -1,6 +1,555 @@
 {
-  "baseline": true,
-  "agendas": {},
+  "agendas": {
+    "397": {
+      "baseline": true,
+      "board": "3. Board of Adjustment (BOA)",
+      "first_seen": "2026-12-16",
+      "id": "397",
+      "items": [],
+      "meeting_date": "2025-03-06",
+      "ti": true,
+      "title": "Board of Adjustment Meeting Materials - (CANCELLED)",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_03062025-397",
+      "web_checked": true
+    },
+    "423": {
+      "baseline": true,
+      "board": "3. Board of Adjustment (BOA)",
+      "first_seen": "2026-12-16",
+      "id": "423",
+      "items": [],
+      "meeting_date": "2025-03-20",
+      "ti": true,
+      "title": "Board of Adjustment Meeting Materials - 10:00am",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_03202025-423",
+      "web_checked": true
+    },
+    "474": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "474",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA PUBLIC HEARINGS Mayor Shipp will ask for a motion to enter into and exit each Public Heari",
+          "context": "PUBLIC HEARINGS Mayor Shipp will ask for a motion to enter into and exit each Public Hearing. 7.I. Public Hearing: ZTA-2025-02 Unified Development Ordinance (UDO) Amendment To Ch. 9 Mayor Shipp will ask for a motion to enter into and exit each Public Hearing. 7.I. Public Hearing: ZTA-2025-02 Unified",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-01-12",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_01122026-474",
+      "web_checked": true
+    },
+    "475": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "475",
+      "items": [],
+      "meeting_date": "2026-02-09",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_02092026-475",
+      "web_checked": true
+    },
+    "476": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "476",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB ACTION ITEMS 8.I. Request: PB-25-548 Corbinton Major Subdivision Staff",
+          "context": "ACTION ITEMS 8.I. Request: PB-25-548 Corbinton Major Subdivision Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-03-09",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.-FINAL",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_03092026-476",
+      "web_checked": true
+    },
+    "477": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "477",
+      "items": [],
+      "meeting_date": "2026-04-07",
+      "ti": true,
+      "title": "Board of Commissioners Budget Retreat Meeting Materials-10 a.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_04072026-477",
+      "web_checked": true
+    },
+    "478": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "478",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "2026-01-UDO",
+          "context": "ons, and recommendations. Planning Board Approval: Planning Board recommends the approval as per the March 16, 2026 Planning Board meeting and per the attached signed Consistency Statement. Suggested Motion: \u201c \u2026 a motion to approve the attached amendment to the Unified Development Ordinance ZTA-2026",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "2026-03-UDO",
+          "context": "requirements, regulations, and recommendations. Planning Board Approval: Planning Board recommends the approval as per the March 16, 2026 Planning Board meeting and per the attached signed Consistency Statement. Suggested Motion: \u201c \u2026 a motion to approve the Unified Development Ordinance of ZTA-2026-",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "2026-04-UDO",
+          "context": "s and acceptance of streets requirements, regulations, and recommendations. Planning Board Recommendation: Recommended approval of ZTA-2026-04 as presented March 16, 2026 and signed consistency statement. Suggested Motion: \u201c \u2026 a motion to approve the Unified Development Ordinance Amendment ZTA-2026-",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX PUBLIC HEARINGS Mayor Shipp will ask for a motion to enter into and exit each Public Heari",
+          "context": "PUBLIC HEARINGS Mayor Shipp will ask for a motion to enter into and exit each Public Hearing. 7.I. Annexation Petition: Chatham Community Church A-2025-06, PB-25-678 Action: Conduct Public Hearing. Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-13",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.-FINAL",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_04132026-478",
+      "web_checked": true
+    },
+    "479": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "479",
+      "items": [],
+      "meeting_date": "2026-05-11",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_05112026-479",
+      "web_checked": true
+    },
+    "488": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "488",
+      "items": [],
+      "meeting_date": "2026-01-20",
+      "ti": true,
+      "title": "CANCELLED-Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_01202026-488",
+      "web_checked": true
+    },
+    "489": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "489",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB NEW BUSINESS 7.I. PB-25-548 Corbinton Major Subdivision Preliminary Plat Staff",
+          "context": "NEW BUSINESS 7.I. PB-25-548 Corbinton Major Subdivision Preliminary Plat Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-02-16",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_02162026-489",
+      "web_checked": true
+    },
+    "490": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "490",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "2026-03-PLANT",
+          "context": "Pittsboro Specifications as a way to better establish a clear regulatory framework and enhance transparency regarding planting requirements, regulations, and recommendations. Suggested Motion: \u201c \u2026 a motion to approve the attached Consistency Statement and to recommend approval of ZTA-2026-03 as pres",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ ACTION ITEMS 6.I. PB-25-345 Cooper Property Rezoning Staff",
+          "context": "ACTION ITEMS 6.I. PB-25-345 Cooper Property Rezoning Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-03-16",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_03162026-490",
+      "web_checked": true
+    },
+    "491": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "491",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA ACTION ITEMS 6.I. Text Amendment Request: ZTA-2026-05-Section 12.12 Definitions Staff",
+          "context": "ACTION ITEMS 6.I. Text Amendment Request: ZTA-2026-05-Section 12.12 Definitions Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-20",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_04202026-491",
+      "web_checked": true
+    },
+    "492": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "492",
+      "items": [],
+      "meeting_date": "2026-05-18",
+      "ti": true,
+      "title": "CANCELLED-Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_05182026-492",
+      "web_checked": true
+    },
+    "493": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "493",
+      "items": [],
+      "meeting_date": "2026-06-15",
+      "ti": true,
+      "title": "CANCELLED-Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_06152026-493",
+      "web_checked": true
+    },
+    "550": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "550",
+      "items": [],
+      "meeting_date": "2026-06-08",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_06082026-550",
+      "web_checked": true
+    },
+    "554": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "554",
+      "items": [],
+      "meeting_date": "2026-06-22",
+      "ti": true,
+      "title": "Special Joint Session of the Board of Commissioners-Executive Meeting with Chatham County, Town of Siler City and Town of Goldston 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_06222026-554",
+      "web_checked": true
+    },
+    "556": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "556",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA ACTION ITEMS 8.I. Unified Development Ordinance (UDO) Amendment: ZTA-2026-04 Consistency (",
+          "context": "ACTION ITEMS 8.I. Unified Development Ordinance (UDO) Amendment: ZTA-2026-04 Consistency (Revised 7.13.2026) Planning Board",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-13",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_07132026-556",
+      "web_checked": true
+    },
+    "557": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "557",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA DISCUSSION ITEMS 9.I. Draft Text Amendment Discussion: ZTA-2026-07 Stormwater Suggested Mo",
+          "context": "DISCUSSION ITEMS 9.I. Draft Text Amendment Discussion: ZTA-2026-07 Stormwater Suggested Motion: Discussion only. Documents: ZTA-2026-07 MEMO",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-20",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_07202026-557",
+      "web_checked": true
+    },
+    "560": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "560",
+      "items": [],
+      "meeting_date": "2026-08-10",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_08102026-560",
+      "web_checked": true
+    },
+    "563": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "563",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ ACTION ITEMS 8.I. PB-26-215 Intrepid Build Rezoning Staff",
+          "context": "ACTION ITEMS 8.I. PB-26-215 Intrepid Build Rezoning Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-17",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_08172026-563",
+      "web_checked": true
+    },
+    "566": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "566",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ PUBLIC HEARINGS 7.I. Public Hearing: PB-26-215 Intrepid Build Rezoning Action: Conduct Pub",
+          "context": "PUBLIC HEARINGS 7.I. Public Hearing: PB-26-215 Intrepid Build Rezoning Action: Conduct Public Hearing. Advisory Board",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP \u201cMotion to authorize staff to develop proposed steering committees for the Economic Develo",
+          "context": "\u201cMotion to authorize staff to develop proposed steering committees for the Economic Development Strategic Plan and Downtown Master Plan for consideration by the Board of Commissioners at its October meeting.\u201d",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP \u201cMotion to authorize the Town Manager to execute agreements to facilitate Scale Chatham in",
+          "context": "\u201cMotion to authorize the Town Manager to execute agreements to facilitate Scale Chatham in partnership with NC IDEA and surrounding communities.\u201d Documents: ECONOMIC DEVELOPMENT STRATEGIC PLANNING AND COORDINATION_TT_JLF_V3 CLB.PDF 8.II. Budget Amendment: Downtown Master Plan And Parking Study Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-14",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_09142026-566",
+      "web_checked": true
+    },
+    "569": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "569",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 2.1, 2.2, 2.4, D2.PDF 9.II. Preliminary Plat Request: PB-25-606 Roberts Run Staff",
+          "context": "2.1, 2.2, 2.4, D2.PDF 9.II. Preliminary Plat Request: PB-25-606 Roberts Run Staff",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-21",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials - 6pm",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_09212026-569",
+      "web_checked": true
+    },
+    "570": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "570",
+      "items": [],
+      "meeting_date": "2026-09-28",
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_09282026-570",
+      "web_checked": true
+    },
+    "571": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "571",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP ACTION ITEMS 8.I. Appointment: Strategic Economic Development Plan Steering Committee Staf",
+          "context": "ACTION ITEMS 8.I. Appointment: Strategic Economic Development Plan Steering Committee Staff",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB PUBLIC HEARINGS 7.I. Request: PB-25-606 Roberts Run Major Subdivision Preliminary Plat Adv",
+          "context": "PUBLIC HEARINGS 7.I. Request: PB-25-606 Roberts Run Major Subdivision Preliminary Plat Advisory Board",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-12",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_10122026-571",
+      "web_checked": true
+    },
+    "574": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "574",
+      "items": [],
+      "meeting_date": "2026-10-19",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_10192026-574",
+      "web_checked": true
+    },
+    "579": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "579",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA MISCELLANEOUS 6.I. Presentation: Transportation On Demand (TOD) Presented by Anna Testerma",
+          "context": "MISCELLANEOUS 6.I. Presentation: Transportation On Demand (TOD) Presented by Anna Testerman, Executive Director of Chatham Transit Network. Documents: 11.09.26 TOD PRESENTATION.PDF 6.II. Update: Response To Unified Development Ordinance (UDO) Policy & Regulatory Request From Board Of Commissioners S",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-09",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_11092026-579",
+      "web_checked": true
+    },
+    "581": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "581",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "2026-11-MEMO",
+          "context": "Staff Recommendation: Staff recommends approval and supports consideration of this amendment ZTA-2026-11 to provide clarity for development within the Town\u2019s planning jurisdiction. Suggested Motion: \u201c\u2026a motion to recommend approval of the ordinance ZTA-2026- 11 amending the Town of Pittsboro Unified",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB ACTION ITEMS 8.I. Request: ZTA-2026-11 Conservation Subdivision Advisory Board",
+          "context": "ACTION ITEMS 8.I. Request: ZTA-2026-11 Conservation Subdivision Advisory Board",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-16",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_11162026-581",
+      "web_checked": true
+    },
+    "584": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "584",
+      "items": [],
+      "meeting_date": "2026-12-02",
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting-Budget Scoping Session",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_12022026-584",
+      "web_checked": true
+    },
+    "585": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "585",
+      "items": [],
+      "meeting_date": "2026-12-08",
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting-Town Hall Interior Design Work Session",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_12082026-585",
+      "web_checked": true
+    },
+    "586": {
+      "baseline": true,
+      "board": "1. Board of Commissioners (BOC)",
+      "first_seen": "2026-12-16",
+      "id": "586",
+      "items": [],
+      "meeting_date": "2026-12-14",
+      "ti": true,
+      "title": "Board of Commissioners Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_12142026-586",
+      "web_checked": true
+    },
+    "589": {
+      "baseline": true,
+      "board": "6. Planning Board (PB)",
+      "first_seen": "2026-12-16",
+      "id": "589",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB ACTION ITEMS 7.I. Request: ZTA-2026-11 Conservation Subdivision Advisory Board",
+          "context": "ACTION ITEMS 7.I. Request: ZTA-2026-11 Conservation Subdivision Advisory Board",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-21",
+      "ti": true,
+      "title": "Planning Board Regular Meeting Materials-6 p.m.",
+      "url": "https://www.pittsboronc.gov/AgendaCenter/ViewFile/Agenda/_12212026-589",
+      "web_checked": true
+    }
+  },
+  "baseline": false,
   "meetings": [],
-  "project_coverage": "not_connected"
+  "project_coverage": "available"
 }
