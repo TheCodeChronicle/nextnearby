@@ -2,3 +2,9 @@
 .business-tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.business-tiles a{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:12px;min-height:48px;font-size:13px;font-weight:650}.business-tiles span{color:var(--brand)}.save-project{display:block;margin:8px 0}.save-project[aria-pressed=true]{color:var(--brand);font-weight:700}@media(min-width:800px){.business-tiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
 .follow-wrapper:has(>.town[hidden]){display:none}.follow-wrapper{display:grid;gap:5px}.follow-town,.followed-card button{min-height:44px;border:1px solid var(--line);background:var(--panel);color:var(--brand);border-radius:12px;padding:8px 12px;font:inherit;font-size:13px;cursor:pointer}.follow-town[aria-pressed=true]{font-weight:700}.followed-card{display:flex;align-items:center;gap:8px;justify-content:space-between;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px}.followed-card a{flex:1;font-weight:650}.following-filter{display:flex!important;gap:8px;align-items:center}.following-filter input{width:auto!important;min-height:0!important}
+#home-updates:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:14px}
+#home-updates strong{color:var(--ink)}
+#home-updates span{font-weight:650}
+.bottom-nav a{position:relative}
+.update-badge{position:absolute;top:0;left:54%;background:var(--brand);color:var(--panel);font-size:11px;line-height:17px;min-width:17px;border-radius:12px;padding:0 4px;text-align:center}
+#update-inbox{scroll-margin-top:82px}

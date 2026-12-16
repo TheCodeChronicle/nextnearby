@@ -22,6 +22,10 @@ on:
       - 'publish_saved.py'
       - 'publish_map.py'
       - 'docs/saved/saved.js'
+      - 'docs/home-updates.js'
+      - 'docs/update-summary.js'
+      - 'docs/index.html'
+      - 'render.py'
       - 'docs/map/map.js'
       - 'docs/search/index.html'
       - 'docs/search/search.js'
@@ -49,6 +53,8 @@ jobs:
       - run: python -m playwright install --with-deps chromium
       - run: node --check docs/search/search.js
       - run: node --check docs/saved/saved.js
+      - run: node --check docs/home-updates.js
+      - run: node --check docs/update-summary.js
       - run: node --check docs/map/map.js
       - run: python qa_search.py
       - run: python qa_portal.py

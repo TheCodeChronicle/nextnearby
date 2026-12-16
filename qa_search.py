@@ -31,6 +31,9 @@ with sync_playwright() as p:
   errors=[]
   a.set_default_timeout(10000)
   a.on("pageerror",lambda e: errors.append(str(e)))
+  a.goto(f'http://127.0.0.1:{srv.server_port}/')
+  assert a.locator("#home-updates").is_hidden()
+  assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('projects.json'))")
   a.goto(f'http://127.0.0.1:{srv.server_port}/search/')
   a.wait_for_selector('article',timeout=4000)
   assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('milestones.json'))")
@@ -195,7 +198,8 @@ with sync_playwright() as p:
    with source.expect_download() as dl:
     source.locator("#export-list").click()
    backup=dl.value.path()
-   target=b.new_page(viewport={"width":320,"height":820})
+   shared=b.new_context(viewport={"width":320,"height":820})
+   target=shared.new_page()
    target.set_default_timeout(4000)
    target.goto(base+"/saved/")
    target.locator("#transfer summary").click()
@@ -217,8 +221,15 @@ with sync_playwright() as p:
    target.wait_for_selector("#watch-list article")
    assert target.locator("#watch-list article").count()==1
    target.evaluate("""()=>{const k='nextnearby-searches-v1',w=JSON.parse(localStorage[k]),id=JSON.parse(localStorage['nextnearby-saved-v1'])[0];w[0].seen[id]='Earlier';localStorage[k]=JSON.stringify(w);localStorage['nextnearby-snapshot-v1']=JSON.stringify({towns:['cary'],stages:w[0].seen})}""")
-   target.goto(base+"/saved/")
-   target.locator("#update-inbox summary").click()
+   target.goto(base+"/")
+   target.wait_for_selector("#home-updates")
+   assert target.locator(".update-badge").inner_text()=="1"
+   assert target.evaluate("document.body.scrollWidth")<=320
+   watcher=target.context.new_page()
+   watcher.goto(base+"/")
+   watcher.wait_for_selector("#home-updates")
+   target.locator("#home-updates").click()
+   target.wait_for_selector("#update-inbox[open]")
    target.wait_for_selector("#update-feed a")
    assert target.locator("#update-feed a").count()==1
    for choice in ("town","alert"):
@@ -237,12 +248,15 @@ with sync_playwright() as p:
    target.locator("#update-filter").select_option("all")
    target.locator("#review-visible").click()
    assert target.locator("#update-feed a").count()==0
+   watcher.wait_for_selector("#home-updates",state="hidden",timeout=4000)
+   assert watcher.locator(".update-badge").is_hidden()
+   watcher.close()
    target.reload()
    target.wait_for_selector("#saved-results article")
    assert target.locator("#update-total").text_content()==""
    target.goto(base+"/search/#town-updates")
    target.wait_for_selector("#town-updates[open]")
-   target.close()
+   shared.close()
    source.close()
   a.goto(f"http://127.0.0.1:{srv.server_port}/search/")
   a.wait_for_selector("#results h2 a")

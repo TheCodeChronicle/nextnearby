@@ -31,7 +31,7 @@ def generate(root=ROOT):
 <p><a href="../search/">Find developments to save</a></p></section>
 <section id="followed-towns"><h2>My Towns</h2><p>Follow communities from the homepage. Your choices stay in this browser.</p>
 <div id="followed-list" class="grid"></div><p><a href="../search/?following=1">Search my towns</a> · <a href="../#areas">Find towns to follow</a></p></section>
-<script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="saved.js" defer></script><script src="transfer.js" defer></script>"""
+<script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="../update-summary.js" defer></script><script src="saved.js" defer></script><script src="transfer.js" defer></script>"""
     (folder/"index.html").write_text(page("Saved developments",body,"../"),encoding="utf-8")
 if __name__=="__main__":
     generate()
