@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "mode": "test",
+  "billing_enabled": false,
+  "enforcement_enabled": false,
+  "plans": [
+    {
+      "id": "explorer",
+      "name": "Explorer",
+      "monthly_cents": 0,
+      "features": [
+        "browse",
+        "map",
+        "categories"
+      ],
+      "saved_limit": 5,
+      "town_limit": 2
+    },
+    {
+      "id": "plus",
+      "name": "Plus",
+      "monthly_cents": 399,
+      "features": [
+        "alerts",
+        "ad_free"
+      ],
+      "saved_limit": null,
+      "town_limit": null
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "monthly_cents": 1999,
+      "features": [
+        "advanced_filters",
+        "activity_reports",
+        "commercial_intelligence"
+      ],
+      "saved_limit": null,
+      "town_limit": null
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "monthly_cents": 7999,
+      "features": [
+        "market_analytics",
+        "exports",
+        "competitor_monitoring",
+        "custom_reports"
+      ],
+      "saved_limit": null,
+      "town_limit": null
+    }
+  ],
+  "sponsorships": [
+    {
+      "id": "town",
+      "monthly_cents": 4900
+    },
+    {
+      "id": "category",
+      "monthly_cents": 7900
+    },
+    {
+      "id": "featured_business",
+      "monthly_cents": 9900
+    },
+    {
+      "id": "county",
+      "monthly_cents": 19900
+    },
+    {
+      "id": "region",
+      "monthly_cents": 39900
+    },
+    {
+      "id": "exclusive_region",
+      "monthly_cents": 79900
+    }
+  ],
+  "policy": {
+    "public_access_unchanged": true,
+    "sponsor_disclosure_required": true,
+    "sponsors_cannot_change_editorial_records": true,
+    "commercial_reuse_review_required": true
+  }
+}

@@ -1,0 +1,17 @@
+name: Monetization test mode
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['monetization.json','monetization.py','test_monetization.py','owner_command.py','.github/workflows/monetization-test.yml']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_monetization
+      - run: python3 -c "from monetization import load,preview; print([preview(load(),p) for p in ('explorer','plus','pro','business')])"
