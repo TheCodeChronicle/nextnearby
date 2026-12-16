@@ -65,7 +65,7 @@ if __name__=="__main__":
                     self.headers.append(" ".join("".join(self.parts).split()))
                     self.in_header=False
         today=date.today()
-        payload=urlencode({"worktypelist":"COMMERCIAL","BeginDate":(today-timedelta(days=7)).isoformat(),"EndDate":today.isoformat(),"PermitSearch":"Search"}).encode()
+        payload=urlencode({"worktypelist":"COMMERCIAL","BeginDate":(today-timedelta(days=30)).strftime("%m/%d/%Y"),"EndDate":(today+timedelta(days=1)).strftime("%m/%d/%Y"),"PermitSearch":"Search"}).encode()
         with urlopen(Request(endpoint,data=payload,headers={"User-Agent":agent}),timeout=20) as response:
             raw=response.read(2000001)
         if len(raw)>2000000: raise RuntimeError("Response size limit")
