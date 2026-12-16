@@ -2,7 +2,8 @@ import json
 import tempfile
 import unittest
 from pathlib import Path
-from research_queue import build, flags
+from research_queue import build, flags, aliases, evidence_date_flags
+from datetime import date
 
 class ResearchQueueTests(unittest.TestCase):
     def test_flags(self):
@@ -32,6 +33,37 @@ class ResearchQueueTests(unittest.TestCase):
             result = build(root)
             self.assertEqual(len(result["errors"]), 1)
             self.assertEqual(result["record_count"], 0)
+
+    def test_event_date_flags(self):
+        as_of = date(2026, 12, 15)
+        cases = [(None, "event_date_missing"), ("2026-11", "event_date_not_day_precision"),
+                 ("2026-02-30", "event_date_invalid"), ("2027-01-01", "future_event_date"),
+                 ("2026-01-01", "older_event_review")]
+        for value, expected in cases:
+            with self.subTest(value=value):
+                self.assertIn(expected, evidence_date_flags({"event_date": value}, as_of))
+        self.assertEqual(evidence_date_flags({"event_date": "2026-12-01"}, as_of), [])
+
+    def test_explicit_aliases(self):
+        self.assertEqual(aliases("Ballantine Dairy Farms (formerly Gallaway Crossing)"),
+                         {"ballantine dairy farms", "gallaway crossing"})
+        self.assertEqual(aliases("Depot 499 (FKA Example Retail)"),
+                         {"depot 499", "example retail"})
+
+    def test_alias_match_stays_within_municipality(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "research").mkdir()
+            for city in ("apex", "garner"):
+                folder = root / "data" / city
+                folder.mkdir(parents=True)
+                (folder / "projects.json").write_text(json.dumps({city: {"name": "New Place (formerly Old Plaza)"}}))
+            row = {"name": "Old Plaza", "jurisdiction": "Apex", "source": "https://example.org", "event_date": "2026-12-01"}
+            (root / "research" / "development-candidates-example.json").write_text(json.dumps({"as_of": "2026-12-15", "records": [row]}))
+            result = build(root)
+            self.assertEqual(result["records"][0]["municipal_alias_matches"], ["apex"])
+            self.assertIn("possible_renamed_project", result["records"][0]["flags"])
+            self.assertFalse(result["publication_allowed"])
 
 if __name__ == "__main__":
     unittest.main()
