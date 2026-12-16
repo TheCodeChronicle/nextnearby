@@ -246,6 +246,46 @@
         "opening_confirmed": false
       },
       "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "7 Brew Coffee",
+      "source": "https://locations.7brew.com/nc/garner/16074-north-carolina-50",
+      "address": "16074 NC Highway 50",
+      "reported_stage": "Official location page lists the Garner stand and December 2 customer review; operating evidence, exact opening date unverified",
+      "additional_source": "https://welcome-to-garner.beehiiv.com/p/welcome-to-garner-clayton-9f6b",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Little Caesars — Fayetteville Road",
+      "source": "https://order.littlecaesars.com/en-us/order/pickup/stores/21383/order-time/",
+      "address": "4458 Fayetteville Road",
+      "reported_stage": "Official ordering page active; WRAL September 25 report identifies newly opened location; exact opening day unverified",
+      "additional_source": "https://www.wral.com/wral.com/lifestyles/food/foodie-news-hunger-action-september-25-2026/",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Satori",
+      "source": "https://tfg.tlbm.cc/news?area=Garner&view=opening",
+      "reported_stage": "Restaurant announced for former Ragazzi's; historical report, current status unverified",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Dave's Hot Chicken",
+      "source": "https://www.wral.com/news/local/foodie-news-saves-hot-chicken-garner-july-2026/",
+      "reported_stage": "July 2026 restaurant announcement; current opening status unverified",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
+      "publication_status": "hold_pending_reconciliation"
     }
   ]
 }
