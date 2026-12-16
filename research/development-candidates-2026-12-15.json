@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-12-15",
+  "status": "research_candidates_require_source_refresh",
+  "records": [
+    {
+      "name": "Shops at Waterstone",
+      "jurisdiction": "Hillsborough",
+      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "reported_stage": "under review",
+      "opening_verified": false
+    },
+    {
+      "name": "Waterstone South",
+      "jurisdiction": "Hillsborough",
+      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "reported_stage": "rezoning approved; awaiting site plans",
+      "opening_verified": false
+    },
+    {
+      "name": "Paliouras Tract",
+      "jurisdiction": "Hillsborough",
+      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "reported_stage": "remaining parcels awaiting proposals",
+      "opening_verified": false
+    },
+    {
+      "name": "Oakdale Village outparcel",
+      "jurisdiction": "Hillsborough",
+      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "reported_stage": "earlier phase constructed",
+      "opening_verified": false
+    },
+    {
+      "name": "Moren Tract",
+      "jurisdiction": "Hillsborough",
+      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "reported_stage": "future commercial phases",
+      "opening_verified": false
+    },
+    {
+      "name": "PLAN2610-0003",
+      "jurisdiction": "Harnett County",
+      "source": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
+      "reported_stage": "proposed commercial rezoning",
+      "acreage": 4.5,
+      "opening_verified": false
+    },
+    {
+      "name": "PLAN2611-0002",
+      "jurisdiction": "Harnett County",
+      "source": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
+      "reported_stage": "proposed commercial rezoning",
+      "acreage": 2.79,
+      "opening_verified": false
+    }
+  ]
+}
