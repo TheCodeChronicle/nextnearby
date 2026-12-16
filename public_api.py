@@ -1,7 +1,7 @@
 """Read-only public development API adapter. No applicant or owner fields."""
 import re
 from urllib.parse import urlencode
-from devmap import fetch_json, merge
+from devmap import fetch_json, merge, key_of
 
 MORRISVILLE = "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0"
 FIELDS = "OBJECTID,PROJ_NAME,PROJ_DES,STATUS,PROJ_NUM"
@@ -48,8 +48,8 @@ def fetch_projects(fetch_fn=fetch_json):
 
 def merge_preserving(prev, current, today):
     # Preserve curated evidence and old records when a feed omits them.
-    eligible = [p for p in current if not (p["name"].lower().strip() in prev and
-                prev[p["name"].lower().strip()].get("source_adapter") != p.get("source_adapter", "morrisville_api"))]
+    eligible = [p for p in current if not (key_of(p) in prev and
+                prev[key_of(p)].get("source_adapter") != p.get("source_adapter", "morrisville_api"))]
     updated, events = merge(prev, eligible, today)
     return {**prev, **updated}, events
 
