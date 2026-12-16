@@ -699,6 +699,7 @@ def run_town(slug, today):
                    "chapelhill_arcgis": lambda: chapelhillmap.fetch_projects(),
                    "carrboro_arcgis": lambda: carrboromap.fetch_projects(),
                    "durham_arcgis": lambda: durhammap.fetch_projects(today=today)}.get(pj, lambda: hollymap.fetch_projects(today))()
+        state["project_coverage"] = "available" if current else "empty_source"
         merged, changes = devmap.merge(prev, current, today)
         from collections import Counter
         print(f"development map: {len(current)} projects; groups={dict(Counter(p.get('group') for p in current))}; "
@@ -706,9 +707,11 @@ def run_town(slug, today):
         for e in changes:
             print(f"  change: {e}")
     except StopIteration:
+        state["project_coverage"] = "not_connected"
         print("no development map for this town")
         merged = prev
     except Exception as e:
+        state["project_coverage"] = "source_error"
         print(f"! development map failed: {e}", file=sys.stderr)
         merged = prev
     state["projects"] = merged
@@ -729,7 +732,9 @@ def run_town(slug, today):
     summary = {"slug": slug, "name": town["name"], "business": len(biz),
                "building": sum(1 for p in biz if render.effective_status(p) == "under construction"),
                "meetings": render.upcoming_html(state, today).count('class="meeting"'),
-               "agenda_items": len(render.build_projects(state, today))}
+               "agenda_items": len(render.build_projects(state, today)),
+               "commercial_leads": len(render.commercial_agenda_leads(state, today)),
+               "project_coverage": state.get("project_coverage", "unknown")}
     (data_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     return summary
 
