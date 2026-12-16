@@ -1,0 +1,198 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Veridea",
+      "category": "Mixed-use",
+      "source": "https://apexnc.org/910/Veridea",
+      "reported_stage": "1,100 acres; phased delivery expected throughout 2027; parent development",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:450",
+        "fid:467",
+        "fid:517",
+        "fid:569",
+        "fid:571",
+        "fid:597",
+        "fid:600",
+        "fid:627",
+        "fid:629",
+        "fid:637",
+        "fid:662",
+        "fid:683",
+        "fid:726",
+        "fid:746"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "NC Children's hospital",
+      "category": "Healthcare",
+      "source": "https://apexnc.org/910/Veridea",
+      "reported_stage": "Future hospital campus announced July 10 2025; opening unverified",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:711",
+        "fid:712"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Home2 Suites by Hilton",
+      "category": "Hotel",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Construction reported",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:603"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Apex Medical Center",
+      "category": "Healthcare",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Proposed; 54100 sq ft",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:606"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Grace Christian School",
+      "category": "Education",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Construction reported",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:579"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Shoppes-Grocery at Depot 499",
+      "category": "Retail",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Report approval February 26 2026; renamed The Junction in repository; construction reported there",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:622"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Apex Commerce South",
+      "category": "Commercial",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Proposed; 460950 sq ft",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:658"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "West Village Commons",
+      "category": "Commercial",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Proposed; 39808 sq ft",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Sweetwater Animal Hospital",
+      "category": "Veterinary",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Construction reported",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:616"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Veridea South Industrial 2",
+      "category": "Industrial",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Proposed; 589680 sq ft",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:726"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Wake Tech Conlon Western Wake Campus",
+      "category": "Education",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "Proposed; 142122 sq ft site plan; broader campus may differ",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:665",
+        "fid:666"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Apex Gateway Phase 2C South",
+      "category": "Industrial",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+      "reported_stage": "PDF screenshot shows proposed; extracted search text says withdrawn. Resolve discrepancy before publication.",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:514",
+        "fid:717"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Tingen Road Bicycle & Pedestrian Tunnel",
+      "category": "Transportation",
+      "source": "https://apexnc.org/1851/Feasibility-Studies",
+      "reported_stage": "Council halted advancement March 24 2026",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Pleasant Park Access Study",
+      "category": "Transportation",
+      "source": "https://apexnc.org/1851/Feasibility-Studies",
+      "reported_stage": "Feasibility evaluation underway as of November 2 2026",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:240",
+        "fid:736"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Apex Peakway Southeast Connector",
+      "category": "Transportation",
+      "source": "https://apexnc.org/1851/Feasibility-Studies",
+      "reported_stage": "Feasibility study complete; construction unfunded",
+      "jurisdiction": "Apex",
+      "opening_verified": false,
+      "potential_existing_keys": [
+        "fid:544"
+      ],
+      "deduplication": "Research evidence; reconcile project aliases before publication"
+    }
+  ]
+}
