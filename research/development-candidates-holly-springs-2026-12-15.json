@@ -273,7 +273,14 @@
         "pn:15-mas-04-a04",
         "pn:21-dp-05",
         "pn:22-dp-07"
-      ]
+      ],
+      "latest_planning_evidence": {
+        "source": "https://www.hollyspringsnc.gov/2287/21-DP-05",
+        "claim": "Town lists under construction; 18540 square foot restaurant, retail, medical and personal service center",
+        "project_id": "21-DP-05",
+        "reviewed_on": "2026-12-15",
+        "limitation": "Official planning page status; milestone date and actual opening unconfirmed"
+      }
     },
     {
       "name": "Duke Operations & Training Facility",
@@ -296,6 +303,42 @@
       "opening_verified": false,
       "source_freshness": "Official source checked December 15 2026",
       "potential_existing_keys": []
+    },
+    {
+      "name": "OG Prime Restaurant",
+      "source": "https://www.hollyspringsnc.gov/2765/24-DP-02-PLDP202400037",
+      "reported_stage": "Proposed 5280 square foot restaurant on 1.48 acres",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official project page retrieved December 15 2026; status effective date unspecified",
+      "latest_planning_evidence": {
+        "source": "https://www.hollyspringsnc.gov/2765/24-DP-02-PLDP202400037",
+        "claim": "Proposed 5280 square foot restaurant on 1.48 acres",
+        "project_id": "24-DP-02",
+        "reviewed_on": "2026-12-15",
+        "limitation": "Official planning page status; milestone date and actual opening unconfirmed"
+      },
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Oakview",
+      "source": "https://hollyspringsnc.gov/2434/22-DP-03-PLDP202200061",
+      "reported_stage": "Town lists under construction; two retail buildings, food hall and hotel",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official project page retrieved December 15 2026; status effective date unspecified",
+      "latest_planning_evidence": {
+        "source": "https://hollyspringsnc.gov/2434/22-DP-03-PLDP202200061",
+        "claim": "Town lists under construction; two retail buildings, food hall and hotel",
+        "project_id": "22-DP-03",
+        "reviewed_on": "2026-12-15",
+        "limitation": "Official planning page status; milestone date and actual opening unconfirmed"
+      },
+      "potential_existing_keys": [
+        "pn:20-mas-02-a02",
+        "pn:22-dp-03",
+        "pn:23-dp-13"
+      ]
     }
   ]
 }
