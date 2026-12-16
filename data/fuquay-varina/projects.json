@@ -2139,7 +2139,7 @@
       "construction_start": "2025-06-10",
       "proposed": null
     },
-    "description": "Construction of homes is underway for Rowland\u2019s Grant Subdivision, to be located at 5906 Hilltop Road. This open space development features 232 single-family lots averaging 8,001 square feet, with 55.610 acres of open space on 110.185 total acres.",
+    "description": "Construction of homes is underway for Rowland’s Grant Subdivision, to be located at 5906 Hilltop Road. This open space development features 232 single-family lots averaging 8,001 square feet, with 55.610 acres of open space on 110.185 total acres.",
     "first_seen": "2026-12-02",
     "group": "homes",
     "id": 70,
@@ -3040,5 +3040,293 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Residential"
+  },
+  "lowes foods – academy village": {
+    "name": "Lowes Foods – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "potbelly sandwich shop – academy village": {
+    "name": "Potbelly Sandwich Shop – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "the toasted yolk – academy village": {
+    "name": "The Toasted Yolk – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "chicken salad chick – academy village": {
+    "name": "Chicken Salad Chick – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "kiichi ramen – academy village": {
+    "name": "Kiichi Ramen – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "the little gym – academy village": {
+    "name": "The Little Gym – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "club pilates – academy village": {
+    "name": "Club Pilates – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "avalon nails – academy village": {
+    "name": "Avalon Nails – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "wells family dentistry – academy village": {
+    "name": "Wells Family Dentistry – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "atlantic union bank – academy village": {
+    "name": "Atlantic Union Bank – Academy Village",
+    "status": "Status unknown",
+    "description": "Signed tenant at Academy Village, East Academy Street and Old Honeycutt Road. Developer estimates center delivery Q2 2027; individual opening date unconfirmed.",
+    "link": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "alpaca chicken – gold leaf crossing": {
+    "name": "Alpaca Chicken – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "mezeh mediterranean grill – gold leaf crossing": {
+    "name": "Mezeh Mediterranean Grill – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "firebirds wood fired grill – gold leaf crossing": {
+    "name": "Firebirds Wood Fired Grill – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "super chix – gold leaf crossing": {
+    "name": "Super Chix – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "paris baguette – gold leaf crossing": {
+    "name": "Paris Baguette – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "nothing bundt cakes – gold leaf crossing": {
+    "name": "Nothing Bundt Cakes – Gold Leaf Crossing",
+    "status": "Status unknown",
+    "description": "Confirmed tenant per town economic development department. Businesses anticipated to open summer 2027; individual date unconfirmed.",
+    "link": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
