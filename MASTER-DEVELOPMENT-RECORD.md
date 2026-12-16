@@ -193,3 +193,9 @@ The directory reads stored memberships together and renders up to 12 editors wit
 The private synthetic portal now displays current plan features, monthly price previews, benefit end dates and fallback prices using today's catalog. Expired discounts return to standard pricing. Temporary grants revert to Explorer. Locked grants have no scheduled end. Customers and partners can compare plans and check one code at a time. Eligibility comes from the signed-in member and existing offer rules. The preview is read-only, never stacks offers, and does not restart active grants. Only the owner assigns benefits. No checkout, renewal, charge or public paywall was enabled.
 
 128 Python tests passed locally. Chromium checked the offer form, plan comparison and account recovery at 320, 390 and 1280 pixels, plus owner MFA, directory editing and partner approvals. All six changed files matched main. Hosted CI results unavailable. The private preview has not been deployed.
+
+## 2026-12-16 • 6a71ad3 • owner audit timeline
+
+Local synthetic Command Center only. View audit timeline combines identity, membership, membership pricing, offer, campaign and partner request events. Filter by partial account or record ID, exact actor, type and inclusive UTC dates. Each page shows 20 events, newest first. Expand revisions to compare selected business fields. Identity events show the role and action only. Credential material is excluded. Owner authentication and request token checks apply on every request. No separate immutable retention service or failed-login log is implied.
+
+130 Python tests passed locally, including access restrictions, date validation, literal ID lookup and pagination. Chromium at 390 pixels verified partner request filtering and approval details. Portal recovery and offer checks also passed at 320, 390 and 1280 pixels. Six files matched the commit. Hosted CI results unavailable. No public deployment or change to billing.
