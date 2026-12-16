@@ -80,3 +80,11 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["group"],"other")
         self.assertIsNone(rows[0]["dates"]["construction_start"])
+
+    def test_business_mentions(self):
+        from business_names import mentions, title_mentions
+        record={"group":"business","name":"Trader Joe’s tenant upfit","description":"Near Publix"}
+        self.assertEqual(title_mentions(record),["Trader Joe's"])
+        self.assertEqual(mentions(record),["Publix","Trader Joe's"])
+        self.assertEqual(mentions({"group":"business","name":"Target completion date"}),[])
+        self.assertEqual(mentions({"group":"homes","description":"Near Walmart"}),[])
