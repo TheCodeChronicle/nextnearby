@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Tractor Supply",
+      "category": "Retail",
+      "source": "https://www.lillingtonnc.org/planning/longrange-planning-special-projects.asp",
+      "reported_stage": "Town planning page reports construction along NC 210 South; current opening not verified",
+      "jurisdiction": "lillington",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Downtown revitalization municipal service district",
+      "category": "Planning",
+      "source": "https://lillingtonnc.org/announcements.asp?bid=3380&btid=26",
+      "reported_stage": "Report dated December 9 2026 proposes district; adoption not verified",
+      "jurisdiction": "lillington",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "2026 Comprehensive Land Use Plan",
+      "category": "Planning",
+      "source": "https://lillingtonnc.org/planning/land-use-plan.asp",
+      "reported_stage": "Approved August 11 2026; policy document, not construction project",
+      "jurisdiction": "lillington",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
