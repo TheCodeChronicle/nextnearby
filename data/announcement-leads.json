@@ -16,7 +16,7 @@
       "note": "Publisher robots policy disallows retrieval."
     },
     "QSR Magazine": {
-      "status": "empty_source",
+      "status": "source_error",
       "count": 0
     }
   },

@@ -2,8 +2,8 @@
   "generated": "2026-12-15",
   "counts": {
     "available": 27,
-    "empty_source": 2,
-    "source_error": 1,
+    "empty_source": 1,
+    "source_error": 2,
     "not_connected": 14,
     "unknown": 0
   },
