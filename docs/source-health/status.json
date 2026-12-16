@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 27,
+    "available": 28,
     "empty_source": 2,
     "source_error": 2,
     "not_connected": 14,
@@ -275,7 +275,7 @@
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
-      "status": "source_error",
+      "status": "empty_source",
       "url": "../announcement-leads/"
     }
   ]
