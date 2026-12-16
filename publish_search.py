@@ -40,8 +40,8 @@ def generate(root=ROOT):
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
-<p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
-<p id="save-feedback" role="status"></p><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""
+<p><label class="following-filter"><input type="checkbox" id="following-only"> Only show my towns</label></p><p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
+<p id="save-feedback" role="status"></p><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""
     (folder / "index.html").write_text(page("Search developments", body, "../"), encoding="utf-8")
     print("Search records:", len(rows))
 

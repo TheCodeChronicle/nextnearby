@@ -1,0 +1,18 @@
+"use strict";
+window.NextNearbyTowns=(()=>{
+ const key="nextnearby-followed-towns-v1";
+ const valid=t=>t&&typeof t.slug==="string"&&/^[a-z0-9-]{1,100}$/.test(t.slug)&&typeof t.name==="string"&&t.name.length>0&&t.name.length<=150;
+ function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(raw)?raw.filter(valid).filter((t,i,a)=>a.findIndex(x=>x.slug===t.slug)===i):[]}catch(e){return []}}
+ function toggle(t){if(!valid(t))throw Error("Invalid community");const old=read(),next=old.some(x=>x.slug===t.slug)?old.filter(x=>x.slug!==t.slug):[...old,t];localStorage.setItem(key,JSON.stringify(next));return next.some(x=>x.slug===t.slug)}
+ return Object.freeze({read,toggle});
+})();
+(()=>{
+ const home=document.getElementById("followed-home"),list=document.getElementById("followed-list"),feedback=document.getElementById("follow-feedback");
+ if(!home&&!list)return;
+ const buttons=[];
+ function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+ function render(){const towns=NextNearbyTowns.read();for(const [target,base] of [[home,""],[list,"../"]]){if(!target)continue;target.replaceChildren();if(!towns.length){add(target,"p","No followed communities yet.");continue}for(const t of towns){const row=add(target,"div","");row.className="followed-card";const link=add(row,"a",t.name);link.href=base+t.slug+"/";const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));}}for(const [b,t] of buttons){const active=towns.some(x=>x.slug===t.slug);b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",String(active))}}
+ function change(t){try{const active=NextNearbyTowns.toggle(t);if(feedback)feedback.textContent=active?t.name+" added to My Towns.":t.name+" removed from My Towns.";render()}catch(e){if(feedback)feedback.textContent="Unable to update followed towns. Check browser storage.";else window.alert("Unable to update followed towns.")}}
+ if(home){for(const card of document.querySelectorAll(".town[data-town]")){const href=card.getAttribute("href")||"",slug=href.replace(/\/$/,"");if(!/^[a-z0-9-]{1,100}$/.test(slug)||slug.endsWith("-county")||/ county$/i.test(card.dataset.town))continue;const t={slug,name:card.dataset.town},button=document.createElement("button");button.type="button";button.className="follow-town";const wrap=document.createElement("div");wrap.className="follow-wrapper";card.before(wrap);wrap.append(card,button);buttons.push([button,t]);button.addEventListener("click",()=>change(t));}}
+ render();
+})();
