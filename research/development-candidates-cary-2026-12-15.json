@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 189,
+  "records": [
+    {
+      "name": "Downtown multimodal transit center",
+      "source": "https://www.carync.gov/projects-initiatives/project-updates/transit-projects/downtown-cary-multi-modal-transit-facility",
+      "reported_stage": "Demolition contract awarded October 2025; current construction stage unverified",
+      "jurisdiction": "cary",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Meridian Cary",
+      "source": "https://www.carync.gov/projects-initiatives/project-updates/development-projects/northwoods-jordan-building-meridian-cary",
+      "reported_stage": "Development plan approved January 18 2023; completion unverified",
+      "jurisdiction": "cary",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "921 SE Maynard Road",
+      "source": "https://housing.carync.gov/921-se-maynard-road/",
+      "reported_stage": "Affordable housing planned on town-owned land",
+      "jurisdiction": "cary",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Timothy Ash Carr Center",
+      "source": "https://housing.carync.gov/10-kilmayne/",
+      "reported_stage": "62 affordable rentals and nine townhomes contemplated; development plan not yet submitted per source",
+      "jurisdiction": "cary",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": [
+        "an:26-dp-7968"
+      ]
+    }
+  ]
+}
