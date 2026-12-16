@@ -1,0 +1,68 @@
+"""Profile source categories and recency before approving any development import."""
+import argparse
+import json
+from pathlib import Path
+from collections import Counter
+from datetime import datetime, timezone
+from probe_expansion_apis import request
+
+ROOT = Path(__file__).resolve().parent
+PAGE_SIZE = 200
+MAX_RECORDS = 20000
+
+def profile(source, fetch=request):
+    url = source["layer"]
+    meta = fetch(url, {"f":"json"})
+    oid = meta.get("objectIdField") or next(f["name"] for f in meta["fields"] if f["type"]=="esriFieldTypeOID")
+    allowed = {f["name"] for f in meta["fields"]}
+    fields = [f for f in ("TYPE","STATUS","JURISDICTION","DATE_ASGN","last_edited_date","Category","DevYear") if f in allowed]
+    ids = fetch(url+"/query", {"f":"json","where":"1=1","returnIdsOnly":"true"})["objectIds"] or []
+    if len(ids)>MAX_RECORDS or len(set(ids))!=len(ids):
+        raise ValueError("Unexpected ID list; review source limits")
+    counters = {f:Counter() for f in fields}
+    seen=set()
+    for start in range(0,len(ids),PAGE_SIZE):
+        batch=ids[start:start+PAGE_SIZE]
+        data=fetch(url+"/query", {"f":"json","objectIds":",".join(map(str,batch)),"outFields":",".join([oid]+fields),"returnGeometry":"false"})
+        if data.get("exceededTransferLimit"):
+            raise ValueError("Incomplete batch")
+        for feature in data["features"]:
+            a=feature["attributes"]
+            key=a[oid]
+            if key not in batch or key in seen:
+                raise ValueError("Unexpected or repeated record")
+            seen.add(key)
+            for field in fields:
+                value=a.get(field)
+                if field in ("DATE_ASGN","last_edited_date") and value is not None:
+                    try:
+                        value=datetime.fromtimestamp(value/1000,timezone.utc).strftime("%Y-%m")
+                    except (TypeError,ValueError,OverflowError,OSError):
+                        value="Invalid date"
+                counters[field][str(value) if value is not None else "(missing)"]+=1
+        if not set(batch).issubset(seen):
+            raise ValueError("Missing records in batch")
+    return {"id":source["id"],"source_count":len(ids),"profiled":len(seen),"distribution":{f:dict(c.most_common()) for f,c in counters.items()},"publication_allowed":False}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--output",type=Path,required=True)
+    args=p.parse_args()
+    output=args.output.resolve()
+    if output==ROOT or ROOT in output.parents:
+        raise SystemExit("Output must be outside repository")
+    results=[]
+    for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]:
+        try:
+            results.append(profile(s))
+        except (OSError,ValueError,KeyError,TypeError,StopIteration) as e:
+            results.append({"id":s["id"],"error":str(e),"publication_allowed":False})
+    output.write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
+    for r in results:
+        print(json.dumps({"id":r["id"],"profiled":r.get("profiled"),"error":r.get("error")}))
+        for f in ("TYPE","STATUS","JURISDICTION","Category","DevYear"):
+            if f in r.get("distribution",{}):
+                print(f,json.dumps(r["distribution"][f]))
+    return int(any("error" in r for r in results))
+if __name__=="__main__":
+    raise SystemExit(main())

@@ -1,0 +1,28 @@
+name: Expansion API classification profile
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'profile_expansion_apis.py'
+      - 'test_profile_expansion_apis.py'
+      - 'expansion_api_sources.json'
+      - '.github/workflows/expansion-api-profile.yml'
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_profile_expansion_apis
+      - run: python3 profile_expansion_apis.py --output "$RUNNER_TEMP/expansion-profile.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expansion-classification-profile
+          path: ${{ runner.temp }}/expansion-profile.json
+          retention-days: 14
