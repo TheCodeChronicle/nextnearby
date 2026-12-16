@@ -167,3 +167,9 @@ Open a result title, saved project, update or monthly milestone entry to view th
 118 local Python tests passed. Chromium passed at 320, 390 and 1280 CSS pixels. Tests exercised save synchronization in both directions, opening a link with unrelated filters, dialog dismissal and width. A separate browser check covered manual copy fallback, query removal, returning to Cary results and missing projects. OS share sheets were not exercised. All four committed files matched the local build. The intervening source-health update was preserved. No municipal data, billing or account changes.
 
 GitHub Pages verification passed for the Search and Saved pages, both scripts and the shared explore stylesheet.
+
+## 2026-12-16 • map and discovery release
+
+2cf99f6 adds stable Search IDs for all 2,112 mapped records. Existing map fields and the count of 170 unmapped records were preserved. Project details and save controls work from the results list and Leaflet popups. Map filters support saved projects, followed towns and opening reports. Text filtering waits for a short typing pause and popup content is built on demand. Saved links to the saved-only map. Tested the list fallback at 320, 390 and 1280 CSS pixels and Leaflet popup saving and navigation at 390 pixels with external tiles blocked. Tile delivery and performance gains were not measured.
+
+82cb53b adds a generated sitemap with 38 public destinations, homepage canonical and social metadata, WebSite structured data and regeneration tests. Personal Saved views, project fragments and planned region pages are excluded. The existing publishing workflow now runs the generator. All 38 destinations returned HTTP 200 with NextNearby content. The live sitemap, homepage, map HTML, map script, mapped data, shared CSS and Saved HTML matched tested outputs. Search engine indexing and hosted CI results remain unconfirmed. 120 local tests passed. Billing and public enforcement remain off.
