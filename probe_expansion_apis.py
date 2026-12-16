@@ -39,7 +39,8 @@ def probe(s, fetch=request):
     features=sample["features"]
     if not isinstance(features,list) or len(features)>5 or (count>0 and not features):
         raise ValueError("Unexpected sample response")
-    return {"id":s["id"],"record_count":count,"sample_count":len(features),"editing_info":metadata.get("editingInfo"),"status":"query_passed","publication_allowed":False}
+    domains = {f["name"]: f.get("domain", {}).get("codedValues", []) for f in metadata["fields"] if f["name"] in {"TYPE", "STATUS", "JURISDICTION"} and isinstance(f.get("domain"), dict)}
+    return {"id":s["id"],"field_domains":domains,"date_fields":[f["name"] for f in metadata["fields"] if f.get("type") == "esriFieldTypeDate"],"record_count":count,"sample_count":len(features),"editing_info":metadata.get("editingInfo"),"status":"query_passed","publication_allowed":False}
 
 def main():
     p=argparse.ArgumentParser()
