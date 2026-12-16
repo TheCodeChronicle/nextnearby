@@ -1,0 +1,40 @@
+{
+  "checked": "2026-12-16",
+  "notes": [
+    {
+      "id": 341,
+      "name": "Chase Bank",
+      "location": "1470 Broad Street",
+      "finding": "Municipal proposal; opening unverified",
+      "source": "https://www.fuquay-varina.org/1874/Broad-Street-Market-Outparcels"
+    },
+    {
+      "id": 367,
+      "name": "Chase Bank - Gold Leaf",
+      "location": "3380 Gold Ring Road",
+      "finding": "Municipal proposal; opening unverified",
+      "source": "https://www.fuquay-varina.org/1908/Chase-Bank--Gold-Leaf"
+    },
+    {
+      "id": 329,
+      "name": "Christian Brothers Automotive",
+      "location": "1232 E Broad Street",
+      "finding": "Municipal proposal; no matching operating location established",
+      "source": "https://www.cbac.com/locations/"
+    },
+    {
+      "id": 371,
+      "name": "First Horizon Bank",
+      "location": "3480 Gold Ring Road",
+      "finding": "Potential same business as existing Gold Leaf tenant; do not create a second independent business ID",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects"
+    },
+    {
+      "id": 337,
+      "name": "Guthrie's Chicken",
+      "location": "1960 Cinema Drive",
+      "finding": "Town planning page confirms proposed site; opening unverified",
+      "source": "https://www.fuquay-varina.org/1881/Guthries"
+    }
+  ]
+}

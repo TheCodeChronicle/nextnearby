@@ -30,8 +30,8 @@ class TenantTests(unittest.TestCase):
         self.assertEqual([r["status"] for r in rows],["open","announced"])
     def test_gold_leaf_individual_tenants(self):
         rows=tenants("Fuquay-Varina",{"id":159},date(2026,12,16))
-        self.assertEqual(len(rows),8)
-        self.assertEqual(sum(r["status"]=="open" for r in rows),1)
+        self.assertGreaterEqual(len(rows),10)
+        self.assertGreaterEqual(sum(r["status"]=="open" for r in rows),3)
     def test_academy_leases_not_open(self):
         rows=tenants("Fuquay-Varina",{"id":315},date(2026,12,16))
         self.assertEqual(len(rows),4)

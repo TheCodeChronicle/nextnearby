@@ -111,8 +111,8 @@
         "id": "target-gold-leaf",
         "name": "Target",
         "status": "open",
-        "location": "Gold Leaf Crossing, 1920 North Main Street development",
-        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "location": "3200 Gold Ring Road",
+        "source": "https://www.target.com/sl/fuquay-varina/2936",
         "verified": "2026-12-16"
       },
       {
@@ -169,6 +169,22 @@
         "status": "announced",
         "location": "Gold Leaf Crossing — exact suite not confirmed",
         "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "starbucks-target-fuquay",
+        "name": "Starbucks Café inside Target",
+        "status": "open",
+        "location": "Inside Target, 3200 Gold Ring Road",
+        "source": "https://www.target.com/sl/fuquay-varina/2936/starbucks",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "cvs-target-fuquay",
+        "name": "CVS Pharmacy inside Target",
+        "status": "open",
+        "location": "Inside Target, 3200 Gold Ring Road",
+        "source": "https://www.target.com/sl/fuquay-varina/2936",
         "verified": "2026-12-16"
       }
     ],
