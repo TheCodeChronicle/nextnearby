@@ -3268,5 +3268,149 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Commercial"
+  },
+  "biscuit belly": {
+    "name": "Biscuit Belly",
+    "status": "Status unknown",
+    "description": "3601 Rogers Branch Road suite 101; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "hope and vine": {
+    "name": "Hope and Vine",
+    "status": "Status unknown",
+    "description": "1988 S Main Street; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "white story culinary group": {
+    "name": "White Story Culinary Group",
+    "status": "Status unknown",
+    "description": "113 S White Street; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "black tabby studio": {
+    "name": "Black Tabby Studio",
+    "status": "Status unknown",
+    "description": "745 Merritt Capital Drive suite 102; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "heart to home meals": {
+    "name": "Heart to Home Meals",
+    "status": "Status unknown",
+    "description": "745 Merritt Capital Drive suite 103; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "jewel recycle": {
+    "name": "Jewel Recycle",
+    "status": "Status unknown",
+    "description": "11721 Retail Drive suite 105; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "hampton way grocery store": {
+    "name": "Hampton Way Grocery Store",
+    "status": "Status unknown",
+    "description": "12223 Hampton Way Drive suite 400; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "the yellow butterfly expansion": {
+    "name": "The Yellow Butterfly expansion",
+    "status": "Status unknown",
+    "description": "352 S White Street; listed in town's September–November 2026 new business reports. Operating status unverified.",
+    "link": "https://www.wakeforestnc.gov/new-businesses-coming-wake-forest",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
