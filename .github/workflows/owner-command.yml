@@ -1,0 +1,27 @@
+name: Owner Command snapshot
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'owner_command.py'
+      - 'test_owner_command.py'
+      - '.github/workflows/owner-command.yml'
+permissions:
+  contents: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_owner_command
+      - run: python3 owner_command.py --output "$RUNNER_TEMP/nextnearby-command.html"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextnearby-command
+          path: ${{ runner.temp }}/nextnearby-command.html
+          retention-days: 14
+          if-no-files-found: error
