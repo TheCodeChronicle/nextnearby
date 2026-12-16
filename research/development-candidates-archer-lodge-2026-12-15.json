@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Archer Lodge Express",
+      "source": "https://boardwalkai.com/development/north-carolina/johnston/",
+      "reported_stage": "Secondary index reports site-plan approval September 1 2026; verify primary minutes",
+      "jurisdiction": "archer-lodge",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "archer lodge express"
+      ]
+    },
+    {
+      "name": "Archer Lodge Town Park improvements",
+      "source": "https://boardwalkai.com/development/north-carolina/archer-lodge/",
+      "reported_stage": "Secondary index reports April 6 2026 approval; primary verification pending",
+      "jurisdiction": "archer-lodge",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Potential village center",
+      "source": "https://www.archerlodgenc.gov/news/post/23130/",
+      "reported_stage": "Land-use plan adopted August 3 2026 includes consideration of village center; policy goal, not approved construction",
+      "jurisdiction": "archer-lodge",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
