@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 31,
-    "empty_source": 3,
-    "source_error": 2,
+    "available": 30,
+    "empty_source": 2,
+    "source_error": 4,
     "not_connected": 13,
     "unknown": 0
   },
@@ -196,7 +196,7 @@
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "available",
+      "status": "source_error",
       "url": "../holly-springs/"
     },
     {
@@ -407,7 +407,7 @@
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
-      "status": "empty_source",
+      "status": "source_error",
       "url": "../announcement-leads/",
       "manual_url": null
     }
