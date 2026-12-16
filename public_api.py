@@ -363,3 +363,44 @@ def fetch_orange_projects(fetch_fn=fetch_json):
         key = "orange:"+num.lower()
         rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Commercial development","kind":"County planning lead","source_adapter":"orange_api","source_id":num,"description":"Orange County planning record; municipal jurisdiction and business opening not verified.","link":ORANGE,"link_label":"Official county project map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
     return list(rows.values())
+
+DURHAM_CASES = "https://webgis2.durhamnc.gov/server/rest/services/PublicServices/Planning/MapServer/17"
+DURHAM_FIELDS = "OBJECTID,A_NUMBER,A_DATE,A_PROJECT_NAME,AppStatus,AppType"
+
+def fetch_durham_region(today, fetch_fn=fetch_json):
+    """Combined city/county planning cases; never infer municipal boundaries."""
+    from datetime import timedelta
+    meta = fetch_fn(DURHAM_CASES+"?f=json")
+    if not set(DURHAM_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields",[])}):
+        raise RuntimeError("Durham planning schema unavailable")
+    cutoff = (today-timedelta(days=365)).isoformat()
+    rows, seen = [], set()
+    for offset in range(0,20000,500):
+        params={"where":f"A_DATE >= DATE '{cutoff}'","outFields":DURHAM_FIELDS,
+                "returnGeometry":"false","orderByFields":"OBJECTID ASC",
+                "resultOffset":offset,"resultRecordCount":500,"f":"json"}
+        data=fetch_fn(DURHAM_CASES+"/query?"+urlencode(params))
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Durham case query failed")
+        features=data["features"]
+        for feature in features:
+            a=feature.get("attributes") or {}
+            oid=a.get("OBJECTID")
+            if oid is None or oid in seen: raise RuntimeError("Invalid Durham pagination")
+            seen.add(oid)
+            name=str(a.get("A_PROJECT_NAME") or "").strip()
+            typ=str(a.get("AppType") or "").strip()
+            if not name or not COMMERCIAL.search(name) or EXCLUDED.search(name+" "+typ):
+                continue
+            source_status=str(a.get("AppStatus") or "").strip()
+            status={"approved":"approved","pending":"proposed","in review":"proposed","under review":"proposed"}.get(source_status.lower(),"Status unknown")
+            ref=str(a.get("A_NUMBER") or oid)
+            rows.append({"key":"durham-region:"+ref.lower(),"name":name,"number":ref,
+                         "source_id":ref,"source_adapter":"durham_region","status":status,
+                         "group":"other","type":"Commercial planning","kind":"Planning case",
+                         "description":"Combined Durham city/county planning case. Recorded status: "+source_status+". Municipal jurisdiction and business opening not verified.",
+                         "link":DURHAM_CASES,"link_label":"Official planning layer",
+                         "dates":dict.fromkeys(("proposed","approved","construction_start","completed"))})
+        if len(features)<500 and not data.get("exceededTransferLimit"): return rows
+        if not features: raise RuntimeError("Incomplete Durham pagination")
+    raise RuntimeError("Durham pagination safety limit")
