@@ -8,7 +8,9 @@
       "jurisdiction": "lee-county",
       "opening_verified": false,
       "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
-      "deduplication": "Check county and municipal aliases before publication"
+      "deduplication": "Check county and municipal aliases before publication",
+      "additional_source": "https://northcarolinarecord.org/leecounty/development",
+      "latest_secondary_evidence": "Subdivision approval reported October 5 2026; primary decision pending verification"
     },
     {
       "name": "Cove at Steel Bridge Subdivision",
@@ -17,7 +19,9 @@
       "jurisdiction": "lee-county",
       "opening_verified": false,
       "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
-      "deduplication": "Check county and municipal aliases before publication"
+      "deduplication": "Check county and municipal aliases before publication",
+      "additional_source": "https://northcarolinarecord.org/leecounty/development",
+      "latest_secondary_evidence": "Subdivision approval reported October 5 2026; primary decision pending verification"
     },
     {
       "name": "Deep River Run Subdivision",
@@ -54,6 +58,33 @@
       "opening_verified": false,
       "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
       "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Lemon Springs Meadows",
+      "source": "https://northcarolinarecord.org/leecounty/development",
+      "reported_stage": "Secondary meeting index reports rezoning denied October 5 2026",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "The Pines at Buckhorn Phase 1",
+      "source": "https://northcarolinarecord.org/leecounty/development",
+      "reported_stage": "Secondary meeting index reports subdivision approved May 18 2026",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "Juniper Creek",
+      "source": "https://northcarolinarecord.org/leecounty/development",
+      "reported_stage": "Secondary meeting index reports preliminary plat approved April 20 2026",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
     }
   ]
 }
