@@ -165,7 +165,7 @@
     function append(){
      for(const r of bin.projects.slice(offset,offset+10)){
       const li=node("li",r.town+" · ",list);
-      node("a",r.name,li).href="?"+new URLSearchParams({town:r.town,q:r.name});
+      node("a",r.name,li).href="#project="+r.id;
      }
      offset+=10;next.hidden=offset>=n;
     }
@@ -215,7 +215,7 @@
     function append(){
      for(const r of changes.slice(shown,shown+20)){
      const line=node("p",r.town+" · "+(old.stages[r.id]||"New record")+" → "+r.stage+" · ",list);
-     node("a",r.name,line).href="?"+new URLSearchParams({town:r.town,q:r.name});
+     node("a",r.name,line).href="#project="+r.id;
      }
      shown+=20;
      next.hidden=shown>=changes.length;
@@ -303,7 +303,7 @@
        for(const r of changed.slice(offset,offset+20)){
         const before=watch.seen[r.id]||"New match";
         const line=node("p",r.town+" · "+before+" → "+r.stage+" · ",messages);
-        node("a",r.name,line).href="?"+new URLSearchParams({town:r.town,q:r.name});
+        node("a",r.name,line).href="#project="+r.id;
        }
        offset+=20;moreUpdates.hidden=offset>=changed.length;
       }
@@ -334,6 +334,109 @@
   window.addEventListener("storage",e=>{if(e.key===key||e.key===null)update();});
   update();
  }
+ function projectPanel(){
+  const dialog=node("dialog","",document.body);
+  dialog.id="project-panel";
+  dialog.setAttribute("aria-labelledby","project-heading");
+  const originalTitle=document.title;
+  function dismiss(){
+   if(history.state?.projectPanel)history.back();
+   else{
+    history.replaceState(history.state,"",location.pathname+location.search);
+    render();
+   }
+  }
+  dialog.oncancel=e=>{e.preventDefault();dismiss();};
+  async function dates(r,section){
+   try{
+    const data=historyData||await fetch("milestones.json",{cache:"no-cache"}).then(res=>{
+     if(!res.ok)throw Error();
+     return res.json();
+    });
+    const values=data.months[r.id];
+    if(!values)throw Error();
+    section.replaceChildren();
+    const labels={proposed:"Proposal",approved:"Approval",construction_start:"Construction start",completed:"Completion"};
+    const entries=Object.entries(values).filter(([k])=>Object.hasOwn(labels,k)).sort((a,b)=>a[1].localeCompare(b[1]));
+    if(!entries.length){section.textContent="No milestone dates reported.";return;}
+    node("h3","Reported milestones",section);
+    for(const [key,date] of entries){
+     const line=node("div","",section);
+     node("span",labels[key],line);
+     node("strong",new Date(date+"-01T00:00:00Z").toLocaleDateString("en-US",{month:"short",year:"numeric",timeZone:"UTC"}),line);
+    }
+    node("p","Dates reflect municipal records. Completion alone does not establish an opening.",section);
+   }catch{section.textContent="Milestone dates unavailable.";}
+  }
+  function render(){
+   const match=/^#project=([a-f0-9]{32})$/.exec(location.hash);
+   if(!match){
+    if(dialog.open)dialog.close();
+    document.title=originalTitle;
+    return;
+   }
+   const r=rows.find(row=>row.id===match[1]);
+   dialog.replaceChildren();
+   const close=node("button","Close",dialog);
+   close.onclick=dismiss;
+   close.className="project-close";
+   node("small","NextNearby · Municipal record",dialog);
+   node("h2",r?.name||"Project unavailable",dialog).id="project-heading";
+   if(!dialog.open)dialog.showModal();
+   dialog.scrollTop=0;close.focus();
+   if(!r){
+    node("p","This project is no longer in the current index. Close to search for other records.",dialog);
+    return;
+   }
+   document.title=r.name+" · "+r.town+" | NextNearby";
+   node("p",[r.town,r.county,r.group,r.stage].filter(Boolean).join(" · "),dialog);
+   if(r.description)node("p",r.description,dialog);
+   if(r.opening)node("p",r.opening,dialog);
+   if(r.opening_source?.startsWith("https://"))node("a","Opening source",dialog).href=r.opening_source;
+   const milestones=node("section","Loading milestones…",dialog);
+   dates(r,milestones);
+   if(/^[a-z0-9-]+$/.test(r.slug))node("a","View town records",dialog).href="../"+r.slug+"/";
+   const actions=node("div","",dialog);actions.className="project-actions";
+   const status=node("p","",dialog);status.setAttribute("role","status");
+   if(window.NextNearbyFavorites){
+    const save=node("button","",actions);
+    function sync(){
+     const active=NextNearbyFavorites.has(r.id);
+     save.textContent=active?"♥ Saved":"♡ Save";
+     save.setAttribute("aria-pressed",String(active));
+     const other=out.querySelector('[data-project="'+r.id+'"] .save-project');
+     if(other){other.textContent=save.textContent;other.setAttribute("aria-pressed",String(active));}
+    }
+    save.onclick=()=>{
+     try{NextNearbyFavorites.toggle(r.id);sync();}
+     catch{status.textContent="Unable to update saved projects on this device.";}
+    };
+    sync();
+   }
+   const url=location.origin+location.pathname+"#project="+r.id;
+   const copy=node("button","Copy link",actions);
+   copy.onclick=async()=>{
+    try{await navigator.clipboard.writeText(url);status.textContent="Project link copied.";}
+    catch{
+     status.textContent="Select and copy this link.";
+     const field=node("input","",status);field.value=url;field.readOnly=true;
+     field.setAttribute("aria-label","Project link");field.select();
+    }
+   };
+   if(navigator.share)node("button","Share",actions).onclick=async()=>{
+    try{await navigator.share({title:r.name+" · "+r.town,url});}
+    catch(e){if(e.name!=="AbortError")status.textContent="Use Copy link instead.";}
+   };
+  }
+  document.addEventListener("click",e=>{
+   const link=e.target.closest('a[href^="#project="]');
+   if(!link||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+   e.preventDefault();history.pushState({projectPanel:true},"",link.hash);render();
+  });
+  window.addEventListener("hashchange",render);
+  window.addEventListener("popstate",()=>{if(dialog.open&&!location.hash.startsWith("#project="))render();});
+  render();
+ }
  function show(){
   if(opening)byId("opening-note").hidden=!opening.checked;
   cohort=selectRecords(currentFilters(),true);
@@ -342,7 +445,8 @@
   out.replaceChildren();
   for(const r of matches.slice(0,limit)){
    const card=document.createElement("article");out.append(card);
-   node("h2",r.name,card);node("p",r.town+" · "+r.group+" · "+r.stage,card);
+   card.dataset.project=r.id;
+   node("a",r.name,node("h2","",card)).href="#project="+r.id;node("p",r.town+" · "+r.group+" · "+r.stage,card);
    if(type&&r.business_categories?.length){const labels=r.business_categories.map(k=>[...type.options].find(o=>o.value===k)?.textContent||k);node("p","Project type: "+labels.join(", "),card);}
    if(r.opening)node("p",r.opening,card);
    if(typeof r.opening_source==="string"&&/^https:\/\//i.test(r.opening_source))node("a","Opening source",card).href=r.opening_source;
@@ -390,6 +494,7 @@
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
   savedSearches();
+  projectPanel();
   if(location.hash==="#town-updates"&&byId("town-updates")){byId("town-updates").open=true;byId("town-updates").scrollIntoView();}
   if(location.hash==="#watches"&&byId("watches")){byId("watches").open=true;byId("watches").scrollIntoView();}
  }catch(e){count.textContent="Search records could not load. Please use the town directory or try again.";}

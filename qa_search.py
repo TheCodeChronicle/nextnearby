@@ -226,6 +226,27 @@ with sync_playwright() as p:
    target.wait_for_selector("#town-updates[open]")
    target.close()
    source.close()
+  a.goto(f"http://127.0.0.1:{srv.server_port}/search/")
+  a.wait_for_selector("#results h2 a")
+  link=a.locator("#results h2 a").first
+  ref=link.get_attribute("href")
+  initial=a.locator("#results .save-project").first.get_attribute("aria-pressed")
+  name=link.inner_text()
+  link.click()
+  a.wait_for_selector("#project-panel[open]")
+  assert a.locator("#project-heading").inner_text()==name
+  a.locator("#project-panel .project-actions button").first.click()
+  assert a.locator("#results .save-project").first.get_attribute("aria-pressed")!=initial
+  a.locator("#project-panel .project-actions button").first.click()
+  assert a.locator("#results .save-project").first.get_attribute("aria-pressed")==initial
+  a.locator(".project-close").click()
+  a.wait_for_selector("#project-panel[open]",state="hidden")
+  a.goto(f'http://127.0.0.1:{srv.server_port}/search/?q=unrelated'+ref)
+  a.wait_for_selector("#project-panel[open]")
+  assert a.locator("#project-heading").inner_text()==name
+  assert a.locator("#project-panel").evaluate("e=>e.scrollWidth<=e.clientWidth")
+  a.keyboard.press("Escape")
+  a.wait_for_selector("#project-panel[open]",state="hidden")
   a.close()
  b.close()
 srv.shutdown()

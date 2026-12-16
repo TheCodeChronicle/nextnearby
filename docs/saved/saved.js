@@ -35,7 +35,8 @@
    article.className="has-updates";
    for(const text of changes)add(article,"p",text).className="saved-change";
   }
-  add(article,"h2",current.name);
+  if(r)add(add(article,"h2",""),"a",current.name).href="../search/#project="+id;
+  else add(article,"h2",current.name);
   add(article,"p",r?r.town+" · "+current.stage:"Missing from the current index. This does not confirm a closure.");
   if(r?.opening)add(article,"p",r.opening);
   if(current.source)add(article,"a","Opening source").href=current.source;
@@ -148,7 +149,7 @@
     const row=add(feed,"div","");
     add(row,"small",[...item.labels].join(" / "));
     const a=add(row,"a",item.name);
-    a.href="../search/?"+new URLSearchParams({town:item.town,q:item.name});
+    a.href="../search/#project="+item.id;
     add(row,"p",[item.town,...item.changes].filter(Boolean).join(" · "));
     button(row,"Mark reviewed · "+scope,()=>markUpdates([item],before));
    }

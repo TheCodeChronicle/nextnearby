@@ -70,3 +70,15 @@
 #update-feed p{margin:0}
 #update-filter{width:100%;margin-bottom:12px}
 #town-updates{scroll-margin-top:82px}
+.premium-explore article h2 a{font:inherit;padding:4px 0}
+#project-panel{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:20px;width:min(94vw,580px);max-height:85dvh;overflow-wrap:anywhere;overscroll-behavior:contain}
+#project-panel::backdrop{background:rgba(3,14,28,.68)}
+#project-panel small{color:var(--brand);display:block;padding-top:10px}
+#project-panel h2{clear:both;padding-top:12px;margin:0}
+#project-panel p{line-height:1.5;font-size:15px}
+#project-panel section{padding:12px 0;margin:14px 0;border-block:1px solid var(--line)}
+#project-panel section div,.project-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+#project-panel section p{font-size:13px;color:var(--muted)}
+.project-close{float:right}
+.project-actions button{flex:auto}
+body:has(#project-panel[open]){overflow:hidden}
