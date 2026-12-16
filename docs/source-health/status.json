@@ -255,6 +255,12 @@
       "url": "../county-leads/durham-region/"
     },
     {
+      "area": "Johnston County",
+      "source": "County development leads",
+      "status": "source_error",
+      "url": "../county-leads/johnston/"
+    },
+    {
       "area": "NC Commerce",
       "source": "Announcement RSS",
       "status": "not_connected",
