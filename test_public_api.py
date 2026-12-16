@@ -58,3 +58,15 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["key"],"an:26-dp-123")
         self.assertEqual(rows[0]["non_res_sq_ft"],5000)
+
+    def test_harnett_county_leads_not_municipal_businesses(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.HARNETT_FIELDS.split(",")]}
+            if "returnIdsOnly" in url:
+                return {"objectIds":[1,2]}
+            return {"features":[{"attributes":{"OBJECTID":1,"PERMIT_NO":"TEST-1","PermitType":"BUILDING COMMERCIAL","PermitSubType":"MERCANTILE OR RETAIL SALES","City":"Coats"}},{"attributes":{"OBJECTID":2,"PERMIT_NO":"TEST-2","PermitType":"BUILDING COMMERCIAL","PermitSubType":"DEMOLITION"}}]}
+        rows=public_api.fetch_harnett_permits(date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["group"],"other")
+        self.assertNotIn("Coats",rows[0]["description"])
