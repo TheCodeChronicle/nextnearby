@@ -213,3 +213,13 @@ Discover and Saved share a single project-change calculation. The homepage shows
 132 Python tests passed locally. Chromium regression tests passed at 320, 390 and 1280 pixels. A two-tab test verified one project matching multiple sources, opening the inbox, and clearing the badge after review. Also checked the absence of a project index download on an unconfigured homepage. All ten committed files matched local versions. Hosted CI status unavailable. No changes to billing, access, branding assets or municipal data.
 
 Live Discover and Saved pages, three scripts and the shared stylesheet matched the tested files at their normal URLs.
+
+## 2026-12-16 • 5eafac6 • immediate tracking of newly saved projects
+
+Search results, project panels and map controls now capture the current stage and sourced opening link on save. This supersedes the previous requirement to visit Saved before tracking starts for new saves. Legacy and imported IDs without a reference snapshot still begin tracking on their first Saved visit. Removing a favorite drops its review snapshot. Saving again starts fresh. The homepage compares records on visits and eligible refreshes. No background service, account synchronization or delivery while closed.
+
+Search and detail controls refresh across tabs and on browser history restoration. An empty Saved tab can load its first item when another tab saves it. An explicit save of an already saved item preserves unread changes. A failed snapshot write attempts to restore the previous saved IDs.
+
+132 local Python tests and Chromium checks at 320, 390 and 1280 pixels passed. A separate simulated stage change before the first Saved visit appeared on Discover and in the inbox. The new Node regression covers duplicate saves, remove and re-save behavior, ID mismatch and storage rollback. All nine committed files matched local versions. Hosted CI results unavailable. No changes to municipal data, billing or enforcement.
+
+Pages verification passed for the Saved page and the four changed public scripts at their normal URLs.
