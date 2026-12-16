@@ -55,15 +55,28 @@ if __name__=="__main__":
                 self.in_header=False
                 self.parts=[]
                 self.rows=0
+                self.cells=[]
+                self.current_cell=None
+                self.header_candidates=[]
             def handle_starttag(self,tag,attrs):
                 if tag=="th": self.in_header=True; self.parts=[]
-                if tag=="tr": self.rows+=1
+                if tag=="tr": self.rows+=1; self.cells=[]
+                if tag in ("td","th"): self.current_cell=[]
             def handle_data(self,data):
                 if self.in_header: self.parts.append(data)
+                if self.current_cell is not None: self.current_cell.append(data)
             def handle_endtag(self,tag):
                 if tag=="th" and self.in_header:
                     self.headers.append(" ".join("".join(self.parts).split()))
                     self.in_header=False
+                if tag in ("td","th") and self.current_cell is not None:
+                    self.cells.append(" ".join("".join(self.current_cell).split()))
+                    self.current_cell=None
+                if tag=="tr":
+                    known={"application number","application #","permit number","permit #","permit date","date issued","work type","worktype","construction type","address","job address","location","township","square footage","cost","status","applicant","owner","contractor","description","project","permit","date","type","application","number","name","valuation","sq ft","parcel","city"}
+                    normalized=[c.lower().strip(" :") for c in self.cells]
+                    if sum(c in known for c in normalized)>=2:
+                        self.header_candidates.append([c if c in known else "[unrecognized column]" for c in normalized])
         today=date.today()
         payload=urlencode({"worktypelist":"COMMERCIAL","BeginDate":(today-timedelta(days=30)).strftime("%m/%d/%Y"),"EndDate":(today+timedelta(days=1)).strftime("%m/%d/%Y"),"PermitSearch":"Search"}).encode()
         with urlopen(Request(endpoint,data=payload,headers={"User-Agent":agent}),timeout=20) as response:
@@ -71,4 +84,4 @@ if __name__=="__main__":
         if len(raw)>2000000: raise RuntimeError("Response size limit")
         table=TableHeaders()
         table.feed(raw.decode("utf-8","replace"))
-        print("Johnston result schema:",json.dumps({"headers":table.headers,"table_rows":table.rows}))
+        print("Johnston result schema:",json.dumps({"headers":table.headers,"table_rows":table.rows,"header_candidates":table.header_candidates}))
