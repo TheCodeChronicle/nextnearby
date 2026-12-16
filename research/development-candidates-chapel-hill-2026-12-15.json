@@ -1,0 +1,66 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 85,
+  "records": [
+    {
+      "name": "306 West Franklin Street",
+      "source": "https://thelocalreporter.press/council-approves-rezoning-for-306-west-franklin-street/",
+      "reported_stage": "Rezoning approval reported November 18 2026; construction unverified",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Carraway Residential Phase III",
+      "source": "https://www.chapelhillnc.gov/Business-and-Development/Active-Development",
+      "reported_stage": "115 Chapel Point Road; mixed residential proposal",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "pid:321"
+      ]
+    },
+    {
+      "name": "2510 Homestead Road",
+      "source": "https://www.chapelhillnc.gov/Business-and-Development/Active-Development",
+      "reported_stage": "53-unit senior affordable housing proposal",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Homestead Gardens",
+      "source": "https://www.chapelhillnc.gov/Projects/Affordable-Housing-2200-Homestead-Rd",
+      "reported_stage": "Town reports March 2026 groundbreaking; approximately 90 units",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "111 Erwin Road",
+      "source": "https://www.chapelhillnc.gov/Content-search",
+      "reported_stage": "December 1 announcement of rezoning application for hotel expansion and up to 200 homes",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "pid:82"
+      ]
+    },
+    {
+      "name": "Trinity Court Apartments",
+      "source": "https://www.communityhousingpartners.org/chp-and-the-town-of-chapel-hill-celebrate-transformation-at-trinity-court/",
+      "reported_stage": "Project partner confirms opening celebration November 17 2026; historical opening",
+      "jurisdiction": "chapel-hill",
+      "opening_verified": true,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": [
+        "pid:250"
+      ]
+    }
+  ]
+}
