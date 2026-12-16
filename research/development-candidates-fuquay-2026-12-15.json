@@ -132,7 +132,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "Mezeh Mediterranean Grill — Gold Leaf Crossing",
@@ -142,7 +142,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "Firebirds Wood Fired Grill — Gold Leaf Crossing",
@@ -152,7 +152,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "Super Chix — Gold Leaf Crossing",
@@ -162,7 +162,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "Paris Baguette — Gold Leaf Crossing",
@@ -172,7 +172,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "Nothing Bundt Cakes — Gold Leaf Crossing",
@@ -182,7 +182,7 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "First Horizon Bank — Gold Leaf Crossing",
@@ -193,7 +193,7 @@
       "source_freshness": "Official town page reviewed December 15, 2026",
       "existing_project_key": "first horizon bank",
       "deduplication": "Evidence for existing project only; do not create a separate public listing",
-      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
     },
     {
       "name": "The Spices Hut",
@@ -467,6 +467,219 @@
         "murphy usa (hilltop needmore rd)"
       ],
       "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Target — Gold Leaf Crossing",
+      "category": "Retail",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://corporate.target.com/about/locations/about-our-stores/south-atlantic-region",
+      "reported_stage": "Official opening March 15, 2026; 3200 Gold Ring Road. Parent shopping center remains under construction.",
+      "opening_verified": true,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "gold leaf crossing phase one"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion",
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
+    },
+    {
+      "name": "McWally's Entertainment Center",
+      "category": "Entertainment",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town reports opened late August 2025; historical opening, not upcoming.",
+      "opening_verified": true,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Prickly Bear",
+      "category": "Food",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "reported_stage": "Local magazine reports open November 19, 2026; 31 Davella Drive.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Jump Sphere",
+      "category": "Entertainment",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "reported_stage": "1001 Bridge Street; opening anticipated late November 2026; actual opening not verified.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Little Caesars",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "reported_stage": "Proposed at 1223 E Broad Street; existing map name misspelled.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "little ceasars"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "International Kids Club",
+      "category": "Education",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "reported_stage": "Site plan under review, 7618 Purfoy Road.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "international kids club"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Vertical Life Church",
+      "category": "Community",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "reported_stage": "Proposed at 5417 Spence Farm Road.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "vertical life church"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Academy Village Apartments",
+      "category": "Residential",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Approximately 300 apartments; initial delivery anticipated early 2027.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "academy village apartments"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Gold Leaf Crossing Phase I",
+      "category": "Retail",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1397/Gold-Leaf-Crossing",
+      "reported_stage": "Phased construction; 234,000 sq ft first phase; Target opening separately confirmed.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "gold leaf crossing phase one"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Parker Station Plaza",
+      "category": "Commercial",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1515/Parkers-Station-Plaza",
+      "reported_stage": "Town identifies Brown-Wynne Funeral Home and Young Scholars Academy; individual openings unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "parker station plaza"
+      ],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "TrY Seafood Grill",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming/",
+      "reported_stage": "Reported open September 4, 2026 at 525 E Broad Street; current operation unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "The Rican Lab",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming/",
+      "reported_stage": "Announced brick-and-mortar at 330 S Main Street; actual opening unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Lincoln Heights - Bridge Street Pedestrian Improvements",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Downtown Varina Pedestrian Improvements",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Alston Ridge Greenway Trail",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Old Honeycutt/Kennebec Operational Improvements",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Hilltop Needmore/Johnson Pond Operational Improvements",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "US 401 intersection improvements (Lake Wheeler, Hilltop Needmore/Air Park, Dwight Rowland)",
+      "category": "Transportation",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1299/Transportation-Project-List",
+      "reported_stage": "Listed as current or state-proposed project by town; detailed schedule and funding require individual review.",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Research evidence only; review aliases and status before public promotion"
     }
   ]
 }
