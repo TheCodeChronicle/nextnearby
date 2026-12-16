@@ -1,0 +1,35 @@
+"""Generate a public source coverage report from recorded scraper outcomes."""
+import json
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+import render
+
+ROOT = Path(__file__).resolve().parent
+LABELS = {"available":"Available", "empty_source":"No qualifying records", "source_error":"Source error", "not_connected":"Not connected", "unknown":"Not verified"}
+def main():
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    rows = []
+    for path in sorted((ROOT/"towns").glob("*.json")):
+        town = json.loads(path.read_text())
+        slug = town["slug"]
+        state_path = ROOT/"data"/slug/"state.json"
+        state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage")):
+            if kind != "Development map" and key not in state:
+                continue
+            rows.append({"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"})
+    for slug,name in (("harnett","Harnett County"),("orange","Orange County")):
+        path = ROOT/"data"/"county-leads"/(slug+".json")
+        d = json.loads(path.read_text()) if path.exists() else {}
+        rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})
+    target = ROOT/"docs"/"source-health"
+    target.mkdir(parents=True,exist_ok=True)
+    counts = {k:sum(r["status"]==k for r in rows) for k in LABELS}
+    (target/"status.json").write_text(json.dumps({"generated":today.isoformat(),"counts":counts,"sources":rows},indent=2))
+    cards = "".join(f'<div class="stat"><b>{n}</b><span>{render.esc(LABELS[k])}</span></div>' for k,n in counts.items())
+    body = "".join(f'<tr><td><a href="{render.esc(r["url"])}">{render.esc(r["area"])}</a></td><td>{render.esc(r["source"])}</td><td>{render.esc(LABELS.get(r["status"],r["status"]))}</td></tr>' for r in rows)
+    (target/"index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source coverage</title><style>{render.CSS} table{{width:100%;border-collapse:collapse;font-size:.9rem}} td,th{{padding:12px 6px;text-align:left;border-bottom:1px solid var(--line)}} </style></head><body><div class="wrap"><header><p><a href="../">All towns</a></p><h1>Source coverage</h1><p class="lede">Latest recorded scraper outcomes. Available means a source returned qualifying records, not complete coverage. Cached records may remain visible after a source error. This report is generated from recorded outcomes, not a real-time uptime check.</p><p>Report generated {today.isoformat()}.</p><div class="stats">{cards}</div></header><table><thead><tr><th>Area</th><th>Source</th><th>Last recorded outcome</th></tr></thead><tbody>{body}</tbody></table></div></body></html>""")
+    print("Source coverage:",counts)
+if __name__ == "__main__":
+    main()
