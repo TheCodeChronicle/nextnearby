@@ -77,3 +77,27 @@ def publication(reviews,reports,row,project,today):
             "&outFields=OBJECTID%2CPROJECT_NAME%2CDESCRIPTION%2CDEV_STATUS&returnGeometry=false&f=pjson")
     return dict(opening="Town reports opened · Source checked "+report["checked"],
                 opening_source=source,opening_authority="municipality")
+
+
+def report_health(reports, reviews, rows, today):
+    """Account for each municipal attestation without extending its review date."""
+    published={r["id"] for r in rows if r.get("opening_authority")=="municipality"}
+    indexed={r["id"] for r in rows}
+    counts=dict(current=0,due_in_seven_days=0,expired=0,overridden=0,
+                missing=0,changed=0,future=0)
+    for key,report in reports.items():
+        age=(today-date.fromisoformat(report["checked"])).days
+        if key in reviews:
+            reason="overridden"
+        elif key not in indexed:
+            reason="missing"
+        elif age<0:
+            reason="future"
+        elif age>90:
+            reason="expired"
+        elif key not in published:
+            reason="changed"
+        else:
+            reason="due_in_seven_days" if age>=83 else "current"
+        counts[reason]+=1
+    return counts

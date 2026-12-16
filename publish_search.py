@@ -2,7 +2,7 @@
 import json
 import hashlib
 from datetime import date
-from opening_reviews import load_reviews, load_reports, publication
+from opening_reviews import load_reviews, load_reports, publication, report_health
 from pathlib import Path
 import render
 from business_evidence import opening_label
@@ -62,6 +62,10 @@ def generate(root=ROOT):
     today = datetime.now(ZoneInfo("America/New_York")).date()
     timeline = {}
     rows = collect(root,timeline,today)
+    health=report_health(load_reports(root),load_reviews(root),rows,today)
+    print("Municipal opening report review:",health)
+    if any(health[k] for k in ("due_in_seven_days","expired","missing","changed","future")):
+        print("::warning::Municipal opening reports need review. Check report counts above.")
     history = {"as_of":today.isoformat(), "months":timeline}
     (folder / "milestones.json").write_text(json.dumps(history,separators=(",",":")),encoding="utf-8")
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")

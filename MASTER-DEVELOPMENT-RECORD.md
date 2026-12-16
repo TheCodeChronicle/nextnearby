@@ -121,3 +121,15 @@ Use python municipal_stage.py fayetteville-permits --year 2025 --summary for one
 ### QA
 
 116 local unittest cases passed, including newly recovered history, discovery, navigation and saved-record tests. Node syntax passed. Chromium at 320, 390 and 1280 CSS pixels checked the monthly results against independent calculations, location filtering, month selection, deferred loading and the previous Search features. The 390-pixel test also simulated a missing feed and verified retry. Private portal browser checks passed. Hosted CI results unavailable. Billing and enforcement remain disabled.
+
+## 2026-12-16 • municipal opening reports and Saved reviews
+
+### ead8cc2 • published and verified
+
+Compared 16 explicit opening statements with the Town of Wendell Development Projects layer using each source object ID, name and description. Published dated municipal attributions and per-record source links on Search, Map and Saved. Search supports ?openings=1 and the filter persists in saved searches. These statements concern past openings. They do not verify current operations, opening dates or hours. No independent address-based review was added. The municipal data lacks the dedicated project address fields required by that separate review path.
+
+Publication requires a pinned record ID and fingerprint of the reviewed location, project, stage and description. A changed fingerprint fails closed. Manual editorial decisions, including withdrawals, take precedence. Reports age out after 90 days at regeneration. The next successful published build is required to remove stale entries from Pages. No automatic renewal. Review warnings cover the last seven days, missing or changed records, future dates and expiration. Added evidence inputs to the existing publishing workflow's push paths. Hosted execution unconfirmed.
+
+Saved projects now establish a device-local review baseline on the first Saved visit. The page prioritizes changes and supports project or town search, opening reports, missing records, individual review and batch review of the visible list only. Missing records do not imply closure. Records are displayed in batches of 24. Browser storage is required for persistence. No background notifications or account sync.
+
+Verification compared live Search and Saved HTML, their scripts, Map script, both project indexes and shared CSS with local outputs. All matched. 2,282 Search records and 2,112 mapped records preserved. Exactly 16 rows in each gained opening evidence. Other municipal fields were compared and unchanged. 118 local unit and HTTP tests passed. Chromium at 320, 390 and 1280 pixels exercised opening filters, source links, Saved pagination, change review, missing records and map list fallback without Leaflet. Hosted CI and interactive external map tiles were not verified. Billing and public enforcement remain off.

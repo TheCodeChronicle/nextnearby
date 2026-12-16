@@ -140,3 +140,14 @@ class Sources(unittest.TestCase):
         self.assertFalse(result(at=today-timedelta(days=1)))
         self.assertFalse(result(reviews={row["id"]:{"decision":"withdrawn"}}))
         self.assertFalse(publication({}, {}, row,project,today))
+
+    def test_report_health(self):
+        from opening_reviews import report_health
+        today=date(2026,12,16)
+        reports={key:{"checked":(today-timedelta(days=age)).isoformat()}
+                 for key,age in enumerate([0,83,91,4,4,1,-1])}
+        rows=[dict(id=i,opening_authority="municipality" if i<2 else None)
+              for i in range(7) if i!=4]
+        counts=report_health(reports,{3:{}},rows,today)
+        self.assertEqual(counts,dict(current=1,due_in_seven_days=1,expired=1,
+            overridden=1,missing=1,changed=1,future=1))
