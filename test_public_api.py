@@ -33,8 +33,18 @@ class PublicApiTests(unittest.TestCase):
         def fetch(url):
             if "/query?" not in url:
                 return {"fields":[{"name":n} for n in public_api.RALEIGH_FIELDS.split(",")]}
-            return {"features":[{"attributes":{"OBJECTID":1,"permitnum":"TEST-1","projectname":"Example grocery","permitclassmapped":"Commercial","workclassmapped":"New Building","issueddate":1797206400000}},{"attributes":{"OBJECTID":2,"permitnum":"TEST-2","projectname":"Example homes","permitclassmapped":"Residential","workclassmapped":"New Building"}}]}
+            return {"features":[{"attributes":{"OBJECTID":1,"permitnum":"TEST-1","projectname":"Example grocery","permitclassmapped":"Non-Residential","workclassmapped":"New Building","issueddate":1797206400000}},{"attributes":{"OBJECTID":2,"permitnum":"TEST-2","projectname":"Example homes","permitclassmapped":"Residential","workclassmapped":"New Building"}}]}
         rows=public_api.fetch_raleigh_permits(date(2026,12,15),fetch)
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["status"],"approved")
         self.assertIsNone(rows[0]["dates"]["construction_start"])
+
+    def test_wake_district_and_permit_only(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.WAKE_FIELDS.split(",")]}
+            return {"features":[{"attributes":{"OBJECTID":1,"PERMIT_NUMBER":"TEST-1","DISTRICT":"Knightdale","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building or Addition","PROPOSED_USE":"Retail"}},{"attributes":{"OBJECTID":2,"PERMIT_NUMBER":"TEST-2","DISTRICT":"Wendell","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building or Addition","PROPOSED_USE":"Retail"}}]}
+        rows=public_api.fetch_wake_permits("knightdale",date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["group"],"other")
+        self.assertEqual(rows[0]["status"],"proposed")
