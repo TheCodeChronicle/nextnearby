@@ -123,6 +123,70 @@
       "opening_verified": false,
       "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion",
       "additional_source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects"
+    },
+    {
+      "name": "Alpaca Chicken — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "Mezeh Mediterranean Grill — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "Firebirds Wood Fired Grill — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "Super Chix — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "Paris Baguette — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "Nothing Bundt Cakes — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+    },
+    {
+      "name": "First Horizon Bank — Gold Leaf Crossing",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "existing_project_key": "first horizon bank",
+      "deduplication": "Evidence for existing project only; do not create a separate public listing"
     }
   ]
 }
