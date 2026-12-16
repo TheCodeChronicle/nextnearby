@@ -34,7 +34,7 @@ def generate(root=ROOT):
     folder.mkdir(parents=True, exist_ok=True)
     rows = collect(root)
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    options = "".join(f\'<option value="{key}">{label}</option>\' for key,label in CATEGORIES.items())
+    options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())
     body = """<p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
