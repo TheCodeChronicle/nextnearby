@@ -304,7 +304,10 @@ def dev_card(p, today):
         d = real_date(p["dates"].get(key))
         when = f'<span class="sd">{fmt(date.fromisoformat(d))}</span>' if d else ""
         steps.append(f'<li class="{cls}"><span class="mk"></span><span class="sl">{lab}</span>{when}</li>')
+    from business_evidence import opening_label
     facts = []
+    if grp == 'business':
+        facts.append(esc(opening_label(p)))
     if names:
         facts.append("Business named in project title: " + esc(", ".join(names)))
     if references:
@@ -549,6 +552,14 @@ def render_page(state, today):
     coverage_html = (
         '<p class="sub">Development source unavailable or not connected. Agenda coverage may be incomplete; zero records does not mean no upcoming businesses.</p>'
     ) if coverage != "available" else ""
+    from business_evidence import evidence_groups
+    evidence = [g for g in evidence_groups(biz) if len(g) > 1]
+    evidence_html = (
+        '<section id="related-evidence"><h2>Related project evidence</h2><p class="sub">Matching records are grouped for review; original project records are retained.</p>'
+        + ''.join('<article class="card"><h3>' + esc(g[0]["name"]) + '</h3><ul>' + ''.join(
+            '<li><a href="' + esc(p["link"]) + '">' + esc(p["name"]) + '</a> · ' + esc(p.get("status")) + '</li>' for p in g
+        ) + '</ul></article>' for g in evidence) + '</section>'
+    ) if evidence else ""
     biz_html = dev_section(
         "businesses", "Businesses & commercial projects",
         "New stores, offices, and business expansions, with where each one stands. "
@@ -597,6 +608,7 @@ def render_page(state, today):
 
 {coverage_html}
 {biz_html}
+{evidence_html}
 {lead_html}
 {homes_html}
 {other_html}
@@ -656,5 +668,5 @@ def render_index(towns, today):
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
 <section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/orange/">Orange County development leads</a></div></section>
-<footer><p><a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
+<footer><p><a href="announcement-leads/">Recent announcement leads</a> · <a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
 </div></body></html>"""
