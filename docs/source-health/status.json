@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 26,
+    "available": 28,
     "empty_source": 2,
-    "source_error": 3,
+    "source_error": 2,
     "not_connected": 14,
     "unknown": 0
   },
@@ -239,7 +239,7 @@
     {
       "area": "Harnett County",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett/"
     },
     {
@@ -257,7 +257,7 @@
     {
       "area": "Johnston County",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/johnston/"
     },
     {
