@@ -75,10 +75,10 @@ jobs:
           if not p.exists():
               raise SystemExit("No review report generated")
           q = json.loads(p.read_text(encoding="utf-8"))
-          fields = ["id", "jurisdiction", "name", "reported_stage", "event_date", "research_as_of", "source", "source_freshness_note", "flags", "municipal_exact_matches", "municipal_alias_matches", "review_status", "file", "index"]
+          fields = ["id", "jurisdiction", "name", "reported_stage", "event_date", "date_candidates", "research_as_of", "source", "source_freshness_note", "flags", "municipal_exact_matches", "municipal_alias_matches", "review_status", "file", "index"]
           def safe(value):
               if isinstance(value, list):
-                  value = "; ".join(map(str, value))
+                  value = "; ".join(json.dumps(v, ensure_ascii=False) if isinstance(v, dict) else str(v) for v in value)
               if value is None:
                   return ""
               value = str(value)
