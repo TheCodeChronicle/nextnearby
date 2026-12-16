@@ -578,7 +578,7 @@ def render_page(state, today):
         "Requests to join the town, rezoning hearings, and other projects that don&rsquo;t fit above.",
         other, today) if other else ""
     stats = (f'<div class="stat"><b>{len(biz)}</b><span>business projects tracked</span></div>'
-             f'<div class="stat"><b>{n_building}</b><span>being built now</span></div>') if biz else (
+             f'<div class="stat"><b>{n_building}</b><span>recorded under construction</span></div>') if biz else (
              f'<div class="stat"><b>{len(recent)}</b><span>projects on recent agendas</span></div>'
              f'<div class="stat"><b>{n_up}</b><span>upcoming meetings</span></div>')
     nav = ('<nav class="nav" aria-label="Sections">'
@@ -589,20 +589,20 @@ def render_page(state, today):
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>NextNearby | What's Coming to {T['name']}</title>
 <link rel="icon" href="../nextnearby-icon-v2.svg" type="image/svg+xml"><link rel="icon" href="../nextnearby-favicon-v2.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="../nextnearby-touch-v2.png">
 <meta name="description" content="New businesses, homes, rezonings and developments headed to {T['name']}, and where each one stands in the approval process.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}</style></head><body><div class="wrap">
-<header>
-<p class="kicker"><a href="../" style="text-decoration:none">&larr; NextNearby</a> &nbsp;&middot;&nbsp; {T['name']}, North Carolina</p>
+<style>{CSS}</style><link rel="stylesheet" href="../premium-town.css"></head><body class="premium-town"><div class="wrap">
+<div class="town-top"><a class="town-brand" href="../">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
+<p class="kicker">{esc(T['name'])}, North Carolina &middot; Development records</p>
 <h1>What&rsquo;s coming to {T['name']}</h1>
 <p class="sub">NextNearby &middot; Discover what&rsquo;s next, nearby.</p>
-<p class="lede">New businesses, neighborhoods, and zoning changes show up in town records long before anything opens. This page gathers them in one place and shows how far along each one is.</p>
+<p class="lede">Explore local businesses, neighborhoods and development proposals. Follow their progress in public records.</p>
 <div class="stats">{stats}</div>
-<p class="checked">Last checked {fmt(today)}. Updated every morning.</p>
+<p class="checked">Last checked {fmt(today)}. Scheduled daily refresh.</p>
 {nav}
 {recent_changes(dev, today)}
 <details class="how"><summary>How does a project get approved?</summary>
@@ -637,7 +637,7 @@ def render_page(state, today):
 <footer>
 <p>Built automatically from public records: the town&rsquo;s <a href="{T['map_page']}">{esc(T['map_label'])}</a>, its meeting calendar, and agendas on its <a href="{T['agenda_center']}">agenda site</a>. Unofficial, and the town&rsquo;s data can lag or contain mistakes, so confirm details with {T['contact']}.</p>
 </footer>
-</div><script>{JS}</script></body></html>"""
+</div><nav class="town-bottom" aria-label="Main navigation"><a href="../"><span aria-hidden="true">&#8962;</span>Discover</a><a href="../map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="../search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="../regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav><script>{JS}</script><script src="../premium-town.js" defer></script></body></html>"""
 
 
 def render_index(towns, today):
