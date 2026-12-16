@@ -12,7 +12,14 @@
       "additional_source": "https://boardwalkai.com/development/north-carolina/mebane/",
       "opening_verified": false,
       "source_freshness": "Public notice and secondary development index reviewed December 15 2026",
-      "publication_status": "hold_pending_reconciliation"
+      "publication_status": "hold_pending_reconciliation",
+      "latest_planning_evidence": {
+        "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/09/september-2026-planning-board-agenda-54902a54.pdf#page=1",
+        "document_date": "2026-09-14",
+        "reviewed_on": "2026-12-15",
+        "claim": "0.69-acre drive-through beverage restaurant rezoning request, parcel 9824037537; planning board support reported September 17 by Alamance News; final council decision unknown",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "South Eleventh Street multifamily",
@@ -23,7 +30,14 @@
       "reported_stage": "120-unit multifamily rezoning scheduled for council hearing; final decision unverified",
       "opening_verified": false,
       "source_freshness": "Public hearing notice reviewed December 15 2026",
-      "publication_status": "hold_pending_reconciliation"
+      "publication_status": "hold_pending_reconciliation",
+      "latest_planning_evidence": {
+        "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/09/september-2026-planning-board-agenda-54902a54.pdf#page=1",
+        "document_date": "2026-09-14",
+        "reviewed_on": "2026-12-15",
+        "claim": "120-unit multifamily rezoning request on 13.96 acres, parcel 9825416325; final council decision unknown",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Buc-ee's Mebane",
@@ -34,6 +48,15 @@
       "opening_verified": false,
       "source_freshness": "June 2026 news report reviewed December 15 2026",
       "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "Third & Wood",
+      "source": "https://www.kourycorp.com/koury_portfolio/thirdwood/",
+      "reported_stage": "Developer markets 82.9-acre mixed-use development with four outparcels, retail, restaurants, medical offices and 683 multifamily units; construction status and tenant openings unverified"
     }
   ]
 }
