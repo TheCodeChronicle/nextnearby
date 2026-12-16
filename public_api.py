@@ -299,3 +299,67 @@ def fetch_harnett_permits(today, fetch_fn=fetch_json):
             key = "permit:harnett:"+num.lower()
             rows[key] = {"key":key,"name":"Commercial permit "+num,"number":num,"status":"completed" if final else "approved" if issued else "proposed","group":"other","type":"Commercial permit","kind":"Commercial permit","source_adapter":"harnett_permits","source_id":num,"link":HARNETT,"link_label":"Official county permit data","description":"County-issued commercial permit. Municipal jurisdiction and business opening not verified.","dates":{"proposed":_day(a.get("Applied_Date")),"approved":issued,"construction_start":None,"completed":final}}
     return list(rows.values())
+
+
+PITTSBORO = "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0"
+ORANGE = "https://services5.arcgis.com/VIBXA0MYUeufZ3XC/arcgis/rest/services/Current_Projects/FeatureServer/0"
+PITTSBORO_FIELDS = "OBJECTID,Project_Name,Project_Number,Project_Description,Status,Commercial,Date"
+ORANGE_FIELDS = "OBJECTID,Name,CaseNumber,Project_Type,Request,Status,Project_Status,Project_Added"
+
+def read_public_layer(layer, fields, fetch_fn=fetch_json):
+    meta = fetch_fn(layer+"?f=json")
+    if not set(fields.split(",")).issubset({f["name"] for f in meta.get("fields",[])}):
+        raise RuntimeError("Development layer schema changed")
+    rows, seen = [], set()
+    for offset in range(0,10000,250):
+        q = urlencode({"where":"1=1","outFields":fields,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        data = fetch_fn(layer+"/query?"+q)
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Development layer query failed")
+        features = data["features"]
+        for f in features:
+            a = f.get("attributes") or {}
+            oid = a.get("OBJECTID")
+            if oid is None or oid in seen:
+                raise RuntimeError("Development layer pagination repeated")
+            seen.add(oid)
+            rows.append(a)
+        if not data.get("exceededTransferLimit") and len(features)<250:
+            return rows
+        if not features:
+            raise RuntimeError("Incomplete development layer pagination")
+    raise RuntimeError("Development layer safety limit")
+
+def fetch_pittsboro(today, fetch_fn=fetch_json):
+    from datetime import timedelta
+    from devmap import _day
+    rows = {}
+    for a in read_public_layer(PITTSBORO,PITTSBORO_FIELDS,fetch_fn):
+        name = str(a.get("Project_Name") or "").strip()
+        num = str(a.get("Project_Number") or "").strip()
+        desc = str(a.get("Project_Description") or "")
+        raw = str(a.get("Status") or "").strip().lower()
+        when = _day(a.get("Date"))
+        status = {"approved":"approved","proposed":"proposed","pending":"proposed","under review":"proposed","in review":"proposed"}.get(raw)
+        commercial = str(a.get("Commercial") or "").strip().lower()
+        if not name or not num or not status or not (commercial in {"yes","true","1"} or COMMERCIAL.search(name+" "+desc)) or EXCLUDED.search(name+" "+desc):
+            continue
+        if not when or when < (today-timedelta(days=730)).isoformat():
+            continue
+        key = "rezoning:pittsboro:"+num.lower()
+        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Rezoning","kind":"Commercial rezoning","source_adapter":"pittsboro_api","source_id":num,"description":"Commercial rezoning in Pittsboro planning jurisdiction; construction and opening not verified.","link":PITTSBORO,"link_label":"Official rezoning map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
+    return list(rows.values())
+
+def fetch_orange_projects(fetch_fn=fetch_json):
+    rows = {}
+    for a in read_public_layer(ORANGE,ORANGE_FIELDS,fetch_fn):
+        name = str(a.get("Name") or "").strip()
+        num = str(a.get("CaseNumber") or "").strip()
+        desc = str(a.get("Request") or "")+" "+str(a.get("Project_Type") or "")
+        raw = str(a.get("Project_Status") or a.get("Status") or "").strip().lower()
+        status = {"approved":"approved","proposed":"proposed","pending":"proposed","under review":"proposed","in review":"proposed","under construction":"under construction"}.get(raw,"Status unknown")
+        if not name or not num or not COMMERCIAL.search(name+" "+desc) or EXCLUDED.search(name+" "+desc) or re.search(r"denied|withdraw|cancel|complete|expired",raw):
+            continue
+        key = "orange:"+num.lower()
+        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Commercial development","kind":"County planning lead","source_adapter":"orange_api","source_id":num,"description":"Orange County planning record; municipal jurisdiction and business opening not verified.","link":ORANGE,"link_label":"Official county project map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
+    return list(rows.values())
