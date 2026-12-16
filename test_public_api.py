@@ -70,3 +70,13 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["group"],"other")
         self.assertNotIn("Coats",rows[0]["description"])
+
+    def test_dashboard_leads_not_openings(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.PITTSBORO_FIELDS.split(",")]}
+            return {"features":[{"attributes":{"OBJECTID":1,"Project_Name":"Example retail","Project_Number":"RZ-1","Status":"Approved","Commercial":"Yes","Date":1797206400000}}]}
+        rows=public_api.fetch_pittsboro(date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["group"],"other")
+        self.assertIsNone(rows[0]["dates"]["construction_start"])
