@@ -3550,6 +3550,287 @@
       ],
       "notes": "Candidate source; verify access and reuse terms. Contractor portfolios may show completed work; never infer upcoming status without dated evidence.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "The Rant business news",
+      "url": "https://rantnc.com/category/business/",
+      "kind": "news",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Smithfield Weekly Sun",
+      "url": "https://smithfieldweeklysun.com/",
+      "kind": "news",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Johnston County local media directory",
+      "url": "https://www.johnstonnc.com/content.cfm?id=77",
+      "kind": "source_directory",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest Magazine news",
+      "url": "https://wakeforestmagazine.com/news/",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest Journal business topic",
+      "url": "https://wakeforestjournal.com/topic/business/",
+      "kind": "news",
+      "scope": [
+        "wake-forest",
+        "rolesville"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham News and Record",
+      "url": "https://chathamnewsrecord.com/about/",
+      "kind": "source_directory",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Greater Fayetteville Business Journal",
+      "url": "https://bizfayetteville.com/",
+      "kind": "news",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "WRAL business opening coverage",
+      "url": "https://www.wral.com/tags/business-opening/",
+      "kind": "news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "CCCC small business grant announcements",
+      "url": "https://www.cccc.edu/news",
+      "kind": "official_news",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county",
+        "pittsboro"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Lillington Chamber events",
+      "url": "https://members.lillingtonchamber.org/events",
+      "kind": "chamber",
+      "scope": [
+        "lillington"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Carolina Chamber media directory",
+      "url": "https://www.carolinachamber.org/contacts/",
+      "kind": "source_directory",
+      "scope": [
+        "carrboro",
+        "chapel-hill",
+        "hillsborough"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Angier Chamber business directory",
+      "url": "https://www.angierchamber.org/business-directory/?wpbdp_view=all_listings",
+      "kind": "opening_verification",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Brixmor retail leasing",
+      "url": "https://brixmor.com/leasing/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Brixmor North Ridge Shopping Center",
+      "url": "https://www.brixmor.com/leasing/retail-space/nc/raleigh/north-ridge-shopping-center-raleigh",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Brixmor Devonshire Place",
+      "url": "https://brixmor.com/leasing/retail-space/nc/cary/devonshire-place",
+      "kind": "developer",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Kimco Crossroads Plaza leasing",
+      "url": "https://crossroadsplaza.shopkimco.com/leasing",
+      "kind": "developer",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "GGP Streets at Southpoint",
+      "url": "https://www.ggp.com/en/our-properties/the-streets-at-southpoint-566",
+      "kind": "developer",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Dunn Patch community calendar",
+      "url": "https://patch.com/north-carolina/dunn-nc",
+      "kind": "secondary_index",
+      "scope": [
+        "dunn"
+      ],
+      "notes": "Candidate source located through web research; confirm recurring access and reuse terms. Existing businesses or vacancies are not evidence of future openings.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15",
