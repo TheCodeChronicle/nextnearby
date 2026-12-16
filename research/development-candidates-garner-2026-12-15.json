@@ -22,7 +22,14 @@
       "potential_existing_keys": [
         "oid:184"
       ],
-      "additional_source": "https://garner.opennorthcarolina.org/development"
+      "additional_source": "https://garner.opennorthcarolina.org/development",
+      "latest_planning_evidence": {
+        "source": "https://www.garnernc.gov/Home/Components/News/News/2564/17?backlist=%2Fdepartments",
+        "claim": "Official hearing notice for annexation ANX-25-021 on September 1; decision requires primary minutes",
+        "document_date": "2026-09-01",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Garner Affordable Housing Plan",
@@ -43,7 +50,14 @@
       "jurisdiction": "Garner",
       "opening_verified": false,
       "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
-      "potential_existing_keys": []
+      "potential_existing_keys": [],
+      "latest_planning_evidence": {
+        "source": "https://garner.opennorthcarolina.org/development/downtown-opportunity-site",
+        "claim": "Secondary meeting summary reports development agreement extended through February 15 2027; approximately 102 apartments and 5500 sq ft commercial; verify primary minutes",
+        "document_date": "2026-08-04",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Garner Innovation Park",
@@ -216,6 +230,22 @@
       "opening_verified": false,
       "source_freshness": "Secondary meeting index reviewed December 15 2026; primary minutes verification pending",
       "potential_existing_keys": []
+    },
+    {
+      "name": "Sushi Kingdom",
+      "jurisdiction": "garner",
+      "source": "https://www.ncrla.org/wp-content/uploads/2026/11/Restaurant-Activity-Report-November-24-2026.pdf#page=4",
+      "reported_stage": "Industry report dated November 19 describes submitted renovation plans for former TGI Fridays at 1100 Timber Dr East; opening not announced",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.ncrla.org/wp-content/uploads/2026/11/Restaurant-Activity-Report-November-24-2026.pdf#page=4",
+        "claim": "Industry report dated November 19 describes submitted renovation plans for former TGI Fridays at 1100 Timber Dr East; opening not announced",
+        "document_date": "2026-11-19",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "publication_status": "hold_pending_reconciliation"
     }
   ]
 }
