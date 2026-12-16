@@ -35,7 +35,7 @@ def generate(root=ROOT):
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     body = """<p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
-<p><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select> <label for="town">Location</label> <select id="town"><option value="">All locations</option></select></p>
+<div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
 <script src="search.js" defer></script>"""
     (folder / "index.html").write_text(page("Search developments", body, "../"), encoding="utf-8")
