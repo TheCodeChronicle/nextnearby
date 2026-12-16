@@ -10,7 +10,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Ypsomed manufacturing facility",
@@ -20,7 +21,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Amgen expansion",
@@ -30,7 +32,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Fujifilm manufacturing expansion",
@@ -40,7 +43,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Eagles Landing Park",
@@ -50,7 +54,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Utley Creek Water Reclamation Facility expansion",
@@ -60,7 +65,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Avent Ferry sidewalk connection",
@@ -70,7 +76,8 @@
       "jurisdiction": "Holly Springs",
       "source": "https://www.hollyspringsnc.gov/2654/Strategic-Accomplishments",
       "opening_verified": false,
-      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication"
+      "deduplication": "No obvious name match in municipal projects snapshot; check aliases before publication",
+      "potential_existing_keys": []
     },
     {
       "name": "Lil’ Ricci’s Pizza & Pasta",
@@ -129,7 +136,9 @@
       "reported_stage": "September 29 temporary occupancy certificate reported; not proof of opening",
       "opening_verified": false,
       "source_freshness": "Source reviewed December 15, 2026",
-      "potential_existing_keys": [],
+      "potential_existing_keys": [
+        "pn:25-dp-08"
+      ],
       "deduplication": "Evidence only; verify aliases and current status before publication"
     },
     {
@@ -188,7 +197,15 @@
       "reported_stage": "Official town page lists under construction; 396.05 acres",
       "opening_verified": false,
       "source_freshness": "Source reviewed December 15, 2026",
-      "potential_existing_keys": [],
+      "potential_existing_keys": [
+        "pn:00-pr-00",
+        "pn:18-pud-01",
+        "pn:19-mas-03-a01",
+        "pn:20-mas-01",
+        "pn:21-dp-02",
+        "pn:21-mas-06",
+        "pn:22-dp-12-a01"
+      ],
       "deduplication": "Evidence only; verify aliases and current status before publication"
     },
     {
@@ -211,7 +228,10 @@
       "reported_stage": "12-lot commercial and industrial master plan on 198.5 acres; current construction status unverified",
       "opening_verified": false,
       "source_freshness": "Source reviewed December 15, 2026",
-      "potential_existing_keys": [],
+      "potential_existing_keys": [
+        "pn:20-mas-02-a02",
+        "pn:22-dp-03"
+      ],
       "deduplication": "Evidence only; verify aliases and current status before publication"
     },
     {
@@ -222,8 +242,60 @@
       "reported_stage": "53.2-acre commercial and multifamily development; current completion status unverified",
       "opening_verified": false,
       "source_freshness": "Source reviewed December 15, 2026",
-      "potential_existing_keys": [],
+      "potential_existing_keys": [
+        "pn:16-mas-02-a04",
+        "pn:21-dp-03-a03",
+        "pn:25-dp-02"
+      ],
       "deduplication": "Evidence only; verify aliases and current status before publication"
+    },
+    {
+      "name": "Lowe's of Holly Springs / Wegmans",
+      "category": "Retail",
+      "source": "https://www.hollyspringsnc.gov/1647/18-DP-15",
+      "reported_stage": "Town lists construction; 111000 sq ft hardware store and 99000 sq ft grocery store; separate tenant opening statuses unverified",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official source checked December 15 2026",
+      "potential_existing_keys": [
+        "pn:18-dp-15"
+      ]
+    },
+    {
+      "name": "Shoppes at Collins Park",
+      "category": "Mixed-use",
+      "source": "https://www.hollyspringsnc.gov/2287/21-DP-05",
+      "reported_stage": "Town lists construction; 18540 sq ft restaurant, retail and service space",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official source checked December 15 2026",
+      "potential_existing_keys": [
+        "pn:15-mas-04-a04",
+        "pn:21-dp-05",
+        "pn:22-dp-07"
+      ]
+    },
+    {
+      "name": "Duke Operations & Training Facility",
+      "category": "Commercial",
+      "source": "https://hollyspringsnc.gov/2473/22-DP-09-PLDP202200240",
+      "reported_stage": "Construction at 4113 Deer Path Rd; 23748 sq ft office and 17819 sq ft warehouse",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official source checked December 15 2026",
+      "potential_existing_keys": [
+        "pn:22-dp-09"
+      ]
+    },
+    {
+      "name": "Sunset Lake Road Middle Creek Greenway crossing",
+      "category": "Transportation",
+      "source": "https://hollyspringsnc.gov/2456/Bids-Requests-for-Proposals",
+      "reported_stage": "Engineering qualifications requested by December 1 2026; award unverified",
+      "jurisdiction": "Holly Springs",
+      "opening_verified": false,
+      "source_freshness": "Official source checked December 15 2026",
+      "potential_existing_keys": []
     }
   ]
 }
