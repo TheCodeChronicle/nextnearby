@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Triumvirate Environmental",
+      "source": "https://www.smithfield-nc.com/page/article/3320",
+      "reported_stage": "Town reports facility grand opening November 12 2026; historical opening",
+      "event_date": "2026-11-12",
+      "jurisdiction": "smithfield",
+      "opening_verified": true,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Spring Branch watershed flood mitigation",
+      "source": "https://www.smithfield-nc.com/page/rfp-rfq",
+      "reported_stage": "Engineering qualifications requested by December 22 2026; not construction award",
+      "event_date": null,
+      "jurisdiction": "smithfield",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
