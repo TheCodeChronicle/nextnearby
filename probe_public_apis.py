@@ -53,7 +53,31 @@ def dashboard_layers():
             except Exception as e:
                 print(json.dumps({"dashboard":name,"layer":url,"error":str(e)}))
 
+def harnett_planning():
+    root = "https://gis.harnett.org/arcgis/rest/services/Planning"
+    try:
+        catalog = fetch_json(root+"?f=json")
+        services = [s for s in catalog.get("services",[]) if s.get("type") in ("MapServer","FeatureServer")]
+        print(json.dumps({"harnett_planning_services":[s["name"] for s in services]}))
+        for service in services:
+            if not any(k in service["name"].lower() for k in ("project","case","development","planning")): continue
+            url = "https://gis.harnett.org/arcgis/rest/services/"+service["name"]+"/"+service["type"]
+            try:
+                meta = fetch_json(url+"?f=json")
+                for layer in meta.get("layers",[]):
+                    if layer.get("subLayerIds"): continue
+                    endpoint = url+"/"+str(layer["id"])
+                    m = fetch_json(endpoint+"?f=json")
+                    print(json.dumps({"harnett_planning_layer":endpoint,"name":m.get("name"),"fields":[{"name":f["name"],"type":f.get("type")} for f in m.get("fields",[])]}))
+                    q = fetch_json(endpoint+"/query?"+urlencode({"where":"1=1","returnCountOnly":"true","f":"json"}))
+                    print(json.dumps({"harnett_planning_count":endpoint,"count":q.get("count")}))
+            except Exception as e:
+                print(json.dumps({"harnett_planning_service":url,"error_type":type(e).__name__}))
+    except Exception as e:
+        print(json.dumps({"harnett_planning_error":type(e).__name__}))
+
 def main():
+    harnett_planning()
     dashboard_layers()
     for name, url in SOURCES.items():
         try:
