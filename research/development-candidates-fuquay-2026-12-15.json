@@ -680,6 +680,156 @@
       "source_freshness": "Source reviewed December 15, 2026",
       "potential_existing_keys": [],
       "deduplication": "Research evidence only; review aliases and status before public promotion"
+    },
+    {
+      "name": "Sanford Water Filtration Expansion",
+      "category": "Utilities",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/953/Public-Utilities-Projects",
+      "reported_stage": "Regional plant expansion from 12 to 30 million gallons daily; Fuquay allocation of 6 million gallons daily after conveyance completion.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Terrible Creek Wastewater Treatment Plant Expansion",
+      "category": "Utilities",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/953/Public-Utilities-Projects",
+      "reported_stage": "Town projects capacity increase from 3 to 6 million gallons daily and completion in 2027.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [
+        "terrible creek wastewater treatment plant expansion"
+      ],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Kennebec and Maude Stewart Waterline",
+      "category": "Utilities",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/953/Public-Utilities-Projects",
+      "reported_stage": "Town page describes work but projected mid-2025 completion is stale; current status unknown.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Southern Oaks Sewer Basin Gravity Outfall",
+      "category": "Utilities",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/953/Public-Utilities-Projects",
+      "reported_stage": "Planned gravity sewer connection to Harnett interceptor; schedule not stated.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "North Harnett Regional Wastewater Expansion",
+      "category": "Utilities",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/953/Public-Utilities-Projects",
+      "reported_stage": "Interlocal expansion provides additional 3.4 million gallons daily to Fuquay for total 6 million gallons daily.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "KidStrong",
+      "category": "Education",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "Reported open by June 17 2026 at 1864 Broad Street; current operation unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Kurly Tails Dog Grooming & Spa",
+      "category": "Services",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "Reported open by June 17 2026 at 1655 Atkins Road; current operation unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "LaLa’s Rustic Relics",
+      "category": "Retail",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "Reported open by June 17 2026 at 2232 N Main Street; current operation unverified.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Early Bird Café",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "Opening announced June 17 2026 at 736 N Main Street; current status needs newer evidence.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Main + Vance Mixed Use",
+      "category": "Mixed-use",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "June article described restaurant, three retail spaces and housing; early 2027 construction was an aspiration.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [
+        "main + vance mixed use"
+      ],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Ballantine Dairy Farms (Gallaway Crossing)",
+      "category": "Residential",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "June article described 49 lots; existing renamed project reports 48. Use latest dated official plan before changing.",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "potential_existing_keys": [
+        "ballantine dairy farms (formerly gallaway crossing)"
+      ],
+      "deduplication": "Research only; reconcile aliases, dates and status before publication"
     }
-  ]
+  ],
+  "inventory_audit": {
+    "as_of": "2026-12-15",
+    "source": "data/fuquay-varina/projects.json",
+    "project_count": 117,
+    "counts_by_type_and_status": {
+      "Non-Residential": {
+        "Under Construction": 20,
+        "Proposed": 25,
+        "Approved": 9
+      },
+      "Business & Expansion": {
+        "Proposed": 10,
+        "Approved": 5,
+        "Under Construction": 3
+      },
+      "Residential": {
+        "Proposed": 13,
+        "Under Construction": 28,
+        "Approved": 4
+      }
+    },
+    "limitation": "Repository snapshot audit, not live verification of every project. Research records can overlap existing projects."
+  }
 }
