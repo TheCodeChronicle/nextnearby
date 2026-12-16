@@ -4168,5 +4168,131 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Homes"
+  },
+  "nothing bundt cakes": {
+    "name": "Nothing Bundt Cakes",
+    "status": "Status unknown",
+    "description": "Treelight Square; developer anticipates January 2027 opening.",
+    "link": "https://www.wendellfalls.com/whats-happening/blog/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "wake radiology": {
+    "name": "Wake Radiology",
+    "status": "Status unknown",
+    "description": "Listed as coming soon by Treelight Square developer.",
+    "link": "https://www.wendellfalls.com/town-center/shop-and-dine/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "five guys": {
+    "name": "Five Guys",
+    "status": "Status unknown",
+    "description": "Restaurant tenant upfit filing reported in commercial permit index; opening unconfirmed.",
+    "link": "https://raleigh.pnzradar.com/cities/wendell/permits",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "bluebell health and wellness": {
+    "name": "Bluebell Health and Wellness",
+    "status": "Status unknown",
+    "description": "Medical aesthetics clinic upfit filing at Wendell Commons Building D.",
+    "link": "https://raleigh.pnzradar.com/cities/wendell/permits",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "the human bean": {
+    "name": "The Human Bean",
+    "status": "Status unknown",
+    "description": "Public filing tracker estimates December 2026 to March 2027; not a company-confirmed opening date.",
+    "link": "https://comingsoonproject.com/project/human-bean-wendell-6bd086/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "mac's chophouse": {
+    "name": "Mac's Chophouse",
+    "status": "Status unknown",
+    "description": "Build-out approval reported October 1, 2026; opening date unconfirmed.",
+    "link": "https://comingsoonproject.com/project/macs-chophouse-wendell-7627a5/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "vic's pizzeria": {
+    "name": "Vic's Pizzeria",
+    "status": "Status unknown",
+    "description": "Build-out plans reported submitted September 16, 2026; opening date unconfirmed.",
+    "link": "https://comingsoonproject.com/project/vic-s-pizzeria-wendell-034458/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
