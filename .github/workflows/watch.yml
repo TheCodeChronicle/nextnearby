@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['render.py', 'hollymap.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**', 'regions.json', 'publish_regions.py', 'validate_regions.py']
+    paths: ['render.py', 'hollymap.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**', 'regions.json', 'publish_regions.py', 'validate_regions.py', 'publish_search.py', 'docs/search/search.js']
 concurrency:
   group: wake-watch-data-main
   cancel-in-progress: false
@@ -34,6 +34,7 @@ jobs:
       - run: python3 source_health.py
       - run: python3 publish_research.py
       - run: python3 publish_regions.py
+      - run: python3 publish_search.py
       - name: Commit changes
         run: |
           git config user.name "wake-watch"
