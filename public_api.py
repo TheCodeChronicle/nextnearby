@@ -216,3 +216,45 @@ def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
         if not features:
             raise RuntimeError("Incomplete Wake pagination")
     raise RuntimeError("Wake pagination safety limit")
+
+
+CARY_PLAN = "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4"
+CARY_FIELDS = "OBJECTID,ApplicationName,ApplicationNumber,ApplicationDate,ActionDate,Status,UseGroup,CommercialSqFt,OfficeSqFt,IndustrialSqFt,HotelRooms,ProjectCompletionDate"
+
+def fetch_cary_plans(today, fetch_fn=fetch_json):
+    from datetime import timedelta
+    from devmap import _day
+    meta = fetch_fn(CARY_PLAN+"?f=json")
+    if not set(CARY_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields",[])}):
+        raise RuntimeError("Cary plan schema changed")
+    since = (today-timedelta(days=730)).isoformat()
+    where = f"ApplicationDate >= TIMESTAMP '{since} 00:00:00'"
+    rows, seen = {}, set()
+    for offset in range(0,20000,250):
+        q = urlencode({"where":where,"outFields":CARY_FIELDS,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        data = fetch_fn(CARY_PLAN+"/query?"+q)
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Cary plan query failed")
+        features = data["features"]
+        for f in features:
+            a = f.get("attributes") or {}
+            oid = a.get("OBJECTID")
+            if oid is None or oid in seen:
+                raise RuntimeError("Cary plan pagination repeated")
+            seen.add(oid)
+            name = str(a.get("ApplicationName") or "").strip()
+            num = str(a.get("ApplicationNumber") or "").strip()
+            group = str(a.get("UseGroup") or "").lower().strip()
+            status = {"in review":"proposed","approved":"approved","active":"under construction","complete":"completed","completed":"completed"}.get(str(a.get("Status") or "").lower().strip())
+            sqft = sum(a.get(k) or 0 for k in ("CommercialSqFt","OfficeSqFt","IndustrialSqFt"))
+            if not name or not re.fullmatch(r"\d{2}-DP-\d+",num,re.I) or not status or EXCLUDED.search(name):
+                continue
+            if not (sqft>0 or (a.get("HotelRooms") or 0)>0 or group in {"commercial","industrial","mixed - commercial/residential"}):
+                continue
+            key = "an:"+num.lower()
+            rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"business","type":"Non-Residential","kind":"Commercial development","source_adapter":"cary_plan_api","source_id":num,"link":CARY_PLAN,"link_label":"Official development plan data","description":"Municipal development application; business opening not verified.","non_res_sq_ft":sqft or None,"dates":{"proposed":_day(a.get("ApplicationDate")),"approved":_day(a.get("ActionDate")) if status!="proposed" else None,"construction_start":None,"completed":_day(a.get("ProjectCompletionDate")) if status=="completed" else None}}
+        if not data.get("exceededTransferLimit") and len(features)<250:
+            return list(rows.values())
+        if not features:
+            raise RuntimeError("Incomplete Cary pagination")
+    raise RuntimeError("Cary pagination safety limit")
