@@ -17,7 +17,7 @@ jobs:
       - run: python3 -m unittest test_scrape test_public_api
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py morrisville sanford broadway lee-county
+      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh
         if: github.event_name == 'push'
       - run: python3 rebuild_cached.py
         if: github.event_name == 'push'
