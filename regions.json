@@ -51,6 +51,10 @@
         "nc-pittsboro",
         "nc-sanford",
         "nc-broadway"
+      ],
+      "additional_boundary_counties": [
+        "Franklin",
+        "Wilson"
       ]
     },
     {
@@ -95,6 +99,9 @@
         "nc-troutman",
         "nc-lincolnton",
         "nc-denver"
+      ],
+      "additional_boundary_counties": [
+        "Rowan"
       ]
     },
     {
@@ -135,6 +142,9 @@
         "nc-graham",
         "nc-elon",
         "nc-mebane"
+      ],
+      "additional_boundary_counties": [
+        "Orange"
       ]
     },
     {
@@ -163,6 +173,9 @@
         "nc-hampstead",
         "nc-surf-city",
         "nc-topsail-beach"
+      ],
+      "additional_boundary_counties": [
+        "Onslow"
       ]
     },
     {
@@ -195,7 +208,8 @@
         "nc-marshall",
         "nc-mars-hill",
         "nc-hot-springs"
-      ]
+      ],
+      "additional_boundary_counties": []
     },
     {
       "id": "nc-fayetteville",
@@ -243,6 +257,10 @@
         "nc-whispering-pines",
         "nc-robbins",
         "nc-seven-lakes"
+      ],
+      "additional_boundary_counties": [
+        "Sampson",
+        "Wake"
       ]
     },
     {
@@ -271,14 +289,15 @@
         "nc-hillsborough",
         "nc-efland",
         "nc-gibsonville"
-      ]
+      ],
+      "additional_boundary_counties": []
     }
   ],
   "geography_sources": [
     "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
     "https://www.nclm.org/about-us/municipal-directory/"
   ],
-  "coverage_policy": "Editorial launch and expansion markets, not official metro boundaries. Place IDs shared between regions; primary county and additional county memberships stored independently. Candidate coverage is not proof of source integration. Remaining single-county assignments require individual audit.",
+  "coverage_policy": "Editorial service markets, not official metro boundaries. Place IDs shared between regions; county memberships are independent of editorial market coverage. Additional boundary counties do not imply full county coverage. Multi-county assignments reviewed against OSBM vintage 2025; single-county assignments still require individual audit.",
   "places": {
     "nc-raleigh": {
       "name": "Raleigh",
@@ -290,7 +309,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-cary": {
       "name": "Cary",
@@ -302,7 +327,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-apex": {
       "name": "Apex",
@@ -314,7 +345,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-fuquay-varina": {
       "name": "Fuquay-Varina",
@@ -326,7 +363,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-holly-springs": {
       "name": "Holly Springs",
@@ -371,7 +414,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-rolesville": {
       "name": "Rolesville",
@@ -394,7 +443,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-wendell": {
       "name": "Wendell",
@@ -417,7 +472,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-durham": {
       "name": "Durham",
@@ -430,7 +491,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-chapel-hill": {
       "name": "Chapel Hill",
@@ -442,7 +509,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-carrboro": {
       "name": "Carrboro",
@@ -477,7 +550,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-archer-lodge": {
       "name": "Archer Lodge",
@@ -533,7 +612,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-kenly": {
       "name": "Kenly",
@@ -545,7 +630,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-angier": {
       "name": "Angier",
@@ -558,7 +649,13 @@
       "regions": [
         "nc-triangle",
         "nc-fayetteville"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-coats": {
       "name": "Coats",
@@ -628,7 +725,13 @@
       ],
       "regions": [
         "nc-triangle"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-charlotte": {
       "name": "Charlotte",
@@ -662,7 +765,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-huntersville": {
       "name": "Huntersville",
@@ -696,7 +805,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-pineville": {
       "name": "Pineville",
@@ -730,7 +845,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-harrisburg": {
       "name": "Harrisburg",
@@ -764,7 +885,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-monroe": {
       "name": "Monroe",
@@ -809,7 +936,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-stallings": {
       "name": "Stallings",
@@ -821,7 +954,13 @@
       ],
       "regions": [
         "nc-charlotte"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-gastonia": {
       "name": "Gastonia",
@@ -956,7 +1095,13 @@
       ],
       "regions": [
         "nc-triad"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-jamestown": {
       "name": "Jamestown",
@@ -1013,7 +1158,13 @@
       "regions": [
         "nc-triad",
         "nc-mebane"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-winston-salem": {
       "name": "Winston-Salem",
@@ -1036,7 +1187,13 @@
       ],
       "regions": [
         "nc-triad"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-clemmons": {
       "name": "Clemmons",
@@ -1092,7 +1249,13 @@
       ],
       "regions": [
         "nc-triad"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-asheboro": {
       "name": "Asheboro",
@@ -1115,7 +1278,13 @@
       ],
       "regions": [
         "nc-triad"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-randleman": {
       "name": "Randleman",
@@ -1161,7 +1330,13 @@
       "regions": [
         "nc-triad",
         "nc-mebane"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-graham": {
       "name": "Graham",
@@ -1198,7 +1373,13 @@
       "regions": [
         "nc-triad",
         "nc-mebane"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-wilmington": {
       "name": "Wilmington",
@@ -1342,7 +1523,13 @@
       ],
       "regions": [
         "nc-wilmington"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-topsail-beach": {
       "name": "Topsail Beach",
@@ -1629,7 +1816,13 @@
       ],
       "regions": [
         "nc-fayetteville"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-linden": {
       "name": "Linden",
@@ -1707,7 +1900,13 @@
       ],
       "regions": [
         "nc-fayetteville"
-      ]
+      ],
+      "county_evidence": {
+        "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
+        "vintage": "2025-07-01",
+        "reviewed_on": "2026-12-15",
+        "basis": "OSBM primary county and additional county table"
+      }
     },
     "nc-st-pauls": {
       "name": "St Pauls",
