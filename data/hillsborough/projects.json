@@ -1,1 +1,56 @@
-{}
+{
+  "oakdale village – remaining outparcel": {
+    "name": "Oakdale Village – remaining outparcel",
+    "status": "approved",
+    "description": "Commercial parcel at Old NC 86 and Oakdale Drive; tenant and opening date not confirmed.",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "shops at waterstone": {
+    "name": "Shops at Waterstone",
+    "status": "Status unknown",
+    "description": "Road and parcel development to support future commercial uses at Old NC 86 and Waterstone Drive; tenants not confirmed.",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "waterstone south": {
+    "name": "Waterstone South",
+    "status": "approved",
+    "description": "Approved mixed-use rezoning includes medical offices and neighborhood commercial space alongside housing.",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/130/152",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}
