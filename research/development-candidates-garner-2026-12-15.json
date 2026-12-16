@@ -1,0 +1,37 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Jones Sausage Road Improvements",
+      "category": "Transportation",
+      "source": "https://www.garnernc.gov/Home/Components/News/News/2546/17?selectview=1",
+      "reported_stage": "Town announcement July 28 2026 reports $850,000 federal funding; road widening, intersection and pedestrian improvements; construction schedule unverified",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Timber Thompson Commercial",
+      "category": "Commercial",
+      "source": "https://www.garnernc.gov/Home/Components/News/News/2564/17",
+      "reported_stage": "Annexation petition listed for September 1 2026 public hearing; outcome not verified",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": [
+        "oid:184"
+      ]
+    },
+    {
+      "name": "Garner Affordable Housing Plan",
+      "category": "Planning",
+      "source": "https://www.garnernc.gov/Home/Components/RFP/RFP/333/28?sortd=asc&sortn=RFPStatus",
+      "reported_stage": "RFP deadline September 23 2026; award not verified",
+      "jurisdiction": "Garner",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    }
+  ]
+}
