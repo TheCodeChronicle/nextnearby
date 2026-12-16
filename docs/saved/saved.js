@@ -51,8 +51,7 @@
   const actions=add(article,"div","");
   if(changes.length)button(actions,"Reviewed",()=>acknowledge([item]));
   button(actions,"Remove",()=>run(()=>{
-   if(NextNearbyFavorites.has(id))NextNearbyFavorites.toggle(id);
-   const seen=read();delete seen[id];save(seen);
+   NextNearbyFavorites.toggle(id,null,false);
   }));
  }
  const inbox=el("update-inbox"),feed=el("update-feed"),filter=el("update-filter");
@@ -159,8 +158,18 @@
  }
  openInbox();
  window.addEventListener("hashchange",openInbox);
+ async function initialize(){
  try{
-  if(!NextNearbyFavorites.read().length&&!localStorage.getItem("nextnearby-searches-v1")&&!localStorage.getItem("nextnearby-snapshot-v1")){show();return;}
+  if(!NextNearbyFavorites.read().length&&!localStorage.getItem("nextnearby-searches-v1")&&!localStorage.getItem("nextnearby-snapshot-v1")){
+   show();
+   function wake(e){
+    if(e.newValue&&["nextnearby-saved-v1","nextnearby-searches-v1","nextnearby-snapshot-v1"].includes(e.key)){
+     window.removeEventListener("storage",wake);initialize();
+    }
+   }
+   window.addEventListener("storage",wake);
+   return;
+  }
   const response=await fetch("../search/projects.json");
   if(!response.ok)throw Error();
   const rows=await response.json();
@@ -177,4 +186,6 @@
    if(h.ok){const data=await h.json();if(data&&typeof data==="object"){history=data;show();}}
   }catch{}
  }catch{count.textContent="Saved developments unavailable. Check browser storage or try again.";}
+ }
+ await initialize();
 })();

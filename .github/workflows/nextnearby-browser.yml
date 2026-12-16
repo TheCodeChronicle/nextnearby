@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'qa_*.py'
+      - 'qa_favorites.cjs'
       - 'command_admin.py'
       - 'owner_history.py'
       - 'member_directory.py'
@@ -51,6 +52,7 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
+      - run: node qa_favorites.cjs
       - run: node --check docs/search/search.js
       - run: node --check docs/saved/saved.js
       - run: node --check docs/home-updates.js

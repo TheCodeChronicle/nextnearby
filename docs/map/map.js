@@ -19,7 +19,7 @@
   sync(b);
   b.onclick=()=>{
    try{
-    const active=NextNearbyFavorites.toggle(r.id);
+    const active=NextNearbyFavorites.toggle(r.id,r,b.getAttribute("aria-pressed")!=="true");
     if(active)savedIds.add(r.id);else savedIds.delete(r.id);
     document.querySelectorAll('[data-save-id="'+r.id+'"]').forEach(sync);
     feedback.textContent=r.name+(active?" saved.":" removed from Saved.");

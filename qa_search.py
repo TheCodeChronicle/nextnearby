@@ -179,6 +179,7 @@ with sync_playwright() as p:
   a.evaluate("localStorage.removeItem('nextnearby-saved-v1')")
   a.locator("#map-reset").click()
   a.locator("#map-list .map-actions button").first.click()
+  assert a.evaluate("""()=>{const id=JSON.parse(localStorage['nextnearby-saved-v1'])[0];return !!JSON.parse(localStorage['nextnearby-reviewed-v1'])[id]}""")
   a.locator("#map-saved").check()
   assert a.locator("#map-list .map-actions a").count()==1
   a.locator("#map-list .map-actions button").first.click()
@@ -193,6 +194,7 @@ with sync_playwright() as p:
    source.locator("#watches > summary").click()
    source.locator("#save-watch").click()
    source.evaluate('NextNearbyTowns.toggle({slug:"cary",name:"Cary"})')
+   assert source.evaluate("""()=>{const id=JSON.parse(localStorage['nextnearby-saved-v1'])[0];return !!JSON.parse(localStorage['nextnearby-reviewed-v1'])[id]}""")
    source.goto(base+"/saved/")
    source.locator("#transfer summary").click()
    with source.expect_download() as dl:
@@ -202,6 +204,15 @@ with sync_playwright() as p:
    target=shared.new_page()
    target.set_default_timeout(4000)
    target.goto(base+"/saved/")
+   testtab=shared.new_page()
+   testtab.set_default_timeout(6000)
+   testtab.goto(base+"/search/?town=Cary")
+   testtab.locator("#results .save-project").first.click()
+   target.wait_for_selector("#saved-results article")
+   assert target.locator("#saved-results .has-updates").count()==0
+   testtab.locator("#results .save-project").first.click()
+   target.wait_for_selector("#saved-results article",state="detached")
+   testtab.close()
    target.locator("#transfer summary").click()
    upload=target.locator("#backup-file")
    upload.set_input_files(dict(name="bad.json",mimeType="application/json",buffer=b'{}'))

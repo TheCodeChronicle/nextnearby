@@ -334,6 +334,19 @@
   window.addEventListener("storage",e=>{if(e.key===key||e.key===null)update();});
   update();
  }
+ function syncFavorites(){
+  if(!window.NextNearbyFavorites)return;
+  try{
+   const ids=new Set(NextNearbyFavorites.read());
+   for(const button of document.querySelectorAll("button[data-favorite]")){
+    const active=ids.has(button.dataset.favorite);
+    button.textContent=active?"♥ Saved":"♡ Save";
+    button.setAttribute("aria-pressed",String(active));
+   }
+  }catch{}
+ }
+ window.addEventListener("storage",e=>{if(!e.key||e.key==="nextnearby-saved-v1")syncFavorites();});
+ window.addEventListener("pageshow",e=>{if(e.persisted)syncFavorites();});
  function projectPanel(){
   const dialog=node("dialog","",document.body);
   dialog.id="project-panel";
@@ -400,6 +413,7 @@
    const status=node("p","",dialog);status.setAttribute("role","status");
    if(window.NextNearbyFavorites){
     const save=node("button","",actions);
+    save.dataset.favorite=r.id;
     function sync(){
      const active=NextNearbyFavorites.has(r.id);
      save.textContent=active?"♥ Saved":"♡ Save";
@@ -408,7 +422,7 @@
      if(other){other.textContent=save.textContent;other.setAttribute("aria-pressed",String(active));}
     }
     save.onclick=()=>{
-     try{NextNearbyFavorites.toggle(r.id);sync();}
+     try{NextNearbyFavorites.toggle(r.id,r,save.getAttribute("aria-pressed")!=="true");sync();}
      catch{status.textContent="Unable to update saved projects on this device.";}
     };
     sync();
@@ -451,7 +465,7 @@
    if(r.opening)node("p",r.opening,card);
    if(typeof r.opening_source==="string"&&/^https:\/\//i.test(r.opening_source))node("a","Opening source",card).href=r.opening_source;
    if(r.description)node("p",r.description.slice(0,240)+(r.description.length>240?"…":""),card);
-   if(r.id&&window.NextNearbyFavorites){const save=node("button","",card);save.type="button";save.className="save-project";const sync=()=>{const active=NextNearbyFavorites.has(r.id);save.textContent=active?"♥ Saved":"♡ Save";save.setAttribute("aria-pressed",String(active));};sync();save.addEventListener("click",()=>{try{NextNearbyFavorites.toggle(r.id);sync();const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent=NextNearbyFavorites.has(r.id)?"Development saved on this device.":"Development removed from Saved.";}catch(e){const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent="Unable to save on this device. Check browser storage settings.";}});}
+   if(r.id&&window.NextNearbyFavorites){const save=node("button","",card);save.type="button";save.className="save-project";save.dataset.favorite=r.id;const sync=()=>{const active=NextNearbyFavorites.has(r.id);save.textContent=active?"♥ Saved":"♡ Save";save.setAttribute("aria-pressed",String(active));};sync();save.addEventListener("click",()=>{try{NextNearbyFavorites.toggle(r.id,r,save.getAttribute("aria-pressed")!=="true");sync();const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent=NextNearbyFavorites.has(r.id)?"Saved. Tracking changes on this device.":"Development removed from Saved.";}catch(e){const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent="Unable to save on this device. Check browser storage settings.";}});}
    const a=node("a","View town records",card);
    if(/^[a-z0-9-]+$/.test(r.slug))a.href="../"+r.slug+"/";
   }
