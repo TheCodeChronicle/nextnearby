@@ -6,13 +6,14 @@
       "name": "Myrtle Village Shopping Center",
       "category": "Retail",
       "source": "https://www.simpsoncre.com/development/angier-myrtle-village",
-      "reported_stage": "Developer reports entitlement approved January 2025; planned 100000 sq ft grocery-anchored retail; tenant identity and opening unverified",
+      "reported_stage": "Developer reports entitlement approved January 2025; planned 100000 sq ft grocery-anchored retail; tenant identity and opening unverified; November municipal report identifies Food Lion application under review.",
       "jurisdiction": "angier",
       "opening_verified": false,
       "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
       "potential_existing_keys": [
         "myrtle village shopping center"
-      ]
+      ],
+      "additional_source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=55"
     },
     {
       "name": "The Gem at Old Stage",
@@ -36,13 +37,14 @@
     },
     {
       "name": "Highland Ridge",
-      "category": "Planning",
-      "source": "https://www.angier.org/sites/g/files/vyhlif251/f/agendas/skm_c36820073017051.pdf#page=81",
-      "reported_stage": "Historical municipal agenda search excerpt names project; full record and current status require verification",
-      "jurisdiction": "angier",
+      "category": "Residential",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "reported_stage": "Home construction; phases 1B and 2B recorded",
+      "jurisdiction": "Angier",
       "opening_verified": false,
-      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
-      "potential_existing_keys": []
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot",
+      "potential_existing_keys": [],
+      "event_date": "2026-11-02"
     },
     {
       "name": "Andrews Landing Townhomes",
@@ -75,6 +77,226 @@
       "potential_existing_keys": [
         "myrtle village shopping center"
       ]
+    },
+    {
+      "name": "Coble Farms",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; subdivision closed out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Honeycutt Oaks PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; phases 1–3 recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Lynn Ridge",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; closing out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Neill’s Pointe",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; closing out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Kennebec Crossing",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; lots recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Spring Village PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; closing out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Tanglewood III",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; plats recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Cotswold PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; closing out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Camden Place PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Final homes; closing out",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "White Oak Creek Crossing PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; one phase platted",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Myrtle Manor PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; plats recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Sherri Downs",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; phases recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Easley Pond / River Glen",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; lots recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Gardner Farms",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Construction; first phase plat review",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Vaughan Farms PUD",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; lots recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Wimberly",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Home construction; phases 2A and 2B recorded",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Alden Park",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Phase 1 construction and plat review",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Amberwood",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Construction drawings under review",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Austin Meadows",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Site construction; drawings approved",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Homestead at Wimberly",
+      "category": "Residential",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=54",
+      "event_date": "2026-11-02",
+      "reported_stage": "Site construction; drawings approved",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Food Lion at Myrtle Village",
+      "category": "Retail",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=55",
+      "event_date": "2026-11-02",
+      "reported_stage": "Under review",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Taco Bell",
+      "category": "Restaurant",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=55",
+      "event_date": "2026-11-02",
+      "reported_stage": "Under review at 817 N Raleigh Street",
+      "opening_verified": false,
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
     }
   ]
 }
