@@ -1,14 +1,17 @@
 {
-  "generated": "2026-12-16T02:49:40.686801+00:00",
+  "generated": "2026-12-16T02:53:22.185123+00:00",
   "sources": {
     "NC Commerce": {
       "status": "not_connected",
       "count": 0,
-      "note": "RSS endpoint unavailable; official press releases page requires a separate adapter."
+      "note": "Official press release index verified; structured extraction pending.",
+      "manual_url": "https://www.commerce.nc.gov/news/press-releases"
     },
     "Triangle Food Blog": {
       "status": "source_error",
-      "count": 0
+      "count": 0,
+      "manual_url": "https://trianglefoodblog.com/",
+      "note": "Weekly article index accessible for manual review; RSS extraction failed."
     },
     "JoCo Report": {
       "status": "not_connected",
