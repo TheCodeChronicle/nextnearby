@@ -1,0 +1,99 @@
+"""Discover public announcement headlines through publisher-provided RSS.
+Candidates are not automatically promoted to business listings.
+"""
+import json, re, urllib.request, urllib.parse, urllib.robotparser
+from pathlib import Path
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from xml.etree import ElementTree as ET
+from html.parser import HTMLParser
+import render
+from public_api import EXCLUDED
+
+ROOT=Path(__file__).resolve().parent
+SOURCES={
+    "Triangle Food Blog":"https://trianglefoodblog.com/feed/",
+    "JoCo Report":"https://jocoreport.com/feed/",
+    "QSR Magazine":"https://www.qsrmagazine.com/feed/",
+    "NC Commerce":"https://www.commerce.nc.gov/news/press-releases/rss.xml",
+}
+AGENT="WakeWatchPublicRecords/1.0"
+SIGNAL=re.compile(r"\b(?:opening|opens|opened|coming soon|coming to|new location|new restaurant|new store|expansion|breaks ground|groundbreaking|new retail|new lease|grand opening|ribbon cutting)\b",re.I)
+LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Four Oaks|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
+class Links(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.parts=[]
+    def handle_data(self,s): self.parts.append(s)
+def plain(s):
+    p=Links()
+    p.feed(s or "")
+    return " ".join(" ".join(p.parts).split())
+def fetch(url):
+    u=urllib.parse.urlsplit(url)
+    if u.scheme!="https" or not u.hostname: raise ValueError("HTTPS required")
+    req=urllib.request.Request(url,headers={"User-Agent":AGENT})
+    with urllib.request.urlopen(req,timeout=15) as r:
+        if urllib.parse.urlsplit(r.geturl()).hostname != u.hostname:
+            raise RuntimeError("Cross-host redirect requires review")
+        data=r.read(2_000_001)
+    if len(data)>2_000_000: raise RuntimeError("Feed size limit")
+    return data
+def permitted(url):
+    u=urllib.parse.urlsplit(url)
+    rp=urllib.robotparser.RobotFileParser()
+    try:
+        data=fetch(u.scheme+"://"+u.netloc+"/robots.txt")
+        rp.parse(data.decode("utf-8","replace").splitlines())
+    except urllib.error.HTTPError as e:
+        if e.code==404: return True
+        raise
+    return rp.can_fetch(AGENT,url)
+def parse_feed(raw,source,now):
+    root=ET.fromstring(raw)
+    if root.tag!="rss" and not root.tag.endswith("}feed"):
+        raise ValueError("Not RSS or Atom")
+    out=[]
+    for item in root.findall("./channel/item")+root.findall("{*}entry"):
+        title=plain(item.findtext("title") or item.findtext("{*}title"))
+        link=item.findtext("link")
+        if not link:
+            el=item.find("{*}link")
+            link=el.get("href") if el is not None else ""
+        date_text=item.findtext("pubDate") or item.findtext("{*}published") or item.findtext("{*}updated")
+        try:
+            try: dt=parsedate_to_datetime(date_text)
+            except Exception: dt=datetime.fromisoformat(date_text.replace("Z","+00:00"))
+            if dt.tzinfo is None: continue
+            dt=dt.astimezone(timezone.utc)
+        except Exception: continue
+        if not now-timedelta(days=90)<=dt<=now+timedelta(days=1): continue
+        if not title or len(title)>250 or not SIGNAL.search(title) or not LOCAL.search(title) or EXCLUDED.search(title): continue
+        u=urllib.parse.urlsplit(link or "")
+        if u.scheme!="https" or not u.hostname: continue
+        out.append({"source":source,"headline":title,"url":link,"published":dt.date().isoformat(),"status":"unreviewed"})
+    return out
+def main():
+    now=datetime.now(timezone.utc)
+    path=ROOT/"data"/"announcement-leads.json"
+    previous=json.loads(path.read_text()) if path.exists() else {}
+    items={r["url"]:r for r in previous.get("items",[]) if r.get("published","") >= (now-timedelta(days=90)).date().isoformat()}
+    health={}
+    for name,url in SOURCES.items():
+        try:
+            if not permitted(url): raise RuntimeError("Publisher robots policy disallows retrieval")
+            rows=parse_feed(fetch(url),name,now)
+            items.update({r["url"]:r for r in rows})
+            health[name]={"status":"available" if rows else "empty_source","count":len(rows)}
+        except Exception as e:
+            health[name]={"status":"source_error","count":0}
+            print(name,type(e).__name__,str(e)[:150])
+    result={"generated":now.isoformat(),"sources":health,"items":sorted(items.values(),key=lambda x:x["published"],reverse=True)}
+    path.parent.mkdir(exist_ok=True)
+    path.write_text(json.dumps(result,indent=2))
+    target=ROOT/"docs"/"announcement-leads"
+    target.mkdir(parents=True,exist_ok=True)
+    cards="".join(f'<article class="card"><p class="sub">{render.esc(r["source"])} · {render.esc(r["published"])}</p><h3><a href="{render.esc(r["url"])}">{render.esc(r["headline"])}</a></h3><p>Unreviewed announcement; location and opening status require confirmation.</p></article>' for r in result["items"])
+    (target/"index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Announcement leads</title><style>{render.CSS}</style></head><body><div class="wrap"><header><p><a href="../">All towns</a></p><h1>Announcement leads</h1><p class="lede">Recent public headlines for review. These are not verified openings or municipal records.</p></header>{cards or "<p>No qualifying headlines in the current cache.</p>"}</div></body></html>')
+    print("Announcement sources:",health,"cached leads:",len(items))
+if __name__=="__main__": main()
