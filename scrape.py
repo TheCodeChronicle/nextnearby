@@ -688,6 +688,7 @@ def run_town(slug, today):
             raise StopIteration
         current = {"morrisville_api": lambda: public_api.fetch_projects(),
                    "lee_api": lambda: public_api.fetch_lee(slug),
+                   "pittsboro_api": lambda: public_api.fetch_pittsboro(today),
                    "fuquay_arcgis": lambda: devmap.fetch_projects(),
                    "apex_arcgis": lambda: apexmap.fetch_projects(),
                    "garner_arcgis": lambda: garnermap.fetch_projects(),
@@ -703,7 +704,7 @@ def run_town(slug, today):
                    "carrboro_arcgis": lambda: carrboromap.fetch_projects(),
                    "durham_arcgis": lambda: durhammap.fetch_projects(today=today)}.get(pj, lambda: hollymap.fetch_projects(today))()
         state["project_coverage"] = "available" if current else "empty_source"
-        merged, changes = (public_api.merge_preserving(prev, current, today) if pj in ('morrisville_api', 'lee_api') else devmap.merge(prev, current, today))
+        merged, changes = (public_api.merge_preserving(prev, current, today) if pj in ('morrisville_api', 'lee_api', 'pittsboro_api') else devmap.merge(prev, current, today))
         from collections import Counter
         print(f"development map: {len(current)} projects; groups={dict(Counter(p.get('group') for p in current))}; "
               f"statuses={dict(Counter(p['status'] for p in current))}")
