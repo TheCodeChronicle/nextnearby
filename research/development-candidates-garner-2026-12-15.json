@@ -276,7 +276,12 @@
       "jurisdiction": "Garner",
       "opening_verified": false,
       "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
-      "publication_status": "hold_pending_reconciliation"
+      "publication_status": "hold_pending_reconciliation",
+      "latest_planning_evidence": {
+        "source": "https://tfg.tlbm.cc/news?view=opening",
+        "claim": "Japanese and Latin fusion concept planned for former Ragazzi's; relative construction and opening estimates lack a verified reference date",
+        "reviewed_on": "2026-12-15"
+      }
     },
     {
       "name": "Dave's Hot Chicken",
@@ -285,7 +290,13 @@
       "jurisdiction": "Garner",
       "opening_verified": false,
       "source_freshness": "Public indexed evidence reviewed December 15 2026; precise opening date not independently established",
-      "publication_status": "hold_pending_reconciliation"
+      "publication_status": "hold_pending_reconciliation",
+      "latest_planning_evidence": {
+        "source": "https://trianglefoodblog.com/?p=4761",
+        "additional_source": "https://jamiebuckleyhomes.com/blog/garner-is-having-three-different-summers-at-once",
+        "claim": "Earlier reporting identifies standalone White Oak Shopping Center location near Bass Pro Shops and LongHorn; construction reported in secondary coverage; current opening unverified",
+        "reviewed_on": "2026-12-15"
+      }
     }
   ]
 }
