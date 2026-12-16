@@ -223,3 +223,11 @@ Search and detail controls refresh across tabs and on browser history restoratio
 132 local Python tests and Chromium checks at 320, 390 and 1280 pixels passed. A separate simulated stage change before the first Saved visit appeared on Discover and in the inbox. The new Node regression covers duplicate saves, remove and re-save behavior, ID mismatch and storage rollback. All nine committed files matched local versions. Hosted CI results unavailable. No changes to municipal data, billing or enforcement.
 
 Pages verification passed for the Saved page and the four changed public scripts at their normal URLs.
+
+## 2026-12-16 • 1f91808 • automatic town tracking
+
+Following a town on Discover now captures that town's current record stages after the index loads. Existing unread changes in other towns remain intact. Unfollowing stops that town's snapshot comparisons. Following again establishes a new baseline. If the index fails to load, the town remains followed and the feedback directs visitors to Search → My town updates for manual setup. Existing or imported follows without a snapshot still need manual setup. Updates are browser-local. No background delivery, account sync, billing or access changes.
+
+132 local Python tests passed. Chromium at 320, 390 and 1280 pixels checked town filtering, setup, overlapping town tracking and unfollow. The 390-pixel run simulated a 503 response. The Node favorites regression passed. All six committed files matched local copies.
+
+All five changed public files matched their tested versions on GitHub Pages.
