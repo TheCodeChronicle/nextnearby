@@ -4,6 +4,7 @@ from pathlib import Path
 import render
 from business_evidence import opening_label
 from publish_regions import page
+from business_categories import tags, CATEGORIES
 
 ROOT = Path(__file__).resolve().parent
 
@@ -22,7 +23,7 @@ def collect(root):
             if group not in {"business", "homes", "other"}:
                 continue
             rows.append(dict(name=p["name"], town=town["name"], county=town.get("county", ""),
-                             slug=slug, group=group, stage=render.effective_status(p) or "unknown",
+                             slug=slug, group=group, business_categories=tags(p, group), stage=render.effective_status(p) or "unknown",
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
@@ -33,9 +34,11 @@ def generate(root=ROOT):
     folder.mkdir(parents=True, exist_ok=True)
     rows = collect(root)
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    options = "".join(f\'<option value="{key}">{label}</option>\' for key,label in CATEGORIES.items())
     body = """<p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
+<label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
 <p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
 <script src="search.js" defer></script>"""
     (folder / "index.html").write_text(page("Search developments", body, "../"), encoding="utf-8")

@@ -1,0 +1,53 @@
+"""Conservative discovery tags from explicit commercial project titles.
+Tags describe project evidence, not tenant confirmation or opening status.
+"""
+import re
+from business_names import normalize, PATTERNS
+
+CATEGORIES = {
+    "restaurants":"Restaurants",
+    "coffee":"Coffee & bakeries",
+    "grocery":"Grocery",
+    "retail":"Retail & shopping",
+    "health":"Healthcare",
+    "fitness":"Fitness",
+    "entertainment":"Entertainment",
+    "auto":"Automotive",
+    "hotels":"Hotels",
+    "services":"Local services",
+    "industrial":"Industrial & offices",
+    "unclassified":"Other / unspecified commercial",
+}
+BRANDS = {
+    "restaurants":("Chick-fil-A","Cook Out","Bojangles","Popeyes","McDonald's","Taco Bell","Chipotle","CAVA","Jersey Mike's","Five Guys","Raising Cane's","Shake Shack","Culver's","Whataburger","Biscuitville","First Watch","Texas Roadhouse","Olive Garden","Panda Express"),
+    "coffee":("Starbucks","Dunkin'","Dutch Bros","7 Brew","Panera Bread"),
+    "grocery":("Trader Joe's","Wegmans","Publix","Harris Teeter","Food Lion","Whole Foods Market","ALDI","Lidl"),
+    "retail":("Costco","Walmart","Target","Home Depot","Lowe's Home Improvement","PetSmart","Petco","Dollar General","Dollar Tree","Ross Dress for Less","TJ Maxx","Burlington","Hobby Lobby"),
+    "health":("CVS Pharmacy","Walgreens"),
+    "fitness":("Planet Fitness","Crunch Fitness"),
+}
+TERMS = {
+    "restaurants":r"\b(?:restaurant|pizzeria|fast food|taco shop)\b",
+    "coffee":r"\b(?:coffee shop|coffeehouse|coffee bar|bakery|cafe|café)\b",
+    "grocery":r"\b(?:grocery store|supermarket|food market)\b",
+    "retail":r"\b(?:retail|shopping cent(?:er|re)|shopping plaza)\b",
+    "health":r"\b(?:medical office|medical cent(?:er|re)|clinic|hospital|dental office|pharmacy)\b",
+    "fitness":r"\b(?:gym|fitness cent(?:er|re)|fitness studio)\b",
+    "entertainment":r"\b(?:movie theater|cinema|bowling alley|amusement park|family entertainment)\b",
+    "auto":r"\b(?:car wash|auto repair|automotive repair|car dealership|auto dealership)\b",
+    "hotels":r"\b(?:hotel|motel)\b",
+    "services":r"\b(?:daycare|day care|child care|childcare|barbershop|hair salon|dry clean(?:er|ing))\b",
+    "industrial":r"\b(?:warehouse|industrial park|manufacturing|office building)\b",
+}
+
+def tags(project, group):
+    if group != "business":
+        return []
+    title = normalize(project.get("name"))
+    result = []
+    for key in CATEGORIES:
+        if key == "unclassified":
+            continue
+        if any(PATTERNS[brand].search(title) for brand in BRANDS.get(key, ())) or (key in TERMS and re.search(TERMS[key],title)):
+            result.append(key)
+    return result or ["unclassified"]
