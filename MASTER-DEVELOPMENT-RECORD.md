@@ -30,3 +30,26 @@ Create the private parent directory with mode 0700 first. Passwords are prompted
 79 local unittest cases passed including HTTP role boundaries, logout, offer creation, suspension, trial expiry, grandfathering, scoped partner access, recovery, evidence safeguards, import rejection and sandbox restrictions. Chromium at 320, 390 and 1280 CSS pixels exercised generated Search using the existing 2,282-record index, filtering, analytics, snapshot persistence and a simulated new record. No horizontal overflow or page errors observed. Node syntax check passed. Hosted CI result unavailable.
 
 Keep public access free. Production identity provisioning, MFA, secure hosted sessions, tenant isolation review, account recovery, partner self-service, independent audit retention, full regression and deployment verification remain outstanding. Keep billing and enforcement disabled pending explicit authorization, production security review, payment eligibility and commercial reuse clearance.
+
+## 2026-12-16 • continuation from 34b1cba
+
+Preserved the intervening automated agenda update. These notes supersede the earlier process-only credential instructions. All public features remain free, with billing and enforcement disabled.
+
+### 475929f • identity and recovery
+
+Single-process, synthetic loopback use only. No private service was deployed. Existing sessions stay in memory. Synthetic usernames, immutable roles, salts and scrypt digests persist in the external SQLite database. Backups now contain credential material. Store them in a protected private directory. Restoring an older copy also restores earlier credentials and suspensions. Review access and reset credentials before restarting a recovered instance.
+
+- Back up any existing database first. Start a fresh instance with the previous example once. On subsequent launches use only --database and optional --port. The first start provisions owner and confirms passwords twice.
+- Stop the server before running command_admin.py --database PATH --reset USERNAME from the trusted operator account. This replaces an existing password offline without granting a new role. Restart to sign in. Never run two instances against one database.
+- Add new accounts with --account ROLE:USERNAME. Legacy memberships require explicit --link-existing ROLE:USERNAME after identity review. Never reassign one user's stored membership to another person.
+- Configuration, offer, campaign and membership events now record the signed-in actor. Older audit rows use legacy. Owner sees recent identity events. Operator is a shared local designation. Backup verification checks identity versions and event continuity. This is not tamper-proof logging.
+
+### 7e0f9b3 • live Search and municipal staging
+
+Verified deployed /search/, /search/index.html, /search/search.js and /premium-explore.css byte-for-byte against the tested files. Search adds stage filtering, reset, side-by-side location counts, a town update count and pagination. Comparisons intentionally ignore the single-location filter. Analytics count records and do not deduplicate projects across jurisdictions.
+
+Read-only staging returned 100 Mebane development rows, 27 Fayetteville infrastructure rows and 82 Fayetteville construction permit rows for 2026. Run municipal_stage.py with mebane, fayetteville or fayetteville-permits. Permit requests omit owner and contractor fields. The year is deliberately scoped to 2026. Some source references repeat. Use source URL and object ID together within a snapshot. No new records published. Review overlap, freshness, attribution and reuse before import.
+
+### Regression evidence
+
+86 local unittest cases passed. qa_search.py uses Playwright Chromium, optionally selected through NN_CHROMIUM. Widths 320, 390 and 1280 passed location count comparisons, stage selection, reset, local snapshots, 21 simulated changes across two pages, clear and overflow checks. Hosted CI status unavailable. No production authentication, hosted database, provider-side payment execution, new business opening claims or outbound alerts in this batch.

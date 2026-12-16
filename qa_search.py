@@ -1,0 +1,51 @@
+"""Run from a checkout with Playwright Chromium installed."""
+from playwright.sync_api import sync_playwright
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+import threading, os, json
+from pathlib import Path
+os.chdir(Path(__file__).resolve().parent/'docs')
+total=len(json.loads(Path('search/projects.json').read_text()))
+class Quiet(SimpleHTTPRequestHandler):
+ def log_message(self,*args): pass
+srv=ThreadingHTTPServer(('127.0.0.1',0),Quiet)
+threading.Thread(target=srv.serve_forever,daemon=True).start()
+with sync_playwright() as p:
+ b=p.chromium.launch(executable_path=os.getenv('NN_CHROMIUM'))
+ for width in [320,390,1280]:
+  a=b.new_page(viewport={'width':width,'height':820})
+  errors=[]
+  a.set_default_timeout(10000)
+  a.on("pageerror",lambda e: errors.append(str(e)))
+  a.goto(f'http://127.0.0.1:{srv.server_port}/search/')
+  a.wait_for_selector('article',timeout=4000)
+  a.locator('#intel summary').click()
+  a.wait_for_selector('meter')
+  print(width,a.locator('#metrics').inner_text(),a.evaluate('document.body.scrollWidth'),errors)
+  a.locator("#compare-a").select_option(label="Zebulon")
+  a.locator("#compare-b").select_option(label="Cary")
+  expected=a.evaluate("""async()=>{const r=await (await fetch("projects.json")).json();return ["Zebulon","Cary"].map(t=>r.filter(x=>x.town===t).length.toLocaleString())}""")
+  assert a.locator("#comparison tbody tr").first.locator("td").all_text_contents()==expected
+  a.locator("#stage-filter").select_option(index=1)
+  assert a.locator("article").count()>0
+  a.locator("#reset-filters").click()
+  assert f"{total} matching" in a.locator("#result-count").inner_text()
+  a.locator('#project-query').fill('zebulon')
+  assert a.locator('article').count()>0
+  a.evaluate('NextNearbyTowns.toggle({slug:"cary",name:"Cary"})')
+  a.reload()
+  a.get_by_text("My town updates",exact=False).click()
+  a.locator('#snapshot').click(timeout=2000)
+  a.evaluate("""()=>{let k='nextnearby-snapshot-v1',s=JSON.parse(localStorage[k]);for(const id of Object.keys(s.stages).slice(0,21))delete s.stages[id];localStorage[k]=JSON.stringify(s)}""")
+  a.reload()
+  a.get_by_text("My town updates",exact=False).click()
+  a.wait_for_selector('#updates a',timeout=3000)
+  assert a.locator('#updates a').count()==20
+  a.get_by_role('button',name='Show more updates').click()
+  assert a.locator('#updates a').count()==21 and not errors
+  a.locator('#forget').click()
+  assert a.locator('#updates a').count()==0
+  assert a.evaluate('document.body.scrollWidth')<=width
+  a.close()
+ b.close()
+srv.shutdown()
+srv.server_close()
