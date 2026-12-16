@@ -143,3 +143,11 @@ Import previews merged counts before application. Duplicate items retain destina
 118 local Python tests passed. Chromium checks at 320, 390 and 1280 pixels passed, including transfer between separate browser contexts, malformed-file rejection, preview invalidation after a local edit, town merging and alert restoration. Repository contents matched all four tested files. Hosted workflow results unavailable. No changes to billing, pricing, public access or municipal data.
 
 Pages verification passed for /saved/ and /saved/transfer.js. Both live responses matched the tested files byte for byte.
+
+## 2026-12-16 • 702b34e • My updates
+
+Saved now groups changes from saved projects, followed-town snapshots and saved search alerts by project ID. A matching project appears once even if multiple sources flag it. Filter by source and load ten more entries at a time. Review state stays separate for each source. Opening the panel does not acknowledge changes. Town tracking needs a snapshot and search alerts need a saved filter. All processing remains in the browser with no account requirement, background delivery or cross-device synchronization.
+
+Local verification passed 118 Python tests, JavaScript syntax checks and Chromium regression runs at 320, 390 and 1280 CSS pixels. The transfer test used a second browser context to simulate overlapping town and saved search changes, confirmed one combined entry and tested source filters and the My Towns deep link. Regenerating Search left the 2,282-record project index byte-identical. Hosted CI result unavailable. Billing and enforcement remain off.
+
+Pages verification passed. Live Saved and Search HTML, both page scripts and shared explore CSS matched the tested build.
