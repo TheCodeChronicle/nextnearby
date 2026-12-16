@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 308,
+  "records": [
+    {
+      "name": "Atlantic Union Bank Convention Center expansion",
+      "source": "https://raleighnc.gov/news/raleigh-celebrates-groundbreaking-atlantic-union-bank-convention-center-expansion",
+      "reported_stage": "City reports groundbreaking November 18",
+      "event_date": "2026-11-18",
+      "jurisdiction": "raleigh",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "East Raleigh Park and Ride",
+      "source": "https://raleighnc.gov/doing-business/services/business-engagement-and-opportunities-program/project-pipeline",
+      "reported_stage": "Listed in September procurement pipeline; construction status unverified",
+      "event_date": "2026-09",
+      "jurisdiction": "raleigh",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
