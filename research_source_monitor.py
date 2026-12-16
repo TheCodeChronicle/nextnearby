@@ -71,10 +71,14 @@ def check(url, opener):
     return {"availability": "method_unsupported" if code in (405, 501) else classify(code),
             "http_status": code}
 
-def audit(report, limit=20, opener=None, pause=time.sleep):
+def audit(report, limit=20, opener=None, pause=time.sleep, slot=0):
     if opener is None:
         opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
     outcomes, cache = [], {}
+    keys = sorted({urldefrag(item["url"]).url for item in report["sources"] if allowed(item["url"])})
+    batches = (len(keys) + limit - 1) // limit
+    batch = slot % max(1, batches)
+    selected = set(keys[batch * limit:(batch + 1) * limit])
     for item in report["sources"]:
         url = item["url"]
         key = urldefrag(url).url
@@ -82,7 +86,7 @@ def audit(report, limit=20, opener=None, pause=time.sleep):
             result = {"availability": "outside_approved_hosts"}
         elif key in cache:
             result = cache[key]
-        elif len(cache) >= limit:
+        elif key not in selected:
             result = {"availability": "not_checked_budget"}
         else:
             result = check(url, opener)
@@ -91,12 +95,14 @@ def audit(report, limit=20, opener=None, pause=time.sleep):
         outcomes.append({**item, **result, "claim_verified": False})
     return {"checked_at": datetime.now(timezone.utc).isoformat(),
             "publication_allowed": False, "requests_attempted": len(cache),
+            "batch": batch, "batch_count": batches, "eligible_unique_urls": len(keys),
             "counts": dict(Counter(r["availability"] for r in outcomes)), "sources": outcomes}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, choices=range(1, 51), default=20)
+    parser.add_argument("--slot", type=int, default=None)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     output = args.output.resolve()
@@ -105,7 +111,8 @@ def main():
     q = build(root)
     if q["errors"]:
         raise SystemExit("Research input errors")
-    report = audit(inventory(q), args.limit)
+    slot = args.slot if args.slot is not None else int(datetime.now(timezone.utc).timestamp()) // 86400
+    report = audit(inventory(q), args.limit, slot=slot)
     output.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="sources"}, indent=2))
 
