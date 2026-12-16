@@ -130,9 +130,19 @@ def annexation_record(f):
 def fetch_projects(today, fetch_fn=devmap.fetch_json):
     projects = [project_record(f) for f in query(0, fetch_fn)]
     projects = [p for p in projects if p["name"]]
-    annex = [annexation_record(f) for f in query(4, fetch_fn)]
+    # A supplementary layer outage must not discard a successful primary feed.
+    annex = []
+    try:
+        annex = [annexation_record(f) for f in query(4, fetch_fn)]
+    except Exception as exc:
+        print("Holly Springs annexation layer unavailable:",type(exc).__name__)
     hearings = {}
-    for f in query(5, fetch_fn):
+    try:
+        hearing_features = query(5, fetch_fn)
+    except Exception as exc:
+        print("Holly Springs hearing layer unavailable:",type(exc).__name__)
+        hearing_features = []
+    for f in hearing_features:
         a = f.get("attributes") or {}
         num, d = clean(a.get("Project_Number")), day(a.get("Public_Hearing_Date"))
         if num and d:
