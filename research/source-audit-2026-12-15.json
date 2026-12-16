@@ -855,6 +855,422 @@
       ],
       "notes": "",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Apex public permit search",
+      "url": "https://secure.apexnc.org/eSuite.Permits/WelcomePage.aspx?logout=1",
+      "kind": "permit_portal",
+      "scope": [
+        "apex"
+      ],
+      "notes": "Confirm current portal before integration",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Apex permitting department",
+      "url": "https://apexnc.org/183/Building-Inspections-Permits",
+      "kind": "official_directory",
+      "scope": [
+        "apex"
+      ],
+      "notes": "Official portal routing",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh development records",
+      "url": "https://raleighnc.gov/development-records",
+      "kind": "official_directory",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Permit portal and public records",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Buildstats Wake County",
+      "url": "https://buildstats.com/data/north-carolina/wake-county",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Check coverage and reuse terms",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "TarSignal Apex",
+      "url": "https://www.tarsignal.com/permits/apex",
+      "kind": "secondary_index",
+      "scope": [
+        "apex"
+      ],
+      "notes": "Verify against issuing agency",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "PermitFilings Raleigh metro",
+      "url": "https://permitfilings.com/metro/raleigh",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Verify against issuing agency",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC public health inspections",
+      "url": "https://public.cdpehs.com/NCENVPBL/ESTABLISHMENT/ShowESTABLISHMENTTablePage.aspx",
+      "kind": "opening_verification",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "County availability varies; inspection not proof of opening",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Durham food service requirements",
+      "url": "https://dconc.gov/Public-Health/Environmental-Health/General-Inspections/Basic-Requirements-for-Food-Service-Establishments",
+      "kind": "official_directory",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "Permit workflow and inspection links",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett environmental health",
+      "url": "https://www.harnett.org/health/food-lodging-and-institution-section.asp",
+      "kind": "official_directory",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "Inspection lookup",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Johnston food establishment information",
+      "url": "https://www.johnstonnc.gov/envhealth/content.cfm?pd=food",
+      "kind": "official_directory",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "New establishment plan review information",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Fuquay-Varina chamber calendar",
+      "url": "https://members.fuquay-varina.com/events",
+      "kind": "chamber",
+      "scope": [
+        "fuquay-varina"
+      ],
+      "notes": "Distinguish anniversary and relocation events from new openings",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Holly Springs chamber calendar",
+      "url": "https://hollyspringschamber.org/new-events/",
+      "kind": "chamber",
+      "scope": [
+        "holly-springs"
+      ],
+      "notes": "Verify actual location",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham chamber ribbon cuttings",
+      "url": "https://www.chathamchambernc.org/schedule-your-ribbon-cutting/",
+      "kind": "chamber",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Follow linked member events",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Angier chamber news",
+      "url": "https://www.angierchamber.org/chamber-news/",
+      "kind": "chamber",
+      "scope": [
+        "angier"
+      ],
+      "notes": "Ribbon cutting announcements",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Triangle East chamber gallery",
+      "url": "https://www.triangleeastchamber.com/photo-gallery/",
+      "kind": "chamber",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Historical opening verification",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "CASTO North Carolina",
+      "url": "https://castoinfo.com/north-carolina/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Signed tenants vs available space",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wendell Falls commercial opportunities",
+      "url": "https://www.wendellfalls.com/town-center/commercial-opportunities",
+      "kind": "developer",
+      "scope": [
+        "wendell"
+      ],
+      "notes": "Follow property leasing links",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Crosland Southeast Latta Park",
+      "url": "https://www.croslandsoutheast.com/post/publix-anchored-community-starts-construction",
+      "kind": "developer",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Historical announcement; verify latest status",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "TRES retail listings",
+      "url": "https://www.tresnc.com/commercial/retail",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Vacancy alone is not evidence of opening",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Crabtree leasing",
+      "url": "https://www.macerich.com/leasing/crabtree",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Check tenant and center announcements",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Focus Properties retail",
+      "url": "https://www.thefocusproperties.com/retail",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Leasing leads only",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Tri Properties retail services",
+      "url": "https://www.triprop.com/services/retail-services/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Follow published property listings",
+      "status": "identified_not_integrated"
     }
-  ]
+  ],
+  "last_audit": "2026-12-15"
 }
