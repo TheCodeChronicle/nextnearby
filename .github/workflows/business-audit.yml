@@ -1,0 +1,21 @@
+name: Business verification inventory
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['business_audit.py','verified_tenants.py','verified_tenants.json','test_verified_tenants.py']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_verified_tenants
+      - run: python3 business_audit.py --output "$RUNNER_TEMP/business-review-queue.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: business-review-queue
+          path: ${{ runner.temp }}/business-review-queue.json

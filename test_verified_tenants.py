@@ -12,3 +12,10 @@ class TenantTests(unittest.TestCase):
         self.assertTrue(all(r["review_due"] for r in tenants("Holly Springs",{"number":"18-DP-15"},date(2027,4,1))))
     def test_future(self):
         self.assertEqual(tenants("Holly Springs",{"number":"18-DP-15"},date(2026,12,15)),[])
+    def test_oid_scoped(self):
+        rows=tenants("Wendell",{"id":142},date(2026,12,16))
+        self.assertEqual(rows[0]["status"],"open")
+        self.assertEqual(tenants("Other",{"id":142},date(2026,12,16)),[])
+    def test_announced_not_open(self):
+        rows=tenants("Fuquay-Varina",{"id":278},date(2026,12,16))
+        self.assertEqual(rows[0]["status"],"announced")
