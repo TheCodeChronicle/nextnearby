@@ -34,5 +34,41 @@
     "baseline": true,
     "first_seen": "2026-12-15",
     "kind": "Commercial development"
+  },
+  "wawa – jr road": {
+    "name": "Wawa – JR Road",
+    "status": "Status unknown",
+    "description": "25 JR Road. Scheduled grand opening December 18, 2026.",
+    "link": "https://jocoreport.com/wawa-to-open-new-selma-store-december-18/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "piebar": {
+    "name": "PieBar",
+    "status": "Status unknown",
+    "description": "Restaurant lease announced at Raiford Hall; expected in 2027.",
+    "link": "https://www.activateselmanc.com/2026/12/2/38877/the-selma-hibachi-guy-alan-tran",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
