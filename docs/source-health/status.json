@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-16",
   "counts": {
-    "available": 31,
+    "available": 30,
     "empty_source": 3,
-    "source_error": 2,
+    "source_error": 3,
     "not_connected": 13,
     "unknown": 0
   },
@@ -196,7 +196,7 @@
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "available",
+      "status": "source_error",
       "url": "../holly-springs/"
     },
     {
