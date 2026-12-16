@@ -1,220 +1,4 @@
 {
-  "myrtle village shopping center": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Entitlement approved January 2025. Developer plans a 100,000 sq ft shopping center within a 70-acre mixed-use development at NC-55 Bypass and NC-210. Leasing materials advertise 16,000 sq ft of shop space and commercial outparcels. Grocery, retail, restaurants and medical uses planned; individual tenants and opening dates require verification. Leasing source: https://www.loopnet.com/Listing/310-319-Matthews-Mill-Pond-Rd-Angier-NC/40345054/",
-    "first_seen": "2026-12-15",
-    "group": "business",
-    "kind": "Commercial development",
-    "link": "https://www.simpsoncre.com/development/angier-myrtle-village",
-    "link_label": "Research source",
-    "name": "Myrtle Village Shopping Center",
-    "status": "Approved",
-    "type": "Non-Residential"
-  },
-  "honeycutt oaks": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Honeycutt Oaks",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "highland ridge": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Highland Ridge",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "kennebec crossing": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Kennebec Crossing",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "tanglewood 3": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Tanglewood 3",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "white oak creek crossing": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "White Oak Creek Crossing",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "myrtle manor": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Myrtle Manor",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "sherri downs": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Sherri Downs",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "easley pond / river glen": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Easley Pond / River Glen",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "vaughan farms": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Vaughan Farms",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "wimberly": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Residential building underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Wimberly",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "gardner farms": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Subdivision development underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Gardner Farms",
-    "status": "Under construction",
-    "type": "Residential"
-  },
   "alden park": {
     "baseline": true,
     "dates": {
@@ -230,150 +14,6 @@
     "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
     "link_label": "December 2026 municipal report",
     "name": "Alden Park",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "austin meadows": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Subdivision development underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Austin Meadows",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "homestead at wimberly": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Subdivision development underway",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Homestead at Wimberly",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "coble farms": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Coble Farms",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "lynn ridge": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Lynn Ridge",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "neill's pointe": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Neill's Pointe",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "spring village": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Spring Village",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "cotswold": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Cotswold",
-    "status": "Under construction",
-    "type": "Residential"
-  },
-  "camden place": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final lots or administrative closeout",
-    "first_seen": "2026-12-16",
-    "group": "building",
-    "kind": "Subdivision",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
-    "link_label": "December 2026 municipal report",
-    "name": "Camden Place",
     "status": "Under construction",
     "type": "Residential"
   },
@@ -395,6 +35,96 @@
     "status": "Under review",
     "type": "Residential"
   },
+  "austin meadows": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Subdivision development underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Austin Meadows",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "camden place": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Camden Place",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "coble farms": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Coble Farms",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "cotswold": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Cotswold",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "easley pond / river glen": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Easley Pond / River Glen",
+    "status": "Under construction",
+    "type": "Residential"
+  },
   "food lion at myrtle village": {
     "baseline": true,
     "dates": {
@@ -413,7 +143,7 @@
     "status": "Under review",
     "type": "Non-Residential"
   },
-  "taco bell at 817 n raleigh street": {
+  "gardner farms": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -421,32 +151,158 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Commercial application in municipal review",
+    "description": "Subdivision development underway",
     "first_seen": "2026-12-16",
-    "group": "business",
-    "kind": "Commercial development",
+    "group": "building",
+    "kind": "Subdivision",
     "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
     "link_label": "December 2026 municipal report",
-    "name": "Taco Bell at 817 N Raleigh Street",
-    "status": "Under review",
-    "type": "Non-Residential"
+    "name": "Gardner Farms",
+    "status": "Under construction",
+    "type": "Residential"
   },
-  "wimberly road annexation": {
+  "highland ridge": {
     "baseline": true,
     "dates": {
       "approved": null,
       "completed": null,
       "construction_start": null,
-      "proposed": "2026-11-23"
+      "proposed": null
     },
-    "description": "Annexation petition under municipal consideration; separate from existing Wimberly subdivision.",
+    "description": "Residential building underway",
     "first_seen": "2026-12-16",
     "group": "building",
-    "kind": "Annexation",
-    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=14",
-    "link_label": "Municipal agenda report",
-    "name": "Wimberly Road annexation",
-    "status": "Under review",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Highland Ridge",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "homestead at wimberly": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Subdivision development underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Homestead at Wimberly",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "honeycutt oaks": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Honeycutt Oaks",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "kennebec crossing": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Kennebec Crossing",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "lynn ridge": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Lynn Ridge",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "myrtle manor": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Myrtle Manor",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "myrtle village shopping center": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Entitlement approved January 2025. Developer plans a 100,000 sq ft shopping center within a 70-acre mixed-use development at NC-55 Bypass and NC-210. Leasing materials advertise 16,000 sq ft of shop space and commercial outparcels. Grocery, retail, restaurants and medical uses planned; individual tenants and opening dates require verification. Leasing source: https://www.loopnet.com/Listing/310-319-Matthews-Mill-Pond-Rd-Angier-NC/40345054/",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.simpsoncre.com/development/angier-myrtle-village",
+    "link_label": "Research source",
+    "name": "Myrtle Village Shopping Center",
+    "status": "Approved",
+    "type": "Non-Residential"
+  },
+  "neill's pointe": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Neill's Pointe",
+    "status": "Under construction",
     "type": "Residential"
   },
   "publix angier": {
@@ -466,5 +322,149 @@
     "name": "Publix Angier",
     "status": "Proposed",
     "type": "Non-Residential"
+  },
+  "sherri downs": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Sherri Downs",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "spring village": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final lots or administrative closeout",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Spring Village",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "taco bell at 817 n raleigh street": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Commercial application in municipal review",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Taco Bell at 817 N Raleigh Street",
+    "status": "Under review",
+    "type": "Non-Residential"
+  },
+  "tanglewood 3": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Tanglewood 3",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "vaughan farms": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Vaughan Farms",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "white oak creek crossing": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "White Oak Creek Crossing",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "wimberly": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Residential building underway",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Subdivision",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "link_label": "December 2026 municipal report",
+    "name": "Wimberly",
+    "status": "Under construction",
+    "type": "Residential"
+  },
+  "wimberly road annexation": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-11-23"
+    },
+    "description": "Annexation petition under municipal consideration; separate from existing Wimberly subdivision.",
+    "first_seen": "2026-12-16",
+    "group": "building",
+    "kind": "Annexation",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=14",
+    "link_label": "Municipal agenda report",
+    "name": "Wimberly Road annexation",
+    "status": "Under review",
+    "type": "Residential"
   }
 }

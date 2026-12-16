@@ -134,10 +134,10 @@
     "id": 108,
     "key": "oid:108",
     "kind": "Homes",
-    "lat": 35.708294,
+    "lat": 35.708273,
     "link": null,
     "link_label": null,
-    "lon": -78.638318,
+    "lon": -78.638293,
     "lots": 50,
     "master_plan": null,
     "mf_units": null,
@@ -194,10 +194,10 @@
     "id": 110,
     "key": "oid:110",
     "kind": "Homes",
-    "lat": 35.714645,
+    "lat": 35.714648,
     "link": null,
     "link_label": null,
-    "lon": -78.628008,
+    "lon": -78.62799,
     "lots": 257,
     "master_plan": null,
     "mf_units": null,
@@ -704,10 +704,10 @@
     "id": 147,
     "key": "oid:147",
     "kind": "Homes",
-    "lat": 35.711437,
+    "lat": 35.711423,
     "link": null,
     "link_label": null,
-    "lon": -78.642777,
+    "lon": -78.642764,
     "lots": 105,
     "master_plan": null,
     "mf_units": null,
@@ -1142,7 +1142,7 @@
   "oid:181": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-16",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-09-15"
@@ -1161,12 +1161,12 @@
     "lots": null,
     "master_plan": null,
     "mf_units": null,
-    "name": "Tharrington Road Assemblage",
+    "name": "Garner Innovation Park",
     "non_res_sq_ft": null,
     "number": "CZ-MP-26-005",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-16",
     "type": "Industrial"
   },
   "oid:182": {
@@ -2072,7 +2072,7 @@
   "oid:222": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-16",
       "completed": null,
       "construction_start": null,
       "proposed": "2026-08-24"
@@ -2094,9 +2094,9 @@
     "name": "100 Bricksteel Lane",
     "non_res_sq_ft": null,
     "number": "SP-26-016",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-16",
     "type": "Industrial"
   },
   "oid:223": {
@@ -2219,36 +2219,6 @@
     "status_changed": null,
     "type": "Commercial"
   },
-  "oid:227": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2026-11-12"
-    },
-    "description": "Special Use Permit for the use of \"Vehicle Sales, Rental, Service, Repair\".",
-    "first_seen": "2026-12-02",
-    "group": "business",
-    "hearing_date": null,
-    "id": 227,
-    "key": "oid:227",
-    "kind": "Commercial",
-    "lat": 35.711775,
-    "link": null,
-    "link_label": null,
-    "lon": -78.620324,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "101 Vandora Springs Rd",
-    "non_res_sq_ft": null,
-    "number": "SUP-26-002",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
-    "type": "Commercial"
-  },
   "oid:228": {
     "baseline": true,
     "dates": {
@@ -2278,6 +2248,36 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Industrial"
+  },
+  "oid:229": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-16"
+    },
+    "description": "Automotive Repair/Service.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "hearing_date": null,
+    "id": 229,
+    "key": "oid:229",
+    "kind": "Commercial",
+    "lat": 35.715535,
+    "link": null,
+    "link_label": null,
+    "lon": -78.630337,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Chapel Hill Tire",
+    "non_res_sq_ft": null,
+    "number": "SP-26-021",
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Commercial"
   },
   "oid:23": {
     "baseline": true,

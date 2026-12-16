@@ -391,6 +391,14 @@
       "url": "https://claytonnc.portal.civicclerk.com/event/2414/files"
     },
     {
+      "board": "Planning Board",
+      "canceled": false,
+      "date": "2027-01-25",
+      "time": "18:00",
+      "title": "Planning Board Meeting",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2454/files"
+    },
+    {
       "board": "Town Council",
       "canceled": false,
       "date": "2027-02-01",
@@ -421,6 +429,14 @@
       "time": "18:00",
       "title": "Board of Adjustment Meeting",
       "url": "https://claytonnc.portal.civicclerk.com/event/2415/files"
+    },
+    {
+      "board": "Planning Board",
+      "canceled": false,
+      "date": "2027-02-22",
+      "time": "18:00",
+      "title": "Planning Board Meeting",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2455/files"
     },
     {
       "board": "Town Council",
@@ -469,6 +485,14 @@
       "time": "18:00",
       "title": "Board of Adjustment Meeting",
       "url": "https://claytonnc.portal.civicclerk.com/event/2416/files"
+    },
+    {
+      "board": "Planning Board",
+      "canceled": false,
+      "date": "2027-03-22",
+      "time": "18:00",
+      "title": "Planning Board Meeting",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2456/files"
     },
     {
       "board": "Town Council",

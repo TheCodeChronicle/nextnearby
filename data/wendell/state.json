@@ -386,6 +386,33 @@
       "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=191",
       "web_checked": true
     },
+    "wd192": {
+      "baseline": false,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-16",
+      "id": "wd192",
+      "items": [
+        {
+          "acres": "50",
+          "address": null,
+          "case": "ANX PUBLIC HEARINGS 5.a Public Hearing to Annex (A26 -07) and Rezone (PUD26- 02) Approximately",
+          "context": "PUBLIC HEARINGS 5.a Public Hearing to Annex (A26 -07) and Rezone (PUD26- 02) Approximately 50 Acres from Wake County Residential 30 (R30) to Town of Wendell Planned Unit Development (PUD26- 02) to Create an Industrial and Commercial Planned Unit Development Known as Dock Eighty-Seven Staff Contact: ",
+          "pins": []
+        },
+        {
+          "acres": "50",
+          "address": "1116 Grady Ray Road",
+          "case": "SUP 26-02",
+          "context": "SUP 26-02 : Decision on a Special Use Permit Request by Wigeon Capital to Create Dock 87 Planned Unit Development (PUD 26-02) on 50 acres located at 1108 & 1116 Grady Ray Road Staff Contact: Bry",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-16",
+      "ti": true,
+      "title": "Board of Commissioners 2026-12-16",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=192",
+      "web_checked": true
+    },
     "wd2026-12-14": {
       "baseline": false,
       "board": "Board of Commissioners",
@@ -462,6 +489,14 @@
       "time": null,
       "title": "Planning Board",
       "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&event_id=469"
+    },
+    {
+      "board": "Board of Commissioners",
+      "canceled": false,
+      "date": "2026-12-16",
+      "time": null,
+      "title": "Board of Commissioners",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=192"
     }
   ],
   "permit_coverage": "available",

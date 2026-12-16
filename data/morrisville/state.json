@@ -751,6 +751,108 @@
       "title": "Town Council 2026-10-27",
       "url": "https://www.morrisvillenc.gov/files/assets/town/v/1/admin/agendas/20261027a-packet.pdf",
       "web_checked": true
+    },
+    "oc20261110a-packet": {
+      "baseline": false,
+      "board": "Town Council",
+      "first_seen": "2026-12-16",
+      "id": "oc20261110a-packet",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Complete a five-year review of remaining barriers, costs, priorities, and schedules. Phase",
+          "context": "Complete a five-year review of remaining barriers, costs, priorities, and schedules. Phase 4 Years 5-10: Complete Remaining Planned Improvements The final planning phase should address remaining scheduled improvements and strengthen long- term accessibility management. Recommended activities include",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-10",
+      "ti": true,
+      "title": "Town Council 2026-11-10",
+      "url": "https://www.morrisvillenc.gov/files/assets/town/v/1/admin/agendas/20261110a-packet.pdf",
+      "web_checked": true
+    },
+    "oc20261124a-packet": {
+      "baseline": false,
+      "board": "Town Council",
+      "first_seen": "2026-12-16",
+      "id": "oc20261124a-packet",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Complete a five-year review of remaining barriers, costs, priorities, and schedules. Phase",
+          "context": "Complete a five-year review of remaining barriers, costs, priorities, and schedules. Phase 4 Years 5-10: Complete Remaining Planned Improvements The final planning phase should address remaining scheduled improvements and strengthen long- term accessibility management. Recommended activities include",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP New Project Proposals Arising from Master Plans & Emerging Needs Please note: This is just",
+          "context": "New Project Proposals Arising from Master Plans & Emerging Needs Please note: This is just an initial overview, not a complete list. Staff will continue to develop it as master plan studies are finalized and feedback from the community is gathered. A Project Concept Summary Matrix will be provided p",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-24",
+      "ti": true,
+      "title": "Town Council 2026-11-24",
+      "url": "https://www.morrisvillenc.gov/files/assets/town/v/1/admin/agendas/20261124a-packet.pdf",
+      "web_checked": true
+    },
+    "ocagenda-packet-december-8-2026": {
+      "baseline": false,
+      "board": "Town Council",
+      "first_seen": "2026-12-16",
+      "id": "ocagenda-packet-december-8-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP 2026-361-0 ATTH01 Town Center Veterans & First Responders.pdf Town Council Agenda Item Rep",
+          "context": "2026-361-0 ATTH01 Town Center Veterans & First Responders.pdf Town Council Agenda Item Report Agenda Item No. 11.c Submitted by: Jeanne Hooks Submitting Department Administration Meeting Date: December 8, 2026 SUBJECT Town Center District - Branding/Wayfinding/Signage Master Plan Update R",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Create a wayfinding and amenity signage master plan that is distinctive yet aligns with th",
+          "context": "Create a wayfinding and amenity signage master plan that is distinctive yet aligns with the Town's overall Brand Standards folding in an imaginative street naming strategy, cultural diversity, and innovation",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Early cost estimates and resource potential? Below are the general quantities used to deve",
+          "context": "Early cost estimates and resource potential? Below are the general quantities used to develop the Early Cost Estimate ranges. These figures are intended for discussion purposes at this stage and the estimates will become more accurate as we move into the next phase and develop a more detailed sign p",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Include vicinity map/site plan - Helps to confirm the street type fits the physical layout",
+          "context": "Include vicinity map/site plan - Helps to confirm the street type fits the physical layout",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP What are the main goals of the Town Center District (TCD) project? The TCD is a vibrant, i",
+          "context": "What are the main goals of the Town Center District (TCD) project? The TCD is a vibrant, inclusive, and community-focused area in Morrisville, NC, designed to reflect the town\u2019s cultural diversity, active lifestyle, and strong sense of connection. It aims to be welcoming, walkable, and accessible fo",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP What is the Morrisville Town Center District (TCD) Branding, Wayfinding, & Signage Master",
+          "context": "What is the Morrisville Town Center District (TCD) Branding, Wayfinding, & Signage Master Plan intended to provide us? The master plan is intended to develop a distinctive wayfinding and amenity signage that supports the organized/planned implementation of multimodal systems, include social gatherin",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-08",
+      "ti": true,
+      "title": "Town Council 2026-12-08",
+      "url": "https://www.morrisvillenc.gov/files/assets/town/v/1/admin/agendas/agenda-packet-december-8-2026.pdf",
+      "web_checked": true
     }
   },
   "baseline": false,
