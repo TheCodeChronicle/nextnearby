@@ -50,3 +50,38 @@ jobs:
               with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
                   f.write("\n".join(lines) + "\n")
           PY
+      - name: Export review CSV
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import csv, json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          p = root / "research-review.json"
+          if not p.exists():
+              raise SystemExit("No review report generated")
+          q = json.loads(p.read_text(encoding="utf-8"))
+          fields = ["id", "jurisdiction", "name", "reported_stage", "event_date", "research_as_of", "source", "source_freshness_note", "flags", "municipal_exact_matches", "municipal_alias_matches", "review_status", "file", "index"]
+          def safe(value):
+              if isinstance(value, list):
+                  value = "; ".join(map(str, value))
+              if value is None:
+                  return ""
+              value = str(value)
+              return "'" + value if value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n")) else value
+          with (root / "research-review.csv").open("w", encoding="utf-8-sig", newline="") as f:
+              writer = csv.DictWriter(f, fieldnames=fields)
+              writer.writeheader()
+              for row in q["records"]:
+                  writer.writerow({key: safe(row.get(key)) for key in fields})
+          PY
+      - name: Store review reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-review-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/research-review.json
+            ${{ runner.temp }}/research-review.csv
+          retention-days: 14
+          if-no-files-found: error
