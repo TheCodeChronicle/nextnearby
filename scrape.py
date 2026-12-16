@@ -595,11 +595,14 @@ def run_town(slug, today):
         except Exception as e:
             print(f"! municode failed: {e}", file=sys.stderr)
     elif ag["type"] == "pdflist":
-        try:
-            listings = pdflist.listings(fetch(ag["page"]).decode("utf-8", "replace"), town["base"], ag.get("board", "Board"))
-            print(f"pdflist: {len(listings)} agendas")
-        except Exception as e:
-            print(f"! pdflist failed: {e}", file=sys.stderr)
+        for source in [ag]+ag.get("additional_pages",[]):
+            try:
+                found = pdflist.listings(fetch(source["page"]).decode("utf-8", "replace"), town["base"], source.get("board", "Board"))
+                listings.extend(found)
+                print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
+            except Exception as e:
+                print(f"! pdflist failed: {e}", file=sys.stderr)
+        listings = list({a["url"]:a for a in listings}.values())
     elif ag["type"] == "civicweb":
         try:
             page = fetch(ag["portal"] + "/Portal/MeetingTypeList.aspx").decode("utf-8", "replace")
