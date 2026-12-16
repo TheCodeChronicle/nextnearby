@@ -59,7 +59,7 @@ LEE_FIELDS = "OBJECTID,Project_Nu,Name,Descriptio,Status,Type,Jurisdicti"
 LEE_JURISDICTIONS = {
     "sanford": {"sanford", "city of sanford"},
     "broadway": {"broadway", "town of broadway"},
-    "lee-county": {"lee county", "unincorporated lee county", "county of lee"},
+    "lee-county": {"lee county", "unincorporated lee county", "county of lee", "county"},
 }
 LEE_STATUS = {
     **STATUS, "proposed":"proposed", "pending":"proposed",
@@ -110,7 +110,7 @@ def fetch_lee(slug, fetch_fn=fetch_json):
 
 RALEIGH_BASE = "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/"
 RALEIGH_SERVICES = {"pending":"Building_Permits_Pending", "issued":"Building_Permits_Issued_Past_180_Days"}
-RALEIGH_FIELDS = "OBJECTID,permitnum,projectname,grouptenantname,permitclassmapped,workclassmapped,proposeduse,applieddate,issueddate,coissueddate,statuscurrentmapped"
+RALEIGH_FIELDS = "OBJECTID,permitnum,projectname,grouptenantname,permitclassmapped,workclassmapped,workclass,proposeduse,applieddate,issueddate,coissueddate,statuscurrentmapped"
 
 def fetch_raleigh_permits(today, fetch_fn=fetch_json):
     from datetime import timedelta
@@ -123,7 +123,7 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
             raise RuntimeError("Raleigh permit schema changed")
         seen = set()
         since = (today - timedelta(days=180)).isoformat()
-        where = "UPPER(permitclassmapped) LIKE '%COMMERCIAL%' AND applieddate >= TIMESTAMP '" + since + " 00:00:00'"
+        where = "UPPER(permitclassmapped) IN ('NON-RESIDENTIAL','COMMERCIAL') AND applieddate >= TIMESTAMP '" + since + " 00:00:00'"
         for offset in range(0, 20000, 500):
             q = urlencode({"where":where,"outFields":RALEIGH_FIELDS,"returnGeometry":"false",
                            "orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":500,"f":"json"})
@@ -140,9 +140,9 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
                 num = str(a.get("permitnum") or "").strip()
                 name = str(a.get("grouptenantname") or a.get("projectname") or "").strip()
                 use = str(a.get("proposeduse") or "")
-                work = str(a.get("workclassmapped") or "")
+                work = str(a.get("workclassmapped") or "") + " " + str(a.get("workclass") or "")
                 raw = str(a.get("statuscurrentmapped") or "").lower()
-                if not num or not name or "commercial" not in str(a.get("permitclassmapped") or "").lower():
+                if not num or not name or str(a.get("permitclassmapped") or "").strip().lower() not in {"commercial","non-residential"}:
                     continue
                 if not COMMERCIAL.search(name+" "+use) or EXCLUDED.search(name+" "+use):
                     continue
@@ -167,3 +167,52 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
         else:
             raise RuntimeError("Raleigh pagination safety limit")
     return list(records.values())
+
+
+WAKE = "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0"
+WAKE_FIELDS = "OBJECTID,PERMIT_NUMBER,APPLICATION_DATE,ISSUE_DATE,FINALED_DATE,PERMIT_STATUS,DISTRICT,PERMIT_TYPE,WORK_CLASS,PROPOSED_USE"
+WAKE_DISTRICTS = {"knightdale":"Knightdale","wendell":"Wendell","rolesville":"Rolesville","zebulon":"Zebulon"}
+
+def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
+    from datetime import timedelta
+    from devmap import _day
+    district = WAKE_DISTRICTS[slug]
+    meta = fetch_fn(WAKE + "?f=json")
+    if not set(WAKE_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
+        raise RuntimeError("Wake permit schema changed")
+    since = (today - timedelta(days=180)).isoformat()
+    where = f"DISTRICT = '{district}' AND PERMIT_TYPE = 'Commercial Building' AND APPLICATION_DATE >= TIMESTAMP '{since} 00:00:00'"
+    rows, seen = {}, set()
+    for offset in range(0,20000,250):
+        q = urlencode({"where":where,"outFields":WAKE_FIELDS,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        data = fetch_fn(WAKE+"/query?"+q)
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Wake permit query failed")
+        features = data["features"]
+        for f in features:
+            a = f.get("attributes") or {}
+            oid = a.get("OBJECTID")
+            if oid is None or oid in seen:
+                raise RuntimeError("Wake permit pagination repeated")
+            seen.add(oid)
+            if a.get("DISTRICT") != district or a.get("PERMIT_TYPE") != "Commercial Building":
+                continue
+            num = str(a.get("PERMIT_NUMBER") or "").strip()
+            use = str(a.get("PROPOSED_USE") or "").strip()
+            work = str(a.get("WORK_CLASS") or "")
+            raw = str(a.get("PERMIT_STATUS") or "").lower()
+            if not num or not COMMERCIAL.search(use) or EXCLUDED.search(use) or not re.search(r"new|addition|alteration|renovation",work,re.I) or re.search(r"void|cancel|withdraw|denied|expired",raw):
+                continue
+            issued, final = _day(a.get("ISSUE_DATE")), _day(a.get("FINALED_DATE"))
+            status = "completed" if final else "approved" if issued else "proposed"
+            key = "permit:wake:"+num.lower()
+            rows[key] = {"key":key,"name":"Commercial permit "+num,"number":num,"status":status,
+                "description":"County permit district: "+district+". Commercial construction permit; business identity and opening not verified.",
+                "group":"other","type":"Commercial permit","kind":"Commercial permit","source_adapter":"wake_permits",
+                "source_id":num,"link":WAKE,"link_label":"Official county permit data",
+                "dates":{"proposed":_day(a.get("APPLICATION_DATE")),"approved":issued,"construction_start":None,"completed":final}}
+        if not data.get("exceededTransferLimit") and len(features)<250:
+            return list(rows.values())
+        if not features:
+            raise RuntimeError("Incomplete Wake pagination")
+    raise RuntimeError("Wake pagination safety limit")
