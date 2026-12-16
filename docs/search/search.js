@@ -22,6 +22,7 @@
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
   for(const name of [...new Set(rows.map(r=>r.town))].sort()){const o=node("option",name,town);o.value=name;}
+  const params=new URLSearchParams(location.search);q.value=params.get("q")||"";const initial=params.get("category");if(["business","homes","other"].includes(initial))cat.value=initial;const place=params.get("town");if([...town.options].some(o=>o.value===place))town.value=place;
   for(const control of [q,cat,town])control.addEventListener(control===q?"input":"change",()=>{limit=40;show();});
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
