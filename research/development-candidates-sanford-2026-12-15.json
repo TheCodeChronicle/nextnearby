@@ -199,6 +199,15 @@
       "opening_verified": false,
       "source_freshness": "Official register inspected December 15 2026",
       "potential_existing_keys": []
+    },
+    {
+      "name": "Thomas Grove",
+      "source": "https://www.bizjournals.com/triangle/news/2026/12/14/sanford-subdivision-thomas-grove-new-home-plans.html",
+      "reported_stage": "Application reported December 14 2026 for 137 single-family homes on 46 acres at 3814 Lee Avenue; approval unverified",
+      "jurisdiction": "sanford",
+      "opening_verified": false,
+      "source_freshness": "Indexed source reviewed December 15 2026",
+      "publication_status": "hold_pending_primary_verification"
     }
   ]
 }
