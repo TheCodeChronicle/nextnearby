@@ -117,3 +117,22 @@ class PublicApiTests(unittest.TestCase):
         from datetime import datetime, timezone
         raw=b'<rss><channel><item><title>New restaurant opens in Raleigh</title><description><![CDATA[<!DOCTYPE html>]]></description><link>https://example.org/news</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
         self.assertEqual(len(parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))),1)
+
+    def test_johnston_label_value_records(self):
+        from johnston_permits import parse_permits
+        raw="""<table><tr><td>Permit Number:</td><td>TEST-1</td></tr>
+        <tr><td>Permit Date:</td><td>12/10/2026</td></tr>
+        <tr><td>Township:</td><td>Clayton</td></tr>
+        <tr><td>Owner:</td><td>Private Example</td></tr>
+        <tr><td>Permit Number:</td><td>TEST-2</td></tr>
+        <tr><td>Permit Date:</td><td>12/11/2026</td></tr></table>"""
+        rows=parse_permits(raw,"COMMERCIAL",date(2026,12,15))
+        self.assertEqual(len(rows),2)
+        self.assertEqual(rows[0]["key"],"johnston:test-1")
+        self.assertNotIn("Private Example",str(rows))
+        self.assertEqual(rows[0]["status"],"Status unknown")
+        self.assertEqual(rows[0]["group"],"other")
+    def test_johnston_rejects_unrecognized_response(self):
+        from johnston_permits import parse_permits
+        with self.assertRaises(RuntimeError):
+            parse_permits("<html>Search failed</html>","COMMERCIAL",date(2026,12,15))
