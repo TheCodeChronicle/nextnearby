@@ -12,7 +12,19 @@
       "area": "Angier",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../angier/"
+      "url": "../angier/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Apex",
@@ -24,13 +36,27 @@
       "area": "Archer Lodge",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../archer-lodge/"
+      "url": "../archer-lodge/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Benson",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../benson/"
+      "url": "../benson/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Broadway",
@@ -72,19 +98,50 @@
       "area": "Coats",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../coats/"
+      "url": "../coats/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Dunn",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../dunn/"
+      "url": "../dunn/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Durham County",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../durham-county/"
+      "url": "../durham-county/",
+      "alternatives": [
+        {
+          "label": "Combined city/county planning",
+          "url": "../county-leads/durham-region/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Durham",
@@ -96,7 +153,14 @@
       "area": "Four Oaks",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../four-oaks/"
+      "url": "../four-oaks/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Fuquay-Varina",
@@ -114,7 +178,14 @@
       "area": "Hillsborough",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../hillsborough/"
+      "url": "../hillsborough/",
+      "alternatives": [
+        {
+          "label": "County development leads",
+          "url": "../county-leads/orange/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Holly Springs",
@@ -126,7 +197,14 @@
       "area": "Kenly",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../kenly/"
+      "url": "../kenly/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Knightdale",
@@ -150,7 +228,19 @@
       "area": "Lillington",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../lillington/"
+      "url": "../lillington/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Morrisville",
@@ -198,13 +288,27 @@
       "area": "Selma",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../selma/"
+      "url": "../selma/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Smithfield",
       "source": "Development map",
       "status": "not_connected",
-      "url": "../smithfield/"
+      "url": "../smithfield/",
+      "alternatives": [
+        {
+          "label": "County commercial permits",
+          "url": "../county-leads/johnston/",
+          "status": "available"
+        }
+      ]
     },
     {
       "area": "Wake Forest",
