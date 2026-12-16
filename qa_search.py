@@ -164,6 +164,42 @@ with sync_playwright() as p:
   if any(r["name"]=="Culver's" and r["slug"]=="wendell" for r in reports):
    assert a.locator('#map-list a:text("Opening source")').count()==1
   assert not errors
+  if width==390:
+   source=b.new_page(viewport={"width":390,"height":820})
+   base=f"http://127.0.0.1:{srv.server_port}"
+   source.goto(base+"/search/?town=Cary")
+   source.locator("#results .save-project").first.click()
+   source.locator("#watches > summary").click()
+   source.locator("#save-watch").click()
+   source.evaluate('NextNearbyTowns.toggle({slug:"cary",name:"Cary"})')
+   source.goto(base+"/saved/")
+   source.locator("#transfer summary").click()
+   with source.expect_download() as dl:
+    source.locator("#export-list").click()
+   backup=dl.value.path()
+   target=b.new_page(viewport={"width":320,"height":820})
+   target.set_default_timeout(4000)
+   target.goto(base+"/saved/")
+   target.locator("#transfer summary").click()
+   upload=target.locator("#backup-file")
+   upload.set_input_files(dict(name="bad.json",mimeType="application/json",buffer=b'{}'))
+   target.wait_for_selector('#transfer-status:text("Cannot merge")')
+   assert target.locator("#merge-list").is_hidden()
+   upload.set_input_files(backup)
+   target.wait_for_selector("#merge-list")
+   target.evaluate('NextNearbyTowns.toggle({slug:"apex",name:"Apex"})')
+   target.locator("#merge-list").click()
+   assert "changed" in target.locator("#transfer-status").inner_text()
+   upload.set_input_files(backup)
+   target.locator("#merge-list").click()
+   target.wait_for_selector("#saved-results article")
+   assert target.locator("#followed-list .followed-card").count()==2
+   assert target.evaluate("document.body.scrollWidth")<=320
+   target.goto(base+"/search/#watches")
+   target.wait_for_selector("#watch-list article")
+   assert target.locator("#watch-list article").count()==1
+   target.close()
+   source.close()
   a.close()
  b.close()
 srv.shutdown()

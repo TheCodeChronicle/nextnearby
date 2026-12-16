@@ -6,6 +6,14 @@ def generate(root=ROOT):
     folder=root/"docs"/"saved"
     folder.mkdir(parents=True,exist_ok=True)
     body="""<nav class="saved-links" aria-label="Saved shortcuts"><a href="#followed-towns">My Towns</a><a href="../search/?openings=1">Opening reports</a><a href="../search/#watches">Search alerts</a></nav>
+<details class="intel" id="transfer"><summary>Move saved items between devices</summary>
+<p>Download your saved projects, followed towns and search alerts. The file contains private search terms in plain text. Keep it private. Review history and town snapshots stay here.</p>
+<button type="button" id="export-list">Download backup</button>
+<label for="backup-file">Preview a NextNearby backup</label>
+<input type="file" id="backup-file" accept=".json,application/json">
+<p id="transfer-status" role="status"></p>
+<button type="button" id="merge-list" hidden>Merge and reload</button>
+</details>
 <section id="watchboard"><h2>Saved projects</h2>
 <p>Changes since your last review appear first. Tracking starts on your first visit here. Saved projects and reviews stay in this browser.</p>
 <label for="saved-query">Search saved projects</label><input type="search" id="saved-query" placeholder="Project or town">
@@ -17,7 +25,7 @@ def generate(root=ROOT):
 <p><a href="../search/">Find developments to save</a></p></section>
 <section id="followed-towns"><h2>My Towns</h2><p>Follow communities from the homepage. Your choices stay in this browser.</p>
 <div id="followed-list" class="grid"></div><p><a href="../search/?following=1">Search my towns</a> · <a href="../#areas">Find towns to follow</a></p></section>
-<script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="saved.js" defer></script>"""
+<script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="saved.js" defer></script><script src="transfer.js" defer></script>"""
     (folder/"index.html").write_text(page("Saved developments",body,"../"),encoding="utf-8")
 if __name__=="__main__":
     generate()
