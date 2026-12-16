@@ -1,0 +1,44 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Broadway Brews",
+      "jurisdiction": "Broadway",
+      "planning_district": "Broadway ETJ",
+      "address": "301-C N Main St",
+      "source": "https://www.sanfordnc.net/ArchiveCenter/ViewFile/Item/741#page=20",
+      "source_project_id": "OCC-032208-2026",
+      "event_date": "2026-04-17",
+      "event_type": "change_of_use_permit_issued",
+      "reported_stage": "Change-of-use permit issued for coffee shop; town business directory lists location; exact opening date unverified",
+      "opening_verified": false,
+      "additional_source": "https://broadwaync.com/business.html",
+      "secondary_inspection_source": "https://www.countydesk.org/nc/lee/inspections/1195375",
+      "source_freshness": "Official April permit report page 20 visually inspected December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Retail boutique at 675 Seminole Road",
+      "jurisdiction": "Broadway",
+      "address": "675 Seminole Rd",
+      "source": "https://www.sanfordnc.net/ArchiveCenter/ViewFile/Item/741#page=20",
+      "source_project_id": "OCC-032563-2026",
+      "event_date": "2026-04-09",
+      "event_type": "change_of_use_permit_issued",
+      "reported_stage": "Change-of-use permit issued for 700 sq ft retail boutique; tenant name and opening unknown",
+      "opening_verified": false,
+      "source_freshness": "Official April permit report page 20 visually inspected December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Crossroads Ministries Expansion",
+      "jurisdiction": "Broadway",
+      "source": "https://www.sanfordnc.net/908/2025-TRC-Project-Submittals",
+      "source_project_id": "TRC-05-23-25",
+      "reported_stage": "Commercial plan listed in 2025 technical review submissions; current status unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    }
+  ]
+}
