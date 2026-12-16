@@ -15,10 +15,11 @@ from http.cookies import SimpleCookie
 from getpass import getpass
 from local_auth import Auth
 from identity_store import Directory
-from accounts import assign, effective, member
+from accounts import assign, member
 
 
 import member_directory
+import member_portal
 
 
 def account_panel(store,auth,token,state=None):
@@ -112,12 +113,7 @@ def handler(store,auth,port):
                     extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token,getattr(self,"directory_state",None))
                 elif role in ("customer","partner"):
                     if isinstance(auth,Directory):extra+=security_forms(token)
-                    _,d,features=effective(store,name,date.today())
-                    extra+=f"""<article><h2>{html.escape(d['plan'].title())}</h2>
-                    <p>Monthly preview ${d['cents']/100:.2f} · Billing disabled</p>
-                    <p>{html.escape(', '.join(features))}</p>"""
-                    if d["until"]:extra+="Benefit through "+html.escape(d["until"])
-                    extra+="</article>"
+                    extra+=member_portal.panel(store,name,token,date.today(),getattr(self,"preview_code",None))
                     if role=="partner":
                         extra+=partner_review.partner_panel(store,name,token)
                 body=page(store,token,message,role,extra)
@@ -192,6 +188,11 @@ def handler(store,auth,port):
                     except PermissionError:
                         return self.send_error(403)
                     return self.send_page(message="Partner request saved. Nothing published.")
+                if kind=="preview_offer":
+                    if self.user["role"] not in ("customer","partner"):
+                        return self.send_error(403)
+                    self.preview_code=one("code")
+                    return self.send_page()
                 if kind=="directory":
                     if self.user["role"]!="owner":return self.send_error(403)
                     self.directory_state=member_directory.parse(one)

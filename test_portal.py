@@ -285,3 +285,43 @@ class Portal(unittest.TestCase):
         self.login("owner")
         self.request(action="decide",token=self.token,request_id=draft["request_id"],
                      revision=1,decision="approved",note="")
+
+    def test_read_only_offer_preview(self):
+        today=date.today()
+        self.store.save("offer",dict(mode="test",enabled_live=False,code="HELLO",kind="trial",
+            plan="plus",benefit_days=7,start=today.isoformat(),duration_days=2,state="scheduled"),0)
+        self.login("customer")
+        args=dict(action="preview_offer",token=self.token,code=" hello ")
+        self.request(403,**dict(args,token="bad"))
+        page=self.request(**args,plan="business",name="partner")
+        self.assertIn("Eligible preview · Plus at $0.00",page)
+        self.assertIn(f"From {today+timedelta(days=7)}, Explorer",page)
+        self.assertEqual(self.store.history("member","customer"),[])
+        self.assertNotIn("HELLO",self.request())
+        assign(self.store,"customer","owner",0,"plus","HELLO",True,"",today)
+        self.assertIn("Already active",self.request(**args))
+        self.assertEqual(len(self.store.history("member","customer")),1)
+        self.login("admin")
+        self.request(403,action="preview_offer",token=self.token,code="HELLO")
+
+    def test_locked_offer_and_discount(self):
+        today=date.today()
+        for code,kind,value in [("EXISTING","grandfathered",250),("HALF","percent",50)]:
+            self.store.save("offer",dict(mode="test",enabled_live=False,code=code,kind=kind,
+                plan="plus",value=value,start=today.isoformat(),duration_days=1,state="scheduled",
+                existing_member_only=kind=="grandfathered"),0)
+        self.login("partner")
+        def check(code):
+            return self.request(action="preview_offer",token=self.token,code=code)
+        self.assertIn("unavailable for your account",check("EXISTING"))
+        self.assertIn("unavailable for your account",check("UNKNOWN"))
+        self.assertIn("Plus at $2.00",check("HALF"))
+        self.assertIn("Ends today",check("HALF"))
+        assign(self.store,"partner","owner",0,"plus","HALF",True,"",today)
+        body=check("EXISTING")
+        self.assertIn("Locked monthly rate",body)
+        self.assertIn("Offers do not stack",body)
+        from member_portal import panel
+        expired=panel(self.store,"partner","test",today+timedelta(days=1))
+        self.assertIn("HALF ended",expired)
+        self.assertIn("Monthly preview $3.99",expired)

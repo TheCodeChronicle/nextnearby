@@ -24,6 +24,12 @@ def check(browser, url, width):
         page.get_by_text("Account security", exact=True).wait_for()
 
     login("synthetic-only")
+    page.get_by_label("Offer code").fill("mobile")
+    page.get_by_role("button",name="Check eligibility").click()
+    assert "Eligible preview · Plus at $0.00" in page.locator("#offer-result").inner_text()
+    page.get_by_text("Compare membership plans",exact=True).click()
+    assert page.evaluate("document.body.scrollWidth") <= width
+    print("Member preview passed",width)
     page.get_by_text("Account security", exact=True).click()
     page.get_by_label("Current password").last.fill("synthetic-only")
     page.get_by_role("button", name="Generate recovery code").click()
@@ -60,6 +66,8 @@ if __name__ == "__main__":
             auth.add(f"user-{size}", "synthetic-only", "customer")
         from accounts import assign
         from datetime import date
+        store.save("offer",dict(mode="test",enabled_live=False,code="MOBILE",kind="trial",
+            plan="plus",benefit_days=7,start=date.today().isoformat(),duration_days=2,state="scheduled"),0)
         auth.add("partner","synthetic-partner","partner")
         store.save("campaign",dict(id="demo",package="town",scope="town",target="cary",
             sponsor="Example",headline="Original",description="Sample",url="https://example.com",
