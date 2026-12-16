@@ -36,3 +36,39 @@ if __name__=="__main__":
     p=Forms()
     p.feed(data.decode("utf-8","replace"))
     print("Johnston public form metadata:",json.dumps(p.forms))
+
+    # Read-only public search, limited to one commercial category and one week.
+    from datetime import date, timedelta
+    from urllib.parse import urlencode
+    from urllib.robotparser import RobotFileParser
+    endpoint="https://www.johnstonnc.gov/insp/worktypelookupbydate.cfm"
+    agent="WakeWatchPublicRecords/1.0"
+    robots=RobotFileParser("https://www.johnstonnc.gov/robots.txt")
+    robots.read()
+    if not robots.can_fetch(agent,endpoint):
+        print("Johnston result probe: automated access disallowed")
+    else:
+        class TableHeaders(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.headers=[]
+                self.in_header=False
+                self.parts=[]
+                self.rows=0
+            def handle_starttag(self,tag,attrs):
+                if tag=="th": self.in_header=True; self.parts=[]
+                if tag=="tr": self.rows+=1
+            def handle_data(self,data):
+                if self.in_header: self.parts.append(data)
+            def handle_endtag(self,tag):
+                if tag=="th" and self.in_header:
+                    self.headers.append(" ".join("".join(self.parts).split()))
+                    self.in_header=False
+        today=date.today()
+        payload=urlencode({"worktypelist":"COMMERCIAL","BeginDate":(today-timedelta(days=7)).isoformat(),"EndDate":today.isoformat(),"PermitSearch":"Search"}).encode()
+        with urlopen(Request(endpoint,data=payload,headers={"User-Agent":agent}),timeout=20) as response:
+            raw=response.read(2000001)
+        if len(raw)>2000000: raise RuntimeError("Response size limit")
+        table=TableHeaders()
+        table.feed(raw.decode("utf-8","replace"))
+        print("Johnston result schema:",json.dumps({"headers":table.headers,"table_rows":table.rows}))
