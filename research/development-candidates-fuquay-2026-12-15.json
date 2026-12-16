@@ -189,7 +189,14 @@
       "source": "https://www.fuquay-varina.org/1819/Bengal-Towne-Centre-Lot-8",
       "reported_stage": "Town reports construction as of August 18, 2026",
       "opening_verified": false,
-      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion"
+      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1819/Bengal-Towne-Centre-Lot-8",
+        "claim": "Town lists construction of 10782 sq ft at 1901 Kauri Cliffs Dr",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
     },
     {
       "name": "Downtown mixed-use development",
@@ -342,6 +349,13 @@
         "claim": "Town identifies construction underway at 1301 N Judd Pkwy NE, 27374 sq ft multi-tenant building.",
         "reviewed_on": "2026-12-15",
         "opening_confirmed_by_refresh": false
+      },
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1616/The-Spices-Hut",
+        "claim": "Town lists construction of 27374 sq ft multi-tenant building at 1301 N Judd Pkwy NE",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
       }
     },
     {
@@ -382,7 +396,14 @@
       "existing_project_key": "broad street square",
       "deduplication": "Existing project evidence; do not create duplicate listing",
       "opening_verified": false,
-      "source_freshness": "Official town page reviewed December 15, 2026"
+      "source_freshness": "Official town page reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1546/Broad-Street-Square",
+        "claim": "Town lists construction of 2000 and 9360 sq ft buildings at 725 and 727 E Broad St",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
     },
     {
       "name": "Harvest District",
@@ -432,7 +453,14 @@
       "opening_verified": false,
       "source_freshness": "Town detail page retrieved December 15, 2026",
       "existing_project_key": "banks road flex building",
-      "deduplication": "Evidence for existing project; no new public listing"
+      "deduplication": "Evidence for existing project; no new public listing",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1655/Banks-Road-Flex-Building",
+        "claim": "Town lists construction of two commercial buildings totaling approximately 24000 sq ft",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
     },
     {
       "name": "Grocery at Academy",
@@ -442,7 +470,14 @@
       "opening_verified": false,
       "source_freshness": "Town detail page retrieved December 15, 2026",
       "existing_project_key": "grocery at academy",
-      "deduplication": "Evidence for existing project; no new public listing"
+      "deduplication": "Evidence for existing project; no new public listing",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1821/21933/Grocery-at-Academy",
+        "claim": "Town lists construction at Academy Village Lot 5",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
     },
     {
       "name": "8205 Fayetteville Road Commercial",
@@ -1111,6 +1146,81 @@
       "reported_stage": "Town reports construction underway at 3000 Gold Ring Road; 6119 sq ft outparcel building. Tenant and opening unverified.",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "Chase Bank — Gold Leaf Crossing",
+      "source": "https://www.fuquay-varina.org/1908/Chase-Bank--Gold-Leaf",
+      "reported_stage": "Site plan under review at 3380 Gold Ring Rd",
+      "jurisdiction": "Fuquay-Varina",
+      "opening_verified": false,
+      "source_freshness": "Official indexed planning page reviewed December 15 2026; event date unknown",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1908/Chase-Bank--Gold-Leaf",
+        "claim": "Site plan under review at 3380 Gold Ring Rd",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
+    },
+    {
+      "name": "Gold Leaf Crossing Lot 4",
+      "source": "https://www.fuquay-varina.org/1856/23274/Gold-Leaf-Crossing-Lot-4",
+      "reported_stage": "Town lists under construction; 9854 sq ft at 3080 Gold Ring Rd",
+      "jurisdiction": "Fuquay-Varina",
+      "opening_verified": false,
+      "source_freshness": "Official indexed planning page reviewed December 15 2026; event date unknown",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1856/23274/Gold-Leaf-Crossing-Lot-4",
+        "claim": "Town lists under construction; 9854 sq ft at 3080 Gold Ring Rd",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
+    },
+    {
+      "name": "Gold Leaf Crossing Lot 7A",
+      "source": "https://www.fuquay-varina.org/1857/Gold-Leaf-Crossing-Lot-7A",
+      "reported_stage": "Town lists under construction; 8490 sq ft at 3440 Gold Ring Rd",
+      "jurisdiction": "Fuquay-Varina",
+      "opening_verified": false,
+      "source_freshness": "Official indexed planning page reviewed December 15 2026; event date unknown",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1857/Gold-Leaf-Crossing-Lot-7A",
+        "claim": "Town lists under construction; 8490 sq ft at 3440 Gold Ring Rd",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
+    },
+    {
+      "name": "Academy Village Commercial",
+      "source": "https://www.fuquay-varina.org/1847/Academy-Village-Commercial",
+      "reported_stage": "Town lists under construction off Old Honeycutt and Purfoy roads",
+      "jurisdiction": "Fuquay-Varina",
+      "opening_verified": false,
+      "source_freshness": "Official indexed planning page reviewed December 15 2026; event date unknown",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1847/Academy-Village-Commercial",
+        "claim": "Town lists under construction off Old Honeycutt and Purfoy roads",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
+    },
+    {
+      "name": "Lane Professional Park",
+      "source": "https://www.fuquay-varina.org/1097/Lane-Professional-Park",
+      "reported_stage": "Town lists construction of six commercial buildings at 1880 N Broad St",
+      "jurisdiction": "Fuquay-Varina",
+      "opening_verified": false,
+      "source_freshness": "Official indexed planning page reviewed December 15 2026; event date unknown",
+      "latest_planning_evidence": {
+        "source": "https://www.fuquay-varina.org/1097/Lane-Professional-Park",
+        "claim": "Town lists construction of six commercial buildings at 1880 N Broad St",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed_by_refresh": false,
+        "limitation": "Indexed official page; milestone date and current field activity not independently verified"
+      }
     }
   ],
   "inventory_audit": {
