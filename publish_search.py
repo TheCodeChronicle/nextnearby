@@ -46,7 +46,10 @@ def generate(root=ROOT):
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
 <div class="filter-grid"><div><label for="stage-filter">Reported stage</label><select id="stage-filter"><option value="">All stages</option></select></div>
 <div><label for="reset-filters">Search controls</label><button type="button" id="reset-filters">Clear filters</button></div></div>
-<p><label class="following-filter"><input type="checkbox" id="following-only"> Only show my towns</label></p><details class="intel" id="intel"><summary>NextNearby Intelligence</summary>
+<p><label class="following-filter"><input type="checkbox" id="following-only"> Only show my towns</label></p><details class="intel" id="watches"><summary>Saved search alerts<span id="watch-count"></span></summary>
+<p>Save up to 10 searches on this device. Check here on your next visit for new matches and stage changes. One record can appear in multiple alerts.</p>
+<button type="button" id="save-watch">Track current search</button><p role="status" id="watch-note"></p><div id="watch-list"></div>
+</details><details class="intel" id="intel"><summary>NextNearby Intelligence</summary>
 <p>Record counts reflect your search filters. Coverage varies by source. Records may overlap.</p>
 <div id="metrics"></div>
 <section class="compare"><h2>Compare locations</h2><p>Uses all search filters except Location. Counts can include overlapping records.</p>

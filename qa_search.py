@@ -26,11 +26,29 @@ with sync_playwright() as p:
   expected=a.evaluate("""async()=>{const r=await (await fetch("projects.json")).json();return ["Zebulon","Cary"].map(t=>r.filter(x=>x.town===t).length.toLocaleString())}""")
   assert a.locator("#comparison tbody tr").first.locator("td").all_text_contents()==expected
   a.locator("#stage-filter").select_option(index=1)
-  assert a.locator("article").count()>0
+  assert a.locator("#results article").count()>0
   a.locator("#reset-filters").click()
   assert f"{total} matching" in a.locator("#result-count").inner_text()
   a.locator('#project-query').fill('zebulon')
-  assert a.locator('article').count()>0
+  a.locator("#watches > summary").click()
+  a.locator("#save-watch").click()
+  assert a.locator("#watch-list article").count()==1
+  a.locator("#save-watch").click()
+  assert a.locator("#watch-list article").count()==1
+  a.evaluate("""()=>{let k='nextnearby-searches-v1',s=JSON.parse(localStorage[k]);s[0].seen[Object.keys(s[0].seen)[0]]='Earlier';localStorage[k]=JSON.stringify(s)}""")
+  a.reload()
+  a.wait_for_selector('#watch-count')
+  assert a.locator('#watch-count').inner_text().strip()=='· 1'
+  a.locator("#watches > summary").click()
+  a.get_by_text("Review changes",exact=True).click()
+  assert a.locator("#watch-list a").count()==1
+  a.get_by_role('button',name='View results').click()
+  assert a.locator('#project-query').input_value()=='zebulon'
+  a.get_by_role('button',name='Mark seen').click()
+  assert a.locator('#watch-count').text_content()==''
+  a.locator('#watch-list').get_by_role('button',name='Remove').click()
+  assert a.locator("#watch-list article").count()==0
+  assert a.locator('#results article').count()>0
   a.evaluate('NextNearbyTowns.toggle({slug:"cary",name:"Cary"})')
   a.reload()
   a.get_by_text("My town updates",exact=False).click()

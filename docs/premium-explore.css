@@ -20,3 +20,10 @@
 #comparison th:first-child{text-align:left}
 #comparison tbody tr:first-child{font-weight:750;color:var(--brand)}
 #updates button[hidden]{display:none}
+#watch-list{display:grid;gap:12px;margin-top:10px}
+#watch-list article{background:var(--bg);min-width:0}
+#watch-list h3{font-size:16px;margin:0 0 4px}
+#watch-list article>div{display:flex;gap:8px;flex-wrap:wrap}
+#watch-list button{font-size:14px;min-height:44px}
+#watch-list button[hidden]{display:none}
+#watch-note{margin:8px 0;color:var(--brand)}

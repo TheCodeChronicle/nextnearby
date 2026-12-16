@@ -87,10 +87,114 @@
   save.onclick=()=>refresh("save");clear.onclick=()=>refresh("clear");refresh();
  }
  function node(tag,value,parent){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
+ function currentFilters(){
+  return {query:q.value.trim(),category:cat.value,location:town.value,
+   type:type?.value||"",stage:stage?.value||"",following:!!following?.checked};
+ }
+ function selectRecords(f,ignoreTown=false){
+  const terms=f.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const followed=new Set(f.following&&window.NextNearbyTowns?NextNearbyTowns.read().map(t=>t.slug):[]);
+  return rows.filter((r,i)=>(ignoreTown||!f.location||r.town===f.location)
+   &&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
+   &&(!f.category||r.group===f.category)&&(!f.type||(r.business_categories||[]).includes(f.type))
+   &&terms.every(t=>index[i].includes(t)));
+ }
+ function savedSearches(){
+  const panel=byId("watches"),list=byId("watch-list"),note=byId("watch-note"),badge=byId("watch-count");
+  if(!panel)return;
+  const key="nextnearby-searches-v1";
+  function read(){
+   const all=JSON.parse(localStorage.getItem(key)||"[]");
+   if(!Array.isArray(all)||all.length>10||all.some(w=>!w||typeof w.name!=="string"||
+     !w.filters||typeof w.filters.query!=="string"||!w.seen||typeof w.seen!=="object"))throw Error();
+   return all;
+  }
+  function snapshot(matches){
+   return Object.fromEntries(matches.filter(r=>r.id).map(r=>[r.id,r.stage]));
+  }
+  function apply(f){
+   const controls=[[cat,f.category],[town,f.location],[type,f.type],[stage,f.stage]];
+   if(controls.some(([control,value])=>value&&![...control.options].some(o=>o.value===value))){
+    note.textContent="A saved filter is no longer available. Save a new search to replace it.";
+    return;
+   }
+   q.value=f.query;following.checked=f.following;
+   for(const [control,value] of controls)control.value=value;
+   limit=40;show();
+   count.tabIndex=-1;count.focus();count.scrollIntoView({block:"center"});
+  }
+  function update(edit){
+   try{
+    const all=read();
+    if(edit){
+     const message=edit(all);
+     localStorage.setItem(key,JSON.stringify(all));
+     note.textContent=message;
+    }
+    list.replaceChildren();
+    let total=0;
+    for(const watch of all){
+     const matches=selectRecords(watch.filters);
+     const changed=matches.filter(r=>r.id&&watch.seen[r.id]!==r.stage);
+     total+=changed.length;
+     const card=node("article","",list);
+     node("h3",watch.name,card);
+     node("p",matches.length+" matching · "+changed.length+" new or updated",card);
+     const buttons=node("div","",card);
+     function button(label,fn){
+      const b=node("button",label,buttons);b.type="button";b.onclick=fn;
+     }
+     function editOne(fn){
+      update(items=>{
+       const i=items.findIndex(w=>JSON.stringify(w.filters)===JSON.stringify(watch.filters));
+       if(i<0)return "Search was removed in another tab.";
+       return fn(items,i);
+      });
+     }
+     button("View results",()=>apply(watch.filters));
+     if(changed.length){
+      const details=node("details","",card);
+      node("summary","Review changes",details);
+      const messages=node("div","",details);
+      const moreUpdates=node("button","Show more changes",details);
+      let offset=0;
+      function append(){
+       for(const r of changed.slice(offset,offset+20)){
+        const before=watch.seen[r.id]||"New match";
+        const line=node("p",r.town+" · "+before+" → "+r.stage+" · ",messages);
+        node("a",r.name,line).href="?"+new URLSearchParams({town:r.town,q:r.name});
+       }
+       offset+=20;moreUpdates.hidden=offset>=changed.length;
+      }
+      moreUpdates.onclick=append;append();
+      button("Mark seen",()=>editOne((items,i)=>{
+       items[i].seen=snapshot(matches);return "Updates marked as seen.";
+      }));
+     }
+     button("Remove",()=>editOne((items,i)=>{items.splice(i,1);return "Search removed.";}));
+    }
+    badge.textContent=total?" · "+total:"";
+    if(!all.length)node("p","No saved searches yet.",list);
+   }catch{
+    note.textContent="Saved searches unavailable. Check browser storage or free up space.";
+   }
+  }
+  byId("save-watch").onclick=()=>update(all=>{
+   const f=currentFilters();
+   if(!Object.values(f).some(Boolean))return "Choose a filter or enter a search first.";
+   if(f.query.length>160)return "Use a search of 160 characters or fewer.";
+   if(all.some(w=>JSON.stringify(w.filters)===JSON.stringify(f)))return "Already tracking this search.";
+   if(all.length>=10)return "Remove a search before adding another.";
+   const name=[f.query,f.location,f.type?type.selectedOptions[0].text:f.category?cat.selectedOptions[0].text:"",
+    f.stage,f.following?"My towns":""].filter(Boolean).join(" · ");
+   all.unshift({name,filters:f,seen:snapshot(selectRecords(f))});
+   return "Search saved on this device.";
+  });
+  window.addEventListener("storage",e=>{if(e.key===key||e.key===null)update();});
+  update();
+ }
  function show(){
-  const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const followed=new Set(following?.checked&&window.NextNearbyTowns?NextNearbyTowns.read().map(t=>t.slug):[]);
-  cohort=rows.filter((r,i)=>(!stage?.value||r.stage===stage.value)&&(!following?.checked||followed.has(r.slug))&&(!cat.value||r.group===cat.value)&&(!type||!type.value||(r.business_categories||[]).includes(type.value))&&terms.every(t=>index[i].includes(t)));
+  cohort=selectRecords(currentFilters(),true);
   const matches=town.value?cohort.filter(r=>r.town===town.value):cohort;
   filtered=matches;insights();
   out.replaceChildren();
@@ -140,5 +244,6 @@
   if(following){following.checked=params.get("following")==="1";following.addEventListener("change",()=>{limit=40;show();});}
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
+  savedSearches();
  }catch(e){count.textContent="Search records could not load. Please use the town directory or try again.";}
 })();
