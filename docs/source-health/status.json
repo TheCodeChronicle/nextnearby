@@ -249,6 +249,12 @@
       "url": "../county-leads/orange/"
     },
     {
+      "area": "Durham City and County",
+      "source": "County development leads",
+      "status": "available",
+      "url": "../county-leads/durham-region/"
+    },
+    {
       "area": "NC Commerce",
       "source": "Announcement RSS",
       "status": "not_connected",
@@ -269,7 +275,7 @@
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
-      "status": "empty_source",
+      "status": "source_error",
       "url": "../announcement-leads/"
     }
   ]
