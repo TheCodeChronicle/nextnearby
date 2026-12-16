@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "sources": [
+    {
+      "id": "cumberland-development-reviews",
+      "region": "nc-fayetteville",
+      "jurisdiction": "Cumberland County",
+      "layer": "https://gis.co.cumberland.nc.us/server/rest/services/GIS/DevReviews/MapServer/0",
+      "fields": [
+        "OBJECTID",
+        "CASE_NO",
+        "NAME",
+        "TYPE",
+        "STATUS",
+        "JURISDICTION",
+        "DATE_ASGN",
+        "last_edited_date"
+      ],
+      "purpose": "development_review",
+      "freshness": "unverified",
+      "publication_allowed": false
+    },
+    {
+      "id": "mebane-development-parcels",
+      "region": "nc-mebane",
+      "jurisdiction": "Mebane",
+      "layer": "https://services8.arcgis.com/pqfZyBvxpstAt1gO/ArcGIS/rest/services/Development_Parcels/FeatureServer/0",
+      "fields": [
+        "FID",
+        "Category",
+        "Name",
+        "Units",
+        "Acres",
+        "DevYear"
+      ],
+      "purpose": "historical_development",
+      "freshness": "last edit reported 2021-01-21",
+      "publication_allowed": false
+    }
+  ]
+}

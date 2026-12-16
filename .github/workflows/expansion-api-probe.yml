@@ -1,0 +1,28 @@
+name: Expansion API verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'expansion_api_sources.json'
+      - 'probe_expansion_apis.py'
+      - 'test_probe_expansion_apis.py'
+      - '.github/workflows/expansion-api-probe.yml'
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_probe_expansion_apis
+      - run: python3 probe_expansion_apis.py --output "$RUNNER_TEMP/expansion-api-report.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: expansion-api-report
+          path: ${{ runner.temp }}/expansion-api-report.json
+          retention-days: 14
