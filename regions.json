@@ -39,6 +39,36 @@
       "state": "NC",
       "country": "US",
       "status": "planned"
+    },
+    {
+      "id": "nc-fayetteville",
+      "name": "Fayetteville / Sandhills",
+      "state": "NC",
+      "country": "US",
+      "status": "planned",
+      "priority": "high",
+      "candidate_counties": [
+        "Cumberland",
+        "Hoke",
+        "Harnett",
+        "Robeson",
+        "Moore"
+      ],
+      "candidate_municipalities": [
+        "Fayetteville",
+        "Hope Mills",
+        "Spring Lake",
+        "Eastover",
+        "Stedman",
+        "Raeford",
+        "Lumber Bridge",
+        "Parkton",
+        "Red Springs",
+        "Southern Pines",
+        "Aberdeen",
+        "Pinehurst"
+      ],
+      "coverage_note": "Proposed expansion scope; coordinate shared Harnett coverage with Triangle and avoid duplicate records."
     }
   ]
 }
