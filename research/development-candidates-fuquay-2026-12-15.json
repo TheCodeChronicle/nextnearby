@@ -103,9 +103,9 @@
       "name": "Lakestone Commons Phase II",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://www.fuquay-varina.org/1581/Lakestone-Commons-Shopping-Center-Ph-II",
-      "reported_stage": "Proposed 5,555 sq ft commercial building",
+      "reported_stage": "Town planning page reports under construction; 5,555 sq ft commercial building",
       "opening_verified": false,
-      "source_freshness": "Town page indexed in recent web search; reviewed December 15, 2026; verify current status before promotion"
+      "source_freshness": "Official town page reviewed December 15, 2026"
     },
     {
       "name": "Bengal Towne Centre Lot 8",
@@ -187,6 +187,66 @@
       "source_freshness": "Official town page reviewed December 15, 2026",
       "existing_project_key": "first horizon bank",
       "deduplication": "Evidence for existing project only; do not create a separate public listing"
+    },
+    {
+      "name": "The Spices Hut",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1616/The-Spices-Hut",
+      "reported_stage": "Under construction; 1301 N Judd Parkway NE; 27,374 sq ft multi-tenant building.",
+      "existing_project_key": "spices hut",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "WakeMed Healthplex",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "Town economic development page reports approval August 2025; planning database still says proposed. Published floor areas differ (25,000 vs 27,000 sq ft); reconcile before changing status.",
+      "existing_project_key": "wakemed fv saed",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "TRU by Hilton Hotels",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+      "reported_stage": "91-room hotel; existing planning record reports construction at 1800 Gathering Square Court. Opening not verified.",
+      "existing_project_key": "tru by hilton hotels",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "Public Service Center Phase II",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/m/newsflash/home/detail/1716",
+      "reported_stage": "October 6, 2026 town announcement reports construction commencement at 1415 Holland Road; $20 million project with estimated 13-month duration. Existing record still approved.",
+      "existing_project_key": "fuquay-varina public service center phase ii",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "Broad Street Square",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1546/Broad-Street-Square",
+      "reported_stage": "Construction reported at 725–727 E Broad Street; 11,360 sq ft combined commercial space.",
+      "existing_project_key": "broad street square",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "Harvest District",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1768/Harvest-District",
+      "reported_stage": "Construction reported at 614 Old Honeycutt Road; 56 townhome lots and seven future commercial lots.",
+      "existing_project_key": "harvest district",
+      "deduplication": "Existing project evidence; do not create duplicate listing",
+      "opening_verified": false,
+      "source_freshness": "Official town page reviewed December 15, 2026"
     }
   ]
 }
