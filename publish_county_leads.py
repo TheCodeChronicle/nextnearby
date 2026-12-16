@@ -4,10 +4,11 @@ from datetime import datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import public_api
+from johnston_permits import fetch_johnston
 import render
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = {"durham-region": ("Durham City and County", public_api.fetch_durham_region), "harnett": ("Harnett County", public_api.fetch_harnett_permits), "orange": ("Orange County", lambda today: public_api.fetch_orange_projects())}
+SOURCES = {"johnston": ("Johnston County", fetch_johnston), "durham-region": ("Durham City and County", public_api.fetch_durham_region), "harnett": ("Harnett County", public_api.fetch_harnett_permits), "orange": ("Orange County", lambda today: public_api.fetch_orange_projects())}
 
 def main():
     today = datetime.now(ZoneInfo("America/New_York")).date()
