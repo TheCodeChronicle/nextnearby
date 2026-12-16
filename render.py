@@ -686,7 +686,7 @@ def render_index(towns, today):
 <p class="lede" style="font-weight:700">Discover what&rsquo;s next, nearby.</p>
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
 <div class="nn-locate"><label for="town-search">Find your town or county</label><input id="town-search" type="search" placeholder="Search towns and counties" autocomplete="off"><span id="town-results" role="status" aria-live="polite"></span></div>
-<nav class="nn-quick" aria-label="Quick discovery"><a href="regions/">Explore all regions</a><a href="announcement-leads/">Recent announcements</a><a href="research-leads/">Development research</a><a href="source-health/">Source coverage</a></nav>
+<nav class="nn-quick" aria-label="Quick discovery"><a href="search/">Search all developments</a><a href="regions/">Explore all regions</a><a href="announcement-leads/">Recent announcements</a><a href="research-leads/">Development research</a><a href="source-health/">Source coverage</a></nav>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
 <script>
