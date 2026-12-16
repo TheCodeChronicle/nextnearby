@@ -1,7 +1,7 @@
 """Discover public announcement headlines through publisher-provided RSS.
 Candidates are not automatically promoted to business listings.
 """
-import json, re, urllib.request, urllib.parse, urllib.robotparser
+import json, re, html, urllib.request, urllib.parse, urllib.robotparser
 from pathlib import Path
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
@@ -15,7 +15,7 @@ SOURCES={
     "Triangle Food Blog":"https://trianglefoodblog.com/feed/",
     "JoCo Report":"https://jocoreport.com/feed/",
     "QSR Magazine":"https://www.qsrmagazine.com/feed/",
-    "NC Commerce":"https://www.commerce.nc.gov/news/press-releases/rss.xml",
+
 }
 AGENT="WakeWatchPublicRecords/1.0"
 SIGNAL=re.compile(r"\b(?:opening|opens|opened|coming soon|coming to|new location|new restaurant|new store|expansion|breaks ground|groundbreaking|new retail|new lease|grand opening|ribbon cutting)\b",re.I)
@@ -50,6 +50,17 @@ def permitted(url):
         raise
     return rp.can_fetch(AGENT,url)
 def parse_feed(raw,source,now):
+    # Normalize HTML-only named entities often embedded in WordPress RSS.
+    # Preserve the five XML entities and never resolve external entities.
+    if re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b", raw, re.I):
+        raise ValueError("DTD/entity declarations are not accepted")
+    def repair_entity(m):
+        name=m.group(1).decode("ascii")
+        if name in {"amp","lt","gt","quot","apos"}: return m.group(0)
+        decoded=html.unescape("&"+name+";")
+        if decoded=="&"+name+";": return b"&amp;"+m.group(1)+b";"
+        return "".join("&#"+str(ord(c))+";" for c in decoded).encode("ascii")
+    raw=re.sub(br"&([A-Za-z][A-Za-z0-9]+);",repair_entity,raw)
     root=ET.fromstring(raw)
     if root.tag!="rss" and not root.tag.endswith("}feed"):
         raise ValueError("Not RSS or Atom")
@@ -78,10 +89,12 @@ def main():
     path=ROOT/"data"/"announcement-leads.json"
     previous=json.loads(path.read_text()) if path.exists() else {}
     items={r["url"]:r for r in previous.get("items",[]) if r.get("published","") >= (now-timedelta(days=90)).date().isoformat()}
-    health={}
+    health={"NC Commerce":{"status":"not_connected","count":0,"note":"RSS endpoint unavailable; official press releases page requires a separate adapter."}}
     for name,url in SOURCES.items():
         try:
-            if not permitted(url): raise RuntimeError("Publisher robots policy disallows retrieval")
+            if not permitted(url):
+                health[name]={"status":"not_connected","count":0,"note":"Publisher robots policy disallows retrieval."}
+                continue
             rows=parse_feed(fetch(url),name,now)
             items.update({r["url"]:r for r in rows})
             health[name]={"status":"available" if rows else "empty_source","count":len(rows)}
