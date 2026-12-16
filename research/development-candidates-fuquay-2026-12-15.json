@@ -503,7 +503,9 @@
       "opening_verified": false,
       "source_freshness": "Source reviewed December 15, 2026",
       "potential_existing_keys": [],
-      "deduplication": "Research evidence only; review aliases and status before public promotion"
+      "deduplication": "Research evidence only; review aliases and status before public promotion",
+      "additional_source": "https://members.fuquay-varina.com/events/calendar/2026-10-03?o=alpha",
+      "event_date": "2026-10-01"
     },
     {
       "name": "Jump Sphere",
@@ -900,11 +902,12 @@
       "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
       "source": "https://members.fuquay-varina.com/events/calendar/2026-12-02",
       "event_date": "2026-12-10",
-      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "reported_stage": "Chamber explicitly describes welcome for new member; no new physical location established.",
       "opening_verified": false,
       "source_freshness": "Calendar reviewed December 15, 2026",
       "potential_existing_keys": [],
-      "deduplication": "Verify location and event purpose before publication"
+      "deduplication": "Verify location and event purpose before publication",
+      "additional_source": "https://members.fuquay-varina.com/events/details/ribbon-cutting-global-payments-28119"
     },
     {
       "name": "Duke’s Kitchen",
@@ -915,6 +918,46 @@
       "opening_verified": false,
       "source_freshness": "June 2026 report reviewed December 15, 2026",
       "deduplication": "Check address and business-name aliases before publication"
+    },
+    {
+      "name": "Level 6 Training",
+      "jurisdiction": "Fuquay-Varina Chamber service area",
+      "source": "https://members.fuquay-varina.com/events/details/ribbon-cutting-level-6-training-all-time-performance-pt-28102",
+      "event_date": "2026-10-21",
+      "reported_stage": "Joint ribbon cutting scheduled at 301 S Main Street; opening date unverified",
+      "opening_verified": false,
+      "source_freshness": "Calendar checked December 15, 2026",
+      "deduplication": "Verify event type and address before publication"
+    },
+    {
+      "name": "All Time Performance PT",
+      "jurisdiction": "Fuquay-Varina Chamber service area",
+      "source": "https://members.fuquay-varina.com/events/details/ribbon-cutting-level-6-training-all-time-performance-pt-28102",
+      "event_date": "2026-10-21",
+      "reported_stage": "Joint ribbon cutting scheduled at 301 S Main Street; shares space with Level 6 Training",
+      "opening_verified": false,
+      "source_freshness": "Calendar checked December 15, 2026",
+      "deduplication": "Verify event type and address before publication"
+    },
+    {
+      "name": "Exit Factor",
+      "jurisdiction": "Fuquay-Varina Chamber service area",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-10-03?o=alpha",
+      "event_date": "2026-10-08",
+      "reported_stage": "Ribbon cutting scheduled; exact location and purpose unverified",
+      "opening_verified": false,
+      "source_freshness": "Calendar checked December 15, 2026",
+      "deduplication": "Verify event type and address before publication"
+    },
+    {
+      "name": "Fuquay Spice and Tea",
+      "jurisdiction": "Fuquay-Varina Chamber service area",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-10-03?o=alpha",
+      "event_date": "2026-10-06",
+      "reported_stage": "Fifth anniversary celebration; existing business, exclude from new openings",
+      "opening_verified": false,
+      "source_freshness": "Calendar checked December 15, 2026",
+      "deduplication": "Verify event type and address before publication"
     }
   ],
   "inventory_audit": {
