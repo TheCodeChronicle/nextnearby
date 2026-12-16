@@ -1,1 +1,20 @@
-{}
+{
+  "archer lodge express": {
+    "name": "Archer Lodge Express",
+    "status": "approved",
+    "description": "Convenience store commercial site plan reported approved September 1, 2026; official town maps include site plan. Opening date not verified.",
+    "link": "https://www.archerlodgenc.gov/ArcherLodgeMaps",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}
