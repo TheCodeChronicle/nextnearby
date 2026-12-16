@@ -3388,5 +3388,23 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Commercial"
+  },
+  "satori": {
+    "name": "Satori",
+    "status": "Status unknown",
+    "description": "Japanese and Latin fusion restaurant planned in former Ragazzi's; opening date unverified.",
+    "link": "https://tfg.tlbm.cc/news?area=Garner&view=opening",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
