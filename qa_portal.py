@@ -1,0 +1,61 @@
+"""Exercise the private loopback recovery form with disposable test users."""
+from http.server import HTTPServer
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from threading import Thread
+import os
+
+from playwright.sync_api import sync_playwright
+from command_admin import Directory, Store, handler
+
+
+def check(browser, url, width):
+    username = f"user-{width}"
+    page = browser.new_page(viewport={"width": width, "height": 820})
+    page.set_default_timeout(5000)
+    page.goto(url)
+
+    def login(password):
+        page.get_by_label("Test username", exact=True).first.fill(username)
+        page.get_by_label("Password", exact=True).first.fill(password)
+        page.get_by_role("button", name="Sign in").click()
+        page.get_by_text("Account security", exact=True).wait_for()
+
+    login("synthetic-only")
+    page.get_by_text("Account security", exact=True).click()
+    page.get_by_label("Current password").last.fill("synthetic-only")
+    page.get_by_role("button", name="Generate recovery code").click()
+    code = page.get_by_role("status").inner_text().split()[-1]
+    assert len(code) == 43
+    assert page.evaluate("document.body.scrollWidth") <= width
+    page.get_by_role("button", name="Sign out", exact=True).click()
+    page.get_by_text("Use recovery code", exact=True).click()
+    page.get_by_label("Test username", exact=True).last.fill(username)
+    page.get_by_label("Recovery code", exact=True).fill(code)
+    page.get_by_label("New test password", exact=True).fill("replacement-only")
+    page.get_by_label("Repeat new password").fill("replacement-only")
+    page.get_by_role("button", name="Reset password").click()
+    assert "Password reset" in page.get_by_role("status").inner_text()
+    login("replacement-only")
+    page.close()
+    print("Portal recovery passed", width)
+
+
+if __name__ == "__main__":
+    sizes = (320, 390, 1280)
+    with TemporaryDirectory() as tmp, HTTPServer(("127.0.0.1", 0), None) as server:
+        store = Store(Path(tmp)/"synthetic.db")
+        auth = Directory(store)
+        auth.add("owner", "synthetic-owner", "owner")
+        for size in sizes:
+            auth.add(f"user-{size}", "synthetic-only", "customer")
+        server.RequestHandlerClass = handler(store, auth, server.server_port)
+        Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            with sync_playwright() as playwright:
+                browser = playwright.chromium.launch(executable_path=os.getenv("NN_CHROMIUM"))
+                for size in sizes:
+                    check(browser, f"http://127.0.0.1:{server.server_port}/", size)
+                browser.close()
+        finally:
+            server.shutdown()

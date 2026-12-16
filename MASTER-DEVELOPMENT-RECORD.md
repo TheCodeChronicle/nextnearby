@@ -53,3 +53,17 @@ Read-only staging returned 100 Mebane development rows, 27 Fayetteville infrastr
 ### Regression evidence
 
 86 local unittest cases passed. qa_search.py uses Playwright Chromium, optionally selected through NN_CHROMIUM. Widths 320, 390 and 1280 passed location count comparisons, stage selection, reset, local snapshots, 21 simulated changes across two pages, clear and overflow checks. Hosted CI status unavailable. No production authentication, hosted database, provider-side payment execution, new business opening claims or outbound alerts in this batch.
+
+## 2026-12-16 • saved search alerts and account recovery
+
+### 5166919 • private loopback only
+
+Customer and partner identities can change passwords with current-password verification or generate a recovery code from Account security. Codes are high-entropy, held as hashes in server memory, single use, valid for 15 minutes and invalidated after five failed attempts. Replacement, suspension, password reset or server restart invalidates outstanding codes. Successful changes and recoveries revoke sessions and record the identity event. Owner and administrator resets remain offline. Users already locked out without a pre-generated code still require the trusted operator. This is not email recovery or MFA. No private server published.
+
+### 054f68d • deployed public Search
+
+Verified the live Search directory URL, index.html, search.js and premium-explore.css against the tested release bytes. Saved search alerts retain up to ten sets of filters and matching record IDs and stages in browser storage. They work without an account. Alerts show new matches and stage changes still matching the filter, including changes caused by following more towns. Counts can overlap. Removed records and departures from a filter are not reported. Review results, mark seen or remove a watch on Search. No email, background push, cross-device synchronization or billing. Shared-device users should remove saved searches when finished.
+
+### Tests and release status
+
+89 Python unit and HTTP integration tests passed. Node syntax passed. Local Playwright Chromium checks at 320, 390 and 1280 CSS pixels covered duplicate search suppression, stage-change simulation, opening results, acknowledgment, removal and existing search functions. The private portal test generated a code, signed out, reset a synthetic password and signed back in at each width. Added qa_portal.py and a read-only browser workflow. Hosted execution remains unconfirmed. No municipal data, prices or access restrictions changed.

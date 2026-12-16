@@ -1,0 +1,40 @@
+name: NextNearby browser regression
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'qa_*.py'
+      - 'command_admin.py'
+      - 'identity_store.py'
+      - 'local_auth.py'
+      - 'commercial_store.py'
+      - 'accounts.py'
+      - 'publish_search.py'
+      - 'docs/search/index.html'
+      - 'docs/search/search.js'
+      - 'docs/premium*.css'
+      - 'docs/my-towns.js'
+      - 'docs/favorites.js'
+      - '.github/workflows/nextnearby-browser.yml'
+permissions:
+  contents: read
+concurrency:
+  group: nextnearby-browser-main
+  cancel-in-progress: true
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node --check docs/search/search.js
+      - run: python qa_search.py
+      - run: python qa_portal.py
