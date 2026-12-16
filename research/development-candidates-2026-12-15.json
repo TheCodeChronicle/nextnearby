@@ -6,41 +6,42 @@
       "name": "Shops at Waterstone",
       "jurisdiction": "Hillsborough",
       "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
-      "reported_stage": "under review",
+      "reported_stage": "Commercial subdivision and access road under review",
       "opening_verified": false,
-      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
+      "source_freshness": "Official directory indexed approximately 3 months earlier; independently located December 15, 2026. Current status requires refresh."
     },
     {
       "name": "Waterstone South",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/130/152",
-      "reported_stage": "rezoning approved; awaiting site plans",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/130/152?selcat=22",
+      "reported_stage": "Annexation and rezoning approved; awaiting site plans",
       "opening_verified": false,
-      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
+      "source_freshness": "Official directory indexed approximately 5 months earlier; independently located December 15, 2026. Current status requires refresh.",
+      "acreage": 98.948
     },
     {
       "name": "Paliouras Tract",
       "jurisdiction": "Hillsborough",
       "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/112/152",
-      "reported_stage": "remaining parcels awaiting proposals",
+      "reported_stage": "Remaining commercial parcels have no formal applications in indexed snapshot",
       "opening_verified": false,
-      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
+      "source_freshness": "Official directory indexed approximately 4 months earlier; independently located December 15, 2026. Current status requires refresh."
     },
     {
       "name": "Oakdale Village outparcel",
       "jurisdiction": "Hillsborough",
       "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
-      "reported_stage": "earlier phase constructed",
+      "reported_stage": "Phase 1 constructed; no phase 2 plans submitted in indexed snapshot",
       "opening_verified": false,
-      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
+      "source_freshness": "Official directory indexed approximately 2 months earlier; independently located December 15, 2026. Current status requires refresh."
     },
     {
       "name": "Moren Tract",
       "jurisdiction": "Hillsborough",
       "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/122/152",
-      "reported_stage": "future commercial phases",
+      "reported_stage": "Residential phase approved; future office/commercial parcels anticipated",
       "opening_verified": false,
-      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
+      "source_freshness": "Official directory indexed approximately 2 months earlier; independently located December 15, 2026. Current status requires refresh."
     },
     {
       "name": "PLAN2610-0003",
@@ -49,7 +50,7 @@
       "reported_stage": "proposed commercial rezoning; approval not established",
       "acreage": 4.5,
       "opening_verified": false,
-      "source_freshness": "Official current applications page checked 2026-12-15"
+      "source_freshness": "Official current applications page verified December 15, 2026; listed as proposal only, not approved."
     },
     {
       "name": "PLAN2611-0002",
@@ -58,7 +59,7 @@
       "reported_stage": "proposed commercial rezoning; approval not established",
       "acreage": 2.79,
       "opening_verified": false,
-      "source_freshness": "Official current applications page checked 2026-12-15"
+      "source_freshness": "Official current applications page verified December 15, 2026; listed as proposal only, not approved."
     }
   ]
 }
