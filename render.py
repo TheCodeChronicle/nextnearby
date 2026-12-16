@@ -667,6 +667,6 @@ def render_index(towns, today):
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
-<section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/orange/">Orange County development leads</a><a class="town" href="county-leads/durham-region/">Durham City &amp; County planning leads</a></div></section>
+<section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/orange/">Orange County development leads</a><a class="town" href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a class="town" href="county-leads/johnston/">Johnston County commercial permits</a></div></section>
 <footer><p><a href="announcement-leads/">Recent announcement leads</a> · <a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
 </div></body></html>"""
