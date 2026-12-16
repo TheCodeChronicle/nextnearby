@@ -65,5 +65,29 @@ class ResearchQueueTests(unittest.TestCase):
             self.assertIn("possible_renamed_project", result["records"][0]["flags"])
             self.assertFalse(result["publication_allowed"])
 
+class PublicationTests(unittest.TestCase):
+    def test_historical_publication_guard(self):
+        from publish_research import eligible
+        base = {"name": "Example Retail", "jurisdiction": "Fuquay-Varina",
+                "source": "https://www.fuquay-varina.org/example",
+                "reported_stage": "Proposed", "source_freshness": "Historical snapshot",
+                "opening_verified": False}
+        self.assertTrue(eligible(base))
+        cases = [
+            {"reported_stage": "Rezoning denied"},
+            {"reported_stage": "Conflicting evidence"},
+            {"reported_stage": "Ribbon cutting"},
+            {"publication_status": "hold_pending_primary_verification"},
+            {"source": "https://example.org"},
+            {"source": "http://www.fuquay-varina.org/example"},
+            {"source_freshness": ""},
+            {"opening_verified": True},
+            {"opening_verified": None},
+        ]
+        for change in cases:
+            with self.subTest(change=change):
+                self.assertFalse(eligible({**base, **change}))
+        self.assertFalse(eligible(None))
+
 if __name__ == "__main__":
     unittest.main()
