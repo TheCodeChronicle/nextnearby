@@ -5,6 +5,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
+from datetime import date
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,6 +23,27 @@ def valid_source(value):
         return url.scheme in ("https", "http") and bool(url.hostname)
     except (TypeError, ValueError, AttributeError):
         return False
+
+def evidence_date_flags(row, as_of):
+    raw = row.get("event_date")
+    if not raw:
+        return ["event_date_missing"]
+    if not isinstance(raw, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", raw):
+        return ["event_date_not_day_precision"]
+    try:
+        event = date.fromisoformat(raw)
+    except ValueError:
+        return ["event_date_invalid"]
+    if event > as_of:
+        return ["future_event_date"]
+    if (as_of - event).days > 90:
+        return ["older_event_review"]
+    return []
+
+def aliases(value):
+    value = str(value or "")
+    parts = re.split(r"\s+\((?:formerly|fka|previously known as)\s+([^)]*)\)", value, flags=re.I)
+    return {normalize(p) for p in parts if len(normalize(p)) >= 6}
 
 def flags(row):
     stage = str(row.get("reported_stage", "")).lower()
@@ -47,6 +69,7 @@ def build(root):
     entries, errors = [], []
     files = sorted((root / "research").glob("development-candidates-*.json"))
     municipal = defaultdict(list)
+    municipal_aliases = defaultdict(list)
     for path in sorted((root / "data").glob("*/projects.json")):
         try:
             rows = json.loads(path.read_text(encoding="utf-8"))
@@ -54,7 +77,11 @@ def build(root):
                 raise ValueError("expected project dictionary")
             for key, row in rows.items():
                 if isinstance(row, dict):
-                    municipal[(area(path.parent.name), normalize(row.get("name") or key))].append(key)
+                    name = row.get("name") or key
+                    municipality = area(path.parent.name)
+                    municipal[(municipality, normalize(name))].append(key)
+                    for alias in aliases(name):
+                        municipal_aliases[(municipality, alias)].append(key)
         except (OSError, ValueError) as exc:
             errors.append({"file": str(path.relative_to(root)), "error": str(exc)})
     for path in files:
@@ -66,6 +93,10 @@ def build(root):
         except (OSError, ValueError, KeyError, TypeError) as exc:
             errors.append({"file": str(path.relative_to(root)), "error": str(exc)})
             continue
+        try:
+            as_of = date.fromisoformat(data.get("as_of", ""))
+        except (TypeError, ValueError):
+            as_of = date.today()
         for index, row in enumerate(rows):
             if not isinstance(row, dict) or not row.get("name") or not row.get("jurisdiction"):
                 errors.append({"file": path.name, "index": index, "error": "missing record identity"})
@@ -73,11 +104,16 @@ def build(root):
             name, jurisdiction = str(row["name"]), str(row["jurisdiction"])
             group = (area(jurisdiction), normalize(name))
             key = hashlib.sha256(json.dumps([path.name, index, name, jurisdiction], ensure_ascii=False).encode()).hexdigest()[:24]
-            f = flags(row)
+            f = flags(row) + evidence_date_flags(row, as_of)
             matches = municipal.get(group, [])
             if matches:
                 f.append("exact_municipal_name_match")
-            entries.append({"id": key, "file": path.name, "index": index, "name": name,
+            alias_matches = sorted({k for a in aliases(name) for k in municipal_aliases.get((area(jurisdiction), a), [])} - set(matches))
+            if alias_matches:
+                f.append("possible_renamed_project")
+            entries.append({"event_date": row.get("event_date"), "research_as_of": as_of.isoformat(),
+                "source_freshness_note": row.get("source_freshness"),
+                "municipal_alias_matches": alias_matches, "id": key, "file": path.name, "index": index, "name": name,
                 "jurisdiction": jurisdiction, "source": row.get("source"),
                 "reported_stage": row.get("reported_stage"), "flags": sorted(set(f)),
                 "municipal_exact_matches": matches, "review_status": "pending_manual_review"})
