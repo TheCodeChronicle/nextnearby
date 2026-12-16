@@ -8,3 +8,4 @@
 .bottom-nav a{position:relative}
 .update-badge{position:absolute;top:0;left:54%;background:var(--brand);color:var(--panel);font-size:11px;line-height:17px;min-width:17px;border-radius:12px;padding:0 4px;text-align:center}
 #update-inbox{scroll-margin-top:82px}
+.follow-wrapper[hidden]{display:none!important}

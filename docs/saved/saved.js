@@ -179,6 +179,7 @@
   review.onclick=()=>acknowledge(visible.filter(i=>i.changes.length));
   more.onclick=()=>{limit+=24;show();};
   show();
+  window.addEventListener("nextnearby-town",show);
   window.addEventListener("storage",e=>{if(!e.key||e.key.startsWith("nextnearby-"))show();});
   if(!NextNearbyFavorites.read().length)return;
   try{

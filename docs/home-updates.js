@@ -19,14 +19,7 @@
   badge.textContent=count>99?"99+":String(count);
   nav.setAttribute("aria-label","Saved · "+label);
  }
- async function refresh(){
-  const turn=++generation;
-  try{
-   const ids=NextNearbyFavorites.read();
-   const seen=JSON.parse(localStorage.getItem("nextnearby-reviewed-v1")||"{}");
-   const alerts=JSON.parse(localStorage.getItem("nextnearby-searches-v1")||"[]");
-   const tracking=localStorage.getItem("nextnearby-snapshot-v1")&&NextNearbyTowns.read().length;
-   if(!ids.some(id=>seen[id])&&!alerts.length&&!tracking){display(0);return;}
+ function recordsForHome(){
    if(!cache||Date.now()>=expires){
     expires=Date.now()+300000;
     cache=fetch("search/projects.json",{cache:"no-cache"}).then(async response=>{
@@ -36,7 +29,17 @@
      return new Map(rows.map(r=>[r.id,r]));
     });
    }
-   const records=await cache;
+   return cache;
+ }
+ async function refresh(){
+  const turn=++generation;
+  try{
+   const ids=NextNearbyFavorites.read();
+   const seen=JSON.parse(localStorage.getItem("nextnearby-reviewed-v1")||"{}");
+   const alerts=JSON.parse(localStorage.getItem("nextnearby-searches-v1")||"[]");
+   const tracking=localStorage.getItem("nextnearby-snapshot-v1")&&NextNearbyTowns.read().length;
+   if(!ids.some(id=>seen[id])&&!alerts.length&&!tracking){display(0);return;}
+   const records=await recordsForHome();
    if(turn!==generation)return;
    const saved=NextNearbyUpdates.saved(records,ids,seen);
    display(NextNearbyUpdates.collect(records,saved).length);
@@ -49,8 +52,40 @@
  });
  window.addEventListener("pageshow",e=>{if(e.persisted)refresh();});
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh();});
- document.addEventListener("click",event=>{
-  if(event.target.closest(".follow-town,.followed-card button"))refresh();
+ const pending=new Map();
+ let latest=0;
+ window.addEventListener("nextnearby-town",async event=>{
+  const {town,active}=event.detail;
+  const ticket=++latest;
+  pending.delete(town.slug);
+  if(!active){refresh();return;}
+  pending.set(town.slug,ticket);
+  const feedback=document.getElementById("follow-feedback");
+  function tell(message){
+   if(feedback&&ticket===latest)feedback.textContent=town.name+" · "+message;
+  }
+  tell("Following. Setting up project updates…");
+  try{
+   const records=await recordsForHome();
+   if(pending.get(town.slug)!==ticket||!NextNearbyTowns.read().some(t=>t.slug===town.slug))return;
+   const key="nextnearby-snapshot-v1";
+   const data=JSON.parse(localStorage.getItem(key)||'{"towns":[],"stages":{}}');
+   if(!Array.isArray(data.towns)||!data.stages||typeof data.stages!=="object"||Array.isArray(data.stages))throw Error();
+   if(!data.towns.includes(town.slug)){
+    for(const row of records.values()){
+     if(row.slug===town.slug)data.stages[row.id]=row.stage==="propsoed"?"proposed":row.stage;
+    }
+    data.towns.push(town.slug);
+    localStorage.setItem(key,JSON.stringify(data));
+   }
+   tell("Following. Check My updates for new projects and stage changes.");
+   refresh();
+  }catch{
+   cache=null;
+   tell("Following saved. Start tracking from Search → My town updates when storage and data are available.");
+  }finally{
+   if(pending.get(town.slug)===ticket)pending.delete(town.slug);
+  }
  });
  refresh();
 })();

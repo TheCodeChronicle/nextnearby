@@ -34,6 +34,31 @@ with sync_playwright() as p:
   a.goto(f'http://127.0.0.1:{srv.server_port}/')
   assert a.locator("#home-updates").is_hidden()
   assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('projects.json'))")
+  def follow(slug):
+   a.locator("#town-search").fill(slug)
+   assert a.locator(".follow-town:visible").count()==1
+   a.locator(f'.follow-wrapper:has(a[href="{slug}/"]) button').click()
+  follow("cary")
+  a.wait_for_function("localStorage.getItem('nextnearby-snapshot-v1')!==null")
+  assert a.locator("#home-updates").is_hidden()
+  a.evaluate("""()=>{const key='nextnearby-snapshot-v1',s=JSON.parse(localStorage[key]);s.stages[Object.keys(s.stages)[0]]='Earlier';localStorage[key]=JSON.stringify(s)}""")
+  follow("apex")
+  a.wait_for_selector("#home-updates")
+  assert a.locator(".update-badge").inner_text()=="1"
+  follow("apex")
+  assert a.locator(".update-badge").inner_text()=="1"
+  follow("cary")
+  a.wait_for_selector("#home-updates",state="hidden")
+  assert a.evaluate("localStorage.getItem('nextnearby-snapshot-v1')===null")
+  if width==390:
+   a.reload()
+   a.route("**/search/projects.json",lambda route:route.fulfill(status=503,body="unavailable"))
+   follow("cary")
+   a.wait_for_selector('#follow-feedback:text("Following saved")')
+   assert a.evaluate("NextNearbyTowns.read().length")==1
+   assert a.evaluate("localStorage.getItem('nextnearby-snapshot-v1')===null")
+   a.unroute("**/search/projects.json")
+   follow("cary")
   a.goto(f'http://127.0.0.1:{srv.server_port}/search/')
   a.wait_for_selector('article',timeout=4000)
   assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('milestones.json'))")

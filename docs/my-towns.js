@@ -12,7 +12,28 @@ window.NextNearbyTowns=(()=>{
  const buttons=[];
  function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
  function render(){const towns=NextNearbyTowns.read();for(const [target,base] of [[home,""],[list,"../"]]){if(!target)continue;target.replaceChildren();if(!towns.length){add(target,"p","No followed communities yet.");continue}for(const t of towns){const row=add(target,"div","");row.className="followed-card";const link=add(row,"a",t.name);link.href=base+t.slug+"/";const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));}}for(const [b,t] of buttons){const active=towns.some(x=>x.slug===t.slug);b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",String(active))}}
- function change(t){try{const active=NextNearbyTowns.toggle(t);if(feedback)feedback.textContent=active?t.name+" added to My Towns.":t.name+" removed from My Towns.";render()}catch(e){if(feedback)feedback.textContent="Unable to update followed towns. Check browser storage.";else window.alert("Unable to update followed towns.")}}
+ function change(t){
+  try{
+   const active=NextNearbyTowns.toggle(t);
+   if(feedback)feedback.textContent=t.name+(active?" added to My Towns.":" removed from My Towns.");
+   render();
+   if(!active){
+    const key="nextnearby-snapshot-v1";
+    const snapshot=JSON.parse(localStorage.getItem(key)||"null");
+    if(snapshot?.towns?.includes(t.slug)){
+     snapshot.towns=snapshot.towns.filter(slug=>slug!==t.slug);
+     if(snapshot.towns.length)localStorage.setItem(key,JSON.stringify(snapshot));
+     else localStorage.removeItem(key);
+    }
+   }
+   window.dispatchEvent(new CustomEvent("nextnearby-town",{detail:{town:t,active}}));
+  }catch{
+   const message="Unable to update town tracking. Check browser storage.";
+   if(feedback)feedback.textContent=message;else window.alert(message);
+  }
+ }
+ window.addEventListener("storage",e=>{if(!e.key||e.key==="nextnearby-followed-towns-v1")render();});
+ window.addEventListener("pageshow",e=>{if(e.persisted)render();});
  if(home){for(const card of document.querySelectorAll(".town[data-town]")){const href=card.getAttribute("href")||"",slug=href.replace(/\/$/,"");if(!/^[a-z0-9-]{1,100}$/.test(slug)||slug.endsWith("-county")||/ county$/i.test(card.dataset.town))continue;const t={slug,name:card.dataset.town},button=document.createElement("button");button.type="button";button.className="follow-town";const wrap=document.createElement("div");wrap.className="follow-wrapper";card.before(wrap);wrap.append(card,button);buttons.push([button,t]);button.addEventListener("click",()=>change(t));}}
  render();
 })();
