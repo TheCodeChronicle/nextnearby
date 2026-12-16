@@ -23,7 +23,7 @@ jobs:
         if: github.event_name == 'push'
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro
+      - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks
         if: github.event_name == 'push'
       - run: python3 rebuild_cached.py
         if: github.event_name == 'push'
