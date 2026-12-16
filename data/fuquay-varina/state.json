@@ -1689,5 +1689,6 @@
       "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
     }
   ],
-  "project_coverage": "available"
+  "permit_coverage": "empty_source",
+  "project_coverage": "source_error"
 }
