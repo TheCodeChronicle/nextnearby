@@ -643,7 +643,7 @@ def render_page(state, today):
 def render_index(towns, today):
     """Landing page: one card per town with a few headline numbers."""
     def card(t):
-        return (f'<a class="town" href="{esc(t["slug"])}/"><h3>{esc(t["name"])}</h3>'
+        return (f'<a class="town" data-town="{esc(t["name"])}" data-county="{esc(t.get("county", "Wake"))}" href="{esc(t["slug"])}/"><h3>{esc(t["name"])}</h3>'
                 f'<p>{t["business"]} business projects &middot; {t["building"]} being built now</p>'
                 f'<p class="sub">{t.get("commercial_leads", 0)} potential commercial agenda leads</p>'
                 + ('<p class="sub">Development coverage incomplete</p>' if t.get("project_coverage") != "available" else '') +
@@ -652,8 +652,8 @@ def render_index(towns, today):
     counties = {}
     for t in sorted(towns, key=lambda t: t["name"]):
         counties.setdefault(t.get("county", "Wake"), []).append(t)
-    cards = "".join(f'<h2 class="county">{esc(c)} County <span>{len(ts)} towns</span></h2>'
-                    f'<div class="towns">{"".join(card(t) for t in ts)}</div>'
+    cards = "".join(f'<section class="region-county"><h2 class="county">{esc(c)} County <span>{len(ts)} towns</span></h2>'
+                    f'<div class="towns">{"".join(card(t) for t in ts)}</div></section>'
                     for c, ts in sorted(counties.items()))
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -669,13 +669,41 @@ def render_index(towns, today):
 .town{{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}}
 .town:hover{{border-color:var(--brand)}} .town h3{{font:700 1.5rem/1.2 Fraunces,Georgia,serif;margin:0 0 8px}}
 .town p{{margin:0 0 4px}} .go{{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600}}
+.nn-hero{{background:#0c192b;color:#fff;border-radius:24px;padding:clamp(20px,5vw,48px);margin-top:16px}}
+.nn-hero .lede,.nn-hero .checked,.nn-hero .kicker{{color:#d6e5ef}}
+.nn-hero h1{{font-family:Inter,sans-serif;letter-spacing:-.06em}}
+.nn-locate{{margin-top:22px;display:grid;gap:10px;max-width:600px}}
+.nn-locate label{{font-weight:700;color:#fff}}
+.nn-locate input{{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #a8c7cc;border-radius:12px;padding:12px 16px;font:inherit;background:#fff;color:#0c192b}}
+.nn-locate input:focus-visible{{outline:3px solid #40d9b0;outline-offset:3px}}
+.nn-quick{{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}}
+.nn-quick a{{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;background:#21384c;color:#fff;text-decoration:none;font-weight:600}}
+.nn-quick a:focus-visible{{outline:3px solid #40d9b0}}
+.region-county[hidden],.town[hidden]{{display:none}}
 </style></head><body><div class="wrap">
-<header><p class="kicker">North Carolina Triangle &middot; Launch edition</p>
-<h1 style="color:#0c192b">Next<span style="color:#087d65">Nearby</span>.</h1>
+<header class="nn-hero"><p class="kicker">North Carolina Triangle &middot; Launch edition</p>
+<h1 style="color:#fff">Next<span style="color:#40d9b0">Nearby</span>.</h1>
 <p class="lede" style="font-weight:700">Discover what&rsquo;s next, nearby.</p>
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
+<div class="nn-locate"><label for="town-search">Find your town or county</label><input id="town-search" type="search" placeholder="Search towns and counties" autocomplete="off"><span id="town-results" role="status" aria-live="polite"></span></div>
+<nav class="nn-quick" aria-label="Quick discovery"><a href="announcement-leads/">Recent announcements</a><a href="research-leads/">Development research</a><a href="source-health/">Source coverage</a></nav>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
+<script>
+(function(){{
+ const input=document.getElementById('town-search');
+ const cards=Array.from(document.querySelectorAll('.town[data-town]'));
+ const sections=Array.from(document.querySelectorAll('.region-county'));
+ function filter(){{
+   const query=input.value.trim().toLowerCase();
+   let count=0;
+   cards.forEach(card=>{{const match=(card.dataset.town+' '+card.dataset.county).toLowerCase().includes(query);card.hidden=!match;if(match)count++;}});
+   sections.forEach(section=>{{section.hidden=!section.querySelector('.town:not([hidden])');}});
+   document.getElementById('town-results').textContent=query?(count+' matching locations'):(cards.length+' locations in the Triangle edition');
+ }}
+ input.addEventListener('input',filter);filter();
+}})();
+</script>
 <section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/harnett-projects/">Harnett County planning projects</a><a class="town" href="county-leads/orange/">Orange County development leads</a><a class="town" href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a class="town" href="county-leads/johnston/">Johnston County commercial permits</a></div></section>
 <footer><p><a href="announcement-leads/">Recent announcement leads</a> · <a href="research-leads/">Development research snapshots</a> · <a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
 </div></body></html>"""
