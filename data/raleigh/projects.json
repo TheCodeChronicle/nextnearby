@@ -2162,7 +2162,7 @@
   "pl:asr-0049-2025": {
     "baseline": true,
     "dates": {
-      "approved": "2026-05-22",
+      "approved": null,
       "completed": null,
       "construction_start": null,
       "proposed": "2025-07-23"
@@ -2184,9 +2184,9 @@
     "name": "Dslc - Calyx Senior Living At Southall",
     "non_res_sq_ft": null,
     "number": "ASR-0049-2025",
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
+    "previous_status": "Approved",
+    "status": "Proposed",
+    "status_changed": "2026-12-16",
     "type": "Homes"
   },
   "pl:asr-0049-2026": {
@@ -3891,7 +3891,7 @@
     "lots": null,
     "master_plan": null,
     "mf_units": null,
-    "name": "Dslc - Raleigh Sports & Entertainment District – Office Tower",
+    "name": "Dslc - Raleigh Sports & Entertainment District \u2013 Office Tower",
     "non_res_sq_ft": null,
     "number": "ASR-0082-2026",
     "previous_status": null,
@@ -5609,36 +5609,6 @@
     "status_changed": null,
     "type": "Homes"
   },
-  "pl:sub-0021-2026": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2026-04-20"
-    },
-    "description": "Plan to divide land into lots. Developer: Trustee of Gupta Solo 401k Trust. Near 4917 Harbour Towne Dr.",
-    "first_seen": "2026-12-03",
-    "group": "homes",
-    "hearing_date": null,
-    "id": 54282,
-    "key": "pl:sub-0021-2026",
-    "kind": "Homes",
-    "lat": 35.80567178257774,
-    "link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=SUB-0021-2026",
-    "link_label": "City plan record",
-    "lon": -78.5525968631935,
-    "lots": 2,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "Dslc - 4917 Harbour Towne Subdivision",
-    "non_res_sq_ft": null,
-    "number": "SUB-0021-2026",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
-    "type": "Homes"
-  },
   "pl:sub-0022-2025": {
     "baseline": true,
     "dates": {
@@ -6872,7 +6842,7 @@
   "pl:sub-0049-2025": {
     "baseline": true,
     "dates": {
-      "approved": "2026-05-20",
+      "approved": null,
       "completed": null,
       "construction_start": null,
       "proposed": "2025-07-23"
@@ -6894,9 +6864,9 @@
     "name": "Dslc - Calyx Senior Living At Southall",
     "non_res_sq_ft": null,
     "number": "SUB-0049-2025",
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
+    "previous_status": "Approved",
+    "status": "Proposed",
+    "status_changed": "2026-12-16",
     "type": "Homes"
   },
   "pl:sub-0049-2026": {
@@ -9208,77 +9178,5 @@
     "status": "Approved",
     "status_changed": null,
     "type": "Rezoning"
-  },
-  "granite grill": {
-    "name": "Granite Grill",
-    "status": "Status unknown",
-    "description": "GlenLake; scheduled Dec 16 2026.",
-    "link": "https://www.wral.com/lifestyles/food/foodie-news-european-bistro-north-hills-raleigh-december-2026/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "north hills european bistro": {
-    "name": "North Hills European bistro",
-    "status": "Status unknown",
-    "description": "Unnamed restaurant in former Las Ramblas; late summer or fall 2027 target.",
-    "link": "https://www.visitnorthhills.com/news/category/Coming%2BSoon",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "south block": {
-    "name": "South Block",
-    "status": "Status unknown",
-    "description": "North Hills; early 2027 target.",
-    "link": "https://www.newsobserver.com/living/food-drink/article316441605.html",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "yardi systems – tower 5": {
-    "name": "Yardi Systems – Tower 5",
-    "status": "Status unknown",
-    "description": "Office lease announced Dec 8 2026; move-in unconfirmed.",
-    "link": "https://www.golocalraleigh.com/posts/business-watch-yardi-signs-for-two-floors-at-north-hills-miniso-plans-a-durham-store-and-hightide-buys-a-downtown-warehouse",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
   }
 }

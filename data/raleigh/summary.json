@@ -1,10 +1,10 @@
 {
   "slug": "raleigh",
   "name": "Raleigh",
-  "business": 32,
+  "business": 28,
   "building": 0,
   "meetings": 0,
   "agenda_items": 796,
   "commercial_leads": 7,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }
