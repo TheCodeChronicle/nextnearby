@@ -115,12 +115,78 @@ def parse_feed(raw,source,now):
         if u.scheme!="https" or not u.hostname: continue
         out.append({"source":source,"headline":title,"url":link,"published":dt.date().isoformat(),"status":"unreviewed"})
     return out
+
+COMMERCE_INDEX="https://www.commerce.nc.gov/news/press-releases"
+COMMERCE_SIGNAL=re.compile(r"\b(?:expansion|expands|new facility|new plant|manufacturing plant|new jobs|create \d+ jobs|invest|selects)\b",re.I)
+COMMERCE_DATE=re.compile(r"\b(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday),\s+[A-Za-z]+\s+\d{1,2},\s+20\d{2}\b")
+class CommerceIndex(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.heading=False
+        self.current=None
+        self.rows=[]
+    def handle_starttag(self,tag,attrs):
+        if tag=="h2":
+            self.finish()
+            self.heading=True
+            self.current={"title":[],"body":[],"url":None}
+        elif tag=="a" and self.heading and self.current:
+            href=dict(attrs).get("href","")
+            url=urllib.parse.urljoin(COMMERCE_INDEX,href)
+            u=urllib.parse.urlsplit(url)
+            if u.scheme=="https" and u.hostname=="www.commerce.nc.gov" and re.match(r"/news/press-releases/\d{4}/",u.path):
+                self.current["url"]=url
+    def handle_endtag(self,tag):
+        if tag=="h2": self.heading=False
+    def handle_data(self,data):
+        if self.current:
+            self.current["title" if self.heading else "body"].append(data)
+    def finish(self):
+        if self.current and self.current["url"]: self.rows.append(self.current)
+        self.current=None
+
+def parse_commerce_index(raw,now):
+    p=CommerceIndex()
+    p.feed(raw.decode("utf-8","replace"))
+    p.finish()
+    if not p.rows: raise RuntimeError("Commerce index structure not recognized")
+    rows=[]
+    for record in p.rows:
+        title=" ".join(" ".join(record["title"]).split())
+        body=" ".join(" ".join(record["body"]).split())
+        match=COMMERCE_DATE.search(body)
+        if not match: continue
+        dt=datetime.strptime(match.group(),"%A, %B %d, %Y").date()
+        if not (now.date()-timedelta(days=90)<=dt<=now.date()): continue
+        if not LOCAL.search(title) or not COMMERCE_SIGNAL.search(title) or EXCLUDED.search(title+" "+body): continue
+        rows.append({"source":"NC Commerce","headline":title,"url":record["url"],"published":dt.isoformat(),"status":"unreviewed"})
+    return rows
+
+def fetch_commerce(now):
+    rows={}
+    for page in range(5):
+        url=COMMERCE_INDEX+("?page="+str(page) if page else "")
+        if not permitted(url): raise PermissionError("Commerce robots policy")
+        for row in parse_commerce_index(fetch(url),now): rows[row["url"]]=row
+    return list(rows.values())
+
+
 def main():
     now=datetime.now(timezone.utc)
     path=ROOT/"data"/"announcement-leads.json"
     previous=json.loads(path.read_text()) if path.exists() else {}
     items={r["url"]:r for r in previous.get("items",[]) if r.get("published","") >= (now-timedelta(days=90)).date().isoformat()}
     health={"NC Commerce":{"status":"not_connected","count":0,"note":"Official press release index verified; structured extraction pending.","manual_url":"https://www.commerce.nc.gov/news/press-releases"}}
+    try:
+        rows=fetch_commerce(now)
+        items.update({r["url"]:r for r in rows})
+        health["NC Commerce"]={"status":"available" if rows else "empty_source","count":len(rows),"manual_url":COMMERCE_INDEX}
+    except PermissionError:
+        health["NC Commerce"]["note"]="Automated access disallowed by robots policy."
+    except Exception as e:
+        health["NC Commerce"]["status"]="source_error"
+        health["NC Commerce"]["note"]="Press release index extraction requires review."
+        print("NC Commerce",type(e).__name__,str(e)[:150])
     for name,url in SOURCES.items():
         try:
             if not permitted(url):
