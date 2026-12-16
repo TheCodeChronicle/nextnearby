@@ -5308,5 +5308,41 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Rezoning"
+  },
+  "the pagemore hotel": {
+    "name": "The Pagemore Hotel",
+    "status": "under construction",
+    "description": "186-room hotel at Fenton; developer targets fall 2027.",
+    "link": "https://www.mainsailhotels.com/mainsail-lodging-development-unveils-the-pagemore-hotel-at-fenton/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "esteamed coffee – high house road": {
+    "name": "Esteamed Coffee – High House Road",
+    "status": "Status unknown",
+    "description": "185 High House Road; second location anticipated late 2026, opening unverified.",
+    "link": "https://cary-nc-newsletter.beehiiv.com/p/welcome-to-cary-af6f",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
