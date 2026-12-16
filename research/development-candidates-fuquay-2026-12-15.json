@@ -131,7 +131,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "Mezeh Mediterranean Grill — Gold Leaf Crossing",
@@ -140,7 +141,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "Firebirds Wood Fired Grill — Gold Leaf Crossing",
@@ -149,7 +151,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "Super Chix — Gold Leaf Crossing",
@@ -158,7 +161,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "Paris Baguette — Gold Leaf Crossing",
@@ -167,7 +171,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "Nothing Bundt Cakes — Gold Leaf Crossing",
@@ -176,7 +181,8 @@
       "reported_stage": "Town-confirmed tenant as of September 2026; anticipated summer 2027 opening, not independently confirmed",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
-      "deduplication": "No name match in current Fuquay projects.json; review before public promotion"
+      "deduplication": "No name match in current Fuquay projects.json; review before public promotion",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "First Horizon Bank — Gold Leaf Crossing",
@@ -186,7 +192,8 @@
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026",
       "existing_project_key": "first horizon bank",
-      "deduplication": "Evidence for existing project only; do not create a separate public listing"
+      "deduplication": "Evidence for existing project only; do not create a separate public listing",
+      "location_verification": "Town economic development page lists tenants in a section referencing Bengal Town Centre and Target; exact shopping-center assignment and individual suites require independent confirmation before publication."
     },
     {
       "name": "The Spices Hut",
@@ -247,6 +254,65 @@
       "deduplication": "Existing project evidence; do not create duplicate listing",
       "opening_verified": false,
       "source_freshness": "Official town page reviewed December 15, 2026"
+    },
+    {
+      "name": "Spices Hut II",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/304/Whats-Coming-to-Fuquay-Varina",
+      "reported_stage": "Existing municipal-map snapshot reports site plan in review at 1279 N Judd Parkway NE; 14,600 sq ft commercial building. Current individual project page not located.",
+      "opening_verified": false,
+      "source_freshness": "Repository municipal-map snapshot inspected December 15, 2026; individual page not verified",
+      "existing_project_key": "spices hut ii",
+      "deduplication": "Evidence for existing project; no new public listing"
+    },
+    {
+      "name": "Guthrie's Chicken",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1881/Guthries",
+      "reported_stage": "Town detail page reports site plan review at 1960 Cinema Drive; repository map snapshot reports approved. Retain existing status pending dated reconciliation.",
+      "opening_verified": false,
+      "source_freshness": "Town detail page retrieved December 15, 2026",
+      "existing_project_key": "guthrie's chicken",
+      "deduplication": "Evidence for existing project; no new public listing"
+    },
+    {
+      "name": "Panda Express",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1852/Panda-Express",
+      "reported_stage": "Town detail page reports site plan review at 1950 Cinema Drive; repository map snapshot reports approved. Retain existing status pending dated reconciliation.",
+      "opening_verified": false,
+      "source_freshness": "Town detail page retrieved December 15, 2026",
+      "existing_project_key": "panda express",
+      "deduplication": "Evidence for existing project; no new public listing"
+    },
+    {
+      "name": "Banks Road Flex Building",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1655/Banks-Road-Flex-Building",
+      "reported_stage": "Under construction at 9951 Fayetteville Road; approximately 24,000 sq ft in two commercial buildings.",
+      "opening_verified": false,
+      "source_freshness": "Town detail page retrieved December 15, 2026",
+      "existing_project_key": "banks road flex building",
+      "deduplication": "Evidence for existing project; no new public listing"
+    },
+    {
+      "name": "Grocery at Academy",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1821/21933/Grocery-at-Academy",
+      "reported_stage": "Under construction at Academy Village Lot 5; 51,814 sq ft grocery store. Cross-reference Lowes Foods candidate rather than count as a second grocery tenant.",
+      "opening_verified": false,
+      "source_freshness": "Town detail page retrieved December 15, 2026",
+      "existing_project_key": "grocery at academy",
+      "deduplication": "Evidence for existing project; no new public listing"
+    },
+    {
+      "name": "8205 Fayetteville Road Commercial",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1104/8205-Fayetteville-Rd-Commercial",
+      "reported_stage": "Town reports construction of two restaurant spaces (1,800 and 1,200 sq ft); tenant names unverified.",
+      "opening_verified": false,
+      "source_freshness": "Town detail page retrieved December 15, 2026",
+      "deduplication": "Check address aliases before public promotion"
     }
   ]
 }
