@@ -2203,7 +2203,295 @@
       ],
       "notes": "Candidate; verify access and reuse terms. Example announcement URLs are not recurring feeds. Property and registration records are corroboration only; do not collect personal details or infer openings.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Garner permit portal",
+      "url": "https://www.garnernc.gov/about-us/development-services/permit-inspection-portal",
+      "kind": "permit_portal",
+      "scope": [
+        "garner"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Garner planning permits",
+      "url": "https://www.garnernc.gov/departments/planning/permits",
+      "kind": "official_directory",
+      "scope": [
+        "garner"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Knightdale building permits",
+      "url": "https://www.knightdalenc.gov/development-services/permits-and-inspections/building-permits",
+      "kind": "routing",
+      "scope": [
+        "knightdale"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Zebulon permit routing",
+      "url": "https://www.townofzebulon.org/o/planning/page/applyforapermit/",
+      "kind": "routing",
+      "scope": [
+        "zebulon"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Fuquay public permit search",
+      "url": "https://esuite.fuquay-varina.org/eSuite.Permits/AdvancedSearchPage/AdvancedSearch.aspx",
+      "kind": "permit_portal",
+      "scope": [
+        "fuquay-varina"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Fuquay transparency portal",
+      "url": "https://www.fuquay-varina.org/1061/Transparency-Portal",
+      "kind": "official_directory",
+      "scope": [
+        "fuquay-varina"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest public permits",
+      "url": "https://eutil.wakeforestnc.gov/eSuite.permits/",
+      "kind": "permit_portal",
+      "scope": [
+        "wake-forest"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake Forest commercial inspections",
+      "url": "https://www.wakeforestnc.gov/inspections/commercial-permits-inspections",
+      "kind": "official_directory",
+      "scope": [
+        "wake-forest"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Clayton permit application portal",
+      "url": "https://permit.claytonnc.gov/s/",
+      "kind": "permit_portal",
+      "scope": [
+        "clayton"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Clayton permit hub",
+      "url": "https://www.claytonnc.gov/1130/Permit-Clayton-Hub",
+      "kind": "routing",
+      "scope": [
+        "clayton"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett interactive permit map",
+      "url": "https://gis.harnett.org/portal/apps/experiencebuilder/experience/?id=b728dcdc362446828e5abda5c1983f17",
+      "kind": "gis",
+      "scope": [
+        "coats"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Dunn inspections",
+      "url": "https://www.cityofdunn.org/inspections/",
+      "kind": "official_directory",
+      "scope": [
+        "dunn"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Lillington planning and inspections",
+      "url": "https://www.lillingtonnc.org/planning/",
+      "kind": "official_directory",
+      "scope": [
+        "lillington"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Carolina Chamber event calendar",
+      "url": "https://business.carolinachamber.org/calendar",
+      "kind": "chamber",
+      "scope": [
+        "carrboro",
+        "chapel-hill",
+        "hillsborough"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Cary ribbon cuttings",
+      "url": "https://www.carychamber.com/ribbon-cuttings.html",
+      "kind": "chamber",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Bizspire event index",
+      "url": "https://bizspire.com/events",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Marden Yard Wake coverage",
+      "url": "https://mardenyard.com/coverage/wake-county/",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "PermitCore Wake filings",
+      "url": "https://permitcore.io/wake_county_nc/permits",
+      "kind": "secondary_index",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Clayton Buzz news",
+      "url": "https://claytonbuzz.com/news",
+      "kind": "news",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "TarSignal commercial upfits",
+      "url": "https://www.tarsignal.com/permits/trade/commercial-upfits/johnston-county",
+      "kind": "secondary_index",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Sanford public project engagement",
+      "url": "https://engage.zencity.io/sanford-nc/en-US/projects/pilgrim-s-sanford-agricultural-marketplace",
+      "kind": "official_project",
+      "scope": [
+        "sanford"
+      ],
+      "notes": "Located in public web research; verify automated access and reuse terms. Routing and single-project pages are not recurring feeds.",
+      "status": "identified_not_integrated"
     }
   ],
-  "last_audit": "2026-12-15"
+  "last_audit": "2026-12-15",
+  "permit_routing_notes": {
+    "wake": "County building permit coverage includes Knightdale, Wendell, Rolesville and Zebulon; separate municipal issuers must be checked.",
+    "johnston": "Clayton and Four Oaks issue own permits; county handles many other towns after municipal zoning approval.",
+    "harnett": "Angier, Dunn and Lillington issue municipal building permits; county interactive map includes Coats and unincorporated Harnett.",
+    "evidence": [
+      "https://www.knightdalenc.gov/development-services/permits-and-inspections/building-permits",
+      "https://www.johnstonnc.gov/insp/content.cfm?pageid=164",
+      "https://gis.harnett.org/portal/apps/experiencebuilder/experience/?id=b728dcdc362446828e5abda5c1983f17"
+    ]
+  }
 }
