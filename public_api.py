@@ -171,7 +171,7 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
 
 WAKE = "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0"
 WAKE_FIELDS = "OBJECTID,PERMIT_NUMBER,APPLICATION_DATE,ISSUE_DATE,FINALED_DATE,PERMIT_STATUS,DISTRICT,PERMIT_TYPE,WORK_CLASS,PROPOSED_USE"
-WAKE_DISTRICTS = {"knightdale":"Knightdale","wendell":"Wendell","rolesville":"Rolesville","zebulon":"Zebulon"}
+WAKE_DISTRICTS = {"fuquay-varina":"Fuquay Varina","knightdale":"Knightdale","wendell":"Wendell","rolesville":"Rolesville","zebulon":"Zebulon"}
 
 def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
     from datetime import timedelta
