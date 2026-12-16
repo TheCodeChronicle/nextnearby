@@ -20,6 +20,14 @@ SOURCES={
 AGENT="WakeWatchPublicRecords/1.0"
 SIGNAL=re.compile(r"\b(?:opening|opens|opened|coming soon|coming to|new location|new restaurant|new store|expansion|breaks ground|groundbreaking|new retail|new lease|grand opening|ribbon cutting|set to open|plans to open|will open|first location|second location|relocates|coming this|coming next)\b",re.I)
 LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Four Oaks|Apex|Coats|Dunn|Benson|Kenly|Selma|Broadway|Durham County|Chatham County|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
+# National feeds require regional evidence for ambiguous place names.
+REGIONAL=re.compile(r"\b(?:North Carolina|N\.?C\.?|Research Triangle|Raleigh-Durham|Fuquay[- ]Varina|Harnett County|Johnston County|Wake County)\b",re.I)
+def local_headline(title,source):
+    if not LOCAL.search(title): return False
+    if source=="QSR Magazine" and not REGIONAL.search(title):
+        return False
+    return True
+
 class Links(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -102,7 +110,7 @@ def parse_feed(raw,source,now):
             dt=dt.astimezone(timezone.utc)
         except Exception: continue
         if not now-timedelta(days=90)<=dt<=now+timedelta(days=1): continue
-        if not title or len(title)>250 or not SIGNAL.search(title) or not LOCAL.search(title) or EXCLUDED.search(title): continue
+        if not title or len(title)>250 or not SIGNAL.search(title) or not local_headline(title,source) or EXCLUDED.search(title): continue
         u=urllib.parse.urlsplit(link or "")
         if u.scheme!="https" or not u.hostname: continue
         out.append({"source":source,"headline":title,"url":link,"published":dt.date().isoformat(),"status":"unreviewed"})
