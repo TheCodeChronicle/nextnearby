@@ -249,6 +249,12 @@
       "url": "../county-leads/orange/"
     },
     {
+      "area": "NC Commerce",
+      "source": "Announcement RSS",
+      "status": "not_connected",
+      "url": "../announcement-leads/"
+    },
+    {
       "area": "Triangle Food Blog",
       "source": "Announcement RSS",
       "status": "source_error",
@@ -257,19 +263,13 @@
     {
       "area": "JoCo Report",
       "source": "Announcement RSS",
-      "status": "source_error",
+      "status": "not_connected",
       "url": "../announcement-leads/"
     },
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
       "status": "empty_source",
-      "url": "../announcement-leads/"
-    },
-    {
-      "area": "NC Commerce",
-      "source": "Announcement RSS",
-      "status": "source_error",
       "url": "../announcement-leads/"
     }
   ]
