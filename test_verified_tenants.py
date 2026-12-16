@@ -28,3 +28,11 @@ class TenantTests(unittest.TestCase):
     def test_knightdale_separate_evidence(self):
         rows=tenants("Knightdale",{"id":42},date(2026,12,16))
         self.assertEqual([r["status"] for r in rows],["open","announced"])
+    def test_gold_leaf_individual_tenants(self):
+        rows=tenants("Fuquay-Varina",{"id":159},date(2026,12,16))
+        self.assertEqual(len(rows),8)
+        self.assertEqual(sum(r["status"]=="open" for r in rows),1)
+    def test_academy_leases_not_open(self):
+        rows=tenants("Fuquay-Varina",{"id":315},date(2026,12,16))
+        self.assertEqual(len(rows),4)
+        self.assertTrue(all(r["status"]=="announced" for r in rows))

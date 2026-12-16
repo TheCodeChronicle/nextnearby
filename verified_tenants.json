@@ -47,6 +47,16 @@
         "source": "https://fujifilmbiotechnologies.fujifilm.com/about/news/opening-of-commercial-scale-cell-culture-manufacturing-site-in-north-carolina/",
         "verified": "2026-12-16"
       }
+    ],
+    "15-MAS-04-A04": [
+      {
+        "id": "alpaca-collins",
+        "name": "Alpaca Chicken",
+        "status": "open",
+        "location": "109 Collins Crossing Road",
+        "source": "https://www.alpacachicken.com/location/holly-springs/",
+        "verified": "2026-12-16"
+      }
     ]
   },
   "Wendell": {
@@ -70,6 +80,62 @@
         "location": "Gold Leaf Crossing, 1920 North Main Street development",
         "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
         "verified": "2026-12-16"
+      },
+      {
+        "id": "alpaca-chicken-gold-leaf",
+        "name": "Alpaca Chicken",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "mezeh-mediterranean-grill-gold-leaf",
+        "name": "Mezeh Mediterranean Grill",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "firebirds-wood-fired-grill-gold-leaf",
+        "name": "Firebirds Wood Fired Grill",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "super-chix-gold-leaf",
+        "name": "Super Chix",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "paris-baguette-gold-leaf",
+        "name": "Paris Baguette",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "nothing-bundt-cakes-gold-leaf",
+        "name": "Nothing Bundt Cakes",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "first-horizon-bank-gold-leaf",
+        "name": "First Horizon Bank",
+        "status": "announced",
+        "location": "Gold Leaf Crossing — exact suite not confirmed",
+        "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
       }
     ],
     "oid:278": [
@@ -79,6 +145,40 @@
         "status": "announced",
         "location": "Academy Village Lot 5",
         "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      }
+    ],
+    "oid:315": [
+      {
+        "id": "club-pilates-academy",
+        "name": "Club Pilates",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/01/21/new-tenants-signed-at-academy-village/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "potbelly-sandwich-shop-academy",
+        "name": "Potbelly Sandwich Shop",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/01/21/new-tenants-signed-at-academy-village/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "avalon-nails-academy",
+        "name": "Avalon Nails",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/01/21/new-tenants-signed-at-academy-village/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "wells-family-dentistry-academy",
+        "name": "Wells Family Dentistry",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/01/21/new-tenants-signed-at-academy-village/",
         "verified": "2026-12-16"
       }
     ]
