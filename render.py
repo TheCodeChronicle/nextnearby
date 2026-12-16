@@ -649,5 +649,5 @@ def render_index(towns, today):
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
 <section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/orange/">Orange County development leads</a></div></section>
-<footer><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
+<footer><p><a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
 </div></body></html>"""
