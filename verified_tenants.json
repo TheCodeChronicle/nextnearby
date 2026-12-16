@@ -252,5 +252,39 @@
         "verified": "2026-12-16"
       }
     ]
+  },
+  "Clayton": {
+    "2024-05-SP_CD": [
+      {
+        "id": "mavis-clayton",
+        "name": "Mavis Tires & Brakes",
+        "status": "open",
+        "location": "12821 US-70 Business Highway West",
+        "source": "https://www.mavis.com/locations/clayton-nc/",
+        "verified": "2026-12-16"
+      }
+    ]
+  },
+  "Garner": {
+    "SP-25-013": [
+      {
+        "id": "chick-fil-a-garner-existing",
+        "name": "Chick-fil-A — existing restaurant; replacement not confirmed",
+        "status": "open",
+        "location": "2720 Timber Drive",
+        "source": "https://www.chick-fil-a.com/locations/browse/nc",
+        "verified": "2026-12-16"
+      }
+    ],
+    "SP-26-007": [
+      {
+        "id": "duke-garner-phase-two",
+        "name": "Duke Health — phase-two facility",
+        "status": "coming_soon",
+        "location": "Garner campus — projected November 2027 opening",
+        "source": "https://careers.dukehealth.org/us/en/job/DUHDUHUS1170750EXTERNALENUS/Optometrist-with-Duke-Eye-Center-in-Garner-NC",
+        "verified": "2026-12-16"
+      }
+    ]
   }
 }

@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-16",
+  "notes": [
+    {
+      "town": "Clayton",
+      "application": "2026-78-SP_CD",
+      "name": "Costco",
+      "finding": "Proposed; no opening date confirmed",
+      "source": "https://www.newsobserver.com/news/business/article316412082.html"
+    },
+    {
+      "town": "Clayton",
+      "application": "2026-011-CDR",
+      "name": "Aldi",
+      "finding": "Construction reported in May 2026; opening not verified",
+      "source": "https://www.newsobserver.com/news/business/article315890398.html"
+    },
+    {
+      "town": "Garner",
+      "application": "SP-25-013",
+      "name": "Chick-fil-A",
+      "finding": "Existing restaurant listed by chain; replacement construction is a separate event",
+      "source": "https://www.chick-fil-a.com/locations/browse/nc"
+    },
+    {
+      "town": "Garner",
+      "application": "SP-26-007",
+      "name": "Duke Health",
+      "finding": "Projected phase-two opening November 2027 per recruitment listing; date subject to change",
+      "source": "https://careers.dukehealth.org/us/en/job/DUHDUHUS1170750EXTERNALENUS/Optometrist-with-Duke-Eye-Center-in-Garner-NC"
+    }
+  ]
+}

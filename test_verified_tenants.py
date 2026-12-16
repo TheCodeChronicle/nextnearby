@@ -41,3 +41,10 @@ class TenantTests(unittest.TestCase):
         self.assertEqual(len(rows),4)
         self.assertTrue(all(r["status"]=="open" for r in rows))
         self.assertEqual(len({r["location"] for r in rows}),4)
+    def test_mavis_exact_application(self):
+        rows=tenants("Clayton",{"number":"2024-05-SP_CD"},date(2026,12,16))
+        self.assertEqual(rows[0]["status"],"open")
+        self.assertIn("12821",rows[0]["location"])
+    def test_garner_phase_two_not_open(self):
+        rows=tenants("Garner",{"number":"SP-26-007"},date(2026,12,16))
+        self.assertEqual(rows[0]["status"],"coming_soon")
