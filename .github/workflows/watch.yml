@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['render.py', 'hollymap.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**', 'regions.json', 'publish_regions.py', 'validate_regions.py', 'publish_search.py', 'docs/search/search.js', 'publish_map.py', 'test_publish_map.py', 'test_directory_labels.py', 'docs/map/map.js', 'docs/premium.css', 'docs/premium.js', 'docs/premium-town.css', 'docs/premium-town.js', 'test_premium_home.py', 'docs/premium-explore.css', 'docs/premium-explore.js', 'test_premium_explore.py', 'business_categories.py', 'test_business_categories.py', 'publish_saved.py', 'docs/favorites.js', 'docs/saved/saved.js', 'test_saved.py', 'docs/my-towns.js', 'test_my_towns.py', 'publish_discovery.py', 'docs/updates/updates.js', 'test_publish_discovery.py']
+    paths: ['render.py', 'hollymap.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'publish_research.py', 'source_health.py', 'business_names.py', 'business_evidence.py', 'announcement_leads.py', 'probe_public_apis.py', 'probe_johnston.py', 'johnston_permits.py', 'test_public_api.py', 'towns/**', 'research/**', 'regions.json', 'publish_regions.py', 'validate_regions.py', 'publish_search.py', 'docs/search/search.js', 'publish_map.py', 'test_publish_map.py', 'test_directory_labels.py', 'docs/map/map.js', 'docs/premium.css', 'docs/premium.js', 'docs/premium-town.css', 'docs/premium-town.js', 'test_premium_home.py', 'docs/premium-explore.css', 'docs/premium-explore.js', 'test_premium_explore.py', 'business_categories.py', 'test_business_categories.py', 'publish_saved.py', 'docs/favorites.js', 'docs/saved/saved.js', 'test_saved.py', 'docs/my-towns.js', 'test_my_towns.py', 'publish_discovery.py', 'docs/updates/updates.js', 'test_publish_discovery.py', 'publish_history.py', 'test_publish_history.py']
 concurrency:
   group: wake-watch-data-main
   cancel-in-progress: false
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y poppler-utils
-      - run: python3 -m unittest test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery
+      - run: python3 -m unittest test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history
       - run: python3 probe_johnston.py
         continue-on-error: true
         if: github.event_name == 'push'
@@ -38,6 +38,7 @@ jobs:
       - run: python3 publish_map.py
       - run: python3 publish_saved.py
       - run: python3 publish_discovery.py
+      - run: python3 publish_history.py
       - name: Commit changes
         run: |
           git config user.name "wake-watch"
