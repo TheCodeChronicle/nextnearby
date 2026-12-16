@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 26,
+  "records": [
+    {
+      "name": "Morrisville Town Center",
+      "source": "https://www.morrisvillenc.gov/Our-Community/Projects-Plans-Ordinances/Capital-Improvement-Projects",
+      "reported_stage": "November update reports multifamily and parking deck foundation and wall construction",
+      "jurisdiction": "morrisville",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "morrisville town center",
+        "morrisville town center - phase 1 - block a"
+      ]
+    },
+    {
+      "name": "Town Center utilities",
+      "source": "https://www.morrisvillenc.gov/Our-Community/Closings-and-Delays",
+      "reported_stage": "December 7 town closure update identifies five-phase utility construction sequence",
+      "jurisdiction": "morrisville",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    }
+  ],
+  "monitoring_source": "https://opendata.townofmorrisville.org/explore/dataset/tom_permit_data/"
+}
