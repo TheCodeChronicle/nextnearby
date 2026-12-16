@@ -35,6 +35,11 @@ def inspect(path):
         if db.execute("PRAGMA integrity_check").fetchall()!=[("ok",)]:
             raise ValueError("SQLite integrity failure")
         tables={r[0]:r[1] for r in db.execute("SELECT name,type FROM sqlite_master WHERE name NOT LIKE 'sqlite_%'")}
+        if "identities" in tables or "identity_events" in tables:
+            if tables.pop("identities",None)!="table" or tables.pop("identity_events",None)!="table":
+                raise ValueError("Incomplete identity schema")
+            from identity_store import check_identities
+            check_identities(db)
         if tables!={"records":"table","audit":"table"}:
             raise ValueError("Unexpected database schema")
         records=db.execute("SELECT kind,id,version,payload FROM records").fetchall()

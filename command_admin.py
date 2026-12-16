@@ -13,6 +13,7 @@ from datetime import date
 from http.cookies import SimpleCookie
 from getpass import getpass
 from local_auth import Auth
+from identity_store import Directory
 from accounts import assign, effective, member
 
 
@@ -32,6 +33,9 @@ def account_panel(store,auth,token):
         <label>Offer code<input name="code" value="{html.escape(d['offer'])}"></label>{partner}
         <label>Access<select name="active"><option>active</option><option {'selected' if not d['active'] else ''}>suspended</option></select></label></div>
         <button>Save membership</button></form><details><summary>Account history</summary><pre>{history}</pre></details></article>""")
+    if isinstance(auth,Directory):
+        log=html.escape(json.dumps(auth.history(),indent=2))
+        parts.append(f"<details><summary>Identity history · last 100</summary><pre>{log}</pre></details>")
     return "".join(parts)
 
 
@@ -152,10 +156,10 @@ def handler(store,auth,port):
                 if not auth.permits(self.sid,kind+"_write"):return self.send_error(403)
                 expected=int(one("version"))
                 if kind=="pricing":
-                    version=store.save_pricing(pricing_forms.parse(fields,store.config),expected)
+                    version=store.save_pricing(pricing_forms.parse(fields,store.config),expected,actor=self.user["username"])
                 else:
                     raw=parse(kind,fields,expected)
-                    version=store.save(kind,raw,expected)
+                    version=store.save(kind,raw,expected,actor=self.user["username"])
                 self.send_page(message=f"Test record saved, version {version}.")
             except (ValueError,KeyError,TypeError,OverflowError):
                 self.send_page(400,"Record rejected. Check fields, dates, version and campaign conflicts.")
@@ -166,16 +170,31 @@ def main():
     p.add_argument("--database",required=True)
     p.add_argument("--port",type=int,default=8765)
     p.add_argument("--account",action="append",default=[],metavar="ROLE:USERNAME")
+    p.add_argument("--reset",metavar="USERNAME",help="Offline credential replacement")
+    p.add_argument("--link-existing",action="append",default=[],metavar="ROLE:USERNAME")
     args=p.parse_args()
     import os
     os.umask(0o077)
-    auth=Auth()
-    for pair in ["owner:owner"]+args.account:
-        role,name=pair.split(":",1)
-        auth.add(name,getpass(f"Synthetic password for {name} (12–128 characters): "),role)
     if not 1024<=args.port<=65535:
         raise SystemExit("Invalid port")
     store=Store(args.database)
+    auth=Directory(store)
+    def password(name):
+        first=getpass(f"Synthetic password for {name} (12–128 characters): ")
+        if first!=getpass("Repeat password: "):
+            raise SystemExit("Password mismatch")
+        return first
+    if args.reset:
+        if args.account or args.link_existing or args.reset not in auth.accounts:
+            raise SystemExit("Reset one existing identity at a time")
+        auth.reset(args.reset,password(args.reset))
+        return
+    if not auth.accounts:
+        auth.add("owner",password("owner"),"owner")
+    for link,pairs in ((False,args.account),(True,args.link_existing)):
+        for pair in pairs:
+            role,name=pair.split(":",1)
+            auth.add(name,password(name),role,link=link)
     server=HTTPServer(("127.0.0.1",args.port),handler(store,auth,args.port))
     print(f"Local test admin: http://127.0.0.1:{args.port}/",flush=True)
     try:server.serve_forever()

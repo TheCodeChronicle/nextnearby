@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['accounts.py','test_portal.py','test_sources.py','municipal_stage.py','opening_reviews.py','test_sandbox_payment.py','sandbox_payment.py','monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','promotions.py','test_promotions.py','commercial_store.py','test_commercial_store.py','command_admin.py','test_command_admin.py','command_forms.py','test_command_forms.py','pricing_forms.py','test_pricing_forms.py','commercial_backup.py','test_commercial_backup.py','local_auth.py','test_local_auth.py','owner_command.py','.github/workflows/monetization-test.yml']
+    paths: ['identity_store.py','test_identity_store.py','accounts.py','test_portal.py','test_sources.py','municipal_stage.py','opening_reviews.py','test_sandbox_payment.py','sandbox_payment.py','monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','promotions.py','test_promotions.py','commercial_store.py','test_commercial_store.py','command_admin.py','test_command_admin.py','command_forms.py','test_command_forms.py','pricing_forms.py','test_pricing_forms.py','commercial_backup.py','test_commercial_backup.py','local_auth.py','test_local_auth.py','owner_command.py','.github/workflows/monetization-test.yml']
 permissions:
   contents: read
 jobs:
@@ -13,5 +13,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_monetization test_sponsorships test_promotions test_commercial_store test_command_admin test_command_forms test_pricing_forms test_commercial_backup test_local_auth test_portal test_sources test_sandbox_payment
+      - run: python3 -m unittest -v test_monetization test_sponsorships test_promotions test_commercial_store test_command_admin test_command_forms test_pricing_forms test_commercial_backup test_local_auth test_portal test_sources test_sandbox_payment test_identity_store
       - run: python3 -c "from monetization import load,preview; print([preview(load(),p) for p in ('explorer','plus','pro','business')])"

@@ -71,6 +71,6 @@ def assign(store, key, actor, version, plan, code, active, campaign, today):
                 if name!=key and json.loads(value)["campaign"]==campaign:
                     raise ValueError("Already assigned")
         db.execute("INSERT OR REPLACE INTO records VALUES ('member',?,?,?)",(key,version+1,payload))
-        db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json) VALUES (?,'member',?,?,?,?)",
-                   (datetime.now(timezone.utc).isoformat(),key,version+1,row[1] if row else None,payload))
+        db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json,actor) VALUES (?,'member',?,?,?,?,?)",
+                   (datetime.now(timezone.utc).isoformat(),key,version+1,row[1] if row else None,payload,actor))
         db.commit()

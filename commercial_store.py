@@ -27,13 +27,15 @@ class Store:
                     kind TEXT NOT NULL, id TEXT NOT NULL, version INTEGER NOT NULL,
                     before_json TEXT, after_json TEXT NOT NULL);
             """)
+            if "actor" not in {r[1] for r in db.execute("PRAGMA table_info(audit)")}:
+                db.execute("ALTER TABLE audit ADD COLUMN actor TEXT NOT NULL DEFAULT 'legacy'")
     def connect(self):
         return sqlite3.connect(self.path,timeout=10)
     def pricing(self):
         with closing(self.connect()) as db:
             row=db.execute("SELECT version,payload FROM records WHERE kind='pricing' AND id='membership'").fetchone()
             return (row[0],validate(json.loads(row[1]))) if row else (0,deepcopy(self.config))
-    def save_pricing(self,plans,expected_version):
+    def save_pricing(self,plans,expected_version,*,actor="local"):
         if type(expected_version) is not int or expected_version<0:
             raise ValueError("Expected version required")
         config=deepcopy(self.config)
@@ -67,11 +69,11 @@ class Store:
                 normalize_offer(raw,config)
             version+=1
             db.execute("INSERT INTO records VALUES (?,?,?,?) ON CONFLICT(kind,id) DO UPDATE SET version=excluded.version,payload=excluded.payload",("pricing","membership",version,payload))
-            db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json) VALUES (?,?,?,?,?,?)",
-                       (datetime.now(timezone.utc).isoformat(),"pricing","membership",version,before,payload))
+            db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json,actor) VALUES (?,?,?,?,?,?,?)",
+                       (datetime.now(timezone.utc).isoformat(),"pricing","membership",version,before,payload,actor))
             db.commit()
             return version
-    def save(self,kind,raw,expected_version):
+    def save(self,kind,raw,expected_version,*,actor="local"):
         if type(expected_version) is not int or expected_version<0:
             raise ValueError("Expected version required")
         if kind=="campaign":
@@ -100,8 +102,8 @@ class Store:
                 return version
             version+=1
             db.execute("INSERT INTO records VALUES (?,?,?,?) ON CONFLICT(kind,id) DO UPDATE SET version=excluded.version,payload=excluded.payload",(kind,key,version,payload))
-            db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json) VALUES (?,?,?,?,?,?)",
-                       (datetime.now(timezone.utc).isoformat(),kind,key,version,old[1] if old else None,payload))
+            db.execute("INSERT INTO audit(at,kind,id,version,before_json,after_json,actor) VALUES (?,?,?,?,?,?,?)",
+                       (datetime.now(timezone.utc).isoformat(),kind,key,version,old[1] if old else None,payload,actor))
             db.commit()
             return version
     def list(self,kind):
@@ -111,4 +113,4 @@ class Store:
             return [{"id":r[0],"version":r[1],"record":json.loads(r[2])} for r in db.execute("SELECT id,version,payload FROM records WHERE kind=? ORDER BY id",(kind,))]
     def history(self,kind,key):
         with closing(self.connect()) as db:
-            return [{"at":r[0],"version":r[1],"before":json.loads(r[2]) if r[2] else None,"after":json.loads(r[3])} for r in db.execute("SELECT at,version,before_json,after_json FROM audit WHERE kind=? AND id=? ORDER BY seq",(kind,key))]
+            return [{"actor":r[4],"at":r[0],"version":r[1],"before":json.loads(r[2]) if r[2] else None,"after":json.loads(r[3])} for r in db.execute("SELECT at,version,before_json,after_json,actor FROM audit WHERE kind=? AND id=? ORDER BY seq",(kind,key))]
