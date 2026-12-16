@@ -2068,5 +2068,23 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Mixed use"
+  },
+  "savers": {
+    "name": "Savers",
+    "status": "Status unknown",
+    "description": "7132 Knightdale Boulevard; town announced planned opening early 2027.",
+    "link": "https://content.govdelivery.com/accounts/NCKNIGHTDALE/bulletins/4151341",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
