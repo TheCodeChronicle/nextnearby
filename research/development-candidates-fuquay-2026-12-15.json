@@ -475,12 +475,13 @@
       "source": "https://corporate.target.com/about/locations/about-our-stores/south-atlantic-region",
       "reported_stage": "Official opening March 15, 2026; 3200 Gold Ring Road. Parent shopping center remains under construction.",
       "opening_verified": true,
-      "source_freshness": "Source reviewed December 15, 2026",
+      "source_freshness": "Official active store page checked December 15, 2026; opening date supported by earlier reporting",
       "potential_existing_keys": [
         "gold leaf crossing phase one"
       ],
       "deduplication": "Research evidence only; review aliases and status before public promotion",
-      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified."
+      "location_verification": "Town economic development page explicitly lists these tenants under Gold Leaf Crossing; exact suites remain unverified.",
+      "additional_source": "https://www.target.com/sl/fuquay-varina/2936"
     },
     {
       "name": "McWally's Entertainment Center",
@@ -776,11 +777,12 @@
       "category": "Restaurant",
       "jurisdiction": "Fuquay-Varina",
       "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
-      "reported_stage": "Opening announced June 17 2026 at 736 N Main Street; current status needs newer evidence.",
+      "reported_stage": "Former shared location at 736 N Main St reportedly closed; independent location anticipated in 2027, address and opening unverified.",
       "opening_verified": false,
-      "source_freshness": "Source retrieved December 15, 2026; event dates separately noted",
+      "source_freshness": "More recent relocation report reviewed December 15, 2026",
       "potential_existing_keys": [],
-      "deduplication": "Research only; reconcile aliases, dates and status before publication"
+      "deduplication": "Research only; reconcile aliases, dates and status before publication",
+      "additional_source": "https://trianglefoodblog.com/hotels/sean%40pfssales.com/info%40purevegancafe.com/sean%40trianglefoodguy.com/?paged=3"
     },
     {
       "name": "Main + Vance Mixed Use",
@@ -807,6 +809,112 @@
         "ballantine dairy farms (formerly gallaway crossing)"
       ],
       "deduplication": "Research only; reconcile aliases, dates and status before publication"
+    },
+    {
+      "name": "Dr. Charles Ashley Mann & Associates",
+      "category": "Healthcare",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-03",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Thrivent Financial",
+      "category": "Financial services",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-05",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "B&B Supply",
+      "category": "Retail",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-10",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Haven Reformer Studio",
+      "category": "Fitness",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-13",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Pismarillo’s Empanadas & More",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-17",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Lane & Associates — Broad Street",
+      "category": "Healthcare",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-20",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "5 Points Animal Hospital",
+      "category": "Veterinary",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-11-18",
+      "event_date": "2026-11-23",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Global Payments",
+      "category": "Business services",
+      "jurisdiction": "Fuquay-Varina Chamber service area; exact municipality unverified",
+      "source": "https://members.fuquay-varina.com/events/calendar/2026-12-02",
+      "event_date": "2026-12-10",
+      "reported_stage": "Chamber calendar lists ribbon cutting; event occurrence, address and new-opening status not independently verified",
+      "opening_verified": false,
+      "source_freshness": "Calendar reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Verify location and event purpose before publication"
+    },
+    {
+      "name": "Duke’s Kitchen",
+      "category": "Restaurant",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-18/",
+      "reported_stage": "Reported open by June 17, 2026 at 132 S Fuquay Avenue; current operation not independently verified",
+      "opening_verified": false,
+      "source_freshness": "June 2026 report reviewed December 15, 2026",
+      "deduplication": "Check address and business-name aliases before publication"
     }
   ],
   "inventory_audit": {
