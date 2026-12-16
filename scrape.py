@@ -52,6 +52,7 @@ import raleighmap
 import iqm2
 import carymap
 import render
+import public_api
 from render import canon_board, render_index, render_page
 
 HERE = Path(__file__).parent
@@ -685,7 +686,8 @@ def run_town(slug, today):
         pj = town["projects"]["type"]
         if pj == "none":  # this town has no machine-readable development map
             raise StopIteration
-        current = {"fuquay_arcgis": lambda: devmap.fetch_projects(),
+        current = {"morrisville_api": lambda: public_api.fetch_projects(),
+                   "fuquay_arcgis": lambda: devmap.fetch_projects(),
                    "apex_arcgis": lambda: apexmap.fetch_projects(),
                    "garner_arcgis": lambda: garnermap.fetch_projects(),
                    "cary_open_data": lambda: carymap.fetch_projects(today),
@@ -700,7 +702,7 @@ def run_town(slug, today):
                    "carrboro_arcgis": lambda: carrboromap.fetch_projects(),
                    "durham_arcgis": lambda: durhammap.fetch_projects(today=today)}.get(pj, lambda: hollymap.fetch_projects(today))()
         state["project_coverage"] = "available" if current else "empty_source"
-        merged, changes = devmap.merge(prev, current, today)
+        merged, changes = (public_api.merge_preserving(prev, current, today) if pj == 'morrisville_api' else devmap.merge(prev, current, today))
         from collections import Counter
         print(f"development map: {len(current)} projects; groups={dict(Counter(p.get('group') for p in current))}; "
               f"statuses={dict(Counter(p['status'] for p in current))}")
