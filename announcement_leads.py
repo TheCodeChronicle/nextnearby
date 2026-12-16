@@ -120,7 +120,7 @@ def main():
     path=ROOT/"data"/"announcement-leads.json"
     previous=json.loads(path.read_text()) if path.exists() else {}
     items={r["url"]:r for r in previous.get("items",[]) if r.get("published","") >= (now-timedelta(days=90)).date().isoformat()}
-    health={"NC Commerce":{"status":"not_connected","count":0,"note":"RSS endpoint unavailable; official press releases page requires a separate adapter."}}
+    health={"NC Commerce":{"status":"not_connected","count":0,"note":"Official press release index verified; structured extraction pending.","manual_url":"https://www.commerce.nc.gov/news/press-releases"}}
     for name,url in SOURCES.items():
         try:
             if not permitted(url):
@@ -131,6 +131,9 @@ def main():
             health[name]={"status":"available" if rows else "empty_source","count":len(rows)}
         except Exception as e:
             health[name]={"status":"source_error","count":0}
+            if name=="Triangle Food Blog":
+                health[name]["manual_url"]="https://trianglefoodblog.com/"
+                health[name]["note"]="Weekly article index accessible for manual review; RSS extraction failed."
             print(name,type(e).__name__,str(e)[:150])
     result={"generated":now.isoformat(),"sources":health,"items":sorted(items.values(),key=lambda x:x["published"],reverse=True)}
     path.parent.mkdir(exist_ok=True)
