@@ -1,0 +1,35 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 62,
+  "records": [
+    {
+      "name": "Little River Park",
+      "source": "https://www.townofzebulon.org/o/parksandrec/article/2703931",
+      "reported_stage": "Town reports groundbreaking February 11 2026.",
+      "jurisdiction": "zebulon",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "dev:172"
+      ]
+    },
+    {
+      "name": "Zebulon Community Park Phase 1",
+      "source": "https://www.townofzebulon.org/article/2713659",
+      "reported_stage": "Town reports recommendation for $2159000 hospitality grant in February 2026; expenditure and construction unverified.",
+      "jurisdiction": "zebulon",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "East Wake microtransit",
+      "source": "https://www.townofzebulon.org/article/3190488",
+      "reported_stage": "October 13 2026 town update discusses future microtransit; implementation not confirmed.",
+      "jurisdiction": "zebulon",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    }
+  ]
+}
