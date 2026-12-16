@@ -42,6 +42,17 @@
       "event_date": "2026-11-23",
       "event_type": "rezoning_approved",
       "reported_stage": "City Council approved rezoning from Single-Family Residential 6 to Mixed Residential 5; tenant and construction status unverified"
+    },
+    {
+      "jurisdiction": "Fayetteville",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "4208 Murchison Road",
+      "reported_stage": "Council unanimously approved special use permit for light manufacturing; construction and occupancy unverified",
+      "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+      "event_date": "2026-11-23",
+      "event_type": "special_use_permit_approved"
     }
   ],
   "monitoring_sources": [
@@ -49,5 +60,11 @@
     "https://www.fayettevillenc.gov/City-Departments/Development-Services/Planning-Zoning/Development-in-the-City",
     "https://www.fayettevillenc.gov/City-Departments/Development-Services/Planning-Zoning",
     "https://www.fayettevillenc.gov/City-Development/City-Projects"
-  ]
+  ],
+  "permit_archive": {
+    "source": "https://www.fayettevillenc.gov/City-Departments/Development-Services/Permitting-Inspections",
+    "latest_week": "2026-12-12",
+    "latest_report_url": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
+    "status": "linked report identified; CSV contents not retrieved"
+  }
 }
