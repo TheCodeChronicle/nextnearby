@@ -601,7 +601,7 @@ def render_page(state, today):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style><link rel="stylesheet" href="../premium-town.css"></head><body class="premium-town"><div class="wrap">
-<div class="town-top"><a class="town-brand" href="../">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
+<div class="town-top"><a class="town-brand" aria-label="NextNearby home" href="../">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
 <p class="kicker">{esc(T['name'])}, North Carolina &middot; Development records</p>
 <h1>What&rsquo;s coming to {T['name']}</h1>
 <p class="sub">NextNearby &middot; Discover what&rsquo;s next, nearby.</p>
@@ -642,7 +642,7 @@ def render_page(state, today):
 <footer>
 <p>Built automatically from public records: the town&rsquo;s <a href="{T['map_page']}">{esc(T['map_label'])}</a>, its meeting calendar, and agendas on its <a href="{T['agenda_center']}">agenda site</a>. Unofficial, and the town&rsquo;s data can lag or contain mistakes, so confirm details with {T['contact']}.</p>
 </footer>
-</div><nav class="town-bottom" aria-label="Main navigation"><a href="../"><span aria-hidden="true">&#8962;</span>Discover</a><a href="../map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="../search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="../saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="../regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav><script>{JS}</script><script src="../premium-town.js" defer></script></body></html>"""
+</div><nav class="town-bottom" aria-label="Main navigation"><a href="../"><span aria-hidden="true">&#8962;</span>Home</a><a href="../map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="../search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="../saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="../regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav><script>{JS}</script><script src="../premium-town.js" defer></script></body></html>"""
 
 
 def render_index(towns, today):
@@ -703,7 +703,7 @@ def render_index(towns, today):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"NextNearby","url":"https://thecodechronicle.github.io/wake-watch/","inLanguage":"en-US"}}</script>
 <link rel="stylesheet" href="premium.css"></head><body>
 <div class="premium-shell">
-<header class="premium-header"><a class="wordmark" href="./">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
+<header class="premium-header"><a class="wordmark" aria-label="NextNearby home" href="./">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
 <main>
 <div class="location-line">North Carolina <a href="regions/">Change region &rsaquo;</a></div>
 <section class="hero"><p class="eyebrow">LOCAL DISCOVERY</p><h1>Discover what&rsquo;s next,<br>nearby.</h1><p>Find new businesses and developments in your community.</p>
@@ -714,5 +714,5 @@ def render_index(towns, today):
 <section class="discovery"><div class="section-head"><h2>Recent development updates</h2><a href="updates/">View updates &rsaquo;</a></div><div class="feature-grid"><a class="feature" href="updates/"><h3>Latest recorded changes</h3><p>New records and changes observed in public development data.</p></a><a class="feature" href="updates/?following=1"><h3>Updates from My Towns</h3><p>Follow developments in communities you choose.</p></a></div></section><section id="my-towns"><div class="section-head"><h2>My Towns</h2><a href="saved/#followed-towns">Manage &rsaquo;</a></div><p class="muted">Follow communities for quick access to local development records.</p><div id="followed-home" class="business-tiles"></div><p id="follow-feedback" role="status"></p></section><section id="areas"><div class="section-head"><h2>Explore your area</h2><a href="regions/">All regions &rsaquo;</a></div><p class="muted">Triangle edition &middot; Municipality and county records</p><label class="sr" for="town-search">Find a town or county</label><input id="town-search" type="search" placeholder="Find a town or county" autocomplete="off"><p id="town-results" role="status" aria-live="polite" class="muted"></p>{cards}</section>
 <section class="more-sources"><h2>More county records</h2><p class="muted">Commercial leads not assigned to individual municipalities.</p><a href="county-leads/harnett/">Harnett commercial permits</a><a href="county-leads/harnett-projects/">Harnett planning projects</a><a href="county-leads/orange/">Orange County development leads</a><a href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a href="county-leads/johnston/">Johnston commercial permits</a></section>
 </main><footer><a href="research-leads/">Research snapshots</a> &middot; <a href="source-health/">Source coverage</a><p>Last checked {fmt(today)}. Public records may be incomplete; verify with the relevant authority.</p></footer></div>
-<nav class="bottom-nav" aria-label="Main navigation"><a href="./" aria-current="page"><span aria-hidden="true">&#8962;</span>Discover</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
+<nav class="bottom-nav" aria-label="Main navigation"><a href="./" aria-current="page"><span aria-hidden="true">&#8962;</span>Home</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
 <script src="my-towns.js" defer></script><script src="premium.js" defer></script><script src="favorites.js" defer></script><script src="update-summary.js" defer></script><script src="home-updates.js" defer></script></body></html>"""
