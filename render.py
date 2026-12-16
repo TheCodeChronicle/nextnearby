@@ -490,6 +490,25 @@ JS = """
 """
 
 
+# Recent commercial agenda leads are not confirmed openings or construction.
+COMMERCIAL_LEAD = re.compile(r"\b(?:restaurant|drive.through|drive.thru|coffee shop|grocery store|retail store|shopping cent(?:er|re)|hotel|car wash|gas station|convenience store|commercial development|commercial site plan|industrial park|warehouse|medical office|daycare|child care center)\b", re.I)
+LEAD_EXCLUDE = re.compile(r"\b(?:denied|withdrawn|closed permanently|existing only|text amendment|ordinance amendment|from commercial to residential)\b", re.I)
+
+def commercial_agenda_leads(state, today):
+    leads = []
+    existing = list((state.get("projects") or {}).values())
+    for p in build_projects(state, today):
+        if not (today - timedelta(days=365) <= p["last"] <= today + timedelta(days=90)):
+            continue
+        context = p["context"] or ""
+        if not COMMERCIAL_LEAD.search(context) or LEAD_EXCLUDE.search(context):
+            continue
+        if p["address"] and any(p["address"].lower() in (x.get("description") or "").lower() or p["address"].lower() in (x.get("name") or "").lower() for x in existing):
+            continue
+        leads.append(p)
+    return leads
+
+
 def render_page(state, today):
     projects = build_projects(state, today)
     cutoff = today - timedelta(days=RECENT_DAYS)
@@ -510,6 +529,16 @@ def render_page(state, today):
         f'<button type="button" data-group="{g}" aria-pressed="{"true" if g == "all" else "false"}">{esc(l)}</button>'
         for g, l in GROUPS
     )
+    leads = commercial_agenda_leads(state, today)
+    coverage = state.get("project_coverage", "unknown")
+    lead_html = (
+        '<section id="commercial-leads"><h2>Potential upcoming businesses</h2>'
+        '<p class="sub">Commercial proposals found in recent public agendas. These are leads, not confirmed openings or approvals.</p>'
+        + grid(leads) + '</section>'
+    ) if leads else ""
+    coverage_html = (
+        '<p class="sub">Development source unavailable or not connected. Agenda coverage may be incomplete; zero records does not mean no upcoming businesses.</p>'
+    ) if coverage != "available" else ""
     biz_html = dev_section(
         "businesses", "Businesses & commercial projects",
         "New stores, offices, and business expansions, with where each one stands. "
@@ -527,6 +556,7 @@ def render_page(state, today):
              f'<div class="stat"><b>{n_up}</b><span>upcoming meetings</span></div>')
     nav = ('<nav class="nav" aria-label="Sections">'
            + ('<a href="#businesses">Businesses</a>' if biz else '')
+           + ('<a href="#commercial-leads">Business leads</a>' if leads else '')
            + ('<a href="#homes">Homes</a>' if homes else '')
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
@@ -555,7 +585,9 @@ def render_page(state, today):
 <p>Meetings are at {T['meeting_place']}. Residents can speak at public hearings.</p></details>
 </header>
 
+{coverage_html}
 {biz_html}
+{lead_html}
 {homes_html}
 {other_html}
 
@@ -583,6 +615,8 @@ def render_index(towns, today):
     def card(t):
         return (f'<a class="town" href="{esc(t["slug"])}/"><h3>{esc(t["name"])}</h3>'
                 f'<p>{t["business"]} business projects &middot; {t["building"]} being built now</p>'
+                f'<p class="sub">{t.get("commercial_leads", 0)} potential commercial agenda leads</p>'
+                + ('<p class="sub">Development coverage incomplete</p>' if t.get("project_coverage") != "available" else '') +
                 f'<p class="sub">{t["meetings"]} upcoming meetings &middot; {t["agenda_items"]} agenda items tracked</p>'
                 f'<span class="go">See what&rsquo;s coming &rarr;</span></a>')
     counties = {}
