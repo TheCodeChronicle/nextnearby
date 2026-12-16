@@ -95,3 +95,18 @@ class Portal(unittest.TestCase):
         plans[1]["monthly_cents"]=599
         self.store.save_pricing(plans,0)
         self.assertEqual(effective(self.store,"customer",today+timedelta(days=90))[1]["cents"],200)
+
+    def test_partner_isolation(self):
+        for name in ("assigned","unrelated"):
+            self.store.save("campaign",dict(id=name,package="town",scope="town",target="fuquay-varina",
+                sponsor="Demo",headline=name+" headline",description="Sample creative",
+                url="https://example.com",start="2026-12-01",duration_days=31,state="draft",
+                mode="test",publish=False),0)
+        self.login("owner")
+        self.request(action="member",token=self.token,name="partner",campaign="assigned",
+                     plan="explorer",code="",active="active",version=0)
+        body=self.login("partner")
+        self.assertIn("assigned headline",body)
+        self.assertNotIn("unrelated headline",body)
+        self.request(403,action="campaign",token=self.token)
+        self.assertNotIn("assigned headline",self.login("customer"))
