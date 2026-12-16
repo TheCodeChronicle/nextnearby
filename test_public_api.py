@@ -88,3 +88,18 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(mentions(record),["Publix","Trader Joe's"])
         self.assertEqual(mentions({"group":"business","name":"Target completion date"}),[])
         self.assertEqual(mentions({"group":"homes","description":"Near Walmart"}),[])
+
+    def test_evidence_matching_preserves_locations(self):
+        from business_evidence import evidence_groups, opening_label
+        a={"group":"business","name":"Publix","site_address":"123 Example Road","link":"https://example.org/a","status":"completed"}
+        b={**a,"link":"https://example.org/b"}
+        c={**a,"site_address":"456 Example Road"}
+        self.assertEqual(sorted(map(len,evidence_groups([a,b,c]))),[1,2])
+        self.assertIn("not independently verified",opening_label(a))
+    def test_announcement_candidates(self):
+        from announcement_leads import parse_feed
+        from datetime import datetime, timezone
+        raw=b'<rss><channel><item><title>New restaurant opens in Raleigh</title><link>https://example.org/news</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate></item><item><title>New store opens in Denver</title><link>https://example.org/other</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["status"],"unreviewed")
