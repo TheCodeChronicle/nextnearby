@@ -286,7 +286,14 @@
       "event_date": "2026-11-02",
       "reported_stage": "Under review",
       "opening_verified": false,
-      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot",
+      "latest_planning_evidence": {
+        "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=55",
+        "claim": "November 2 town packet page 55 lists under review; opening unconfirmed",
+        "document_date": "2026-11-02",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Taco Bell",
@@ -296,7 +303,14 @@
       "event_date": "2026-11-02",
       "reported_stage": "Under review at 817 N Raleigh Street",
       "opening_verified": false,
-      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+      "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot",
+      "latest_planning_evidence": {
+        "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_11022026-157#page=55",
+        "claim": "November 2 town packet page 55 lists 817 N Raleigh Street under review; opening unconfirmed",
+        "document_date": "2026-11-02",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Publix — NC 55 bypass",
