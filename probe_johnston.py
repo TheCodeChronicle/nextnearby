@@ -58,6 +58,8 @@ if __name__=="__main__":
                 self.cells=[]
                 self.current_cell=None
                 self.header_candidates=[]
+                self.row_shapes={}
+                self.field_labels=set()
             def handle_starttag(self,tag,attrs):
                 if tag=="th": self.in_header=True; self.parts=[]
                 if tag=="tr": self.rows+=1; self.cells=[]
@@ -75,6 +77,12 @@ if __name__=="__main__":
                 if tag=="tr":
                     known={"application number","application #","permit number","permit #","permit date","date issued","work type","worktype","construction type","address","job address","location","township","square footage","cost","status","applicant","owner","contractor","description","project","permit","date","type","application","number","name","valuation","sq ft","parcel","city"}
                     normalized=[c.lower().strip(" :") for c in self.cells]
+                    shape=str(len(self.cells))
+                    self.row_shapes[shape]=self.row_shapes.get(shape,0)+1
+                    for cell in normalized:
+                        for label in known:
+                            if cell.startswith(label+":") or cell.startswith(label+" :") or cell==label:
+                                self.field_labels.add(label)
                     if sum(c in known for c in normalized)>=2:
                         self.header_candidates.append([c if c in known else "[unrecognized column]" for c in normalized])
         today=date.today()
@@ -84,4 +92,4 @@ if __name__=="__main__":
         if len(raw)>2000000: raise RuntimeError("Response size limit")
         table=TableHeaders()
         table.feed(raw.decode("utf-8","replace"))
-        print("Johnston result schema:",json.dumps({"headers":table.headers,"table_rows":table.rows,"header_candidates":table.header_candidates}))
+        print("Johnston result schema:",json.dumps({"headers":table.headers,"table_rows":table.rows,"header_candidates":table.header_candidates,"row_shapes":table.row_shapes,"field_labels":sorted(table.field_labels)}))
