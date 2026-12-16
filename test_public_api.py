@@ -48,3 +48,13 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["group"],"other")
         self.assertEqual(rows[0]["status"],"proposed")
+
+    def test_cary_plan_area_and_key(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.CARY_FIELDS.split(",")]}
+            return {"features":[{"attributes":{"OBJECTID":1,"ApplicationName":"Example retail","ApplicationNumber":"26-DP-123","Status":"Approved","CommercialSqFt":5000}},{"attributes":{"OBJECTID":2,"ApplicationName":"Example homes","ApplicationNumber":"26-DP-124","Status":"Approved","UseGroup":"Residential"}}]}
+        rows=public_api.fetch_cary_plans(date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["key"],"an:26-dp-123")
+        self.assertEqual(rows[0]["non_res_sq_ft"],5000)
