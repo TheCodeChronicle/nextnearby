@@ -683,53 +683,21 @@ def render_index(towns, today):
     cards = "".join(sections)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NextNearby | North Carolina Triangle</title>
-<link rel="icon" href="nextnearby-icon-v2.svg" type="image/svg+xml"><link rel="icon" href="nextnearby-favicon-v2.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" sizes="180x180" href="nextnearby-touch-v2.png">
-<meta name="description" content="New businesses, homes and rezonings headed to towns across the NC Triangle, and where each one stands in the approval process.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-<style>{CSS}
-.county{{font:700 1.4rem/1.2 Fraunces,Georgia,serif;margin:36px 0 0}} .county span{{font:400 .9rem Inter,sans-serif;color:var(--muted,#667)}}
-.towns{{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;margin-top:28px}}
-.town{{display:block;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;text-decoration:none;color:var(--ink);box-shadow:var(--shadow)}}
-.town:hover{{border-color:var(--brand)}} .town h3{{font:700 1.5rem/1.2 Fraunces,Georgia,serif;margin:0 0 8px}}
-.town p{{margin:0 0 4px}} .go{{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600}}
-.nn-hero{{background:#0c192b;color:#fff;border-radius:24px;padding:clamp(20px,5vw,48px);margin-top:16px}}
-.nn-hero .lede,.nn-hero .checked,.nn-hero .kicker{{color:#d6e5ef}}
-.nn-hero h1{{font-family:Inter,sans-serif;letter-spacing:-.06em}}
-.nn-locate{{margin-top:22px;display:grid;gap:10px;max-width:600px}}
-.nn-locate label{{font-weight:700;color:#fff}}
-.nn-locate input{{width:100%;box-sizing:border-box;min-height:48px;border:1px solid #a8c7cc;border-radius:12px;padding:12px 16px;font:inherit;background:#fff;color:#0c192b}}
-.nn-locate input:focus-visible{{outline:3px solid #40d9b0;outline-offset:3px}}
-.nn-quick{{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}}
-.nn-quick a{{display:inline-flex;align-items:center;min-height:44px;padding:0 13px;border-radius:10px;background:#21384c;color:#fff;text-decoration:none;font-weight:600}}
-.nn-quick a:focus-visible{{outline:3px solid #40d9b0}}
-.region-county[hidden],.town[hidden]{{display:none}}
-</style></head><body><div class="wrap">
-<header class="nn-hero"><p class="kicker">North Carolina Triangle &middot; Launch edition</p>
-<h1 style="color:#fff">Next<span style="color:#40d9b0">Nearby</span>.</h1>
-<p class="lede" style="font-weight:700">Discover what&rsquo;s next, nearby.</p>
-<p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
-<div class="nn-locate"><label for="town-search">Find your town or county</label><input id="town-search" type="search" placeholder="Search towns and counties" autocomplete="off"><span id="town-results" role="status" aria-live="polite"></span></div>
-<nav class="nn-quick" aria-label="Quick discovery"><a href="search/">Search all developments</a><a href="map/">Explore development map</a><a href="regions/">Explore all regions</a><a href="announcement-leads/">Recent announcements</a><a href="research-leads/">Development research</a><a href="source-health/">Source coverage</a></nav>
-<p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
-{cards}
-<script>
-(function(){{
- const input=document.getElementById('town-search');
- const cards=Array.from(document.querySelectorAll('.town[data-town]'));
- const sections=Array.from(document.querySelectorAll('.region-county'));
- function filter(){{
-   const query=input.value.trim().toLowerCase();
-   let count=0;
-   cards.forEach(card=>{{const match=(card.dataset.town+' '+card.dataset.county).toLowerCase().includes(query);card.hidden=!match;if(match)count++;}});
-   sections.forEach(section=>{{section.hidden=!section.querySelector('.town:not([hidden])');}});
-   document.getElementById('town-results').textContent=query?(count+' matching locations'):(cards.length+' locations in the Triangle edition');
- }}
- input.addEventListener('input',filter);filter();
-}})();
-</script>
-<section><h2>Additional county development records</h2><p class="sub">Commercial leads not assigned to individual municipalities.</p><div class="towns"><a class="town" href="county-leads/harnett/">Harnett County commercial permits</a><a class="town" href="county-leads/harnett-projects/">Harnett County planning projects</a><a class="town" href="county-leads/orange/">Orange County development leads</a><a class="town" href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a class="town" href="county-leads/johnston/">Johnston County commercial permits</a></div></section>
-<footer><p><a href="announcement-leads/">Recent announcement leads</a> · <a href="research-leads/">Development research snapshots</a> · <a href="source-health/">Source coverage &amp; connection status</a></p><p>Built automatically from public town records. Unofficial: always confirm details with the town.</p></footer>
-</div></body></html>"""
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c192b"><title>NextNearby | Discover what's next</title>
+<link rel="icon" href="nextnearby-icon-v2.svg"><link rel="apple-touch-icon" href="nextnearby-touch-v2.png">
+<meta name="description" content="Discover incoming businesses, neighborhoods and local development records across North Carolina.">
+<link rel="stylesheet" href="premium.css"></head><body>
+<div class="premium-shell">
+<header class="premium-header"><a class="wordmark" href="./">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
+<main>
+<div class="location-line">North Carolina <a href="regions/">Change region &rsaquo;</a></div>
+<section class="hero"><p class="eyebrow">LOCAL DISCOVERY</p><h1>Discover what&rsquo;s next,<br>nearby.</h1><p>Find new businesses and developments in your community.</p>
+<form action="search/" method="get" class="global-search"><label class="sr" for="global-query">Search developments</label><input id="global-query" name="q" type="search" placeholder="Search businesses or projects"><button type="submit">Search</button></form></section>
+<nav class="quick-grid" aria-label="Explore developments"><a href="search/?category=business"><span aria-hidden="true">&#9749;</span>Businesses</a><a href="search/?category=homes"><span aria-hidden="true">&#8962;</span>Housing</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
+<section class="discovery"><div class="section-head"><h2>Explore what's next</h2><a href="search/">All projects &rsaquo;</a></div><div class="feature-grid"><a class="feature feature-primary" href="announcement-leads/"><p class="eyebrow">DISCOVERY</p><h3>Recent announcements</h3><p>Explore newly reported development leads.</p><span>Explore &rarr;</span></a><a class="feature" href="map/"><p class="eyebrow">MAP EXPLORER</p><h3>See developments on the map</h3><p>Explore locations with reported coordinates.</p><span>Open map &rarr;</span></a></div></section>
+<section id="areas"><div class="section-head"><h2>Explore your area</h2><a href="regions/">All regions &rsaquo;</a></div><p class="muted">Triangle edition &middot; Municipality and county records</p><label class="sr" for="town-search">Find a town or county</label><input id="town-search" type="search" placeholder="Find a town or county" autocomplete="off"><p id="town-results" role="status" aria-live="polite" class="muted"></p>{cards}</section>
+<section class="more-sources"><h2>More county records</h2><p class="muted">Commercial leads not assigned to individual municipalities.</p><a href="county-leads/harnett/">Harnett commercial permits</a><a href="county-leads/harnett-projects/">Harnett planning projects</a><a href="county-leads/orange/">Orange County development leads</a><a href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a href="county-leads/johnston/">Johnston commercial permits</a></section>
+</main><footer><a href="research-leads/">Research snapshots</a> &middot; <a href="source-health/">Source coverage</a><p>Last checked {fmt(today)}. Public records may be incomplete; verify with the relevant authority.</p></footer></div>
+<nav class="bottom-nav" aria-label="Main navigation"><a href="./" aria-current="page"><span aria-hidden="true">&#8962;</span>Discover</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
+<script src="premium.js" defer></script></body></html>"""
