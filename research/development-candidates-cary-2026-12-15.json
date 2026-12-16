@@ -39,6 +39,22 @@
       "potential_existing_keys": [
         "an:26-dp-7968"
       ]
+    },
+    {
+      "name": "Wagyu Factory",
+      "jurisdiction": "cary",
+      "source": "https://wagyufactory.com/locations/",
+      "reported_stage": "Official location page lists operating hours at 232 Crossroads Blvd Unit 24; earlier industry estimate conflicts with current listing; actual opening date unverified",
+      "opening_verified": false,
+      "source_freshness": "Source retrieved December 15 2026",
+      "latest_planning_evidence": {
+        "source": "https://wagyufactory.com/locations/",
+        "claim": "Official location page lists operating hours at 232 Crossroads Blvd Unit 24; earlier industry estimate conflicts with current listing; actual opening date unverified",
+        "document_date": null,
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "publication_status": "hold_pending_reconciliation"
     }
   ]
 }
