@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['partner_review.py','protected_backup.py','test_protected_backup.py','privileged_mfa.py','identity_store.py','test_identity_store.py','accounts.py','test_portal.py','test_sources.py','municipal_stage.py','opening_reviews.py','test_sandbox_payment.py','sandbox_payment.py','monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','promotions.py','test_promotions.py','commercial_store.py','test_commercial_store.py','command_admin.py','test_command_admin.py','command_forms.py','test_command_forms.py','pricing_forms.py','test_pricing_forms.py','commercial_backup.py','test_commercial_backup.py','local_auth.py','test_local_auth.py','owner_command.py','.github/workflows/monetization-test.yml']
+    paths: ['member_directory.py','partner_review.py','protected_backup.py','test_protected_backup.py','privileged_mfa.py','identity_store.py','test_identity_store.py','accounts.py','test_portal.py','test_sources.py','municipal_stage.py','opening_reviews.py','test_sandbox_payment.py','sandbox_payment.py','monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','promotions.py','test_promotions.py','commercial_store.py','test_commercial_store.py','command_admin.py','test_command_admin.py','command_forms.py','test_command_forms.py','pricing_forms.py','test_pricing_forms.py','commercial_backup.py','test_commercial_backup.py','local_auth.py','test_local_auth.py','owner_command.py','.github/workflows/monetization-test.yml']
 permissions:
   contents: read
 jobs:

@@ -101,6 +101,18 @@ if __name__ == "__main__":
                 assert "Looks good" in partner.locator("main").inner_text()
                 assert partner.evaluate("document.body.scrollWidth")<=320
                 assert store.list("campaign")[0]["record"]["publish"] is False
+                owner.get_by_label("Username, campaign or offer").fill("partner")
+                owner.get_by_role("button",name="Find accounts").click()
+                owner.wait_for_selector("#members article")
+                assert owner.locator("#members article").count()==1
+                owner.locator("#members select[name=plan]").select_option("plus")
+                owner.get_by_role("button",name="Save membership").click()
+                assert "Plus" in owner.locator("#members article").inner_text()
+                assert owner.locator("#members article").count()==1
+                owner.locator("#members article summary").click()
+                assert "plan: explorer" in owner.locator("#members article").inner_text()
+                assert owner.evaluate("document.body.scrollWidth")<=390
+                print("Owner directory passed")
                 partner.close()
                 print("Partner proposal and owner review passed")
                 owner.close()

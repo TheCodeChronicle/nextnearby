@@ -22,16 +22,24 @@ def validate_member(key, data, config):
             raise ValueError("Invalid metadata")
 
 
-def member(store, key):
-    with closing(store.connect()) as db:
-        row=db.execute("SELECT version,payload FROM records WHERE kind='member' AND id=?", (key,)).fetchone()
+def decode_member(row):
     return (row[0],json.loads(row[1])) if row else (0,dict(plan="explorer",temporary=False,active=True,
         offer="",until="",cents=0,campaign="",actor="system"))
 
 
+def member(store, key):
+    with closing(store.connect()) as db:
+        row=db.execute("SELECT version,payload FROM records WHERE kind='member' AND id=?", (key,)).fetchone()
+    return decode_member(row)
+
+
 def effective(store, key, today):
-    version, data=member(store,key)
-    config=store.pricing()[1]
+    return resolve(member(store,key),store.pricing()[1],today)
+
+
+def resolve(record, config, today):
+    version, data=record
+    data=dict(data)
     if data["until"] and data["until"] < today.isoformat():
         data.update(plan="explorer" if data["temporary"] else data["plan"],offer="",until="",cents=0)
     plan=preview(config,data["plan"])
@@ -66,6 +74,8 @@ def assign(store, key, actor, version, plan, code, active, campaign, today):
         row=db.execute("SELECT version,payload FROM records WHERE kind='member' AND id=?", (key,)).fetchone()
         if (row[0] if row else 0)!=version:
             raise ValueError("Version conflict")
+        if row and json.loads(row[1])==data:
+            return
         if campaign:
             for name, value in db.execute("SELECT id,payload FROM records WHERE kind='member'"):
                 if name!=key and json.loads(value)["campaign"]==campaign:

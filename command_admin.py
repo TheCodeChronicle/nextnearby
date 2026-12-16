@@ -18,26 +18,27 @@ from identity_store import Directory
 from accounts import assign, effective, member
 
 
-def account_panel(store,auth,token):
-    parts=["<h2>Test memberships</h2><p>Trials and complimentary grants revert to Explorer. Leave offer blank for catalog pricing.</p>"]
-    for name,(role,*_) in sorted(auth.accounts.items()):
-        if role not in ("customer","partner"):
-            continue
-        v,d,_=effective(store,name,date.today())
+import member_directory
+
+
+def account_panel(store,auth,token,state=None):
+    heading,rows,hidden=member_directory.controls(store,auth,date.today(),token,state)
+    parts=[heading,"<p>Trials and complimentary grants revert to Explorer. Leave offer blank for catalog pricing.</p>"]
+    for name,role,v,d,features,benefits,raw in rows:
         options="".join('<option '+('selected' if p['id']==d['plan'] else '')+'>'+p['id']+'</option>' for p in store.config['plans'])
         partner='<label>Campaign ID<input name="campaign" value="'+html.escape(d["campaign"])+'"></label>' if role=="partner" else ""
-        history=html.escape(json.dumps(store.history("member",name),indent=2))
-        parts.append(f"""<article><h3>{name} · {role}</h3><form method="post">
+        history=member_directory.history(store,name)
+        parts.append(f"""<article><h3>{name} · {role}</h3>{member_directory.summary(d,features,benefits,raw)}<form method="post">{hidden}
         <input type="hidden" name="token" value="{token}"><input type="hidden" name="action" value="member">
         <input type="hidden" name="version" value="{v}"><input type="hidden" name="name" value="{name}">
         <div class="form-grid"><label>Plan<select name="plan">{options}</select></label>
         <label>Offer code<input name="code" value="{html.escape(d['offer'])}"></label>{partner}
         <label>Access<select name="active"><option>active</option><option {'selected' if not d['active'] else ''}>suspended</option></select></label></div>
-        <button>Save membership</button></form><details><summary>Account history</summary><pre>{history}</pre></details></article>""")
+        <button>Save membership</button></form>{history}</article>""")
     if isinstance(auth,Directory):
         log=html.escape(json.dumps(auth.history(),indent=2))
         parts.append(f"<details><summary>Identity history · last 100</summary><pre>{log}</pre></details>")
-    return "".join(parts)
+    return "".join(parts)+"</section>"
 
 
 def page(store,token,message="",role="owner",extra=""):
@@ -108,7 +109,7 @@ def handler(store,auth,port):
                 name,role,token=(self.user[k] for k in ("username","role","csrf"))
                 extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
                 if role=="owner":
-                    extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token)
+                    extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token,getattr(self,"directory_state",None))
                 elif role in ("customer","partner"):
                     if isinstance(auth,Directory):extra+=security_forms(token)
                     _,d,features=effective(store,name,date.today())
@@ -191,8 +192,13 @@ def handler(store,auth,port):
                     except PermissionError:
                         return self.send_error(403)
                     return self.send_page(message="Partner request saved. Nothing published.")
+                if kind=="directory":
+                    if self.user["role"]!="owner":return self.send_error(403)
+                    self.directory_state=member_directory.parse(one)
+                    return self.send_page()
                 if kind=="member":
                     if self.user["role"]!="owner":return self.send_error(403)
+                    if "query" in fields:self.directory_state=member_directory.parse(one)
                     name=one("name")
                     role=auth.accounts[name][0]
                     if role not in ("customer","partner") or one("active") not in ("active","suspended"):

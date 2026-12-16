@@ -241,3 +241,47 @@ class Portal(unittest.TestCase):
         self.login("owner")
         self.request(400,action="decide",token=self.token,request_id=draft["request_id"],
                      revision=1,decision="approved",note="")
+
+    def test_owner_directory(self):
+        fields=dict(action="directory",query="",role_filter="",plan_filter="",access_filter="",offer_filter="",offset=0)
+        self.login("admin")
+        self.request(403,token=self.token,**fields)
+        self.login("owner")
+        for i in range(14):
+            self.auth.add(f"demo{i:02d}","test-password","customer")
+        first=self.request(token=self.token,**fields)
+        self.assertIn("16 matching",first)
+        self.assertNotIn('name="name" value="demo13"',first)
+        fields["offset"]=1
+        second=self.request(token=self.token,**fields)
+        self.assertIn('name="name" value="demo13"',second)
+        fields.update(offset=0,query="DEMO13")
+        body=self.request(token=self.token,**fields)
+        self.assertIn("1 matching",body)
+        self.assertNotIn('name="name" value="demo12"',body)
+        fields["query"]="<script>bad</script>"
+        self.assertNotIn(fields["query"],self.request(token=self.token,**fields))
+        fields["access_filter"]="unknown"
+        self.request(400,token=self.token,**fields)
+
+    def test_directory_expiry(self):
+        from member_directory import directory
+        today=date.today()
+        self.store.save("offer",dict(mode="test",enabled_live=False,code="WEEK",kind="trial",
+            plan="plus",benefit_days=8,start=today.isoformat(),duration_days=2,state="scheduled"),0)
+        assign(self.store,"customer","owner",0,"plus","WEEK",True,"",today)
+        counts,rows=directory(self.store,self.auth,today,{"offer_filter":"expiring soon"})
+        self.assertEqual(counts["expiring"],1)
+        self.assertEqual(rows[0][0],"customer")
+        counts,rows=directory(self.store,self.auth,today+timedelta(days=8),{"offer_filter":"expired"})
+        self.assertEqual(rows[0][3]["plan"],"explorer")
+        self.assertEqual(counts["expiring"],0)
+
+    def test_unchanged_membership_preserves_request(self):
+        draft=self.prepare_review()
+        self.request(**draft)
+        assign(self.store,"partner","owner",1,"explorer","",True,"demo",date.today())
+        self.assertEqual(len(self.store.history("member","partner")),1)
+        self.login("owner")
+        self.request(action="decide",token=self.token,request_id=draft["request_id"],
+                     revision=1,decision="approved",note="")
