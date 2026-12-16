@@ -1,8 +1,10 @@
 {
   "slug": "fuquay-varina",
   "name": "Fuquay-Varina",
-  "business": 72,
+  "business": 88,
   "building": 23,
   "meetings": 5,
-  "agenda_items": 35
+  "agenda_items": 35,
+  "commercial_leads": 0,
+  "project_coverage": "unknown"
 }

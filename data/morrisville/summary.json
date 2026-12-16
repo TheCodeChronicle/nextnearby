@@ -1,8 +1,10 @@
 {
   "slug": "morrisville",
   "name": "Morrisville",
-  "business": 0,
-  "building": 0,
+  "business": 3,
+  "building": 1,
   "meetings": 0,
-  "agenda_items": 68
+  "agenda_items": 68,
+  "commercial_leads": 0,
+  "project_coverage": "not_connected"
 }

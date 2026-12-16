@@ -1,8 +1,10 @@
 {
   "slug": "carrboro",
   "name": "Carrboro",
-  "business": 6,
+  "business": 7,
   "building": 0,
   "meetings": 0,
-  "agenda_items": 13
+  "agenda_items": 13,
+  "commercial_leads": 0,
+  "project_coverage": "unknown"
 }

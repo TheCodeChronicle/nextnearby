@@ -1,8 +1,10 @@
 {
   "slug": "durham",
   "name": "Durham",
-  "business": 77,
+  "business": 84,
   "building": 0,
   "meetings": 0,
-  "agenda_items": 0
+  "agenda_items": 0,
+  "commercial_leads": 0,
+  "project_coverage": "unknown"
 }
