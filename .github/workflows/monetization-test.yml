@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','owner_command.py','.github/workflows/monetization-test.yml']
+    paths: ['monetization.json','monetization.py','test_monetization.py','sponsorships.py','test_sponsorships.py','promotions.py','test_promotions.py','owner_command.py','.github/workflows/monetization-test.yml']
 permissions:
   contents: read
 jobs:
@@ -13,5 +13,5 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_monetization test_sponsorships
+      - run: python3 -m unittest -v test_monetization test_sponsorships test_promotions
       - run: python3 -c "from monetization import load,preview; print([preview(load(),p) for p in ('explorer','plus','pro','business')])"
