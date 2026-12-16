@@ -4533,6 +4533,175 @@
       ],
       "notes": "Prefer official API.",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Morrisville private development layer",
+      "url": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
+      "kind": "arcgis_api",
+      "scope": [
+        "morrisville"
+      ],
+      "notes": "Layer metadata opened; project name and status fields verified; data ingestion not tested.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "lee",
+      "name": "Joint Lee development layer",
+      "url": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+      "kind": "arcgis_api",
+      "scope": [
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Parent service metadata verified; development layer 1, boundary layers 2–6; use jurisdiction boundaries rather than postal city.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett county permit layer",
+      "url": "https://gis.harnett.org/arcgis/rest/services/Planning/Permits/MapServer/0",
+      "kind": "arcgis_api",
+      "scope": [
+        "coats"
+      ],
+      "notes": "Schema verified; whitelist commercial permit fields, exclude owner and applicant names; municipal coverage incomplete.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Cary active development map service",
+      "url": "https://maps-apis.carync.gov/server/rest/services/Development/ActiveDevelopment/MapServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Indexed service; query not tested; check overlap with existing adapter.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Cary development applications service",
+      "url": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer",
+      "kind": "arcgis_api",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Indexed service; query not tested.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Pittsboro rezoning dashboard",
+      "url": "https://pittsboro.maps.arcgis.com/apps/dashboards/51d4dbd98a49432ca27d2e6f7aa8a4d0",
+      "kind": "gis",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Linked from official town page; includes historical denied and withdrawn cases; underlying layer not resolved.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Orange County GIS directory",
+      "url": "https://www.orangecountync.gov/1334/Maps-and-GIS-Resources",
+      "kind": "official_directory",
+      "scope": [
+        "carrboro",
+        "chapel-hill",
+        "hillsborough"
+      ],
+      "notes": "Official active project map link verified.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Orange County active development dashboard",
+      "url": "https://experience.arcgis.com/experience/c7ffe5a2fa8243aab13692148f36db28/?org=orangecountync",
+      "kind": "gis",
+      "scope": [
+        "carrboro",
+        "chapel-hill",
+        "hillsborough"
+      ],
+      "notes": "Official link resolved; data query not tested; county jurisdiction not identical to towns.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham rezoning and subdivision cases",
+      "url": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases",
+      "kind": "official_directory",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Linked from Pittsboro official dashboard; do not assign county-only projects to town.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "orange",
+      "name": "Hillsborough permit routing",
+      "url": "https://www.hillsboroughnc.gov/services/permits-and-licenses",
+      "kind": "routing",
+      "scope": [
+        "hillsborough"
+      ],
+      "notes": "Official page identifies Orange County as building permit issuer.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "NC DEQ stormwater permit maps",
+      "url": "https://www.deq.nc.gov/about/divisions/energy-mineral-and-land-resources/stormwater/stormwater-program/maps-permit-data",
+      "kind": "official_directory",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Potential early commercial development corroboration; permit not evidence of future opening.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham Journal",
+      "url": "https://chathamjournal.com/",
+      "kind": "news",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Local planning board and commercial reporting; corroborate with official records.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15",
