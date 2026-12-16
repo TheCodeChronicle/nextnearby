@@ -730,6 +730,18 @@ def run_town(slug, today):
         except Exception as e:
             state["permit_coverage"] = "source_error"
             print(f"! Raleigh permits failed: {e}", file=sys.stderr)
+    if slug in public_api.WAKE_DISTRICTS:
+        old_permits = {k:v for k,v in prev.items() if v.get("source_adapter") == "wake_permits"}
+        merged = {**old_permits, **merged}
+        try:
+            permits = public_api.fetch_wake_permits(slug, today)
+            fresh, _ = devmap.merge(old_permits, permits, today)
+            merged.update(fresh)
+            state["permit_coverage"] = "available" if permits else "empty_source"
+            print(f"Wake district commercial permits: {len(permits)} records")
+        except Exception as e:
+            state["permit_coverage"] = "source_error"
+            print(f"! Wake permits failed: {e}", file=sys.stderr)
     state["projects"] = merged
 
     data_dir.mkdir(parents=True, exist_ok=True)
