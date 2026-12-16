@@ -171,6 +171,44 @@ def fetch_commerce(now):
     return list(rows.values())
 
 
+
+CHAMBER_URL="https://members.fuquay-varina.com/events"
+class ChamberLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.href=None
+        self.parts=[]
+        self.links={}
+    def handle_starttag(self,tag,attrs):
+        if tag=="a":
+            self.href=dict(attrs).get("href")
+            self.parts=[]
+    def handle_data(self,data):
+        if self.href: self.parts.append(data)
+    def handle_endtag(self,tag):
+        if tag=="a" and self.href:
+            url=urllib.parse.urljoin(CHAMBER_URL,self.href)
+            u=urllib.parse.urlsplit(url)
+            if u.scheme=="https" and u.hostname=="members.fuquay-varina.com" and u.path.startswith("/events/details/"):
+                self.links.setdefault(url,[]).append(" ".join(" ".join(self.parts).split()))
+            self.href=None
+def parse_chamber(raw,now):
+    p=ChamberLinks()
+    p.feed(raw.decode("utf-8","replace"))
+    if not p.links: raise RuntimeError("Chamber calendar structure unrecognized")
+    rows=[]
+    for url,labels in p.links.items():
+        title=next((t for t in labels if re.search(r"\bribbon cutting\b|\bgrand opening\b",t,re.I) and len(t)<=200),None)
+        if not title or EXCLUDED.search(title) or re.search(r"\b(?:bar|pub|brewery|distillery|winery|smoke|vape|casino|gun|tobacco|liquor)\b",title,re.I): continue
+        day=None
+        for label in labels:
+            try: day=datetime.strptime(label,"%A %b %d, %Y").date(); break
+            except ValueError: pass
+        if not day or not now.date()-timedelta(days=90)<=day<=now.date()+timedelta(days=180): continue
+        rows.append({"source":"Fuquay-Varina Chamber","headline":title,"url":url,"published":now.date().isoformat(),"event_date":day.isoformat(),"status":"unreviewed"})
+    return rows
+
+
 def main():
     now=datetime.now(timezone.utc)
     path=ROOT/"data"/"announcement-leads.json"
@@ -187,6 +225,14 @@ def main():
         health["NC Commerce"]["status"]="source_error"
         health["NC Commerce"]["note"]="Press release index extraction requires review."
         print("NC Commerce",type(e).__name__,str(e)[:150])
+    try:
+        if not permitted(CHAMBER_URL): raise PermissionError("Chamber robots policy")
+        rows=parse_chamber(fetch(CHAMBER_URL),now)
+        items.update({r["url"]:r for r in rows})
+        health["Fuquay-Varina Chamber"]={"status":"available" if rows else "empty_source","count":len(rows),"manual_url":CHAMBER_URL}
+    except Exception as e:
+        health["Fuquay-Varina Chamber"]={"status":"not_connected" if isinstance(e,PermissionError) else "source_error","count":0,"manual_url":CHAMBER_URL}
+        print("Fuquay Chamber",type(e).__name__)
     for name,url in SOURCES.items():
         try:
             if not permitted(url):
@@ -206,7 +252,7 @@ def main():
     path.write_text(json.dumps(result,indent=2))
     target=ROOT/"docs"/"announcement-leads"
     target.mkdir(parents=True,exist_ok=True)
-    cards="".join(f'<article class="card"><p class="sub">{render.esc(r["source"])} · {render.esc(r["published"])}</p><h3><a href="{render.esc(r["url"])}">{render.esc(r["headline"])}</a></h3><p>Unreviewed announcement; location and opening status require confirmation.</p></article>' for r in result["items"])
+    cards="".join(f'<article class="card"><p class="sub">{render.esc(r["source"])} · {render.esc(r["published"])}</p><h3><a href="{render.esc(r["url"])}">{render.esc(r["headline"])}</a></h3><p>Unreviewed announcement; location and opening status require confirmation. {render.esc("Event date: "+r["event_date"] if r.get("event_date") else "")}</p></article>' for r in result["items"])
     (target/"index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Announcement leads</title><style>{render.CSS}</style></head><body><div class="wrap"><header><p><a href="../">All towns</a></p><h1>Announcement leads</h1><p class="lede">Recent public headlines for review. These are not verified openings or municipal records.</p></header>{cards or "<p>No qualifying headlines in the current cache.</p>"}</div></body></html>')
     print("Announcement sources:",health,"cached leads:",len(items))
 if __name__=="__main__": main()
