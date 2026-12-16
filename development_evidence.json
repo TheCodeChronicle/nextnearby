@@ -1,0 +1,29 @@
+[
+  {
+    "id": "peterson-station",
+    "town": "Holly Springs",
+    "application": "16-DP-17-A04",
+    "name": "Peterson Station",
+    "status": "Developer reports development complete",
+    "source": "https://petersonproperties.co/peterson-station",
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "sweetwater-town-center",
+    "town": "Apex",
+    "application": null,
+    "name": "Sweetwater Town Center",
+    "status": "Developer reports commercial center open",
+    "source": "https://sweetwatertowncenter.com/",
+    "checked": "2026-12-16"
+  },
+  {
+    "id": "treelight-square",
+    "town": "Wendell",
+    "application": null,
+    "name": "Treelight Square",
+    "status": "Individual business openings reported",
+    "source": "https://www.wendellfalls.com/whats-happening/blog/posts-by-date/2025/september/two-new-businesses-open-at-treelight-square/",
+    "checked": "2026-12-16"
+  }
+]

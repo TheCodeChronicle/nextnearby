@@ -1,0 +1,22 @@
+[
+  {
+    "id": "great-clips-treelight",
+    "name": "Great Clips",
+    "town": "Wendell",
+    "center": "Treelight Square",
+    "location": "1940 Golden Spur Lane",
+    "status": "open",
+    "source": "https://salons.greatclips.com/us/nc/wendell/1940-golden-spur-lane",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tropical-smoothie-treelight",
+    "name": "Tropical Smoothie Cafe",
+    "town": "Wendell",
+    "center": "Treelight Square",
+    "location": "1940 Golden Spur Lane",
+    "status": "open",
+    "source": "https://locations.tropicalsmoothiecafe.com/nc/wendell/1940-golden-spur-ln",
+    "verified": "2026-12-16"
+  }
+]

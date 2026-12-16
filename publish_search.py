@@ -75,7 +75,7 @@ def generate(root=ROOT):
     (folder / "milestones.json").write_text(json.dumps(history,separators=(",",":")),encoding="utf-8")
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())
-    body = """<p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
+    body = """<p><a href="../business-verification/">Browse verified business and development observations</a>.</p><p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
