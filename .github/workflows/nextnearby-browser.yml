@@ -8,6 +8,7 @@ on:
       - 'command_admin.py'
       - 'identity_store.py'
       - 'local_auth.py'
+      - 'privileged_mfa.py'
       - 'commercial_store.py'
       - 'accounts.py'
       - 'publish_search.py'

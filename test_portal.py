@@ -1,4 +1,6 @@
 import re
+import base64
+from privileged_mfa import code_at
 import unittest
 from pathlib import Path
 from datetime import date, timedelta
@@ -20,6 +22,14 @@ class Portal(unittest.TestCase):
         self.auth=Directory(self.store)
         for role in ("owner","customer","admin","partner"):
             self.auth.add(role,"test-password",role)
+        self.keys={}
+        self.auth.factors.clock=lambda:300
+        for name in ("owner","admin"):
+            def confirm(encoded):
+                self.keys[name]=base64.b32decode(encoded)
+                return code_at(self.keys[name],10)
+            self.auth.enroll(name,confirm)
+        self.auth.factors.clock=lambda:330
         server=HTTPServer(("127.0.0.1",0),None)
         self.port=server.server_port
         server.RequestHandlerClass=handler(self.store,self.auth,self.port)
@@ -43,7 +53,8 @@ class Portal(unittest.TestCase):
         return body
 
     def login(self,role):
-        body=self.request(action="login",username=role,password="test-password")
+        otp=code_at(self.keys[role],11) if role in self.keys else ""
+        body=self.request(action="login",username=role,password="test-password",otp=otp)
         self.token=re.search('name="token" value="([^"]+)"',body)[1]
         return body
 
@@ -137,3 +148,29 @@ class Portal(unittest.TestCase):
         self.assertIn("Sign in",self.request(**data))
         self.assertIn("Account security",self.request(action="login",username="partner",password="changed-password"))
         backup(self.store.path,self.root/"after-change")
+
+    def test_factor_required_and_not_reusable(self):
+        for name in ("owner","admin"):
+            login=dict(action="login",username=name,password="test-password")
+            self.request(401,**login)
+            self.request(401,**login,otp=code_at(self.keys[name],10))
+            self.login(name)
+            self.request(action="logout",token=self.token)
+            self.request(401,**login,otp=code_at(self.keys[name],11))
+            self.auth.failures.clear()
+
+    def test_factor_restart_and_rotation(self):
+        self.login("owner")
+        restored=Directory(self.store)
+        restored.factors.clock=lambda:330
+        self.assertIsNone(restored.login("owner","test-password",code_at(self.keys["owner"],11)))
+        with self.assertRaises(ValueError):self.auth.enroll("owner",lambda k:"incorrect")
+        self.assertIn("Membership pricing",self.request())
+        self.auth.enroll("owner",lambda k:code_at(base64.b32decode(k),11))
+        self.assertNotIn("Membership pricing",self.request())
+
+    def test_totp_reference(self):
+        # Six low digits of the RFC 6238 SHA-1 examples.
+        key=b"12345678901234567890"
+        self.assertEqual(code_at(key,59//30),"287082")
+        self.assertEqual(code_at(key,1111111109//30),"081804")

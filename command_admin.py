@@ -75,6 +75,8 @@ def security_forms(token):
 
 
 def handler(store,auth,port):
+    if not isinstance(auth,Directory):
+        raise TypeError("Portal requires persistent identity and factor checks")
     class Handler(BaseHTTPRequestHandler):
         timeout=10
 
@@ -96,6 +98,7 @@ def handler(store,auth,port):
                 <input type="hidden" name="action" value="login">
                 <label>Test username<input required name="username" autocomplete="username"></label>
                 <label>Password<input required type="password" name="password" autocomplete="current-password"></label>
+                <label>Authenticator code (owner and admin only)<input name="otp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></label>
                 <button>Sign in</button></form>""" + (f"""<details><summary>Use recovery code</summary>
                 <form method="post"><label>Test username<input name="username" autocomplete="username" required></label>
                 <label>Recovery code<input name="code" type="password" autocomplete="off" required></label>
@@ -157,7 +160,7 @@ def handler(store,auth,port):
                         return self.send_page(400,"Recovery unavailable. Check the code or contact the local operator.")
                     return self.send_page(message="Password reset. Sign in again.",cookie="")
                 if kind=="login":
-                    sid=auth.login(one("username"),one("password"))
+                    sid=auth.login(one("username"),one("password"),one("otp") if "otp" in fields else "")
                     if not sid or not member(store,one("username"))[1]["active"]:
                         if sid:auth.logout(sid)
                         return self.send_page(401,"Sign-in unavailable.")
@@ -214,6 +217,7 @@ def main():
     p.add_argument("--account",action="append",default=[],metavar="ROLE:USERNAME")
     p.add_argument("--reset",metavar="USERNAME",help="Offline credential replacement")
     p.add_argument("--link-existing",action="append",default=[],metavar="ROLE:USERNAME")
+    p.add_argument("--rotate-factor",metavar="USERNAME",help="Replace a privileged authenticator offline")
     args=p.parse_args()
     import os
     os.umask(0o077)
@@ -226,6 +230,21 @@ def main():
         if first!=getpass("Repeat password: "):
             raise SystemExit("Password mismatch")
         return first
+    def enroll(name):
+        import sys
+        if not sys.stdin.isatty() or not sys.stdout.isatty():
+            raise SystemExit("Use a private interactive terminal for authenticator setup")
+        def confirm(secret):
+            print(f"Add NextNearby test / {name} in your authenticator (TOTP, SHA1, 6 digits, 30 seconds).")
+            print("Manual setup key:",secret)
+            return getpass("Confirm current six-digit code: ").strip()
+        auth.enroll(name,confirm)
+        print("Enrolled. Use the next code when signing in.")
+    if args.rotate_factor:
+        if args.reset or args.account or args.link_existing:
+            raise SystemExit("Rotate one factor at a time")
+        enroll(args.rotate_factor)
+        return
     if args.reset:
         if args.account or args.link_existing or args.reset not in auth.accounts:
             raise SystemExit("Reset one existing identity at a time")
@@ -237,6 +256,9 @@ def main():
         for pair in pairs:
             role,name=pair.split(":",1)
             auth.add(name,password(name),role,link=link)
+    for name,(role,*_) in auth.accounts.items():
+        if role in ("owner","admin") and not auth.factors.enrolled(name):
+            enroll(name)
     server=HTTPServer(("127.0.0.1",args.port),handler(store,auth,args.port))
     print(f"Local test admin: http://127.0.0.1:{args.port}/",flush=True)
     try:server.serve_forever()

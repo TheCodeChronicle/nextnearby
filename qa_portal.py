@@ -4,6 +4,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from threading import Thread
 import os
+import base64
+from privileged_mfa import code_at
 
 from playwright.sync_api import sync_playwright
 from command_admin import Directory, Store, handler
@@ -47,6 +49,13 @@ if __name__ == "__main__":
         store = Store(Path(tmp)/"synthetic.db")
         auth = Directory(store)
         auth.add("owner", "synthetic-owner", "owner")
+        keys=[]
+        auth.factors.clock=lambda:300
+        def confirm(encoded):
+            keys.append(base64.b32decode(encoded))
+            return code_at(keys[0],10)
+        auth.enroll("owner",confirm)
+        auth.factors.clock=lambda:330
         for size in sizes:
             auth.add(f"user-{size}", "synthetic-only", "customer")
         server.RequestHandlerClass = handler(store, auth, server.server_port)
@@ -54,6 +63,19 @@ if __name__ == "__main__":
         try:
             with sync_playwright() as playwright:
                 browser = playwright.chromium.launch(executable_path=os.getenv("NN_CHROMIUM"))
+                owner=browser.new_page(viewport={"width":390,"height":820})
+                owner.goto(f"http://127.0.0.1:{server.server_port}/")
+                def sign_in(code):
+                    owner.get_by_label("Test username",exact=True).first.fill("owner")
+                    owner.get_by_label("Password",exact=True).first.fill("synthetic-owner")
+                    owner.get_by_label("Authenticator code",exact=False).fill(code)
+                    owner.get_by_role("button",name="Sign in").click()
+                sign_in("")
+                assert "unavailable" in owner.get_by_role("status").inner_text()
+                sign_in(code_at(keys[0],11))
+                assert "Command Center" in owner.locator("h1").inner_text()
+                owner.close()
+                print("Privileged MFA passed")
                 for size in sizes:
                     check(browser, f"http://127.0.0.1:{server.server_port}/", size)
                 browser.close()

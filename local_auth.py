@@ -31,7 +31,11 @@ class Auth:
             raise ValueError("Invalid role or test password")
         salt=secrets.token_bytes(16)
         self.accounts[username]=(role,salt,password_hash(password,salt))
-    def login(self,username,password):
+    def _factor_ok(self,username,role,code):
+        # In-memory unit fixture only. The portal requires a persistent Directory.
+        return True
+
+    def login(self,username,password,code=""):
         now=self.clock()
         while self.failures and self.failures[0]<=now-60:self.failures.popleft()
         if len(self.failures)>=5:return None
@@ -40,7 +44,8 @@ class Auth:
             return None
         account=self.accounts.get(username)
         candidate=password_hash(password,account[1] if account else self.dummy_salt)
-        if not account or not hmac.compare_digest(candidate,account[2]):
+        if (not account or not hmac.compare_digest(candidate,account[2])
+                or not self._factor_ok(username,account[0],code)):
             self.failures.append(now)
             return None
         self.sessions={k:v for k,v in self.sessions.items() if v[1]>now}

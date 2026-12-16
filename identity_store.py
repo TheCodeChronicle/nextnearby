@@ -5,6 +5,7 @@ import hashlib
 import secrets
 from datetime import datetime, timezone
 from local_auth import Auth, PERMISSIONS
+from privileged_mfa import Factors
 
 
 def check_identities(db):
@@ -36,6 +37,7 @@ class Directory(Auth):
     def __init__(self, store):
         super().__init__()
         self.store = store
+        self.factors = Factors(store)
         self.recovery = {}
         with closing(store.connect()) as db:
             db.executescript("""
@@ -64,6 +66,15 @@ class Directory(Auth):
         candidate = Auth()
         candidate.add(username,password,self.accounts[username][0])
         self._write(username,candidate.accounts[username],"reset")
+
+    def _factor_ok(self, username, role, code):
+        return role not in ("owner","admin") or self.factors.consume(username,code)
+
+    def enroll(self, username, confirm):
+        if username not in self.accounts or self.accounts[username][0] not in ("owner","admin"):
+            raise ValueError("Expected a privileged identity")
+        self.factors.enroll(username,confirm)
+        self.sessions = {k:v for k,v in self.sessions.items() if v[0] != username}
 
     def _reauth(self, name, current):
         if self.accounts[name][0] not in ("customer","partner"):

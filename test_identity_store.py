@@ -43,12 +43,15 @@ class IdentityTests(unittest.TestCase):
         self.assertEqual(self.store.history("member","demo")[0]["actor"],"owner")
 
     def test_backup_and_history(self):
-        token=self.auth.login("owner","test-only-owner")
+        self.auth.add("user","test-only-user","customer")
+        token=self.auth.login("user","test-only-user")
+        self.assertIsNotNone(token)
         backup(self.store.path,self.root/"backup")
         restore(self.root/"backup",self.root/"restore")
         restored=Directory(Store(self.root/"restore"))
         self.assertIsNone(restored.session(token))
-        self.assertIsNotNone(restored.login("owner","test-only-owner"))
+        self.assertIsNotNone(restored.login("user","test-only-user"))
+        self.assertIsNone(restored.login("owner","test-only-owner"))
         with closing(self.store.connect()) as db:
             db.execute("DELETE FROM identity_events")
             db.commit()
