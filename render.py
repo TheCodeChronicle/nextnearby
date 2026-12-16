@@ -519,6 +519,12 @@ def commercial_agenda_leads(state, today):
     return leads
 
 
+def research_links_html():
+    links = T.get("research_links", [])
+    if not links: return ""
+    return '<section><h2>Additional research sources</h2><p class="sub">Public reference pages for manual review; not automated feeds.</p><ul>'+ "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label,url in links if url.startswith("https://")) + "</ul></section>"
+
+
 def render_page(state, today):
     projects = build_projects(state, today)
     cutoff = today - timedelta(days=RECENT_DAYS)
@@ -626,6 +632,7 @@ def render_page(state, today):
 {('<h3 class="sub" style="font-weight:700;margin-top:32px">Earlier this year</h3>' + grid(earlier)) if earlier else ''}
 <p class="none">No projects match. Try a different filter or search.</p></section>
 
+{research_links_html()}
 <footer>
 <p>Built automatically from public records: the town&rsquo;s <a href="{T['map_page']}">{esc(T['map_label'])}</a>, its meeting calendar, and agendas on its <a href="{T['agenda_center']}">agenda site</a>. Unofficial, and the town&rsquo;s data can lag or contain mistakes, so confirm details with {T['contact']}.</p>
 </footer>
