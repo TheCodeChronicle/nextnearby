@@ -1,1 +1,56 @@
-{}
+{
+  "lotte plaza market": {
+    "name": "Lotte Plaza Market",
+    "status": "Status unknown",
+    "description": "First North Carolina location announced; anticipated opening in second half of 2027. Construction status not verified.",
+    "link": "https://www.newsobserver.com/news/business/article315825144.html",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "morrisville town center": {
+    "name": "Morrisville Town Center",
+    "status": "under construction",
+    "description": "Mixed-use downtown development with future retail space; town reported utility construction in December 2026.",
+    "link": "https://www.morrisvillenc.gov/Our-Community/Closings-and-Delays",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "park west village mixed-use expansion": {
+    "name": "Park West Village mixed-use expansion",
+    "status": "Status unknown",
+    "description": "Owner reported zoning approval; proposed retail, offices and apartments. Construction and tenant opening dates not verified.",
+    "link": "https://bespokerealtygroup.com/blog/park-west-village-is-trading-long-evenings-for-short-visits",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}
