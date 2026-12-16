@@ -1,0 +1,36 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 29,
+  "records": [
+    {
+      "name": "Caterpillar manufacturing facility",
+      "source": "https://growsanfordnc.com/special-announcement-caterpillar-inc-selects-sanford-nc-for-new-modern-manufacturing-facility/",
+      "reported_stage": "Announced September 30 2026; planned $1 billion investment, construction status unverified",
+      "event_date": "2026-09-30",
+      "jurisdiction": "sanford",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "STERIS manufacturing center",
+      "source": "https://www.commerce.nc.gov/index.php/news/press-releases/2026/08/05/leading-health-care-company-chooses-sanford-600-million-center-excellence",
+      "reported_stage": "Announced $600 million manufacturing and distribution facility",
+      "event_date": "2026-08-05",
+      "jurisdiction": "sanford",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Bracco Imaging manufacturing plant",
+      "source": "https://governor.nc.gov/news/press-releases/2026/10/27/governor-stein-announces-italian-diagnostic-imaging-company-invest-230-million-sanford-its-first-us",
+      "reported_stage": "Announced $230 million investment and 200 planned jobs",
+      "event_date": "2026-10-27",
+      "jurisdiction": "sanford",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
