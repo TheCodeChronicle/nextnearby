@@ -126,5 +126,40 @@ class DateCandidateTests(unittest.TestCase):
         from research_queue import date_candidates
         self.assertEqual(date_candidates({"reported_stage": "February 30, 2026; 2026-13-01; March 2026"}), [])
 
+class MonitorTests(unittest.TestCase):
+    def test_allowed_hosts(self):
+        from research_source_monitor import allowed
+        self.assertTrue(allowed("https://www.apexnc.org/example"))
+        for url in ("http://www.apexnc.org/example", "https://www.apexnc.org.evil.example/",
+                    "https://user@www.apexnc.org/", "https://www.apexnc.org:8443/",
+                    "https://127.0.0.1/", "file:///tmp/a"):
+            self.assertFalse(allowed(url))
+
+    def test_http_classification(self):
+        from research_source_monitor import classify
+        for code, expected in [(200, "reachable"), (302, "redirect_review"),
+                               (429, "restricted_or_rate_limited"), (404, "not_found"),
+                               (503, "server_error")]:
+            self.assertEqual(classify(code), expected)
+
+    def test_rotation_and_fragment_deduplication(self):
+        from research_source_monitor import audit
+        from unittest.mock import patch
+        urls = ["https://www.apexnc.org/a#page=1", "https://www.apexnc.org/a#page=2",
+                "https://www.apexnc.org/b", "https://www.apexnc.org/c",
+                "https://example.org/a"]
+        report = {"sources": [{"url": url, "claim_verified": False} for url in urls]}
+        with patch("research_source_monitor.check", return_value={"availability": "reachable"}) as check:
+            first = audit(report, limit=2, opener=object(), pause=lambda _: None, slot=0)
+            second = audit(report, limit=2, opener=object(), pause=lambda _: None, slot=1)
+            self.assertEqual(first["requests_attempted"], 2)
+            self.assertEqual(second["requests_attempted"], 1)
+            self.assertEqual(first["batch_count"], 2)
+            self.assertEqual(first["counts"]["reachable"], 3)
+            self.assertEqual(second["counts"]["reachable"], 1)
+            self.assertEqual(check.call_count, 3)
+            self.assertFalse(first["publication_allowed"])
+            self.assertTrue(all(not r["claim_verified"] for r in first["sources"]))
+
 if __name__ == "__main__":
     unittest.main()
