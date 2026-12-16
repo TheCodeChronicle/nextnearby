@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 28,
+    "available": 31,
     "empty_source": 3,
-    "source_error": 4,
+    "source_error": 2,
     "not_connected": 13,
     "unknown": 0
   },
@@ -17,12 +17,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -121,12 +121,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -165,7 +165,7 @@
     {
       "area": "Fuquay-Varina",
       "source": "Development map",
-      "status": "source_error",
+      "status": "available",
       "url": "../fuquay-varina/"
     },
     {
@@ -245,12 +245,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -355,13 +355,13 @@
     {
       "area": "Harnett County permits",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett-projects/"
     },
     {

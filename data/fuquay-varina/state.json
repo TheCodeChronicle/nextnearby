@@ -1690,5 +1690,5 @@
     }
   ],
   "permit_coverage": "empty_source",
-  "project_coverage": "source_error"
+  "project_coverage": "available"
 }
