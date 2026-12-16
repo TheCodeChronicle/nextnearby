@@ -187,3 +187,9 @@ Local synthetic Command Center only. Owners can search usernames, campaign IDs a
 The directory reads stored memberships together and renders up to 12 editors with their audit history per page. Filtering remains in server memory for the request and search values travel by POST. The directory still scans the local roster. It is not a production-scale indexed service. Unchanged existing records no longer produce a new revision or invalidate an outstanding partner proposal.
 
 126 local Python tests passed. Chromium verified owner search, plan editing, retained filters, revision details and width at 390 pixels. Partner review, privileged MFA and customer recovery checks also passed. Seven committed files matched local versions. Hosted CI results unavailable. The public site was unchanged and billing remains disabled.
+
+## 2026-12-16 • a11ffcd • member benefit timeline and offer preview
+
+The private synthetic portal now displays current plan features, monthly price previews, benefit end dates and fallback prices using today's catalog. Expired discounts return to standard pricing. Temporary grants revert to Explorer. Locked grants have no scheduled end. Customers and partners can compare plans and check one code at a time. Eligibility comes from the signed-in member and existing offer rules. The preview is read-only, never stacks offers, and does not restart active grants. Only the owner assigns benefits. No checkout, renewal, charge or public paywall was enabled.
+
+128 Python tests passed locally. Chromium checked the offer form, plan comparison and account recovery at 320, 390 and 1280 pixels, plus owner MFA, directory editing and partner approvals. All six changed files matched main. Hosted CI results unavailable. The private preview has not been deployed.
