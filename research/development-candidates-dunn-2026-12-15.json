@@ -1,0 +1,46 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Harnett 95 Industrial Center",
+      "category": "Industrial",
+      "source": "https://harnettedc.org/featured-properties.asp?bid=1976",
+      "reported_stage": "175500 sq ft first building reported under construction; Q4 2026 projected delivery now requires verification",
+      "jurisdiction": "dunn",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "MidPort 95",
+      "category": "Industrial",
+      "source": "https://harnettedc.org/featured-properties.asp",
+      "reported_stage": "139-acre development marketed; individual phase status unverified",
+      "jurisdiction": "dunn",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Harnett Crossings shopping center expansion",
+      "category": "Retail",
+      "source": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
+      "reported_stage": "November 19 2026 report describes proposed shopping center behind existing center at Powell Avenue and Cumberland Street",
+      "jurisdiction": "dunn",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "22-unit townhome development",
+      "category": "Residential",
+      "source": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
+      "reported_stage": "November 19 2026 report describes 22 townhomes; future office phase not finalized; exact project name pending",
+      "jurisdiction": "dunn",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
