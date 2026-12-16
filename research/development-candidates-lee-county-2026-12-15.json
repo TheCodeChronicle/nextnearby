@@ -1,0 +1,59 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Morgan Fields Subdivision",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-03-12-26 major subdivision submission",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Cove at Steel Bridge Subdivision",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-07-33-26 major subdivision submission",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Deep River Run Subdivision",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-06-29-26 concept plan",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Swanns Station Road Event Venue",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-06-32-26 concept plan",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Sanford Contractors Recycling Facility",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-05-24-26 commercial plan",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    },
+    {
+      "name": "Junior’s Tires",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "reported_stage": "TRC-08-36-26 commercial plan at 3100 Jefferson Davis Highway",
+      "jurisdiction": "lee-county",
+      "opening_verified": false,
+      "source_freshness": "Official source or indexed excerpt reviewed December 15 2026",
+      "deduplication": "Check county and municipal aliases before publication"
+    }
+  ]
+}
