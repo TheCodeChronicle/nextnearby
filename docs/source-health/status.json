@@ -1,0 +1,252 @@
+{
+  "generated": "2026-12-15",
+  "counts": {
+    "available": 18,
+    "empty_source": 1,
+    "source_error": 0,
+    "not_connected": 4,
+    "unknown": 17
+  },
+  "sources": [
+    {
+      "area": "Angier",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../angier/"
+    },
+    {
+      "area": "Apex",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../apex/"
+    },
+    {
+      "area": "Archer Lodge",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../archer-lodge/"
+    },
+    {
+      "area": "Benson",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../benson/"
+    },
+    {
+      "area": "Broadway",
+      "source": "Development map",
+      "status": "empty_source",
+      "url": "../broadway/"
+    },
+    {
+      "area": "Carrboro",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../carrboro/"
+    },
+    {
+      "area": "Cary",
+      "source": "Development map",
+      "status": "available",
+      "url": "../cary/"
+    },
+    {
+      "area": "Cary",
+      "source": "Plan supplement",
+      "status": "available",
+      "url": "../cary/"
+    },
+    {
+      "area": "Chapel Hill",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../chapel-hill/"
+    },
+    {
+      "area": "Clayton",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../clayton/"
+    },
+    {
+      "area": "Coats",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../coats/"
+    },
+    {
+      "area": "Dunn",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../dunn/"
+    },
+    {
+      "area": "Durham County",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../durham-county/"
+    },
+    {
+      "area": "Durham",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../durham/"
+    },
+    {
+      "area": "Four Oaks",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../four-oaks/"
+    },
+    {
+      "area": "Fuquay-Varina",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../fuquay-varina/"
+    },
+    {
+      "area": "Garner",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../garner/"
+    },
+    {
+      "area": "Hillsborough",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../hillsborough/"
+    },
+    {
+      "area": "Holly Springs",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../holly-springs/"
+    },
+    {
+      "area": "Kenly",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../kenly/"
+    },
+    {
+      "area": "Knightdale",
+      "source": "Development map",
+      "status": "available",
+      "url": "../knightdale/"
+    },
+    {
+      "area": "Knightdale",
+      "source": "Permit supplement",
+      "status": "available",
+      "url": "../knightdale/"
+    },
+    {
+      "area": "Lee County",
+      "source": "Development map",
+      "status": "available",
+      "url": "../lee-county/"
+    },
+    {
+      "area": "Lillington",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../lillington/"
+    },
+    {
+      "area": "Morrisville",
+      "source": "Development map",
+      "status": "available",
+      "url": "../morrisville/"
+    },
+    {
+      "area": "Pittsboro",
+      "source": "Development map",
+      "status": "available",
+      "url": "../pittsboro/"
+    },
+    {
+      "area": "Raleigh",
+      "source": "Development map",
+      "status": "available",
+      "url": "../raleigh/"
+    },
+    {
+      "area": "Raleigh",
+      "source": "Permit supplement",
+      "status": "available",
+      "url": "../raleigh/"
+    },
+    {
+      "area": "Rolesville",
+      "source": "Development map",
+      "status": "available",
+      "url": "../rolesville/"
+    },
+    {
+      "area": "Rolesville",
+      "source": "Permit supplement",
+      "status": "available",
+      "url": "../rolesville/"
+    },
+    {
+      "area": "Sanford",
+      "source": "Development map",
+      "status": "available",
+      "url": "../sanford/"
+    },
+    {
+      "area": "Selma",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../selma/"
+    },
+    {
+      "area": "Smithfield",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../smithfield/"
+    },
+    {
+      "area": "Wake Forest",
+      "source": "Development map",
+      "status": "unknown",
+      "url": "../wake-forest/"
+    },
+    {
+      "area": "Wendell",
+      "source": "Development map",
+      "status": "available",
+      "url": "../wendell/"
+    },
+    {
+      "area": "Wendell",
+      "source": "Permit supplement",
+      "status": "available",
+      "url": "../wendell/"
+    },
+    {
+      "area": "Zebulon",
+      "source": "Development map",
+      "status": "available",
+      "url": "../zebulon/"
+    },
+    {
+      "area": "Zebulon",
+      "source": "Permit supplement",
+      "status": "available",
+      "url": "../zebulon/"
+    },
+    {
+      "area": "Harnett County",
+      "source": "County development leads",
+      "status": "available",
+      "url": "../county-leads/harnett/"
+    },
+    {
+      "area": "Orange County",
+      "source": "County development leads",
+      "status": "available",
+      "url": "../county-leads/orange/"
+    }
+  ]
+}
