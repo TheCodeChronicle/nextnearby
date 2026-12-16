@@ -136,3 +136,14 @@ class PublicApiTests(unittest.TestCase):
         from johnston_permits import parse_permits
         with self.assertRaises(RuntimeError):
             parse_permits("<html>Search failed</html>","COMMERCIAL",date(2026,12,15))
+
+    def test_johnston_inline_labels_and_date_formats(self):
+        from johnston_permits import parse_permits
+        raw="""<table><tr><td>Permit Number: TEST-123</td></tr>
+        <tr><td>Permit Date: 10-Dec-2026</td></tr>
+        <tr><td>Township: Clayton</td></tr>
+        <tr><td>Permit Number: TEST-456</td></tr>
+        <tr><td>Permit Date: 2026-12-11</td></tr></table>"""
+        rows=parse_permits(raw,"COMMERCIAL",date(2026,12,15))
+        self.assertEqual(len(rows),2)
+        self.assertNotIn("Clayton",rows[1]["description"])
