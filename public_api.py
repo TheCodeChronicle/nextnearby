@@ -106,3 +106,64 @@ def fetch_lee(slug, fetch_fn=fetch_json):
         if not features:
             raise RuntimeError("Incomplete Lee pagination")
     raise RuntimeError("Lee pagination safety limit")
+
+
+RALEIGH_BASE = "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/"
+RALEIGH_SERVICES = {"pending":"Building_Permits_Pending", "issued":"Building_Permits_Issued_Past_180_Days"}
+RALEIGH_FIELDS = "OBJECTID,permitnum,projectname,grouptenantname,permitclassmapped,workclassmapped,proposeduse,applieddate,issueddate,coissueddate,statuscurrentmapped"
+
+def fetch_raleigh_permits(today, fetch_fn=fetch_json):
+    from datetime import timedelta
+    from devmap import _day
+    records = {}
+    for mode, service in RALEIGH_SERVICES.items():
+        layer = RALEIGH_BASE + service + "/FeatureServer/0"
+        meta = fetch_fn(layer + "?f=json")
+        if not set(RALEIGH_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
+            raise RuntimeError("Raleigh permit schema changed")
+        seen = set()
+        since = (today - timedelta(days=180)).isoformat()
+        where = "UPPER(permitclassmapped) LIKE '%COMMERCIAL%' AND applieddate >= TIMESTAMP '" + since + " 00:00:00'"
+        for offset in range(0, 20000, 500):
+            q = urlencode({"where":where,"outFields":RALEIGH_FIELDS,"returnGeometry":"false",
+                           "orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":500,"f":"json"})
+            data = fetch_fn(layer + "/query?" + q)
+            if "error" in data or not isinstance(data.get("features"),list):
+                raise RuntimeError("Raleigh permit query failed")
+            features = data["features"]
+            for f in features:
+                a = f.get("attributes") or {}
+                oid = a.get("OBJECTID")
+                if oid is None or oid in seen:
+                    raise RuntimeError("Raleigh permit pagination repeated")
+                seen.add(oid)
+                num = str(a.get("permitnum") or "").strip()
+                name = str(a.get("grouptenantname") or a.get("projectname") or "").strip()
+                use = str(a.get("proposeduse") or "")
+                work = str(a.get("workclassmapped") or "")
+                raw = str(a.get("statuscurrentmapped") or "").lower()
+                if not num or not name or "commercial" not in str(a.get("permitclassmapped") or "").lower():
+                    continue
+                if not COMMERCIAL.search(name+" "+use) or EXCLUDED.search(name+" "+use):
+                    continue
+                if not re.search(r"new|addition|alteration|upfit|tenant|change of use", work, re.I):
+                    continue
+                if re.search(r"void|cancel|withdraw|denied|expired",raw):
+                    continue
+                co = _day(a.get("coissueddate"))
+                issued = _day(a.get("issueddate"))
+                status = "completed" if co else ("approved" if issued else "proposed")
+                desc = "Commercial building permit "+num+". "+("Occupancy certificate issued; business opening not verified." if co else "Permit issued; construction and opening not verified." if issued else "Permit application; approval and opening not verified.")
+                key = "permit:raleigh:"+num.lower()
+                records[key] = {"key":key,"name":name,"status":status,"description":desc,
+                    "number":num,"group":"business","type":"Non-Residential","kind":"Commercial permit",
+                    "source_adapter":"raleigh_permits","source_id":num,"link":layer,
+                    "link_label":"Official permit data","dates":{"proposed":_day(a.get("applieddate")),
+                    "approved":issued,"construction_start":None,"completed":co}}
+            if not data.get("exceededTransferLimit") and len(features)<500:
+                break
+            if not features:
+                raise RuntimeError("Incomplete Raleigh pagination")
+        else:
+            raise RuntimeError("Raleigh pagination safety limit")
+    return list(records.values())
