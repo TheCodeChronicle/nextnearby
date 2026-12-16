@@ -373,6 +373,100 @@
       "opening_verified": false,
       "source_freshness": "Official agency page retrieved December 15, 2026",
       "deduplication": "No obvious matching name in Fuquay development project database; check regional aliases before public promotion"
+    },
+    {
+      "name": "Hilltop Needmore Town Park amended master plan",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1938/Hilltop-Needmore-Town-Park",
+      "reported_stage": "November 2026 amended plan adopted; nature playground, putting course, 4–6 pickleball courts and wellness amenities; original athletic fields removed; $5 million redirected from Kennebec project",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "murphy usa (hilltop needmore rd)"
+      ],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Panther Lake Athletic Complex",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1938/Hilltop-Needmore-Town-Park",
+      "reported_stage": "Purchase of 84.83 acres authorized for $8 million; future athletic complex; construction date not verified",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Kennebec Road Town Park",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1889/Investing-in-Facilities",
+      "reported_stage": "Canceled as of November 2026; funds redirected; do not list as upcoming",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Fleming Loop Park improvements",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1889/Investing-in-Facilities",
+      "reported_stage": "Construction began mid-November 2026; phased over approximately 12 months; seven turf field conversions and six pickleball courts; $10.5 million",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Banks Road Park improvements",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1889/Investing-in-Facilities",
+      "reported_stage": "New baseball field improvements underway; multipurpose field lights recently added",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "South Park Community Center renovation",
+      "category": "Parks",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://www.fuquay-varina.org/1889/Investing-in-Facilities",
+      "reported_stage": "Construction scheduled March 2027; facility closure during renovation",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "south park community center renovation"
+      ],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Complete 540 Phase II",
+      "category": "Transportation",
+      "jurisdiction": "Regional — Wake County",
+      "source": "https://www.ncdot.gov/projects/complete-540/Pages/default.aspx",
+      "reported_stage": "Regional 10-mile extension under construction; scheduled completion 2028; phase I opened September 25 2024",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [],
+      "deduplication": "Review matching records and regional aliases before public promotion"
+    },
+    {
+      "name": "Hilltop Needmore Road Elementary",
+      "category": "Education",
+      "jurisdiction": "Fuquay-Varina",
+      "source": "https://hilltopneedmorees.wcpss.net/our-school/about-us",
+      "reported_stage": "Announced opening July 30 2026; date in past; actual opening not independently confirmed; historical verification only",
+      "opening_verified": false,
+      "source_freshness": "Official agency page reviewed December 15, 2026",
+      "potential_existing_keys": [
+        "murphy usa (hilltop needmore rd)"
+      ],
+      "deduplication": "Review matching records and regional aliases before public promotion"
     }
   ]
 }
