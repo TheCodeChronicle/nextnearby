@@ -590,15 +590,16 @@ def render_page(state, today):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What's Coming to {T['name']}</title>
+<title>NextNearby | What's Coming to {T['name']}</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta name="description" content="New businesses, homes, rezonings and developments headed to {T['name']}, and where each one stands in the approval process.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body><div class="wrap">
 <header>
-<p class="kicker"><a href="../" style="text-decoration:none">&larr; All towns</a> &nbsp;&middot;&nbsp; {T['name']}, North Carolina</p>
+<p class="kicker"><a href="../" style="text-decoration:none">&larr; NextNearby</a> &nbsp;&middot;&nbsp; {T['name']}, North Carolina</p>
 <h1>What&rsquo;s coming to {T['name']}</h1>
+<p class="sub">NextNearby &middot; Discover what&rsquo;s next, nearby.</p>
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in town records long before anything opens. This page gathers them in one place and shows how far along each one is.</p>
 <div class="stats">{stats}</div>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p>
@@ -657,7 +658,7 @@ def render_index(towns, today):
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>What's Coming to Your Town</title>
+<title>NextNearby | North Carolina Triangle</title>
 <link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="New businesses, homes and rezonings headed to towns across the NC Triangle, and where each one stands in the approval process.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -669,8 +670,9 @@ def render_index(towns, today):
 .town:hover{{border-color:var(--brand)}} .town h3{{font:700 1.5rem/1.2 Fraunces,Georgia,serif;margin:0 0 8px}}
 .town p{{margin:0 0 4px}} .go{{display:inline-block;margin-top:12px;color:var(--brand);font-weight:600}}
 </style></head><body><div class="wrap">
-<header><p class="kicker">North Carolina Triangle</p>
-<h1>What&rsquo;s coming to your town</h1>
+<header><p class="kicker">North Carolina Triangle &middot; Launch edition</p>
+<h1 style="color:#0c192b">Next<span style="color:#087d65">Nearby</span>.</h1>
+<p class="lede" style="font-weight:700">Discover what&rsquo;s next, nearby.</p>
 <p class="lede">New businesses, neighborhoods, and zoning changes show up in public records long before anything opens. Pick a town to see what&rsquo;s planned and how far along each project is.</p>
 <p class="checked">Last checked {fmt(today)}. Updated every morning.</p></header>
 {cards}
