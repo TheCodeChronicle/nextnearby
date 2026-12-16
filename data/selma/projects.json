@@ -1,1 +1,38 @@
-{}
+{
+  "springhill suites by marriott": {
+    "name": "SpringHill Suites by Marriott",
+    "status": "Status unknown",
+    "description": "Hotel announced for Eastfield Crossing; developer interview anticipates groundbreaking in 2027, not an opening date.",
+    "link": "https://www.prosperahospitality.com/hotel-portfolio/development/springhill-suites-by-marriott",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "eastfield crossing – future phases": {
+    "name": "Eastfield Crossing – future phases",
+    "status": "Status unknown",
+    "description": "Additional mixed-use commercial and hospitality development; first retail phase already opened in 2024.",
+    "link": "https://adventuredev.com/eastfield-crossing",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}
