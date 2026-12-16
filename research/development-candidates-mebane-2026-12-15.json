@@ -57,6 +57,61 @@
       "name": "Third & Wood",
       "source": "https://www.kourycorp.com/koury_portfolio/thirdwood/",
       "reported_stage": "Developer markets 82.9-acre mixed-use development with four outparcels, retail, restaurants, medical offices and 683 multifamily units; construction status and tenant openings unverified"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "106–108 S. Second Street",
+      "reported_stage": "Scheduled rezoning from residential R-12 to central business B-1; decision and tenant unverified",
+      "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf#page=1",
+      "event_date": "2026-11-02",
+      "event_type": "scheduled_council_agenda"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "715 Roosevelt Street",
+      "reported_stage": "Scheduled residential rezoning from R-20 to R-8; decision unverified",
+      "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf#page=1",
+      "event_date": "2026-11-02",
+      "event_type": "scheduled_council_agenda"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "Evolve Phase 2",
+      "reported_stage": "Final plat reapproval listed on consent agenda; decision unverified",
+      "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf#page=1",
+      "event_date": "2026-11-02",
+      "event_type": "scheduled_council_agenda"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "Cambridge Park Phase 4A",
+      "reported_stage": "Final plat reapproval listed on consent agenda; decision unverified",
+      "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf#page=1",
+      "event_date": "2026-11-02",
+      "event_type": "scheduled_council_agenda"
+    },
+    {
+      "jurisdiction": "Mebane",
+      "opening_verified": false,
+      "source_freshness": "Official municipal source reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation",
+      "name": "Koury Mebane Development",
+      "reported_stage": "Annexation petition and final plat listed on consent agenda; relationship to Third & Wood and decisions unverified",
+      "source": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf#page=1",
+      "event_date": "2026-11-02",
+      "event_type": "scheduled_council_agenda"
     }
   ]
 }
