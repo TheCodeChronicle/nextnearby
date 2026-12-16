@@ -190,3 +190,9 @@ class PublicApiTests(unittest.TestCase):
         rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["status"],"unreviewed")
+
+    def test_national_announcement_location_guard(self):
+        from announcement_leads import local_headline
+        self.assertFalse(local_headline("New restaurant opens on Broadway","QSR Magazine"))
+        self.assertTrue(local_headline("New restaurant opens in Apex, North Carolina","QSR Magazine"))
+        self.assertTrue(local_headline("New restaurant opens in Apex","Triangle Food Blog"))
