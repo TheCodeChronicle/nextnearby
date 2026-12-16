@@ -175,6 +175,12 @@
       "url": "../fuquay-varina/"
     },
     {
+      "area": "Fuquay-Varina",
+      "source": "Permit supplement",
+      "status": "empty_source",
+      "url": "../fuquay-varina/"
+    },
+    {
       "area": "Garner",
       "source": "Development map",
       "status": "available",
@@ -382,6 +388,13 @@
       "status": "available",
       "url": "../announcement-leads/",
       "manual_url": "https://www.commerce.nc.gov/news/press-releases"
+    },
+    {
+      "area": "Fuquay-Varina Chamber",
+      "source": "Announcement RSS",
+      "status": "source_error",
+      "url": "../announcement-leads/",
+      "manual_url": "https://members.fuquay-varina.com/events"
     },
     {
       "area": "Triangle Food Blog",
