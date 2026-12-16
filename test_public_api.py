@@ -196,3 +196,12 @@ class PublicApiTests(unittest.TestCase):
         self.assertFalse(local_headline("New restaurant opens on Broadway","QSR Magazine"))
         self.assertTrue(local_headline("New restaurant opens in Apex, North Carolina","QSR Magazine"))
         self.assertTrue(local_headline("New restaurant opens in Apex","Triangle Food Blog"))
+
+    def test_commerce_index(self):
+        from announcement_leads import parse_commerce_index
+        from datetime import datetime, timezone
+        raw=b'<h2><a href="/news/press-releases/2026/12/10/example">Manufacturer to invest in Sanford</a></h2><time>Thursday, December 10, 2026</time><p>New manufacturing facility</p><h2><a href="/news/press-releases/2026/12/10/other">Manufacturer expands in Charlotte</a></h2><time>Thursday, December 10, 2026</time>'
+        rows=parse_commerce_index(raw,datetime(2026,12,15,tzinfo=timezone.utc))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["published"],"2026-12-10")
+        self.assertEqual(rows[0]["status"],"unreviewed")
