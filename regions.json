@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "brand": "NextNearby",
+  "default_region": "nc-triangle",
+  "regions": [
+    {
+      "id": "nc-triangle",
+      "name": "North Carolina Triangle",
+      "state": "NC",
+      "country": "US",
+      "status": "active",
+      "legacy_root": true,
+      "municipality_source": "towns/*.json"
+    },
+    {
+      "id": "nc-charlotte",
+      "name": "Charlotte",
+      "state": "NC",
+      "country": "US",
+      "status": "planned"
+    },
+    {
+      "id": "nc-triad",
+      "name": "Triad",
+      "state": "NC",
+      "country": "US",
+      "status": "planned"
+    },
+    {
+      "id": "nc-wilmington",
+      "name": "Wilmington",
+      "state": "NC",
+      "country": "US",
+      "status": "planned"
+    },
+    {
+      "id": "nc-asheville",
+      "name": "Asheville",
+      "state": "NC",
+      "country": "US",
+      "status": "planned"
+    }
+  ]
+}
