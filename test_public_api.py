@@ -205,3 +205,15 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["published"],"2026-12-10")
         self.assertEqual(rows[0]["status"],"unreviewed")
+
+    def test_chamber_ribbon_cutting_dates_and_filter(self):
+        from announcement_leads import parse_chamber
+        from datetime import datetime, timezone
+        raw=b'<a href="/events/details/example-1">Ribbon Cutting: Example Bakery</a><a href="/events/details/example-1">Thursday Jan 28, 2027</a><a href="/events/details/example-2">Grand Opening: Example Liquor Store</a><a href="/events/details/example-2">Thursday Jan 28, 2027</a><a href="/events/details/example-3">Ribbon Cutting: Undated Example</a>'
+        rows=parse_chamber(raw,datetime(2026,12,15,tzinfo=timezone.utc))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["event_date"],"2027-01-28")
+        self.assertEqual(rows[0]["status"],"unreviewed")
+
+    def test_fuquay_wake_permit_district(self):
+        self.assertEqual(public_api.WAKE_DISTRICTS["fuquay-varina"],"Fuquay Varina")
