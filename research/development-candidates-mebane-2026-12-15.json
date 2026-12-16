@@ -1,0 +1,39 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "7 Brew — Wilson Road",
+      "jurisdiction": "Mebane",
+      "address": "3970 Wilson Road",
+      "source": "https://www.noticeregistry.com/north-carolina/notice/public-hearing-mebane-989073",
+      "event_date": "2026-10-20",
+      "event_type": "scheduled_public_hearing",
+      "reported_stage": "Drive-through beverage restaurant rezoning scheduled for council hearing; final decision and opening not verified",
+      "additional_source": "https://boardwalkai.com/development/north-carolina/mebane/",
+      "opening_verified": false,
+      "source_freshness": "Public notice and secondary development index reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "South Eleventh Street multifamily",
+      "jurisdiction": "Mebane",
+      "source": "https://www.noticeregistry.com/north-carolina/notice/public-hearing-mebane-989073",
+      "event_date": "2026-10-20",
+      "event_type": "scheduled_public_hearing",
+      "reported_stage": "120-unit multifamily rezoning scheduled for council hearing; final decision unverified",
+      "opening_verified": false,
+      "source_freshness": "Public hearing notice reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Buc-ee's Mebane",
+      "jurisdiction": "Mebane",
+      "address": "Trollingwood-Hawfields Road near I-40/85",
+      "source": "https://www.chron.com/culture/article/bucees-north-carolina-mebane-opening-22285041.php",
+      "reported_stage": "Groundbreaking plans reported June 1 2026; actual groundbreaking and opening date not confirmed in this review",
+      "opening_verified": false,
+      "source_freshness": "June 2026 news report reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    }
+  ]
+}
