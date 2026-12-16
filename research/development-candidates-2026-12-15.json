@@ -5,53 +5,60 @@
     {
       "name": "Shops at Waterstone",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
       "reported_stage": "under review",
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
     },
     {
       "name": "Waterstone South",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/130/152",
       "reported_stage": "rezoning approved; awaiting site plans",
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
     },
     {
       "name": "Paliouras Tract",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/112/152",
       "reported_stage": "remaining parcels awaiting proposals",
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
     },
     {
       "name": "Oakdale Village outparcel",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
       "reported_stage": "earlier phase constructed",
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
     },
     {
       "name": "Moren Tract",
       "jurisdiction": "Hillsborough",
-      "source": "https://www.hillsboroughnc.gov/community/development-projects",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/122/152",
       "reported_stage": "future commercial phases",
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Indexed snapshot 2–5 months old; refresh before current-status publication"
     },
     {
       "name": "PLAN2610-0003",
       "jurisdiction": "Harnett County",
       "source": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
-      "reported_stage": "proposed commercial rezoning",
+      "reported_stage": "proposed commercial rezoning; approval not established",
       "acreage": 4.5,
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Official current applications page checked 2026-12-15"
     },
     {
       "name": "PLAN2611-0002",
       "jurisdiction": "Harnett County",
       "source": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
-      "reported_stage": "proposed commercial rezoning",
+      "reported_stage": "proposed commercial rezoning; approval not established",
       "acreage": 2.79,
-      "opening_verified": false
+      "opening_verified": false,
+      "source_freshness": "Official current applications page checked 2026-12-15"
     }
   ]
 }
