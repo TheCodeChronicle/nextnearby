@@ -388,5 +388,23 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Rezoning"
+  },
+  "sweet ds": {
+    "name": "Sweet Ds",
+    "description": "Dessert shop reported by permit tracker; estimated December 2026–June 2027, address and opening not independently verified.",
+    "link": "https://comingsoonproject.com/project/sweet-ds-carrboro-013c3d/",
+    "status": "Status unknown",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
   }
 }
