@@ -19,3 +19,12 @@ class PublicApiTests(unittest.TestCase):
     def test_failed_schema(self):
         with self.assertRaises(RuntimeError):
             public_api.fetch_projects(lambda url: {})
+
+    def test_lee_jurisdiction_and_commercial_filter(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.LEE_FIELDS.split(",")]}
+            return {"features":[{"attributes":{"OBJECTID":1,"Name":"Example retail","Type":"Commercial","Status":"Approved","Jurisdicti":"City of Sanford"}},{"attributes":{"OBJECTID":2,"Name":"Example office","Type":"Commercial","Status":"Approved","Jurisdicti":"Broadway"}},{"attributes":{"OBJECTID":3,"Name":"Example homes","Type":"Residential","Status":"Approved","Jurisdicti":"Sanford"}}]}
+        self.assertEqual([p["name"] for p in public_api.fetch_lee("sanford",fetch)],["Example retail"])
+        self.assertEqual([p["name"] for p in public_api.fetch_lee("broadway",fetch)],["Example office"])
+        self.assertEqual(public_api.fetch_lee("lee-county",fetch),[])
