@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 4,
+  "records": [
+    {
+      "name": "Proposed data center",
+      "source": "https://jocoreport.com/selma-data-center-public-hearing-postponed-at-developers-request/",
+      "reported_stage": "December 8 hearing postponed at developer request; 177000 sq ft proposal; approval unverified",
+      "event_date": "2026-12-08",
+      "jurisdiction": "selma",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Wastewater flow equalization and pumping",
+      "source": "https://www.johnstonnc.gov/utilities/projectsinfoDB.cfm?id=36",
+      "reported_stage": "County projected November 21 2026 completion; actual completion unverified",
+      "event_date": null,
+      "jurisdiction": "selma",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
