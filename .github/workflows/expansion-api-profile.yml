@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'profile_expansion_apis.py'
+      - 'expansion_classification.py'
+      - 'test_expansion_classification.py'
       - 'test_profile_expansion_apis.py'
       - 'expansion_api_sources.json'
       - '.github/workflows/expansion-api-profile.yml'
@@ -18,7 +20,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_profile_expansion_apis
+      - run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification
       - run: python3 profile_expansion_apis.py --output "$RUNNER_TEMP/expansion-profile.json"
       - uses: actions/upload-artifact@v4
         if: always()
