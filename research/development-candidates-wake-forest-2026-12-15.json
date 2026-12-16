@@ -1,0 +1,62 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 109,
+  "records": [
+    {
+      "name": "Capital Boulevard US 1 upgrade",
+      "source": "https://www.wakeforestnc.gov/news/capital-boulevardus-1-north-upgrade-project-update",
+      "reported_stage": "Accelerated delivery method approved December 3 2026",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Water main replacement",
+      "source": "https://www.wakeforestnc.gov/news/traffic-alert-update-south-brooks-street-0",
+      "reported_stage": "Construction activity reported December 1 2026",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Rogers Road grade separation",
+      "source": "https://www.wakeforestnc.gov/communications/town-news",
+      "reported_stage": "Construction expected early 2027",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Downtown traffic study",
+      "source": "https://www.wakeforestnc.gov/planning/long-range-planning/transportation-planning/downtown-traffic-study",
+      "reported_stage": "Study authorized in 2026",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Unified Development Ordinance revision",
+      "source": "https://www.wakeforestnc.gov/planning/unified-development-ordinance",
+      "reported_stage": "Final adoption version anticipated January 2027; policy not construction",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Dunn Creek Greenway Phase II",
+      "source": "https://www.wakeforestnc.gov/parks-recreation-cultural-resources/greenways/trails/dunn-creek-greenway",
+      "reported_stage": "Completed April 2026 per town",
+      "jurisdiction": "wake-forest",
+      "opening_verified": false,
+      "source_freshness": "Official search excerpts reviewed December 15 2026; full page verification pending",
+      "potential_existing_keys": [
+        "ad:125"
+      ]
+    }
+  ]
+}
