@@ -1,0 +1,116 @@
+"""Build a private review queue; never publish or modify source records."""
+import argparse
+import hashlib
+import json
+import re
+import unicodedata
+from collections import Counter, defaultdict
+from pathlib import Path
+from urllib.parse import urlsplit
+
+def normalize(value):
+    value = unicodedata.normalize("NFKD", str(value or "").casefold())
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+def area(value):
+    value = normalize(value)
+    return {"fuquay": "fuquay varina"}.get(value, value)
+
+def valid_source(value):
+    try:
+        url = urlsplit(value)
+        return url.scheme in ("https", "http") and bool(url.hostname)
+    except (TypeError, ValueError, AttributeError):
+        return False
+
+def flags(row):
+    stage = str(row.get("reported_stage", "")).lower()
+    out = []
+    if not valid_source(row.get("source")):
+        out.append("missing_source")
+    if re.search(r"\b(denied|canceled|cancelled|withdrawn|halted|closed)\b", stage):
+        out.append("negative_status_review")
+    if re.search(r"conflict|disagree|discrepanc|reconcile|ambigu", stage):
+        out.append("conflicting_evidence")
+    if re.search(r"ribbon cutting|anniversary|new member", stage):
+        out.append("event_not_opening")
+    if row.get("opening_verified") is True:
+        out.append("claimed_opening_review")
+    if row.get("existing_project_key") or row.get("potential_existing_keys"):
+        out.append("possible_existing_project")
+    if re.search(r"pending|unverified|not verified|not independently|requires verification|under review", stage):
+        out.append("verification_needed")
+    return out
+
+def build(root):
+    root = Path(root)
+    entries, errors = [], []
+    files = sorted((root / "research").glob("development-candidates-*.json"))
+    municipal = defaultdict(list)
+    for path in sorted((root / "data").glob("*/projects.json")):
+        try:
+            rows = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(rows, dict):
+                raise ValueError("expected project dictionary")
+            for key, row in rows.items():
+                if isinstance(row, dict):
+                    municipal[(area(path.parent.name), normalize(row.get("name") or key))].append(key)
+        except (OSError, ValueError) as exc:
+            errors.append({"file": str(path.relative_to(root)), "error": str(exc)})
+    for path in files:
+        try:
+            data = json.loads(path.read_text(encoding="utf-8"))
+            rows = data["records"]
+            if not isinstance(rows, list):
+                raise ValueError("expected records list")
+        except (OSError, ValueError, KeyError, TypeError) as exc:
+            errors.append({"file": str(path.relative_to(root)), "error": str(exc)})
+            continue
+        for index, row in enumerate(rows):
+            if not isinstance(row, dict) or not row.get("name") or not row.get("jurisdiction"):
+                errors.append({"file": path.name, "index": index, "error": "missing record identity"})
+                continue
+            name, jurisdiction = str(row["name"]), str(row["jurisdiction"])
+            group = (area(jurisdiction), normalize(name))
+            key = hashlib.sha256(json.dumps([path.name, index, name, jurisdiction], ensure_ascii=False).encode()).hexdigest()[:24]
+            f = flags(row)
+            matches = municipal.get(group, [])
+            if matches:
+                f.append("exact_municipal_name_match")
+            entries.append({"id": key, "file": path.name, "index": index, "name": name,
+                "jurisdiction": jurisdiction, "source": row.get("source"),
+                "reported_stage": row.get("reported_stage"), "flags": sorted(set(f)),
+                "municipal_exact_matches": matches, "review_status": "pending_manual_review"})
+    groups = defaultdict(list)
+    for item in entries:
+        groups[(area(item["jurisdiction"]), normalize(item["name"]))].append(item)
+    for items in groups.values():
+        if len(items) > 1:
+            for item in items:
+                item["flags"] = sorted(set(item["flags"] + ["possible_research_duplicate"]))
+                item["related_ids"] = [other["id"] for other in items if other["id"] != item["id"]]
+    priorities = {"missing_source": 0, "negative_status_review": 0, "conflicting_evidence": 0,
+                  "claimed_opening_review": 1, "event_not_opening": 1}
+    entries.sort(key=lambda e: (min((priorities.get(f, 2) for f in e["flags"]), default=2),
+                                area(e["jurisdiction"]), normalize(e["name"]), e["id"]))
+    return {"schema_version": 1, "publication_allowed": False, "files_examined": len(files),
+            "record_count": len(entries), "flags": dict(sorted(Counter(f for e in entries for f in e["flags"]).items())),
+            "errors": errors, "records": entries}
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    output = args.output.resolve()
+    root = args.root.resolve()
+    if output == root or root in output.parents:
+        raise SystemExit("Choose an output outside the repository to avoid accidental publication.")
+    queue = build(root)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(queue, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({k:v for k,v in queue.items() if k != "records"}, indent=2))
+    return int(bool(queue["errors"]))
+
+if __name__ == "__main__":
+    raise SystemExit(main())
