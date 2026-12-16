@@ -1,0 +1,76 @@
+{
+  "research_date": "2026-12-15",
+  "note": "Research staged for municipalities not yet configured on the site; dates are estimates, not verified openings.",
+  "towns": {
+    "pittsboro": {
+      "county": "Chatham",
+      "projects": [
+        [
+          "Pecan Jacks Ice Cream & Candy Kitchen",
+          "January 2027",
+          "https://www.mosaicatchathampark.com/directory/"
+        ],
+        [
+          "New View EyeCare",
+          "Spring 2027",
+          "https://www.mosaicatchathampark.com/directory/"
+        ],
+        [
+          "First Horizon Bank",
+          "2027",
+          "https://www.mosaicatchathampark.com/directory/"
+        ],
+        [
+          "Flying Biscuit Cafe",
+          "Spring 2028 (revised)",
+          "https://www.mosaicatchathampark.com/directory/"
+        ],
+        [
+          "La Cucina della Nonna",
+          "Early 2027 restaurant phase",
+          "https://chathamjournal.com/2026/09/07/a-cafe-first-a-kitchen-second-the-soco-reboot/"
+        ]
+      ]
+    },
+    "lillington": {
+      "county": "Harnett",
+      "projects": [
+        [
+          "Publix – Lillington Village",
+          "2028 target; shopping center planned",
+          "https://rebusinessonline.com/branch-properties-acquires-site-in-lillington-north-carolina-for-publix-anchored-shopping-center/"
+        ]
+      ]
+    },
+    "angier": {
+      "county": "Harnett",
+      "projects": [
+        [
+          "Myrtle Village Shopping Center",
+          "Entitlement approved January 2025; tenants unconfirmed",
+          "https://www.simpsoncre.com/development/angier-myrtle-village"
+        ]
+      ]
+    },
+    "dunn": {
+      "county": "Harnett",
+      "projects": [
+        [
+          "East End at Harnett Crossing",
+          "Proposed eight retail spaces; tenants unconfirmed",
+          "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/"
+        ]
+      ]
+    },
+    "coats": {
+      "county": "Harnett",
+      "projects": [
+        [
+          "Rhetson commercial development",
+          "Approval reported April 9 2026; tenant unconfirmed",
+          "https://boardwalkai.com/development/north-carolina/harnett/"
+        ]
+      ]
+    }
+  }
+}
