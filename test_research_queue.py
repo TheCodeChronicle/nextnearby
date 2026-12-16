@@ -112,5 +112,19 @@ class SourceInventoryTests(unittest.TestCase):
         from research_sources import inventory
         self.assertEqual(inventory({"records": []})["unique_sources"], 0)
 
+class DateCandidateTests(unittest.TestCase):
+    def test_extraction_and_collection_reference(self):
+        from research_queue import date_candidates
+        row = {"reported_stage": "Approved September 3, 2026",
+               "source_freshness": "Reviewed December 15, 2026"}
+        found = date_candidates(row)
+        self.assertEqual([(x["date"], x["kind"]) for x in found],
+                         [("2026-09-03", "unclassified_date"), ("2026-12-15", "collection_reference")])
+        self.assertNotIn("event_date", row)
+
+    def test_invalid_and_partial_dates(self):
+        from research_queue import date_candidates
+        self.assertEqual(date_candidates({"reported_stage": "February 30, 2026; 2026-13-01; March 2026"}), [])
+
 if __name__ == "__main__":
     unittest.main()
