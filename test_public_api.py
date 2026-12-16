@@ -182,3 +182,11 @@ class PublicApiTests(unittest.TestCase):
             self.assertIsNotNone(LOCAL.search(town))
         for phrase in ("plans to open","set to open","first location","relocates"):
             self.assertIsNotNone(SIGNAL.search(phrase))
+
+    def test_announcement_malformed_body_recovery(self):
+        from announcement_leads import parse_feed
+        from datetime import datetime, timezone
+        raw=b'<rss><channel><item><title>New restaurant opens in Apex</title><link>https://example.org/news</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate><description><b>broken</description></item></channel></rss>'
+        rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["status"],"unreviewed")
