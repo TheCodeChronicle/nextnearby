@@ -147,3 +147,31 @@ class PublicApiTests(unittest.TestCase):
         rows=parse_permits(raw,"COMMERCIAL",date(2026,12,15))
         self.assertEqual(len(rows),2)
         self.assertNotIn("Clayton",rows[1]["description"])
+
+    def test_harnett_projects_filter_and_privacy(self):
+        from datetime import datetime, timezone
+        applied=int(datetime(2026,12,10,tzinfo=timezone.utc).timestamp()*1000)
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.HARNETT_PROJECT_FIELDS.split(",")]}
+            if "returnIdsOnly" in url:
+                return {"objectIds":[1,2,3,4]}
+            base={"APPLIED":applied,"STATUS":"Pending","OWNER_NAME":"Private Example"}
+            return {"features":[{"attributes":{**base,"OBJECTID":i,"PROJECT_NO":"TEST-"+str(i),"LAND_USE":use,"STATUS":status}} for i,use,status in [(1,"Commercial","Pending"),(2,"Residential","Pending"),(3,"Commercial","Denied"),(4,"Commercial liquor store","Pending")]]}
+        rows=public_api.fetch_harnett_projects(date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["key"],"harnett-project:test-1")
+        self.assertEqual(rows[0]["status"],"proposed")
+        self.assertEqual(rows[0]["group"],"other")
+        self.assertNotIn("Private Example",str(rows))
+        self.assertIsNone(rows[0]["dates"]["completed"])
+
+    def test_harnett_projects_reject_incomplete_batch(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.HARNETT_PROJECT_FIELDS.split(",")]}
+            if "returnIdsOnly" in url:
+                return {"objectIds":[1]}
+            return {"features":[]}
+        with self.assertRaises(RuntimeError):
+            public_api.fetch_harnett_projects(date(2026,12,15),fetch)
