@@ -1,5 +1,6 @@
 """Publish searchable municipal project summaries, excluding supplemental research."""
 import json
+import hashlib
 from pathlib import Path
 import render
 from business_evidence import opening_label
@@ -22,7 +23,7 @@ def collect(root):
             group = render.project_group(p)
             if group not in {"business", "homes", "other"}:
                 continue
-            rows.append(dict(name=p["name"], town=town["name"], county=town.get("county", ""),
+            rows.append(dict(id=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32], name=p["name"], town=town["name"], county=town.get("county", ""),
                              slug=slug, group=group, business_categories=tags(p, group), stage=render.effective_status(p) or "unknown",
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
@@ -40,7 +41,7 @@ def generate(root=ROOT):
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
 <p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
-<script src="search.js" defer></script>"""
+<p id="save-feedback" role="status"></p><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""
     (folder / "index.html").write_text(page("Search developments", body, "../"), encoding="utf-8")
     print("Search records:", len(rows))
 

@@ -39,10 +39,10 @@ def generate(root=ROOT):
     (output / "index.html").write_text(page("Explore North Carolina", '<p>Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 
 def page(title, body, base):
-    active = "search" if title == "Search developments" else "map" if title == "Explore development map" else "regions"
+    active = "search" if title == "Search developments" else "map" if title == "Explore development map" else "saved" if title == "Saved developments" else "regions"
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{base}{path}"{current if key == active else ""}><span aria-hidden="true">{icon}</span>{label}</a>'
-        for key,path,icon,label in [("discover","","⌂","Discover"),("map","map/","◎","Map"),("search","search/","⚲","Search"),("regions","regions/","◇","Regions")])
+        for key,path,icon,label in [("discover","","⌂","Discover"),("map","map/","◎","Map"),("search","search/","⚲","Search"),("saved","saved/","♡","Saved"),("regions","regions/","◇","Regions")])
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0c192b"><title>NextNearby | {esc(title)}</title><link rel="icon" href="{base}nextnearby-icon-v2.svg"><link rel="apple-touch-icon" href="{base}nextnearby-touch-v2.png"><link rel="stylesheet" href="{base}premium.css"><link rel="stylesheet" href="{base}premium-explore.css"></head><body class="premium-explore"><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="{base}">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header><main><section class="hero"><p class="eyebrow">LOCAL DISCOVERY</p><h1>{esc(title)}</h1><p>Discover what's next, nearby.</p></section>{body}</main><footer><a href="{base}regions/">All regions</a> · <a href="{base}">Discover</a><p>Public records may be incomplete. Planned markets do not yet have full coverage.</p></footer></div><nav class="bottom-nav" aria-label="Main navigation">{nav}</nav><script src="{base}premium-town.js" defer></script><script src="{base}premium-explore.js" defer></script></body></html>"""
 
 

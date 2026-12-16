@@ -14,6 +14,7 @@
    if(type&&r.business_categories?.length){const labels=r.business_categories.map(k=>[...type.options].find(o=>o.value===k)?.textContent||k);node("p","Project type: "+labels.join(", "),card);}
    if(r.opening)node("p",r.opening,card);
    if(r.description)node("p",r.description.slice(0,240)+(r.description.length>240?"…":""),card);
+   if(r.id&&window.NextNearbyFavorites){const save=node("button","",card);save.type="button";save.className="save-project";const sync=()=>{const active=NextNearbyFavorites.has(r.id);save.textContent=active?"♥ Saved":"♡ Save";save.setAttribute("aria-pressed",String(active));};sync();save.addEventListener("click",()=>{try{NextNearbyFavorites.toggle(r.id);sync();const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent=NextNearbyFavorites.has(r.id)?"Development saved on this device.":"Development removed from Saved.";}catch(e){const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent="Unable to save on this device. Check browser storage settings.";}});}
    const a=node("a","View town records",card);
    if(/^[a-z0-9-]+$/.test(r.slug))a.href="../"+r.slug+"/";
   }
