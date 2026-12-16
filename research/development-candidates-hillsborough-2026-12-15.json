@@ -1,0 +1,82 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 3,
+  "records": [
+    {
+      "name": "Altera at Meadowlands",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/202/152",
+      "reported_stage": "October 2025 agreement allows up to 333 apartments; 10% affordable",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Shops at Waterstone",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
+      "reported_stage": "Subdivision and spine road planned",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "shops at waterstone"
+      ]
+    },
+    {
+      "name": "Oakdale Village",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
+      "reported_stage": "Remaining outparcel; phase I described as 16000 sq ft nonresidential",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "oakdale village – remaining outparcel"
+      ]
+    },
+    {
+      "name": "Persimmon at Cates Creek",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/122/152",
+      "reported_stage": "Construction listed as next step",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Collins Ridge",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/102/152",
+      "reported_stage": "Phase 1C construction drawings listed as next step",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Auman Village",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/104/152",
+      "reported_stage": "Recording and construction drawing review listed as next steps",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Future train station",
+      "source": "https://www.hillsboroughnc.gov/community/public-projects/future-train-station",
+      "reported_stage": "Planning and engineering",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Water and sewer facility expansion",
+      "source": "https://www.hillsboroughnc.gov/Home/Components/StaffDirectory/StaffDirectory/46/147",
+      "reported_stage": "Estimated $6 million; projected completion 2028",
+      "jurisdiction": "hillsborough",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    }
+  ]
+}
