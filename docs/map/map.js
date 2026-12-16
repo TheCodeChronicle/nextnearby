@@ -2,6 +2,31 @@
 (async()=>{
  const el=id=>document.getElementById(id);
  const town=el("map-town"), category=el("map-category"), stage=el("map-stage"), query=el("map-query"), list=el("map-list"), count=el("map-count"), more=el("map-more");
+ const saved=el("map-saved"),followed=el("map-followed"),reports=el("map-reports");
+ const feedback=el("map-feedback");
+ let savedIds=new Set(),timer;
+ function actions(parent,r){
+  if(!/^[a-f0-9]{32}$/.test(r.id))return;
+  const tools=add(parent,"div","");tools.className="map-actions";
+  add(tools,"a","Project details").href="../search/#project="+r.id;
+  if(!window.NextNearbyFavorites)return;
+  const b=add(tools,"button","");b.type="button";b.dataset.saveId=r.id;
+  function sync(button){
+   const active=savedIds.has(r.id);
+   button.textContent=active?"♥ Saved":"♡ Save";
+   button.setAttribute("aria-pressed",String(active));
+  }
+  sync(b);
+  b.onclick=()=>{
+   try{
+    const active=NextNearbyFavorites.toggle(r.id);
+    if(active)savedIds.add(r.id);else savedIds.delete(r.id);
+    document.querySelectorAll('[data-save-id="'+r.id+'"]').forEach(sync);
+    feedback.textContent=r.name+(active?" saved.":" removed from Saved.");
+    if(saved?.checked)filter();
+   }catch{feedback.textContent="Unable to update saved projects. Check browser storage.";}
+  };
+ }
  const colors={business:"#087d65",homes:"#245ba2",other:"#8054aa"};
  let map=null, layer=null, rows=[], matching=[], markers=[], limit=40, omitted=0;
  function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
@@ -11,29 +36,54 @@
    add(parent,"a","Opening source").href=r.opening_source;
    add(parent,"br","");
   }if(/^[a-z0-9-]+$/.test(r.slug)){const a=add(parent,"a","View town records");a.href="../"+r.slug+"/";}}
- function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);link(d,r);return d;}
+ function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);link(d,r);actions(d,r);return d;}
  function fit(){if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();
    matching.slice(0,limit).forEach((r,i)=>{const row=add(list,"div","");const b=add(row,"button",r.name+" — "+r.town+" · "+r.stage);b.type="button";
     if(map)b.addEventListener("click",()=>{map.setView(markers[i].getLatLng(),Math.max(map.getZoom(),14));markers[i].openPopup();});
     else {b.disabled=true;link(row,r);}
+    actions(row,r);
    });
    more.hidden=limit>=matching.length;
  }
  function filter(){
    const terms=query.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-   matching=rows.filter(r=>(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>(r.name+" "+r.town).toLowerCase().includes(t)));
+   clearTimeout(timer);
+   try{savedIds=new Set(window.NextNearbyFavorites?.read()||[]);}
+   catch{savedIds=new Set();feedback.textContent="Saved items unavailable on this device.";}
+   const slugs=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.slug));
+   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>(r.name+" "+r.town).toLowerCase().includes(t)));
    if(layer)layer.clearLayers();markers=[];
-   if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(detail(r));m.addTo(layer);markers.push(m);}}
+   if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
    count.textContent=matching.length+" mapped records match · "+omitted+" records lack usable coordinates"+(map?"":" · Map unavailable; list remains available.");
    limit=40;showList();fit();
+   list.scrollTop=0;
+   if(!matching.length)add(list,"p","No matching locations. Clear filters or try another town.");
  }
  try{
    const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();rows=data.records;omitted=data.missing_or_invalid_coordinates;
+   for(const r of rows)if(r.stage==="propsoed")r.stage="proposed";
    if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);}
    for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set(rows.map(r=>r[key]))].sort()){const o=add(select,"option",value);o.value=value;}
-   for(const c of [town,category,stage,query])c.addEventListener(c===query?"input":"change",filter);
+   if(!map){el("development-map").hidden=true;el("map-fit").hidden=true;}
+   const params=new URLSearchParams(location.search);
+   for(const control of [town,category,stage]){
+    const value=params.get(control.id.slice(4));
+    if([...control.options].some(o=>o.value===value))control.value=value;
+   }
+   for(const c of [town,category,stage,saved,followed,reports])if(c)c.addEventListener("change",filter);
+   if(saved)saved.checked=params.get("saved")==="1";
+   if(followed)followed.checked=params.get("following")==="1";
+   if(reports)reports.checked=params.get("openings")==="1";
+   query.oninput=()=>{clearTimeout(timer);timer=setTimeout(filter,150);};
+   el("map-reset")?.addEventListener("click",()=>{
+    for(const c of [query,town,category,stage])c.value="";
+    for(const c of [saved,followed,reports])c.checked=false;
+    feedback.textContent="";filter();
+   });
+   window.addEventListener("storage",e=>{if(!e.key||e.key.startsWith("nextnearby-"))filter();});
+   window.addEventListener("pageshow",e=>{if(e.persisted)filter();});
    el("map-fit").addEventListener("click",fit);more.addEventListener("click",()=>{limit+=40;showList();});filter();
  }catch(e){count.textContent="Development map data could not load. Please use universal search.";}
 })();

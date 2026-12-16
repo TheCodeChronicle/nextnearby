@@ -6,6 +6,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent/'docs')
 projects=json.loads(Path('search/projects.json').read_text())
 total=len(projects)
+mapped={r["id"] for r in json.loads(Path("map/projects.json").read_text())["records"]}
 history=json.loads(Path("search/milestones.json").read_text())
 def monthly(event,span,place=None):
  year,month=map(int,history["as_of"][:7].split("-"))
@@ -161,8 +162,25 @@ with sync_playwright() as p:
   a.wait_for_selector("#map-list button")
   a.locator("#map-town").select_option(label="Wendell")
   a.locator("#map-query").fill("Culver")
+  a.wait_for_timeout(250)
   if any(r["name"]=="Culver's" and r["slug"]=="wendell" for r in reports):
    assert a.locator('#map-list a:text("Opening source")').count()==1
+  a.locator("#map-reset").click()
+  a.locator("#map-reports").check()
+  assert a.locator("#map-list .map-actions a").count()==min(40,len([r for r in reports if r["id"] in mapped]))
+  a.locator("#map-reset").click()
+  a.locator("#map-followed").check()
+  assert "Cary" in a.locator("#map-list").inner_text()
+  a.locator("#map-saved").check()
+  a.locator("#map-reset").click()
+  a.evaluate("localStorage.removeItem('nextnearby-saved-v1')")
+  a.locator("#map-reset").click()
+  a.locator("#map-list .map-actions button").first.click()
+  a.locator("#map-saved").check()
+  assert a.locator("#map-list .map-actions a").count()==1
+  a.locator("#map-list .map-actions button").first.click()
+  assert a.locator("#map-list .map-actions a").count()==0
+  assert a.evaluate("document.body.scrollWidth")<=width
   assert not errors
   if width==390:
    source=b.new_page(viewport={"width":390,"height":820})

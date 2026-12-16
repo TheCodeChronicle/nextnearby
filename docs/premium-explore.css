@@ -82,3 +82,13 @@
 .project-close{float:right}
 .project-actions button{flex:auto}
 body:has(#project-panel[open]){overflow:hidden}
+.map-personal,.map-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.map-personal{margin:12px 0}
+.premium-explore .map-personal label{display:flex;align-items:center;gap:6px;min-height:44px;margin:0;padding:4px 10px;border:1px solid var(--line);border-radius:12px}
+.map-personal label:has(:checked){border-color:var(--brand);color:var(--brand)}
+.premium-explore .map-personal input{width:18px;min-height:18px;accent-color:var(--brand)}
+.map-actions a{display:inline-flex;align-items:center;min-height:44px}
+.map-actions{justify-content:space-between}
+.premium-explore #map-list .map-actions button{width:auto}
+#map-list>div{overflow-wrap:anywhere}
+#map-feedback:empty{display:none}

@@ -5,7 +5,7 @@ ROOT=Path(__file__).resolve().parent
 def generate(root=ROOT):
     folder=root/"docs"/"saved"
     folder.mkdir(parents=True,exist_ok=True)
-    body="""<nav class="saved-links" aria-label="Saved shortcuts"><a href="#followed-towns">My Towns</a><a href="../search/?openings=1">Opening reports</a><a href="../search/#watches">Search alerts</a></nav>
+    body="""<nav class="saved-links" aria-label="Saved shortcuts"><a href="#followed-towns">My Towns</a><a href="../map/?saved=1">Map saved projects</a><a href="../search/?openings=1">Opening reports</a><a href="../search/#watches">Search alerts</a></nav>
 <details class="intel" id="update-inbox"><summary>My updates<span id="update-total"></span></summary>
 <p>Each project appears once. Review affects only the selected source. Choose “All updates” to review every matching source. Manage <a href="../search/#town-updates">My Towns</a> or <a href="../search/#watches">search alerts</a>.</p>
 <label for="update-filter">Update source</label><select id="update-filter"><option value="all">All updates</option><option value="saved">Saved projects</option><option value="town">My Towns</option><option value="alert">Search alerts</option></select>

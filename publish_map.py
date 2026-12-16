@@ -47,7 +47,8 @@ def collect(root):
                              opening=opening_label(p) if group == "business" else "",
                              coordinates=point))
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
-            rows[-1].update(publication(reviews,reports,dict(rows[-1],id=identity),p,today))
+            rows[-1]["id"]=identity
+            rows[-1].update(publication(reviews,reports,rows[-1],p,today))
     return {"records": rows, "missing_or_invalid_coordinates": skipped}
 
 def generate(root=ROOT):
@@ -60,11 +61,14 @@ def generate(root=ROOT):
 <style>#development-map{height:clamp(320px,55vh,650px);border-radius:16px;background:#e6eef3;margin:12px 0;isolation:isolate}select,button{font:inherit;min-height:44px}#map-list{max-height:360px;overflow:auto}#map-list button{margin:3px 0;cursor:pointer} .map-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.map-controls label{display:block;font-weight:600}</style>
 <div class="map-controls"><div><label for="map-town">Town</label><select id="map-town"><option value="">All locations</option></select></div><div><label for="map-category">Category</label><select id="map-category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="map-stage">Status</label><select id="map-stage"><option value="">All statuses</option></select></div><button id="map-fit" type="button">Fit results</button></div>
 <label for="map-query">Search projects</label><input id="map-query" type="search" placeholder="Project name or town">
-<p id="map-count" role="status">Loading mapped records…</p><div id="development-map" aria-label="Interactive development map"></div>
+<div class="map-personal"><label><input type="checkbox" id="map-saved"> Saved only</label><label><input type="checkbox" id="map-followed"> My towns</label><label><input type="checkbox" id="map-reports"> Opening reports</label><button type="button" id="map-reset">Clear filters</button></div>
+<p id="map-feedback" role="status"></p><p id="map-count" role="status">Loading mapped records…</p><div id="development-map" aria-label="Interactive development map"></div>
 <p>Green: business · Blue: housing · Purple: other. Only records with reported coordinates are mapped.</p>
 <h2>Matching locations</h2><div id="map-list"></div><p><button id="map-more" hidden type="button">Show more</button></p><p><a href="../search/">Search all published development records, including those without coordinates</a>.</p>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="map.js" defer></script>"""
-    (folder / "index.html").write_text(page("Explore development map", body, "../"), encoding="utf-8")
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="map.js" defer></script>"""
+    (folder / "index.html").write_text(page("Explore development map", body, "../").replace("</head>",
+        '<link rel="canonical" href="https://thecodechronicle.github.io/wake-watch/map/">'
+        '<meta name="description" content="Explore mapped North Carolina development records by town, category and project stage. Filter saved projects and municipal opening reports."></head>'), encoding="utf-8")
     print("Mapped records:", len(data["records"]), "without usable coordinates:", data["missing_or_invalid_coordinates"])
 
 if __name__ == "__main__":
