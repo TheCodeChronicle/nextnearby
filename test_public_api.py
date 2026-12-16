@@ -28,3 +28,13 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual([p["name"] for p in public_api.fetch_lee("sanford",fetch)],["Example retail"])
         self.assertEqual([p["name"] for p in public_api.fetch_lee("broadway",fetch)],["Example office"])
         self.assertEqual(public_api.fetch_lee("lee-county",fetch),[])
+
+    def test_raleigh_permit_dedup_and_no_construction_inference(self):
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.RALEIGH_FIELDS.split(",")]}
+            return {"features":[{"attributes":{"OBJECTID":1,"permitnum":"TEST-1","projectname":"Example grocery","permitclassmapped":"Commercial","workclassmapped":"New Building","issueddate":1797206400000}},{"attributes":{"OBJECTID":2,"permitnum":"TEST-2","projectname":"Example homes","permitclassmapped":"Residential","workclassmapped":"New Building"}}]}
+        rows=public_api.fetch_raleigh_permits(date(2026,12,15),fetch)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["status"],"approved")
+        self.assertIsNone(rows[0]["dates"]["construction_start"])
