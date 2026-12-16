@@ -35,3 +35,18 @@ jobs:
           print("Research files:", queue["files_examined"])
           print("Review flags:", queue["flags"])
           PY
+      - name: Write review summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import os, json
+          from pathlib import Path
+          p = Path(os.environ["RUNNER_TEMP"]) / "research-review.json"
+          if p.exists():
+              q = json.loads(p.read_text())
+              lines = ["## Research review", "", f"Files: {q['files_examined']}", f"Records: {q['record_count']}", "", "| Flag | Count |", "|---|---:|"]
+              lines += [f"| {k} | {v} |" for k,v in q["flags"].items()]
+              lines += ["", f"Input errors: {len(q['errors'])}", "Publication remains disabled."]
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+                  f.write("\n".join(lines) + "\n")
+          PY
