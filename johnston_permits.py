@@ -5,6 +5,7 @@ from urllib.request import Request,urlopen
 from urllib.parse import urlencode
 from urllib.robotparser import RobotFileParser
 import re
+import time
 
 ENDPOINT="https://www.johnstonnc.gov/insp/worktypelookupbydate.cfm"
 AGENT="WakeWatchPublicRecords/1.0"
@@ -79,8 +80,19 @@ def fetch_johnston(today):
     robots=RobotFileParser("https://www.johnstonnc.gov/robots.txt")
     robots.read()
     if not robots.can_fetch(AGENT,ENDPOINT): raise RuntimeError("Automated access disallowed")
-    # Start with the one category whose live result layout has been diagnosed.
-    category="COMMERCIAL"
+    # Preserve the verified base feed even if supplemental categories fail.
+    records=fetch_category(today,"COMMERCIAL")
+    for category in CATEGORIES[1:]:
+        try:
+            time.sleep(1)
+            extra=fetch_category(today,category)
+            print("Johnston supplemental category:",category,"validated records:",len(extra))
+            records.extend(extra)
+        except Exception as exc:
+            print("Johnston supplemental category:",category,"unverified:",type(exc).__name__)
+    return list({r["key"]:r for r in reversed(records)}.values())
+
+def fetch_category(today,category):
     payload=urlencode({"worktypelist":category,"BeginDate":(today-timedelta(days=30)).strftime("%m/%d/%Y"),"EndDate":(today+timedelta(days=1)).strftime("%m/%d/%Y"),"PermitSearch":"Search"}).encode()
     with urlopen(Request(ENDPOINT,data=payload,headers={"User-Agent":AGENT}),timeout=20) as response:
         raw=response.read(2000001)
