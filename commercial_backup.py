@@ -57,6 +57,9 @@ def inspect(path):
             elif kind=="offer":
                 raw.pop("duration_days",None)
                 if normalize_offer(raw,config)["code"]!=key:raise ValueError("Offer identity mismatch")
+            elif kind=="member":
+                from accounts import validate_member
+                validate_member(key,raw,config)
             elif (kind,key)!=("pricing","membership"):
                 raise ValueError("Unknown record type")
             current[(kind,key)]=(version,payload)

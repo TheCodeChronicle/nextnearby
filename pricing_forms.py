@@ -18,7 +18,7 @@ def render(store,token):
         choices="".join(f'<label><input type="checkbox" name="{key}_features" value="{esc(f)}" {"checked" if f in p["features"] else ""}>{esc(f.replace("_"," ").title())}</label>' for f in allowed)
         blocks.append(f'<article><h3>{esc(p["name"])}</h3><div class="form-grid">{price}{limits}</div><details><summary>Additional features at this tier</summary><div class="feature-checks">{choices}</div></details></article>')
     history=store.history("pricing","membership")
-    return f'<section><h2>Membership pricing · v{version}</h2><p>Local proposed pricing only. Higher tiers inherit lower-tier features. Existing public access is unchanged.</p><form method="post"><input type="hidden" name="token" value="{esc(token)}"><input type="hidden" name="kind" value="pricing"><input type="hidden" name="version" value="{version}">{"".join(blocks)}<button>Save test pricing</button></form><details><summary>Pricing audit history ({len(history)})</summary><pre>{esc(json.dumps(history,indent=2))}</pre></details></section>'
+    return f'<section><h2>Membership pricing · v{version}</h2><p>Local proposed pricing only. Higher tiers inherit lower-tier features. Existing public access is unchanged.</p><form method="post"><input type="hidden" name="token" value="{esc(token)}"><input type="hidden" name="action" value="pricing"><input type="hidden" name="version" value="{version}">{"".join(blocks)}<button>Save test pricing</button></form><details><summary>Pricing audit history ({len(history)})</summary><pre>{esc(json.dumps(history,indent=2))}</pre></details></section>'
 
 def parse(fields,config):
     def one(key):

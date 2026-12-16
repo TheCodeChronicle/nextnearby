@@ -9,10 +9,38 @@ from commercial_store import Store
 from command_forms import form,parse
 import pricing_forms
 
-def page(store,token,message=""):
+from datetime import date
+from http.cookies import SimpleCookie
+from getpass import getpass
+from local_auth import Auth
+from accounts import assign, effective, member
+
+
+def account_panel(store,auth,token):
+    parts=["<h2>Test memberships</h2><p>Trials and complimentary grants revert to Explorer. Leave offer blank for catalog pricing.</p>"]
+    for name,(role,*_) in sorted(auth.accounts.items()):
+        if role not in ("customer","partner"):
+            continue
+        v,d,_=effective(store,name,date.today())
+        options="".join('<option '+('selected' if p['id']==d['plan'] else '')+'>'+p['id']+'</option>' for p in store.config['plans'])
+        partner='<label>Campaign ID<input name="campaign" value="'+html.escape(d["campaign"])+'"></label>' if role=="partner" else ""
+        history=html.escape(json.dumps(store.history("member",name),indent=2))
+        parts.append(f"""<article><h3>{name} · {role}</h3><form method="post">
+        <input type="hidden" name="token" value="{token}"><input type="hidden" name="action" value="member">
+        <input type="hidden" name="version" value="{v}"><input type="hidden" name="name" value="{name}">
+        <div class="form-grid"><label>Plan<select name="plan">{options}</select></label>
+        <label>Offer code<input name="code" value="{html.escape(d['offer'])}"></label>{partner}
+        <label>Access<select name="active"><option>active</option><option {'selected' if not d['active'] else ''}>suspended</option></select></label></div>
+        <button>Save membership</button></form><details><summary>Account history</summary><pre>{history}</pre></details></article>""")
+    return "".join(parts)
+
+
+def page(store,token,message="",role="owner",extra=""):
+
     esc=lambda x:html.escape(str(x),quote=True)
-    sections=[pricing_forms.render(store,token)]
-    for kind in ("campaign","offer"):
+    sections=[extra]
+    if role=="owner":sections.append(pricing_forms.render(store,token))
+    for kind in (("campaign","offer") if role in ("owner","admin") else ()):
         cards=[]
         for item in store.list(kind):
             history=store.history(kind,item["id"])
@@ -25,15 +53,52 @@ def page(store,token,message=""):
         sections.append(f'<section><h2>{kind.title()}s</h2><details><summary>Create test {kind}</summary>{form(kind,example,token,0)}</details>{"".join(cards)}</section>')
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby Command Admin</title><style>
     *{{box-sizing:border-box}}body{{background:#0b1524;color:#f2f7fc;font:16px/1.5 system-ui;margin:0}}main{{max-width:1000px;margin:auto;padding:20px}}h1{{color:#40d9b0}}article,details{{background:#17273a;border:1px solid #304256;border-radius:14px;padding:16px;margin:12px 0}}textarea{{display:block;width:100%;min-height:270px;background:#0b1524;color:white;border:1px solid #587087;padding:12px;font:14px monospace;border-radius:8px}}button{{min-height:44px;padding:8px 18px;background:#40d9b0;border:0;border-radius:10px;color:#0b1524;font-weight:700;margin-top:8px}} .form-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}}label{{display:grid;gap:5px;font-size:14px}}input,select{{width:100%;min-height:44px;background:#0b1524;color:white;border:1px solid #587087;border-radius:8px;padding:9px;font:inherit}} .feature-checks{{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px}}.feature-checks label{{display:flex;align-items:center;gap:8px}}.feature-checks input{{width:20px;min-height:20px;accent-color:#40d9b0}}pre{{white-space:pre-wrap;overflow-wrap:anywhere}}summary{{cursor:pointer}}.notice{{color:#b2c1d2}}
-    </style></head><body><main><h1>NextNearby. Command Admin</h1><p class="notice">Local test mode only. Synthetic data only. No real customer accounts, payments or ad publication. Do not expose this application online.</p><p role="status">{esc(message)}</p>{"".join(sections)}</main></body></html>"""
+    </style></head><body><main><h1>NextNearby. {"Command Center" if role in ("owner","admin") else role.title()+" portal"}</h1><p class="notice">Local test mode only. Synthetic data only. No real customer accounts, payments or ad publication. Do not expose this application online.</p><p role="status">{esc(message)}</p>{"".join(sections)}</main></body></html>"""
 
-def handler(store,token,port):
+def handler(store,auth,port):
     class Handler(BaseHTTPRequestHandler):
+        timeout=10
+
+        def identity(self):
+            cookie=SimpleCookie()
+            cookie.load(self.headers.get("Cookie",""))
+            self.sid=cookie["nn"].value if "nn" in cookie else ""
+            self.user=auth.session(self.sid)
+            if self.user and not member(store,self.user["username"])[1]["active"]:
+                auth.logout(self.sid)
+                self.user=None
+
         def allowed(self):
-            return self.headers.get("Host") in (f"127.0.0.1:{port}",f"localhost:{port}")
-        def send_page(self,code=200,message=""):
-            data=page(store,token,message).encode()
+            return self.path=="/" and self.headers.get_all("Host")==[f"127.0.0.1:{port}"]
+
+        def send_page(self,code=200,message="",cookie=None):
+            if not self.user:
+                body=page(store,"",message,"login", """<form method="post">
+                <input type="hidden" name="action" value="login">
+                <label>Test username<input required name="username" autocomplete="username"></label>
+                <label>Password<input required type="password" name="password" autocomplete="current-password"></label>
+                <button>Sign in</button></form>""")
+            else:
+                name,role,token=(self.user[k] for k in ("username","role","csrf"))
+                extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
+                if role=="owner":
+                    extra+=account_panel(store,auth,token)
+                elif role in ("customer","partner"):
+                    _,d,features=effective(store,name,date.today())
+                    extra+=f"""<article><h2>{html.escape(d['plan'].title())}</h2>
+                    <p>Monthly preview ${d['cents']/100:.2f} · Billing disabled</p>
+                    <p>{html.escape(', '.join(features))}</p>"""
+                    if d["until"]:extra+="Benefit through "+html.escape(d["until"])
+                    extra+="</article>"
+                    if role=="partner":
+                        for c in store.list("campaign"):
+                            if c["id"]==d["campaign"]:
+                                extra+="<h2>Your test campaign</h2><pre>"+html.escape(json.dumps(c["record"],indent=2))+"</pre>"
+                body=page(store,token,message,role,extra)
+            data=body.encode()
             self.send_response(code)
+            if cookie is not None:
+                self.send_header("Set-Cookie","nn="+cookie+"; HttpOnly; SameSite=Strict; Path=/"+("" if cookie else "; Max-Age=0"))
             self.send_header("Content-Type","text/html; charset=utf-8")
             self.send_header("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'")
             self.send_header("Cache-Control","no-store")
@@ -42,24 +107,50 @@ def handler(store,token,port):
             self.end_headers()
             self.wfile.write(data)
         def do_GET(self):
-            if not self.allowed() or self.path!="/":
-                self.send_error(403)
-                return
+            if not self.allowed():return self.send_error(403)
+            self.identity()
             self.send_page()
+
         def do_POST(self):
-            if not self.allowed() or self.path!="/" or self.headers.get("Origin") not in (f"http://127.0.0.1:{port}",f"http://localhost:{port}"):
-                self.send_error(403)
-                return
+            if not self.allowed() or self.headers.get_all("Origin")!=[f"http://127.0.0.1:{port}"]:
+                return self.send_error(403)
+            self.identity()
             try:
                 length=int(self.headers.get("Content-Length","0"))
                 if not 0<length<=32768 or self.headers.get_content_type()!="application/x-www-form-urlencoded":
-                    raise ValueError("Invalid request")
+                    return self.send_error(400)
                 fields=parse_qs(self.rfile.read(length).decode(),strict_parsing=True,max_num_fields=128,keep_blank_values=True)
-                if not secrets.compare_digest(fields["token"][0],token):
-                    self.send_error(403)
-                    return
-                kind=fields["kind"][0]
-                expected=int(fields["version"][0])
+                def one(key):
+                    value,=fields[key]
+                    return value
+                kind=one("action")
+                if kind=="login":
+                    sid=auth.login(one("username"),one("password"))
+                    if not sid or not member(store,one("username"))[1]["active"]:
+                        if sid:auth.logout(sid)
+                        return self.send_page(401,"Sign-in unavailable.")
+                    auth.logout(self.sid)
+                    self.user=auth.session(sid)
+                    return self.send_page(cookie=sid)
+                if not self.user or not secrets.compare_digest(one("token"),self.user["csrf"]):
+                    return self.send_error(403)
+                if kind=="logout":
+                    auth.logout(self.sid)
+                    self.user=None
+                    return self.send_page(cookie="")
+                if kind=="member":
+                    if self.user["role"]!="owner":return self.send_error(403)
+                    name=one("name")
+                    role=auth.accounts[name][0]
+                    if role not in ("customer","partner") or one("active") not in ("active","suspended"):
+                        return self.send_error(403)
+                    assign(store,name,self.user["username"],int(one("version")),one("plan"),one("code"),
+                           one("active")=="active",one("campaign") if role=="partner" else "",date.today())
+                    if one("active")=="suspended":
+                        auth.sessions={k:v for k,v in auth.sessions.items() if v[0]!=name}
+                    return self.send_page(message="Test membership saved.")
+                if not auth.permits(self.sid,kind+"_write"):return self.send_error(403)
+                expected=int(one("version"))
                 if kind=="pricing":
                     version=store.save_pricing(pricing_forms.parse(fields,store.config),expected)
                 else:
@@ -74,11 +165,18 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--database",required=True)
     p.add_argument("--port",type=int,default=8765)
+    p.add_argument("--account",action="append",default=[],metavar="ROLE:USERNAME")
     args=p.parse_args()
+    import os
+    os.umask(0o077)
+    auth=Auth()
+    for pair in ["owner:owner"]+args.account:
+        role,name=pair.split(":",1)
+        auth.add(name,getpass(f"Synthetic password for {name} (12–128 characters): "),role)
     if not 1024<=args.port<=65535:
         raise SystemExit("Invalid port")
     store=Store(args.database)
-    server=HTTPServer(("127.0.0.1",args.port),handler(store,secrets.token_hex(32),args.port))
+    server=HTTPServer(("127.0.0.1",args.port),handler(store,auth,args.port))
     print(f"Local test admin: http://127.0.0.1:{args.port}/",flush=True)
     try:server.serve_forever()
     except KeyboardInterrupt:pass

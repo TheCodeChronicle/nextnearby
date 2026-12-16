@@ -25,7 +25,7 @@ def form(kind,raw,token,version):
     else:
         body=field(key,"Offer code",**readonly)+select("kind","Offer type",KINDS)+select("plan","Membership tier",("plus","pro","business"))+field("value","Percentage or amount in cents (blank for free offers)","number",False,min=0,step=1)+field("benefit_days","Free access days (trial / complimentary only)","number",False,min=1,max=366)+select("existing_member_only","Existing members only",("false","true"))
     body+=field("start","Start date","date")+field("end","End date (or use duration)","date",False)+field("duration_days","Duration in days (or use end date)","number",False,min=1,max=3660)+select("state","Campaign / offer state",STATES)
-    return f'<form method="post"><input type="hidden" name="token" value="{esc(token)}"><input type="hidden" name="kind" value="{kind}"><input type="hidden" name="version" value="{version}"><input type="hidden" name="original" value="{esc(raw.get(key,"") if version else "")}"><div class="form-grid">{body}</div><p>Use either an end date or a duration, not both.</p><button>{"Save revision" if version else "Create test record"}</button></form>'
+    return f'<form method="post"><input type="hidden" name="token" value="{esc(token)}"><input type="hidden" name="action" value="{kind}"><input type="hidden" name="version" value="{version}"><input type="hidden" name="original" value="{esc(raw.get(key,"") if version else "")}"><div class="form-grid">{body}</div><p>Use either an end date or a duration, not both.</p><button>{"Save revision" if version else "Create test record"}</button></form>'
 
 def parse(kind,fields,version):
     def get(key,default=""):
