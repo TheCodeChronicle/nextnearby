@@ -1,0 +1,26 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 409,
+  "records": [
+    {
+      "name": "Jefferson Watts",
+      "source": "https://www.jpi.com/jpi-breaks-ground-on-jefferson-watts-in-durham-nc/",
+      "reported_stage": "Developer reports November 12 groundbreaking for 440 homes and $150 million project",
+      "event_date": "2026-11-12",
+      "jurisdiction": "durham",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Carolina Labs at Heritage Square",
+      "source": "https://carolinaresearchsquare.com/",
+      "reported_stage": "Developer describes ten-acre mixed-use project in three phases beginning in 2026; current phase unverified",
+      "event_date": null,
+      "jurisdiction": "durham",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
