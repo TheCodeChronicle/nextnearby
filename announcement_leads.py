@@ -52,7 +52,10 @@ def permitted(url):
 def parse_feed(raw,source,now):
     # Normalize HTML-only named entities often embedded in WordPress RSS.
     # Preserve the five XML entities and never resolve external entities.
-    if re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b", raw, re.I):
+    # Remove declarations from the XML prolog only; never resolve DTD entities.
+    # A declaration-like string inside CDATA is harmless and must not reject RSS.
+    start=re.search(br"<(?:rss\b|feed\b|[\w-]+:feed\b)",raw,re.I)
+    if start and re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b",raw[:start.start()],re.I):
         raise ValueError("DTD/entity declarations are not accepted")
     def repair_entity(m):
         name=m.group(1).decode("ascii")
