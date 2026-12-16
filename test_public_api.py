@@ -175,3 +175,10 @@ class PublicApiTests(unittest.TestCase):
             return {"features":[]}
         with self.assertRaises(RuntimeError):
             public_api.fetch_harnett_projects(date(2026,12,15),fetch)
+
+    def test_announcement_geographic_coverage(self):
+        from announcement_leads import LOCAL, SIGNAL
+        for town in ("Apex","Coats","Dunn","Benson","Kenly","Selma","Broadway","Durham County","Chatham County"):
+            self.assertIsNotNone(LOCAL.search(town))
+        for phrase in ("plans to open","set to open","first location","relocates"):
+            self.assertIsNotNone(SIGNAL.search(phrase))
