@@ -2,6 +2,7 @@
 (async () => {
  const q=document.getElementById("project-query"),cat=document.getElementById("category"),town=document.getElementById("town"),out=document.getElementById("results"),count=document.getElementById("result-count"),more=document.getElementById("more");
  const type=document.getElementById("business-category");
+ const opening=document.getElementById("opening-only");
  const following=document.getElementById("following-only");
  let rows=[],limit=40, index=[], filtered=[];
  const byId=id=>document.getElementById(id);
@@ -58,7 +59,7 @@
    const meta=[["NextNearby Intelligence","Municipal record summary"],
     ["Generated UTC",new Date().toISOString()],["Measure",percent?"Share within location":"Count"],
     ["Query",f.query],["Category",f.category],["Business type",f.type],["Stage",f.stage],
-    ["Followed towns only",f.following?"Yes":"No"],["Coverage","May overlap. Not proof of openings."],[]];
+    ["Opening reports only",f.opening?"Yes":"No"],["Followed towns only",f.following?"Yes":"No"],["Coverage","May overlap. Not proof of openings."],[]];
    function csv(value){
     let s=String(value).replace(/[\r\n\t]/g," ");
     if(/^[\s\u0000-\u001f]*[=+@-]/.test(s))s="'"+s;
@@ -228,13 +229,13 @@
  function node(tag,value,parent){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
  function currentFilters(){
   return {query:q.value.trim(),category:cat.value,location:town.value,
-   type:type?.value||"",stage:stage?.value||"",following:!!following?.checked};
+   type:type?.value||"",stage:stage?.value||"",following:!!following?.checked,opening:!!opening?.checked};
  }
  function selectRecords(f,ignoreTown=false){
   const terms=f.query.toLowerCase().split(/\s+/).filter(Boolean);
   const followed=new Set(f.following&&window.NextNearbyTowns?NextNearbyTowns.read().map(t=>t.slug):[]);
   return rows.filter((r,i)=>(ignoreTown||!f.location||r.town===f.location)
-   &&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
+   &&(!f.opening||!!r.opening_source)&&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
    &&(!f.category||r.group===f.category)&&(!f.type||(r.business_categories||[]).includes(f.type))
    &&terms.every(t=>index[i].includes(t)));
  }
@@ -246,7 +247,7 @@
    const all=JSON.parse(localStorage.getItem(key)||"[]");
    if(!Array.isArray(all)||all.length>10||all.some(w=>!w||typeof w.name!=="string"||
      !w.filters||typeof w.filters.query!=="string"||!w.seen||typeof w.seen!=="object"))throw Error();
-   for(const w of all)w.filters.stage=normalizeStage(w.filters.stage);
+   for(const w of all){w.filters.stage=normalizeStage(w.filters.stage);w.filters.opening=!!w.filters.opening;}
    return all;
   }
   function snapshot(matches){
@@ -258,7 +259,7 @@
     note.textContent="A saved filter is no longer available. Save a new search to replace it.";
     return;
    }
-   q.value=f.query;following.checked=f.following;
+   q.value=f.query;following.checked=f.following;if(opening)opening.checked=!!f.opening;
    for(const [control,value] of controls)control.value=value;
    limit=40;show();
    count.tabIndex=-1;count.focus();count.scrollIntoView({block:"center"});
@@ -326,7 +327,7 @@
    if(all.some(w=>JSON.stringify(w.filters)===JSON.stringify(f)))return "Already tracking this search.";
    if(all.length>=10)return "Remove a search before adding another.";
    const name=[f.query,f.location,f.type?type.selectedOptions[0].text:f.category?cat.selectedOptions[0].text:"",
-    f.stage,f.following?"My towns":""].filter(Boolean).join(" · ");
+    f.stage,f.following?"My towns":"",f.opening?"Opening reports":""].filter(Boolean).join(" · ");
    all.unshift({name,filters:f,seen:snapshot(selectRecords(f))});
    return "Search saved on this device.";
   });
@@ -334,6 +335,7 @@
   update();
  }
  function show(){
+  if(opening)byId("opening-note").hidden=!opening.checked;
   cohort=selectRecords(currentFilters(),true);
   const matches=town.value?cohort.filter(r=>r.town===town.value):cohort;
   filtered=matches;insights();
@@ -378,13 +380,16 @@
   byId("reset-filters")?.addEventListener("click",()=>{
    for(const control of [q,cat,town,type,stage])if(control)control.value="";
    if(following)following.checked=false;
+   if(opening)opening.checked=false;
    limit=40;show();
   });
   if(type){const initialType=params.get("type");if([...type.options].some(o=>o.value===initialType)){type.value=initialType;if(initialType)cat.value="business";}type.addEventListener("change",()=>{if(type.value)cat.value="business";limit=40;show();});}
   for(const control of [q,cat,town])control.addEventListener(control===q?"input":"change",()=>{if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
+  if(opening){opening.checked=params.get("openings")==="1";opening.onchange=()=>{limit=40;show();};}
   if(following){following.checked=params.get("following")==="1";following.addEventListener("change",()=>{limit=40;show();});}
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
   savedSearches();
+  if(location.hash==="#watches"&&byId("watches")){byId("watches").open=true;byId("watches").scrollIntoView();}
  }catch(e){count.textContent="Search records could not load. Please use the town directory or try again.";}
 })();

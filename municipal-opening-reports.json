@@ -1,0 +1,98 @@
+[
+  {
+    "id": "4931d56e067497916719055a307c1044",
+    "name": "Culver's",
+    "checked": "2026-12-16",
+    "fingerprint": "ec9f244ec06decc8a7105cc1437624a5b51e257d98c4e51cad3f5a202f61b6f0"
+  },
+  {
+    "id": "c26c10f85e010afb91218bc0a86688ed",
+    "name": "Chipotle",
+    "checked": "2026-12-16",
+    "fingerprint": "a5b7ded0321ec16b87594d774c9da179177cfbd36da4197e1918a52bc0e608c5"
+  },
+  {
+    "id": "3e041cb6de2d463f1b357b05e8e63a5d",
+    "name": "City Barbecue",
+    "checked": "2026-12-16",
+    "fingerprint": "b25728e305c12f1f70a3029393a99c260e768d3255ac7b565586c83f96a5665d"
+  },
+  {
+    "id": "c6b9fa427febecfbc0c0d675d5b6d684",
+    "name": "Wendell Falls Fifth Third Bank",
+    "checked": "2026-12-16",
+    "fingerprint": "80cb5e48a937b72a89e9539cc6e2c4b065a256b8b401f614bad37283844f9843"
+  },
+  {
+    "id": "e961e80c4bbfbc7877a6c65936236de8",
+    "name": "Wake Med Emergency Facility",
+    "checked": "2026-12-16",
+    "fingerprint": "1be8d3bce8a7620dbafc226a1eac9fc54fab2a29e92fa232eb532a0dcb5dc6c0"
+  },
+  {
+    "id": "13a993bf9f99ef0f6ec87d28772f842c",
+    "name": "McDonald's",
+    "checked": "2026-12-16",
+    "fingerprint": "982da19bb8638f90ac6ec7441d0383843a8611e647d38baa470f39cec299a991"
+  },
+  {
+    "id": "d60193bab4c621c2cc9b4cf77700c85c",
+    "name": "Advance Auto",
+    "checked": "2026-12-16",
+    "fingerprint": "96189ce690446ca8da6d5263fb3defb7dacd32b6ee22fabb51b63e4bb76b9ddd"
+  },
+  {
+    "id": "99b503840c0f45f1d59ce2fc3c5e44d1",
+    "name": "Neuse River Vet",
+    "checked": "2026-12-16",
+    "fingerprint": "e73ce62bc7ad1e2150d337543ad56781584ad3aceaf84a617c09c55ad48b31ed"
+  },
+  {
+    "id": "4795efed44f1e9d9765334b396ae167f",
+    "name": "Wendy's",
+    "checked": "2026-12-16",
+    "fingerprint": "056dcfdc70402579ff99ea09b7fc2bb1a2fd24d8d262ce2700ede879137cbe6d"
+  },
+  {
+    "id": "d6d2af1f15c81568487fa81547b2e009",
+    "name": "Starbucks",
+    "checked": "2026-12-16",
+    "fingerprint": "e1e22c3eeda8f331c7c4620ce1333c668a7d316a741ef74e054de537f87e7dd5"
+  },
+  {
+    "id": "559123abae19cbf313d2a763fbe48848",
+    "name": "Heartland Dental",
+    "checked": "2026-12-16",
+    "fingerprint": "95937eea3475fa9543c924af2fda90e93278659d74a130eb86c74868b1502c27"
+  },
+  {
+    "id": "21404337ca2b0ed71ad6380970c10994",
+    "name": "Treelight Medical Office",
+    "checked": "2026-12-16",
+    "fingerprint": "575cad6345741fc09f6f388ddca4b29acf68a6429b31bac60db208b286faeb2a"
+  },
+  {
+    "id": "1de3e2aafeeef0e4612f5b96700bd989",
+    "name": "Bojangles",
+    "checked": "2026-12-16",
+    "fingerprint": "8e8a3efb34e82f26ec936b9fe0aa008326bfc728e8427e881c0c3bc2d6efb0ac"
+  },
+  {
+    "id": "1681e0b6a630e93d1eab5b7b388c900b",
+    "name": "Sherwin Williams",
+    "checked": "2026-12-16",
+    "fingerprint": "36c25edf6dc98e7e60844380d02feefa265b4113cdd133f4b164098be765d484"
+  },
+  {
+    "id": "56757c7c4eb16f8153ef67ec9dfd8076",
+    "name": "AutoZone",
+    "checked": "2026-12-16",
+    "fingerprint": "5877dce97ae784990a7f89dbe4435056ea1d74d68f07a7207d371feaf7e64c68"
+  },
+  {
+    "id": "30886a8d6f3afc6ab6ca6cff4ab74a18",
+    "name": "Chick-Fil-A",
+    "checked": "2026-12-16",
+    "fingerprint": "4832f36b290a36989770b82dd0a03dc05c5fa32a0859cd4efd9a1bdbc5e60ef5"
+  }
+]

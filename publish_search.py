@@ -2,7 +2,7 @@
 import json
 import hashlib
 from datetime import date
-from opening_reviews import load_reviews, evidence
+from opening_reviews import load_reviews, load_reports, publication
 from pathlib import Path
 import render
 from business_evidence import opening_label
@@ -31,6 +31,7 @@ def collect(root, timeline=None, today=None):
     today = today or date.today()
     rows = []
     reviews = load_reviews(root)
+    reports = load_reports(root)
     for path in sorted((root / "towns").glob("*.json")):
         town = json.loads(path.read_text())
         slug = town["slug"]
@@ -48,7 +49,7 @@ def collect(root, timeline=None, today=None):
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
-            rows[-1].update(evidence(reviews, rows[-1], p, today))
+            rows[-1].update(publication(reviews, reports, rows[-1], p, today))
             if timeline is not None:
                 timeline[rows[-1]["id"]] = milestone_months(p,today)
     return sorted(rows, key=lambda r: (r["name"].casefold(), r["town"]))
@@ -71,6 +72,8 @@ def generate(root=ROOT):
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
 <div class="filter-grid"><div><label for="stage-filter">Reported stage</label><select id="stage-filter"><option value="">All stages</option></select></div>
 <div><label for="reset-filters">Search controls</label><button type="button" id="reset-filters">Clear filters</button></div></div>
+<label class="following-filter"><input type="checkbox" id="opening-only"> Only show sourced opening reports</label>
+<p class="muted" id="opening-note" hidden>Reports describe a past opening. Check with the business for current hours.</p>
 <p><label class="following-filter"><input type="checkbox" id="following-only"> Only show my towns</label></p><details class="intel" id="watches"><summary>Saved search alerts<span id="watch-count"></span></summary>
 <p>Save up to 10 searches on this device. Check here on your next visit for new matches and stage changes. One record can appear in multiple alerts.</p>
 <button type="button" id="save-watch">Track current search</button><p role="status" id="watch-note"></p><div id="watch-list"></div>

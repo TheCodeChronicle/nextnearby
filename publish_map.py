@@ -1,6 +1,10 @@
 """Publish a map of existing municipal development records with reported coordinates."""
 import json
 import math
+import hashlib
+from datetime import datetime
+from zoneinfo import ZoneInfo
+from opening_reviews import load_reviews, load_reports, publication
 from pathlib import Path
 import render
 from business_evidence import opening_label
@@ -22,6 +26,8 @@ def coordinates(p):
 
 def collect(root):
     rows, skipped = [], 0
+    today=datetime.now(ZoneInfo('America/New_York')).date()
+    reviews,reports=load_reviews(root),load_reports(root)
     for path in sorted((root / "towns").glob("*.json")):
         town = json.loads(path.read_text())
         slug = town["slug"]
@@ -40,6 +46,8 @@ def collect(root):
                              stage=render.effective_status(p) or "unknown",
                              opening=opening_label(p) if group == "business" else "",
                              coordinates=point))
+            identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
+            rows[-1].update(publication(reviews,reports,dict(rows[-1],id=identity),p,today))
     return {"records": rows, "missing_or_invalid_coordinates": skipped}
 
 def generate(root=ROOT):

@@ -122,6 +122,48 @@ with sync_playwright() as p:
    a.locator("#trend-retry").click()
    a.wait_for_selector(".trend-stats")
    assert not errors
+  a.goto(f'http://127.0.0.1:{srv.server_port}/search/?openings=1')
+  a.wait_for_selector('#result-count:text("matching records")')
+  reports=[r for r in projects if r.get('opening_source')]
+  assert a.locator('#results article').count()==min(40,len(reports))
+  if reports:
+   assert a.locator('#results a:text("Opening source")').first.get_attribute("href")==reports[0]["opening_source"]
+   a.locator("#results .save-project").first.click()
+  a.locator("#reset-filters").click()
+  a.evaluate("""ids=>localStorage.setItem('nextnearby-saved-v1',JSON.stringify(ids))""",
+             [r['id'] for r in (reports[:1]+[x for x in projects if not x.get('opening_source')][:26])])
+  a.goto(f'http://127.0.0.1:{srv.server_port}/saved/')
+  a.wait_for_selector("#saved-results article")
+  assert a.locator("#saved-results article").count()==24
+  a.locator('#saved-more').click()
+  assert a.locator("#saved-results article").count()>=26
+  a.evaluate("""()=>{const k='nextnearby-reviewed-v1',seen=JSON.parse(localStorage[k]);for(const v of Object.values(seen))v.stage='Earlier';localStorage[k]=JSON.stringify(seen)}""")
+  a.reload()
+  a.wait_for_selector(".has-updates")
+  a.locator("#saved-view").select_option("changed")
+  a.locator("#mark-reviewed").click()
+  assert a.locator(".has-updates").count()==2+int(bool(reports))
+  if reports:
+   a.locator("#saved-view").select_option("opening")
+   assert a.locator("#saved-results article").count()==1
+   a.get_by_role("button",name="Remove",exact=True).click()
+   assert a.locator("#saved-results article").count()==0
+  a.locator("#saved-view").select_option("all")
+  assert a.evaluate('document.body.scrollWidth')<=width and not errors
+  a.evaluate("""()=>{const k='nextnearby-saved-v1';localStorage.setItem(k,JSON.stringify([...JSON.parse(localStorage[k]),'0'.repeat(32)]))}""")
+  a.reload()
+  a.wait_for_selector("#saved-results article")
+  a.locator("#saved-view").select_option("missing")
+  assert a.locator("#saved-results article").count()==1
+  assert "does not confirm a closure" in a.locator("#saved-results").inner_text()
+  a.route("https://unpkg.com/**",lambda route:route.abort())
+  a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
+  a.wait_for_selector("#map-list button")
+  a.locator("#map-town").select_option(label="Wendell")
+  a.locator("#map-query").fill("Culver")
+  if any(r["name"]=="Culver's" and r["slug"]=="wendell" for r in reports):
+   assert a.locator('#map-list a:text("Opening source")').count()==1
+  assert not errors
   a.close()
  b.close()
 srv.shutdown()

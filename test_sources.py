@@ -124,3 +124,19 @@ class Sources(unittest.TestCase):
         self.assertEqual(summary["combined"]["rows_with_repeated_reference"],8)
         with self.assertRaises(ValueError):
             permit_review(lambda permits,year:[] if year==2020 else loader(permits,year))
+
+    def test_municipality_report_guards(self):
+        from opening_reviews import fingerprint,publication
+        today=date(2026,12,16)
+        row=dict(id="a"*32,slug="wendell",name="Shop",group="business")
+        project=dict(id=123,name="Shop",description="Open for business",lat=35.7,lon=-78.4)
+        reports={row["id"]:dict(checked=today.isoformat(),fingerprint=fingerprint(project))}
+        def result(p=project,at=today,reviews=None):
+            return publication(reviews or {},reports,row,p,at)
+        self.assertIn("objectIds=123&",result()["opening_source"])
+        self.assertFalse(result(dict(project,lat=36)))
+        self.assertFalse(result(dict(project,description="Construction completed")))
+        self.assertFalse(result(at=today+timedelta(days=91)))
+        self.assertFalse(result(at=today-timedelta(days=1)))
+        self.assertFalse(result(reviews={row["id"]:{"decision":"withdrawn"}}))
+        self.assertFalse(publication({}, {}, row,project,today))

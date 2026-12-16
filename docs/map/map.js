@@ -5,8 +5,13 @@
  const colors={business:"#087d65",homes:"#245ba2",other:"#8054aa"};
  let map=null, layer=null, rows=[], matching=[], markers=[], limit=40, omitted=0;
  function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
- function link(parent,r){if(/^[a-z0-9-]+$/.test(r.slug)){const a=add(parent,"a","View town records");a.href="../"+r.slug+"/";}}
- function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening)add(d,"p",r.opening);link(d,r);return d;}
+ function link(parent,r){
+  if(typeof r.opening_source==="string"&&r.opening_source.startsWith("https://")){
+   add(parent,"p",r.opening);
+   add(parent,"a","Opening source").href=r.opening_source;
+   add(parent,"br","");
+  }if(/^[a-z0-9-]+$/.test(r.slug)){const a=add(parent,"a","View town records");a.href="../"+r.slug+"/";}}
+ function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);link(d,r);return d;}
  function fit(){if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();

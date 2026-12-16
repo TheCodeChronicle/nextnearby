@@ -50,3 +50,16 @@
 #trend-detail ul{padding-left:18px;font-size:14px}
 #trend-detail li{margin-bottom:10px}
 .trends button[hidden]{display:none}
+.saved-links,.saved-tools,#saved-results article>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.saved-links a{padding:10px 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);font-size:14px;font-weight:650}
+#watchboard>p,#followed-towns>p{color:var(--muted);font-size:14px}
+.saved-tools{margin:10px 0}
+.saved-tools select{flex:1;min-width:0}
+.saved-tools label{margin:0}
+.saved-tools button:disabled{opacity:.6}
+#saved-results .has-updates{border-color:var(--brand)}
+#saved-results .saved-change{font-weight:700;color:var(--brand);margin:0 0 10px}
+#saved-results article>a{display:block}
+#saved-results summary{cursor:pointer;padding:12px 0}
+#saved-results article>div{margin-top:8px}
+#followed-towns,#watches{scroll-margin-top:82px}

@@ -35,3 +35,45 @@ def evidence(reviews,row,project,today):
     if not 0<=(today-date.fromisoformat(item["checked"])).days<=90:
         return {}
     return dict(opening="Opening confirmed as of "+item["checked"],opening_source=item["source"])
+
+
+def load_reports(root):
+    path=root/"municipal-opening-reports.json"
+    if not path.exists():
+        return {}
+    rows=json.loads(path.read_text(encoding="utf-8"))
+    reports={}
+    for row in rows:
+        key=row["id"]
+        if (not re.fullmatch("[a-f0-9]{32}",key) or key in reports or
+                not re.fullmatch("[a-f0-9]{64}",row["fingerprint"])):
+            raise ValueError("Invalid municipal opening evidence")
+        date.fromisoformat(row["checked"])
+        reports[key]=row
+    return reports
+
+
+def fingerprint(project):
+    import hashlib
+    fields=["id","name","lat","lon","description","group","status"]
+    payload=json.dumps([project.get(field) for field in fields],separators=(",",":"))
+    return hashlib.sha256(payload.encode()).hexdigest()
+
+
+def publication(reviews,reports,row,project,today):
+    """Editorial decisions including withdrawals always override municipal statements."""
+    if row["id"] in reviews:
+        return evidence(reviews,row,project,today)
+    report=reports.get(row["id"])
+    if not report or row["slug"]!="wendell" or row["group"]!="business":
+        return {}
+    oid=project.get("id")
+    if (type(oid) is not int or row["name"]!=project.get("name") or
+            report["fingerprint"]!=fingerprint(project) or
+            not 0<=(today-date.fromisoformat(report["checked"])).days<=90):
+        return {}
+    source=("https://services5.arcgis.com/eqafRVo2WxMvxwGw/arcgis/rest/services/"
+            "Development_Projects_20250808/FeatureServer/0/query?objectIds="+str(oid)+
+            "&outFields=OBJECTID%2CPROJECT_NAME%2CDESCRIPTION%2CDEV_STATUS&returnGeometry=false&f=pjson")
+    return dict(opening="Town reports opened · Source checked "+report["checked"],
+                opening_source=source,opening_authority="municipality")
