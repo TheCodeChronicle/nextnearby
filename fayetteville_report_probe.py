@@ -89,6 +89,10 @@ def main():
     output.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
     print("Discovered reports:",len(result["reports"]))
     print("Sample schemas retrieved:",sum("headers" in s for s in result["samples"]))
+    for error in result["errors"]:
+        print("Archive diagnostic:", error)
+    for sample in result["samples"]:
+        print("Sample diagnostic:", json.dumps(sample, ensure_ascii=True))
     print("No permit rows published.")
     if result["errors"] or any("error" in s for s in result["samples"]):
         raise SystemExit("Source inspection incomplete; review artifact")
