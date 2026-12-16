@@ -1,0 +1,26 @@
+name: Cumberland recent review staging
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'stage_cumberland_reviews.py'
+      - 'test_stage_cumberland_reviews.py'
+      - '.github/workflows/cumberland-stage.yml'
+permissions:
+  contents: read
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_stage_cumberland_reviews
+      - run: python3 stage_cumberland_reviews.py --output "$RUNNER_TEMP/cumberland-summary.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cumberland-staging-summary
+          path: ${{ runner.temp }}/cumberland-summary.json
+          retention-days: 14
