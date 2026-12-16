@@ -3,6 +3,9 @@ on:
   schedule:
     - cron: "0 12 * * *"   # daily, 7-8am Eastern
   workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['render.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py']
 permissions:
   contents: write
 jobs:
@@ -11,7 +14,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: sudo apt-get install -y poppler-utils
+      - run: python3 -m unittest test_scrape
+      - run: python3 rebuild_cached.py
+        if: github.event_name == 'push'
       - run: python3 scrape.py
+        if: github.event_name != 'push'
       - name: Commit changes
         run: |
           git config user.name "wake-watch"
