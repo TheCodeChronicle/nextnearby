@@ -64,7 +64,27 @@ def parse_feed(raw,source,now):
         if decoded=="&"+name+";": return b"&amp;"+m.group(1)+b";"
         return "".join("&#"+str(ord(c))+";" for c in decoded).encode("ascii")
     raw=re.sub(br"&([A-Za-z][A-Za-z0-9]+);",repair_entity,raw)
-    root=ET.fromstring(raw)
+    try:
+        root=ET.fromstring(raw)
+    except ET.ParseError:
+        # Salvage only individually well-formed RSS items, never malformed content.
+        if not re.search(br"<rss\b",raw,re.I) or re.search(br"<!\s*(?:DOCTYPE|ENTITY)\b",raw,re.I):
+            raise
+        root=ET.Element("rss")
+        channel=ET.SubElement(root,"channel")
+        # Restrict fallback to metadata fields; discard descriptions and embedded HTML.
+        for fragment in re.findall(br"<item\b[^>]*>(.*?)</item\s*>",raw,re.I|re.S):
+            item=ET.Element("item")
+            for tag in (b"title",b"link",b"pubDate"):
+                matches=re.findall(br"<"+tag+br"(?:\s[^>]*)?>(.*?)</"+tag+br"\s*>",fragment,re.I|re.S)
+                if len(matches)!=1: break
+                try:
+                    field=ET.fromstring(b"<"+tag+b">"+matches[0]+b"</"+tag+b">")
+                except ET.ParseError: break
+                item.append(field)
+            if len(item)==3: channel.append(item)
+        if not len(channel): raise
+        print(source,"RSS recovery: metadata-only items",len(channel))
     if root.tag!="rss" and not root.tag.endswith("}feed"):
         raise ValueError("Not RSS or Atom")
     out=[]
