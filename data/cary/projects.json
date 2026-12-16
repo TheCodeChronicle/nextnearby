@@ -119,6 +119,31 @@
     "status_changed": null,
     "type": "Office, business or profession"
   },
+  "an:25-dp-11250": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2025-07-01"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-11250",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Dunkin - Bridge, Awning, & Menu Board Remodel",
+    "non_res_sq_ft": null,
+    "number": "25-DP-11250",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-11250",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "an:25-dp-5261": {
     "baseline": true,
     "dates": {
@@ -269,6 +294,31 @@
     "status_changed": null,
     "type": "Other freestanding non-stealth"
   },
+  "an:25-dp-6196": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-04-02",
+      "completed": "2025-10-10",
+      "construction_start": null,
+      "proposed": "2025-01-29"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-6196",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Bobs Discount Furniture - Storefront Modifications",
+    "non_res_sq_ft": null,
+    "number": "25-DP-6196",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-6196",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "an:25-dp-6236": {
     "baseline": true,
     "dates": {
@@ -298,6 +348,31 @@
     "status": "Approved",
     "status_changed": null,
     "type": "Mixed use"
+  },
+  "an:25-dp-6244": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-04-10",
+      "completed": "2025-12-10",
+      "construction_start": null,
+      "proposed": "2025-01-30"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-6244",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "First Citizens Bank - Site ADA Improvements",
+    "non_res_sq_ft": null,
+    "number": "25-DP-6244",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-6244",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:25-dp-6491": {
     "baseline": true,
@@ -419,6 +494,31 @@
     "status_changed": null,
     "type": "Homes"
   },
+  "an:25-dp-7725": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-05-01",
+      "completed": "2025-06-17",
+      "construction_start": null,
+      "proposed": "2025-03-24"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-7725",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Courtyard by Marriott Cary - Changes to Exterior Elevation",
+    "non_res_sq_ft": null,
+    "number": "25-DP-7725",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-7725",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "an:25-dp-7728": {
     "baseline": true,
     "dates": {
@@ -448,6 +548,31 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Detached dwelling"
+  },
+  "an:25-dp-7998": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-08-14",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2025-04-01"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-7998",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Cary Trenton Sub MP Telecommunications Tower",
+    "non_res_sq_ft": null,
+    "number": "25-DP-7998",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-7998",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:25-dp-8293": {
     "baseline": true,
@@ -538,6 +663,31 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Utility facility, major"
+  },
+  "an:25-dp-8858": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-06-06",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2025-04-23"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-8858",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Food Lion | Glenair Inc & Mayfair Plaza | Dumpster Enclosures",
+    "non_res_sq_ft": null,
+    "number": "25-DP-8858",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-8858",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:25-dp-8870": {
     "baseline": true,
@@ -748,6 +898,56 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Commercial"
+  },
+  "an:25-dp-9856": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-07-07",
+      "completed": "2025-10-15",
+      "construction_start": null,
+      "proposed": "2025-05-22"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-9856",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Crossroads Plaza - Add Light Pole",
+    "non_res_sq_ft": null,
+    "number": "25-DP-9856",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-9856",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "an:25-dp-9858": {
+    "baseline": true,
+    "dates": {
+      "approved": "2025-07-03",
+      "completed": "2026-01-08",
+      "construction_start": null,
+      "proposed": "2025-05-22"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:25-dp-9858",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "DOLLAR TREE - Elevation Changes, Paint, Deck, Landing",
+    "non_res_sq_ft": null,
+    "number": "25-DP-9858",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "25-DP-9858",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:25-dp-9944": {
     "baseline": true,
@@ -1318,6 +1518,31 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Bank, w/drive thru"
+  },
+  "an:26-dp-11511": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-07-01"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:26-dp-11511",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Preston Walk Lot 8 - Parking Requirement Revisions",
+    "non_res_sq_ft": null,
+    "number": "26-DP-11511",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "26-DP-11511",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:26-dp-11513": {
     "baseline": true,
@@ -2098,6 +2323,31 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Detached dwelling; Townhouse"
+  },
+  "an:26-dp-5079": {
+    "baseline": true,
+    "dates": {
+      "approved": "2026-02-02",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2025-12-08"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:26-dp-5079",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Enrigos Patio Enclosure",
+    "non_res_sq_ft": null,
+    "number": "26-DP-5079",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "26-DP-5079",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:26-dp-5197": {
     "baseline": true,
@@ -2999,6 +3249,31 @@
     "status_changed": null,
     "type": "School"
   },
+  "an:26-dp-8258": {
+    "baseline": true,
+    "dates": {
+      "approved": "2026-07-20",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-03-31"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:26-dp-8258",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Taco Bell - 1011 N Harrison Ave - Site & ADA Revisions",
+    "non_res_sq_ft": null,
+    "number": "26-DP-8258",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "26-DP-8258",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "an:26-dp-8393": {
     "baseline": true,
     "dates": {
@@ -3628,6 +3903,31 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Retail store"
+  },
+  "an:27-dp-0901": {
+    "baseline": true,
+    "dates": {
+      "approved": "2026-08-19",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-07-28"
+    },
+    "description": "Municipal development application; business opening not verified.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "key": "an:27-dp-0901",
+    "kind": "Commercial development",
+    "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+    "link_label": "Official development plan data",
+    "name": "Umi Sushi - Paint Exterior",
+    "non_res_sq_ft": null,
+    "number": "27-DP-0901",
+    "previous_status": null,
+    "source_adapter": "cary_plan_api",
+    "source_id": "27-DP-0901",
+    "status": "completed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "an:27-dp-1102": {
     "baseline": true,
@@ -5308,41 +5608,5 @@
     "status": "Proposed",
     "status_changed": null,
     "type": "Rezoning"
-  },
-  "the pagemore hotel": {
-    "name": "The Pagemore Hotel",
-    "status": "under construction",
-    "description": "186-room hotel at Fenton; developer targets fall 2027.",
-    "link": "https://www.mainsailhotels.com/mainsail-lodging-development-unveils-the-pagemore-hotel-at-fenton/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "esteamed coffee – high house road": {
-    "name": "Esteamed Coffee – High House Road",
-    "status": "Status unknown",
-    "description": "185 High House Road; second location anticipated late 2026, opening unverified.",
-    "link": "https://cary-nc-newsletter.beehiiv.com/p/welcome-to-cary-af6f",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
   }
 }

@@ -1,10 +1,10 @@
 {
   "slug": "cary",
   "name": "Cary",
-  "business": 96,
-  "building": 7,
-  "meetings": 4,
+  "business": 106,
+  "building": 6,
+  "meetings": 3,
   "agenda_items": 19,
   "commercial_leads": 0,
-  "project_coverage": "unknown"
+  "project_coverage": "available"
 }

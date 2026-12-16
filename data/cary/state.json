@@ -660,15 +660,6 @@
       "board": "Town Council",
       "canceled": false,
       "category": "Town Council",
-      "date": "2026-12-15",
-      "time": "17:15",
-      "title": "Town Council",
-      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6263"
-    },
-    {
-      "board": "Town Council",
-      "canceled": false,
-      "category": "Town Council",
       "date": "2027-01-14",
       "time": "17:00",
       "title": "Town Council",
@@ -773,5 +764,7 @@
       "title": "Town Council",
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6245"
     }
-  ]
+  ],
+  "project_coverage": "available",
+  "supplement_coverage": "available"
 }
