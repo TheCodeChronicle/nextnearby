@@ -1,0 +1,96 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 13,
+  "records": [
+    {
+      "name": "Chatham Park South Village",
+      "source": "https://pittsboronc.gov/m/newsflash/home/detail/262",
+      "reported_stage": "October 13 public comment notice for section plans covering 1341 acres; final decision unverified",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Lewis Freeman Park",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Construction; projected December 31 2026 completion",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "North Village Soccer Complex",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Draft agreements",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Salisbury Street Sidewalk",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Design",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "NC 902 Sidewalk",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Bids received; additional funding sought",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Town Hall",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Design",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Kiwanis Park improvements",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Procurement",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Town Lake Park",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Master plan review",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Roberson Creek",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "On hold until April 2027",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Sanford Road pedestrian improvements",
+      "source": "https://www.pittsboronc.gov/646/Town-Project-Tracker",
+      "reported_stage": "Planning",
+      "jurisdiction": "pittsboro",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    }
+  ]
+}
