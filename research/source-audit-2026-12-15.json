@@ -1270,6 +1270,322 @@
       ],
       "notes": "Follow published property listings",
       "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "CBRE press releases",
+      "url": "https://www.cbre.com/press-releases",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "CBRE Beaver Creek Crossings",
+      "url": "https://www.cbre.com/press-releases/cbre-announces-three-new-retail-leases-beaver-creek-crossings-apex",
+      "kind": "developer",
+      "scope": [
+        "apex"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "regional",
+      "name": "Regency Centers",
+      "url": "https://www.regencycenters.com/",
+      "kind": "developer",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon",
+        "durham",
+        "durham-county",
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield",
+        "carrboro",
+        "chapel-hill",
+        "hillsborough",
+        "pittsboro",
+        "angier",
+        "coats",
+        "dunn",
+        "lillington",
+        "sanford",
+        "broadway",
+        "lee-county"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "North Hills coming soon",
+      "url": "https://www.visitnorthhills.com/news/category/Coming%2BSoon",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Fenton tenant directory",
+      "url": "https://fentonnc.com/directory/",
+      "kind": "developer",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Horseshoe Hub RTP tenant directory",
+      "url": "https://www.horseshoertp.com/tenants",
+      "kind": "developer",
+      "scope": [
+        "durham",
+        "durham-county",
+        "morrisville"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Johnston economic development news",
+      "url": "https://www.growwithjoco.com/news/",
+      "kind": "official_news",
+      "scope": [
+        "archer-lodge",
+        "benson",
+        "clayton",
+        "four-oaks",
+        "kenly",
+        "selma",
+        "smithfield"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "johnston",
+      "name": "Clayton economic development",
+      "url": "https://www.thinkclaytonnc.org/",
+      "kind": "official_news",
+      "scope": [
+        "clayton"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "harnett",
+      "name": "Harnett economic development news",
+      "url": "https://www.harnettedc.org/news.asp",
+      "kind": "official_news",
+      "scope": [
+        "angier",
+        "coats",
+        "dunn",
+        "lillington"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Wake economic development news",
+      "url": "https://raleigh-wake.org/news-resources/news-feed",
+      "kind": "official_news",
+      "scope": [
+        "apex",
+        "cary",
+        "fuquay-varina",
+        "garner",
+        "holly-springs",
+        "knightdale",
+        "morrisville",
+        "raleigh",
+        "rolesville",
+        "wake-forest",
+        "wendell",
+        "zebulon"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Durham economic development",
+      "url": "https://dconc.gov/Economic-Development",
+      "kind": "official_news",
+      "scope": [
+        "durham",
+        "durham-county"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Chatham economic development news",
+      "url": "https://www.chathamedc.org/news/",
+      "kind": "official_news",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "BOLD commercial real estate",
+      "url": "https://www.boldcre.com/",
+      "kind": "developer",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh sign permit information",
+      "url": "https://raleighnc.gov/permits/services/sign-permit",
+      "kind": "official_directory",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Raleigh public records requests",
+      "url": "https://raleighnc.nextrequest.com/faqs",
+      "kind": "official_directory",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Cary development and permit routing",
+      "url": "https://www.carync.gov/business-development/developing-in-cary",
+      "kind": "official_directory",
+      "scope": [
+        "cary"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Regency Village District",
+      "url": "https://www.regencycenters.com/property/detail/423/Village-District",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Regency Sutton Square",
+      "url": "https://www.regencycenters.com/property/detail/60114/Sutton-Square",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "durham",
+      "name": "Regency Shops at Erwin Mill",
+      "url": "https://www.regencycenters.com/property/detail/60552/Shops-at-Erwin-Mill",
+      "kind": "developer",
+      "scope": [
+        "durham"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "chatham",
+      "name": "Downtown Pittsboro public properties",
+      "url": "https://pittsboronc.gov/597/Downtown-Pittsboro-Public-Properties",
+      "kind": "official_directory",
+      "scope": [
+        "pittsboro"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
+    },
+    {
+      "county": "wake",
+      "name": "Triangle Town Center directory",
+      "url": "https://www.triangletowncenter.com/directory",
+      "kind": "developer",
+      "scope": [
+        "raleigh"
+      ],
+      "notes": "Candidate source; distinguish current tenants, signed future tenants and unleased space. Verify access and jurisdiction.",
+      "status": "identified_not_integrated"
     }
   ],
   "last_audit": "2026-12-15"
