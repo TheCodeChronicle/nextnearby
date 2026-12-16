@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 30,
+    "available": 31,
     "empty_source": 2,
     "source_error": 1,
-    "not_connected": 14,
+    "not_connected": 13,
     "unknown": 0
   },
   "sources": [
@@ -373,26 +373,30 @@
     {
       "area": "NC Commerce",
       "source": "Announcement RSS",
-      "status": "not_connected",
-      "url": "../announcement-leads/"
+      "status": "available",
+      "url": "../announcement-leads/",
+      "manual_url": "https://www.commerce.nc.gov/news/press-releases"
     },
     {
       "area": "Triangle Food Blog",
       "source": "Announcement RSS",
       "status": "source_error",
-      "url": "../announcement-leads/"
+      "url": "../announcement-leads/",
+      "manual_url": "https://trianglefoodblog.com/"
     },
     {
       "area": "JoCo Report",
       "source": "Announcement RSS",
       "status": "not_connected",
-      "url": "../announcement-leads/"
+      "url": "../announcement-leads/",
+      "manual_url": null
     },
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
       "status": "empty_source",
-      "url": "../announcement-leads/"
+      "url": "../announcement-leads/",
+      "manual_url": null
     }
   ]
 }
