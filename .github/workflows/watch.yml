@@ -19,6 +19,10 @@ jobs:
         if: github.event_name == 'push'
       - run: python3 scrape.py morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary
         if: github.event_name == 'push'
+      - name: Validate Harnett county permit adapter
+        run: python3 -c 'from datetime import date; from public_api import fetch_harnett_permits; print("Harnett qualifying county permits:", len(fetch_harnett_permits(date.today())))'
+        continue-on-error: true
+        if: github.event_name == 'push'
       - run: python3 rebuild_cached.py
         if: github.event_name == 'push'
       - run: python3 scrape.py
