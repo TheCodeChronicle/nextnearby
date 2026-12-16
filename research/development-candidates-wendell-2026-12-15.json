@@ -1,0 +1,86 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 164,
+  "records": [
+    {
+      "name": "Lowes Foods — Wendell Commons",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Site work reported November 24",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "oid:136"
+      ]
+    },
+    {
+      "name": "Wawa",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Construction drawings in review December 4",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Chase Bank",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Site work reported August 6",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "oid:142"
+      ]
+    },
+    {
+      "name": "Nothing Bundt Cakes",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Listed opening soon September 9",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Wake Radiology",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Listed opening soon September 9",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Wendell Commerce Center buildings 1A, 1B, 1C",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Construction reported December 1",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Treelight Phase IV",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Construction reported November 24",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Wendell Exchange",
+      "source": "https://www.easternwakelocal.com/wendell",
+      "reported_stage": "Industrial and commercial PUD approved per November 30 update",
+      "jurisdiction": "wendell",
+      "opening_verified": false,
+      "source_freshness": "Search or source page reviewed December 15 2026; current individual status unverified",
+      "potential_existing_keys": [
+        "oid:178",
+        "oid:179",
+        "oid:204"
+      ]
+    }
+  ]
+}
