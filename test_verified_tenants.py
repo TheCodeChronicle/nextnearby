@@ -36,3 +36,8 @@ class TenantTests(unittest.TestCase):
         rows=tenants("Fuquay-Varina",{"id":315},date(2026,12,16))
         self.assertEqual(len(rows),4)
         self.assertTrue(all(r["status"]=="announced" for r in rows))
+    def test_peterson_individual_openings(self):
+        rows=tenants("Holly Springs",{"number":"16-DP-17-A04"},date(2026,12,16))
+        self.assertEqual(len(rows),4)
+        self.assertTrue(all(r["status"]=="open" for r in rows))
+        self.assertEqual(len({r["location"] for r in rows}),4)

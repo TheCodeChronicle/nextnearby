@@ -1,0 +1,48 @@
+{
+  "checked": "2026-12-16",
+  "notes": [
+    {
+      "town": "Holly Springs",
+      "project": "16-DP-17-A04",
+      "finding": "Developer reports completed mixed-use development; municipal record remains under construction. Four individually verified operating tenants recorded. Other directory entries require independent operating-status review.",
+      "source": "https://petersonproperties.co/peterson-station",
+      "directory": "https://petersonstationsunsetlake.com/retail/"
+    },
+    {
+      "town": "Apex",
+      "project": "Sweetwater",
+      "finding": "Developer confirms town center open. Exact phase association of individual tenants not established; do not assign to all phases.",
+      "source": "https://sweetwatertowncenter.com/"
+    },
+    {
+      "town": "Wendell",
+      "project": "Treelight Square",
+      "finding": "Two current operating businesses verified; exact municipal phase or parcel not established. Do not duplicate across overlapping municipal records.",
+      "businesses": [
+        {
+          "name": "Great Clips",
+          "address": "1940 Golden Spur Lane",
+          "source": "https://salons.greatclips.com/us/nc/wendell/1940-golden-spur-lane"
+        },
+        {
+          "name": "Tropical Smoothie Cafe",
+          "address": "1940 Golden Spur Lane",
+          "source": "https://locations.tropicalsmoothiecafe.com/nc/wendell/1940-golden-spur-ln"
+        }
+      ],
+      "developer": "https://www.wendellfalls.com/whats-happening/blog/posts-by-date/2025/september/two-new-businesses-open-at-treelight-square/"
+    },
+    {
+      "town": "Fuquay-Varina",
+      "project": "Bengal Towne Centre Lots 1 and 8",
+      "finding": "Town confirms construction; specific tenant opening not established.",
+      "source": "https://www.fuquay-varina.org/1819/Bengal-Towne-Centre-Lot-8"
+    },
+    {
+      "town": "Clayton",
+      "project": "Copper District",
+      "finding": "Developer reports in development; no opening attributed to infrastructure applications.",
+      "source": "https://craigdavisproperties.com/our-work/the-copper-district/"
+    }
+  ]
+}

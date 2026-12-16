@@ -57,6 +57,40 @@
         "source": "https://www.alpacachicken.com/location/holly-springs/",
         "verified": "2026-12-16"
       }
+    ],
+    "16-DP-17-A04": [
+      {
+        "id": "limra-peterson",
+        "name": "Limra Mediterranean Restaurant",
+        "status": "open",
+        "location": "3109 McChesney Hill Loop",
+        "source": "https://limramedi.com/visit",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "perch-peterson",
+        "name": "The Perch",
+        "status": "open",
+        "location": "1125 McChesney Hill Loop",
+        "source": "https://thirdperch.com/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "betty-jane-peterson",
+        "name": "Betty & Jane Boutique",
+        "status": "open",
+        "location": "3117 McChesney Hill Loop",
+        "source": "https://shopbettyandjane.com/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "aura-peterson",
+        "name": "Aura Nail House",
+        "status": "open",
+        "location": "3129 McChesney Hill Loop",
+        "source": "https://auranailhouseapex.com/",
+        "verified": "2026-12-16"
+      }
     ]
   },
   "Wendell": {
