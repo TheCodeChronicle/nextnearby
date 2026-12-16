@@ -352,3 +352,45 @@ class Portal(unittest.TestCase):
         page=self.request(**args,audit_page=1)
         self.assertIn("customer · v2</summary>",page)
         self.assertIn("0 matching events",self.request(**args,audit_page=0,audit_record="%"))
+
+    def test_remote_logout_boundaries(self):
+        self.login("partner")
+        other=self.cookie
+        self.cookie=""
+        self.login("customer")
+        first=self.cookie
+        first_token=self.token
+        self.cookie=""
+        body=self.login("customer")
+        self.assertIn("Active sessions (2)",body)
+        self.assertNotIn(first_token,body)
+        self.assertNotIn(first.split("=")[1],body)
+        ref=re.search('name="reference" value="([a-f0-9]{32})"',body)[1]
+        args=dict(action="revoke_session",reference=ref,token=self.token)
+        self.request(403,**dict(args,token="wrong"))
+        current=self.cookie
+        self.cookie=other
+        self.request(400,**dict(args,token=self.auth.session(other.split("=")[1])["csrf"]))
+        self.cookie=current
+        self.assertIn("Active sessions (1)",self.request(**args))
+        self.request(400,**args)
+        self.cookie=first
+        self.assertIn("Sign in",self.request())
+        self.cookie=other
+        self.assertIn("Account security",self.request())
+
+    def test_other_sessions_and_expiration(self):
+        self.auth.clock=lambda:100
+        sid=self.auth.login("customer","test-password",agent="Firefox/100 <script>")
+        self.auth.clock=lambda:101
+        second=self.auth.login("customer","test-password")
+        third=self.auth.login("customer","test-password")
+        self.assertEqual(len(self.auth.active_sessions(sid)),3)
+        self.assertEqual(self.auth.active_sessions(sid)[0]["browser"],"Firefox")
+        self.assertEqual(self.auth.revoke_other(sid,self.auth.active_sessions(sid)[0]["reference"]),0)
+        self.auth.clock=lambda:1900
+        self.assertEqual(self.auth.active_sessions(sid),[])
+        self.assertEqual(self.auth.revoke_other(sid,"others"),0)
+        self.assertEqual(self.auth.revoke_other(second,"others"),1)
+        self.assertIsNone(self.auth.session(third))
+        self.assertIsNotNone(self.auth.session(second))

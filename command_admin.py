@@ -78,6 +78,24 @@ def security_forms(token):
         </details>"""
 
 
+def session_panel(auth,sid,token):
+    sessions=auth.active_sessions(sid)
+    parts=[f'<details id="sessions"><summary>Active sessions ({len(sessions)})</summary>',
+           '<p>Browser names are estimates. Times are UTC. Signing out takes effect on the next request.</p>',
+           '<form method="post"><input type="hidden" name="action" value="revoke_session">',
+           f'<input type="hidden" name="token" value="{html.escape(token)}">']
+    for item in sessions:
+        label="This session" if item["current"] else "Other session"
+        parts.append(f"""<article><strong>{label} · {html.escape(item["browser"])}</strong>
+            <p>Signed in {item["started"]} UTC · {item["minutes"]} min remaining</p>""")
+        if not item["current"]:
+            parts.append(f'<button name="reference" value="{item["reference"]}">End this session</button>')
+        parts.append("</article>")
+    if len(sessions)>1:
+        parts.append('<button name="reference" value="others">End all other sessions</button>')
+    return "".join(parts)+"</form></details>"
+
+
 def handler(store,auth,port):
     if not isinstance(auth,Directory):
         raise TypeError("Portal requires persistent identity and factor checks")
@@ -110,6 +128,7 @@ def handler(store,auth,port):
             else:
                 name,role,token=(self.user[k] for k in ("username","role","csrf"))
                 extra=f'<form method="post">{name} · <input type="hidden" name="token" value="{token}"><button name="action" value="logout">Sign out</button></form>'
+                extra+=session_panel(auth,self.sid,token)
                 if role=="owner":
                     extra+=owner_history.panel(store,token,getattr(self,"audit_state",None))
                     extra+=partner_review.owner_panel(store,token)+account_panel(store,auth,token,getattr(self,"directory_state",None))
@@ -158,11 +177,12 @@ def handler(store,auth,port):
                         return self.send_page(400,"Recovery unavailable. Check the code or contact the local operator.")
                     return self.send_page(message="Password reset. Sign in again.",cookie="")
                 if kind=="login":
-                    sid=auth.login(one("username"),one("password"),one("otp") if "otp" in fields else "")
+                    sid=auth.login(one("username"),one("password"),one("otp") if "otp" in fields else "",agent=self.headers.get("User-Agent",""))
                     if not sid or not member(store,one("username"))[1]["active"]:
                         if sid:auth.logout(sid)
                         return self.send_page(401,"Sign-in unavailable.")
                     auth.logout(self.sid)
+                    self.sid=sid
                     self.user=auth.session(sid)
                     return self.send_page(cookie=sid)
                 if not self.user or not secrets.compare_digest(one("token"),self.user["csrf"]):
@@ -180,6 +200,11 @@ def handler(store,auth,port):
                         return self.send_page(400,"Check your current password and use a different new password.")
                     self.user=None
                     return self.send_page(message="Password changed. Sign in again.",cookie="")
+                if kind=="revoke_session":
+                    removed=auth.revoke_other(self.sid,one("reference"))
+                    if not removed:
+                        return self.send_page(400,"Session unavailable. Refresh the session list.")
+                    return self.send_page(message=f"Other sessions ended: {removed}.")
                 if kind=="logout":
                     auth.logout(self.sid)
                     self.user=None
@@ -217,7 +242,7 @@ def handler(store,auth,port):
                            one("active")=="active",one("campaign") if role=="partner" else "",date.today())
                     if one("active")=="suspended":
                         if isinstance(auth,Directory):auth.recovery.pop(name,None)
-                        auth.sessions={k:v for k,v in auth.sessions.items() if v[0]!=name}
+                        auth.revoke_user(name)
                     return self.send_page(message="Test membership saved.")
                 if not auth.permits(self.sid,kind+"_write"):return self.send_error(403)
                 expected=int(one("version"))

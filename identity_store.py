@@ -74,7 +74,7 @@ class Directory(Auth):
         if username not in self.accounts or self.accounts[username][0] not in ("owner","admin"):
             raise ValueError("Expected a privileged identity")
         self.factors.enroll(username,confirm)
-        self.sessions = {k:v for k,v in self.sessions.items() if v[0] != username}
+        self.revoke_user(username)
 
     def _reauth(self, name, current):
         if self.accounts[name][0] not in ("customer","partner"):
@@ -140,7 +140,7 @@ class Directory(Auth):
             db.commit()
         self.recovery.pop(name,None)
         self.accounts[name] = entry
-        self.sessions = {k:v for k,v in self.sessions.items() if v[0] != name}
+        self.revoke_user(name)
 
     def history(self):
         with closing(self.store.connect()) as db:
