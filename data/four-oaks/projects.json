@@ -1,1 +1,20 @@
-{}
+{
+  "potential pharmaceutical manufacturing site": {
+    "name": "Potential pharmaceutical manufacturing site",
+    "status": "Status unknown",
+    "description": "Town approved annexation of approximately 70 acres on NC 96 South in September 2025. Manufacturing tenant and construction remain unconfirmed.",
+    "link": "https://jocoreport.com/four-oaks-approves-annexation-of-site-eyed-for-pharmaceutical-development/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}
