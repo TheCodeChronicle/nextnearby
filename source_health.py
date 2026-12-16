@@ -19,7 +19,7 @@ def main():
             if kind != "Development map" and key not in state:
                 continue
             rows.append({"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"})
-    for slug,name in (("harnett","Harnett County"),("orange","Orange County")):
+    for slug,name in (("harnett","Harnett County"),("orange","Orange County"),("durham-region","Durham City and County")):
         path = ROOT/"data"/"county-leads"/(slug+".json")
         d = json.loads(path.read_text()) if path.exists() else {}
         rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})
