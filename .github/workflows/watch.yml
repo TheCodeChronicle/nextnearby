@@ -5,7 +5,7 @@ on:
   workflow_dispatch: {}
   push:
     branches: [main]
-    paths: ['render.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'source_health.py', 'probe_public_apis.py', 'test_public_api.py', 'towns/**', 'research/**']
+    paths: ['render.py', 'scrape.py', 'rebuild_cached.py', '.github/workflows/watch.yml', 'test_scrape.py', 'public_api.py', 'publish_county_leads.py', 'source_health.py', 'business_names.py', 'probe_public_apis.py', 'test_public_api.py', 'towns/**', 'research/**']
 concurrency:
   group: wake-watch-data-main
   cancel-in-progress: false
