@@ -17,12 +17,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
@@ -121,12 +121,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
@@ -239,12 +239,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
@@ -349,13 +349,13 @@
     {
       "area": "Harnett County permits",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/harnett-projects/"
     },
     {
