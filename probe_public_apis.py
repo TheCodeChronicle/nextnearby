@@ -21,6 +21,14 @@ def main():
                 raise RuntimeError("No layer metadata")
             fields = [{"name": f["name"], "alias": f.get("alias"), "type": f.get("type"), "domain": f.get("domain")} for f in m.get("fields", [])]
             print(json.dumps({"source":name,"fields":fields,"layers":m.get("layers",[]),"maxRecordCount":m.get("maxRecordCount")}))
+            if name == "harnett":
+                for where in ["1=1", "PermitType IS NOT NULL", "OBJECTID > 0"]:
+                    for extra in [{"returnCountOnly":"true"},{"outFields":"OBJECTID,PermitType,PermitSubType,OCCUPANCY_TYPE","returnGeometry":"false","resultRecordCount":5}]:
+                        try:
+                            data = fetch_json(url+"/query?"+urlencode({"where":where,"f":"json",**extra}))
+                            print(json.dumps({"source":name,"query_probe":where,"count":data.get("count"),"categories":[f.get("attributes",{}) for f in data.get("features",[])],"error":data.get("error")}))
+                        except Exception as e:
+                            print(json.dumps({"source":name,"query_probe":where,"error":str(e)}))
             for field in {"wake":["DISTRICT","PERMIT_TYPE","WORK_CLASS"],"harnett":["PermitType","PermitSubType","OCCUPANCY_TYPE"],"lee":["Jurisdicti","Status","Type"],"raleigh_pending":["permitclassmapped","workclassmapped"],"raleigh_issued":["permitclassmapped","workclassmapped"]}.get(name,[]):
                 try:
                     q = urlencode({"where":"1=1","outFields":field,"returnGeometry":"false","returnDistinctValues":"true","resultRecordCount":100,"f":"json"})
