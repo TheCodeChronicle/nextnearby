@@ -641,20 +641,46 @@ def render_page(state, today):
 
 
 def render_index(towns, today):
-    """Landing page: one card per town with a few headline numbers."""
+    """Landing page: distinguish municipal and county-level coverage."""
+    def is_county(t):
+        return t["name"].strip().casefold().endswith(" county") or t["slug"].endswith("-county")
+
     def card(t):
-        return (f'<a class="town" data-town="{esc(t["name"])}" data-county="{esc(t.get("county", "Wake"))}" href="{esc(t["slug"])}/"><h3>{esc(t["name"])}</h3>'
-                f'<p>{t["business"]} business projects &middot; {t["building"]} being built now</p>'
-                f'<p class="sub">{t.get("commercial_leads", 0)} potential commercial agenda leads</p>'
-                + ('<p class="sub">Development coverage incomplete</p>' if t.get("project_coverage") != "available" else '') +
-                f'<p class="sub">{t["meetings"]} upcoming meetings &middot; {t["agenda_items"]} agenda items tracked</p>'
-                f'<span class="go">See what&rsquo;s coming &rarr;</span></a>')
+        county = is_county(t)
+        incomplete = t.get("project_coverage") != "available"
+        business = t["business"]
+        building = t["building"]
+        stats = f'{business} business project{"s" if business != 1 else ""} tracked'
+        if building:
+            stats += f' &middot; {building} recorded under construction'
+        elif not incomplete:
+            stats += ' &middot; No confirmed construction in tracked records'
+        name = t["name"] + (" planning records" if county else "")
+        label = "County-level coverage" if county else "Municipal coverage"
+        leads = t.get("commercial_leads", 0)
+        return (f'<a class="town" data-town="{esc(t["name"])}" data-county="{esc(t.get("county", "Wake"))}" href="{esc(t["slug"])}/"><p class="sub">{label}</p><h3>{esc(name)}</h3>'
+                f'<p>{stats}</p>'
+                + (f'<p class="sub">{leads} potential commercial agenda lead{"s" if leads != 1 else ""}</p>' if leads else '')
+                + ('<p class="sub">Development coverage incomplete</p>' if incomplete else '')
+                + (f'<p class="sub">{t["meetings"]} upcoming meeting{"s" if t["meetings"] != 1 else ""}</p>' if t["meetings"] else '')
+                + (f'<p class="sub">{t["agenda_items"]} agenda item{"s" if t["agenda_items"] != 1 else ""} tracked</p>' if t["agenda_items"] else '')
+                + f'<span class="go">{"Explore county records" if county else "See what&rsquo;s coming"} &rarr;</span></a>')
     counties = {}
     for t in sorted(towns, key=lambda t: t["name"]):
         counties.setdefault(t.get("county", "Wake"), []).append(t)
-    cards = "".join(f'<section class="region-county"><h2 class="county">{esc(c)} County <span>{len(ts)} towns</span></h2>'
-                    f'<div class="towns">{"".join(card(t) for t in ts)}</div></section>'
-                    for c, ts in sorted(counties.items()))
+    sections = []
+    for c, ts in sorted(counties.items()):
+        municipal = [t for t in ts if not is_county(t)]
+        county = [t for t in ts if is_county(t)]
+        n = len(municipal)
+        label = f'{n} {"municipality" if n == 1 else "municipalities"}'
+        if county:
+            label += ' + county records' if n else ''
+            if not n:
+                label = 'County records'
+        sections.append(f'<section class="region-county"><h2 class="county">{esc(c)} County <span>{label}</span></h2>'
+                        f'<div class="towns">{"".join(card(t) for t in municipal + county)}</div></section>')
+    cards = "".join(sections)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
