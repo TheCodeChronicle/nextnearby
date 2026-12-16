@@ -1,0 +1,80 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Myrtle Village Shopping Center",
+      "category": "Retail",
+      "source": "https://www.simpsoncre.com/development/angier-myrtle-village",
+      "reported_stage": "Developer reports entitlement approved January 2025; planned 100000 sq ft grocery-anchored retail; tenant identity and opening unverified",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "myrtle village shopping center"
+      ]
+    },
+    {
+      "name": "The Gem at Old Stage",
+      "category": "Commercial",
+      "source": "https://rubyandcitrine.com/angier-nc-community-development/",
+      "reported_stage": "October 27 2026 developer article describes planned coworking and retail space",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Angier Plaza Phase II",
+      "category": "Planning",
+      "source": "https://www.angier.org/sites/g/files/vyhlif251/f/agendas/skm_c36820073017051.pdf#page=81",
+      "reported_stage": "Historical municipal agenda search excerpt names project; full record and current status require verification",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Highland Ridge",
+      "category": "Planning",
+      "source": "https://www.angier.org/sites/g/files/vyhlif251/f/agendas/skm_c36820073017051.pdf#page=81",
+      "reported_stage": "Historical municipal agenda search excerpt names project; full record and current status require verification",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Andrews Landing Townhomes",
+      "category": "Planning",
+      "source": "https://www.angier.org/sites/g/files/vyhlif251/f/agendas/skm_c36820073017051.pdf#page=81",
+      "reported_stage": "Historical municipal agenda search excerpt names project; full record and current status require verification",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Dupree Property",
+      "category": "Planning",
+      "source": "https://www.angier.org/sites/g/files/vyhlif251/f/agendas/skm_c36820073017051.pdf#page=81",
+      "reported_stage": "Historical municipal agenda search excerpt names project; full record and current status require verification",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Myrtle Village outparcels",
+      "category": "Retail",
+      "source": "https://www.loopnet.com/Listing/310-319-Matthews-Mill-Pond-Rd-Angier-NC/40345054/",
+      "reported_stage": "April 2026 leasing listing; parent development evidence, not separate confirmed tenant",
+      "jurisdiction": "angier",
+      "opening_verified": false,
+      "source_freshness": "Public search results reviewed December 15 2026; full source verification pending",
+      "potential_existing_keys": [
+        "myrtle village shopping center"
+      ]
+    }
+  ]
+}
