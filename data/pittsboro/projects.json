@@ -1,0 +1,92 @@
+{
+  "pecan jacks ice cream & candy kitchen": {
+    "name": "Pecan Jacks Ice Cream & Candy Kitchen",
+    "status": "Status unknown",
+    "description": "January 2027",
+    "link": "https://www.mosaicatchathampark.com/directory/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "new view eyecare": {
+    "name": "New View EyeCare",
+    "status": "Status unknown",
+    "description": "Spring 2027",
+    "link": "https://www.mosaicatchathampark.com/directory/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "first horizon bank": {
+    "name": "First Horizon Bank",
+    "status": "Status unknown",
+    "description": "2027",
+    "link": "https://www.mosaicatchathampark.com/directory/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "flying biscuit cafe": {
+    "name": "Flying Biscuit Cafe",
+    "status": "Status unknown",
+    "description": "Spring 2028 (revised)",
+    "link": "https://www.mosaicatchathampark.com/directory/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "la cucina della nonna": {
+    "name": "La Cucina della Nonna",
+    "status": "Status unknown",
+    "description": "Early 2027 restaurant phase",
+    "link": "https://chathamjournal.com/2026/09/07/a-cafe-first-a-kitchen-second-the-soco-reboot/",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}

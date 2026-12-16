@@ -1,0 +1,56 @@
+{
+  "slug": "pittsboro",
+  "name": "Pittsboro",
+  "county": "Chatham",
+  "base": "https://www.pittsboronc.gov",
+  "agendas": {
+    "type": "civicplus",
+    "listing_urls": [
+      "/AgendaCenter"
+    ],
+    "boards": [
+      "commissioner",
+      "planning",
+      "adjustment"
+    ]
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.pittsboronc.gov/AgendaCenter",
+    "map_page": "https://pittsboronc.gov/551/Interactive-Development-Map",
+    "map_label": "Interactive development map",
+    "contact": "Pittsboro Planning Department",
+    "meeting_place": "Chatham County Agriculture and Conference Center",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ],
+      [
+        "council",
+        "Board of Commissioners"
+      ],
+      [
+        "town board",
+        "Board of Commissioners"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify meeting information on the official site."
+  }
+}

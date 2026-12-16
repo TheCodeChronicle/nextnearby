@@ -1,0 +1,20 @@
+{
+  "myrtle village shopping center": {
+    "name": "Myrtle Village Shopping Center",
+    "status": "Status unknown",
+    "description": "Entitlement approved January 2025; tenants unconfirmed",
+    "link": "https://www.simpsoncre.com/development/angier-myrtle-village",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}

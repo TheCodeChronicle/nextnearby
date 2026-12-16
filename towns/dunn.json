@@ -1,0 +1,50 @@
+{
+  "slug": "dunn",
+  "name": "Dunn",
+  "county": "Harnett",
+  "base": "https://www.cityofdunn.org",
+  "agendas": {
+    "type": "pdflist",
+    "page": "https://www.cityofdunn.org/council-agendas-and-minutes.asp",
+    "board": "City Council"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.cityofdunn.org/council-agendas-and-minutes.asp",
+    "map_page": "https://www.cityofdunn.org/",
+    "map_label": "Municipal website / planning",
+    "contact": "Dunn Planning Department",
+    "meeting_place": "Dunn Municipal Building",
+    "governing": "City Council",
+    "agenda_due": null,
+    "canon": [
+      [
+        "commissioner",
+        "City Council"
+      ],
+      [
+        "council",
+        "City Council"
+      ],
+      [
+        "town board",
+        "City Council"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify meeting information on the official site."
+  }
+}

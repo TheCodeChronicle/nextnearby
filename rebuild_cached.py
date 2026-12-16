@@ -24,6 +24,7 @@ def main():
         summary["commercial_leads"] = len(render.commercial_agenda_leads(state, today))
         summary["project_coverage"] = state["project_coverage"]
         (data / "summary.json").write_text(json.dumps(summary, indent=2))
+        (ROOT / "docs" / slug).mkdir(parents=True, exist_ok=True)
         (ROOT / "docs" / slug / "index.html").write_text(render.render_page(state, today))
         summaries.append(dict(summary, county=town.get("county", "Wake")))
         print(slug, summary["commercial_leads"], summary["project_coverage"])

@@ -1,0 +1,56 @@
+{
+  "slug": "angier",
+  "name": "Angier",
+  "county": "Harnett",
+  "base": "https://www.angier.org",
+  "agendas": {
+    "type": "civicplus",
+    "listing_urls": [
+      "/AgendaCenter"
+    ],
+    "boards": [
+      "commissioner",
+      "planning",
+      "adjustment"
+    ]
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.angier.org/AgendaCenter",
+    "map_page": "https://www.angier.org/1284/Planning-Board",
+    "map_label": "Municipal website / planning",
+    "contact": "Angier Planning Department",
+    "meeting_place": "Angier Town Hall",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ],
+      [
+        "council",
+        "Board of Commissioners"
+      ],
+      [
+        "town board",
+        "Board of Commissioners"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify meeting information on the official site."
+  }
+}

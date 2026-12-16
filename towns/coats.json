@@ -1,0 +1,50 @@
+{
+  "slug": "coats",
+  "name": "Coats",
+  "county": "Harnett",
+  "base": "https://www.coatsnc.org",
+  "agendas": {
+    "type": "pdflist",
+    "page": "https://www.coatsnc.org/government/meeting_agendas_and_minutes.php",
+    "board": "Board of Commissioners"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.coatsnc.org/government/meeting_agendas_and_minutes.php",
+    "map_page": "https://www.coatsnc.org/",
+    "map_label": "Municipal website / planning",
+    "contact": "Coats Planning Department",
+    "meeting_place": "Coats Town Hall",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ],
+      [
+        "council",
+        "Board of Commissioners"
+      ],
+      [
+        "town board",
+        "Board of Commissioners"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify meeting information on the official site."
+  }
+}
