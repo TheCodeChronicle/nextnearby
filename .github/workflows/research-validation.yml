@@ -7,6 +7,7 @@ on:
       - 'research/**'
       - 'research_queue.py'
       - 'research_sources.py'
+      - 'tools/research-review.html'
       - 'publish_research.py'
       - 'test_research_queue.py'
       - '.github/workflows/research-validation.yml'
@@ -88,6 +89,8 @@ jobs:
               for row in q["records"]:
                   writer.writerow({key: safe(row.get(key)) for key in fields})
           PY
+      - name: Package offline review desk
+        run: cp tools/research-review.html "$RUNNER_TEMP/research-review.html"
       - name: Store review reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -97,5 +100,6 @@ jobs:
             ${{ runner.temp }}/research-review.json
             ${{ runner.temp }}/research-review.csv
             ${{ runner.temp }}/research-sources.json
+            ${{ runner.temp }}/research-review.html
           retention-days: 14
           if-no-files-found: error
