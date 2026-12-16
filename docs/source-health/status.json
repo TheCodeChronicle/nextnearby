@@ -1,9 +1,9 @@
 {
   "generated": "2026-12-16",
   "counts": {
-    "available": 29,
+    "available": 30,
     "empty_source": 3,
-    "source_error": 4,
+    "source_error": 3,
     "not_connected": 13,
     "unknown": 0
   },
@@ -17,12 +17,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -103,12 +103,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -121,12 +121,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -196,7 +196,7 @@
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "available",
+      "status": "source_error",
       "url": "../holly-springs/"
     },
     {
@@ -239,12 +239,12 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
@@ -349,13 +349,13 @@
     {
       "area": "Harnett County permits",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett-projects/"
     },
     {
