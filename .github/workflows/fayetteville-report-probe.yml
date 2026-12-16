@@ -1,0 +1,28 @@
+name: Fayetteville report discovery
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'fayetteville_report_probe.py'
+      - 'test_fayetteville_report_probe.py'
+      - '.github/workflows/fayetteville-report-probe.yml'
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_fayetteville_report_probe
+      - run: python3 fayetteville_report_probe.py --output "$RUNNER_TEMP/fayetteville-report-schema.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fayetteville-report-schema
+          path: ${{ runner.temp }}/fayetteville-report-schema.json
+          retention-days: 14
+          if-no-files-found: warn
