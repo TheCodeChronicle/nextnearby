@@ -258,3 +258,44 @@ def fetch_cary_plans(today, fetch_fn=fetch_json):
         if not features:
             raise RuntimeError("Incomplete Cary pagination")
     raise RuntimeError("Cary pagination safety limit")
+
+
+HARNETT = "https://gis.harnett.org/arcgis/rest/services/Planning/Permits/MapServer/0"
+HARNETT_FIELDS = "OBJECTID,PERMIT_NO,Applied_Date,Issued_Date,Finaled_Date,PermitType,PermitSubType,STATUS,City"
+HARNETT_SUBTYPES = {"MERCANTILE OR RETAIL SALES", "BUSINESS", "OFFICE", "FACTORY INDUSTRIAL", "STORAGE", "COMMERCIAL MODULAR"}
+
+def fetch_harnett_permits(today, fetch_fn=fetch_json):
+    """County-issued commercial leads; postal city is not municipal jurisdiction."""
+    from datetime import timedelta
+    from devmap import _day
+    meta = fetch_fn(HARNETT+"?f=json")
+    if not set(HARNETT_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields",[])}):
+        raise RuntimeError("Harnett permit schema changed")
+    since = (today-timedelta(days=180)).isoformat()
+    where = f"PermitType = 'BUILDING COMMERCIAL' AND Applied_Date >= TIMESTAMP '{since} 00:00:00'"
+    ids = fetch_fn(HARNETT+"/query?"+urlencode({"where":where,"returnIdsOnly":"true","f":"json"}))
+    if "error" in ids or not isinstance(ids.get("objectIds"),list):
+        raise RuntimeError("Harnett ID query failed")
+    object_ids = sorted(set(ids["objectIds"]))
+    if len(object_ids)>10000:
+        raise RuntimeError("Harnett record safety limit")
+    rows = {}
+    for start in range(0,len(object_ids),100):
+        batch = object_ids[start:start+100]
+        data = fetch_fn(HARNETT+"/query?"+urlencode({"objectIds":",".join(map(str,batch)),"outFields":HARNETT_FIELDS,"returnGeometry":"false","f":"json"}))
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Harnett record query failed")
+        returned = {f.get("attributes",{}).get("OBJECTID") for f in data["features"]}
+        if returned != set(batch):
+            raise RuntimeError("Incomplete Harnett response")
+        for f in data["features"]:
+            a = f.get("attributes") or {}
+            num = str(a.get("PERMIT_NO") or "").strip()
+            sub = str(a.get("PermitSubType") or "").strip().upper()
+            raw = str(a.get("STATUS") or "").lower()
+            if not num or a.get("PermitType") != "BUILDING COMMERCIAL" or sub not in HARNETT_SUBTYPES or re.search(r"void|cancel|withdraw|denied|expired",raw):
+                continue
+            issued, final = _day(a.get("Issued_Date")), _day(a.get("Finaled_Date"))
+            key = "permit:harnett:"+num.lower()
+            rows[key] = {"key":key,"name":"Commercial permit "+num,"number":num,"status":"completed" if final else "approved" if issued else "proposed","group":"other","type":"Commercial permit","kind":"Commercial permit","source_adapter":"harnett_permits","source_id":num,"link":HARNETT,"link_label":"Official county permit data","description":"County-issued commercial permit. Municipal jurisdiction and business opening not verified.","dates":{"proposed":_day(a.get("Applied_Date")),"approved":issued,"construction_start":None,"completed":final}}
+    return list(rows.values())
