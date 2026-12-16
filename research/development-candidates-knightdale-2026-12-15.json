@@ -1,0 +1,57 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 84,
+  "records": [
+    {
+      "name": "Faison Reserve",
+      "source": "https://www.knightdalenc.gov/project/faison-reserve-zma-1-25",
+      "reported_stage": "Development agreement approved October 21 2026.",
+      "jurisdiction": "knightdale",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "fid:61"
+      ]
+    },
+    {
+      "name": "Knightdale Gateway Phase 3",
+      "source": "https://www.knightdalenc.gov/project/knightdale-gateway-phase-3-adams-assemblage",
+      "reported_stage": "Rezoning and master plan review scheduled November 9 2026; outcome unverified.",
+      "jurisdiction": "knightdale",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Hopkins Farm",
+      "source": "https://www.knightdalenc.gov/project/hopkins-farm-zma-7-24",
+      "reported_stage": "Project approved September 17 2025; development agreement hearing scheduled September 16 2026.",
+      "jurisdiction": "knightdale",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "fid:57"
+      ]
+    },
+    {
+      "name": "Parks and Recreation Bond",
+      "source": "https://www.knightdalenc.gov/news/knightdale-voters-approve-parks-and-recreation-bond-referendum",
+      "reported_stage": "November 4 2026 announcement confirms voter approval of up to $55 million in bonds including new community center; not construction approval.",
+      "jurisdiction": "knightdale",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Knightdale Gateway Outparcel",
+      "source": "https://www.knightdalenc.gov/development-services/development-activity/project-list",
+      "reported_stage": "Project list describes 34200 sq ft office flex buildings; current stage unverified.",
+      "jurisdiction": "knightdale",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "fid:70"
+      ]
+    }
+  ]
+}
