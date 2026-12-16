@@ -19,3 +19,12 @@ class TenantTests(unittest.TestCase):
     def test_announced_not_open(self):
         rows=tenants("Fuquay-Varina",{"id":278},date(2026,12,16))
         self.assertEqual(rows[0]["status"],"announced")
+    def test_initial_facilities(self):
+        for case in ("21-DP-08","21-DP-10-A01"):
+            rows=tenants("Holly Springs",{"number":case},date(2026,12,16))
+            self.assertEqual(len(rows),1)
+            self.assertEqual(rows[0]["status"],"open")
+            self.assertIn("initial facility",rows[0]["name"])
+    def test_knightdale_separate_evidence(self):
+        rows=tenants("Knightdale",{"id":42},date(2026,12,16))
+        self.assertEqual([r["status"] for r in rows],["open","announced"])

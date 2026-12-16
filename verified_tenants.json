@@ -27,6 +27,26 @@
         "source": "https://locations.53.com/nc/holly-springs/7004-gb-alford-highway.html",
         "verified": "2026-12-16"
       }
+    ],
+    "21-DP-08": [
+      {
+        "id": "amgen-flexbatch",
+        "name": "Amgen FleXbatch — initial facility",
+        "status": "open",
+        "location": "Holly Springs manufacturing campus",
+        "source": "https://www.amgen.com/stories/2025/01/north-carolina-ribbon-cutting-marks-important-milestone-in-expansion-to-meet-growing-demand-for-amgen-medicines",
+        "verified": "2026-12-16"
+      }
+    ],
+    "21-DP-10-A01": [
+      {
+        "id": "fujifilm-initial",
+        "name": "FUJIFILM Biotechnologies — initial facility",
+        "status": "open",
+        "location": "Holly Springs manufacturing campus",
+        "source": "https://fujifilmbiotechnologies.fujifilm.com/about/news/opening-of-commercial-scale-cell-culture-manufacturing-site-in-north-carolina/",
+        "verified": "2026-12-16"
+      }
     ]
   },
   "Wendell": {
@@ -59,6 +79,26 @@
         "status": "announced",
         "location": "Academy Village Lot 5",
         "source": "https://www.fuquay-varina.org/1606/Economic-Development-Projects",
+        "verified": "2026-12-16"
+      }
+    ]
+  },
+  "Knightdale": {
+    "oid:42": [
+      {
+        "id": "kiddie-academy-knightdale",
+        "name": "Kiddie Academy",
+        "status": "open",
+        "location": "509 McKnight Drive",
+        "source": "https://kiddieacademy.com/academies/knightdale/",
+        "verified": "2026-12-16"
+      },
+      {
+        "id": "fresenius-knightdale",
+        "name": "Fresenius Kidney Center",
+        "status": "announced",
+        "location": "McKnight Drive and N Smithfield Road",
+        "source": "https://www.knightdalenc.gov/project/kiddie-academy-fresenius-kidney-center-zcp-1-23",
         "verified": "2026-12-16"
       }
     ]
