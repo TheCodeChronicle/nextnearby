@@ -133,3 +133,13 @@ Publication requires a pinned record ID and fingerprint of the reviewed location
 Saved projects now establish a device-local review baseline on the first Saved visit. The page prioritizes changes and supports project or town search, opening reports, missing records, individual review and batch review of the visible list only. Missing records do not imply closure. Records are displayed in batches of 24. Browser storage is required for persistence. No background notifications or account sync.
 
 Verification compared live Search and Saved HTML, their scripts, Map script, both project indexes and shared CSS with local outputs. All matched. 2,282 Search records and 2,112 mapped records preserved. Exactly 16 rows in each gained opening evidence. Other municipal fields were compared and unchanged. 118 local unit and HTTP tests passed. Chromium at 320, 390 and 1280 pixels exercised opening filters, source links, Saved pagination, change review, missing records and map list fallback without Leaflet. Hosted CI and interactive external map tiles were not verified. Billing and public enforcement remain off.
+
+## 2026-12-16 • 3e246e0 • Saved transfer
+
+Saved → Move saved items between devices exports a local NextNearby-saved.json backup. Includes project IDs, followed towns and search filters with their seen-stage data. Review history and the My Towns baseline stay on the original device. No automatic synchronization, account credentials or server uploads. Files contain private interests in plain text. Transfer privately and remove unneeded copies.
+
+Import previews merged counts before application. Duplicate items retain destination settings. Limits are 8 MiB, 5,000 saved IDs, 5,000 towns and ten alerts. A changed destination requires a fresh preview. Failed writes attempt rollback across the three browser storage keys.
+
+118 local Python tests passed. Chromium checks at 320, 390 and 1280 pixels passed, including transfer between separate browser contexts, malformed-file rejection, preview invalidation after a local edit, town merging and alert restoration. Repository contents matched all four tested files. Hosted workflow results unavailable. No changes to billing, pricing, public access or municipal data.
+
+Pages verification passed for /saved/ and /saved/transfer.js. Both live responses matched the tested files byte for byte.
