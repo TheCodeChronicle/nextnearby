@@ -1,7 +1,7 @@
 {
   "generated": "2026-12-15",
   "counts": {
-    "available": 28,
+    "available": 29,
     "empty_source": 2,
     "source_error": 2,
     "not_connected": 14,
@@ -237,10 +237,16 @@
       "url": "../zebulon/"
     },
     {
-      "area": "Harnett County",
+      "area": "Harnett County permits",
       "source": "County development leads",
       "status": "available",
       "url": "../county-leads/harnett/"
+    },
+    {
+      "area": "Harnett County planning projects",
+      "source": "County development leads",
+      "status": "available",
+      "url": "../county-leads/harnett-projects/"
     },
     {
       "area": "Orange County",
