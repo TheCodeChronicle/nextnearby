@@ -18,6 +18,9 @@ def main():
         state.setdefault("project_coverage", "not_connected" if town["projects"]["type"] == "none" else "unknown")
         render.set_town(town["name"], town.get("display"))
         summary = json.loads((data / "summary.json").read_text())
+        biz = [p for p in state["projects"].values() if render.project_group(p) == "business"]
+        summary["business"] = len(biz)
+        summary["building"] = sum(render.effective_status(p) == "under construction" for p in biz)
         summary["commercial_leads"] = len(render.commercial_agenda_leads(state, today))
         summary["project_coverage"] = state["project_coverage"]
         (data / "summary.json").write_text(json.dumps(summary, indent=2))
