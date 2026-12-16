@@ -103,3 +103,11 @@ class PublicApiTests(unittest.TestCase):
         rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
         self.assertEqual(len(rows),1)
         self.assertEqual(rows[0]["status"],"unreviewed")
+
+    def test_announcement_html_entities(self):
+        from announcement_leads import parse_feed
+        from datetime import datetime, timezone
+        raw=b'<rss><channel><item><title>New restaurant opens in Raleigh &ndash; downtown</title><link>https://example.org/news</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
+        self.assertEqual(len(rows),1)
+        self.assertIn("downtown",rows[0]["headline"])
