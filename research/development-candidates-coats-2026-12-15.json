@@ -1,0 +1,24 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 1,
+  "records": [
+    {
+      "name": "Commercial development 8.64 acres",
+      "source": "https://boardwalkai.com/development/north-carolina/harnett/",
+      "reported_stage": "Secondary index reports approval April 9 2026; primary minutes pending",
+      "jurisdiction": "coats",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Coats Downtown Square",
+      "source": "https://projects.constructconnect.com/details/7329472-coats-downtown-square%26find_loc%3Dnorth-carolina-27521",
+      "reported_stage": "January 2026 construction directory describes conversion of parking lot to community space; completion unverified",
+      "jurisdiction": "coats",
+      "opening_verified": false,
+      "source_freshness": "Source or indexed excerpt reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
