@@ -689,6 +689,13 @@ def render_index(towns, today):
 <meta name="theme-color" content="#0c192b"><title>NextNearby | Discover what's next</title>
 <link rel="icon" href="nextnearby-icon-v2.svg"><link rel="apple-touch-icon" href="nextnearby-touch-v2.png">
 <meta name="description" content="Discover incoming businesses, neighborhoods and local development records across North Carolina.">
+<link rel="canonical" href="https://thecodechronicle.github.io/wake-watch/">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="NextNearby | Discover what's next">
+<meta property="og:url" content="https://thecodechronicle.github.io/wake-watch/">
+<meta property="og:description" content="Follow proposed businesses, housing and municipal development projects in North Carolina.">
+<script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"NextNearby","url":"https://thecodechronicle.github.io/wake-watch/","inLanguage":"en-US"}}</script>
 <link rel="stylesheet" href="premium.css"></head><body>
 <div class="premium-shell">
 <header class="premium-header"><a class="wordmark" href="./">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
