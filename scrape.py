@@ -742,6 +742,19 @@ def run_town(slug, today):
         except Exception as e:
             state["permit_coverage"] = "source_error"
             print(f"! Wake permits failed: {e}", file=sys.stderr)
+    if slug == "cary":
+        old_plans = {k:v for k,v in prev.items() if v.get("source_adapter") == "cary_plan_api"}
+        try:
+            plans = public_api.fetch_cary_plans(today)
+            extra = [p for p in plans if p["key"] not in merged or merged[p["key"]].get("source_adapter") == "cary_plan_api"]
+            fresh, _ = devmap.merge(old_plans, extra, today)
+            merged = {**old_plans, **merged, **fresh}
+            state["supplement_coverage"] = "available" if plans else "empty_source"
+            print(f"Cary commercial plans: {len(plans)} records; supplemental: {len(extra)}")
+        except Exception as e:
+            merged = {**old_plans, **merged}
+            state["supplement_coverage"] = "source_error"
+            print(f"! Cary plans failed: {e}", file=sys.stderr)
     state["projects"] = merged
 
     data_dir.mkdir(parents=True, exist_ok=True)
