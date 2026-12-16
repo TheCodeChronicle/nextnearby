@@ -5,7 +5,7 @@ import json
 import re
 import unicodedata
 from collections import Counter, defaultdict
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -39,6 +39,25 @@ def evidence_date_flags(row, as_of):
     if (as_of - event).days > 90:
         return ["older_event_review"]
     return []
+
+def date_candidates(row):
+    """Extract explicit dates as suggestions, never as verified event dates."""
+    results = {}
+    pattern = r"\b(?:January|February|March|April|May|June|July|August|September|October|November|December)\s+\d{1,2},?\s+\d{4}\b|\b\d{4}-\d{2}-\d{2}\b"
+    for field in ("reported_stage", "source_freshness"):
+        text = str(row.get(field) or "")
+        for match in re.finditer(pattern, text, re.I):
+            raw = match.group()
+            try:
+                value = date.fromisoformat(raw) if raw[0].isdigit() else datetime.strptime(raw.replace(",", ""), "%B %d %Y").date()
+            except ValueError:
+                continue
+            context = text[max(0, match.start()-65):min(len(text), match.end()+65)]
+            prefix = text[max(0, match.start()-45):match.start()]
+            kind = "collection_reference" if re.search(r"(?:reviewed|checked|accessed|inspected|retrieved|located|indexed)(?:\s+on)?\s*$", prefix, re.I) else "unclassified_date"
+            key = (field, value.isoformat(), kind)
+            results[key] = {"date": value.isoformat(), "field": field, "kind": kind, "context": context}
+    return list(results.values())
 
 def aliases(value):
     value = str(value or "")
@@ -105,13 +124,16 @@ def build(root):
             group = (area(jurisdiction), normalize(name))
             key = hashlib.sha256(json.dumps([path.name, index, name, jurisdiction], ensure_ascii=False).encode()).hexdigest()[:24]
             f = flags(row) + evidence_date_flags(row, as_of)
+            candidates = date_candidates(row)
+            if not row.get("event_date") and any(c["kind"] == "unclassified_date" for c in candidates):
+                f.append("explicit_date_candidate_review")
             matches = municipal.get(group, [])
             if matches:
                 f.append("exact_municipal_name_match")
             alias_matches = sorted({k for a in aliases(name) for k in municipal_aliases.get((area(jurisdiction), a), [])} - set(matches))
             if alias_matches:
                 f.append("possible_renamed_project")
-            entries.append({"event_date": row.get("event_date"), "research_as_of": as_of.isoformat(),
+            entries.append({"date_candidates": candidates, "event_date": row.get("event_date"), "research_as_of": as_of.isoformat(),
                 "source_freshness_note": row.get("source_freshness"),
                 "municipal_alias_matches": alias_matches, "id": key, "file": path.name, "index": index, "name": name,
                 "jurisdiction": jurisdiction, "source": row.get("source"),
