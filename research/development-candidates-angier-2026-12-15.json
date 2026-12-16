@@ -297,6 +297,16 @@
       "reported_stage": "Under review at 817 N Raleigh Street",
       "opening_verified": false,
       "source_freshness": "Official agenda visually checked December 15 2026; November status snapshot"
+    },
+    {
+      "name": "Publix — NC 55 bypass",
+      "category": "Retail",
+      "jurisdiction": "Angier",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Minutes/_10142026-155",
+      "event_date": "2026-10-14",
+      "reported_stage": "Municipal meeting minutes report planned shopping center and projected property closing January 8 2027; shared pump station expenses with Food Lion. Store approval and opening unverified.",
+      "opening_verified": false,
+      "source_freshness": "Official minutes page image verified December 15 2026"
     }
   ]
 }
