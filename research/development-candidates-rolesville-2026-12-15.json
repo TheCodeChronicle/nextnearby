@@ -1,0 +1,64 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 72,
+  "records": [
+    {
+      "name": "Gravity / 901 E Young Street",
+      "source": "https://www.rolesvillenc.gov/project/901-e-young-street-gravity",
+      "reported_stage": "Commercial subdivision approved April 14 2026; infrastructure drawings approved September 18 and October 27 2026.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Kiddie Academy — Wallbrook Lot 4",
+      "source": "https://www.rolesvillenc.gov/project/wallbrook-0",
+      "reported_stage": "Childcare site plan approved June 2026; opening not verified.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "oid:50"
+      ]
+    },
+    {
+      "name": "Wallbrook commercial leasing",
+      "source": "https://www.rolesvillenc.gov/available-buildings-sites",
+      "reported_stage": "Publix-anchored development markets retail and medical office space; individual tenant openings unverified.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": [
+        "oid:50"
+      ]
+    },
+    {
+      "name": "Scarboro Village",
+      "source": "https://www.rolesvillenc.gov/planning/development-projects?page=7",
+      "reported_stage": "Rezoning approved March 3 2026; construction unverified.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Main Street roadway improvement",
+      "source": "https://www.rolesvillenc.gov/economic-development",
+      "reported_stage": "Town reports completion of roadway improvement costing over $23 million; historical record.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Sanford Creek Interceptor Sewer",
+      "source": "https://www.rolesvillenc.gov/planning/development-projects?page=7",
+      "reported_stage": "Regional sanitary sewer project listed; completion unverified.",
+      "jurisdiction": "rolesville",
+      "opening_verified": false,
+      "source_freshness": "Official town search excerpts reviewed December 15 2026; full detail verification pending",
+      "potential_existing_keys": []
+    }
+  ]
+}
