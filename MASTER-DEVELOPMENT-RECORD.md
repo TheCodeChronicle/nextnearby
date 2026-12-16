@@ -67,3 +67,32 @@ Verified the live Search directory URL, index.html, search.js and premium-explor
 ### Tests and release status
 
 89 Python unit and HTTP integration tests passed. Node syntax passed. Local Playwright Chromium checks at 320, 390 and 1280 CSS pixels covered duplicate search suppression, stage-change simulation, opening results, acknowledgment, removal and existing search functions. The private portal test generated a code, signed out, reset a synthetic password and signed back in at each width. Added qa_portal.py and a read-only browser workflow. Hosted execution remains unconfirmed. No municipal data, prices or access restrictions changed.
+
+## 2026-12-16 • privileged authentication, comparison tools and encrypted archives
+
+Preserved the automated Raleigh agenda update at 7bfbb9a. No municipal source rows, prices, branding or public access settings changed.
+
+### 8e66b39 • privileged sign-in on the private test server
+
+The persistent portal requires passwords and TOTP for owners and admins. On startup each missing factor requires a trusted operator at a private terminal to add the displayed manual key to an authenticator and confirm a code. Keep terminal output private. Use six digits, SHA-1 and a 30-second step. Sign in using the next code after setup. Acceptance is limited to the current step. Keep clocks synchronized. A previously consumed step cannot be reused across process restarts.
+
+Use a private directory (0700) on a Unix-like system. The adjacent .factors SQLite file contains sensitive, unencrypted authenticator keys and replay counters. Keep it private (0600), outside the checkout and apart from portable archives. Stop the server before replacing a lost factor with command_admin.py --database DB --rotate-factor USERNAME. A password reset does not remove the second factor. The local operator remains trusted. No public identity service, hosted MFA, remote recovery or production deployment.
+
+### a8d4d86 • public Intelligence
+
+Live /search/, /search/index.html, search/search.js and premium-explore.css matched the release bytes. Select two locations and compare by category or reported stage. Shares use each location's matching records as the denominator. Totals remain counts. Empty denominators display a dash. Downloaded CSV files contain aggregate results, generation time and filter text. Review query text before sharing. No individual municipal rows or sponsor data are exported. The source spelling “propsoed” is grouped with proposed in Search and existing snapshot comparisons only. No claim of project completion, opening, commercial reuse clearance or historical trend analysis.
+
+### Encrypted archive and recovery • local only
+
+Install the optional archive dependency for the utility and full tests with python -m pip install 'cryptography>=46,<51'. The old commercial_backup.py backup path still produces unencrypted copies. For AES-256-GCM authenticated archives, stop the portal, use private paths outside the checkout and keep the key separately. Example commands use KEY, DB, ARCHIVE and NEW_DB as path placeholders.
+
+    python protected_backup.py keygen --key KEY
+    python protected_backup.py archive --key KEY DB ARCHIVE
+    python protected_backup.py verify --key KEY ARCHIVE
+    python protected_backup.py restore --key KEY ARCHIVE NEW_DB
+
+Generate the key once. Do not store it with the archive or lose it. Verify with the same key. Restoration requires a new filename without associated factor or SQLite sidecar files. Before resuming, review restored permissions and old password hashes and re-enroll all privileged authenticators at the trusted console. Sessions and recovery codes are not restored. Limit 64 MiB per database snapshot. The archive encrypts the portable copy only. Live databases and temporary snapshots still need protected storage. Scheduling, remote retention and production key management are outstanding.
+
+### Verification
+
+96 Python tests passed locally. CLI key generation, archive, verification and restore passed on a disposable database. Tests covered wrong keys, modified ciphertext, file permissions, no overwrite, factor replay, restart and rotation. Chromium checked owner login with and without a code, member recovery and public Search at 320, 390 and 1280 CSS pixels (owner login at 390). Comparison checks included shares, CSV parsing, formula neutralization, duplicate locations and empty results. Both workflow YAML files parsed. Hosted run results were unavailable. Billing and public enforcement remain disabled.
