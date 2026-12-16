@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-15",
+  "existing_municipal_count": 2,
+  "records": [
+    {
+      "name": "Vulcan Elements manufacturing",
+      "category": "Industrial",
+      "source": "https://www.wral.com/news/local/johnston-county-town-benson-national-security-hub-2025/",
+      "reported_stage": "January 4 2026 reporting describes $918 million announced investment; current construction unverified",
+      "jurisdiction": "benson",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": [
+        "vulcan elements manufacturing expansion"
+      ]
+    },
+    {
+      "name": "Crosspoint Logistics Center",
+      "category": "Industrial",
+      "source": "https://www.johnstoncountyncbonds.com/johnston-county-nc-bonds-nc/about/news-events/i2651",
+      "reported_stage": "County announcement describes planned 501120 sq ft distribution facility",
+      "jurisdiction": "benson",
+      "opening_verified": false,
+      "source_freshness": "Source search excerpt or page reviewed December 15 2026",
+      "potential_existing_keys": []
+    }
+  ]
+}
