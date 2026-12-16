@@ -6,6 +6,10 @@ on:
     paths:
       - 'owner_command.py'
       - 'test_owner_command.py'
+      - 'command_lab.py'
+      - 'test_command_lab.py'
+      - 'monetization.json'
+      - 'monetization.py'
       - '.github/workflows/owner-command.yml'
 permissions:
   contents: read
@@ -17,11 +21,14 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_owner_command
+      - run: python3 -m unittest -v test_owner_command test_command_lab
       - run: python3 owner_command.py --output "$RUNNER_TEMP/nextnearby-command.html"
+      - run: python3 command_lab.py --output "$RUNNER_TEMP/nextnearby-command-lab.html"
       - uses: actions/upload-artifact@v4
         with:
           name: nextnearby-command
-          path: ${{ runner.temp }}/nextnearby-command.html
+          path: |
+            ${{ runner.temp }}/nextnearby-command.html
+            ${{ runner.temp }}/nextnearby-command-lab.html
           retention-days: 14
           if-no-files-found: error
