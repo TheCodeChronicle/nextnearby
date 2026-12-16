@@ -31,6 +31,174 @@
       "opening_verified": false,
       "source_freshness": "Source search excerpt reviewed December 15 2026",
       "potential_existing_keys": []
+    },
+    {
+      "name": "Olive Garden at Adams Crossing",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-09-44-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "olive garden"
+      ]
+    },
+    {
+      "name": "LongHorn Steakhouse at Adams Crossing",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-09-45-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "longhorn steakhouse"
+      ]
+    },
+    {
+      "name": "Aspen Dental at Adams Crossing",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-09-46-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "aspen dental"
+      ]
+    },
+    {
+      "name": "Dutch Bros Coffee at Adams Crossing",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-10-49-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "dutch bros coffee at adams crossing"
+      ]
+    },
+    {
+      "name": "Commercial Building at Adams Crossing Parcel 1B",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-10-50-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "7 Brew Coffee at Riverbirch",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-10-51-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "7 brew coffee at riverbirch"
+      ]
+    },
+    {
+      "name": "Biscuitville at Tramway",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-11-55-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "biscuitville at tramway"
+      ]
+    },
+    {
+      "name": "Rocket Car Wash at NC Highway 87",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-11-56-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "rocket car wash at nc 87"
+      ]
+    },
+    {
+      "name": "Mako Express at US 1",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-09-41-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "mako express at us 1"
+      ]
+    },
+    {
+      "name": "TRU Hotel at Broadway Road",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-05-25-25",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": [
+        "tru hotel at broadway road"
+      ]
+    },
+    {
+      "name": "Dash-In at NC 87",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-08-40-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Tramway Multi-Tenant Commercial Building",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-07-35-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Enterprise Industrial Park",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-09-43-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Southern Park Commercial Site",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-10-54-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Pegg Street Commercial Buildings",
+      "jurisdiction": "Sanford",
+      "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+      "source_project_id": "TRC-11-57-26",
+      "reported_stage": "Listed in official 2026 TRC submission register; approval and opening unverified",
+      "opening_verified": false,
+      "source_freshness": "Official register inspected December 15 2026",
+      "potential_existing_keys": []
     }
   ]
 }
