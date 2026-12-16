@@ -1,344 +1,564 @@
 {
-  "target": {
-    "name": "Target",
-    "status": "Status unknown",
-    "description": "Riverbirch; fall 2027 grand opening target.",
-    "link": "https://growsanfordnc.com/riverbirch-revitalization-on-target/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
+  "0 l&s drive": {
+    "baseline": false,
     "dates": {
-      "proposed": null,
       "approved": null,
+      "completed": null,
       "construction_start": null,
-      "completed": null
+      "proposed": null
     },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "adams crossing": {
-    "name": "Adams Crossing",
-    "status": "under construction",
-    "description": "Retail center under construction; late 2027 completion target.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
+    "description": "Proposed rezoning from LI (Light Industrial) to UN-6 (Urban Neighborhood)",
+    "first_seen": "2026-12-16",
     "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "bj’s wholesale club": {
-    "name": "BJ’s Wholesale Club",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "academy sports + outdoors": {
-    "name": "Academy Sports + Outdoors",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "burlington": {
-    "name": "Burlington",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "ulta beauty": {
-    "name": "Ulta Beauty",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "five below": {
-    "name": "Five Below",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "aspen dental": {
-    "name": "Aspen Dental",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "olive garden": {
-    "name": "Olive Garden",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "longhorn steakhouse": {
-    "name": "LongHorn Steakhouse",
-    "status": "Status unknown",
-    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
-    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "dutch bros coffee at adams crossing": {
-    "name": "Dutch Bros Coffee at Adams Crossing",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "0 L&S Drive",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SPB-2025-0104\r\n",
     "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "1410 hawkins avenue": {
+    "baseline": false,
     "dates": {
-      "proposed": null,
       "approved": null,
+      "completed": null,
       "construction_start": null,
-      "completed": null
+      "proposed": null
     },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "description": "Proposed rezoning from LI (Light Industrial) to UN-6 (Urban Neighborhood)",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "1410 Hawkins Avenue",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SPB-2025-0103\r\n",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "7 brew coffee at riverbirch": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
     "name": "7 Brew Coffee at Riverbirch",
     "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "type": "Non-Residential"
   },
-  "biscuitville at tramway": {
-    "name": "Biscuitville at Tramway",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+  "academy sports + outdoors": {
     "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
     "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Academy Sports + Outdoors",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   },
-  "tru hotel at broadway road": {
-    "name": "Tru Hotel at Broadway Road",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+  "adams crossing": {
     "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Retail center under construction; late 2027 completion target.",
     "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Adams Crossing",
+    "status": "under construction",
+    "type": "Non-Residential"
   },
-  "rocket car wash at nc 87": {
-    "name": "Rocket Car Wash at NC 87",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
+  "ashby village apts": {
+    "baseline": false,
     "dates": {
-      "proposed": null,
       "approved": null,
+      "completed": null,
       "construction_start": null,
-      "completed": null
+      "proposed": null
     },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "steris at helix innovation park": {
-    "name": "STERIS at Helix Innovation Park",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
+    "description": "Multi-family development consisting of 330 apartment units as part of a larger Ashby Village Mixed Use Development.",
+    "first_seen": "2026-12-16",
     "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "paradise towing at mcneill road": {
-    "name": "Paradise Towing at McNeill Road",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
-  },
-  "mako express at us 1": {
-    "name": "Mako Express at US 1",
-    "status": "proposed",
-    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
-    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
-    "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
-    "baseline": true,
-    "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Ashby Village Apts",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "MF-01",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
   },
   "ashby village commercial subdivision": {
-    "name": "Ashby Village commercial subdivision",
-    "status": "proposed",
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
     "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
     "link_label": "Research source",
-    "type": "Non-Residential",
-    "group": "business",
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    },
+    "name": "Ashby Village commercial subdivision",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "aspen dental": {
     "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
     "first_seen": "2026-12-15",
-    "kind": "Commercial development"
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Aspen Dental",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "biscuitville at tramway": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Biscuitville at Tramway",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "bj\u2019s wholesale club": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "BJ\u2019s Wholesale Club",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "broadwell": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 491-lot single-family residential subdivision based on a site plan-specific conditional zoning; preliminary plat approved 12/07/2021.  There are up to 9 commercial outparcels also for development.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Broadwell",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-151",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "burlington": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Burlington",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "deep river west": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 334-lot residential major subdivision based on a site plan-specific conditional zoning district, which also includes commercial and multifamily development components.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Deep River West",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-145",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "dutch bros coffee at adams crossing": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Dutch Bros Coffee at Adams Crossing",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "five below": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Five Below",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "galvin's ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 995-lot residential major subdivision consisting of detached and attached single-family homes, as well as commercial space along Colon Road.  Preliminary plat approved 02/02/2021.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Galvin's Ridge",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-129",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "longhorn steakhouse": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "LongHorn Steakhouse",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "mako express at us 1": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Mako Express at US 1",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "nc 87 hwy mixed use": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A mixed-use development consisting of 74 townhouses and a maximum of 672 multifamily apartment units, along with a portion of commercial space for future development.  Based upon a site plan-specific conditional rezoning which was approved 03/07/2023.  T",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "NC 87 Hwy Mixed Use",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-164",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "northview apts": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A site plan-specific conditional zoning district for a proposed maximum 288-unit apartment development with space along Hakwins Ave. for commercial development.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Northview Apts",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "MF-11",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "olive garden": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Olive Garden",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "paradise towing at mcneill road": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Paradise Towing at McNeill Road",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "porter landing (lemon springs mixed use)": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 151-lot residential subdivision with a mix of townhouses and detached single-family homes, and includes a commercial parcel along Main Street and two mixed-use (1st Floor Commerical & Upper Floor Multifamily) buildings.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Porter Landing (Lemon Springs Mixed Use)",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-174",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "rocket car wash at nc 87": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Rocket Car Wash at NC 87",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "south carter industrial park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "An 8-lot major subdivision for industrial and commercial development for which the preliminary plat was approved 12/05/2023.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "South Carter Industrial Park",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_id": "SMS-179",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "steris at helix innovation park": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "STERIS at Helix Innovation Park",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "target": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Riverbirch; fall 2027 grand opening target.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://growsanfordnc.com/riverbirch-revitalization-on-target/",
+    "link_label": "Research source",
+    "name": "Target",
+    "status": "Status unknown",
+    "type": "Non-Residential"
+  },
+  "tru hotel at broadway road": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Listed in official 2026 technical review submissions; latest approval and opening not verified.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "name": "Tru Hotel at Broadway Road",
+    "status": "proposed",
+    "type": "Non-Residential"
+  },
+  "ulta beauty": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Named Adams Crossing tenant; center under construction, individual opening date unconfirmed.",
+    "first_seen": "2026-12-15",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://commercialobserver.com/2026/11/forman-capital-north-carolina-shopping-center-bjs-wholesale/",
+    "link_label": "Research source",
+    "name": "Ulta Beauty",
+    "status": "Status unknown",
+    "type": "Non-Residential"
   }
 }
