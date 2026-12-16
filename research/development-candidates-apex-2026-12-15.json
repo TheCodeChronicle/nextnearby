@@ -49,7 +49,19 @@
       "potential_existing_keys": [
         "fid:603"
       ],
-      "deduplication": "Research evidence; reconcile project aliases before publication"
+      "deduplication": "Research evidence; reconcile project aliases before publication",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 S Hughes St",
+        "square_feet": 63907,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Apex Medical Center",
@@ -85,7 +97,19 @@
       "potential_existing_keys": [
         "fid:622"
       ],
-      "deduplication": "Research evidence; reconcile project aliases before publication"
+      "deduplication": "Research evidence; reconcile project aliases before publication",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 Apex Barbecue Rd",
+        "square_feet": 37477,
+        "claim": "Approved February 26, 2026",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Apex Commerce South",
@@ -107,7 +131,19 @@
       "jurisdiction": "Apex",
       "opening_verified": false,
       "potential_existing_keys": [],
-      "deduplication": "Research evidence; reconcile project aliases before publication"
+      "deduplication": "Research evidence; reconcile project aliases before publication",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          12
+        ],
+        "address": "2517 Kelly Rd",
+        "square_feet": 39808,
+        "claim": "Proposed",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Sweetwater Animal Hospital",
@@ -119,7 +155,19 @@
       "potential_existing_keys": [
         "fid:616"
       ],
-      "deduplication": "Research evidence; reconcile project aliases before publication"
+      "deduplication": "Research evidence; reconcile project aliases before publication",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "Core Banks St",
+        "square_feet": 4106,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      }
     },
     {
       "name": "Veridea South Industrial 2",
@@ -193,6 +241,384 @@
         "fid:544"
       ],
       "deduplication": "Research evidence; reconcile project aliases before publication"
+    },
+    {
+      "name": "Atlantic Union Bank",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+      "reported_stage": "Proposed",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          10
+        ],
+        "address": "0 E Williams St",
+        "square_feet": 3660,
+        "claim": "Proposed",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:721"
+      ]
+    },
+    {
+      "name": "New Hill Commons",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Proposed",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "2509 Lashlee Way",
+        "square_feet": 75024,
+        "claim": "Proposed",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:714"
+      ]
+    },
+    {
+      "name": "Freedom Square",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          10
+        ],
+        "address": "3601 Green Level West Rd",
+        "square_feet": 31979,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:217"
+      ]
+    },
+    {
+      "name": "Peakway Place",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "2301 Apex Peakway",
+        "square_feet": 25200,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:609"
+      ]
+    },
+    {
+      "name": "The Junction at Depot 499",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Proposed",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "Woodall Crest Dr",
+        "square_feet": null,
+        "claim": "Proposed",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:664"
+      ]
+    },
+    {
+      "name": "Wafi Plaza",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=12",
+      "reported_stage": "Approval February 26, 2026 on page 11; under construction on page 12; reconcile status",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "event_date": "2026-02-26",
+      "event_type": "plan_approval",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11,
+          12
+        ],
+        "address": "3111 Apex Peakway",
+        "square_feet": 16416,
+        "claim": "Approval February 26, 2026 on page 11; under construction on page 12; reconcile status",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:573"
+      ],
+      "publication_status": "hold_pending_status_reconciliation"
+    },
+    {
+      "name": "The Look Salon Suites",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "900 E Williams St",
+        "square_feet": 8370,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:587"
+      ]
+    },
+    {
+      "name": "Johnson Automotive Hyundai",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "1405 Vision Dr",
+        "square_feet": 37700,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:548"
+      ]
+    },
+    {
+      "name": "Veridea Mixed-Use Ph1A",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=12",
+      "reported_stage": "Approval January 22, 2026 on page 11; under construction on page 12; reconcile status",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "event_date": "2026-01-22",
+      "event_type": "plan_approval",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11,
+          12
+        ],
+        "address": "1712 & 1716 E Williams St",
+        "square_feet": 116228,
+        "claim": "Approval January 22, 2026 on page 11; under construction on page 12; reconcile status",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [],
+      "publication_status": "hold_pending_status_reconciliation"
+    },
+    {
+      "name": "Friendship Crossing",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Approved November 20, 2025; formerly The Summit Commercial",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "event_date": "2025-11-20",
+      "event_type": "plan_approval",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "2236 Old US 1 Hwy",
+        "square_feet": null,
+        "claim": "Approved November 20, 2025; formerly The Summit Commercial",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:618"
+      ]
+    },
+    {
+      "name": "Glenn Square",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Approved February 27, 2026",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "event_date": "2026-02-27",
+      "event_type": "plan_approval",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 Pine Plaza Dr",
+        "square_feet": 29321,
+        "claim": "Approved February 27, 2026",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:636"
+      ]
+    },
+    {
+      "name": "Roberts Road Neighborhood Commercial",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Proposed",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 & 7625 Roberts Rd & 8112 Green Level Church Rd",
+        "square_feet": 30000,
+        "claim": "Proposed",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:596"
+      ]
+    },
+    {
+      "name": "Olive Chapel Professional Park",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "1409 & 1429 Chapel Ridge Rd",
+        "square_feet": 75000,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": []
+    },
+    {
+      "name": "Jenks Road Medical Office",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Approved July 24, 2025",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "event_date": "2025-07-24",
+      "event_type": "plan_approval",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 Jenks Rd",
+        "square_feet": 13500,
+        "claim": "Approved July 24, 2025",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:601"
+      ]
+    },
+    {
+      "name": "Upchurch Commons, Lot 8",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "510 Upchurch St",
+        "square_feet": 8100,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:322"
+      ]
+    },
+    {
+      "name": "Sweetwater Ph 9 Lot 3",
+      "jurisdiction": "Apex",
+      "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+      "reported_stage": "Under construction",
+      "opening_verified": false,
+      "source_freshness": "Official November 30, 2026 planning report; reviewed December 15, 2026",
+      "latest_planning_evidence": {
+        "source": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "pages": [
+          11
+        ],
+        "address": "0 Richardson Rd",
+        "square_feet": 6720,
+        "claim": "Under construction",
+        "reviewed_on": "2026-12-15",
+        "opening_confirmed": false
+      },
+      "potential_existing_keys": [
+        "fid:617"
+      ]
     }
   ]
 }
