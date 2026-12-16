@@ -1,0 +1,50 @@
+name: Research source availability
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '25 14 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'research_source_monitor.py'
+      - '.github/workflows/research-source-monitor.yml'
+permissions:
+  contents: read
+concurrency:
+  group: research-source-availability
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test monitor
+        run: python3 -m unittest -v test_research_queue
+      - name: Check bounded source batch
+        run: python3 research_source_monitor.py --limit 20 --output "$RUNNER_TEMP/research-availability.json"
+      - name: Summarize availability
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          q=json.loads((Path(os.environ["RUNNER_TEMP"])/"research-availability.json").read_text())
+          assert q["publication_allowed"] is False
+          assert q["requests_attempted"] <= 20
+          assert all(r["claim_verified"] is False for r in q["sources"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
+              f.write("## Source availability only\n\n")
+              f.write(f"Batch {q['batch']+1} of {q['batch_count']}; requests: {q['requests_attempted']}\n\n")
+              f.write("| Result | Source references |\n|---|---:|\n")
+              for key, value in sorted(q["counts"].items()):
+                  f.write(f"| {key} | {value} |\n")
+              f.write("\nNo factual claims verified; no public listings modified.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: research-availability-${{ github.run_id }}
+          path: ${{ runner.temp }}/research-availability.json
+          retention-days: 14
+          if-no-files-found: error
