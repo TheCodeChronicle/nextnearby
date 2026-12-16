@@ -1,0 +1,74 @@
+{
+  "pointeone data center": {
+    "name": "PointeOne Data Center",
+    "status": "proposed",
+    "description": "Commercial plan at Lower Moncure Road listed in June 2026 technical review; current approval unverified.",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "junior’s tires": {
+    "name": "Junior’s Tires",
+    "status": "proposed",
+    "description": "Commercial plan at 3100 Jefferson Davis Highway, listed in August 2026 technical review; opening unconfirmed.",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "sanford contractors recycling facility": {
+    "name": "Sanford Contractors Recycling Facility",
+    "status": "proposed",
+    "description": "Commercial plan in Lee County listed in May 2026 technical review; operating status unverified.",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  },
+  "swanns station road event venue": {
+    "name": "Swanns Station Road Event Venue",
+    "status": "proposed",
+    "description": "Concept plan listed June 2026; opening unconfirmed.",
+    "link": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "link_label": "Research source",
+    "type": "Non-Residential",
+    "group": "business",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "baseline": true,
+    "first_seen": "2026-12-15",
+    "kind": "Commercial development"
+  }
+}

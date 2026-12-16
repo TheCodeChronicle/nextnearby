@@ -1,0 +1,50 @@
+{
+  "slug": "broadway",
+  "name": "Broadway",
+  "county": "Lee",
+  "base": "https://www.broadwaync.com",
+  "agendas": {
+    "type": "pdflist",
+    "page": "https://www.broadwaync.com/agenda.html",
+    "board": "Town Board"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.broadwaync.com/agenda.html",
+    "map_page": "https://sanfordnc.net/869/Development-Tracking-Interactive-Map",
+    "map_label": "Joint development tracking map",
+    "contact": "Sanford/Lee County Planning Department",
+    "meeting_place": "See official meeting notice",
+    "governing": "Town Board",
+    "agenda_due": null,
+    "canon": [
+      [
+        "council",
+        "Town Board"
+      ],
+      [
+        "commissioner",
+        "Town Board"
+      ],
+      [
+        "town board",
+        "Town Board"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify dates and jurisdiction with the official source."
+  }
+}

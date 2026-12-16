@@ -1,0 +1,48 @@
+{
+  "slug": "lee-county",
+  "name": "Lee County",
+  "county": "Lee",
+  "base": "https://leecountync.gov",
+  "agendas": {
+    "type": "none"
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://leecountync.gov",
+    "map_page": "https://sanfordnc.net/869/Development-Tracking-Interactive-Map",
+    "map_label": "Joint development tracking map",
+    "contact": "Sanford/Lee County Planning Department",
+    "meeting_place": "See official meeting notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "council",
+        "Board of Commissioners"
+      ],
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ],
+      [
+        "town board",
+        "Board of Commissioners"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ]
+    ],
+    "agenda_note": "Coverage is partial; verify dates and jurisdiction with the official source."
+  }
+}
