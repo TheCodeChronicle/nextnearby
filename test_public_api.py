@@ -111,3 +111,9 @@ class PublicApiTests(unittest.TestCase):
         rows=parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))
         self.assertEqual(len(rows),1)
         self.assertIn("downtown",rows[0]["headline"])
+
+    def test_announcement_cdata_declaration_text(self):
+        from announcement_leads import parse_feed
+        from datetime import datetime, timezone
+        raw=b'<rss><channel><item><title>New restaurant opens in Raleigh</title><description><![CDATA[<!DOCTYPE html>]]></description><link>https://example.org/news</link><pubDate>Mon, 14 Dec 2026 12:00:00 GMT</pubDate></item></channel></rss>'
+        self.assertEqual(len(parse_feed(raw,"Example",datetime(2026,12,15,tzinfo=timezone.utc))),1)
