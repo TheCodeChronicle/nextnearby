@@ -404,3 +404,41 @@ def fetch_durham_region(today, fetch_fn=fetch_json):
         if len(features)<500 and not data.get("exceededTransferLimit"): return rows
         if not features: raise RuntimeError("Incomplete Durham pagination")
     raise RuntimeError("Durham pagination safety limit")
+
+
+HARNETT_PROJECTS = "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0"
+HARNETT_PROJECT_FIELDS = "OBJECTID,PROJECT_NO,PROJECTTYPE,PROJECTSUBTYPE,LAND_USE,APPLIED,APPROVED,CLOSED,STATUS"
+
+def fetch_harnett_projects(today, fetch_fn=fetch_json):
+    """Recent commercial planning leads; only structured, non-personal fields."""
+    from datetime import timedelta
+    from devmap import _day
+    meta=fetch_fn(HARNETT_PROJECTS+"?f=json")
+    if not set(HARNETT_PROJECT_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields",[])}):
+        raise RuntimeError("Harnett project schema changed")
+    since=(today-timedelta(days=365)).isoformat()
+    ids=fetch_fn(HARNETT_PROJECTS+"/query?"+urlencode({"where":f"APPLIED >= TIMESTAMP '{since} 00:00:00'","returnIdsOnly":"true","f":"json"}))
+    if "error" in ids or not isinstance(ids.get("objectIds"),list):
+        raise RuntimeError("Harnett project ID query failed")
+    object_ids=sorted(set(ids["objectIds"]))
+    if len(object_ids)>10000: raise RuntimeError("Harnett project safety limit")
+    rows={}
+    for start in range(0,len(object_ids),100):
+        batch=object_ids[start:start+100]
+        data=fetch_fn(HARNETT_PROJECTS+"/query?"+urlencode({"objectIds":",".join(map(str,batch)),"outFields":HARNETT_PROJECT_FIELDS,"returnGeometry":"false","f":"json"}))
+        if "error" in data or not isinstance(data.get("features"),list): raise RuntimeError("Harnett project query failed")
+        if {f.get("attributes",{}).get("OBJECTID") for f in data["features"]}!=set(batch): raise RuntimeError("Incomplete Harnett project response")
+        for feature in data["features"]:
+            a=feature.get("attributes") or {}
+            ref=str(a.get("PROJECT_NO") or "").strip()
+            category=" ".join(str(a.get(k) or "") for k in ("PROJECTTYPE","PROJECTSUBTYPE","LAND_USE"))
+            raw=str(a.get("STATUS") or "").strip().lower()
+            if not re.fullmatch(r"[A-Za-z0-9-]{3,40}",ref) or not any(c.isdigit() for c in ref): continue
+            if not COMMERCIAL.search(category) or EXCLUDED.search(category) or re.search(r"void|cancel|withdraw|denied|expired",raw): continue
+            applied=_day(a.get("APPLIED"))
+            if not applied or not since<=applied<=today.isoformat(): continue
+            approved=_day(a.get("APPROVED"))
+            status="approved" if raw=="approved" else "proposed" if raw in ("pending","in review","under review","submitted","applied") else "Status unknown"
+            key="harnett-project:"+ref.lower()
+            rows[key]={"key":key,"name":"Commercial planning project "+ref,"number":ref,"source_id":ref,"source_adapter":"harnett_projects","status":status,"group":"other","type":"Commercial planning","kind":"Planning project lead","description":"County commercial planning record. Municipal jurisdiction, tenant and opening not verified.","link":HARNETT_PROJECTS,"link_label":"Official county project data","dates":{"proposed":applied,"approved":approved,"construction_start":None,"completed":None}}
+    return list(rows.values())
