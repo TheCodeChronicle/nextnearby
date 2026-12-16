@@ -1,18 +1,31 @@
 """Publish research snapshots separately from live development listings."""
 import json
+from research_queue import flags, valid_source
 from pathlib import Path
 from urllib.parse import urlsplit
 import render
 ROOT=Path(__file__).resolve().parent
 ALLOWED={"www.hillsboroughnc.gov","www.harnett.org","beta.harnett.org","www.fuquay-varina.org","mpvre.com"}
+def eligible(r):
+    if not isinstance(r, dict) or not valid_source(r.get("source")):
+        return False
+    url = urlsplit(r["source"])
+    if url.scheme != "https" or url.hostname not in ALLOWED:
+        return False
+    if r.get("opening_verified") is not False:
+        return False
+    if r.get("publication_status") or not all(r.get(k) for k in ("name", "jurisdiction", "reported_stage", "source_freshness")):
+        return False
+    if set(flags(r)) & {"negative_status_review", "conflicting_evidence", "event_not_opening"}:
+        return False
+    return True
+
 def main():
     rows=[]
     for path in sorted((ROOT/"research").glob("development-candidates-*.json")):
         data=json.loads(path.read_text())
         for r in data.get("records",[]):
-            url=urlsplit(r.get("source",""))
-            if url.scheme!="https" or url.hostname not in ALLOWED: continue
-            if r.get("opening_verified") is not False: continue
+            if not eligible(r): continue
             rows.append((data["as_of"],r))
     cards=[]
     for day,r in rows:
