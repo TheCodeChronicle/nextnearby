@@ -69,6 +69,32 @@
         "Pinehurst"
       ],
       "coverage_note": "Proposed expansion scope; coordinate shared Harnett coverage with Triangle and avoid duplicate records."
+    },
+    {
+      "id": "nc-mebane",
+      "name": "Mebane / Alamance",
+      "state": "NC",
+      "country": "US",
+      "status": "planned",
+      "priority": "high",
+      "candidate_counties": [
+        "Alamance",
+        "Orange"
+      ],
+      "candidate_municipalities": [
+        "Mebane",
+        "Burlington",
+        "Graham",
+        "Haw River",
+        "Green Level",
+        "Swepsonville",
+        "Elon",
+        "Gibsonville",
+        "Saxapahaw",
+        "Efland",
+        "Hillsborough"
+      ],
+      "coverage_note": "Proposed expansion area including unincorporated communities; coordinate shared Orange County coverage with Triangle and Alamance coverage with Triad; deduplicate cross-county municipalities."
     }
   ]
 }
