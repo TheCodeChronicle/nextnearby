@@ -4653,7 +4653,7 @@
     "baseline": true,
     "dates": {
       "approved": "2026-12-07",
-      "completed": null,
+      "completed": "2026-12-15",
       "construction_start": null,
       "proposed": "2026-11-23"
     },
@@ -4666,11 +4666,11 @@
     "link_label": "Official county permit data",
     "name": "Commercial permit CBPR-184609-2026",
     "number": "CBPR-184609-2026",
-    "previous_status": null,
+    "previous_status": "approved",
     "source_adapter": "wake_permits",
     "source_id": "CBPR-184609-2026",
-    "status": "approved",
-    "status_changed": null,
+    "status": "completed",
+    "status_changed": "2026-12-16",
     "type": "Commercial permit"
   },
   "permit:wake:cbpr-184642-2026": {
