@@ -448,5 +448,23 @@
     "name": "Wimberly Road annexation",
     "status": "Under review",
     "type": "Residential"
+  },
+  "publix angier": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "November 11, 2026 municipal board minutes report a revised property closing target of March 2027 for the Publix project along the NC-55 bypass. This is a land transaction milestone, not a store opening date. Construction and opening dates unconfirmed.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.angier.org/AgendaCenter/ViewFile/Minutes/_11112026-158#page=1",
+    "link_label": "November 2026 municipal minutes",
+    "name": "Publix Angier",
+    "status": "Proposed",
+    "type": "Non-Residential"
   }
 }
