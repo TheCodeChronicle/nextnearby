@@ -1,0 +1,28 @@
+{
+  "as_of": "2026-12-15",
+  "records": [
+    {
+      "name": "Office and distribution center proposal",
+      "jurisdiction": "Kenly",
+      "source": "https://townofkenly.com/wp-content/uploads/2024/08/April-8-2024-minutes.pdf#page=2",
+      "event_date": "2024-04-08",
+      "event_type": "public_hearing",
+      "reported_stage": "Historical annexation hearing for 24000 sq ft office and warehouse on 4.91 acres; final annexation and current construction status unverified",
+      "opening_verified": false,
+      "source_freshness": "Official minutes page 2 visually reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    },
+    {
+      "name": "Blue Lobster NC",
+      "jurisdiction": "Kenly postal area",
+      "source": "https://www.smithfield-nc.com/page/open/5039/0/Town%20Council%20Agenda%20-%20October%2020%2C%202026#page=73",
+      "event_date": "2026-05-08",
+      "event_type": "mobile_food_permit_issued",
+      "reported_stage": "Mobile food unit permit issued; no permanent storefront or actual opening date established; municipal boundaries unverified",
+      "opening_verified": false,
+      "source_freshness": "Official permit reproduced in Smithfield October 20 agenda packet, printed page 60, visually reviewed December 15 2026",
+      "publication_status": "hold_pending_reconciliation"
+    }
+  ],
+  "monitoring_source": "https://www.johnstonnc.gov/insp/content.cfm?pageid=91"
+}
