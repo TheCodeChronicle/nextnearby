@@ -3049,5 +3049,7 @@
     }
   },
   "baseline": false,
-  "meetings": []
+  "meetings": [],
+  "permit_coverage": "available",
+  "project_coverage": "available"
 }

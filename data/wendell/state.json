@@ -463,5 +463,7 @@
       "title": "Planning Board",
       "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&event_id=469"
     }
-  ]
+  ],
+  "permit_coverage": "available",
+  "project_coverage": "available"
 }
