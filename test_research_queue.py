@@ -89,5 +89,28 @@ class PublicationTests(unittest.TestCase):
                 self.assertFalse(eligible({**base, **change}))
         self.assertFalse(eligible(None))
 
+class SourceInventoryTests(unittest.TestCase):
+    def test_shared_sources_and_invalid_urls(self):
+        from research_sources import inventory
+        q = {"records": [
+            {"id": "b", "source": "https://example.org/plan"},
+            {"id": "a", "source": "https://example.org/plan"},
+            {"id": "c", "source": "https://example.org/other"},
+            {"id": "d", "source": None},
+            {"id": "e", "source": "file:///tmp/example"},
+        ]}
+        report = inventory(q)
+        self.assertEqual(report["unique_sources"], 2)
+        shared = next(s for s in report["sources"] if s["url"].endswith("/plan"))
+        self.assertEqual(shared["record_ids"], ["a", "b"])
+        self.assertEqual(shared["host"], "example.org")
+        self.assertEqual(shared["availability"], "not_checked")
+        self.assertFalse(shared["claim_verified"])
+        self.assertFalse(report["publication_allowed"])
+
+    def test_empty_inventory(self):
+        from research_sources import inventory
+        self.assertEqual(inventory({"records": []})["unique_sources"], 0)
+
 if __name__ == "__main__":
     unittest.main()
