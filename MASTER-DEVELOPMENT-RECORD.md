@@ -159,3 +159,11 @@ Saved → My updates supports reviewing a single project or just the entries cur
 118 local Python tests passed. Chromium regression runs passed at 320, 390 and 1280 CSS pixels. The separate 320-pixel browser context checked source isolation, undo, combined acknowledgment and persistence across reload. A Node check confirmed stale undo rejection. Four committed files matched local versions. No account, billing, public access or municipal data changes.
 
 Live Saved HTML and JavaScript matched the tested files. Hosted CI results unavailable.
+
+## 2026-12-16 • 38963dd • project links and detail view
+
+Open a result title, saved project, update or monthly milestone entry to view that record. Search uses a #project= fragment with the existing municipal project ID. Copy link and supported native sharing exclude query parameters and local review data. Detail views show the full available description, stage, town link, optional source and reported milestone months. A missing ID does not redirect to a similar project. A link depends on the source retaining its identity. This is a client-rendered detail panel, not a separate indexed page.
+
+118 local Python tests passed. Chromium passed at 320, 390 and 1280 CSS pixels. Tests exercised save synchronization in both directions, opening a link with unrelated filters, dialog dismissal and width. A separate browser check covered manual copy fallback, query removal, returning to Cary results and missing projects. OS share sheets were not exercised. All four committed files matched the local build. The intervening source-health update was preserved. No municipal data, billing or account changes.
+
+GitHub Pages verification passed for the Search and Saved pages, both scripts and the shared explore stylesheet.
