@@ -1,9 +1,1711 @@
 {
   "agenda_checked": "2026-12-17",
   "agenda_errors": 0,
-  "agenda_result_count": 1,
+  "agenda_result_count": 132,
   "agenda_success": "2026-12-17",
   "agendas": {
+    "dunn-agenda-01-09-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-01-09-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-03-23",
+          "context": "RIOD 4) Each Speaker should limit comments to 3 minutes and must sign up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. CONSENT ITEMS 5) Bid Rejection 6) Budget Retreat Location ITEMS FOR DISCUSSION AND/OR D",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-01-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-01-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-01-09-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-01-10-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-01-10-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP SU-03-22 - Special Use Permit for a triplex at PIN 1516-09-2039.000",
+          "context": "SU-03-22 - Special Use Permit for a triplex at PIN 1516-09-2039.000",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-01-10",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-01-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-01-10-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-01-28-25.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-01-28-25.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "504 Moon Circle",
+          "case": "ANX-01-25",
+          "context": "- 504 Moon Circle, Owned by Gabrielle Jones 9) Voluntary Annexation Petition ANX-01-25 - Arrowhead Rd, Owned by City of Dunn 10) Voluntary Annexation Petition",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-02-25",
+          "context": "- Arrowhead Rd, Owned by City of Dunn 10) Voluntary Annexation Petition ANX-02-25 - N. Powell Ave. - General Utility Co., Inc. 11) Consideration of Eastside Pump Station Project Loan 12) Consideration of Approval to Purchase Police Vehicles 13) Consideration of Governor\u2019s Hi",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "504 Moon Circle",
+          "case": "ANX-03-24",
+          "context": "d limited to 30 minutes. CONSENT ITEMS 4) Minutes - November 12, 2024 5) Budget Amendment - Various Accounts 6) Capital Project Ordinance Amendment - Raw Water Pump Station Improvements 7) Temporary Blocking of Streets - Cigar Social Gathering ITEMS FOR DISCUSSION AND/OR DECISION 8) Voluntary Annexa",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-01-28",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-01-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-01-28-25.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-02-07-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-02-07-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Assign Voting Districts to Annexed Properties PRESENTATIONS",
+          "context": "Assign Voting Districts to Annexed Properties PRESENTATIONS",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "RZ-01-23",
+          "context": "Retirement Recognition - Major Larry Jenkins PUBLIC COMMENT PERIOD 13) Each Speaker should limit comments to 3 minutes and must sign up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. ITEMS FOR DISCUSSION AND",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-02-07",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-02-07",
+      "url": "https://www.cityofdunn.org/downloads/agenda-02-07-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-02-09-2024-retreat-to-02-10-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-02-09-2024-retreat-to-02-10-2024.pdf",
+      "items": [],
+      "meeting_date": "2024-02-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-02-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-02-09-2024-retreat-to-02-10-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-02-10-2024-retreat.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-02-10-2024-retreat.pdf",
+      "items": [],
+      "meeting_date": "2024-02-10",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-02-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-02-10-2024-retreat.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-02-20-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-02-20-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Annexation Petition - Non-Contiguous NC 55 E - Rooms To Go Distribution Company LLC",
+          "context": "Annexation Petition - Non-Contiguous NC 55 E - Rooms To Go Distribution Company LLC",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-03-23",
+          "context": "(quasi-judicial), Dwelling-Multi-family Conversion at 309 North Wilson a) Public Hearing b) Decision 16) CZ-03-23 : Mixed-Use Conditional Zoning for parcel on Susan Tart Road 17) Acceptance of Juniper Creek Stormwater Planning Grant SRP-SW-ARP-0098 18) Highway 301S Elevated Tank Engineering Services",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "801 S King Ave",
+          "case": "SUP-01-24",
+          "context": "es and must sign up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. ITEMS FOR DISCUSSION AND/OR DECISION 14) Resolution and Order for Closing of Public Street - W Godwin between 801 S King Ave and 707 S King ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-02-20",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-02-20",
+      "url": "https://www.cityofdunn.org/downloads/agenda-02-20-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-03-06-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-03-06-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-03-06",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-03-06",
+      "url": "https://www.cityofdunn.org/downloads/agenda-03-06-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-03-12-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-03-12-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-01-24",
+          "context": ", 2050 Cumberland, Four W\u2019s Inc, Conditional Zoning Request a) Public Hearing b) Decision 6) Voluntary Annexation Petition ANX-01-24 , Rooms To Go Distribution Company LLC 7) NC DOT 5-year Mowing Agreement 2024 ITEMS FOR DISCUSSION 8) FY2024-2025 Budget Summary and Updated Goals 9) Announcement",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "1105 Erwin Rd",
+          "case": "CZ-01-24",
+          "context": ", Rooms To Go Rezoning Request, NC55E a) Public Hearing b) Decision 4) CZ-01-24 , 1105 Erwin Rd, DeAngelo Jackson, Walk by Faith Conditional Zoning Request a) Public Hearing b) Decision 5)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "1105 Erwin Rd",
+          "case": "CZ-02-24",
+          "context": ", 1105 Erwin Rd, DeAngelo Jackson, Walk by Faith Conditional Zoning Request a) Public Hearing b) Decision 5) CZ-02-24 , 2050 Cumberland, Four W\u2019s Inc, Conditional Zoning Request a) Public Hearing b) Decision 6) Voluntary Annexation Petition",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "RZ-01-24",
+          "context": "6:30 p.m., Dunn Municipal Building AGENDA Call to Order - Mayor William P. Elmore, Jr. Invocation Pledge of Allegiance 1) Adjustment and Approval of the March 12, 2024 meeting agenda ITEMS FOR DISCUSSION AND/OR DECISION 2) PUBLIC HEARING - FY16/20 CDBG-I Sewer Rehabilitation/Replacement Project Amen",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-03-12",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-03-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-03-12-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-03-14-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-03-14-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-03-14",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-03-14",
+      "url": "https://www.cityofdunn.org/downloads/agenda-03-14-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-03-26-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-03-26-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-01-24",
+          "context": "------------------------------------------------------------ 12) Budget Amendments to Close out Project Funds 13) Capital Project Ordinance - Tart Park Improvements Project 14) Resolution Declaring Certain Property Surplus and Authorizing the Disposition ITEMS FOR DISCUSSION AND/OR DECISION 15) Ordi",
+          "pins": []
+        },
+        {
+          "acres": "5.47",
+          "address": null,
+          "case": "CZ-03-23",
+          "context": ", Rooms To Go Distribution Company LLC a) Public Hearing b) Decision 16) PUBLIC HEARING - CDBG-NR Close-out 17) FY16/20 CDBG-I Sewer Rehabilitation/Replacement Amendment Resolution 18) CDBG-I Procurement Compliance Plan 19) Tentative Award to Contractor for CDBG-I Sewer Rehab/Replacement Project 20)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Avery Chase Subdivision Phase 1: Final Plat and Right-of-Way Dedication",
+          "context": "Avery Chase Subdivision Phase 1: Final Plat and Right-of-Way Dedication",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-03-26",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-03-26",
+      "url": "https://www.cityofdunn.org/downloads/agenda-03-26-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-03-27-2023-rev.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-03-27-2023-rev.pdf",
+      "items": [],
+      "meeting_date": "2023-03-27",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-03-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-03-27-2023-rev.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-04-09-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-04-09-2024.pdf",
+      "items": [],
+      "meeting_date": "2024-04-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-04-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-04-09-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-04-11-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-04-11-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-04-11",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-04-11",
+      "url": "https://www.cityofdunn.org/downloads/agenda-04-11-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-04-17-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-04-17-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-04-17",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-04-17",
+      "url": "https://www.cityofdunn.org/downloads/agenda-04-17-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-04-23-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-04-23-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-01-24",
+          "context": "5) Temporary Blocking of Streets - Friends Fighting Cancer 6) Temporary Blocking of Streets - Juneteenth Celebration 7) Budget amendment for operating accounts 8) Grant Project Ordinance for a $50K grant from Harnett County ITEMS FOR DISCUSSION AND/OR DECISION 9) OA-01-24 Ordinance Amendment - Sign ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-04-23",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-04-23",
+      "url": "https://www.cityofdunn.org/downloads/agenda-04-23-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-04-24-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-04-24-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-04-24",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-04-24",
+      "url": "https://www.cityofdunn.org/downloads/agenda-04-24-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-05-09-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-05-09-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "123 South Railroad Avenue",
+          "case": "RZ-02-23",
+          "context": "-Special Use permit for Banquet Hall/Event Venue at 123 South Railroad Avenue a) Public Hearing b) Decision 8) RZ-02-23 -Rezoning Request 6 parcels between Dogwood Knoll, Fairground, and Davis Street a) Public Hearing b) Decision 9)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "211 West Harnett Street",
+          "case": "RZ-03-23",
+          "context": "-Rezoning Request 6 parcels between Dogwood Knoll, Fairground, and Davis Street a) Public Hearing b) Decision 9) RZ-03-23 -Rezoning Request 211 West Harnett Street a) Public Hearing b) Decision 10) Ordinance Amendment (OA-03-23) 160D Changes a) Public Hearing b) Decision 11) Asset In",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "123 South Railroad Avenue",
+          "case": "SUP-01-23",
+          "context": "n up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. CONSENT ITEMS 4) Minutes - March 27, 2023 5) General Fund Budget Amendment 6) Resolution - Conveyance of Personal Property to Dunn PAL ITEMS FOR DISCUSSION",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-05-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-05-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-05-09-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-05-14-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-05-14-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "124 E Broad St",
+          "case": "CZ-03-24",
+          "context": "of Allegiance 1) Adjustment and Approval of the May 14, 2024 meeting agenda CONSENT ITEMS 2) Rescinding Ordinance to Demolish - 809B E Edgerton 3) Rescinding Ordinance to Demolish - 411 N McKay 4) Rescinding Ordinance to Demolish - 124 E Broad St ITEMS FOR DISCUSSION 5) Process of Hiring a City Mana",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-05-14",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-05-14",
+      "url": "https://www.cityofdunn.org/downloads/agenda-05-14-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-05-28-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-05-28-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "112 South Fayetteville Avenue",
+          "case": "ANX-02-24",
+          "context": "- Conditionally Rezone one parcel 0.52-acres +/- at 112 South Fayetteville Avenue, from C-3 to C-1 Conditional a) Public Hearing b) Decision 6) Tentative Award and Resolution Machine Welding Outfall (SRP-W-ARP-0287) 7) Capital Project Ordinance Amendment - Eastside Pump Station, Forcemain, & Outfall",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-03-24",
+          "context": "PUBLIC COMMENT PERIOD 2) Each Speaker should limit comments to 3 minutes and must sign up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. CONSENT ITEMS 3) Minutes - April 9, 2024 ITEMS FOR DISCUSSION AND/OR D",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "112 South Fayetteville Avenue",
+          "case": "CZ-04-24",
+          "context": "- Conditional Rezoning Fairground Road Duplexes a) Public Hearing b) Decision 5) CZ-04-24 - Conditionally Rezone one parcel 0.52-acres +/- at 112 South Fayetteville Avenue, from C-3 to C-1 Conditional a) Public Hearing b) Decision 6) Tentative Award and Resolu",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-05-28",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-05-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-05-28-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-06-11-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-06-11-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "2024 Fairground Rd",
+          "case": "ANX Annexation ANX-02-2024 Fairground Rd",
+          "context": "Annexation ANX-02-2024 Fairground Rd",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "2024 Fairground Rd",
+          "case": "CZ-04-24",
+          "context": "024 meeting agenda PRESENTATION 2) Juneteenth Proclamation PUBLIC HEARING 3) FY25 Budget ITEMS FOR DISCUSSION AND/OR DECISION 4) Annexation ANX-02-2024 Fairground Rd 5) Landscape Maintenance Contract Extension ITEMS FOR DISCUSSION 6) CZ-04-24 - Conditional Rezone - 1 parcel 112 South Fayetteville Av",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "112 South Fayetteville Avenue",
+          "case": "CZ-05-24",
+          "context": "- Conditional Rezone - 1 parcel 112 South Fayetteville Avenue 7) CZ-05-24 - Conditional Rezone - 3 parcels Jernigan Rd/US 301 North 8)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-06-24",
+          "context": "- Conditional Rezone - 3 parcels Jernigan Rd/US 301 North 8) CZ-06-24 - Conditional Rezone - 3 parcels North Powell/W Cumberland 9) Wastewater Allocation Report 10) Budget Discussion 11) Announcements/Information 12) Closed Session - If called, the General St",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-06-11",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-06-11",
+      "url": "https://www.cityofdunn.org/downloads/agenda-06-11-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-06-13-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-06-13-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-01-23",
+          "context": "Rezoning Tabled from May 9, 2023 Meeting 15) Consideration of Annexation ANX-01-23 north side of Erwin Road, J2M2 Holdings LLC 16) Park to Park Sidewalk Project 17) USDA Grant Application Authorization 18) Advisory Board Appointments 19) Administrative Reports a) City Manager",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "204 S Wilson Ave",
+          "case": "RZ-02-23",
+          "context": "- Special Use Permit Child Care Center, 204 S Wilson Ave. a) Public Hearing b) Decision 14) RZ-02-23 Rezoning Tabled from May 9, 2023 Meeting 15) Consideration of Annexation",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "204 S Wilson Ave",
+          "case": "SUP-02-23",
+          "context": "eclaring Certain Property Surplus and Authorizing Disposition 8) Capital Project Ordinance Sewer AIA Project 9) Reimbursement Declaration for Eastside Sewer Pump Station Project 10) Juneteenth Proclamation ITEMS FOR DISCUSSION AND/OR DECISION 11) Budget Amendments for Various Operating Accounts 12) ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-06-13",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-06-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-06-13-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-06-25-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-06-25-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "2024 Fairground Rd",
+          "case": "ANX Annexation ANX-02-2024 Fairground Rd",
+          "context": "Annexation ANX-02-2024 Fairground Rd",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "112 South Fayetteville Avenue",
+          "case": "CZ-04-24",
+          "context": "ing of Streets - Kristen Run against Domestic Violence 8) Temporary Blocking of Streets - Christmas Extravaganza 9) Temporary Blocking of Streets - White Family Learning Center 10) Viper Equipment Lease 11) Budget Amendment - Park to Park Trail 12) Budget Amendment - Operating Accounts ITEMS FOR DIS",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "112 South Fayetteville Avenue",
+          "case": "CZ-05-24",
+          "context": "- Conditional Rezone - 1 parcel 112 South Fayetteville Avenue a) Public Hearing b) Decision 15) CZ-05-24 - Conditional Rezone - 3 parcels Jernigan Rd/US 301 North a) Public Hearing b) Decision 16)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-06-24",
+          "context": "- Conditional Rezone - 3 parcels Jernigan Rd/US 301 North a) Public Hearing b) Decision 16) CZ-06-24 - Conditional Rezone - 3 parcels North Powell/W Cumberland a) Public Hearing b) Decision 17)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "2024 Fairground Rd",
+          "case": "SUP-02-24",
+          "context": "- Conditional Rezone - 3 parcels North Powell/W Cumberland a) Public Hearing b) Decision 17) SUP-02-24 - Special Use Application - Susan Tart Development a) Evidentiary Hearing b) Decision 18) Annexation ANX-02-2024 Fairground Rd a) Public Hearing b) Decision 19)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-06-25",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-06-25",
+      "url": "https://www.cityofdunn.org/downloads/agenda-06-25-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-06-30-26-special-call-meeting.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-06-30-26-special-call-meeting.pdf",
+      "items": [],
+      "meeting_date": "2026-06-30",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2026-06-30",
+      "url": "https://www.cityofdunn.org/downloads/agenda-06-30-26-special-call-meeting.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-06-9-26-ws.pdf": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-06-9-26-ws.pdf",
+      "items": [],
+      "meeting_date": "2026-06-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council Work Session 2026-06-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-06-9-26-ws.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-07-09-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-07-09-2024.pdf",
+      "items": [],
+      "meeting_date": "2024-07-09",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-07-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-07-09-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-07-11-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-07-11-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "2023 Erwin Rd",
+          "case": "ANX Voluntary Annexation Petition ANX-01-2023 Erwin Rd, owned by J2M2 Holding LLC",
+          "context": "Voluntary Annexation Petition ANX-01-2023 Erwin Rd, owned by J2M2 Holding LLC",
+          "pins": []
+        },
+        {
+          "acres": "9.05",
+          "address": null,
+          "case": "CZ-01-23",
+          "context": "rt of the meeting. Total comment period limited to 30 minutes. CONSENT ITEMS 3) Minutes - June 8, 2023 and June 13, 2023 4) Special Event Permit - I thought Turkeys could Fly 5K 5) Special Event Permit - 5k and Truck Rodeo 6) Destruction of Municipal Records - Administration ITEMS FOR DISCUSSION AND",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ City Policy Memo Encouraging Conditional Rezoning",
+          "context": "City Policy Memo Encouraging Conditional Rezoning",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-07-11",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-07-11",
+      "url": "https://www.cityofdunn.org/downloads/agenda-07-11-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-07-16-26-special-call-meeting.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-07-16-26-special-call-meeting.pdf",
+      "items": [],
+      "meeting_date": "2026-07-16",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2026-07-16",
+      "url": "https://www.cityofdunn.org/downloads/agenda-07-16-26-special-call-meeting.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-07-28-26-r-blue-for-mayor.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-07-28-26-r-blue-for-mayor.doc",
+      "items": [],
+      "meeting_date": "2026-07-28",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-07-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-07-28-26-r-blue-for-mayor.doc"
+    },
+    "dunn-agenda-08-08-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-08-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-01-23",
+          "context": "15, 2023 at 5:00 p.m. Council Chambers for USDA Public Hearing and Decision on USDA Funding Approval ITEMS FOR DISCUSSION AND/OR DECISION 9) Ordinance Amendment OA-04-23: Child Care, Drop-in/Short-term (Tabled from July) a) Public Hearing - Staff Recommendation to Table b) Decision 10) Ordinance to ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-08-08",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-08-08",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-08-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-08-11-26-ws.pdf": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-11-26-ws.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Ordinance Text Amendment (OA-26-01) - Tabled 7/28/26",
+          "context": "Ordinance Text Amendment (OA-26-01) - Tabled 7/28/26",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-11",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council Work Session 2026-08-11",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-11-26-ws.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-08-13-2024-work-session.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-13-2024-work-session.pdf",
+      "items": [],
+      "meeting_date": "2024-08-13",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-08-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-13-2024-work-session.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-08-15-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-15-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-08-15",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-08-15",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-15-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-08-25-26-r.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-25-26-r.doc",
+      "items": [],
+      "meeting_date": "2026-08-25",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-08-25",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-25-26-r.doc"
+    },
+    "dunn-agenda-08-27-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-08-27-2024.pdf",
+      "items": [],
+      "meeting_date": "2024-08-27",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-08-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-08-27-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-09-10-2024-work-session.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-09-10-2024-work-session.pdf",
+      "items": [],
+      "meeting_date": "2024-09-10",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-09-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-09-10-2024-work-session.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-09-12-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-09-12-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Major Subdivision Final Plat - Middleton Townes, Phase 1",
+          "context": "Major Subdivision Final Plat - Middleton Townes, Phase 1",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-09-12",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-09-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-09-12-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-09-19-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-09-19-2023.pdf",
+      "items": [],
+      "meeting_date": "2023-09-19",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-09-19",
+      "url": "https://www.cityofdunn.org/downloads/agenda-09-19-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-1-13-26-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-1-13-26-ws.doc",
+      "items": [],
+      "meeting_date": "2026-01-13",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-01-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-1-13-26-ws.doc"
+    },
+    "dunn-agenda-1-27-26-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-1-27-26-regular.doc",
+      "items": [],
+      "meeting_date": "2026-01-27",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-01-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-1-27-26-regular.doc"
+    },
+    "dunn-agenda-10-08-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-08-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 1- reference (hereinafter the \"Plan and Construction Drawings\"). Said Plan and Constructio",
+          "context": "1- reference (hereinafter the \"Plan and Construction Drawings\"). Said Plan and Construction Drawings being subject to approval by the City were prepared by Fleet Temple Engineering, PLLC and dated 9-23-2023; and WHEREAS, Developer intends to build a residential housing development on Developer's Pro",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 14 - Exhibit A Plat of Middleton Townes Subdivision Phase One by 4Dsite solutions dated 9",
+          "context": "14 - Exhibit A Plat of Middleton Townes Subdivision Phase One by 4Dsite solutions dated 9-21-2023 and recorded in Map Book 2023, Page 506, Harnett County Registry. Exhibit B Plan and Construction Drawings entitled Overall Site Plan for the Friendly Road Lane Widening prepared by Fleet Temple Enginee",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-10-08",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-10-08",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-08-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-10-13-26-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-13-26-ws.doc",
+      "items": [],
+      "meeting_date": "2026-10-13",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-10-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-13-26-ws.doc"
+    },
+    "dunn-agenda-10-14-2025-1.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-14-2025-1.pdf",
+      "items": [],
+      "meeting_date": "2025-10-14",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-10-14",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-14-2025-1.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-10-17-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-17-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-02-23",
+          "context": ": Conditional Zoning for one parcel, corner of Longbranch Road and US 301S a) Public Hearing b) Decision 17) Annexation ANX-02-23 Corner of Longbranch Rd and US 301S, EC Edgerton Jr LLC 18) Naming of Municipal Street 19) Investment Services 20) Water Treatment Plant Equipment Project 21) Administrat",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "207 Sunny Avenue",
+          "case": "CZ-02-23",
+          "context": "Recognition 12) Reading of Veterans Day Proclamation PUBLIC COMMENT PERIOD 13) Each Speaker should limit comments to 3 minutes and must sign up on sheet available on the podium within the Council Chambers prior to the start of the meeting. Total comment period limited to 30 minutes. ITEMS FOR DISCUS",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "207 Sunny Avenue",
+          "case": "CZ-03-23",
+          "context": ": Conditional Zoning for one parcel, 207 Sunny Avenue a) Public Hearing b) Decision 15) CZ-03-23 : Conditional Zoning for one parcel, Susan Tart Road a) Public Hearing b) Decision 16)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-04-23",
+          "context": ": Conditional Zoning for one parcel, Susan Tart Road a) Public Hearing b) Decision 16) CZ-04-23 : Conditional Zoning for one parcel, corner of Longbranch Road and US 301S a) Public Hearing b) Decision 17) Annexation",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-10-17",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-10-17",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-17-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-10-22-2024-2.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-22-2024-2.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-06-24",
+          "context": "rules, regulations, etc., which must be complied with for any development. Other regulations, such as building, environmental, health, State agencies, and so forth , may govern the specific development. The developer is the party responsible to ensure full compliance with all applicable Federal, Sta",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 14 - Exhibit A Plat of Middleton Townes Subdivision Phase One by 4Dsite solutions dated 9",
+          "context": "14 - Exhibit A Plat of Middleton Townes Subdivision Phase One by 4Dsite solutions dated 9-21-2023 and recorded in Map Book 2023, Page 506, Hamett County Registry. Exhibit B Plan and Construction Drawings entitled Overall Site Plan for the Friendly Road Lane Widening prepared by Fleet Temple Engineer",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The private, recorded legal documents governing the subdivision shall obligate the homeown",
+          "context": "The private, recorded legal documents governing the subdivision shall obligate the homeowner's association to maintain the landscaping and lawn care on all lots containing single-family attached (townhome) units. All common areas and landscape buffers shall also be maintained by the HOA per the city",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Public Hearing: This is a request for approval of a Special Use Permit for the constructio",
+          "context": "Public Hearing: This is a request for approval of a Special Use Permit for the construction of 62 townhomes at the future Powell Pointe residential development on North Powell Avenue. PINs 1507-92-4674.000; 1507-93-1325.000; & 1517-03-0036.000",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP This Special Use Permit and the master plan conditions of approval are not to be construed",
+          "context": "This Special Use Permit and the master plan conditions of approval are not to be construed as all- encompassing of the applicable rules, regulations, etc., which must be complied with for any development. Other regulations, such as building, environmental, health, State agencies, and so forth , may ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP-06-24",
+          "context": "he meeting . Total comment period limited to 30 minutes. CONSENT ITEMS 3) Minutes - September 10, 2024 - Work Session 4) Reading of Veterans Day Proclamation 5) Budget Amendment - Fairground Road - Utility Extension 6) Budget Amendment - Painting Carr Street Water Tower ITEMS FOR DISCUSSION AND/OR D",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Signage for this development be in accordance with the applicable sign regulations as set",
+          "context": "Signage for this development be in accordance with the applicable sign regulations as set forth in Unified Development Ordinance and that the proper permit(s) be obtained prior to the installation of any permanent signs on the property. Note: This conditional approval is .NQI_a pproval for the size ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Text Amendments to correct typos ongoing Time and implement newer growth",
+          "context": "Text Amendments to correct typos ongoing Time and implement newer growth",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-10-22",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-10-22",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-22-2024-2.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-10-24-2022-special.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-24-2022-special.pdf",
+      "items": [],
+      "meeting_date": "2022-10-24",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2022-10-24",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-24-2022-special.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-10-27-26-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-27-26-regular.doc",
+      "items": [],
+      "meeting_date": "2026-10-27",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-10-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-27-26-regular.doc"
+    },
+    "dunn-agenda-10-28-25-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-10-28-25-regular.doc",
+      "items": [],
+      "meeting_date": "2025-10-28",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-10-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-10-28-25-regular.doc"
+    },
+    "dunn-agenda-11-10-26-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-11-10-26-regular.doc",
+      "items": [],
+      "meeting_date": "2026-11-10",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-11-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-11-10-26-regular.doc"
+    },
+    "dunn-agenda-11-12-2024.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-11-12-2024.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ SUBDIVISION OF PROPERTY. 4(a) The Prope1iy is zoned R-20. Promptly after the Effective Dat",
+          "context": "SUBDIVISION OF PROPERTY. 4(a) The Prope1iy is zoned R-20. Promptly after the Effective Date, Purchaser shall submit all necessary documents to cause the Prope1iy to be rezoned to R-7 and, if applicable, annexed into the City (collectively \"Rezoning\") to obtain final Rezoning beyond all appeal period",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Housing starts, renovations, and developing subdivisions within the City are increasing",
+          "context": "Housing starts, renovations, and developing subdivisions within the City are increasing",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Text Amendments to correct typos ongoing Time and implement newer growth",
+          "context": "Text Amendments to correct typos ongoing Time and implement newer growth",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2024-11-12",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2024-11-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-11-12-2024.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-11-14-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-11-14-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-02-23",
+          "context": ": Conditional Zoning for one parcel, Susan Tart Road a) Public Hearing b) Decision Needs to be Tabled - Planning Board had to continue case to next regularly scheduled Planning Board meeting because there was no quorum at October 28 meeting 9) Annexation ANX-02-23 Corner of Longbranch Rd and US 301S",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-03-23",
+          "context": "CONSENT ITEMS 3) Minutes - September 27 Special Meeting and October 12 Regular Meeting 4) Destruction of Public Records - Public Utilities WWTP 5) Temporary Closing of Streets - Another Barber Shop Thanksgiving Event 6) Temporary Closing of Streets - Martin Luther King Jr Parade 7) City of Dunn FEMA",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-11-14",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-11-14",
+      "url": "https://www.cityofdunn.org/downloads/agenda-11-14-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-11-15-2022.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-11-15-2022.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-03-22",
+          "context": "11, 2022 5) Set Special Combined Meeting for UDO Review - Planning Board and City Council 6) Special Event Permit, Temporary Blocking of Streets - Customer Appreciation Barber Shop and DUMA Food Pantry 7) PARTF Grant Acceptance ITEMS FOR DISCUSSION AND/OR DECISION 8) Alley Closings a) Public Hearing",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2022-11-15",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2022-11-15",
+      "url": "https://www.cityofdunn.org/downloads/agenda-11-15-2022.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-11-18-25-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-11-18-25-regular.doc",
+      "items": [],
+      "meeting_date": "2025-11-18",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-11-18",
+      "url": "https://www.cityofdunn.org/downloads/agenda-11-18-25-regular.doc"
+    },
+    "dunn-agenda-12-12-2023.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-12-12-2023.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-02-23",
+          "context": ", Conditional Zoning - Susan Tart Rd a) Public Hearing b) Decision 9) Voluntary Annexation Petition ANX-02-23 , Corner of Longbranch Rd and US 301S, owned by EC Edgerton LLC a) Public Hearing b) Decision 10) USDA Loan Loans for Police Cars and other City Equipment a) Public Hear",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "705 E Duke St",
+          "case": "CZ-03-23",
+          "context": "prior to the start of the meeting. Total comment period limited to 30 minutes. CONSENT ITEMS 4) Purchase of Real Property - 705 E Duke St 5) Budget Amendment 6) Personnel Policy Amendments 7) Capital Project Ordinance - Pearsall St Culvert Project, Grant Acceptance and BA ITEMS FOR DISCUSSION AND/OR",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2023-12-12",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2023-12-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-12-12-2023.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-12-13-2022.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-12-13-2022.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-03-22",
+          "context": "CONSENT ITEMS 5) Minutes - October 24, 2022 and November 15, 2022 6) Special Event Permit - Temporary Blocking of Streets: Martin Luther King, Jr Parade 7) Assignment of Authorized Personnel for Banking Access 8) Budget Retreat Location ITEMS FOR DISCUSSION AND/OR DECISION 9) Ordinance to Extend the",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2022-12-13",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2022-12-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-12-13-2022.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-12-9-25-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-12-9-25-regular.doc",
+      "items": [],
+      "meeting_date": "2025-12-09",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-12-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-12-9-25-regular.doc"
+    },
+    "dunn-agenda-2-24-2026-regular-copy.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-2-24-2026-regular-copy.doc",
+      "items": [],
+      "meeting_date": "2026-02-24",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-02-24",
+      "url": "https://www.cityofdunn.org/downloads/agenda-2-24-2026-regular-copy.doc"
+    },
+    "dunn-agenda-2-25-25-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-2-25-25-regular.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "504 Moon Circle",
+          "case": "ANX-01-25",
+          "context": "- Contiguous 504 Moon Circle - Gabrielle Jones a) Public Hearing b) Decision 10) Annexation Petition ANX-01-25 - Non-Contiguous Arrowhead Road - City of Dunn a) Public Hearing b) Decision 11) Annexation Petition",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-02-25",
+          "context": "- Non-Contiguous Arrowhead Road - City of Dunn a) Public Hearing b) Decision 11) Annexation Petition ANX-02-25 - Contiguous N. Powell Avenue - General Utility Co., Inc. 12) Consideration to Apply for USDA Loan - Police Cars a) Public Hearing b) Decision 13) Consideration of Accessible Parks Ap",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "504 Moon Circle",
+          "case": "ANX-03-24",
+          "context": "ment period limited to 30 minutes. CONSENT ITEMS 5) Minutes - December 12, 2024 6) Contract Award for FY25 Audit Services 7) Disposal of Records - Planning & Inspections Department 8) Consideration of Resolution Declaring Certain Property to be Surplus ITEMS FOR DISCUSSION AND/OR DECISION 9) Annexat",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-02-25",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-02-25",
+      "url": "https://www.cityofdunn.org/downloads/agenda-2-25-25-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-3-10-2026-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-3-10-2026-ws.doc",
+      "items": [],
+      "meeting_date": "2026-03-10",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-03-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-3-10-2026-ws.doc"
+    },
+    "dunn-agenda-3-24-26-regular-metingg.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-3-24-26-regular-metingg.doc",
+      "items": [],
+      "meeting_date": "2026-03-24",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-03-24",
+      "url": "https://www.cityofdunn.org/downloads/agenda-3-24-26-regular-metingg.doc"
+    },
+    "dunn-agenda-4-14-2026-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-4-14-2026-ws.doc",
+      "items": [],
+      "meeting_date": "2026-04-14",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-04-14",
+      "url": "https://www.cityofdunn.org/downloads/agenda-4-14-2026-ws.doc"
+    },
+    "dunn-agenda-4-22-25-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-4-22-25-regular.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "301 N-Jernigan Rd",
+          "case": "ANX-03-25",
+          "context": "-Susan Tart Road - Susan Tart Townhomes a) Evidentiary Hearing b) Decision 13) Consideration of Republic Waste Contract Extension 14) Voluntary Annexation Petition- ANX-03-25 -US 301 N-Jernigan Rd-University Storage, LLC (step #2) 15) Voluntary Annexation Petition-",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "301 N-Jernigan Rd",
+          "case": "ANX-04-25",
+          "context": "-US 301 N-Jernigan Rd-University Storage, LLC (step #2) 15) Voluntary Annexation Petition- ANX-04-25 - Arrowhead Rd. & US 301 S.-Sam Harnett, LLC (Step #1) 16) Voluntary Annexation Petition-",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-05-25",
+          "context": "- Arrowhead Rd. & US 301 S.-Sam Harnett, LLC (Step #1) 16) Voluntary Annexation Petition- ANX-05-25 - Arrowhead Rd. & US 301 S.-County of Harnett (Step #1) 17) Consideration of Ordinance to Demolish House - 305 W Greenwood - TABLED March 25, 2025 18) Food Lion Pump Station Study Funding Applicat",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "800 N Fayetteville Ave",
+          "case": "CZ-25-01",
+          "context": "- 800 N Fayetteville Ave - Ironbrook Square Apartments a) Public Hearing b) Decision 9) Conditional Zoning CZ-25-01 - S Powell Ave.- Juniper Creek Apartments a) Public Hearing b) Decision 10) Special Use Permit Request",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-25-02",
+          "context": "- S Powell Ave.- Juniper Creek Apartments a) Evidentiary Hearing b) Decision 11) Conditional Zoning CZ-25-02 - Susan Tart Road - Susan Tart Townhomes a) Public Hearing b) Decision 12) Special Use Permit Request",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "800 N Fayetteville Ave",
+          "case": "CZ-25-03",
+          "context": "- 1874 US HWY 301 - ROC Daycare a) Evidentiary Hearing b) Decision 8) Conditional Zoning CZ-25-03 - 800 N Fayetteville Ave - Ironbrook Square Apartments a) Public Hearing b) Decision 9) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "110 S. Layton Avenue",
+          "case": "RZ-25-01",
+          "context": "otal comment period limited to 30 minutes. CONSENT ITEMS 3) Minutes - February 7, 2025 - Budget Retreat & February 25, 2025 - Regular 4) Minutes - March 11, 2025 - Work Session & March 25, 2025 - Regular 5) Budget Amendment - Various Operating Accounts ITEMS FOR DISCUSSION AND/OR DECISION 6) Rezonin",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP-25-01",
+          "context": "- S Powell Ave.- Juniper Creek Apartments a) Public Hearing b) Decision 10) Special Use Permit Request SUP-25-01 - S Powell Ave.- Juniper Creek Apartments a) Evidentiary Hearing b) Decision 11) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "110 S. Layton Avenue",
+          "case": "SUP-25-03",
+          "context": "- 110 S. Layton Avenue a) Public Hearing b) Decision 7) Special Use Permit Request SUP-25-03 - 1874 US HWY 301 - ROC Daycare a) Evidentiary Hearing b) Decision 8) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP-25-04",
+          "context": "- Susan Tart Road - Susan Tart Townhomes a) Public Hearing b) Decision 12) Special Use Permit Request SUP-25-04 -Susan Tart Road - Susan Tart Townhomes a) Evidentiary Hearing b) Decision 13) Consideration of Republic Waste Contract Extension 14) Voluntary Annexation Petition-",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-04-22",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-04-22",
+      "url": "https://www.cityofdunn.org/downloads/agenda-4-22-25-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-4-28-26-regular-meting.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-4-28-26-regular-meting.doc",
+      "items": [],
+      "meeting_date": "2026-04-28",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-04-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-4-28-26-regular-meting.doc"
+    },
+    "dunn-agenda-4-8-25-work-session.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-4-8-25-work-session.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "301 N-Jernigan Rd",
+          "case": "ANX-03-25",
+          "context": "ENT ITEMS 3) Approve Revisions to 1-28-25 Minutes - 301 South Tank Motion 4) Temporary Street Closing - Friends Fighting Cancer 5) Harnett County Fire Inspection Contract 6) Set Special Call Meeting - Budget Work Session ITEMS FOR DISCUSSION AND/OR DECISION 7) Eastside PS Bond anticipation note loan",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "110 S. Layton Avenue",
+          "case": "CZ-25-01",
+          "context": "- 110 S. Layton Avenue 13) Conditional Zoning CZ-25-01 - Juniper Creek - S Powell Ave. 14) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "800 N Fayetteville Ave",
+          "case": "CZ-25-02",
+          "context": "- 800 N Fayetteville Ave - Iron brook Apartments 15) Conditional Zoning CZ-25-02 - Revised Conditional Zoning - Susan Tart Homes ANNOUNCEMENTS, INFORMATION, AND CLOSED SESSION 16) Announcements 17) Information 18) Closed Session [N.C.G.S. 143",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "800 N Fayetteville Ave",
+          "case": "CZ-25-03",
+          "context": "- Juniper Creek - S Powell Ave. 14) Conditional Zoning CZ-25-03 - 800 N Fayetteville Ave - Iron brook Apartments 15) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "301 N-Jernigan Rd",
+          "case": "RZ-25-01",
+          "context": "-US 301 N-Jernigan Rd-University Storage, LLC 9) Consideration of Street Closing Policy 10) Consider approval of Final Plat - Avery Chase 11) Consider approval of Final Plat - Stoutland Development, LLC on Erwin Road 12) Rezoning RZ-25-01 - 110 S. Layton Avenue 13) Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Consider approval of Final Plat - Avery Chase",
+          "context": "Consider approval of Final Plat - Avery Chase",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Consider approval of Final Plat - Stoutland Development, LLC on Erwin Road",
+          "context": "Consider approval of Final Plat - Stoutland Development, LLC on Erwin Road",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-04-08",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-04-08",
+      "url": "https://www.cityofdunn.org/downloads/agenda-4-8-25-work-session.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-5-12-26-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-5-12-26-ws.doc",
+      "items": [],
+      "meeting_date": "2026-05-12",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-05-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-5-12-26-ws.doc"
+    },
+    "dunn-agenda-5-13-25-work-session.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-5-13-25-work-session.pdf",
+      "items": [],
+      "meeting_date": "2025-05-13",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-05-13",
+      "url": "https://www.cityofdunn.org/downloads/agenda-5-13-25-work-session.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-5-26-26-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-5-26-26-regular.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "811 E Cumberland Street",
+          "case": "RZ-26-02",
+          "context": "Zoning /Map Amendment ( RZ-26-02 ) - 809 & 811 E Cumberland Street",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-05-26",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2026-05-26",
+      "url": "https://www.cityofdunn.org/downloads/agenda-5-26-26-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-5-27-25-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-5-27-25-regular.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": "301 N-Jernigan Rd",
+          "case": "ANX-03-25",
+          "context": "comment period limited to 30 minutes. CONSENT ITEMS 6) Minutes - April 8, 2025 - Work Session 7) Approval of SEP-05-25 - Temporary Street Closure - DYB A & AA World Series 8) Approval of Renewal Agreement-Continuation of Code Enforcement Services during FY 26 ITEMS FOR DISCUSSION AND/OR DECISION 9) ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-04-25",
+          "context": "Decision 10) Voluntary Annexation - ANX-04-25 - Arrowhead Rd. & US 301 S.-Sam Harnett, LLC (Step #2) 11) Voluntary Annexation -",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-05-25",
+          "context": "- Arrowhead Rd. & US 301 S.-Sam Harnett, LLC (Step #2) 11) Voluntary Annexation - ANX-05-25 - Arrowhead Rd. & US 301 S.-County of Harnett (Step #2) 12) Temporary Street Closure - Juneteenth Celebration - Tabled at May 13th meeting 13) Approval of Budget Amendment for 3M & DuPont Public W",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-05-27",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-05-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-5-27-25-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-6-10-25-work-session.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-6-10-25-work-session.pdf",
+      "items": [],
+      "meeting_date": "2025-06-10",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-06-10",
+      "url": "https://www.cityofdunn.org/downloads/agenda-6-10-25-work-session.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-6-23-26-r.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-6-23-26-r.doc",
+      "items": [],
+      "meeting_date": "2026-06-23",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-06-23",
+      "url": "https://www.cityofdunn.org/downloads/agenda-6-23-26-r.doc"
+    },
+    "dunn-agenda-6-24-25-regular2.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-6-24-25-regular2.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-04-25",
+          "context": "es - June 10, 2025 Work Session 10) Funding Acceptance - NCDEQ Funding - Juniper Creek Area Stormwater 11) Contract for Bond Counsel - USDA Public Works Facility Grant 12) Appointment of Designated Agent for Division of Emergency Management ITEMS FOR DISCUSSION AND/OR DECISION 13) Appointments: a) M",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-05-25",
+          "context": "- Arrowhead Road & US 301 S - Sam Harnett, LLC (Step #3) a) Public Hearing b) Decision 15) Voluntary Annexation- ANX-05-25 - Arrowhead Road & US 301 S - Harnett County (Step #3) a) Public Hearing b) Decision 16) CDBG-1 Closeout PH a) Public Hearing b) No Action Required 17) Budget Amendments for FY2",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-06-24",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-06-24",
+      "url": "https://www.cityofdunn.org/downloads/agenda-6-24-25-regular2.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-6-27-25-emergency.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-6-27-25-emergency.pdf",
+      "items": [],
+      "meeting_date": "2025-06-27",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-06-27",
+      "url": "https://www.cityofdunn.org/downloads/agenda-6-27-25-emergency.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-7-22-25-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-7-22-25-regular.pdf",
+      "items": [],
+      "meeting_date": "2025-07-22",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-07-22",
+      "url": "https://www.cityofdunn.org/downloads/agenda-7-22-25-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-7-28-25-.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-7-28-25-.pdf",
+      "items": [],
+      "meeting_date": "2025-07-28",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-07-28",
+      "url": "https://www.cityofdunn.org/downloads/agenda-7-28-25-.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-8-12-2025.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-8-12-2025.doc",
+      "items": [],
+      "meeting_date": "2025-08-12",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-08-12",
+      "url": "https://www.cityofdunn.org/downloads/agenda-8-12-2025.doc"
+    },
+    "dunn-agenda-8-26-25-regular.pdf": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-8-26-25-regular.pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX-06-25",
+          "context": "Voluntary Annexation Petition - East Johnson Street ( ANX-06-25 , Step #1)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2025-08-26",
+      "metadata_only": false,
+      "ti": true,
+      "title": "City Council 2025-08-26",
+      "url": "https://www.cityofdunn.org/downloads/agenda-8-26-25-regular.pdf",
+      "web_checked": true
+    },
+    "dunn-agenda-9-22-26-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-9-22-26-regular.doc",
+      "items": [],
+      "meeting_date": "2026-09-22",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2026-09-22",
+      "url": "https://www.cityofdunn.org/downloads/agenda-9-22-26-regular.doc"
+    },
+    "dunn-agenda-9-23-25-regular.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-9-23-25-regular.doc",
+      "items": [],
+      "meeting_date": "2025-09-23",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-09-23",
+      "url": "https://www.cityofdunn.org/downloads/agenda-9-23-25-regular.doc"
+    },
+    "dunn-agenda-9-8-26-ws.doc": {
+      "baseline": false,
+      "board": "City Council Work Session",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-9-8-26-ws.doc",
+      "items": [],
+      "meeting_date": "2026-09-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council Work Session 2026-09-08",
+      "url": "https://www.cityofdunn.org/downloads/agenda-9-8-26-ws.doc"
+    },
+    "dunn-agenda-9-9-2025-work-session.doc": {
+      "baseline": false,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "dunn-agenda-9-9-2025-work-session.doc",
+      "items": [],
+      "meeting_date": "2025-09-09",
+      "metadata_only": true,
+      "ti": true,
+      "title": "City Council 2025-09-09",
+      "url": "https://www.cityofdunn.org/downloads/agenda-9-9-2025-work-session.doc"
+    },
     "plorientationagenda202401032024pdf": {
       "baseline": true,
       "board": "City Council",
