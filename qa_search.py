@@ -253,7 +253,7 @@ with sync_playwright() as p:
    target.locator("#merge-list").click()
    target.wait_for_selector("#saved-results article")
    assert target.locator("#followed-list .followed-card").count()==2
-   assert target.evaluate("document.body.scrollWidth")<=320
+   assert target.evaluate("document.body.scrollWidth")<=320, target.evaluate("""Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>320).slice(0,12).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])""")
    target.goto(base+"/search/#watches")
    target.wait_for_selector("#watch-list article")
    assert target.locator("#watch-list article").count()==1
@@ -261,7 +261,7 @@ with sync_playwright() as p:
    target.goto(base+"/")
    target.wait_for_selector("#home-updates")
    assert target.locator(".update-badge").inner_text()=="1"
-   assert target.evaluate("document.body.scrollWidth")<=320
+   assert target.evaluate("document.body.scrollWidth")<=320, target.evaluate("""Array.from(document.querySelectorAll('body *')).filter(e=>e.getBoundingClientRect().right>320).slice(0,12).map(e=>[e.tagName,e.id,e.className,e.getBoundingClientRect().right])""")
    watcher=target.context.new_page()
    watcher.goto(base+"/")
    watcher.wait_for_selector("#home-updates")
