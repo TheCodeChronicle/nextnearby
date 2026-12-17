@@ -4,16 +4,16 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Broadway | Lee | nc-triangle | Critical | 1 | 1 | 0 | 0 | pdflist, lee_api | empty_source | — | 2026-12-16 |  | Find housing · Check GIS/API · Check agenda archive |
+| Broadway | Lee | nc-triangle | Critical | 1 | 1 | 0 | 11 | pdflist, lee_api | empty_source | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API |
 | Durham County | Durham | nc-triangle | Critical | 1 | 1 | 0 | 14 | legistar, durham-region leads available | not_connected | 2026-12-17 | — |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Kenly | Johnston | nc-triangle | Critical | 1 | 1 | 0 | 38 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API |
+| Kenly | Johnston | nc-triangle | Critical | 1 | 1 | 0 | 38 | pdflist | not_connected | 2026-12-17 | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API |
 | Archer Lodge | Johnston | nc-triangle | Critical | 2 | 1 | 0 | 20 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Coats | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 1 | 0 | 8 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
+| Coats | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 1 | 0 | 8 | pdflist | not_connected | 2026-12-17 | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API · Review 1 undated statuses/openings |
 | Dunn | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 2 | 0 | 1 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
 | Smithfield | Johnston | nc-triangle | Critical | 2 | 2 | 0 | 3 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
 | Benson | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 322 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 undated statuses/openings |
 | Four Oaks | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 47 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 undated statuses/openings |
-| Lillington | Harnett | nc-triangle, nc-fayetteville | Critical | 3 | 2 | 0 | 0 | pdflist | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Check agenda archive · Review 1 undated statuses/openings |
+| Lillington | Harnett | nc-triangle, nc-fayetteville | Critical | 3 | 2 | 0 | 0 | pdflist | not_connected | — | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API · Check agenda archive · Review 1 undated statuses/openings |
 | Harnett County | Harnett | nc-triangle, nc-fayetteville | Partial | 0 | 0 | 0 | 0 | harnett-projects leads available, harnett leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Johnston County | Johnston | nc-triangle | Partial | 0 | 0 | 0 | 0 | johnston leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Orange County | Orange | nc-triangle, nc-mebane | Partial | 0 | 0 | 0 | 0 | orange leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |

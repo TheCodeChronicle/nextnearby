@@ -1,8 +1,150 @@
 {
   "agenda_checked": "2026-12-17",
   "agenda_errors": 0,
-  "agenda_result_count": 0,
-  "agendas": {},
+  "agenda_result_count": 11,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "pl012626pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl012626pdf",
+      "items": [],
+      "meeting_date": "2026-01-26",
+      "ti": true,
+      "title": "Town Board 2026-01-26",
+      "url": "https://www.broadwaync.com/Agenda/01-26-26.pdf",
+      "web_checked": true
+    },
+    "pl022326pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl022326pdf",
+      "items": [],
+      "meeting_date": "2026-02-23",
+      "ti": true,
+      "title": "Town Board 2026-02-23",
+      "url": "https://www.broadwaync.com/Agenda/02-23-26.pdf",
+      "web_checked": true
+    },
+    "pl032326pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl032326pdf",
+      "items": [],
+      "meeting_date": "2026-03-23",
+      "ti": true,
+      "title": "Town Board 2026-03-23",
+      "url": "https://www.broadwaync.com/Agenda/03-23-26.pdf",
+      "web_checked": true
+    },
+    "pl042726pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl042726pdf",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Adopt Text Amendments To Town Ordinances",
+          "context": "Adopt Text Amendments To Town Ordinances",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-27",
+      "ti": true,
+      "title": "Town Board 2026-04-27",
+      "url": "https://www.broadwaync.com/Agenda/04-27-26.pdf",
+      "web_checked": true
+    },
+    "pl052626pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl052626pdf",
+      "items": [],
+      "meeting_date": "2026-05-26",
+      "ti": true,
+      "title": "Town Board 2026-05-26",
+      "url": "https://www.broadwaync.com/Agenda/05-26-26.pdf",
+      "web_checked": true
+    },
+    "pl062226pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl062226pdf",
+      "items": [],
+      "meeting_date": "2026-06-22",
+      "ti": true,
+      "title": "Town Board 2026-06-22",
+      "url": "https://www.broadwaync.com/Agenda/06-22-26.pdf",
+      "web_checked": true
+    },
+    "pl072726pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl072726pdf",
+      "items": [],
+      "meeting_date": "2026-07-27",
+      "ti": true,
+      "title": "Town Board 2026-07-27",
+      "url": "https://www.broadwaync.com/Agenda/07-27-26.pdf",
+      "web_checked": true
+    },
+    "pl082426pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl082426pdf",
+      "items": [],
+      "meeting_date": "2026-08-24",
+      "ti": true,
+      "title": "Town Board 2026-08-24",
+      "url": "https://www.broadwaync.com/Agenda/08-24-26.pdf",
+      "web_checked": true
+    },
+    "pl092826pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl092826pdf",
+      "items": [],
+      "meeting_date": "2026-09-28",
+      "ti": true,
+      "title": "Town Board 2026-09-28",
+      "url": "https://www.broadwaync.com/Agenda/09-28-26.pdf",
+      "web_checked": true
+    },
+    "pl102626pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl102626pdf",
+      "items": [],
+      "meeting_date": "2026-10-26",
+      "ti": true,
+      "title": "Town Board 2026-10-26",
+      "url": "https://www.broadwaync.com/Agenda/10-26-26.pdf",
+      "web_checked": true
+    },
+    "pl112326pdf": {
+      "baseline": true,
+      "board": "Town Board",
+      "first_seen": "2026-12-17",
+      "id": "pl112326pdf",
+      "items": [],
+      "meeting_date": "2026-11-23",
+      "ti": true,
+      "title": "Town Board 2026-11-23",
+      "url": "https://www.broadwaync.com/Agenda/11-23-26.pdf",
+      "web_checked": true
+    }
+  },
   "baseline": false,
   "meetings": [],
   "project_checked": "2026-12-17",
