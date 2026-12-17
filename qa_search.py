@@ -185,6 +185,17 @@ with sync_playwright() as p:
   a.locator("#saved-view").select_option("missing")
   assert a.locator("#saved-results article").count()==1
   assert "does not confirm a closure" in a.locator("#saved-results").inner_text()
+  # Exercise actual Leaflet layout before testing its network-failure fallback.
+  a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
+  a.wait_for_selector("#development-map .leaflet-tile-pane",timeout=20000)
+  assert a.locator("#development-map").evaluate("""m=>{const s=getComputedStyle(m);return s.overflow==='hidden'&&s.position==='relative'&&getComputedStyle(m.querySelector('.leaflet-tile-pane')).position==='absolute'}""")
+  assert a.evaluate("document.body.scrollWidth")<=width
+  a.locator("#map-town").select_option(label="Cary")
+  assert a.locator("#map-list button").first.is_visible()
+  a.locator("#map-fit").click()
+  a.locator("#map-list button").first.click()
+  a.wait_for_selector("#development-map .leaflet-popup")
+  a.locator("#map-reset").click()
   a.route("https://unpkg.com/**",lambda route:route.abort())
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#map-list button")
