@@ -1,6 +1,10 @@
 {
   "downtown square \u2013 anchored shade sails": {
     "baseline": false,
+    "coordinate_address": "29 E MAIN ST  COATS",
+    "coordinate_checked": "2026-12-17",
+    "coordinate_scope": "Parcel center",
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/NC1Map_Parcels/MapServer/0",
     "dates": {
       "approved": null,
       "completed": null,
@@ -11,8 +15,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Community project",
+    "lat": 35.4081305771802,
     "link": "https://permits.harnett.org/etrakit/Search/permit.aspx?activityNo=BCOM2604-0008",
     "link_label": "Source checked Dec 16, 2026",
+    "lon": -78.6717618442418,
     "manual_review": true,
     "name": "Downtown Square \u2013 anchored shade sails",
     "status": "Completed",

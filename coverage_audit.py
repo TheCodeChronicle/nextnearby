@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from html import escape
 from pathlib import Path
+from publish_map import coordinates
 
 ROOT = Path(__file__).resolve().parent
 
@@ -70,6 +71,11 @@ def audit(root=ROOT):
         groups = Counter(p.get("group", "unknown") for p in records)
         names = Counter(re.sub(r'[^a-z0-9]', '', p['name'].lower()) for p in records)
         tasks = []
+        missing_points = sum(coordinates(p) is None for p in records)
+        if missing_points:
+            tasks.append(f"Verify {missing_points} missing map locations")
+        if any(p.get("coordinate_conflict") for p in records):
+            tasks.append("Resolve conflicting GIS points")
         metadata = sum(bool(a.get("metadata_only")) for a in state.get("agendas",{}).values())
         if metadata:
             tasks.append(f"Read {metadata} metadata-only packets")
@@ -125,11 +131,11 @@ def audit(root=ROOT):
         rows.append([name, area(name,county), ", ".join(place.get("regions",[])), grade, len(records),
                      groups["business"], groups["homes"], len(state.get("agendas",{})),
                      ", ".join(sources), state.get("project_coverage","—"), success, max(checked,default="—"),
-                     ", ".join(failures), " · ".join(tasks)])
+                     ", ".join(failures), len(records)-missing_points, missing_points, " · ".join(tasks)])
     return sorted(rows,key=lambda r: (["Critical","Partial","Monitor","Unconnected"].index(r[3]),r[4],r[0]))
 
 
-HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Research".split("|")
+HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Mapped|Unmapped|Research".split("|")
 
 
 def generate():

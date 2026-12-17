@@ -93,3 +93,16 @@ class CoverageTests(unittest.TestCase):
         self.assertTrue(merged["two parcels"]["coordinate_conflict"])
         with self.assertRaises(ValueError):
             merge_preserving({},[project,dict(project,status="proposed")],date.today())
+
+    def test_carrboro_exact_match(self):
+        from carrboromap import parcel_points
+        features = [{"attributes":{"OBJECTID":1,"PIN_1":"1234567890, 9876543210"}}]
+        rows = [{"attributes":{"parno":s,"cntyname":"Orange"},"geometry":{"x":-79.07,"y":35.91}}
+                for s in ("1234567890","9876543210")]
+        def get(url):
+            return {"features":rows,"spatialReference":{"wkid":4326}}
+        self.assertEqual(parcel_points(features,get),{1:(35.91,-79.07)})
+        rows.append(rows[0])
+        self.assertFalse(parcel_points(features,get))
+        del rows[1:]
+        self.assertFalse(parcel_points(features,get))
