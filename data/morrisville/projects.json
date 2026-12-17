@@ -1,6 +1,7 @@
 {
   "1016 wcc lane retail": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -11,8 +12,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.840295373380535,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81655653653532,
     "name": "1016 WCC Lane Retail",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -24,6 +27,7 @@
   },
   "1100 perimeter park drive - rezoning": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -34,8 +38,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.85266550041115,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82684634233829,
     "name": "1100 Perimeter Park Drive - Rezoning",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -47,6 +53,7 @@
   },
   "112 nova drive": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -57,8 +64,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.84278984452993,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81361793167976,
     "name": "112 Nova Drive",
     "previous_status": "proposed",
     "source_adapter": "morrisville_api",
@@ -70,6 +79,7 @@
   },
   "900 & 1000 perimeter park drive - rezoning": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -80,8 +90,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.85365471945077,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82423954572869,
     "name": "900 & 1000 Perimeter Park Drive - Rezoning",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -93,6 +105,7 @@
   },
   "910 church street": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -103,8 +116,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.849048902922874,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84180885607104,
     "name": "910 Church Street",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -116,6 +131,7 @@
   },
   "alta watkins": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -126,8 +142,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.85209593727479,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83472033972905,
     "name": "Alta Watkins",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -139,6 +157,7 @@
   },
   "caliber collison": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -149,8 +168,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.83975797443909,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82976067800189,
     "name": "Caliber Collison",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -162,6 +183,7 @@
   },
   "cedar fork recreation complex": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -172,8 +194,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.83720989093938,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83948814195762,
     "name": "Cedar Fork Recreation Complex",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -185,6 +209,7 @@
   },
   "chabad of morrisville": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -195,8 +220,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82105769189967,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.8300259549399,
     "name": "Chabad of Morrisville",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -208,6 +235,7 @@
   },
   "davis drive apartments": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -218,8 +246,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.823273558672376,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84940748997506,
     "name": "Davis Drive Apartments",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -231,6 +261,7 @@
   },
   "discovery at watkins rd": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -241,8 +272,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.85048073851071,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83543968651057,
     "name": "Discovery at Watkins Rd",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -254,6 +287,7 @@
   },
   "duke energy substation": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -264,8 +298,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.81950650991211,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84112454864422,
     "name": "Duke Energy Substation",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -277,6 +313,7 @@
   },
   "dutch bros coffee": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -287,8 +324,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.80918902804478,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81842216605128,
     "name": "Dutch Bros Coffee",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -300,6 +339,7 @@
   },
   "ev charging stall parking lot": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -310,8 +350,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.85465978306416,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82593840644705,
     "name": "EV Charging Stall Parking Lot",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -323,6 +365,7 @@
   },
   "everest subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -333,8 +376,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.81069063243714,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.80780091648315,
     "name": "Everest Subdivision",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -346,6 +391,7 @@
   },
   "gotriangle stop 2302": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -356,8 +402,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.868378605937,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82730131325687,
     "name": "GoTriangle stop 2302",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -369,6 +417,7 @@
   },
   "gotriangle stop 2303": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -379,8 +428,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.86343823390689,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82238516150342,
     "name": "GoTriangle stop 2303",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -392,6 +443,7 @@
   },
   "gotriangle stop 2304": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -402,8 +454,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.861508212132556,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82341586821346,
     "name": "GoTriangle stop 2304",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -415,6 +469,7 @@
   },
   "hamlet on church street": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -425,8 +480,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.839501893202915,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83545805096054,
     "name": "Hamlet on Church Street",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -438,6 +495,7 @@
   },
   "harris mill road dance studio": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -448,8 +506,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.83988619972917,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84946215425434,
     "name": "Harris Mill Road Dance Studio",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -461,6 +521,7 @@
   },
   "healthpark at davis drive": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -471,8 +532,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.824057907807166,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84991718377321,
     "name": "HealthPark at Davis Drive",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -484,6 +547,7 @@
   },
   "hindu society of nc - rezoning": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -494,8 +558,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82964482588393,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82036966129141,
     "name": "Hindu Society of NC - Rezoning",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -507,6 +573,7 @@
   },
   "hsnc": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -517,8 +584,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82944120749736,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82034096452705,
     "name": "HSNC",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -530,6 +599,7 @@
   },
   "k-9 resorts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -540,8 +610,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.84174005786745,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82853821369783,
     "name": "K-9 Resorts",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -553,6 +625,7 @@
   },
   "latino credit union": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -563,8 +636,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.80563829598606,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.80972583900902,
     "name": "Latino Credit Union",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -576,6 +651,7 @@
   },
   "loomis building": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -586,8 +662,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.843283665663165,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.8150672678991,
     "name": "Loomis Building",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -617,6 +695,7 @@
   },
   "mason manor subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -627,8 +706,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.853793280151976,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.843252559032,
     "name": "Mason Manor Subdivision",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -640,6 +721,7 @@
   },
   "morrisville 1.0": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -650,8 +732,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.8458467060199,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82502117317506,
     "name": "Morrisville 1.0",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -663,6 +747,7 @@
   },
   "morrisville 2.0": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -673,8 +758,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.848834661967466,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81808466843634,
     "name": "Morrisville 2.0",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -686,6 +773,7 @@
   },
   "morrisville event center": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -696,8 +784,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.85803635090644,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81956693583889,
     "name": "Morrisville Event Center",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -709,6 +799,7 @@
   },
   "morrisville flexshell": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -719,8 +810,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.834738045242,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82521335336591,
     "name": "Morrisville FlexShell",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -732,6 +825,7 @@
   },
   "morrisville gardens": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -742,8 +836,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.85029777777546,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84482626416846,
     "name": "Morrisville Gardens",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -755,6 +851,7 @@
   },
   "morrisville gurudwara": {
     "baseline": false,
+    "coordinate_conflict": true,
     "dates": {
       "approved": null,
       "completed": null,
@@ -778,6 +875,7 @@
   },
   "morrisville industrial 230k substation": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -788,8 +886,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.84619481798956,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82956766689482,
     "name": "Morrisville Industrial 230k Substation",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -801,6 +901,7 @@
   },
   "morrisville parkway mixed use": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -811,8 +912,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.80902388815823,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81993701112154,
     "name": "Morrisville Parkway Mixed Use",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -824,6 +927,7 @@
   },
   "morrisville square office building": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -834,8 +938,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.818892994313536,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82840337278861,
     "name": "Morrisville Square Office Building",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -865,6 +971,7 @@
   },
   "morrisville town center - block a - temp parking lot": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -875,8 +982,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.825748332877275,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83211101619416,
     "name": "Morrisville Town Center - Block A - Temp Parking Lot",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -888,6 +997,7 @@
   },
   "morrisville town center - block c": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -898,8 +1008,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82396459448932,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83148214069831,
     "name": "Morrisville Town Center - Block C",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -911,6 +1023,7 @@
   },
   "morrisville town center - phase 1 - block a": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -921,8 +1034,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.82533522230814,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83343194915764,
     "name": "Morrisville Town Center - Phase 1 - Block A",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -934,6 +1049,7 @@
   },
   "novel by crescent communities": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -944,8 +1060,10 @@
     "first_seen": "2026-12-16",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.838058820657956,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81685857234237,
     "name": "Novel by Crescent Communities",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -975,6 +1093,7 @@
   },
   "park west village rezoning": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -985,8 +1104,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.80768976612989,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81918536285163,
     "name": "Park West Village Rezoning",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -998,6 +1119,7 @@
   },
   "pathway triangle phase 2": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1008,8 +1130,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84528938300746,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81594111501451,
     "name": "Pathway Triangle Phase 2",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1021,6 +1145,7 @@
   },
   "pathway triangle phase 2a/2b subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1031,8 +1156,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84528938300746,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81594111501451,
     "name": "Pathway Triangle Phase 2A/2B Subdivision",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1044,6 +1171,7 @@
   },
   "perimeter village": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1054,8 +1182,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.858075570462596,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.8421157938269,
     "name": "Perimeter Village",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1067,6 +1197,7 @@
   },
   "quantum park north": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1077,8 +1208,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.847326410518384,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.8166870938413,
     "name": "Quantum Park North",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1090,6 +1223,7 @@
   },
   "rez-26-0019 conditional rezoning": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1100,8 +1234,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84526502097293,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81442098874139,
     "name": "REZ-26-0019 Conditional Rezoning",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1113,6 +1249,7 @@
   },
   "sam's express": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1123,8 +1260,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.8311876094273,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82823416802412,
     "name": "Sam's Express",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1136,6 +1275,7 @@
   },
   "sawmill creek restoration project": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1146,8 +1286,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82530858691751,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82729938737745,
     "name": "Sawmill Creek Restoration Project",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1159,6 +1301,7 @@
   },
   "shiloh animal hospital - minor modification": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1169,8 +1312,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.85977399172023,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84158265468301,
     "name": "Shiloh Animal Hospital - Minor Modification",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1182,6 +1327,7 @@
   },
   "slater road apartments": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1192,8 +1338,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.86506597080753,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82639956295735,
     "name": "Slater Road Apartments",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1205,6 +1353,7 @@
   },
   "slater road office building": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1215,8 +1364,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.867952807351024,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82971845559484,
     "name": "Slater Road Office Building",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1228,6 +1379,7 @@
   },
   "spark - phase 1": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1238,8 +1390,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84633132338565,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82258201853999,
     "name": "SPARK - Phase 1",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1251,6 +1405,7 @@
   },
   "spark - phase 2": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1261,8 +1416,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84191705369372,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82187745509228,
     "name": "SPARK - Phase 2",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1274,6 +1431,7 @@
   },
   "spark - phase 2 parking deck": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1284,8 +1442,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.84541632519864,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82064431489788,
     "name": "SPARK - Phase 2 Parking Deck",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1297,6 +1457,7 @@
   },
   "spark center": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1307,8 +1468,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.847979655362195,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82242906614019,
     "name": "SPARK Center",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1320,6 +1483,7 @@
   },
   "spark fitness": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1330,8 +1494,10 @@
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.84656389143262,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82108338192455,
     "name": "SPARK Fitness",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1343,6 +1509,7 @@
   },
   "special use permit (sup) - wake county convenience center": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1353,8 +1520,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82921626525463,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81674745191545,
     "name": "Special Use Permit (SUP) - Wake County Convenience Center",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1366,6 +1535,7 @@
   },
   "the parc at town center": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1376,8 +1546,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Housing",
+    "lat": 35.827052702060534,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82893427533864,
     "name": "The Parc at Town Center",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1389,6 +1561,7 @@
   },
   "towne place suite": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1399,8 +1572,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.85804288881301,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.84117851387101,
     "name": "Towne Place Suite",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1412,6 +1587,7 @@
   },
   "trans air warehouse": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1422,8 +1598,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.851003471792794,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.82172816687317,
     "name": "Trans Air Warehouse",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1435,6 +1613,7 @@
   },
   "triangle ready mix": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1445,8 +1624,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
+    "lat": 35.84153569060081,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.8260716051053,
     "name": "Triangle Ready Mix",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1458,6 +1639,7 @@
   },
   "wcpss schools": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1468,8 +1650,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.856606298186705,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.83409087787582,
     "name": "WCPSS Schools",
     "previous_status": null,
     "source_adapter": "morrisville_api",
@@ -1481,6 +1665,7 @@
   },
   "west wake solid waste facility": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1491,8 +1676,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Municipal project",
+    "lat": 35.82921626525463,
     "link": "https://services.arcgis.com/ud8kSLNkfBb9WX8U/ArcGIS/rest/services/Development_Projects/FeatureServer/0",
     "link_label": "Official development map",
+    "lon": -78.81674745191545,
     "name": "West Wake Solid Waste Facility",
     "previous_status": null,
     "source_adapter": "morrisville_api",

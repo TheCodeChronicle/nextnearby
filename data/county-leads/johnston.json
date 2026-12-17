@@ -217,6 +217,30 @@
       "status": "Status unknown",
       "status_changed": null,
       "type": "Commercial permit"
+    },
+    "johnston:236472": {
+      "baseline": false,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Change Of Tenant. Permit date: 2026-12-16. Tenant, municipal jurisdiction and opening not verified.",
+      "first_seen": "2026-12-17",
+      "group": "other",
+      "key": "johnston:236472",
+      "kind": "Commercial permit lead",
+      "link": "https://www.johnstonnc.gov/insp/Worktypelookup.cfm",
+      "link_label": "Official county permit search",
+      "name": "Commercial permit 236472",
+      "number": "236472",
+      "previous_status": null,
+      "source_adapter": "johnston_permits",
+      "source_id": "236472",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial permit"
     }
   }
 }

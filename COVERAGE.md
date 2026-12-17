@@ -7,12 +7,10 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 | Broadway | Lee | nc-triangle | Critical | 1 | 1 | 0 | 11 | pdflist, lee_api | empty_source | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API |
 | Durham County | Durham | nc-triangle | Critical | 1 | 1 | 0 | 14 | legistar, durham-region leads available | not_connected | 2026-12-17 | — |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Kenly | Johnston | nc-triangle | Critical | 1 | 1 | 0 | 38 | pdflist | not_connected | 2026-12-17 | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API |
-| Archer Lodge | Johnston | nc-triangle | Critical | 2 | 1 | 0 | 20 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Archer Lodge | Johnston | nc-triangle | Critical | 2 | 1 | 0 | 20 | civicweb | not_connected | — | 2026-12-17 |  | Find housing · Check GIS/API |
 | Coats | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 1 | 0 | 70 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Dunn | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 2 | 0 | 1 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
-| Smithfield | Johnston | nc-triangle | Critical | 2 | 2 | 0 | 3 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Benson | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 322 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 statuses/openings without manual dates |
-| Four Oaks | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 47 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 statuses/openings without manual dates |
 | Lillington | Harnett | nc-triangle, nc-fayetteville | Critical | 3 | 2 | 0 | 18 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Read 18 metadata-only packets · Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Fayetteville | Cumberland | nc-fayetteville | Critical | 13 | 8 | 0 | 16 | legistar | not_connected | 2026-12-17 | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API · Check city report access (HTTP 403 on initial probe) |
 | Harnett County | Harnett | nc-triangle, nc-fayetteville | Partial | 0 | 0 | 0 | 0 | harnett-projects leads available, harnett leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -20,6 +18,8 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 | Orange County | Orange | nc-triangle, nc-mebane | Partial | 0 | 0 | 0 | 0 | orange leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Hillsborough | Orange | nc-triangle, nc-mebane | Partial | 5 | 3 | 2 | 51 | municode | not_connected | — | 2026-12-16 |  | Check GIS/API · Review 2 statuses/openings without manual dates |
 | Selma | Johnston | nc-triangle | Partial | 5 | 5 | 0 | 22 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 3 statuses/openings without manual dates |
+| Smithfield | Johnston | nc-triangle | Partial | 6 | 2 | 0 | 3 | boardbook | not_connected | — | 2026-12-17 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Four Oaks | Johnston | nc-triangle | Partial | 10 | 4 | 3 | 47 | pdflist | not_connected | 2026-12-17 | 2026-12-17 |  | Check GIS/API · Review 2 statuses/openings without manual dates |
 | Carrboro | Orange | nc-triangle | Partial | 13 | 6 | 7 | 5 | legistar, carrboro_arcgis | available | — | — |  | Review 13 statuses/openings without manual dates |
 | Lee County | Lee | nc-triangle | Partial | 13 | 4 | 6 | 0 | lee_api | available | 2026-12-17 | — |  | Check agenda archive · Review 13 statuses/openings without manual dates |
 | Pittsboro | Chatham | nc-triangle | Partial | 15 | 5 | 0 | 31 | civicplus, pittsboro_api | available | 2026-12-17 | — |  | Find housing · Review 15 statuses/openings without manual dates |
@@ -39,7 +39,7 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 | Clayton | Johnston | nc-triangle | Partial | 173 | 106 | 54 | 17 | civicclerk, clayton_arcgis | available | — | — |  | Compare repeated names by site · Review 173 statuses/openings without manual dates |
 | Cary | Western Wake | nc-triangle | Partial | 189 | 106 | 35 | 34 | iqm2, cary_open_data, supplement available | available | 2026-12-17 | — |  | Review 189 statuses/openings without manual dates |
 | Apex | Western Wake | nc-triangle | Partial | 196 | 98 | 70 | 0 | apex_arcgis | available | — | — |  | Check agenda archive · Review 196 statuses/openings without manual dates |
-| Raleigh | Greater Raleigh | nc-triangle | Partial | 306 | 30 | 151 | 41 | escribe, raleigh_arcgis, permit available | available | 2026-12-17 | — |  | Reconcile 2 archived keys · Compare repeated names by site · Review 306 statuses/openings without manual dates |
+| Raleigh | Greater Raleigh | nc-triangle | Partial | 307 | 31 | 151 | 41 | escribe, raleigh_arcgis, permit available | available | 2026-12-17 | — |  | Reconcile 2 archived keys · Compare repeated names by site · Review 307 statuses/openings without manual dates |
 | Durham | Durham | nc-triangle | Partial | 411 | 78 | 70 | 0 | civicplus_rss, durham_arcgis | available | — | — |  | Check agenda archive · Compare repeated names by site · Review 411 statuses/openings without manual dates |
 | Aberdeen | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Alamance | Alamance | nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |

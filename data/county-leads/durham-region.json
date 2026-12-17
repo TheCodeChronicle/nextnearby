@@ -154,7 +154,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Combined Durham city/county planning case. Recorded status: Corrections Required. Municipal jurisdiction and business opening not verified.",
+      "description": "Combined Durham city/county planning case. Recorded status: Under Review. Municipal jurisdiction and business opening not verified.",
       "first_seen": "2026-12-15",
       "group": "other",
       "key": "durham-region:d2600102",
@@ -163,11 +163,11 @@
       "link_label": "Official planning layer",
       "name": "134 SHerron Rd Mixed Use Building",
       "number": "D2600102",
-      "previous_status": null,
+      "previous_status": "Status unknown",
       "source_adapter": "durham_region",
       "source_id": "D2600102",
-      "status": "Status unknown",
-      "status_changed": null,
+      "status": "proposed",
+      "status_changed": "2026-12-17",
       "type": "Commercial planning"
     },
     "durham-region:d2600110": {
@@ -178,7 +178,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Combined Durham city/county planning case. Recorded status: Corrections Required. Municipal jurisdiction and business opening not verified.",
+      "description": "Combined Durham city/county planning case. Recorded status: Under Review. Municipal jurisdiction and business opening not verified.",
       "first_seen": "2026-12-15",
       "group": "other",
       "key": "durham-region:d2600110",
@@ -187,11 +187,11 @@
       "link_label": "Official planning layer",
       "name": "KLG Warehouse",
       "number": "D2600110",
-      "previous_status": null,
+      "previous_status": "Status unknown",
       "source_adapter": "durham_region",
       "source_id": "D2600110",
-      "status": "Status unknown",
-      "status_changed": null,
+      "status": "proposed",
+      "status_changed": "2026-12-17",
       "type": "Commercial planning"
     },
     "durham-region:d2600123": {

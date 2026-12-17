@@ -1,6 +1,7 @@
 {
   "0 hawkins avenue / northview sunset drive": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -11,8 +12,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.53028842567592,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18754483203698,
     "name": "0 Hawkins Avenue / Northview Sunset Drive",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -24,6 +27,7 @@
   },
   "copper ridge estates": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -34,8 +38,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.574869561960114,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.12097173450815,
     "name": "Copper Ridge Estates",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -47,6 +53,7 @@
   },
   "cove at steel bridge subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -57,8 +64,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.45919003533055,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.2532680887553,
     "name": "Cove At Steel Bridge Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -88,6 +97,7 @@
   },
   "lexington farms": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -98,8 +108,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.43600875341558,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.10642039134397,
     "name": "Lexington Farms",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -111,6 +123,7 @@
   },
   "mcmillian lane subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -121,8 +134,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Major Subdivision",
+    "lat": 35.372293374936405,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.22733873227263,
     "name": "McMillian Lane Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -152,6 +167,7 @@
   },
   "river falls subdivison": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -162,8 +178,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.40142735655401,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15549181084536,
     "name": "River Falls Subdivison",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -211,6 +229,7 @@
   },
   "watson ridge": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -221,8 +240,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.340810342947385,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15544819415332,
     "name": "Watson Ridge",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -234,6 +255,7 @@
   },
   "willowbrook farms": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -244,8 +266,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Major Subdivision",
+    "lat": 35.474472632774784,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.07493337435642,
     "name": "Willowbrook Farms",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -257,6 +281,7 @@
   },
   "woodbury farms": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -267,8 +292,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.42382191182651,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1480618176768,
     "name": "Woodbury Farms",
     "previous_status": null,
     "source_adapter": "lee_api",

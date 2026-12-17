@@ -1,6 +1,7 @@
 {
   "0 l&s drive": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -11,8 +12,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.44717470530513,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18234654996773,
     "name": "0 L&S Drive",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -24,6 +27,7 @@
   },
   "1410 hawkins avenue": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -34,8 +38,10 @@
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.49927207775508,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17892376831404,
     "name": "1410 Hawkins Avenue",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -47,6 +53,7 @@
   },
   "1509 carthage street": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -57,8 +64,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.45796788607415,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.19673040034439,
     "name": "1509 Carthage Street",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -70,6 +79,7 @@
   },
   "264 center church road": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -80,8 +90,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.438505864705704,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.22332993359458,
     "name": "264 Center Church Road",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -93,6 +105,7 @@
   },
   "421 north townhomes": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -103,8 +116,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.51164662542799,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.21457658430323,
     "name": "421 North Townhomes",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -134,6 +149,7 @@
   },
   "78 north": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -144,8 +160,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.45222453165646,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16721403323167,
     "name": "78 North",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -157,6 +175,7 @@
   },
   "78 south": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -167,8 +186,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.4452714158183,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16687087019467,
     "name": "78 South",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -216,6 +237,7 @@
   },
   "adams village": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -226,8 +248,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Major Subdivision",
+    "lat": 35.44051365444852,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.13414869206437,
     "name": "Adams Village",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -239,6 +263,7 @@
   },
   "amberwood towns": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -249,8 +274,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.50109338985347,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18347600001688,
     "name": "Amberwood Towns",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -262,6 +289,7 @@
   },
   "arbor glen (phase ii)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -272,8 +300,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Major Subdivision",
+    "lat": 35.52960356128064,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1705365882564,
     "name": "Arbor Glen (Phase II)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -285,6 +315,7 @@
   },
   "ashby village": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -295,8 +326,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.45402306188811,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1310724144629,
     "name": "Ashby Village",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -308,6 +341,7 @@
   },
   "ashby village apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -318,8 +352,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Multi-family Development",
+    "lat": 35.44959859620746,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.12746957590572,
     "name": "Ashby Village Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -367,6 +403,7 @@
   },
   "autumnwood": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -377,8 +414,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.510802485500236,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.22804398191396,
     "name": "Autumnwood",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -426,6 +465,7 @@
   },
   "brantley place (phase 1 & 2)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -436,8 +476,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.44361823828854,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.20649784773161,
     "name": "Brantley Place (Phase 1 & 2)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -449,6 +491,7 @@
   },
   "brantley place (phase 3)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -459,8 +502,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.44680288818166,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.20910804300902,
     "name": "Brantley Place (Phase 3)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -472,6 +517,7 @@
   },
   "broadwell": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -482,8 +528,10 @@
     "first_seen": "2026-12-16",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.41452680209571,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1250548213543,
     "name": "Broadwell",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -495,6 +543,7 @@
   },
   "brookshire": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -505,8 +554,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.52344277471466,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.23501452863688,
     "name": "Brookshire",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -536,6 +587,7 @@
   },
   "campbell creek": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -546,8 +598,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.506008722753236,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.2118950297145,
     "name": "Campbell Creek",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -559,6 +613,7 @@
   },
   "deep river east": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -569,8 +624,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.54828556302509,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.23390676752008,
     "name": "Deep River East",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -582,6 +639,7 @@
   },
   "deep river west": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -592,8 +650,10 @@
     "first_seen": "2026-12-16",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.54918505403,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.24451192319519,
     "name": "Deep River West",
     "previous_status": "proposed",
     "source_adapter": "lee_api",
@@ -623,6 +683,7 @@
   },
   "elizabeth landing": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -633,8 +694,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.47810307482956,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.24304692193186,
     "name": "Elizabeth Landing",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -664,6 +727,7 @@
   },
   "galvin's ridge": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -674,8 +738,10 @@
     "first_seen": "2026-12-16",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.57080166298689,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15288795104189,
     "name": "Galvin's Ridge",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -687,6 +753,7 @@
   },
   "hawkins avenue townhomes (golf course road)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -697,8 +764,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.51725862759119,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17823650810284,
     "name": "Hawkins Avenue Townhomes (Golf Course Road)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -710,6 +779,7 @@
   },
   "hawkins village apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -720,8 +790,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.51093952669512,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18127784445923,
     "name": "Hawkins Village Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -733,6 +805,7 @@
   },
   "hayden villas": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -743,8 +816,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.47446235069273,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15797343822598,
     "name": "Hayden Villas",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -756,6 +831,7 @@
   },
   "hickory grove": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -766,8 +842,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.49377483869334,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.23498322403546,
     "name": "Hickory Grove",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -779,6 +857,7 @@
   },
   "iron pines": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -789,8 +868,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.512782148469135,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17681541998141,
     "name": "Iron Pines",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -802,6 +883,7 @@
   },
   "keller-andrews road townhomes": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -812,8 +894,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.46116607489619,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.20501226645854,
     "name": "Keller-Andrews Road Townhomes",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -825,6 +909,7 @@
   },
   "kelly drive tomehomes": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -835,8 +920,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.473661229473436,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.13811298473114,
     "name": "Kelly Drive Tomehomes",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -848,6 +935,7 @@
   },
   "kendall creek apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -858,8 +946,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.44327345069128,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.21868405096198,
     "name": "Kendall Creek Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -871,6 +961,7 @@
   },
   "laurel oaks": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -881,8 +972,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.417239347451954,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.13081763314274,
     "name": "Laurel Oaks",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -894,6 +987,7 @@
   },
   "lee_api:spb-2025-0102": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -905,8 +999,10 @@
     "group": "other",
     "key": "lee_api:spb-2025-0102",
     "kind": "Rezoning",
+    "lat": 35.50845304905983,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.21365979401872,
     "name": "Campbell Creek",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -918,6 +1014,7 @@
   },
   "lemon springs estates": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -928,8 +1025,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.4445318184881,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16221453062458,
     "name": "Lemon Springs Estates",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -977,6 +1076,7 @@
   },
   "marelli": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -987,8 +1087,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.46865380018002,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.13810561065222,
     "name": "Marelli",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1000,6 +1102,7 @@
   },
   "midtown village south": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1010,8 +1113,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.498657631242075,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15823229735852,
     "name": "Midtown Village South",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1023,6 +1128,7 @@
   },
   "midtown village south (part ii)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1033,8 +1139,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.496191949654516,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16521822163664,
     "name": "Midtown Village South (Part II)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1046,6 +1154,7 @@
   },
   "nc 87 hwy mixed use": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1056,8 +1165,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Mixed Use",
+    "lat": 35.421203070331764,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1164442170573,
     "name": "NC 87 Hwy Mixed Use",
     "previous_status": "proposed",
     "source_adapter": "lee_api",
@@ -1069,6 +1180,7 @@
   },
   "north harkey road town": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1079,8 +1191,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.45965773340835,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16897971289247,
     "name": "North Harkey Road Town",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1092,6 +1206,7 @@
   },
   "northview apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1102,8 +1217,10 @@
     "first_seen": "2026-12-16",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.52650450054809,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18826109882177,
     "name": "Northview Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1115,6 +1232,7 @@
   },
   "olde jonesboro subdivision (ph 6)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1125,8 +1243,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Major Subdivision",
+    "lat": 35.43858027325698,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.14749479842695,
     "name": "Olde Jonesboro Subdivision (PH 6)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1156,6 +1276,7 @@
   },
   "palomino townhomes": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1166,8 +1287,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.44761956282181,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.21779835313787,
     "name": "Palomino Townhomes",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1197,6 +1320,7 @@
   },
   "park at south park (phase iii)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1207,8 +1331,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.425592440942644,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.13003071321981,
     "name": "Park At South Park (Phase III)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1220,6 +1346,7 @@
   },
   "pendergrass village subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1230,8 +1357,10 @@
     "first_seen": "2026-12-17",
     "group": "other",
     "kind": "Rezoning",
+    "lat": 35.46416978391336,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.23831373039066,
     "name": "Pendergrass Village Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1243,6 +1372,7 @@
   },
   "petty road subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1253,8 +1383,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.47844093953764,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.23421939235872,
     "name": "Petty Road Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1266,6 +1398,7 @@
   },
   "pine reserve apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1276,8 +1409,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.43858078911308,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.22139313261846,
     "name": "Pine Reserve Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1289,6 +1424,7 @@
   },
   "porter landing (lemon springs mixed use)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1299,8 +1435,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Major Subdivision",
+    "lat": 35.450997746415105,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.15829288057256,
     "name": "Porter Landing (Lemon Springs Mixed Use)",
     "previous_status": "proposed",
     "source_adapter": "lee_api",
@@ -1312,6 +1450,7 @@
   },
   "provisions at courtland subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1322,8 +1461,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.455135656879975,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17041276673272,
     "name": "Provisions at Courtland Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1353,6 +1494,7 @@
   },
   "sanford townhomes at pathway drive": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1363,8 +1505,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.49607520036632,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.19269514782441,
     "name": "Sanford Townhomes at Pathway Drive",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1376,6 +1520,7 @@
   },
   "south carter industrial park": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1386,8 +1531,10 @@
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Major Subdivision",
+    "lat": 35.40884936089173,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.12478359049216,
     "name": "South Carter Industrial Park",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1399,6 +1546,7 @@
   },
   "south harkey road town": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1409,8 +1557,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.4586798405242,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17057721169604,
     "name": "South Harkey Road Town",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1422,6 +1572,7 @@
   },
   "southern estates subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1432,8 +1583,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.44188933272517,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18470638558433,
     "name": "Southern Estates Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1463,6 +1616,7 @@
   },
   "sweet gum meadows subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1473,8 +1627,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.445471073641784,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16465770882125,
     "name": "Sweet Gum Meadows Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1504,6 +1660,7 @@
   },
   "the station apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1514,8 +1671,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.51793224005414,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18316868100034,
     "name": "The Station Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1527,6 +1686,7 @@
   },
   "townes at central square (harrington)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1537,8 +1697,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.47684196802693,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1579017066748,
     "name": "Townes at Central Square (Harrington)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1550,6 +1712,7 @@
   },
   "townes at westlake (wilkins dr)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1560,8 +1723,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.50214728861696,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.20738905668603,
     "name": "Townes at Westlake (Wilkins Dr)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1573,6 +1738,7 @@
   },
   "townhomes at palmer court": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1583,8 +1749,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.47792615825154,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.1574347508476,
     "name": "Townhomes at Palmer Court",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1596,6 +1764,7 @@
   },
   "tramway south apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1606,8 +1775,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.43522700418765,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.21457932339054,
     "name": "Tramway South Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1637,6 +1808,7 @@
   },
   "truelove st apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1647,8 +1819,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.44703854372383,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.12729396452586,
     "name": "Truelove St Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1660,6 +1834,7 @@
   },
   "tucker townes (fire tower rd)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1670,8 +1845,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.459204702552825,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18774712499567,
     "name": "Tucker Townes (Fire Tower Rd)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1701,6 +1878,7 @@
   },
   "vista townhomes subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1711,8 +1889,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.488521361137565,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18859912912919,
     "name": "Vista Townhomes Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1724,6 +1904,7 @@
   },
   "washington avenue apts": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1734,8 +1915,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Multi-family Development",
+    "lat": 35.46317823872923,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.17944316684628,
     "name": "Washington Avenue Apts",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1747,6 +1930,7 @@
   },
   "washington avenue subdivision (brick capital)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1757,8 +1941,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.46400194811632,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.18047480617217,
     "name": "Washington Avenue Subdivision (Brick Capital)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1770,6 +1956,7 @@
   },
   "west main townhomes subdivision": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1780,8 +1967,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.450267519479,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.16428224886583,
     "name": "West Main Townhomes Subdivision",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1793,6 +1982,7 @@
   },
   "westford subdivision (1715 carthage st.)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1803,8 +1993,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.45263805411948,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.19982220647395,
     "name": "Westford Subdivision (1715 Carthage St.)",
     "previous_status": null,
     "source_adapter": "lee_api",
@@ -1816,6 +2008,7 @@
   },
   "wicker farms (swarz)": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1826,8 +2019,10 @@
     "first_seen": "2026-12-17",
     "group": "homes",
     "kind": "Major Subdivision",
+    "lat": 35.468821598766674,
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
+    "lon": -79.22092322231398,
     "name": "Wicker Farms (Swarz)",
     "previous_status": null,
     "source_adapter": "lee_api",

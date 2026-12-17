@@ -91,6 +91,7 @@
   },
   "rezoning:pittsboro:pb-24-509": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -102,8 +103,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-24-509",
     "kind": "Rezoning",
+    "lat": 35.724197982534974,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.14205333606931,
     "name": "Womble Tract",
     "number": "PB-24-509",
     "previous_status": null,
@@ -116,6 +119,7 @@
   },
   "rezoning:pittsboro:pb-24-511": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -127,8 +131,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-24-511",
     "kind": "Rezoning",
+    "lat": 35.71883536286201,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.13513299373365,
     "name": "Bland Tract",
     "number": "PB-24-511",
     "previous_status": null,
@@ -141,6 +147,7 @@
   },
   "rezoning:pittsboro:pb-25-140": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -152,8 +159,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-25-140",
     "kind": "Rezoning",
+    "lat": 35.74219178660202,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.16653981079374,
     "name": "Coopers Ridge MUPD",
     "number": "PB-25-140",
     "previous_status": null,
@@ -166,6 +175,7 @@
   },
   "rezoning:pittsboro:pb-25-175": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -177,8 +187,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-25-175",
     "kind": "Rezoning",
+    "lat": 35.71043287760528,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.15611746396864,
     "name": "The Plant",
     "number": "PB-25-175",
     "previous_status": null,
@@ -191,6 +203,7 @@
   },
   "rezoning:pittsboro:pb-25-345": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -202,8 +215,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-25-345",
     "kind": "Rezoning",
+    "lat": 35.745575110347495,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.17739132552606,
     "name": "Cooper Property",
     "number": "PB-25-345",
     "previous_status": null,
@@ -216,6 +231,7 @@
   },
   "rezoning:pittsboro:pb-25-456": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -227,8 +243,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-25-456",
     "kind": "Rezoning",
+    "lat": 35.720465492204816,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.18859657555736,
     "name": "Bark Ave",
     "number": "PB-25-456",
     "previous_status": null,
@@ -241,6 +259,7 @@
   },
   "rezoning:pittsboro:pb-25-73": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -252,8 +271,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-25-73",
     "kind": "Rezoning",
+    "lat": 35.72864002840637,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.18561704185444,
     "name": "Corbinton",
     "number": "PB-25-73",
     "previous_status": null,
@@ -266,6 +287,7 @@
   },
   "rezoning:pittsboro:pb-26-215": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -277,8 +299,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-26-215",
     "kind": "Rezoning",
+    "lat": 35.76583076779156,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.15680992770281,
     "name": "Intrepid",
     "number": "PB-26-215",
     "previous_status": null,
@@ -291,6 +315,7 @@
   },
   "rezoning:pittsboro:pb-26-225": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -302,8 +327,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-26-225",
     "kind": "Rezoning",
+    "lat": 35.744488196620615,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.16914959912505,
     "name": "Hydrotube",
     "number": "PB-26-225",
     "previous_status": null,
@@ -316,6 +343,7 @@
   },
   "rezoning:pittsboro:pb-26-370": {
     "baseline": false,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -327,8 +355,10 @@
     "group": "other",
     "key": "rezoning:pittsboro:pb-26-370",
     "kind": "Rezoning",
+    "lat": 35.721191457345434,
     "link": "https://services8.arcgis.com/fzka8tufKVJXJQwA/arcgis/rest/services/Rezoning_8282026/FeatureServer/0",
     "link_label": "Official rezoning map",
+    "lon": -79.17171534337125,
     "name": "Hinton",
     "number": "PB-26-370",
     "previous_status": null,

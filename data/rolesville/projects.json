@@ -2071,6 +2071,7 @@
   },
   "permit:wake:cbpr-180356-2026": {
     "baseline": true,
+    "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": "2026-10-09",
       "completed": "2026-11-30",
@@ -2082,8 +2083,10 @@
     "group": "other",
     "key": "permit:wake:cbpr-180356-2026",
     "kind": "Commercial permit",
+    "lat": 35.9236881768297,
     "link": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0",
     "link_label": "Official county permit data",
+    "lon": -78.4673726027802,
     "name": "Commercial permit CBPR-180356-2026",
     "number": "CBPR-180356-2026",
     "previous_status": null,
@@ -2095,6 +2098,7 @@
   },
   "permit:wake:cbpr-182494-2026": {
     "baseline": true,
+    "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": "2026-11-12",
       "completed": null,
@@ -2106,8 +2110,10 @@
     "group": "other",
     "key": "permit:wake:cbpr-182494-2026",
     "kind": "Commercial permit",
+    "lat": 35.9236881768297,
     "link": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0",
     "link_label": "Official county permit data",
+    "lon": -78.4673726027802,
     "name": "Commercial permit CBPR-182494-2026",
     "number": "CBPR-182494-2026",
     "previous_status": null,
@@ -2119,6 +2125,7 @@
   },
   "permit:wake:cbpr-183465-2026": {
     "baseline": true,
+    "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": null,
       "completed": null,
@@ -2130,8 +2137,10 @@
     "group": "other",
     "key": "permit:wake:cbpr-183465-2026",
     "kind": "Commercial permit",
+    "lat": 35.92340484221722,
     "link": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0",
     "link_label": "Official county permit data",
+    "lon": -78.45916711973082,
     "name": "Commercial permit CBPR-183465-2026",
     "number": "CBPR-183465-2026",
     "previous_status": null,

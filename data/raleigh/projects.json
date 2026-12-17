@@ -1,6 +1,7 @@
 {
   "permit:raleigh:bldnr-043683-2026": {
     "baseline": true,
+    "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": "2026-12-09",
       "completed": null,
@@ -12,8 +13,10 @@
     "group": "business",
     "key": "permit:raleigh:bldnr-043683-2026",
     "kind": "Commercial permit",
+    "lat": 35.873474659358294,
     "link": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Issued_Past_180_Days/FeatureServer/0",
     "link_label": "Official permit data",
+    "lon": -78.59264547726636,
     "name": "DSLC - THE CIVIL GROUP",
     "number": "BLDNR-043683-2026",
     "previous_status": null,
@@ -25,6 +28,7 @@
   },
   "permit:raleigh:bldnr-049907-2026": {
     "baseline": true,
+    "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": null,
       "completed": null,
@@ -36,13 +40,42 @@
     "group": "business",
     "key": "permit:raleigh:bldnr-049907-2026",
     "kind": "Commercial permit",
+    "lat": 35.87488696604743,
     "link": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Pending/FeatureServer/0",
     "link_label": "Official permit data",
+    "lon": -78.5420694240483,
     "name": "DSLC - LOUISBURG COMMERCIAL",
     "number": "BLDNR-049907-2026",
     "previous_status": null,
     "source_adapter": "raleigh_permits",
     "source_id": "BLDNR-049907-2026",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
+  "permit:raleigh:bldnr-055223-2026": {
+    "baseline": false,
+    "coordinate_source": "ArcGIS point",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-11-16"
+    },
+    "description": "Commercial building permit BLDNR-055223-2026. Permit application; approval and opening not verified.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "key": "permit:raleigh:bldnr-055223-2026",
+    "kind": "Commercial permit",
+    "lat": 35.88439057562345,
+    "link": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Pending/FeatureServer/0",
+    "link_label": "Official permit data",
+    "lon": -78.5488875129737,
+    "name": "DSLC - North Carolina Football Club Youth Headquarters",
+    "number": "BLDNR-055223-2026",
+    "previous_status": null,
+    "source_adapter": "raleigh_permits",
+    "source_id": "BLDNR-055223-2026",
     "status": "proposed",
     "status_changed": null,
     "type": "Non-Residential"

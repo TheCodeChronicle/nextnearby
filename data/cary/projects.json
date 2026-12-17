@@ -121,6 +121,7 @@
   },
   "an:25-dp-11250": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -132,8 +133,10 @@
     "group": "business",
     "key": "an:25-dp-11250",
     "kind": "Commercial development",
+    "lat": 35.785453263249934,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.8705550308091,
     "name": "Dunkin - Bridge, Awning, & Menu Board Remodel",
     "non_res_sq_ft": null,
     "number": "25-DP-11250",
@@ -296,6 +299,7 @@
   },
   "an:25-dp-6196": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-04-02",
       "completed": "2025-10-10",
@@ -307,8 +311,10 @@
     "group": "business",
     "key": "an:25-dp-6196",
     "kind": "Commercial development",
+    "lat": 35.762335193187766,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.73643785925296,
     "name": "Bobs Discount Furniture - Storefront Modifications",
     "non_res_sq_ft": null,
     "number": "25-DP-6196",
@@ -351,6 +357,7 @@
   },
   "an:25-dp-6244": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-04-10",
       "completed": "2025-12-10",
@@ -362,8 +369,10 @@
     "group": "business",
     "key": "an:25-dp-6244",
     "kind": "Commercial development",
+    "lat": 35.7897856939309,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.82887378993598,
     "name": "First Citizens Bank - Site ADA Improvements",
     "non_res_sq_ft": null,
     "number": "25-DP-6244",
@@ -496,6 +505,7 @@
   },
   "an:25-dp-7725": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-05-01",
       "completed": "2025-06-17",
@@ -507,8 +517,10 @@
     "group": "business",
     "key": "an:25-dp-7725",
     "kind": "Commercial development",
+    "lat": 35.7382472532923,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.79973992927326,
     "name": "Courtyard by Marriott Cary - Changes to Exterior Elevation",
     "non_res_sq_ft": null,
     "number": "25-DP-7725",
@@ -551,6 +563,7 @@
   },
   "an:25-dp-7998": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-08-14",
       "completed": null,
@@ -562,8 +575,10 @@
     "group": "business",
     "key": "an:25-dp-7998",
     "kind": "Commercial development",
+    "lat": 35.813942785102086,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.74206274828727,
     "name": "Cary Trenton Sub MP Telecommunications Tower",
     "non_res_sq_ft": null,
     "number": "25-DP-7998",
@@ -666,6 +681,7 @@
   },
   "an:25-dp-8858": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-06-06",
       "completed": null,
@@ -677,8 +693,10 @@
     "group": "business",
     "key": "an:25-dp-8858",
     "kind": "Commercial development",
+    "lat": 35.77218217706734,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.78312754911434,
     "name": "Food Lion | Glenair Inc & Mayfair Plaza | Dumpster Enclosures",
     "non_res_sq_ft": null,
     "number": "25-DP-8858",
@@ -901,6 +919,7 @@
   },
   "an:25-dp-9856": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-07-07",
       "completed": "2025-10-15",
@@ -912,8 +931,10 @@
     "group": "business",
     "key": "an:25-dp-9856",
     "kind": "Commercial development",
+    "lat": 35.762335193187745,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.73643785925299,
     "name": "Crossroads Plaza - Add Light Pole",
     "non_res_sq_ft": null,
     "number": "25-DP-9856",
@@ -926,6 +947,7 @@
   },
   "an:25-dp-9858": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2025-07-03",
       "completed": "2026-01-08",
@@ -937,8 +959,10 @@
     "group": "business",
     "key": "an:25-dp-9858",
     "kind": "Commercial development",
+    "lat": 35.76064996905744,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.73871718797251,
     "name": "DOLLAR TREE - Elevation Changes, Paint, Deck, Landing",
     "non_res_sq_ft": null,
     "number": "25-DP-9858",
@@ -1521,6 +1545,7 @@
   },
   "an:26-dp-11511": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": null,
       "completed": null,
@@ -1532,8 +1557,10 @@
     "group": "business",
     "key": "an:26-dp-11511",
     "kind": "Commercial development",
+    "lat": 35.798931280165775,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.81493865540517,
     "name": "Preston Walk Lot 8 - Parking Requirement Revisions",
     "non_res_sq_ft": null,
     "number": "26-DP-11511",
@@ -2326,6 +2353,7 @@
   },
   "an:26-dp-5079": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2026-02-02",
       "completed": null,
@@ -2337,8 +2365,10 @@
     "group": "business",
     "key": "an:26-dp-5079",
     "kind": "Commercial development",
+    "lat": 35.73854324324635,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.77756580031166,
     "name": "Enrigos Patio Enclosure",
     "non_res_sq_ft": null,
     "number": "26-DP-5079",
@@ -3251,6 +3281,7 @@
   },
   "an:26-dp-8258": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2026-07-20",
       "completed": null,
@@ -3262,8 +3293,10 @@
     "group": "business",
     "key": "an:26-dp-8258",
     "kind": "Commercial development",
+    "lat": 35.803519816056394,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.78358264868284,
     "name": "Taco Bell - 1011 N Harrison Ave - Site & ADA Revisions",
     "non_res_sq_ft": null,
     "number": "26-DP-8258",
@@ -3906,6 +3939,7 @@
   },
   "an:27-dp-0901": {
     "baseline": true,
+    "coordinate_source": "ArcGIS centroid",
     "dates": {
       "approved": "2026-08-19",
       "completed": null,
@@ -3917,8 +3951,10 @@
     "group": "business",
     "key": "an:27-dp-0901",
     "kind": "Commercial development",
+    "lat": 35.761104546289374,
     "link": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
     "link_label": "Official development plan data",
+    "lon": -78.7432047799679,
     "name": "Umi Sushi - Paint Exterior",
     "non_res_sq_ft": null,
     "number": "27-DP-0901",
