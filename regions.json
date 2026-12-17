@@ -323,7 +323,8 @@
       "primary_county": "Wake",
       "counties": [
         "Wake",
-        "Chatham"
+        "Chatham",
+        "Durham"
       ],
       "regions": [
         "nc-triangle"
@@ -331,8 +332,10 @@
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
         "vintage": "2025-07-01",
-        "reviewed_on": "2026-12-15",
-        "basis": "OSBM primary county and additional county table"
+        "reviewed_on": "2026-12-16",
+        "basis": "OSBM primary county. Town of Cary and NCDOT confirm Durham in addition to Wake and Chatham.",
+        "additional_source": "https://www.carync.gov/services-publications/make-a-payment/taxes-and-assessments",
+        "boundary_source": "https://gis11.services.ncdot.gov/arcgis/rest/services/NCDOT_CityBdy_Poly/MapServer/0"
       }
     },
     "nc-apex": {

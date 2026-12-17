@@ -231,3 +231,39 @@ Following a town on Discover now captures that town's current record stages afte
 132 local Python tests passed. Chromium at 320, 390 and 1280 pixels checked town filtering, setup, overlapping town tracking and unfollow. The 390-pixel run simulated a 503 response. The Node favorites regression passed. All six committed files matched local copies.
 
 All five changed public files matched their tested versions on GitHub Pages.
+
+## 2026-12-16 • Regional expansion and release verification
+
+The coverage ledger is COVERAGE.md. The watch workflow also exports the filterable coverage-review.html artifact outside the Pages directory. Generate both with `python coverage_audit.py`. Only public planning observations are used. No accounts, subscriptions or customer storage were changed.
+
+### Verified release
+
+- Source commits ed7c5f3, a7ad9bc, d39c985, 8257b40, 5bbd7fc and 4914d67. Generated release 9072089. Pages served feaffcb with the updated announcement return link. The preceding Pages job was superseded. No deployment claim depends solely on an Actions status.
+- Independently retrieved the homepage, directories and both new town pages. Every Mebane and Fayetteville project name appeared on its live page. The Home targets for 56 live HTML pages resolved to the root. This was an HTTP and markup check, not a mobile interaction test.
+- `python verify_publication.py --live` matched 2,535 distinct search IDs to the caches, 2,209 mapped records, 326 lacking usable coordinates, 230 discovery events and 36 registry businesses. The map included 97 Mebane records. Counts change when upstream feeds refresh.
+- 288 Python tests passed locally. The favorites regression passed in Node. Structural region checks passed for 143 places and seven editions. The checks do not establish every boundary or verify all listings.
+- This record uses the requested December 16 reporting date. Automation also logged December 17 extraction dates on its own clock. Extraction timestamps are separate from manual checks and milestone dates.
+
+### Research and changes
+
+- Added 13 dated observations across 11 municipalities and corrected the Shops at Waterstone review status. Rechecked the separate Lowe's and Wegmans tenant decisions in Holly Springs. Preserved Wawa in Selma as coming soon pending post-event evidence. Classified 22 existing Angier residential records as housing so they appear in listings and search.
+- Broader municipal filters added 55 Sanford, 8 Lee County, 40 Morrisville and 2 Pittsboro records. Identical source rows collapse. Separate Lee amendments remain separate applications. Two removed Raleigh cases were archived from the earlier snapshot. A disappearing row never establishes cancellation.
+- Mebane now reads the city's public Developments view, layer 1, with December 2026 edits. The legacy 47-row parcel layer remains historical. Combined two pairs of mixed-use components by name and case and omitted one restricted listing. The 97 projects include 39 residential, 52 commercial/industrial and 6 other or mixed-use records. Phase-specific evidence stays in descriptions. Coordinates are GIS polygon centroids.
+- Fayetteville has 13 records. Three rezoning approvals, one opening, one completed recreation facility and eight building report entries were checked. The November and December 6–12 city reports contained 104 and 33 rows respectively. No individual owner or contractor columns were published. Permit rows establish report appearances only. The city calendar uses the cityoffayetteville Legistar client.
+- Fifteen regional findings were initially published separately. Full municipal records now supersede the Mebane and Fayetteville previews. Seven Chatham plats, the Alamance County NC 87 bridge and a Hope Mills directory finding remain separate from town counts.
+- Daily watch extraction now records source outcomes and preserves reviewed decisions on collisions. Added encoded path, dated folder and compact date handling. Broadway returned 11 agendas, Coats 70 and Dunn one. Lillington returned 18 dated archive links with no verified packet text. The packet check warns when only metadata is available.
+- Recurring Cumberland staging, Fayetteville report discovery and expansion profiling were enabled. Profiling returned 13,750 Cumberland records and 47 historical Mebane parcels. Cumberland staging returned 527 recent cases, excluded from listing totals until reviewed. Evidence availability checks rotate through approved URLs and do not establish factual verification.
+
+### Outstanding work
+
+The 173-row inventory includes configured municipalities, catalog places and county rollups. At the verified snapshot 34 had direct project caches. Ten had fewer than five records. Fayetteville also ranked critical because two meeting documents returned HTTP 410. Kenly had a missing May 2023 PDF (404). Continue with the ledger by jurisdiction. Cross-market places count once. Direct records, county supplements, archived cases and unverified candidates are separate.
+
+- Prioritize Broadway, Kenly, Durham County, Coats, Archer Lodge, Dunn, Smithfield, Benson, Four Oaks and Lillington. Resolve jurisdiction before promoting county leads. Audit older statuses, mixed-use phases and absent opening evidence. Additional boundary research and comprehensive category searches remain outstanding, especially in the planned markets.
+- The Fayetteville city report runner received HTTP 403 although independent reads succeeded. Investigate supported delivery options. The Fuquay-Varina Chamber returned HTTP 403. JoCo Report retrieval remains excluded by publisher policy. Review missing coordinates before mapping. Treat Lillington packet bodies, missing historical agendas and any source failures as open tasks.
+- Release checks cover IDs and navigation, not factual re-verification of 2,535 projects. The separate opening registry is selective. Regional snapshots and the coverage ledger are not additional project listings.
+
+### County cross-check and source follow-up
+
+NCDOT returned 550 boundary rows. COUNTY-REVIEW.md lists all 143 catalog places. After adding Durham to Cary's county list, 129 municipalities matched, nine had unresolved differences and five were outside the layer as unincorporated communities. Cary's own tax page and NCDOT both confirm three counties. The July 2025 OSBM land-area table remains useful for primary county attribution. The other differences need boundary or annexation records before changing a market. Reproduce the comparison with `python county_review.py`.
+
+The Triangle Food Blog feed URL returned a website instead of XML. Commit 3b517a6 uses the publisher's advertised RSS endpoint. Independent extraction returned well-formed RSS with zero qualifying local opening headlines. Empty results do not imply a business has closed or that no development occurred.
