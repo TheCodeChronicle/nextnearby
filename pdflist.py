@@ -45,7 +45,7 @@ def listings(page, base, board="Board of Commissioners"):
         if ("agenda" not in name.lower() and "agenda" not in folder) or "minutes" in name.lower():
             continue
         d = name_date(name.replace("-", ".") if "agenda" in folder else name)
-        url = urllib.parse.urljoin(base + "/", html.unescape(href))
+        url = urllib.parse.urljoin(base + "/", html.unescape(href).replace(" ", "%20"))
         if urllib.parse.urlsplit(url).scheme not in ("https", "http"):
             continue
         if not d or url in seen:

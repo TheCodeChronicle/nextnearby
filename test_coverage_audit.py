@@ -29,3 +29,16 @@ class CoverageTests(unittest.TestCase):
         page = '<a href="DocView.aspx?dbid=0&amp;id=6687735&amp;repo=HarnettCounty">December 15, 2026 Regular Meeting</a>'
         self.assertEqual(harnett_packets(page, "Board")[0]["meeting_date"],"2026-12-15")
         self.assertFalse(harnett_packets(page.replace("DocView", "https://example.com/DocView"), "Board"))
+
+    def test_history(self):
+        from tempfile import TemporaryDirectory
+        from pathlib import Path
+        from datetime import date
+        from coverage_audit import archive_missing, read
+        with TemporaryDirectory() as tmp:
+            archive_missing(Path(tmp), {"a":{"status":"Proposed"}}, {}, date.today())
+            self.assertEqual(read(Path(tmp)/"project-archive.json")["a"][0]["project"]["status"],"Proposed")
+
+    def test_spaces(self):
+        row = listings('<a href="Agendas and Minutes/Agenda010826.pdf">','https://www.coatsnc.org')[0]
+        self.assertIn('Agendas%20and%20Minutes',row['url'])

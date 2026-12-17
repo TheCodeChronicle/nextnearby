@@ -21,6 +21,18 @@ def preserve(previous, current):
     return conflicts
 
 
+def archive_missing(folder, previous, current, day):
+    """A disappeared source row is not evidence of cancellation."""
+    path = folder / "project-archive.json"
+    missing = previous.keys() - current.keys()
+    if not missing:
+        return
+    history = read(path)
+    for key in sorted(missing):
+        history.setdefault(key, []).append(dict(absent_on=day.isoformat(), project=previous[key]))
+    path.write_text(json.dumps(history, indent=2, sort_keys=True))
+
+
 def read(path):
     return json.loads(path.read_text()) if path.exists() else {}
 
@@ -46,6 +58,7 @@ def audit(root=ROOT):
         slug = county.lower().replace(" ", "-") + "-county"
         places.setdefault(slug, dict(name=county+" County", primary_county=county,
                                       regions=[r["id"] for r in catalog["regions"] if county in r["coverage_counties"]]))
+    regional = Counter(x["area"] for x in (read(root/"regional-reviews.json") or []))
     rows = []
     for slug in sorted(set(places) | set(towns)):
         place, town = places.get(slug, {}), towns.get(slug, {})
@@ -57,6 +70,14 @@ def audit(root=ROOT):
         groups = Counter(p.get("group", "unknown") for p in records)
         names = Counter(re.sub(r'[^a-z0-9]', '', p['name'].lower()) for p in records)
         tasks = []
+        metadata = sum(bool(a.get("metadata_only")) for a in state.get("agendas",{}).values())
+        if metadata:
+            tasks.append(f"Read {metadata} metadata-only packets")
+        archived = read(data / "project-archive.json")
+        if archived:
+            tasks.append(f"Reconcile {len(archived)} archived keys")
+        if regional[name]:
+            tasks.append(f"Recheck {regional[name]} separate regional findings")
         if not town:
             tasks.append("Check county leads and onboard sources" if slug.endswith("-county") else "Onboard municipality")
         if county not in place.get("counties", [county]):
@@ -94,6 +115,12 @@ def audit(root=ROOT):
                     failures.append(path.stem)
                 if lead.get("last_success"):
                     success = max("" if success=="—" else success, lead["last_success"])
+        if name == "Mebane":
+            tasks.append("Replace historical parcel layer for current activity")
+        if name == "Fayetteville":
+            tasks.append("Check city report access (HTTP 403 on initial probe)")
+        if name == "Cumberland County":
+            tasks.append("Review staged cases before publication")
         grade = "Partial" if not town and sources else "Unconnected" if not town else "Critical" if failures or len(records)<5 else "Partial" if tasks else "Monitor"
         rows.append([name, area(name,county), ", ".join(place.get("regions",[])), grade, len(records),
                      groups["business"], groups["homes"], len(state.get("agendas",{})),

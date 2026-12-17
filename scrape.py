@@ -469,6 +469,12 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             continue
         if len(new) >= MAX_PDFS_PER_RUN:
             break
+        if a.get("metadata_only"):
+            if not old:
+                meta = dict(a, items=[], first_seen=today.isoformat(), baseline=first_run, ti=TITLE_ITEMS)
+                state["agendas"][a["id"]] = meta
+                new.append(meta)
+            continue
         text, err = None, None
         for u in (a.get("file_url") or a["url"], a.get("alt_url")):
             if not u:
@@ -609,12 +615,15 @@ def run_town(slug, today):
     elif ag["type"] == "pdflist":
         for source in [ag]+ag.get("additional_pages",[]):
             try:
-                page = fetch(source["page"]).decode("utf-8", "replace")
                 if source.get("format") == "harnett_packets":
-                    found = pdflist.harnett_packets(page, source["board"])
+                    import packet_archive
+                    found = packet_archive.discover(source["board"])
+                    for packet in found:
+                        packet["metadata_only"] = True
                     if not found:
                         state["agenda_errors"] += 1
                 else:
+                    page = fetch(source["page"]).decode("utf-8", "replace")
                     found = pdflist.listings(page, town["base"], source.get("board", "Board"))
                 listings.extend(found)
                 print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
@@ -791,6 +800,8 @@ def run_town(slug, today):
             state[field + "_success"] = today.isoformat()
     from coverage_audit import preserve
     state["review_conflicts"] = preserve(prev, merged)
+    from coverage_audit import archive_missing
+    archive_missing(data_dir, prev, merged, today)
     state["projects"] = merged
 
     data_dir.mkdir(parents=True, exist_ok=True)

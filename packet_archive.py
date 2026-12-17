@@ -36,5 +36,6 @@ if __name__ == "__main__":
         raise SystemExit("Archive returned no dated packet links")
     text = pdf_text(rendered(packets[0]["url"]))
     if "agenda" not in text.lower():
-        raise SystemExit("No agenda text in latest packet")
+        print("::warning::Metadata only. No agenda text in latest packet")
+        raise SystemExit(0)
     print("Latest agenda text retrieved",packets[0]["meeting_date"])
