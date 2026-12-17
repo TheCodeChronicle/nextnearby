@@ -19,7 +19,7 @@ try:
             page.on("pageerror", lambda error: errors.append(str(error)))
             page.goto(url)
             pane = page.locator("#development-map .leaflet-tile-pane")
-            pane.wait_for(timeout=25000)
+            pane.locator("img.leaflet-tile").first.wait_for(timeout=25000)
             assert pane.evaluate("e => getComputedStyle(e).position === 'absolute'")
             assert page.locator("#development-map").evaluate("e => getComputedStyle(e).overflow === 'hidden'")
             assert page.evaluate("document.documentElement.scrollWidth") <= width

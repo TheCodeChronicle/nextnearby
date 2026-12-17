@@ -5,7 +5,7 @@ import json
 import re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import quote, urljoin
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -52,7 +52,32 @@ def verify(live=False):
                unmapped=len(keys)-len(ids), events=len(feed), businesses=len(businesses)))
 
 
+def verify_assets():
+    """Check every deployed file against the release checkout, including icons and scripts."""
+    def check(path):
+        relative = path.relative_to(DOCS).as_posix()
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        route = relative.removesuffix("index.html") if path.name == "index.html" else relative
+        try:
+            with urlopen(BASE + quote(route) + "?revision=" + digest[:16], timeout=45) as response:
+                if hashlib.sha256(response.read()).hexdigest() != digest:
+                    return relative + " differs"
+        except OSError as error:
+            return relative + " " + str(error)
+
+    paths = sorted(p for p in DOCS.rglob("*") if p.is_file() and not p.name.startswith("."))
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        errors = list(filter(None, pool.map(check, paths)))
+    if errors:
+        raise ValueError("Release mismatches\n" + "\n".join(errors))
+    print(f"Verified {len(paths)} deployed files against checkout")
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--live",action="store_true")
-    verify(parser.parse_args().live)
+    parser.add_argument("--assets", action="store_true", help="Also compare deployed bytes with this checkout")
+    args = parser.parse_args()
+    verify(args.live)
+    if args.assets:
+        verify_assets()

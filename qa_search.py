@@ -187,7 +187,7 @@ with sync_playwright() as p:
   assert "does not confirm a closure" in a.locator("#saved-results").inner_text()
   # Exercise actual Leaflet layout before testing its network-failure fallback.
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
-  a.wait_for_selector("#development-map .leaflet-tile-pane",timeout=20000)
+  a.wait_for_selector("#development-map .leaflet-tile-pane img.leaflet-tile",timeout=20000)
   assert a.locator("#development-map").evaluate("""m=>{const s=getComputedStyle(m);return s.overflow==='hidden'&&s.position==='relative'&&getComputedStyle(m.querySelector('.leaflet-tile-pane')).position==='absolute'}""")
   assert a.evaluate("document.body.scrollWidth")<=width
   a.locator("#map-town").select_option(label="Cary")
