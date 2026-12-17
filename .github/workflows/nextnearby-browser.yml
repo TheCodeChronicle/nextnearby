@@ -17,6 +17,9 @@ on:
       - 'commercial_store.py'
       - 'accounts.py'
       - 'publish_search.py'
+      - 'publish_business_registry.py'
+      - 'verified_tenants.json'
+      - 'independent_businesses.json'
       - 'opening_reviews.py'
       - 'municipal-opening-reports.json'
       - 'opening-reviews.json'
@@ -58,6 +61,7 @@ jobs:
           python rebuild_cached.py
           python publish_search.py
           python publish_map.py
+          python publish_business_registry.py
       - run: node qa_favorites.cjs
       - run: node --check docs/search/search.js
       - run: node --check docs/saved/saved.js

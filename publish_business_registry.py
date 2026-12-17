@@ -2,7 +2,9 @@
 import json
 from pathlib import Path
 from datetime import date
-from urllib.parse import urlsplit
+from urllib.parse import urlsplit, urlencode
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from html import escape
 from verified_tenants import tenants
 ROOT=Path(__file__).resolve().parent
@@ -41,18 +43,122 @@ def developments(root=ROOT,today=None):
         if age>=0:rows.append({**r,"review_due":age>90})
     return rows
 
-def generate(root=ROOT):
-    rows=collect(root)
-    dev=developments(root)
-    out=root/"docs"/"business-verification"
-    out.mkdir(parents=True,exist_ok=True)
-    (out/"registry.json").write_text(json.dumps({"businesses":rows,"developments":dev},ensure_ascii=False,indent=2),encoding="utf-8")
-    e=lambda value:escape(str(value),quote=True)
-    cards=[]
+
+STATUS = {"coming_soon": "Coming soon", "announced": "Announced", "open": "Open"}
+
+
+def business_preview(today, town=None):
+    rows = [b for b in collect(today=today) if town is None or b["town"] == town]
+    if not rows:
+        return ""
+    rows.sort(key=lambda b: (b["review_due"], list(STATUS).index(b["status"]), b["name"]))
+    base = ("../" if town else "") + "business-verification/"
+    target = base + ("?" + urlencode({"town": town}) if town else "")
+    total = len(rows)
+    if not town:
+        # Keep the homepage compact and include each available status.
+        rows = [next(b for b in rows if b["status"] == status)
+                for status in STATUS if any(b["status"] == status for b in rows)]
+    cards = []
     for b in rows:
-        cards.append(f'<article><h2>{e(b["name"])}</h2><strong>{e(b["label"])}</strong><p>{e(b["town"])} · {e(b["location"])}</p><p>{e(b["match"])} · Source checked {e(b["verified"])}</p><a href="{e(b["source"])}" rel="noopener">Evidence source</a></article>')
-    for d in dev:
-        cards.append(f'<article><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><p>Not confirmation of every phase or tenant. Checked {e(d["checked"])}</p><a href="{e(d["source"])}" rel="noopener">Evidence source</a></article>')
+        label = "Review due" if b["review_due"] else STATUS[b["status"]]
+        where = b["location"] if town else b["town"]
+        cards.append(f'<a href="{base}#{escape(b["id"])}"><small>{label}</small>'
+                     f'<strong>{escape(b["name"])}</strong><span>{escape(where)}</span></a>')
+    return f"""<section class="business-preview"><style>
+.business-preview{{margin:22px 0;overflow-wrap:anywhere}}
+.business-preview h2{{font-size:20px;margin:0 0 8px}}
+.business-preview .listing-grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,195px),1fr));gap:10px;margin:12px 0}}
+.listing-grid a{{display:grid;align-content:start;gap:4px;padding:14px;border:1px solid var(--line,#8794a6);border-radius:14px;background:var(--panel,transparent);text-decoration:none;color:inherit}}
+.listing-grid small{{color:var(--brand,inherit);font-weight:750}}.listing-grid span{{font-size:13px}}
+.listing-grid a:hover{{border-color:currentColor}}
+</style><h2>New &amp; Upcoming Businesses</h2>
+<a href="{escape(target)}">Browse all {total} {"business" if total == 1 else "businesses"} &rsaquo;</a>
+<div class="listing-grid">{''.join(cards)}</div></section>"""
+
+
+FILTERS = """
+<script>
+(()=>{
+ const get=id=>document.getElementById(id);
+ const query=get("business-query"),town=get("business-town"),status=get("business-status");
+ const cards=[...document.querySelectorAll("#directory article")];
+ const params=new URLSearchParams(location.search);
+ for(const c of [query,town,status]){
+  c.value=params.get(c.name)||"";
+  if(c.selectedIndex===-1)c.selectedIndex=0;
+  c.addEventListener("input",()=>filter(true));
+ }
+ function filter(update){
+  const terms=query.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  let n=0;
+  for(const card of cards){
+   card.hidden=!!((town.value&&card.dataset.town!==town.value)||(status.value&&card.dataset.status!==status.value)
+     ||!terms.every(t=>card.dataset.key.toLowerCase().includes(t)));
+   if(!card.hidden)n++;
+  }
+  get("business-count").textContent=n?n+" of "+cards.length+" businesses":"No matches. Try another town or clear filters.";
+  if(update){
+   const p=new URLSearchParams();
+   for(const c of [query,town,status])if(c.value)p.set(c.name,c.value);
+   history.replaceState(null,"",location.pathname+(p.size?"?"+p:""));
+  }
+ }
+ get("business-clear").onclick=()=>{query.value=town.value=status.value="";filter(true);};
+ filter(false);
+})();
+</script>"""
+
+
+def generate(root=ROOT):
     from publish_regions import page
-    (out/"index.html").write_text(page("Business verification",'<p>Independently sourced observations. Not a complete directory. Municipal counts are unchanged.</p>'+"".join(cards),"../"),encoding="utf-8")
-if __name__=="__main__":generate()
+    today = datetime.now(ZoneInfo("America/New_York")).date()
+    rows, dev = collect(root, today), developments(root, today)
+    out = root/"docs"/"business-verification"
+    out.mkdir(parents=True, exist_ok=True)
+    (out/"registry.json").write_text(json.dumps({"businesses": rows, "developments": dev},
+                                                ensure_ascii=False, indent=2), encoding="utf-8")
+    e = escape
+    places = "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
+    options = "".join(f'<option value="{key}">{label}</option>' for key,label in STATUS.items())
+    if any(b["review_due"] for b in rows):
+        options += '<option value="review_due">Review due</option>'
+    body = f"""<style>#directory article{{scroll-margin-top:90px}}#directory article:target{{outline:3px solid var(--brand)}}
+#directory strong{{color:var(--brand);font-size:14px}}#directory h2{{margin-top:6px}}
+#business-query{{width:100%;min-width:0}}#business-controls{{display:flex;align-items:end;gap:10px;flex-wrap:wrap}}
+#business-controls select{{display:block;max-width:100%}}</style>
+<p>Search tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
+<label for="business-query">Business, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
+<div id="business-controls"><label>Town<select id="business-town" name="town"><option value="">All towns</option>{places}</select></label>
+<label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
+<button id="business-clear">Clear filters</button></div>
+<p id="business-count" role="status">{len(rows)} businesses</p><div class="grid" id="directory">"""
+    # Link to a project only when that project actually has a map marker.
+    mapped = {}
+    path = root/"docs"/"map"/"projects.json"
+    if path.exists():
+        for project in json.loads(path.read_text())["records"]:
+            for tenant in project.get("businesses", []):
+                mapped[tenant["id"]] = project["name"]
+    for b in sorted(rows, key=lambda b:(b["review_due"],list(STATUS).index(b["status"]))):
+        town, name = b["town"], b["name"]
+        location = " · ".join(filter(None,[b.get("center"), b["location"]]))
+        project = mapped.get(b["id"], "")
+        key = " ".join([name,town,location,project])
+        link = ""
+        if project:
+            params = e(urlencode({"town":town,"q":name}))
+            link = f' · <a href="../map/?{params}">Project map</a>'
+        status = "review_due" if b["review_due"] else b["status"]
+        body += f"""<article id="{e(b['id'])}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
+<strong>{e(b['label'])}</strong><h2>{e(name)}</h2><b>{e(town)}</b><p>{e(location)}</p>
+<p>{e(b['match'])} · Checked {e(b['verified'])}</p>
+<a href="{e(b['source'])}" rel="noopener">View source</a>{link}</article>"""
+    body += '</div><h2>Development updates</h2><p>These updates cover entire developments. Individual tenant openings may differ.</p><div class="grid">'
+    for d in dev:
+        body += f'<article><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><a href="{e(d["source"])}">Source checked {e(d["checked"])}</a></article>'
+    (out/"index.html").write_text(page("New & Upcoming Businesses",body+"</div>"+FILTERS,"../"),encoding="utf-8")
+
+
+if __name__ == "__main__":
+    generate()

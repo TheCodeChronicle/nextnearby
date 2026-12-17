@@ -1,6 +1,7 @@
 """Publish a map of existing municipal development records with reported coordinates."""
 import json
 import source_records
+from verified_tenants import tenants
 import math
 import hashlib
 from datetime import datetime
@@ -49,6 +50,9 @@ def collect(root):
                              coordinates=point))
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
             rows[-1]["id"]=identity
+            names = tenants(town["name"], p, today, root)
+            if names:
+                rows[-1]["businesses"] = names
             record_url = source_records.public_url(town["name"],p)
             if isinstance(record_url,str) and record_url.startswith("https://"):
                 rows[-1]["record_source"] = record_url
@@ -62,10 +66,10 @@ def generate(root=ROOT):
     folder.mkdir(parents=True, exist_ok=True)
     data = collect(root)
     (folder / "projects.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    body = """<p>Explore reported municipal project locations. Map pins may be approximate; a completed development does not establish a business opening.</p>
+    body = """<p><a href="../business-verification/">New &amp; Upcoming Businesses</a> includes businesses without pins. Markers show project sites, not individual storefronts. Map pins may be approximate; a completed development does not establish a business opening.</p>
 <style>#development-map{position:relative;overflow:hidden;height:clamp(300px,45vh,550px);border-radius:16px;background:#e6eef3;margin:12px 0;isolation:isolate}#development-map .leaflet-tile{max-width:none!important;max-height:none!important}select,button{font:inherit;min-height:44px}#map-list{max-height:360px;overflow:auto}#map-list button{margin:3px 0;cursor:pointer} .map-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.map-controls label{display:block;font-weight:600}</style>
 <div class="map-controls"><div><label for="map-town">Town</label><select id="map-town"><option value="">All locations</option></select></div><div><label for="map-category">Category</label><select id="map-category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="map-stage">Status</label><select id="map-stage"><option value="">All statuses</option></select></div><button id="map-fit" type="button">Fit results</button></div>
-<label for="map-query">Search projects</label><input id="map-query" type="search" placeholder="Project name or town">
+<label for="map-query">Search projects</label><input id="map-query" type="search" placeholder="Business, project or town">
 <div class="map-personal"><label><input type="checkbox" id="map-saved"> Saved only</label><label><input type="checkbox" id="map-followed"> My towns</label><label><input type="checkbox" id="map-reports"> Opening reports</label><button type="button" id="map-reset">Clear filters</button></div>
 <p id="map-feedback" role="status"></p><p id="map-count" role="status">Loading mapped records…</p><div id="development-map" aria-label="Interactive development map"></div>
 <p>Green: business · Blue: housing · Purple: other. Only records with reported coordinates are mapped.</p>

@@ -40,14 +40,25 @@
    add(parent,"a","Opening source").href=r.opening_source;
    add(parent,"br","");
   }if(/^[a-z0-9-]+$/.test(r.slug)){const a=add(parent,"a","View town records");a.href="../"+r.slug+"/";}}
- function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);link(d,r);actions(d,r);return d;}
+ function businessLinks(parent,r){
+  if(!r.businesses?.length)return;
+  const box=add(parent,"div","");
+  box.style.cssText="max-height:135px;overflow:auto;overflow-wrap:anywhere;margin:6px 0";
+  add(box,"small","Shared project location · storefronts may vary");
+  for(const b of r.businesses){
+   const line=add(box,"div","");
+   add(line,"a",b.name).href="../business-verification/#"+encodeURIComponent(b.id);
+   add(line,"span"," · "+b.label);
+  }
+ }
+ function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);businessLinks(d,r);link(d,r);actions(d,r);return d;}
  function fit(){if(map)map.invalidateSize({pan:false});if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();
    matching.slice(0,limit).forEach((r,i)=>{const row=add(list,"div","");const b=add(row,"button",r.name+" — "+r.town+" · "+r.stage);b.type="button";
     if(map)b.addEventListener("click",()=>{map.setView(markers[i].getLatLng(),Math.max(map.getZoom(),14));markers[i].openPopup();});
     else {b.disabled=true;link(row,r);}
-    actions(row,r);
+    businessLinks(row,r);actions(row,r);
    });
    more.hidden=limit>=matching.length;
  }
@@ -57,7 +68,7 @@
    try{savedIds=new Set(window.NextNearbyFavorites?.read()||[]);}
    catch{savedIds=new Set();feedback.textContent="Saved items unavailable on this device.";}
    const slugs=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.slug));
-   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>(r.name+" "+r.town).toLowerCase().includes(t)));
+   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,...(r.businesses||[]).flatMap(b=>[b.name,b.location])].join(" ").toLowerCase().includes(t)));
    if(layer)layer.clearLayers();markers=[];
    if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
    count.textContent=matching.length+" mapped records match · "+omitted+" records lack usable coordinates"+(map?"":" · Map unavailable; list remains available.");
@@ -72,6 +83,7 @@
    for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set(rows.map(r=>r[key]))].sort()){const o=add(select,"option",value);o.value=value;}
    if(!map){el("development-map").hidden=true;el("map-fit").hidden=true;}
    const params=new URLSearchParams(location.search);
+   query.value=params.get("q")||"";
    for(const control of [town,category,stage]){
     const value=params.get(control.id.slice(4));
     if([...control.options].some(o=>o.value===value))control.value=value;

@@ -69,7 +69,7 @@ def generate(root=ROOT):
     (output / "index.html").write_text(page("Explore North Carolina", '<p>Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 
 def page(title, body, base):
-    active = "search" if title == "Search developments" else "map" if title == "Explore development map" else "saved" if title == "Saved developments" else "updates" if title == "Development updates" else "regions"
+    active = "businesses" if title == "New & Upcoming Businesses" else "search" if title == "Search developments" else "map" if title == "Explore development map" else "saved" if title == "Saved developments" else "updates" if title == "Development updates" else "regions"
     current = ' aria-current="page"'
     nav = "".join(f'<a href="{base}{path}"{current if key == active else ""}><span aria-hidden="true">{icon}</span>{label}</a>'
         for key,path,icon,label in [("discover","","⌂","Home"),("map","map/","◎","Map"),("search","search/","⚲","Search"),("saved","saved/","♡","Saved"),("regions","regions/","◇","Regions")])

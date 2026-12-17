@@ -81,7 +81,7 @@ def generate(root=ROOT):
     (folder / "milestones.json").write_text(json.dumps(history,separators=(",",":")),encoding="utf-8")
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())
-    body = """<p><a href="../business-verification/">Browse verified business and development observations</a>.</p><p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
+    body = """<p><a href="../business-verification/">New &amp; Upcoming Businesses</a>.</p><p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
 <div class="filter-grid"><div><label for="category">Category</label> <select id="category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="town">Location</label> <select id="town"><option value="">All locations</option></select></div></div>
 <label for="business-category">Business type (inferred from project title)</label><select id="business-category"><option value="">All business types</option>""" + options + """</select><p class="muted">Business categories are discovery tags, not verified tenants or openings.</p>
@@ -113,7 +113,7 @@ def generate(root=ROOT):
 </details>
 <details class="intel" id="town-updates"><summary>My town updates<span id="update-count"></span></summary><p>Check for new records and stage changes when you visit Search. Snapshots stay on this device.</p>
 <div id="updates" role="status"></div><button id="snapshot" type="button">Start tracking</button> <button id="forget" type="button" hidden>Clear snapshot</button></details>
-<p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
+<section id="independent-results" hidden></section><p id="result-count" role="status">Loading records…</p><div id="results" class="grid"></div><p><button id="more" hidden>Show more results</button></p>
 <p id="save-feedback" role="status"></p><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""
     markup = page("Search developments", body, "../").replace("</head>",
         '<meta name="description" content="Search North Carolina municipal development records by town, project type and stage. Compare activity and follow changes in your towns.">'

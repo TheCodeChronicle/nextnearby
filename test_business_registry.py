@@ -11,3 +11,14 @@ class RegistryTests(unittest.TestCase):
         self.assertIsNone(next(r for r in rows if r["id"]=="sweetwater-town-center")["application"])
     def test_stale(self):
         self.assertTrue(all(r["review_due"] for r in collect(today=date(2027,4,1))))
+    def test_town_preview(self):
+        from publish_business_registry import business_preview
+        preview = business_preview(date(2026,12,17), "Wendell")
+        self.assertIn("Great Clips", preview)
+        self.assertIn("Tropical Smoothie Cafe", preview)
+        self.assertNotIn("Paris Baguette", preview)
+        self.assertIn("?town=Wendell", preview)
+
+    def test_future_listings_excluded(self):
+        from publish_business_registry import business_preview
+        self.assertEqual("",business_preview(date(2000,1,1)))

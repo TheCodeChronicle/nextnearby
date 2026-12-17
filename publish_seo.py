@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 
 def generate(root=ROOT):
     docs = root / "docs"
-    paths = {"", "map", "search", "updates", "regions"}
+    paths = {"", "map", "search", "updates", "regions", "business-verification"}
     for file in (root/"towns").glob("*.json"):
         slug = json.loads(file.read_text(encoding="utf-8"))["slug"]
         if not re.fullmatch("[a-z0-9-]+", slug) or slug in {"saved","admin","command"}:

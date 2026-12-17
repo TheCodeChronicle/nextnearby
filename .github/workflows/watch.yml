@@ -35,8 +35,8 @@ jobs:
       - run: python3 publish_research.py
       - run: python3 publish_regions.py
       - run: python3 publish_search.py
-      - run: python3 publish_business_registry.py
       - run: python3 publish_map.py
+      - run: python3 publish_business_registry.py
       - run: python3 publish_saved.py
       - run: python3 publish_discovery.py
       - run: python3 publish_history.py

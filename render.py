@@ -542,6 +542,8 @@ def research_links_html():
     return '<section><h2>Additional research sources</h2><p class="sub">Public reference pages for manual review; not automated feeds.</p><ul>'+ "".join(f'<li><a href="{esc(url)}">{esc(label)}</a></li>' for label,url in links if url.startswith("https://")) + "</ul></section>"
 
 
+from publish_business_registry import business_preview
+
 def render_page(state, today):
     projects = build_projects(state, today)
     cutoff = today - timedelta(days=RECENT_DAYS)
@@ -630,6 +632,7 @@ def render_page(state, today):
 <p>Meetings are at {T['meeting_place']}. Residents can speak at public hearings.</p></details>
 </header>
 
+{business_preview(today,T['name'])}
 {coverage_html}
 {biz_html}
 {evidence_html}
@@ -721,7 +724,8 @@ def render_index(towns, today):
 <section class="hero"><p class="eyebrow">LOCAL DISCOVERY</p><h1>Discover what&rsquo;s next,<br>nearby.</h1><p>Find new businesses and developments in your community.</p>
 <form action="search/" method="get" class="global-search"><label class="sr" for="global-query">Search developments</label><input id="global-query" name="q" type="search" placeholder="Search businesses or projects"><button type="submit">Search</button></form></section>
 <a id="home-updates" href="saved/#update-inbox" hidden><strong id="home-update-count"></strong><span>Review updates &rsaquo;</span></a>
-<nav class="quick-grid" aria-label="Explore developments"><a href="search/?category=business"><span aria-hidden="true">&#9749;</span>Businesses</a><a href="search/?category=homes"><span aria-hidden="true">&#8962;</span>Housing</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
+<nav class="quick-grid" aria-label="Explore developments"><a href="business-verification/"><span aria-hidden="true">&#9749;</span>Businesses</a><a href="search/?category=homes"><span aria-hidden="true">&#8962;</span>Housing</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
+{business_preview(today)}
 <section class="business-discovery"><div class="section-head"><h2>Browse businesses</h2><a href="search/?category=business">View all &rsaquo;</a></div><div class="business-tiles">{categories}</div></section><section class="discovery"><div class="section-head"><h2>Explore what's next</h2><a href="search/">All projects &rsaquo;</a></div><div class="feature-grid"><a class="feature feature-primary" href="announcement-leads/"><p class="eyebrow">DISCOVERY</p><h3>Recent announcements</h3><p>Explore newly reported development leads.</p><span>Explore &rarr;</span></a><a class="feature" href="map/"><p class="eyebrow">MAP EXPLORER</p><h3>See developments on the map</h3><p>Explore locations with reported coordinates.</p><span>Open map &rarr;</span></a></div></section>
 <section class="discovery"><div class="section-head"><h2>Recent development updates</h2><a href="updates/">View updates &rsaquo;</a></div><div class="feature-grid"><a class="feature" href="updates/"><h3>Latest recorded changes</h3><p>New records and changes observed in public development data.</p></a><a class="feature" href="updates/?following=1"><h3>Updates from My Towns</h3><p>Follow developments in communities you choose.</p></a></div></section><section id="my-towns"><div class="section-head"><h2>My Towns</h2><a href="saved/#followed-towns">Manage &rsaquo;</a></div><p class="muted">Follow communities for quick access to local development records.</p><div id="followed-home" class="business-tiles"></div><p id="follow-feedback" role="status"></p></section><section id="areas"><div class="section-head"><h2>Explore your area</h2><a href="regions/">All regions &rsaquo;</a></div><p class="muted">Triangle edition &middot; Municipality and county records</p><label class="sr" for="town-search">Find a town or county</label><input id="town-search" type="search" placeholder="Find a town or county" autocomplete="off"><p id="town-results" role="status" aria-live="polite" class="muted"></p>{cards}</section>
 <section class="more-sources"><h2>More county records</h2><p class="muted">Commercial leads not assigned to individual municipalities.</p><a href="county-leads/harnett/">Harnett commercial permits</a><a href="county-leads/harnett-projects/">Harnett planning projects</a><a href="county-leads/orange/">Orange County development leads</a><a href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a href="county-leads/johnston/">Johnston commercial permits</a></section>

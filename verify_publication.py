@@ -48,6 +48,12 @@ def verify(live=False):
     businesses = registry["businesses"]
     if len({r["id"] for r in businesses}) != len(businesses):
         raise ValueError("Repeated business ID")
+    listing_ids = {b["id"] for b in businesses}
+    linked = {p["id"]:p.get("businesses", []) for p in search}
+    if any(b["id"] not in listing_ids for items in linked.values() for b in items):
+        raise ValueError("Search tenant missing from directory")
+    if any(p.get("businesses", []) != linked[p["id"]] for p in mapped):
+        raise ValueError("Map and search tenants differ")
     print(dict(live=live, pages=len(pages), search=len(keys), mapped=len(ids),
                unmapped=len(keys)-len(ids), events=len(feed), businesses=len(businesses)))
 

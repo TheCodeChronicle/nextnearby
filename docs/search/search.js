@@ -461,7 +461,33 @@
   window.addEventListener("popstate",()=>{if(dialog.open&&!location.hash.startsWith("#project="))render();});
   render();
  }
+ let independent=[];
+ function showIndependent(f){
+  const target=byId("independent-results");
+  if(!target)return;
+  target.replaceChildren();
+  target.hidden=true;
+  if((f.category&&f.category!=="business")||f.opening||f.stage||f.type)return;
+  const terms=f.query.toLowerCase().split(/\s+/).filter(Boolean);
+  if(!terms.length&&!f.location&&f.category!=="business")return;
+  const towns=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.name));
+  const found=independent.filter(b=>(!f.location||b.town===f.location)&&(!f.following||towns.has(b.town))&&
+   terms.every(t=>[b.name,b.town,b.location,b.center].join(" ").toLowerCase().includes(t)));
+  if(!found.length)return;
+  target.hidden=false;
+  node("h2","Independent business listings ("+found.length+")",target);
+  node("p","These openings are separate from municipal project totals.",target);
+  const grid=node("div","",target);grid.className="grid";
+  for(const b of found){
+   const card=node("article","",grid);
+   node("a",b.name,card).href="../business-verification/#"+encodeURIComponent(b.id);
+   node("p",b.town+" · "+b.location,card);
+   node("p",b.label+" · Checked "+b.verified,card);
+   if(b.source.startsWith("https://"))node("a","Source",card).href=b.source;
+  }
+ }
  function show(){
+  showIndependent(currentFilters());
   if(opening)byId("opening-note").hidden=!opening.checked;
   cohort=selectRecords(currentFilters(),true);
   const matches=town.value?cohort.filter(r=>r.town===town.value):cohort;
@@ -487,7 +513,18 @@
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
   for(const row of rows)row.stage=normalizeStage(row.stage);
-  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage].join(" ").toLowerCase());
+  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,...(r.businesses||[]).flatMap(b=>[b.name,b.location])].join(" ").toLowerCase());
+  fetch("../business-verification/registry.json").then(res=>{
+   if(!res.ok)throw Error();
+   return res.json();
+  }).then(data=>{
+   const linked=new Set(rows.flatMap(r=>(r.businesses||[]).map(b=>b.id)));
+   independent=data.businesses.filter(b=>!linked.has(b.id));
+   showIndependent(currentFilters());
+  }).catch(()=>{
+   const target=byId("independent-results");
+   if(target){target.hidden=false;node("a","Browse business listings separately",target).href="../business-verification/";}
+  });
   byId("intel")?.addEventListener("toggle",insights);
   updates();
   for(const name of [...new Set(rows.map(r=>r.town))].sort()){const o=node("option",name,town);o.value=name;}

@@ -34,6 +34,26 @@ with sync_playwright() as p:
   a.goto(f'http://127.0.0.1:{srv.server_port}/')
   assert a.locator("#home-updates").is_hidden()
   assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('projects.json'))")
+  base=f"http://127.0.0.1:{srv.server_port}"
+  probe=b.new_page(viewport={"width":width,"height":820})
+  probe.set_default_timeout(10000)
+  probe.on("pageerror",lambda e:errors.append(str(e)))
+  probe.goto(base+"/business-verification/?town=Fuquay-Varina")
+  probe.locator("#business-query").fill("Paris Baguette")
+  assert probe.locator("#directory article:visible").count()==1
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator("#business-clear").click()
+  probe.select_option("#business-status","announced")
+  assert probe.locator('#directory article:visible:not([data-status="announced"])').count()==0
+  probe.goto(base+"/search/?q=Great+Clips&town=Wendell")
+  probe.locator("#independent-results article").first.wait_for()
+  assert "Great Clips" in probe.locator("#independent-results").inner_text()
+  probe.goto(base+"/search/?q=Paris+Baguette")
+  probe.locator('#results article:has-text("Gold Leaf Crossing")').first.wait_for()
+  probe.goto(base+"/map/?town=Fuquay-Varina&q=Paris+Baguette")
+  probe.locator('#map-list a:text("Paris Baguette")').first.wait_for()
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)
    assert a.locator(".follow-town:visible").count()==1
