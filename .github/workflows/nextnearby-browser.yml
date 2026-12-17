@@ -41,7 +41,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   chromium:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
@@ -52,6 +52,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps chromium
+      - name: Build the current branch from cached records
+        run: |
+          python rebuild_cached.py
+          python publish_search.py
+          python publish_map.py
       - run: node qa_favorites.cjs
       - run: node --check docs/search/search.js
       - run: node --check docs/saved/saved.js

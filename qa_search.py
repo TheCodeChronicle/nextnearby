@@ -188,6 +188,7 @@ with sync_playwright() as p:
   a.route("https://unpkg.com/**",lambda route:route.abort())
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#map-list button")
+  assert a.locator('#map-list a:text("Project source")').first.get_attribute("href").startswith("https://")
   a.locator("#map-town").select_option(label="Wendell")
   a.locator("#map-query").fill("Culver")
   a.wait_for_timeout(250)
@@ -303,6 +304,7 @@ with sync_playwright() as p:
   link.click()
   a.wait_for_selector("#project-panel[open]")
   assert a.locator("#project-heading").inner_text()==name
+  assert a.locator('#project-panel a:text("Project source")').get_attribute("href").startswith("https://")
   a.locator("#project-panel .project-actions button").first.click()
   assert a.locator("#results .save-project").first.get_attribute("aria-pressed")!=initial
   a.locator("#project-panel .project-actions button").first.click()
@@ -312,6 +314,7 @@ with sync_playwright() as p:
   a.goto(f'http://127.0.0.1:{srv.server_port}/search/?q=unrelated'+ref)
   a.wait_for_selector("#project-panel[open]")
   assert a.locator("#project-heading").inner_text()==name
+  assert a.locator('#project-panel a:text("Project source")').get_attribute("href").startswith("https://")
   assert a.locator("#project-panel").evaluate("e=>e.scrollWidth<=e.clientWidth")
   a.keyboard.press("Escape")
   a.wait_for_selector("#project-panel[open]",state="hidden")
