@@ -1,1 +1,22 @@
-{}
+{
+  "shield republic distribution center": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "type": "Non-Residential",
+    "name": "Shield Republic distribution center",
+    "status": "Proposed",
+    "description": "Historical proposal only. April 2024 annexation hearing for a 24,000 sq ft warehouse at US 301 and Bay Valley. Current disposition unknown.",
+    "link": "https://townofkenly.com/wp-content/uploads/2024/08/April-8-2024-minutes.pdf",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
+  }
+}

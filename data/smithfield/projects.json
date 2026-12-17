@@ -16,5 +16,25 @@
     "name": "Downtown community flex building",
     "status": "proposed",
     "type": "Non-Residential"
+  },
+  "triumvirate environmental": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "type": "Non-Residential",
+    "name": "Triumvirate Environmental",
+    "status": "Open",
+    "description": "Town reports a facility grand opening on November 12, 2026.",
+    "link": "https://www.smithfield-nc.com/page/article/3320",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }

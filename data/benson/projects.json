@@ -34,5 +34,25 @@
     "name": "Vulcan Elements manufacturing expansion",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "crosspoint logistics center": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "type": "Non-Residential",
+    "name": "Crosspoint Logistics Center",
+    "status": "Proposed",
+    "description": "Developer markets a single-building concept. Construction and occupancy unconfirmed.",
+    "link": "https://www.crosspointlogisticscenter.com/the-building.html",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }

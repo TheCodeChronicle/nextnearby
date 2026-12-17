@@ -1,5 +1,5 @@
 {
-  "oakdale village \u2013 remaining outparcel": {
+  "oakdale village – remaining outparcel": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -13,7 +13,7 @@
     "kind": "Commercial development",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
     "link_label": "Research source",
-    "name": "Oakdale Village \u2013 remaining outparcel",
+    "name": "Oakdale Village – remaining outparcel",
     "status": "approved",
     "type": "Non-Residential"
   },
@@ -25,15 +25,19 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Road and parcel development to support future commercial uses at Old NC 86 and Waterstone Drive; tenants not confirmed.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
+    "type": "Non-Residential",
+    "description": "Two parcels and a spine road at Old NC 86 and Waterstone Drive. Site plan review pending.",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
-    "link_label": "Research source",
+    "link_label": "Source checked Dec 16, 2026",
     "name": "Shops at Waterstone",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Under review",
+    "previous_status": "Status unknown",
+    "status_changed": "2026-12-16",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   },
   "waterstone south": {
     "baseline": true,
@@ -52,5 +56,45 @@
     "name": "Waterstone South",
     "status": "approved",
     "type": "Non-Residential"
+  },
+  "collins ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "homes",
+    "kind": "Housing",
+    "type": "Residential",
+    "name": "Collins Ridge",
+    "status": "Approved",
+    "description": "Town confirms master plan approval and a Phase 1 special use permit. Later phases require separate checks.",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/102/152",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
+  },
+  "altera at meadowlands": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "homes",
+    "kind": "Housing",
+    "type": "Residential",
+    "name": "Altera at Meadowlands",
+    "status": "Approved",
+    "description": "October 2025 rezoning and agreement allow up to 333 units, including 10% affordable. Construction unconfirmed.",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/202/152",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }

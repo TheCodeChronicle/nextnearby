@@ -6,12 +6,22 @@ import urllib.parse
 from datetime import date
 
 MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"], 1)}
-HREF_RE = re.compile(r'href="([^"]+?\.pdf)"', re.I)
+HREF_RE = re.compile(r"""\bhref\s*=\s*["']([^"'<>]+?\.pdf(?:[?#][^"'<>]*)?)["']""", re.I)
 NUM_RE = re.compile(r"(?<!\d)(\d{1,2})\.(\d{1,2})\.(\d{2}|\d{4})(?!\d)")
 WORD_RE = re.compile(r"(?i)(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[_ \-]*(\d{1,2})(?:st|nd|rd|th)?[_ ,\-]+(20\d{2})")
 
 
 def name_date(name):
+    iso = re.search(r"(?<!\d)(20\d\d)[_.-](\d\d)[_.-](\d\d)(?!\d)", name)
+    compact = re.search(r"(?i)agenda[_ -]?(\d\d)(\d\d)(\d\d)(?!\d)", name)
+    try:
+        if iso:
+            return date(*map(int, iso.groups())).isoformat()
+        if compact:
+            m, d, y = map(int, compact.groups())
+            return date(2000+y, m, d).isoformat()
+    except ValueError:
+        return None
     m = NUM_RE.search(name)
     if m:
         y = int(m.group(3))
@@ -30,11 +40,13 @@ def name_date(name):
 def listings(page, base, board="Board of Commissioners"):
     out, seen = [], set()
     for href in HREF_RE.findall(page):
-        name = urllib.parse.unquote(html.unescape(href)).rsplit("/", 1)[-1]
+        name = urllib.parse.unquote(urllib.parse.urlsplit(html.unescape(href)).path).rsplit("/", 1)[-1]
         if "agenda" not in name.lower() or "minutes" in name.lower():
             continue
         d = name_date(name)
         url = urllib.parse.urljoin(base + "/", html.unescape(href))
+        if urllib.parse.urlsplit(url).scheme not in ("https", "http"):
+            continue
         if not d or url in seen:
             continue
         seen.add(url)

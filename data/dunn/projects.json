@@ -16,5 +16,25 @@
     "name": "East End at Harnett Crossing",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "harnett 95 industrial center – building 1": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "type": "Non-Residential",
+    "name": "Harnett 95 Industrial Center – Building 1",
+    "status": "Under construction",
+    "description": "County economic development reports construction of 175,500 sq ft at US 301 and Arrowhead Road. Delivery unconfirmed.",
+    "link": "https://harnettedc.org/featured-properties.asp?bid=1976",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }

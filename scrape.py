@@ -533,6 +533,8 @@ def run_town(slug, today):
 
     # --- agendas (and, for CivicClerk, the meeting list too: one API call serves both)
     ag, events, listings = town["agendas"], None, []
+    state["agenda_checked"] = today.isoformat()
+    state["agenda_errors"] = 0
     if ag["type"] == "civicplus":
         listings = civicplus_listings(town)
     elif ag["type"] == "civicclerk":
@@ -545,6 +547,7 @@ def run_town(slug, today):
             listings = civicclerk.listings(events, ag["tenant"], ag["categories"])
             print(f"  {len(listings)} posted agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! civicclerk failed: {e}", file=sys.stderr)
     elif ag["type"] == "escribe":
         try:
@@ -556,6 +559,7 @@ def run_town(slug, today):
             listings = escribe.listings(events, ag["portal"], ag["categories"])
             print(f"  {len(listings)} posted agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! escribe failed: {e}", file=sys.stderr)
     elif ag["type"] == "iqm2":
         try:
@@ -567,6 +571,7 @@ def run_town(slug, today):
             listings = iqm2.listings(events, ag["portal"], ag["boards"])
             print(f"  {len(listings)} posted agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! iqm2 failed: {e}", file=sys.stderr)
     elif ag["type"] == "wakeforest":
         try:
@@ -575,24 +580,28 @@ def run_town(slug, today):
                                           (today - timedelta(days=ag.get("lookback_days", 150))).isoformat())
             print(f"wakeforest: {len(listings)} agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! wakeforest failed: {e}", file=sys.stderr)
     elif ag["type"] == "legistar":
         try:
             listings = legistar.listings(legistar.fetch_events(ag["client"], today, fetch), ag.get("keywords"))
             print(f"legistar: {len(listings)} meetings")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! legistar failed: {e}", file=sys.stderr)
     elif ag["type"] == "civicplus_rss":
         try:
             listings = civicplusrss.listings(fetch(ag["feed"]).decode("utf-8", "replace"), town["base"], ag.get("keywords"))
             print(f"civicplus rss: {len(listings)} agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! civicplus rss failed: {e}", file=sys.stderr)
     elif ag["type"] == "municode":
         try:
             listings = municode.listings(fetch(ag["portal"] + "/").decode("utf-8", "replace"), ag["portal"])
             print(f"municode: {len(listings)} meetings, {sum(1 for a in listings if a.get('file_url'))} with agenda files")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! municode failed: {e}", file=sys.stderr)
     elif ag["type"] == "pdflist":
         for source in [ag]+ag.get("additional_pages",[]):
@@ -601,6 +610,7 @@ def run_town(slug, today):
                 listings.extend(found)
                 print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
             except Exception as e:
+                state["agenda_errors"] += 1
                 print(f"! pdflist failed: {e}", file=sys.stderr)
         listings = list({a["url"]:a for a in listings}.values())
     elif ag["type"] == "civicweb":
@@ -609,12 +619,14 @@ def run_town(slug, today):
             listings = civicweb.attach_files(civicweb.listings(page, ag["portal"]), fetch, ag["portal"], today)
             print(f"civicweb: {len(listings)} meetings, {sum(1 for a in listings if a.get('file_url'))} with agenda files")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! civicweb failed: {e}", file=sys.stderr)
     elif ag["type"] == "boardbook":
         try:
             listings = boardbook.listings(fetch(ag["org_url"]).decode("utf-8", "replace"), prefix=ag.get("board_prefix", ""))
             print(f"boardbook: {len(listings)} meetings")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! boardbook failed: {e}", file=sys.stderr)
     elif ag["type"] == "wendell":
         try:
@@ -622,6 +634,7 @@ def run_town(slug, today):
             listings = wendellmap.packets(feed, (today - timedelta(days=ag.get("lookback_days", 150))).isoformat())
             print(f"wendell: {len(listings)} agendas")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! wendell failed: {e}", file=sys.stderr)
     elif ag["type"] == "opencities":
         try:
@@ -630,10 +643,14 @@ def run_town(slug, today):
                                           (today - timedelta(days=ag.get("lookback_days", 150))).isoformat())
             print(f"opencities: {len(listings)} agenda packets")
         except Exception as e:
+            state["agenda_errors"] += 1
             print(f"! opencities failed: {e}", file=sys.stderr)
     global IGNORE_CASES, TITLE_ITEMS
     TITLE_ITEMS = town.get("title_items", True)
     IGNORE_CASES = re.compile(town["ignore_cases"]) if town.get("ignore_cases") else None
+    state["agenda_result_count"] = len(listings)
+    if listings:
+        state["agenda_success"] = today.isoformat()
     new = update(state, listings, today)
     state["baseline"] = False
 
@@ -759,6 +776,12 @@ def run_town(slug, today):
             merged = {**old_plans, **merged}
             state["supplement_coverage"] = "source_error"
             print(f"! Cary plans failed: {e}", file=sys.stderr)
+    state["project_checked"] = today.isoformat()
+    for field in ("project", "permit", "supplement"):
+        if state.get(field + "_coverage") == "available":
+            state[field + "_success"] = today.isoformat()
+    from coverage_audit import preserve
+    state["review_conflicts"] = preserve(prev, merged)
     state["projects"] = merged
 
     data_dir.mkdir(parents=True, exist_ok=True)

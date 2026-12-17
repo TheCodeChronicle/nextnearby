@@ -1,0 +1,137 @@
+"""Read public caches only. Generate an internal inventory outside the Pages root."""
+import json
+import re
+from collections import Counter
+from html import escape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+
+
+def preserve(previous, current):
+    """Keep reviewed decisions on exact-key collisions. Queue conflicting evidence."""
+    conflicts = []
+    for key, old in previous.items():
+        if not (old.get("manual_review") or old.get("link_label") in ("Research source", "December 2026 municipal report")):
+            continue
+        new = current.get(key)
+        if new and new != old:
+            conflicts.append(dict(key=key, incoming=new))
+        current[key] = old
+    return conflicts
+
+
+def read(path):
+    return json.loads(path.read_text()) if path.exists() else {}
+
+
+def area(name, county):
+    if county != "Wake":
+        return county
+    if name in ("Garner", "Holly Springs", "Fuquay-Varina"):
+        return "Southern Wake"
+    if name in ("Knightdale", "Wendell", "Zebulon"):
+        return "Eastern Wake"
+    if name in ("Cary", "Apex", "Morrisville"):
+        return "Western Wake"
+    return "Greater Raleigh"
+
+
+def audit(root=ROOT):
+    catalog = read(root / "regions.json")
+    places = {k.removeprefix("nc-"): v for k, v in catalog["places"].items()}
+    towns = {p.stem: read(p) for p in (root / "towns").glob("*.json")}
+    counties = {c for region in catalog["regions"] for c in region["coverage_counties"]}
+    for county in counties:
+        slug = county.lower().replace(" ", "-") + "-county"
+        places.setdefault(slug, dict(name=county+" County", primary_county=county,
+                                      regions=[r["id"] for r in catalog["regions"] if county in r["coverage_counties"]]))
+    rows = []
+    for slug in sorted(set(places) | set(towns)):
+        place, town = places.get(slug, {}), towns.get(slug, {})
+        name = town.get("name") or place["name"]
+        county = town.get("county", place.get("primary_county", "Wake"))
+        data = root / "data" / slug
+        state = read(data / "state.json")
+        records = list(read(data / "projects.json").values())
+        groups = Counter(p.get("group", "unknown") for p in records)
+        names = Counter(re.sub(r'[^a-z0-9]', '', p['name'].lower()) for p in records)
+        tasks = []
+        if not town:
+            tasks.append("Check county leads and onboard sources" if slug.endswith("-county") else "Onboard municipality")
+        if county not in place.get("counties", [county]):
+            tasks.append("Check county assignment")
+        if not groups["business"]:
+            tasks.append("Find commercial projects")
+        if not groups["homes"]:
+            tasks.append("Find housing")
+        failures = [k for k,v in state.items() if k.endswith("_coverage") and v == "source_error"]
+        if state.get("agenda_errors"):
+            failures.append("agendas")
+        if failures:
+            tasks.append("Repair sources")
+        if state.get("project_coverage") != "available":
+            tasks.append("Check GIS/API")
+        if not state.get("agendas") or state.get("agenda_result_count") == 0:
+            tasks.append("Check agenda archive")
+        if any(n>1 for n in names.values()):
+            tasks.append("Compare repeated names by site")
+        if state.get("review_conflicts"):
+            tasks.append("Reconcile manual conflicts")
+        checked = [p["verified_on"] for p in records if p.get("verified_on")]
+        if len(checked)<len(records):
+            tasks.append(f"Review {len(records)-len(checked)} undated statuses/openings")
+        sources = [town[k]["type"] for k in ("agendas","projects") if town and town[k]["type"] != "none"]
+        for key in ("permit","supplement"):
+            if key+"_coverage" in state:
+                sources.append(key+" "+state[key+"_coverage"])
+        success = max((v for k,v in state.items() if k.endswith("_success") and isinstance(v,str)), default="—")
+        if slug.endswith("-county"):
+            for path in sorted((root / "data" / "county-leads").glob(slug[:-7]+"*.json")):
+                lead = read(path)
+                sources.append(path.stem+" leads "+lead.get("coverage","unknown"))
+                if lead.get("coverage") == "source_error":
+                    failures.append(path.stem)
+                if lead.get("last_success"):
+                    success = max("" if success=="—" else success, lead["last_success"])
+        grade = "Partial" if not town and sources else "Unconnected" if not town else "Critical" if failures or len(records)<5 else "Partial" if tasks else "Monitor"
+        rows.append([name, area(name,county), ", ".join(place.get("regions",[])), grade, len(records),
+                     groups["business"], groups["homes"], len(state.get("agendas",{})),
+                     ", ".join(sources), state.get("project_coverage","—"), success, max(checked,default="—"),
+                     ", ".join(failures), " · ".join(tasks)])
+    return sorted(rows,key=lambda r: (["Critical","Partial","Monitor","Unconnected"].index(r[3]),r[4],r[0]))
+
+
+HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Research".split("|")
+
+
+def generate():
+    rows = audit()
+    note = ("Direct project caches only. County leads and unassigned candidates excluded. "
+            "Shared locations count once. A dash means unknown. Success means a nonempty extraction. "
+            "Critical means fewer than five projects or a source error. Counts do not prove completeness.")
+    table = lambda row: "| " + " | ".join(map(str,row)) + " |"
+    Path("COVERAGE.md").write_text("# Coverage ledger\n\n"+note+"\n\n"+table(HEAD)+"\n"+
+        table(["---"]*len(HEAD))+"\n"+"\n".join(map(table,rows))+"\n")
+    html = """<!doctype html><meta charset=utf-8><title>Coverage review</title>
+    <style>body{font:15px system-ui;color:#132943;margin:2rem}input,select{padding:.7rem}
+    table{border-collapse:collapse;font-size:14px}td,th{padding:.7rem;text-align:left;min-width:85px}
+    th{position:sticky;top:0;background:#163653;color:white}tr:nth-child(even){background:#edf5fa}
+    td:last-child{min-width:260px}td:first-child{position:sticky;left:0;background:#daf1ee}</style>
+    <h1>NextNearby · Coverage review</h1><p>""" + note + """</p>
+    <input aria-label="Filter locations and tasks" placeholder="Town, region or task">
+    <select aria-label="Priority"><option value="">All priorities</option><option>Critical</option>
+    <option>Partial</option><option>Unconnected</option><option>Monitor</option></select> <output></output>
+    <table><thead><tr>""" + "".join("<th>"+x+"</th>" for x in HEAD)+"</tr></thead><tbody>"
+    for row in rows:
+        html += "<tr>"+"".join("<td>"+escape(str(x))+"</td>" for x in row)+"</tr>"
+    Path("coverage-review.html").write_text(html+"""</tbody></table><script>
+    const q=document.querySelector('input'),p=document.querySelector('select');
+    function filter(){let n=0;for(const r of document.querySelectorAll('tbody tr')){
+    r.hidden=!!((p.value&&p.value!==r.cells[3].textContent)||!r.textContent.toLowerCase().includes(q.value.toLowerCase()));
+    if(!r.hidden)n++}document.querySelector('output').value=n+' locations'}
+    q.oninput=p.onchange=filter;filter()</script>""")
+
+
+if __name__ == "__main__":
+    generate()

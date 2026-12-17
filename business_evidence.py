@@ -36,4 +36,6 @@ def evidence_groups(records):
 
 def opening_label(record):
     # No automatic open status from permits or development milestones.
+    if record.get("manual_review") and record.get("verified_on") and record.get("link") and record.get("status") == "Open":
+        return "Opening evidence checked " + record["verified_on"]
     return "Business opening not independently verified"

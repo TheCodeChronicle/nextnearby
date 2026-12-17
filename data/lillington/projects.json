@@ -1,5 +1,5 @@
 {
-  "publix \u2013 lillington village": {
+  "publix – lillington village": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -13,8 +13,48 @@
     "kind": "Commercial development",
     "link": "https://rebusinessonline.com/branch-properties-acquires-site-in-lillington-north-carolina-for-publix-anchored-shopping-center/",
     "link_label": "Research source",
-    "name": "Publix \u2013 Lillington Village",
+    "name": "Publix – Lillington Village",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "tractor supply": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "type": "Non-Residential",
+    "name": "Tractor Supply",
+    "status": "Open",
+    "description": "Store 2935 lists operating hours at 695 NC 210 S. Opening date unconfirmed.",
+    "link": "https://www.tractorsupply.com/tsc/store_Lillington-NC-27546_2935",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
+  },
+  "downtown municipal service district": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Community project",
+    "type": "Other",
+    "name": "Downtown municipal service district",
+    "status": "Proposed",
+    "description": "Town report proposes a district for downtown revitalization. Adoption unconfirmed.",
+    "link": "https://lillingtonnc.org/announcements.asp?bid=3380&btid=26",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }

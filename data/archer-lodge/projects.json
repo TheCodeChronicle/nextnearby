@@ -16,5 +16,25 @@
     "name": "Archer Lodge Express",
     "status": "approved",
     "type": "Non-Residential"
+  },
+  "archer lodge town park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Community project",
+    "type": "Other",
+    "name": "Archer Lodge Town Park",
+    "status": "Open",
+    "description": "Town lists playing fields, trails and playground at 2636 Castleberry Road. Later improvements unconfirmed.",
+    "link": "https://www.archerlodgenc.gov/departments/parksandrecreation/TownPark",
+    "link_label": "Source checked Dec 16, 2026",
+    "verified_on": "2026-12-16",
+    "manual_review": true
   }
 }
