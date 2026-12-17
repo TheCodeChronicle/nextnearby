@@ -1,0 +1,56 @@
+"""Link readers to municipal data when the feed has no individual document link."""
+import re
+from urllib.parse import urlencode
+import apexmap, carymap, claytonmap, durhammap, garnermap, hollymap, rolesvillemap
+import wakeforest, wendellmap, zebulonmap
+
+LAYERS = {
+    ("Apex","fid"): (apexmap.LAYER,"FID,Name,Status"),
+    ("Clayton","oid"): (claytonmap.LAYER,"OBJECTID,Development_Name,Permit_ID,Status"),
+    ("Durham","case"): (durhammap.LAYER,"OBJECTID,A_NUMBER,A_PROJECT_NAME,AppType,A_STATUS_DATE"),
+    ("Garner","oid"): (garnermap.LAYER,"OBJECTID,Proj_Name,CaseNumber,Phase"),
+    ("Rolesville","oid"): (rolesvillemap.LAYER,"OBJECTID,DevName,Case_,Zoning"),
+    ("Wendell","oid"): (wendellmap.LAYER,"OBJECTID,PROJECT_NAME"),
+    ("Zebulon","dev"): (zebulonmap.BASE+"/Development/FeatureServer/0","FID,Project,Status"),
+    ("Wake Forest","ad"): (wakeforest.BASE+"/Active_Developments_2026/FeatureServer/0","OBJECTID,development_name,case_number,status"),
+    ("Wake Forest","uc"): (wakeforest.BASE+"/Under_Construction/FeatureServer/0","OBJECTID,development_name,Project_Status"),
+    ("Holly Springs","anx"): (hollymap.BASE+"/4","OBJECTID,Location,Annexation"),
+    ("Holly Springs","pn"): (hollymap.BASE+"/0","OBJECTID,Name,Project_Number,Status"),
+}
+
+
+def link(town, record):
+    key = str(record.get("key") or "")
+    prefix, _, value = key.partition(":")
+    if record.get("link") or record.get("manual_review") or not value:
+        return None
+    number = str(record.get("number") or "")
+    if town == "Cary" and prefix == "rz" and re.fullmatch(r"\d{2}-REZ-\d+",number,re.I):
+        return carymap.BASE+"/rezonings/records?"+urlencode({
+            "where":f'applicationnumber="{number}"',"select":"applicationnumber,applicationname,status,actiondate","limit":1})
+    if (town,prefix) not in LAYERS or type(record.get("id")) is not int:
+        return None
+    layer,fields = LAYERS[town,prefix]
+    query = {"objectIds":record["id"], "returnGeometry":"false", "outFields":fields,"f":"html"}
+    if town=="Durham" and re.fullmatch("[A-Za-z0-9-]+",number):
+        query["where"]=f"A_NUMBER='{number}'"
+    return layer+"/query?"+urlencode(query)
+
+
+def reversed_dates(record, placeholder=None):
+    dates = record.get("dates") or {}
+    sequence = [dates[k] for k in ("proposed","approved","construction_start","completed")
+                if dates.get(k) and dates[k] != placeholder]
+    return sequence != sorted(sequence)
+
+
+def public_url(town, record):
+    """Keep direct HTTPS evidence. Use official feature records for legacy HTTP links."""
+    original = record.get("link")
+    if isinstance(original,str) and original.startswith("https://"):
+        return original
+    if town == "Chapel Hill" and type(record.get("id")) is int and str(record.get("key","")).startswith("pid:"):
+        from chapelhillmap import LAYER
+        return LAYER+"/query?"+urlencode({"where":"ProjectID="+str(record["id"]),
+            "outFields":"ProjectID,ProjectName,ProjectOverallStatus","returnGeometry":"false","f":"html"})
+    return link(town,dict(record,link=None))

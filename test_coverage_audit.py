@@ -122,3 +122,42 @@ class CoverageTests(unittest.TestCase):
         row,=listings(link,"https://www.coatsnc.org")
         self.assertEqual(row["meeting_date"],"2026-10-29")
         self.assertIn("2062",row["url"])
+
+    def test_source_links_and_reporting(self):
+        import render
+        from datetime import date
+        from source_records import link
+        from urllib.parse import parse_qs,urlsplit
+        p=dict(key="case:B2500014",number="B2500014",id=21294,name="Example",status="Approved",type="Homes",description="",dates={"approved":"2026-01-01","proposed":"2026-02-01"})
+        q=parse_qs(urlsplit(link("Durham",p)).query)
+        self.assertEqual(q["where"],["A_NUMBER='B2500014'"])
+        self.assertFalse(link("Durham",dict(p,link="https://example.org")))
+        self.assertFalse(link("Durham County",p))
+        card=render.dev_card(p,date.today())
+        self.assertIn("out of sequence",card)
+        self.assertNotIn('class="stages"',card)
+        rows=[dict(p,dates={},status=t) for t in ("Denied","Proposed","Under review","Open","Delayed")]
+        page=render.dev_section("x","Housing","",rows,date.today())
+        for row in rows:
+            self.assertIn(row["status"]+" (1)",page)
+
+    def test_rss_listing_survives_failed_packet_then_recovers(self):
+        import civicplusrss, scrape
+        from datetime import date
+        feed = "".join(f"<item><title>{title} City Council Meeting</title><link>https://example.org/PreviousVersions/{i}</link></item>" for i,title in enumerate(["February 31, 2026","October 5, 2026"]))
+        rows=civicplusrss.listings(feed,"https://example.org",["city council"])
+        self.assertEqual([r["meeting_date"] for r in rows],["2026-10-05"])
+        state={"agendas":{}}
+        scrape.update(state,rows,date.today(),lambda _:b"",lambda _:"")
+        self.assertTrue(state["agendas"]["rss1"]["metadata_only"])
+        self.assertEqual(state["agenda_errors"],1)
+        scrape.update(state,rows,date.today(),lambda _:b"Agenda",lambda _:"Agenda")
+        self.assertNotIn("metadata_only",state["agendas"]["rss1"])
+
+    def test_legacy_sources(self):
+        from source_records import public_url
+        row=dict(id=245,key="pid:245",link="http://www.townofchapelhill.org/home")
+        self.assertIn("ProjectID%3D245", public_url("Chapel Hill",row))
+        self.assertIsNone(public_url("Other",dict(row,link="javascript:bad")))
+        direct="https://example.org/project"
+        self.assertEqual(public_url("Other",dict(row,link=direct)),direct)

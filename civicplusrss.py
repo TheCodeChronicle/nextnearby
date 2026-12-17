@@ -11,6 +11,22 @@ SLASH_RE = re.compile(r"^\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(.*)$")
 WORD_RE = re.compile(r"(?i)^(.*?)\s*[-–]\s*(%s) (\d{1,2}), (\d{4})\s*$" % "|".join(MONTHS))
 
 
+LEADING_DATE = re.compile(r"(?i)^(%s) (\d{1,2}), (\d{4})\s+(.+)$" % "|".join(MONTHS))
+
+
+def meeting(title):
+    m = SLASH_RE.match(title)
+    if m:
+        return date(int(m[3]), int(m[1]), int(m[2])), m[4]
+    m = WORD_RE.match(title)
+    if m:
+        return date(int(m[4]), MONTHS.index(m[2].lower()) + 1, int(m[3])), m[1]
+    m = LEADING_DATE.match(title)
+    if m:
+        return date(int(m[3]), MONTHS.index(m[1].lower()) + 1, int(m[2])), m[4]
+    return None, None
+
+
 def tag(block, name):
     m = re.search(rf"(?is)<{name}>(.*?)</{name}>", block)
     return html.unescape(re.sub(r"(?s)^<!\[CDATA\[(.*?)\]\]>$", r"\1", m.group(1).strip())) if m else None
@@ -23,20 +39,19 @@ def listings(feed, base, keywords=None):
         mid = re.search(r"PreviousVersions/(\d+)", link)
         if not mid or mid.group(1) in seen or re.search(r"(?i)minutes|summary", title):
             continue
-        m = SLASH_RE.match(title)
-        if m:
-            d, board = date(int(m.group(3)), int(m.group(1)), int(m.group(2))), m.group(4)
-        else:
-            m = WORD_RE.match(title)
-            if not m:
-                continue
-            d, board = date(int(m.group(4)), MONTHS.index(m.group(2).lower()) + 1, int(m.group(3))), m.group(1)
+        try:
+            d, board = meeting(title)
+        except ValueError:
+            continue
+        if not d:
+            continue
         board = board.strip(" ,;")
         board = re.sub(r"(?i)\s*(?:regular\s+)?(?:meeting\s+)?agenda\s*$", "", board).strip() or board
         if keywords and not any(k in board.lower() for k in keywords):
             continue
         seen.add(mid.group(1))
         out.append({"id": f"rss{mid.group(1)}", "board": board, "meeting_date": d.isoformat(), "title": f"{board} {d.isoformat()}",
+                    "listing_url": f"{base}/AgendaCenter/PreviousVersions/{mid.group(1)}",
                     "url": f"{base}/AgendaCenter/ViewFile/Agenda/_{d.strftime('%m%d%Y')}-{mid.group(1)}"})
     return out
 

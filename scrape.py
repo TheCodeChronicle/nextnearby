@@ -465,6 +465,8 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         old = state["agendas"].get(a["id"])
         # an agenda read before with no cases gets one retry through its web page
         recheck = bool(old and not old.get("items") and ((a.get("alt_url") and not old.get("web_checked")) or (TITLE_ITEMS and not old.get("ti"))))
+        if old and old.get("retry_document"):
+            recheck = True
         if old and not recheck:
             continue
         if len(new) >= MAX_PDFS_PER_RUN:
@@ -481,13 +483,19 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                 continue
             try:
                 text = text_fn(fetch_fn(u))
+                if a["id"].startswith("rss") and not text.strip():
+                    raise ValueError("No readable agenda text")
                 if a["id"].startswith("lf") and "agenda" not in text.lower():
                     raise ValueError("Archive did not return agenda text")
                 break
             except Exception as e:  # try the alternative, then retry next run
+                text = None
                 err = f"{u}: {e}"
         if text is None:
             state["agenda_errors"] = state.get("agenda_errors", 0) + 1
+            if a.get("listing_url") and a["id"].startswith("rss") and not old:
+                state["agendas"][a["id"]] = dict(a, url=a["listing_url"], items=[],
+                    first_seen=today.isoformat(), baseline=first_run, metadata_only=True, retry_document=True)
             print(f"  ! could not read {err}", file=sys.stderr)
             continue
         a = dict(a)

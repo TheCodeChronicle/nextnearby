@@ -304,7 +304,7 @@ class DevRender(unittest.TestCase):
         self.assertIn("moved from Approved to Under Construction", page)  # recent-changes box
         self.assertIn("13,614 sq ft", page)
         self.assertIn("All (2)", page)           # two business projects, homes excluded
-        self.assertIn("In review (1)", page)
+        self.assertIn("Proposed (1)", page)
         self.assertIn("Building now (1)", page)
 
 

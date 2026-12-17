@@ -1,5 +1,6 @@
 """Publish searchable municipal project summaries, excluding supplemental research."""
 import json
+import source_records
 import hashlib
 from datetime import date
 from opening_reviews import load_reviews, load_reports, publication, report_health
@@ -50,13 +51,18 @@ def collect(root, timeline=None, today=None):
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
+            record_url = source_records.public_url(town["name"],p)
+            if isinstance(record_url,str) and record_url.startswith("https://"):
+                rows[-1]["record_source"] = record_url
+            if source_records.reversed_dates(p,render.PLACEHOLDER_DATE):
+                rows[-1]["date_conflict"] = True
             rows[-1].update(publication(reviews, reports, rows[-1], p, today))
             businesses=tenants(town["name"],p,today,root)
             if businesses:
                 rows[-1]["businesses"]=businesses
                 rows[-1]["opening"]="Individual business statuses differ; see details."
             if timeline is not None:
-                timeline[rows[-1]["id"]] = milestone_months(p,today)
+                timeline[rows[-1]["id"]] = {} if rows[-1].get("date_conflict") else milestone_months(p,today)
     return sorted(rows, key=lambda r: (r["name"].casefold(), r["town"]))
 
 def generate(root=ROOT):

@@ -5,6 +5,8 @@ from collections import Counter
 from html import escape
 from pathlib import Path
 from publish_map import coordinates
+from source_records import public_url, reversed_dates
+from render import PLACEHOLDER_DATE
 
 ROOT = Path(__file__).resolve().parent
 
@@ -71,6 +73,12 @@ def audit(root=ROOT):
         groups = Counter(p.get("group", "unknown") for p in records)
         names = Counter(re.sub(r'[^a-z0-9]', '', p['name'].lower()) for p in records)
         tasks = []
+        conflicts = sum(reversed_dates(p, PLACEHOLDER_DATE) for p in records)
+        if conflicts:
+            tasks.append(f"Check {conflicts} conflicting timelines")
+        no_link = sum(not public_url(name,p) for p in records)
+        if no_link:
+            tasks.append(f"Locate {no_link} missing sources")
         missing_points = sum(coordinates(p) is None for p in records)
         if missing_points:
             tasks.append(f"Verify {missing_points} missing map locations")

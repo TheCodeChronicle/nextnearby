@@ -236,7 +236,7 @@ BUSINESS_TYPES = {"Non-Residential", "Business & Expansion"}
 STAGES = [("In review", "proposed"), ("Approved", "approved"),
           ("Building", "construction_start"), ("Done", "completed")]
 STATUS_STAGE = {"proposed": 0, "approved": 1, "under construction": 2, "completed": 3}
-STATUS_LABEL = {"proposed": "In review", "approved": "Approved",
+STATUS_LABEL = {"proposed": "Proposed", "under review": "Under review", "approved": "Approved",
                 "under construction": "Building now", "completed": "Completed"}
 KIND_LABEL = {"Non-Residential": "New commercial", "Business & Expansion": "Expansion",
               "Residential": "Homes"}
@@ -269,6 +269,8 @@ def effective_status(p):
     """The town's status, bumped forward if it recorded a later real date
     (e.g. a completion date on a project still labeled Approved)."""
     st = (p["status"] or "").lower()
+    if st == "propsoed":
+        st = "proposed"
     stage = STATUS_STAGE.get(st)
     if stage is None:
         return st
@@ -283,6 +285,8 @@ def dev_card(p, today):
     names = title_mentions(p)
     references = [n for n in mentions(p) if n not in names]
     st = effective_status(p)
+    from source_records import public_url, reversed_dates
+    conflict = reversed_dates(p, PLACEHOLDER_DATE)
     stage = STATUS_STAGE.get(st, -1)
     label = STATUS_LABEL.get(st, p["status"] or "Status unknown")
     kind = p.get("kind") or KIND_LABEL.get(p["type"], p["type"] or "Project")
@@ -300,6 +304,10 @@ def dev_card(p, today):
         badges += '<span class="new">New</span>'
     steps = []
     for i, (lab, key) in enumerate(STAGES):
+        if stage < 0 or conflict:
+            break
+        if i == 0 and st == "proposed":
+            lab = "Proposed"
         cls = "done" if (i < stage or stage == 3) else "current" if i == stage else "todo"
         d = real_date(p["dates"].get(key))
         when = f'<span class="sd">{fmt(date.fromisoformat(d))}</span>' if d else ""
@@ -311,6 +319,8 @@ def dev_card(p, today):
     if businesses:
         tenant_html = '<div class="tenant-status"><p><strong>Individual business statuses</strong></p>' + ''.join(f'<p><strong>{esc(b["name"])}</strong> — {esc(b["label"])}<br>{esc(b["location"])} · Verified {esc(b["verified"])} · <a href="{esc(b["source"])}" rel="noopener" target="_blank">Official source</a></p>' for b in businesses) + '<p>The stage above applies to the municipal application, not each business.</p></div>'
     facts = []
+    if conflict:
+        facts.append("The source dates are out of sequence. Check the municipal record for the timeline.")
     if grp == 'business' and not businesses:
         facts.append(esc(opening_label(p)))
     if names:
@@ -329,10 +339,13 @@ def dev_card(p, today):
     if p.get("lat") and p.get("lon"):
         links.append(f'<a href="https://www.google.com/maps/search/?api=1&amp;query={p["lat"]},{p["lon"]}" '
                      f'target="_blank" rel="noopener">View on map &#8599;</a>')
-    if p.get("link"):
-        links.append(f'<a href="{esc(p["link"])}" target="_blank" rel="noopener">{esc(p.get("link_label") or "Town project page")} &#8599;</a>')
+    official = public_url(T.get("name"), p)
+    if official:
+        caption = (p.get("link_label") or "Town project page") if official == p.get("link") else "Official data record"
+        links.append(f'<a href="{esc(official)}" target="_blank" rel="noopener">{esc(caption)} &#8599;</a>')
+    timeline = '<ol class="stages">' + "".join(steps) + '</ol>' if steps else ""
     desc = esc(p["description"]) if p.get("description") else "No description posted by the town."
-    group = st.replace(" ", "-") or "unknown"
+    group = esc(st.replace(" ", "-") or "unknown")
     number = f'<span class="case">{esc(p["number"])}</span>' if p.get("number") else ""
     search = esc(f'{p["name"]} {p.get("description") or ""}'.lower())
     return (
@@ -340,7 +353,7 @@ def dev_card(p, today):
         f'<div class="row"><span class="chip t-{CHIP[grp]}">{esc(kind)}</span>'
         f'<span class="status s-{group}">{esc(label)}</span>{badges}{number}</div>'
         f'<h3>{esc(p["name"])}</h3>'
-        f'<ol class="stages">{"".join(steps)}</ol>{tenant_html}'
+        f'{timeline}{tenant_html}'
         f'<p class="desc">{desc}</p><button type="button" class="more">Read more</button>'
         f'{("<p class=facts>" + " &middot; ".join(facts) + "</p>") if facts else ""}'
         f'<p class="links">{" &nbsp;&middot;&nbsp; ".join(links)}</p></article>'
@@ -358,10 +371,9 @@ def dev_section(sec_id, title, sub, projects, today, status_filters=True):
     for p in projects:
         counts[effective_status(p)] = counts.get(effective_status(p), 0) + 1
     btns = [("all", f"All ({len(projects)})")]
-    for key, lab in (("proposed", "In review"), ("approved", "Approved"),
-                     ("under construction", "Building now"), ("completed", "Completed")):
-        if counts.get(key):
-            btns.append((key.replace(" ", "-"), f"{lab} ({counts[key]})"))
+    for key in sorted(counts, key=lambda x:(order.get(x,4),x)):
+        lab = STATUS_LABEL.get(key, key.capitalize() or "Status unknown")
+        btns.append((esc(key.replace(" ", "-") or "unknown"), f"{lab} ({counts[key]})"))
     buttons = "".join(
         f'<button type="button" data-group="{g}" aria-pressed="{"true" if g == "all" else "false"}">{esc(l)}</button>'
         for g, l in btns)

@@ -1,5 +1,6 @@
 """Publish a map of existing municipal development records with reported coordinates."""
 import json
+import source_records
 import math
 import hashlib
 from datetime import datetime
@@ -48,6 +49,11 @@ def collect(root):
                              coordinates=point))
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
             rows[-1]["id"]=identity
+            record_url = source_records.public_url(town["name"],p)
+            if isinstance(record_url,str) and record_url.startswith("https://"):
+                rows[-1]["record_source"] = record_url
+            if source_records.reversed_dates(p,render.PLACEHOLDER_DATE):
+                rows[-1]["date_conflict"] = True
             rows[-1].update(publication(reviews,reports,rows[-1],p,today))
     return {"records": rows, "missing_or_invalid_coordinates": skipped}
 

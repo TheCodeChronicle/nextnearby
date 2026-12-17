@@ -415,7 +415,9 @@
    showBusinesses(r,dialog);
    if(r.opening_source?.startsWith("https://"))node("a","Opening source",dialog).href=r.opening_source;
    const milestones=node("section","Loading milestones…",dialog);
-   dates(r,milestones);
+   if(r.date_conflict)milestones.textContent="Timeline unavailable because source dates are out of sequence.";
+   else dates(r,milestones);
+   if(r.record_source?.startsWith("https://"))node("a","Project source",dialog).href=r.record_source;
    if(/^[a-z0-9-]+$/.test(r.slug))node("a","View town records",dialog).href="../"+r.slug+"/";
    const actions=node("div","",dialog);actions.className="project-actions";
    const status=node("p","",dialog);status.setAttribute("role","status");

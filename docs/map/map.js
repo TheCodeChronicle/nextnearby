@@ -31,6 +31,10 @@
  let map=null, layer=null, rows=[], matching=[], markers=[], limit=40, omitted=0;
  function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
  function link(parent,r){
+  if(r.record_source?.startsWith("https://")){
+   add(parent,"a","Project source").href=r.record_source;
+   add(parent,"br","");
+  }
   if(typeof r.opening_source==="string"&&r.opening_source.startsWith("https://")){
    add(parent,"p",r.opening);
    add(parent,"a","Opening source").href=r.opening_source;
