@@ -1,6 +1,25 @@
 {
-  "agendas": {},
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 1,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "plorientationagenda202401032024pdf": {
+      "baseline": true,
+      "board": "City Council",
+      "first_seen": "2026-12-17",
+      "id": "plorientationagenda202401032024pdf",
+      "items": [],
+      "meeting_date": "2024-01-03",
+      "ti": true,
+      "title": "City Council 2024-01-03",
+      "url": "http://www.cityofdunn.org/downloads/orientation-agenda-2024-01-03-2024.pdf",
+      "web_checked": true
+    }
+  },
   "baseline": false,
   "meetings": [],
-  "project_coverage": "not_connected"
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }

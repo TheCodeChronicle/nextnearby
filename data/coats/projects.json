@@ -1,4 +1,24 @@
 {
+  "downtown square \u2013 anchored shade sails": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Permit BCOM2604-0008 at 29 E Main St finalized June 24, 2026. Applies only to shade sails.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Community project",
+    "link": "https://permits.harnett.org/etrakit/Search/permit.aspx?activityNo=BCOM2604-0008",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Downtown Square \u2013 anchored shade sails",
+    "status": "Completed",
+    "type": "Other",
+    "verified_on": "2026-12-16"
+  },
   "rhetson commercial development": {
     "baseline": true,
     "dates": {
@@ -16,25 +36,5 @@
     "name": "Rhetson commercial development",
     "status": "Status unknown",
     "type": "Non-Residential"
-  },
-  "downtown square – anchored shade sails": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "other",
-    "kind": "Community project",
-    "type": "Other",
-    "name": "Downtown Square – anchored shade sails",
-    "status": "Completed",
-    "description": "Permit BCOM2604-0008 at 29 E Main St finalized June 24, 2026. Applies only to shade sails.",
-    "link": "https://permits.harnett.org/etrakit/Search/permit.aspx?activityNo=BCOM2604-0008",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
   }
 }

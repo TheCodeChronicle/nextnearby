@@ -1,4 +1,8 @@
 {
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 21,
+  "agenda_success": "2026-12-17",
   "agendas": {
     "cc645": {
       "baseline": true,
@@ -480,14 +484,6 @@
   "baseline": false,
   "meetings": [
     {
-      "board": "Planning Board",
-      "canceled": false,
-      "date": "2026-12-16",
-      "time": "19:00",
-      "title": "Planning Board",
-      "url": "https://hollyspringsnc.portal.civicclerk.com/event/659/files"
-    },
-    {
       "board": "Board of Adjustment",
       "canceled": false,
       "date": "2027-01-04",
@@ -608,5 +604,8 @@
       "url": "https://hollyspringsnc.portal.civicclerk.com/event/848/files"
     }
   ],
-  "project_coverage": "available"
+  "project_checked": "2026-12-17",
+  "project_coverage": "available",
+  "project_success": "2026-12-17",
+  "review_conflicts": []
 }

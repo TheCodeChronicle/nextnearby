@@ -1,6 +1,11 @@
 {
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 0,
   "agendas": {},
   "baseline": false,
   "meetings": [],
-  "project_coverage": "not_connected"
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }

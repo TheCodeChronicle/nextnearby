@@ -7,16 +7,16 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "Town directory lists a coffee shop at 301-C N Main St. Opening date unconfirmed.",
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
-    "type": "Non-Residential",
-    "name": "Broadway Brews",
-    "status": "Listed",
-    "description": "Town directory lists a coffee shop at 301-C N Main St. Opening date unconfirmed.",
     "link": "https://broadwaync.com/business.html",
     "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "manual_review": true,
+    "name": "Broadway Brews",
+    "status": "Listed",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
   }
 }

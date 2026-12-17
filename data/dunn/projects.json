@@ -17,7 +17,7 @@
     "status": "Status unknown",
     "type": "Non-Residential"
   },
-  "harnett 95 industrial center – building 1": {
+  "harnett 95 industrial center \u2013 building 1": {
     "baseline": false,
     "dates": {
       "approved": null,
@@ -25,16 +25,16 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "County economic development reports construction of 175,500 sq ft at US 301 and Arrowhead Road. Delivery unconfirmed.",
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
-    "type": "Non-Residential",
-    "name": "Harnett 95 Industrial Center – Building 1",
-    "status": "Under construction",
-    "description": "County economic development reports construction of 175,500 sq ft at US 301 and Arrowhead Road. Delivery unconfirmed.",
     "link": "https://harnettedc.org/featured-properties.asp?bid=1976",
     "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "manual_review": true,
+    "name": "Harnett 95 Industrial Center \u2013 Building 1",
+    "status": "Under construction",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
   }
 }

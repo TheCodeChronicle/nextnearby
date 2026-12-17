@@ -17,6 +17,26 @@
     "status": "Status unknown",
     "type": "Non-Residential"
   },
+  "four oaks business park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "County markets a 307-acre industrial park on Four Oaks Parkway. No specific tenant inferred.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.growwithjoco.com/four-oaks-business-park/",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Four Oaks Business Park",
+    "status": "Master planned",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
+  },
   "potential pharmaceutical manufacturing site": {
     "baseline": true,
     "dates": {
@@ -34,25 +54,5 @@
     "name": "Potential pharmaceutical manufacturing site",
     "status": "Status unknown",
     "type": "Non-Residential"
-  },
-  "four oaks business park": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "business",
-    "kind": "Commercial development",
-    "type": "Non-Residential",
-    "name": "Four Oaks Business Park",
-    "status": "Master planned",
-    "description": "County markets a 307-acre industrial park on Four Oaks Parkway. No specific tenant inferred.",
-    "link": "https://www.growwithjoco.com/four-oaks-business-park/",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
   }
 }
