@@ -41,7 +41,7 @@
    add(parent,"br","");
   }if(/^[a-z0-9-]+$/.test(r.slug)){const a=add(parent,"a","View town records");a.href="../"+r.slug+"/";}}
  function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);link(d,r);actions(d,r);return d;}
- function fit(){if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
+ function fit(){if(map)map.invalidateSize({pan:false});if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();
    matching.slice(0,limit).forEach((r,i)=>{const row=add(list,"div","");const b=add(row,"button",r.name+" — "+r.town+" · "+r.stage);b.type="button";
@@ -68,7 +68,7 @@
  try{
    const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();rows=data.records;omitted=data.missing_or_invalid_coordinates;
    for(const r of rows)if(r.stage==="propsoed")r.stage="proposed";
-   if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);}
+   if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);const pane=map.getPane("tilePane");if(getComputedStyle(pane).position!=="absolute"){map.remove();map=null;layer=null;}else if(typeof ResizeObserver!=="undefined"){new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(el("development-map"));}}
    for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set(rows.map(r=>r[key]))].sort()){const o=add(select,"option",value);o.value=value;}
    if(!map){el("development-map").hidden=true;el("map-fit").hidden=true;}
    const params=new URLSearchParams(location.search);
