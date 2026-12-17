@@ -1,4 +1,105 @@
 {
+  "blackmon and ryals townhome applications": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The June 23 agenda lists SUP-01-2026 and SUP-02-2026 together here for townhome-style apartments. Separate project footprints and outcomes unverified.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Special use",
+    "link": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=752175",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Blackmon and Ryals townhome applications",
+    "status": "Proposed",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "crosspoint logistics center": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Developer markets a single-building concept. Construction and occupancy unconfirmed.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.crosspointlogisticscenter.com/the-building.html",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Crosspoint Logistics Center",
+    "status": "Proposed",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
+  },
+  "east brocklyn and south george townhomes": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The November 19 agenda lists a townhome permit request. No outcome confirmed.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Special use",
+    "link": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=778048",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "East Brocklyn and South George townhomes",
+    "number": "SUP-03-2026",
+    "status": "Proposed",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "elevated tank and 12-inch water main": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "On November 19 commissioners were asked to consider engineering services. A construction contract has not been verified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=778048",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Elevated tank and 12-inch water main",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "stag water line replacement": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The November 19 agenda lists consulting services for a water line replacement program. Award unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=778048",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "STAG water line replacement",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "unnamed retail development": {
     "baseline": true,
     "dates": {
@@ -34,25 +135,5 @@
     "name": "Vulcan Elements manufacturing expansion",
     "status": "Status unknown",
     "type": "Non-Residential"
-  },
-  "crosspoint logistics center": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "business",
-    "kind": "Commercial development",
-    "type": "Non-Residential",
-    "name": "Crosspoint Logistics Center",
-    "status": "Proposed",
-    "description": "Developer markets a single-building concept. Construction and occupancy unconfirmed.",
-    "link": "https://www.crosspointlogisticscenter.com/the-building.html",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
   }
 }

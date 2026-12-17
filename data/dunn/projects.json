@@ -1,4 +1,25 @@
 {
+  "chicken farm road rezoning": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "After a September postponement, council denied the request to change industrial land to residential at 1210 Chicken Farm Road on October 13.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.cityofdunn.org/downloads/10-13-2026-work-session-signed.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Chicken Farm Road rezoning",
+    "number": "RZ-26-03",
+    "status": "Denied",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "east end at harnett crossing": {
     "baseline": true,
     "dates": {
@@ -16,6 +37,26 @@
     "name": "East End at Harnett Crossing",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "east side pump station": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Wet weather storage, a pump station and sewer work near Godwin Street. The city lists funding and an estimated schedule. Actual completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.cityofdunn.org/utilities/capital-projects.asp",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "East Side pump station",
+    "status": "Capital plan",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   },
   "harnett 95 industrial center \u2013 building 1": {
     "baseline": false,
@@ -36,5 +77,128 @@
     "status": "Under construction",
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
+  },
+  "machine and welding outfall": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Conversion from a force main to gravity sewer. The city lists funding and an estimated schedule. Actual completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.cityofdunn.org/utilities/capital-projects.asp",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Machine and Welding outfall",
+    "status": "Capital plan",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "north clinton and east cole townhomes": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council denied the three-parcel townhome request on March 24. This decision applies only to this application.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Special use",
+    "link": "https://www.cityofdunn.org/downloads/03-24-2026-regular.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "North Clinton and East Cole townhomes",
+    "number": "SUP-26-01",
+    "status": "Denied",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "south clinton avenue event center": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council denied the requested use at 804 South Clinton Avenue on September 22.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Special use",
+    "link": "https://www.cityofdunn.org/downloads/09-22-2026-regular.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "South Clinton Avenue event center",
+    "number": "SUP-26-02",
+    "status": "Denied",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
+  },
+  "srf sewer collection improvements": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Sewer rehabilitation including approximately 113 manholes. The city lists funding and an estimated schedule. Actual completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.cityofdunn.org/utilities/capital-projects.asp",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "SRF sewer collection improvements",
+    "status": "Capital plan",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "stoney run rv campground rezoning": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-09-22",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council approved conditional industrial zoning at 11285 NC Highway 55 East for a campground. No opening inferred.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Conditional rezoning",
+    "link": "https://www.cityofdunn.org/downloads/09-22-2026-regular.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Stoney Run RV campground rezoning",
+    "number": "CZ-26-03",
+    "status": "Approved",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
+  },
+  "us 301 south elevated water tank": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 500,000-gallon elevated storage tank. The city lists funding and an estimated schedule. Actual completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.cityofdunn.org/utilities/capital-projects.asp",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "US 301 South elevated water tank",
+    "status": "Capital plan",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   }
 }

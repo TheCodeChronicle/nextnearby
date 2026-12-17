@@ -1,4 +1,45 @@
 {
+  "coats park parking lot improvements": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The February 12 board agenda requested approval of a paving quote. Award and work unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Public recreation",
+    "link": "https://www.coatsnc.org/Agenda021226.pdf?t=202602091641150",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Coats Park parking lot improvements",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "delma grimes road rezoning": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The April 9 agenda sought a hearing for a 13.2-acre parcel. No vote or construction date confirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.coatsnc.org/Documents/Government/Agendas%20and%20Minutes/2026/Agenda040926.pdf?t=202604131125410",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Delma Grimes Road rezoning",
+    "number": "RZ 26-02",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "downtown square \u2013 anchored shade sails": {
     "baseline": false,
     "coordinate_address": "29 E MAIN ST  COATS",
@@ -24,6 +65,47 @@
     "status": "Completed",
     "type": "Other",
     "verified_on": "2026-12-16"
+  },
+  "lumos fiber installation": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The July 9 minutes describe the fiber cable project and a variable schedule. No service activation date confirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.coatsnc.org/2026.07.09_BOC_Minutes.pdf?t=202608141106420",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Lumos fiber installation",
+    "status": "Planned",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "nc 55 commercial rezoning": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The February 12 hearing agenda lists an 8.33-acre request north of Carson Gregory Road to change SFR-1 to GC. Decision unverified.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Rezoning",
+    "link": "https://www.coatsnc.org/Agenda021226.pdf?t=202602091641150",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "NC 55 commercial rezoning",
+    "number": "RZ 26-01",
+    "status": "Proposed",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
   },
   "rhetson commercial development": {
     "baseline": true,

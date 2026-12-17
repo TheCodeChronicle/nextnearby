@@ -16,5 +16,85 @@
     "name": "AbbVie \u2013 Project Glass",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "board of elections at shoppes of hope valley": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "County confirms the office opened September 3, 2024 at 3825 South Roxboro Street, Suite 101.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Public facilities",
+    "link": "https://dconc.gov/DurhamCo-News/County-Board-of-Elections-Reminds-the-Community-of-Recent-Relocation.htm",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Board of Elections at Shoppes of Hope Valley",
+    "status": "Open",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "durham county youth home replacement": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "County reports the replacement facility was completed in December 2023.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Public facilities",
+    "link": "https://dconc.gov/Engineering-and-Environmental-Services/Project-Management/Recently-Completed-Projects",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Durham County Youth Home replacement",
+    "status": "Completed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "junction road animal shelter": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "County commissioners approved a design contract for the replacement shelter at 1117 Junction Road. Groundbreaking unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Public facilities",
+    "link": "https://dconc.gov/Engineering-and-Environmental-Services/Project-Management/Current-Projects/Animal-Shelter",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Junction Road animal shelter",
+    "status": "Design approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "stanford l. warren library upgrades": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "County reports completion in December 2024 following waterproofing and interior improvements.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Library renovation",
+    "link": "https://dconc.gov/Engineering-and-Environmental-Services/Project-Management/Recently-Completed-Projects",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Stanford L. Warren Library upgrades",
+    "status": "Completed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   }
 }

@@ -1,4 +1,44 @@
 {
+  "313 south garner avenue multifamily permit": {
+    "baseline": false,
+    "dates": {
+      "approved": "2025-08-11",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "August 2025 minutes record approval of the special use and inclusion of building 7. Occupancy unverified.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Special use",
+    "link": "https://townofkenly.com/wp-content/uploads/2026/02/August-11-2025-Minutes.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "313 South Garner Avenue multifamily permit",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "rose lane canal extension": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The March 2025 minutes describe an extension toward Wilson with easements secured. Completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Stormwater",
+    "link": "https://townofkenly.com/wp-content/uploads/2026/02/March-10-2025-minutes.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Rose Lane canal extension",
+    "status": "Planned",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "shield republic distribution center": {
     "baseline": false,
     "dates": {
@@ -18,5 +58,65 @@
     "status": "Proposed",
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
+  },
+  "sixth street and garner drainage repairs": {
+    "baseline": false,
+    "dates": {
+      "approved": "2025-04-14",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council accepted a bid for pavement and drainage work at the intersection. Completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Road improvements",
+    "link": "https://townofkenly.com/wp-content/uploads/2026/02/April-14-2025-Minutes.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Sixth Street and Garner drainage repairs",
+    "status": "Approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "wastewater treatment plant upgrades": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council voted for a tentative award on April 14, 2025 for equipment and process controls under SRP-W-ARP-0099. State concurrence and completion unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://townofkenly.com/wp-content/uploads/2026/02/April-14-2025-Minutes.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Wastewater treatment plant upgrades",
+    "status": "Conditional award",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "water line replacements \u2013 contract 3": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The July 2025 agenda lists an ordinance and bid recommendation for SRP-D-ARP-0100. Subsequent contract status unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://townofkenly.com/wp-content/uploads/2026/02/July-14-2025-Condensed-Agenda.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Water line replacements \u2013 contract 3",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   }
 }

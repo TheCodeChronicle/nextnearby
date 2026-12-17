@@ -130,9 +130,9 @@
       "first_seen": "2026-12-17",
       "id": "pl20621029_toc_boc_specialmeeting_agendapd",
       "items": [],
-      "meeting_date": "2062-10-29",
+      "meeting_date": "2026-10-29",
       "ti": true,
-      "title": "Board of Commissioners Special Meeting 2062-10-29",
+      "title": "Board of Commissioners Special Meeting 2026-10-29",
       "url": "https://www.coatsnc.org/Documents/Government/Agendas%20and%20Minutes/2026/2062.10.29_TOC_BOC_Special%20Meeting_Agenda.pdf?t=202610291628030",
       "web_checked": true
     },
@@ -854,16 +854,7 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Board of Commissioners Special Meeting",
-      "canceled": false,
-      "date": "2062-10-29",
-      "time": null,
-      "title": "Board of Commissioners Special Meeting",
-      "url": "https://www.coatsnc.org/Documents/Government/Agendas%20and%20Minutes/2026/2062.10.29_TOC_BOC_Special%20Meeting_Agenda.pdf?t=202610291628030"
-    }
-  ],
+  "meetings": [],
   "project_checked": "2026-12-17",
   "project_coverage": "not_connected",
   "review_conflicts": []

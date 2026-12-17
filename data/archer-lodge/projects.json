@@ -38,5 +38,65 @@
     "status": "Open",
     "type": "Other",
     "verified_on": "2026-12-16"
+  },
+  "community center pedestrian crossing": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town reports a pedestrian safety grant for crosswalk markings and accessible ramps on Archer Lodge Road. Completion unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Pedestrian infrastructure",
+    "link": "https://www.archerlodgenc.gov/streets",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Community center pedestrian crossing",
+    "status": "Grant awarded",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "covered bridge road widening": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "NCDOT W-5704E covers about 1.5 miles from west of Helena Lane to east of Buffalo Road, including a realignment and turn lanes. Exact start unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Road improvements",
+    "link": "https://www.archerlodgenc.gov/streets",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Covered Bridge Road widening",
+    "status": "Planned",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "town hall parking expansion": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Procurement listing for project 2024028.01. The municipal bid index did not show a current posting when checked. Award and construction unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Public facilities",
+    "link": "https://civiciq.com/public-rfp/town-of-archer-lodge-town-hall-parking-expansion-project-2024028-01-2026",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Town Hall parking expansion",
+    "status": "Bid listing",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   }
 }

@@ -18,5 +18,87 @@
     "status": "Listed",
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
+  },
+  "crossroads ministries expansion": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Technical review TRC-05-23-25 lists a proposed 50,865 square foot expansion at 107 Milton Avenue. Later approval and construction unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Site plan",
+    "link": "https://sanfordnc.net/DocumentCenter/View/5363/May-2025-TRC-Agenda#page=2",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Crossroads Ministries expansion",
+    "number": "TRC-05-23-25",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "edgewater sewer rehabilitation": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The board listed rehabilitation or replacement on its September 28 agenda. Scope and authorization remain unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.broadwaync.com/Agenda/09-28-26.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Edgewater sewer rehabilitation",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "seminole road retail boutique": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Change of use permit OCC-032563-2026 issued April 9 for a 700 square foot boutique at 675 Seminole Road. Tenant and opening date unverified.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Change of use",
+    "link": "https://www.sanfordnc.net/ArchiveCenter/ViewFile/Item/741#page=20",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Seminole Road retail boutique",
+    "number": "OCC-032563-2026",
+    "status": "Permit reported",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
+  },
+  "watson lake dam rehabilitation": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The August 24 agenda includes a budget ordinance for a dam grant. Construction and an award date are unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.broadwaync.com/Agenda/08-24-26.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Watson Lake dam rehabilitation",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   }
 }

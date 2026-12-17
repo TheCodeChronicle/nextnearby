@@ -1,4 +1,24 @@
 {
+  "13th street drainage improvements": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town issued a separate drainage solicitation for 13th Street. Award and completion unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.lillingtonnc.org/Default.asp?bid=2845&btid=26",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "13th Street drainage improvements",
+    "status": "Bids solicited",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "downtown municipal service district": {
     "baseline": false,
     "dates": {
@@ -18,6 +38,26 @@
     "status": "Proposed",
     "type": "Other",
     "verified_on": "2026-12-16"
+  },
+  "harnett street stormwater improvements": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town sought bids for drainage, water, sewer and streetscape work. Award and completion unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Infrastructure",
+    "link": "https://www.lillingtonnc.org/Default.asp?bid=3066&btid=26",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Harnett Street stormwater improvements",
+    "status": "Bids solicited",
+    "type": "Other",
+    "verified_on": "2026-12-17"
   },
   "publix \u2013 lillington village": {
     "baseline": true,

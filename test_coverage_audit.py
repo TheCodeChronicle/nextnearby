@@ -106,3 +106,19 @@ class CoverageTests(unittest.TestCase):
         self.assertFalse(parcel_points(features,get))
         del rows[1:]
         self.assertFalse(parcel_points(features,get))
+
+    def test_dunn_documents(self):
+        from pdflist import dunn_documents
+        links = ['http://www.cityofdunn.org/downloads/agenda-06-9-26-ws.pdf',
+                 '/downloads/agenda-9-22-26-regular.doc',
+                 '/downloads/agenda-2-30-2026.doc',
+                 'https://example.org/downloads/agenda-7-31-26.doc']
+        rows=dunn_documents(''.join('<a href="'+u+'">' for u in links),'Council')
+        self.assertEqual([r["meeting_date"] for r in rows],['2026-06-09','2026-09-22'])
+        self.assertEqual([r['metadata_only'] for r in rows],[False,True])
+
+    def test_coats_document_year(self):
+        link='<a href="/2062.10.29_TOC_BOC_Special%20Meeting_Agenda.pdf?t=1">'
+        row,=listings(link,"https://www.coatsnc.org")
+        self.assertEqual(row["meeting_date"],"2026-10-29")
+        self.assertIn("2062",row["url"])

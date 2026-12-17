@@ -37,6 +37,22 @@ def name_date(name):
         return None
 
 
+def dunn_documents(page, board):
+    """Dunn's legacy Word agendas supply meeting metadata only."""
+    pattern = r"""href\s*=\s*["'](?:https?://(?:www\.)?cityofdunn\.org)?(/downloads/(agenda-(\d{1,2})-(\d{1,2})-(20\d{2}|\d{2})(?:-[a-z0-9._-]*)?\.(?:docx?|pdf)))["']"""
+    result = []
+    for path, name, month, day, year in re.findall(pattern, page, re.I):
+        try:
+            meeting = date(int(year) + (2000 if len(year)==2 else 0),int(month),int(day)).isoformat()
+        except ValueError:
+            continue
+        label = board + (" Work Session" if "-ws." in name.lower() else "")
+        result.append(dict(id="dunn-"+name.lower(), board=label, meeting_date=meeting,
+                           title=label+" "+meeting, url="https://www.cityofdunn.org"+path,
+                           metadata_only=not name.lower().endswith(".pdf")))
+    return result
+
+
 def listings(page, base, board="Board of Commissioners"):
     out, seen = [], set()
     for href in HREF_RE.findall(page):
@@ -46,6 +62,9 @@ def listings(page, base, board="Board of Commissioners"):
             continue
         d = name_date(name.replace("-", ".") if "agenda" in folder else name)
         url = urllib.parse.urljoin(base + "/", html.unescape(href).replace(" ", "%20"))
+        # The signed minutes and the PDF heading agree despite the municipal filename.
+        if urllib.parse.urlsplit(url).hostname == "www.coatsnc.org" and name == "2062.10.29_TOC_BOC_Special Meeting_Agenda.pdf":
+            d = "2026-10-29"
         if urllib.parse.urlsplit(url).scheme not in ("https", "http"):
             continue
         if not d or url in seen:

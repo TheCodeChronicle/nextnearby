@@ -632,12 +632,16 @@ def run_town(slug, today):
                 else:
                     page = fetch(source["page"]).decode("utf-8", "replace")
                     found = pdflist.listings(page, town["base"], source.get("board", "Board"))
+                    if slug == "dunn":
+                        found.extend(pdflist.dunn_documents(page, source["board"]))
                 listings.extend(found)
                 print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
             except Exception as e:
                 state["agenda_errors"] += 1
                 print(f"! pdflist failed: {e}", file=sys.stderr)
         listings = list({a["url"]:a for a in listings}.values())
+        if slug == "dunn":
+            listings.sort(key=lambda row: row["meeting_date"], reverse=True)
     elif ag["type"] == "civicweb":
         try:
             page = fetch(ag["portal"] + "/Portal/MeetingTypeList.aspx").decode("utf-8", "replace")
