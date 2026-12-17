@@ -12,10 +12,8 @@
       "manual_url": "https://members.fuquay-varina.com/events"
     },
     "Triangle Food Blog": {
-      "status": "source_error",
-      "count": 0,
-      "manual_url": "https://trianglefoodblog.com/",
-      "note": "Weekly article index accessible for manual review; RSS extraction failed."
+      "status": "empty_source",
+      "count": 0
     },
     "JoCo Report": {
       "status": "not_connected",

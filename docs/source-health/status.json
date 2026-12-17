@@ -406,9 +406,9 @@
     {
       "area": "Triangle Food Blog",
       "source": "Announcement RSS",
-      "status": "source_error",
+      "status": "empty_source",
       "url": "../announcement-leads/",
-      "manual_url": "https://trianglefoodblog.com/"
+      "manual_url": null
     },
     {
       "area": "JoCo Report",
