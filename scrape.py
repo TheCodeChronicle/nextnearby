@@ -724,9 +724,9 @@ def run_town(slug, today):
         pj = town["projects"]["type"]
         if pj == "none":  # this town has no machine-readable development map
             raise StopIteration
-        current = {"morrisville_api": lambda: public_api.fetch_projects(),
-                   "lee_api": lambda: public_api.fetch_lee(slug),
-                   "pittsboro_api": lambda: public_api.fetch_pittsboro(today),
+        current = {"morrisville_api": lambda: public_api.fetch_projects(checked=today),
+                   "lee_api": lambda: public_api.fetch_lee(slug, checked=today),
+                   "pittsboro_api": lambda: public_api.fetch_pittsboro(today, all_cases=True),
                    "fuquay_arcgis": lambda: devmap.fetch_projects(),
                    "apex_arcgis": lambda: apexmap.fetch_projects(),
                    "garner_arcgis": lambda: garnermap.fetch_projects(),

@@ -9,7 +9,22 @@ COMMERCIAL = re.compile(r"\b(?:commercial|retail|restaurant|office|warehouse|ind
 EXCLUDED = re.compile(r"\b(?:gun shop|firearms|liquor store|vape shop|dispensary|casino|sports betting|tobacco shop)\b", re.I)
 STATUS = {"approved":"approved", "in review":"proposed", "vetting accepted for review":"proposed", "under construction":"under construction", "recently completed":"completed"}
 
-def fetch_projects(fetch_fn=fetch_json):
+HOUSING = re.compile(r"\b(?:apartments?|multi[- ]?family|single[- ]?family|townhomes?|townhouses?|residential (?:major )?subdivision|duplexes|dwelling units?|condominiums?)\b", re.I)
+BUSINESS_USE = re.compile(r"\b(?:dance studio|hotel|fitness center|coffee|credit union|event center|hospital|manufacturing|automotive repair|concrete plant)\b",re.I)
+
+
+def use_group(name, desc, typ=""):
+    label = name+" "+desc+" "+typ
+    if typ.lower()=="rezoning" or "rezoning" in name.lower():
+        return "other"
+    if HOUSING.search(label) and not re.search(r"\bmixed[ -]use\b",label,re.I):
+        return "homes"
+    if COMMERCIAL.search(label) or BUSINESS_USE.search(label):
+        return "business"
+    return "other"
+
+
+def fetch_projects(fetch_fn=fetch_json, *, checked=None):
     meta = fetch_fn(MORRISVILLE + "?f=json")
     available = {f["name"] for f in meta.get("fields", [])}
     if not set(FIELDS.split(",")).issubset(available):
@@ -32,11 +47,16 @@ def fetch_projects(fetch_fn=fetch_json):
             name = str(a.get("PROJ_NAME") or "").strip()
             desc = str(a.get("PROJ_DES") or "").strip()
             status = STATUS.get(str(a.get("STATUS") or "").strip().lower())
-            if not name or not status or not COMMERCIAL.search(name+" "+desc) or EXCLUDED.search(name+" "+desc):
+            expanded = bool(checked and str(a.get("PROJ_NUM") or "").strip())
+            if not name or not status or not (expanded or COMMERCIAL.search(name+" "+desc)) or EXCLUDED.search(name+" "+desc):
                 continue
+            if expanded and "review" in str(a["STATUS"]).lower():
+                status = "under review"
+            group = use_group(name,desc) if expanded else "business"
             rows.append({"name":name, "status":status, "description":desc,
-                         "group":"business", "type":"Non-Residential",
-                         "kind":"Commercial development", "source_adapter":"morrisville_api",
+                         **({"source_checked":checked.isoformat()} if checked else {}),
+                         "group":group, "type":{"business":"Non-Residential","homes":"Residential","other":"Development"}[group],
+                         "kind":{"business":"Commercial development","homes":"Housing","other":"Municipal project"}[group], "source_adapter":"morrisville_api",
                          "source_id":str(a.get("PROJ_NUM") or oid),
                          "link":MORRISVILLE, "link_label":"Official development map",
                          "dates":dict.fromkeys(("proposed","approved","construction_start","completed"))})
@@ -50,7 +70,25 @@ def merge_preserving(prev, current, today):
     # Preserve curated evidence and old records when a feed omits them.
     eligible = [p for p in current if not (key_of(p) in prev and
                 prev[key_of(p)].get("source_adapter") != p.get("source_adapter", "morrisville_api"))]
-    updated, events = merge(prev, eligible, today)
+    distinct = {}
+    def identity(row):
+        return row.get("source_adapter"), str(row.get("source_id") or "").strip().casefold()
+    prior = {identity(p):k for k,p in prev.items() if p.get("source_id")}
+    for record in eligible:
+        key = key_of(record)
+        adapter, number = identity(record)
+        if adapter == "lee_api" and number:
+            key = prior.get((adapter,number), key)
+            existing = distinct.get(key) or prev.get(key)
+            if existing and identity(existing) != (adapter,number):
+                key = f"{adapter}:{number}"
+            if key != key_of(record):
+                record = dict(record, key=key)
+            prior[(adapter,number)] = key
+        if key in distinct and distinct[key] != record:
+            raise ValueError("Conflicting source records for " + key)
+        distinct[key] = record
+    updated, events = merge(prev, list(distinct.values()), today)
     return {**prev, **updated}, events
 
 
@@ -67,7 +105,7 @@ LEE_STATUS = {
     "completed":"completed", "complete":"completed", "construction":"under construction",
 }
 
-def fetch_lee(slug, fetch_fn=fetch_json):
+def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
     meta = fetch_fn(LEE + "?f=json")
     if not set(LEE_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
         raise RuntimeError("Lee development schema unavailable")
@@ -93,11 +131,17 @@ def fetch_lee(slug, fetch_fn=fetch_json):
             desc = str(a.get("Descriptio") or "").strip()
             typ = str(a.get("Type") or "").strip()
             status = LEE_STATUS.get(str(a.get("Status") or "").strip().lower(), "Status unknown")
-            if not name or not COMMERCIAL.search(name+" "+desc+" "+typ) or EXCLUDED.search(name+" "+desc+" "+typ):
+            expanded = bool(checked and str(a.get("Project_Nu") or "").strip() and typ.lower() in
+                            {"major subdivision","multi-family development","rezoning","mixed use"})
+            if not name or not (expanded or COMMERCIAL.search(name+" "+desc+" "+typ)) or EXCLUDED.search(name+" "+desc+" "+typ):
                 continue
+            group = use_group(name,desc,typ) if expanded else "business"
+            if expanded and str(a.get("Status") or "").strip().lower() in {"under review","in review"}:
+                status = "under review"
             rows.append({"name":name,"status":status,"description":desc,
-                         "group":"business","type":"Non-Residential",
-                         "kind":"Commercial development","source_adapter":"lee_api",
+                         **({"source_checked":checked.isoformat()} if checked else {}),
+                         "group":group,"type":typ if expanded else "Non-Residential",
+                         "kind":typ if expanded else "Commercial development","source_adapter":"lee_api",
                          "source_id":str(a.get("Project_Nu") or oid),
                          "link":LEE,"link_label":"Official development map",
                          "dates":dict.fromkeys(("proposed","approved","construction_start","completed"))})
@@ -330,7 +374,7 @@ def read_public_layer(layer, fields, fetch_fn=fetch_json):
             raise RuntimeError("Incomplete development layer pagination")
     raise RuntimeError("Development layer safety limit")
 
-def fetch_pittsboro(today, fetch_fn=fetch_json):
+def fetch_pittsboro(today, fetch_fn=fetch_json, *, all_cases=False):
     from datetime import timedelta
     from devmap import _day
     rows = {}
@@ -342,12 +386,14 @@ def fetch_pittsboro(today, fetch_fn=fetch_json):
         when = _day(a.get("Date"))
         status = {"approved":"approved","proposed":"proposed","pending":"proposed","under review":"proposed","in review":"proposed"}.get(raw)
         commercial = str(a.get("Commercial") or "").strip().lower()
-        if not name or not num or not status or not (commercial in {"yes","true","1"} or COMMERCIAL.search(name+" "+desc)) or EXCLUDED.search(name+" "+desc):
+        if not name or not num or not status or not (all_cases or commercial in {"yes","true","1"} or COMMERCIAL.search(name+" "+desc)) or EXCLUDED.search(name+" "+desc):
             continue
         if not when or when < (today-timedelta(days=730)).isoformat():
             continue
+        if raw in ("under review","in review"):
+            status = "under review"
         key = "rezoning:pittsboro:"+num.lower()
-        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Rezoning","kind":"Commercial rezoning","source_adapter":"pittsboro_api","source_id":num,"description":"Commercial rezoning in Pittsboro planning jurisdiction; construction and opening not verified.","link":PITTSBORO,"link_label":"Official rezoning map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
+        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Rezoning","kind":"Rezoning","source_checked":today.isoformat(),"source_adapter":"pittsboro_api","source_id":num,"description":"Rezoning in Pittsboro planning jurisdiction; construction and opening not verified.","link":PITTSBORO,"link_label":"Official rezoning map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
     return list(rows.values())
 
 def fetch_orange_projects(fetch_fn=fetch_json):

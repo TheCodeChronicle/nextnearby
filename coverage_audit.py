@@ -101,7 +101,7 @@ def audit(root=ROOT):
             tasks.append("Reconcile manual conflicts")
         checked = [p["verified_on"] for p in records if p.get("verified_on")]
         if len(checked)<len(records):
-            tasks.append(f"Review {len(records)-len(checked)} undated statuses/openings")
+            tasks.append(f"Review {len(records)-len(checked)} statuses/openings without manual dates")
         sources = [town[k]["type"] for k in ("agendas","projects") if town and town[k]["type"] != "none"]
         for key in ("permit","supplement"):
             if key+"_coverage" in state:

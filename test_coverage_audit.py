@@ -42,3 +42,25 @@ class CoverageTests(unittest.TestCase):
     def test_spaces(self):
         row = listings('<a href="Agendas and Minutes/Agenda010826.pdf">','https://www.coatsnc.org')[0]
         self.assertIn('Agendas%20and%20Minutes',row['url'])
+
+    def test_separate_amendment_and_duplicate(self):
+        import public_api
+        from datetime import date
+        old = dict(name="Campbell Creek", source_id="SMS-169", source_adapter="lee_api",status="approved")
+        amendment = dict(old, source_id="SPB-2025-0102",status="proposed")
+        rows,_=public_api.merge_preserving({},[old,amendment,old],date.today())
+        self.assertEqual(len(rows),2)
+        refreshed,_=public_api.merge_preserving(rows,[amendment,old],date.today())
+        self.assertEqual(rows,refreshed)
+
+    def test_expanded_lee(self):
+        import public_api
+        from datetime import date
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.LEE_FIELDS.split(",")]}
+            return {"features":[{"attributes":dict(OBJECTID=1,Name="Example",Project_Nu="MF-21",
+                Type="Multi-family Development",Status="Under Review",Jurisdicti="City of Sanford")} ]}
+        row,=public_api.fetch_lee("sanford",fetch,checked=date.today())
+        self.assertEqual((row["group"],row["status"]),("homes","under review"))
+        self.assertFalse(public_api.fetch_lee("broadway",fetch,checked=date.today()))
