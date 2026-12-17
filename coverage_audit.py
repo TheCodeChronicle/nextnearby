@@ -76,7 +76,7 @@ def audit(root=ROOT):
         archived = read(data / "project-archive.json")
         if archived:
             tasks.append(f"Reconcile {len(archived)} archived keys")
-        if regional[name]:
+        if regional[name] and not town:
             tasks.append(f"Recheck {regional[name]} separate regional findings")
         if not town:
             tasks.append("Check county leads and onboard sources" if slug.endswith("-county") else "Onboard municipality")
@@ -115,7 +115,7 @@ def audit(root=ROOT):
                     failures.append(path.stem)
                 if lead.get("last_success"):
                     success = max("" if success=="—" else success, lead["last_success"])
-        if name == "Mebane":
+        if name == "Mebane" and not town:
             tasks.append("Replace historical parcel layer for current activity")
         if name == "Fayetteville":
             tasks.append("Check city report access (HTTP 403 on initial probe)")

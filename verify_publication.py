@@ -1,0 +1,58 @@
+"""Compare all generated Home targets and public indexes against a checked-out release."""
+import argparse
+import hashlib
+import json
+import re
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+from urllib.parse import urljoin
+from urllib.request import urlopen
+
+ROOT = Path(__file__).resolve().parent
+DOCS = ROOT / "docs"
+BASE = "https://thecodechronicle.github.io/wake-watch/"
+
+
+def verify(live=False):
+    def read(path):
+        if not live:
+            return (DOCS / path).read_text()
+        with urlopen(BASE+path, timeout=45) as response:
+            return response.read().decode("utf8")
+
+    def home(page):
+        route = page.relative_to(DOCS).as_posix().removesuffix("index.html")
+        markup = read(route if live else route+"index.html")
+        links = re.findall(r'<a href="([^"]+)"[^>]*>(?:<span[^>]*>[^<]*</span>)?Home</a>',markup)
+        if not links or any(urljoin(BASE+route,link)!=BASE for link in links):
+            raise ValueError("Invalid Home target in "+route)
+        return route
+
+    with ThreadPoolExecutor(max_workers=5) as pool:
+        pages = list(pool.map(home, sorted(DOCS.rglob("index.html"))))
+        paths = ["search/projects.json","map/projects.json","updates/events.json","business-verification/registry.json"]
+        search, geo, feed, registry = [json.loads(s) for s in pool.map(read,paths)]
+    keys = set()
+    for town in (ROOT/"towns").glob("*.json"):
+        slug = town.stem
+        for key in json.loads((ROOT/"data"/slug/"projects.json").read_text()):
+            keys.add(hashlib.sha256((slug+"\\0"+key).encode()).hexdigest()[:32])
+    if len(search)!=len(keys) or {r["id"] for r in search}!=keys:
+        raise ValueError("Published search differs from town caches")
+    mapped = geo["records"]
+    ids = {r["id"] for r in mapped}
+    if not ids<=keys or len(ids)!=len(mapped) or len(ids)+geo["missing_or_invalid_coordinates"]!=len(keys):
+        raise ValueError("Map and search do not reconcile")
+    if any(r["id"] not in keys for r in feed):
+        raise ValueError("Orphaned update")
+    businesses = registry["businesses"]
+    if len({r["id"] for r in businesses}) != len(businesses):
+        raise ValueError("Repeated business ID")
+    print(dict(live=live, pages=len(pages), search=len(keys), mapped=len(ids),
+               unmapped=len(keys)-len(ids), events=len(feed), businesses=len(businesses)))
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--live",action="store_true")
+    verify(parser.parse_args().live)

@@ -1,0 +1,45 @@
+{
+  "slug": "fayetteville",
+  "name": "Fayetteville",
+  "county": "Cumberland",
+  "base": "https://www.fayettevillenc.gov",
+  "agendas": {
+    "type": "legistar",
+    "client": "cityoffayetteville",
+    "keywords": [
+      "city council",
+      "planning",
+      "zoning"
+    ]
+  },
+  "meetings": {
+    "type": "legistar"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "display": {
+    "agenda_center": "https://cityoffayetteville.legistar.com/Calendar.aspx",
+    "map_page": "https://www.fayettevillenc.gov/City-Departments/Development-Services/Permitting-Inspections",
+    "map_label": "City building reports",
+    "contact": "Fayetteville planning staff",
+    "meeting_place": "See published agenda",
+    "governing": "City Council",
+    "agenda_due": null,
+    "canon": [
+      [
+        "council",
+        "City Council"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "zoning",
+        "Zoning Commission"
+      ]
+    ],
+    "agenda_note": "Coverage is partial. Check the official calendar for changes."
+  }
+}

@@ -19,6 +19,9 @@ def reviews(root, region):
     for row in json.loads(path.read_text()):
         if row["region"] != region:
             continue
+        # A full municipal page supersedes the regional preview.
+        if row["area"] in ("Fayetteville","Mebane") and (root/"towns"/(row["area"].lower()+".json")).exists():
+            continue
         key = (row["area"].casefold(), row["name"].casefold())
         url = urlsplit(row["source"])
         if key in seen or url.scheme != "https" or not url.hostname or url.username is not None:

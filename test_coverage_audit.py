@@ -64,3 +64,14 @@ class CoverageTests(unittest.TestCase):
         row,=public_api.fetch_lee("sanford",fetch,checked=date.today())
         self.assertEqual((row["group"],row["status"]),("homes","under review"))
         self.assertFalse(public_api.fetch_lee("broadway",fetch,checked=date.today()))
+
+    def test_mebane_mixed(self):
+        import mebane
+        from datetime import date
+        rows=[dict(attributes=dict(OBJECTID=i,Name="Two uses",Category=kind,CaseNumber="R-15",Statue=stage))
+              for i,kind,stage in [(1,"New Commercial","Under Construction"),(2,"New Residential","Preliminary Plan Approved")]]
+        row,=mebane.projects(date.today(),lambda *_:{"features":rows})
+        self.assertEqual(row["status"],"Multiple stages")
+        self.assertEqual(row["group"],"other")
+        with self.assertRaises(ValueError):
+            mebane.projects(date.today(),lambda *_:{"features":rows,"exceededTransferLimit":True})

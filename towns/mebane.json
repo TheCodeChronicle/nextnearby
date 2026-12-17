@@ -1,0 +1,39 @@
+{
+  "slug": "mebane",
+  "name": "Mebane",
+  "county": "Alamance",
+  "base": "https://cityofmebanenc.gov",
+  "agendas": {
+    "type": "mebane_council"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "mebane_api"
+  },
+  "display": {
+    "agenda_center": "https://cityofmebanenc.gov/council-meetings/",
+    "map_page": "https://services8.arcgis.com/pqfZyBvxpstAt1gO/ArcGIS/rest/services/Developments_(Public_View)/FeatureServer/1",
+    "map_label": "City GIS",
+    "contact": "Mebane planning staff",
+    "meeting_place": "See published agenda",
+    "governing": "City Council",
+    "agenda_due": null,
+    "canon": [
+      [
+        "council",
+        "City Council"
+      ],
+      [
+        "planning",
+        "Planning Board"
+      ],
+      [
+        "zoning",
+        "Zoning Commission"
+      ]
+    ],
+    "agenda_note": "Coverage is partial. Check the official calendar for changes."
+  }
+}

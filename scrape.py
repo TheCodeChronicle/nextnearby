@@ -544,7 +544,14 @@ def run_town(slug, today):
     ag, events, listings = town["agendas"], None, []
     state["agenda_checked"] = today.isoformat()
     state["agenda_errors"] = 0
-    if ag["type"] == "civicplus":
+    if ag["type"] == "mebane_council":
+        import mebane
+        try:
+            listings = mebane.agendas(fetch,state["agendas"])
+        except Exception as exc:
+            state["agenda_errors"] += 1
+            print(f"Mebane agenda source failed: {exc}",file=sys.stderr)
+    elif ag["type"] == "civicplus":
         listings = civicplus_listings(town)
     elif ag["type"] == "civicclerk":
         try:
@@ -724,7 +731,9 @@ def run_town(slug, today):
         pj = town["projects"]["type"]
         if pj == "none":  # this town has no machine-readable development map
             raise StopIteration
-        current = {"morrisville_api": lambda: public_api.fetch_projects(checked=today),
+        import mebane
+        current = {"mebane_api": lambda: mebane.projects(today),
+                   "morrisville_api": lambda: public_api.fetch_projects(checked=today),
                    "lee_api": lambda: public_api.fetch_lee(slug, checked=today),
                    "pittsboro_api": lambda: public_api.fetch_pittsboro(today, all_cases=True),
                    "fuquay_arcgis": lambda: devmap.fetch_projects(),
