@@ -12,7 +12,7 @@ from public_api import EXCLUDED
 
 ROOT=Path(__file__).resolve().parent
 SOURCES={
-    "Triangle Food Blog":"https://trianglefoodblog.com/feed/",
+    "Triangle Food Blog":"https://trianglefoodblog.com/?feed=rss2",
     "JoCo Report":"https://jocoreport.com/feed/",
     "QSR Magazine":"https://www.qsrmagazine.com/feed/",
 
