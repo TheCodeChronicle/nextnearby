@@ -1,5 +1,45 @@
 {
-  "oakdale village – remaining outparcel": {
+  "altera at meadowlands": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2025 rezoning and agreement allow up to 333 units, including 10% affordable. Construction unconfirmed.",
+    "first_seen": "2026-12-16",
+    "group": "homes",
+    "kind": "Housing",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/202/152",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Altera at Meadowlands",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-16"
+  },
+  "collins ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town confirms master plan approval and a Phase 1 special use permit. Later phases require separate checks.",
+    "first_seen": "2026-12-16",
+    "group": "homes",
+    "kind": "Housing",
+    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/102/152",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Collins Ridge",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-16"
+  },
+  "oakdale village \u2013 remaining outparcel": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -13,7 +53,7 @@
     "kind": "Commercial development",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/110/152",
     "link_label": "Research source",
-    "name": "Oakdale Village – remaining outparcel",
+    "name": "Oakdale Village \u2013 remaining outparcel",
     "status": "approved",
     "type": "Non-Residential"
   },
@@ -25,19 +65,19 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "Two parcels and a spine road at Old NC 86 and Waterstone Drive. Site plan review pending.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
-    "type": "Non-Residential",
-    "description": "Two parcels and a spine road at Old NC 86 and Waterstone Drive. Site plan review pending.",
     "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/126/152",
     "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
     "name": "Shops at Waterstone",
-    "status": "Under review",
     "previous_status": "Status unknown",
+    "status": "Under review",
     "status_changed": "2026-12-16",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
   },
   "waterstone south": {
     "baseline": true,
@@ -56,45 +96,5 @@
     "name": "Waterstone South",
     "status": "approved",
     "type": "Non-Residential"
-  },
-  "collins ridge": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "homes",
-    "kind": "Housing",
-    "type": "Residential",
-    "name": "Collins Ridge",
-    "status": "Approved",
-    "description": "Town confirms master plan approval and a Phase 1 special use permit. Later phases require separate checks.",
-    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/102/152",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
-  },
-  "altera at meadowlands": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "homes",
-    "kind": "Housing",
-    "type": "Residential",
-    "name": "Altera at Meadowlands",
-    "status": "Approved",
-    "description": "October 2025 rezoning and agreement allow up to 333 units, including 10% affordable. Construction unconfirmed.",
-    "link": "https://www.hillsboroughnc.gov/Home/Components/FacilityDirectory/FacilityDirectory/202/152",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
   }
 }

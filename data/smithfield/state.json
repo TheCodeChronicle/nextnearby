@@ -1,4 +1,8 @@
 {
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 3,
+  "agenda_success": "2026-12-17",
   "agendas": {
     "bb775515": {
       "baseline": true,
@@ -58,5 +62,7 @@
   },
   "baseline": false,
   "meetings": [],
-  "project_coverage": "not_connected"
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }

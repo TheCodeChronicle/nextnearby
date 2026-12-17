@@ -1,4 +1,24 @@
 {
+  "data center proposal": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "December 8, 2026 hearing postponed at applicant request. No decision inferred.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://jocoreport.com/selma-data-center-public-hearing-postponed-at-developers-request/",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Data center proposal",
+    "status": "Delayed",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
+  },
   "eastfield crossing \u2013 future phases": {
     "baseline": true,
     "dates": {
@@ -67,32 +87,12 @@
     "kind": "Commercial development",
     "link": "https://jocoreport.com/wawa-to-open-new-selma-store-december-18/",
     "link_label": "Source checked Dec 16, 2026",
-    "name": "Wawa \u2013 JR Road",
-    "status": "Coming soon",
-    "type": "Non-Residential",
-    "previous_status": "Status unknown",
-    "verified_on": "2026-12-16",
     "manual_review": true,
-    "status_changed": "2026-12-16"
-  },
-  "data center proposal": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-16",
-    "group": "business",
-    "kind": "Commercial development",
+    "name": "Wawa \u2013 JR Road",
+    "previous_status": "Status unknown",
+    "status": "Coming soon",
+    "status_changed": "2026-12-16",
     "type": "Non-Residential",
-    "name": "Data center proposal",
-    "status": "Delayed",
-    "description": "December 8, 2026 hearing postponed at applicant request. No decision inferred.",
-    "link": "https://jocoreport.com/selma-data-center-public-hearing-postponed-at-developers-request/",
-    "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "verified_on": "2026-12-16"
   }
 }

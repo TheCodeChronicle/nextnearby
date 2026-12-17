@@ -1,4 +1,8 @@
 {
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 50,
+  "agenda_success": "2026-12-17",
   "agendas": {
     "mm20260406tourismboardregularmeeting": {
       "alt_url": "https://mccmeetings.blob.core.usgovcloudapi.net/hillsbronc-pubu/MEET-Packet-e192e96e6a294299a385d81efa127666.pdf",
@@ -1151,5 +1155,7 @@
       "url": "https://hillsborough-nc.municodemeetings.com/"
     }
   ],
-  "project_coverage": "not_connected"
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }
