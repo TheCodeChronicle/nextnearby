@@ -19,7 +19,7 @@ SOURCES={
 }
 AGENT="WakeWatchPublicRecords/1.0"
 SIGNAL=re.compile(r"\b(?:opening|opens|opened|coming soon|coming to|new location|new restaurant|new store|expansion|breaks ground|groundbreaking|new retail|new lease|grand opening|ribbon cutting|set to open|plans to open|will open|first location|second location|relocates|coming this|coming next)\b",re.I)
-LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Four Oaks|Apex|Coats|Dunn|Benson|Kenly|Selma|Broadway|Durham County|Chatham County|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
+LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Fayetteville|Cumberland County|Hope Mills|Mebane|Alamance County|Haw River|Graham|Burlington|Four Oaks|Apex|Coats|Dunn|Benson|Kenly|Selma|Broadway|Durham County|Chatham County|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
 # National feeds require regional evidence for ambiguous place names.
 REGIONAL=re.compile(r"\b(?:North Carolina|N\.?C\.?|Research Triangle|Raleigh-Durham|Fuquay[- ]Varina|Harnett County|Johnston County|Wake County)\b",re.I)
 def local_headline(title,source):
@@ -253,6 +253,6 @@ def main():
     target=ROOT/"docs"/"announcement-leads"
     target.mkdir(parents=True,exist_ok=True)
     cards="".join(f'<article class="card"><p class="sub">{render.esc(r["source"])} · {render.esc(r["published"])}</p><h3><a href="{render.esc(r["url"])}">{render.esc(r["headline"])}</a></h3><p>Unreviewed announcement; location and opening status require confirmation. {render.esc("Event date: "+r["event_date"] if r.get("event_date") else "")}</p></article>' for r in result["items"])
-    (target/"index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Announcement leads</title><style>{render.CSS}</style></head><body><div class="wrap"><header><p><a href="../">All towns</a></p><h1>Announcement leads</h1><p class="lede">Recent public headlines for review. These are not verified openings or municipal records.</p></header>{cards or "<p>No qualifying headlines in the current cache.</p>"}</div></body></html>')
+    (target/"index.html").write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Announcement leads</title><style>{render.CSS}</style></head><body><div class="wrap"><header><p><a href="../">Home</a></p><h1>Announcement leads</h1><p class="lede">Recent public headlines for review. These are not verified openings or municipal records.</p></header>{cards or "<p>No qualifying headlines in the current cache.</p>"}</div></body></html>')
     print("Announcement sources:",health,"cached leads:",len(items))
 if __name__=="__main__": main()
