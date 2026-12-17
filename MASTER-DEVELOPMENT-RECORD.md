@@ -278,3 +278,30 @@ Verified Pages release e18eb109489b82fe6c3ecc72cf5736719aa2e15d, built from b072
 - Official service points and polygon centroids restored 212 pins across ten existing caches. Raleigh also added a mapped proposed permit during refresh. State parcel evidence located seven Carrboro, six Fayetteville and one Coats records. Carrboro requires a unique match for every listed parcel and uses the first parcel as a representative location. Pins represent sites, not exact building entrances. One Morrisville case has divergent geometries and remains unpinned.
 - Validation passed 291 local Python tests, Node favorites checks and the recurring prepublication consistency check. Independent live checks matched all 2,547 IDs, 2,436 pins, 111 unmapped records, 242 discovery events, 36 registry businesses and Home targets on 56 pages. All eleven added names, the corrected approval and sampled stages were present on live pages. Navigation verification used HTTP and markup checks.
 - Outstanding work includes the eight caches with fewer than five projects (Broadway, Durham County, Kenly, Archer Lodge, Coats, Dunn, Benson and Lillington), Kenly and Fayetteville agenda failures, missing or ambiguous parcel matches, the prior source and county discrepancies and pending market integrations. No user data changed.
+
+## 2026-12-17 • Eight-location research and source visibility
+
+### Published and independently checked
+
+The December 17 research commit b0dfbca added 34 records. Live pages contained each added name, evidence URL and reported stage in the index. Changes included conditional decisions, denials, bid notices, older completed public facilities and utilities. These are not 34 business openings.
+
+| Jurisdiction | Before | Now | Examples and remaining checks |
+|---|---:|---:|---|
+| Broadway | 1 | 5 | Crossroads plan, boutique permit, dam and sewer proposals. Confirm awards and occupancy. |
+| Kenly | 1 | 6 | Multifamily vote, street and utility decisions. Check later construction and missing minutes. |
+| Durham County | 1 | 5 | Shelter design and three historical facilities. Confirm construction separately from design. |
+| Coats | 2 | 6 | Fiber, park and zoning items. Verify hearing outcomes. |
+| Dunn | 2 | 10 | Approved campground rezoning, three denials and four utility plans. Verify actual completion. |
+| Benson | 3 | 7 | Townhomes and water projects. Blackmon and Ryals permits grouped pending site evidence. |
+| Lillington | 3 | 5 | Separate stormwater solicitations. Confirm awards. |
+| Archer Lodge | 2 | 5 | Road, pedestrian and parking projects. Confirm parking procurement with town. |
+
+Dunn now lists 132 dated agenda records, including 22 metadata-only links. The Coats October 29, 2026 special meeting was corrected using the agenda heading. The original filename with its year typo remains intact. Seven Durham RSS meetings are retained as metadata with retries. Independent requests for the underlying packets returned HTTP 403 or 503.
+
+### Release verification
+
+- Source and timeline changes b74915e, browser runner change 0561c44 and responsive fix d892da9 are included in the verified Pages release 6bb06560a2455fa2d1134f4d9ec92a27fa0d3031. Watch run 50133700537 and Pages run 50133743364 succeeded.
+- Matched 765 records missing individual links against municipal datasets. Another 43 legacy HTTP links use official HTTPS record lookups on public surfaces. Seven conflicting timelines were excluded from charts and flagged for manual reconciliation. Original dates remain in the caches. Link presence does not establish that every external page is available or every status current.
+- Live HTTP verification reconciled 2,584 search IDs (956 commercial and 951 housing), 2,439 map records, 145 unmapped records, 279 events and 36 registry businesses. All mapped and searchable records had HTTPS evidence links. Home targets passed on 56 pages.
+- 296 Python tests and Node favorites checks passed locally. Browser regression initially failed during Chromium installation on Ubuntu 26.04. Ubuntu 24.04 restored the test and exposed homepage overflow at 320 pixels. Responsive changes passed the original width assertion. Browser run 50133700635 passed at 320, 390 and 1280 pixels including project links, search, saved data flows and portal checks.
+- The current ledger has 173 areas and 1,189 agenda records across 34 configured project caches. Remaining critical flags are Durham County (combined planning service DNS failure with cache preserved), Durham (agenda documents), Kenly (missing historical agenda) and Fayetteville (unavailable meeting documents). Earlier county boundary conflicts, missing map evidence, manual opening checks, inaccessible sources and onboarding outside the configured markets remain open. No account or customer records were changed.
