@@ -8,6 +8,33 @@ ROOT = Path(__file__).resolve().parent
 def esc(value):
     return html.escape(str(value), quote=True)
 
+def reviews(root, region):
+    from datetime import date
+    from urllib.parse import urlsplit
+    path = root / "regional-reviews.json"
+    if not path.exists():
+        return ""
+    seen = set()
+    cards = []
+    for row in json.loads(path.read_text()):
+        if row["region"] != region:
+            continue
+        key = (row["area"].casefold(), row["name"].casefold())
+        url = urlsplit(row["source"])
+        if key in seen or url.scheme != "https" or not url.hostname or url.username is not None:
+            raise ValueError("Duplicate review or invalid source")
+        seen.add(key)
+        checked = date.fromisoformat(row["checked"])
+        cards.append(f'<article><p>{esc(row["area"])} · {esc(row["status"])}</p>'
+                     f'<h3>{esc(row["name"])}</h3><p>{esc(row["details"])}</p>'
+                     f'<a href="{esc(row["source"])}" rel="noopener">Source checked {checked}</a></article>')
+    if not cards:
+        return ""
+    return ('<details><summary>Regional research (' + str(len(cards)) + ')</summary>'
+            '<p>Selected findings as of each check date. Excluded from municipal totals.</p>'
+            '<div class="grid">' + "".join(cards) + '</div></details>')
+
+
 def generate(root=ROOT):
     catalog = json.loads((root / "regions.json").read_text(), object_pairs_hook=unique_object)
     errors = validate(catalog)
@@ -34,7 +61,7 @@ def generate(root=ROOT):
             cards.append(f'<article data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p>{counties} County coverage</p>{link}</article>')
         folder = output / rid
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p><label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
+        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
         options.append(f'<article><h2><a href="{esc(rid)}/">{esc(region["name"])}</a></h2><p>{status} · {len(cards)} designated locations</p></article>')
     (output / "index.html").write_text(page("Explore North Carolina", '<p>Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 

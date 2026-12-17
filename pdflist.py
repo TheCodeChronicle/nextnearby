@@ -41,9 +41,10 @@ def listings(page, base, board="Board of Commissioners"):
     out, seen = [], set()
     for href in HREF_RE.findall(page):
         name = urllib.parse.unquote(urllib.parse.urlsplit(html.unescape(href)).path).rsplit("/", 1)[-1]
-        if "agenda" not in name.lower() or "minutes" in name.lower():
+        folder = urllib.parse.urlsplit(href).path.lower().split("/")[:-1]
+        if ("agenda" not in name.lower() and "agenda" not in folder) or "minutes" in name.lower():
             continue
-        d = name_date(name)
+        d = name_date(name.replace("-", ".") if "agenda" in folder else name)
         url = urllib.parse.urljoin(base + "/", html.unescape(href))
         if urllib.parse.urlsplit(url).scheme not in ("https", "http"):
             continue
@@ -60,3 +61,41 @@ def upcoming(items, today):
     return sorted(({"date": a["meeting_date"], "time": None, "title": a["board"], "board": a["board"],
                     "url": a["url"], "canceled": False} for a in items if a["meeting_date"] >= today.isoformat()),
                   key=lambda m: m["date"])
+
+
+def harnett_packets(page, board):
+    """Parse public Laserfiche document links. Ignore login pages and foreign links."""
+    from html.parser import HTMLParser
+
+    packets = {}
+
+    class Archive(HTMLParser):
+        href = None
+
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                self.href = dict(attrs).get("href")
+                self.parts = []
+
+        def handle_data(self, data):
+            if self.href:
+                self.parts.append(data)
+
+        def handle_endtag(self, tag):
+            if tag != "a" or not self.href:
+                return
+            target = urllib.parse.urlsplit(urllib.parse.urljoin("https://treefree.harnett.org/WebLink/", self.href))
+            self.href = None
+            if target.netloc != "treefree.harnett.org" or target.path.lower() != "/weblink/docview.aspx":
+                return
+            args = urllib.parse.parse_qs(target.query)
+            key = args.get("id", [""])[0]
+            title = " ".join("".join(self.parts).split())
+            day = name_date(title)
+            if not (key.isdecimal() and args.get("repo")==["HarnettCounty"] and day and "meeting" in title.lower()):
+                return
+            packets[key] = dict(id="lf"+key, board=board, meeting_date=day, title=title,
+                                url="https://treefree.harnett.org/WebLink/DocView.aspx?dbid=0&id="+key+"&repo=HarnettCounty")
+
+    Archive().feed(page)
+    return sorted(packets.values(), key=lambda p:p["meeting_date"], reverse=True)

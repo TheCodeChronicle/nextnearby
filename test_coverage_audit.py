@@ -22,3 +22,10 @@ class CoverageTests(unittest.TestCase):
         rows = audit()
         self.assertEqual(sum(r[0]=="Hillsborough" for r in rows),1)
         self.assertTrue(any(r[0]=="Mebane" for r in rows))
+
+    def test_archives(self):
+        self.assertEqual(listings('<a href="Agenda/11-23-26.pdf">Agenda</a>', "https://www.broadwaync.com")[0]["meeting_date"],"2026-11-23")
+        from pdflist import harnett_packets
+        page = '<a href="DocView.aspx?dbid=0&amp;id=6687735&amp;repo=HarnettCounty">December 15, 2026 Regular Meeting</a>'
+        self.assertEqual(harnett_packets(page, "Board")[0]["meeting_date"],"2026-12-15")
+        self.assertFalse(harnett_packets(page.replace("DocView", "https://example.com/DocView"), "Board"))

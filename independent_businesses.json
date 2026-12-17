@@ -18,5 +18,32 @@
     "status": "open",
     "source": "https://locations.tropicalsmoothiecafe.com/nc/wendell/1940-golden-spur-ln",
     "verified": "2026-12-16"
+  },
+  {
+    "id": "publix-rockfish",
+    "name": "Publix",
+    "town": "Fayetteville",
+    "location": "7465 Rockfish Road",
+    "status": "open",
+    "source": "https://corporate.publix.com/newsroom/news-stories/10212026---publix-opens-new-store-in-fayetteville-north-carolina",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "tractor-supply-2935",
+    "name": "Tractor Supply",
+    "town": "Lillington",
+    "location": "695 NC 210 S",
+    "status": "open",
+    "source": "https://www.tractorsupply.com/tsc/store_Lillington-NC-27546_2935",
+    "verified": "2026-12-16"
+  },
+  {
+    "id": "triumvirate-smithfield",
+    "name": "Triumvirate Environmental",
+    "town": "Smithfield",
+    "location": "Smithfield facility",
+    "status": "open",
+    "source": "https://www.smithfield-nc.com/page/article/3320",
+    "verified": "2026-12-16"
   }
 ]

@@ -1,0 +1,137 @@
+[
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Bramblewood First Plat",
+    "status": "Approved",
+    "details": "60 lots. Commissioners met March 24, 2026. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/bramblewood-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Harris Ridge First Plat",
+    "status": "Approved",
+    "details": "49 lots. Commissioners met October 20, 2025. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/harris-ridge-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Intrepid Reserve First Plat",
+    "status": "Approved",
+    "details": "29 lots. Commissioners met September 15, 2025. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/intrepid-reserve-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Eden Parcels First Plat",
+    "status": "Approved",
+    "details": "10 lots. Commissioners met August 18, 2025. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/eden-parcels-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Parks at Meadowview Phase 2B Final Plat",
+    "status": "Approved",
+    "details": "131 lots. Commissioners met February 16, 2026. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/parks-at-meadowview-phase-2b-final-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "Berrybrook Crossing at Strowd Farm First Plat",
+    "status": "Approved",
+    "details": "188 lots. Commissioners met June 16, 2025. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2025-items/berrybrook-crossing-at-strowd-farm-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-triangle",
+    "area": "Chatham County",
+    "name": "New Hope Overlook First Plat",
+    "status": "Approved",
+    "details": "22 lots. Commissioners met November 18, 2024. Approval applies to the plat only.",
+    "source": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/rezonings-subdivision-cases/2024-items/new-hope-overlook-first-plat",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-mebane",
+    "area": "Alamance County",
+    "name": "NC 87 bridge over Cane Creek",
+    "status": "Under construction",
+    "details": "NCDOT reports replacement work near Eli Whitney.",
+    "source": "https://www.ncdot.gov/news/press-releases/Pages/2026/2026-12-14-alamance-traffic-shift.aspx",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-mebane",
+    "area": "Mebane",
+    "name": "Buc-ee’s travel center",
+    "status": "Under construction",
+    "details": "ABC11 reported site preparation in late 2025. Opening remains unconfirmed.",
+    "source": "https://abc11.com/post/buc-ees-mebane-location-open-2027-ncdot-begins-traffic-improvements/18741139/",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Fayetteville",
+    "name": "Publix at Rockfish Village",
+    "status": "Open",
+    "details": "Publix confirms an October 21, 2026 opening at 7465 Rockfish Road.",
+    "source": "https://corporate.publix.com/newsroom/news-stories/10212026---publix-opens-new-store-in-fayetteville-north-carolina",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Fayetteville",
+    "name": "The Courts at Glenville Lake",
+    "status": "Completed",
+    "details": "City reports completion of the tennis center at 730 Filter Plant Drive.",
+    "source": "https://www.fayettevillenc.gov/Media-Releases/City-to-host-ribbon-cutting-for-new-tennis-center",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Hope Mills",
+    "name": "Planet Fitness",
+    "status": "Listed",
+    "details": "Operator lists the club at 3333 N Main Street. Opening date unconfirmed.",
+    "source": "https://www.planetfitness.com/gyms/hope-mills-nc/",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Fayetteville",
+    "name": "127 Dunn Road",
+    "status": "Approved",
+    "details": "Council approved rezoning to Community Commercial on November 23, 2026. No construction approval inferred.",
+    "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Fayetteville",
+    "name": "2014 Progress Street",
+    "status": "Approved",
+    "details": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
+    "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "checked": "2026-12-16"
+  },
+  {
+    "region": "nc-fayetteville",
+    "area": "Fayetteville",
+    "name": "0 Raeford Road (10 acres)",
+    "status": "Approved",
+    "details": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
+    "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "checked": "2026-12-16"
+  }
+]

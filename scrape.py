@@ -475,10 +475,13 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                 continue
             try:
                 text = text_fn(fetch_fn(u))
+                if a["id"].startswith("lf") and "agenda" not in text.lower():
+                    raise ValueError("Archive did not return agenda text")
                 break
             except Exception as e:  # try the alternative, then retry next run
                 err = f"{u}: {e}"
         if text is None:
+            state["agenda_errors"] = state.get("agenda_errors", 0) + 1
             print(f"  ! could not read {err}", file=sys.stderr)
             continue
         a = dict(a)
@@ -606,7 +609,13 @@ def run_town(slug, today):
     elif ag["type"] == "pdflist":
         for source in [ag]+ag.get("additional_pages",[]):
             try:
-                found = pdflist.listings(fetch(source["page"]).decode("utf-8", "replace"), town["base"], source.get("board", "Board"))
+                page = fetch(source["page"]).decode("utf-8", "replace")
+                if source.get("format") == "harnett_packets":
+                    found = pdflist.harnett_packets(page, source["board"])
+                    if not found:
+                        state["agenda_errors"] += 1
+                else:
+                    found = pdflist.listings(page, town["base"], source.get("board", "Board"))
                 listings.extend(found)
                 print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
             except Exception as e:

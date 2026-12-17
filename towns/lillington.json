@@ -6,7 +6,12 @@
   "agendas": {
     "type": "pdflist",
     "page": "https://lillingtonnc.org/agendas-minutes.asp",
-    "board": "Town Board"
+    "board": "Board of Commissioners",
+    "additional_pages": [{
+      "format": "harnett_packets",
+      "board": "Board of Commissioners",
+      "page": "https://treefree.harnett.org/WebLink/Browse.aspx?id=6192150&repo=HarnettCounty"
+    }]
   },
   "meetings": {
     "type": "pdflist"

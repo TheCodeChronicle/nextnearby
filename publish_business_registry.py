@@ -26,7 +26,7 @@ def collect(root=ROOT,today=None):
         age=(today-date.fromisoformat(b["verified"])).days
         if b["status"]!="open" or url.scheme!="https" or not url.hostname or url.username is not None:raise ValueError("Invalid evidence")
         if age<0:continue
-        add({**b,"review_due":age>90,"label":"Last reported open (review due)" if age>90 else "Verified open","match":"Shopping center only; application unconfirmed"})
+        add({**b,"review_due":age>90,"label":"Last reported open (review due)" if age>90 else "Verified open","match":"Shopping center only; application unconfirmed" if b.get("center") else "Independent opening evidence"})
     return sorted(rows,key=lambda b:(b["town"],b["name"]))
 
 def developments(root=ROOT,today=None):
