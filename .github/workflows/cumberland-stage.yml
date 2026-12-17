@@ -1,5 +1,7 @@
 name: Cumberland recent review staging
 on:
+  schedule:
+    - cron: '10 11 * * *'
   workflow_dispatch:
   push:
     branches: [main]

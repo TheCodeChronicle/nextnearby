@@ -26,7 +26,12 @@ HOSTS = frozenset({
     "townofkenly.com", "broadwaync.com",
     "www.carrboronc.gov", "www.chapelhillnc.gov",
     "www.pittsboronc.gov", "www.morrisvillenc.gov",
-    "mpvre.com",
+    "mpvre.com", "www.coatsnc.org", "permits.harnett.org", "www.cityofdunn.org",
+    "www.lillingtonnc.org", "lillingtonnc.org", "www.archerlodgenc.gov",
+    "www.smithfield-nc.com", "www.growwithjoco.com", "www.fayettevillenc.gov",
+    "www.ncdot.gov", "www.chathamcountync.gov", "www.tractorsupply.com",
+    "corporate.publix.com", "www.planetfitness.com", "www.broadwaync.com",
+    "harnettedc.org", "www.crosspointlogisticscenter.com", "jocoreport.com", "abc11.com",
 })
 
 def allowed(url):
@@ -98,6 +103,17 @@ def audit(report, limit=20, opener=None, pause=time.sleep, slot=0):
             "batch": batch, "batch_count": batches, "eligible_unique_urls": len(keys),
             "counts": dict(Counter(r["availability"] for r in outcomes)), "sources": outcomes}
 
+def inventory_with_reviews(root, queue):
+    rows = list(queue["records"])
+    for item in json.loads((root/"regional-reviews.json").read_text()):
+        rows.append({"id":item["area"]+"/"+item["name"], "source":item["source"]})
+    for path in sorted((root/"data").glob("*/projects.json")):
+        for key, project in json.loads(path.read_text()).items():
+            if project.get("manual_review"):
+                rows.append({"id":path.parent.name+"/"+key, "source":project["link"]})
+    return inventory({"records":rows})
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
@@ -112,7 +128,7 @@ def main():
     if q["errors"]:
         raise SystemExit("Research input errors")
     slot = args.slot if args.slot is not None else int(datetime.now(timezone.utc).timestamp()) // 86400
-    report = audit(inventory(q), args.limit, slot=slot)
+    report = audit(inventory_with_reviews(root, q), args.limit, slot=slot)
     output.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k!="sources"}, indent=2))
 

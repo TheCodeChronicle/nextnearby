@@ -1,5 +1,7 @@
 name: Fayetteville report discovery
 on:
+  schedule:
+    - cron: '40 11 * * *'
   workflow_dispatch:
   push:
     branches: [main]

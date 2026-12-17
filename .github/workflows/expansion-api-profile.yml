@@ -1,5 +1,7 @@
 name: Expansion API classification profile
 on:
+  schedule:
+    - cron: '25 11 * * 1'
   workflow_dispatch:
   push:
     branches: [main]

@@ -1,0 +1,17 @@
+name: Public packet extraction check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['packet_archive.py', '.github/workflows/packet-check.yml']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 packet_archive.py
