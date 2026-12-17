@@ -9,17 +9,64 @@
     },
     "description": "A proposed rezoning from LI (Light Industrial) to RA (Residential Agricultural) to allow for the development of a single-family home.",
     "first_seen": "2026-12-16",
-    "group": "business",
-    "kind": "Commercial development",
+    "group": "other",
+    "kind": "Rezoning",
     "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
     "link_label": "Official development map",
     "name": "0 Hawkins Avenue / Northview Sunset Drive",
     "previous_status": null,
     "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
     "source_id": "LCPB-2025-0201\r\n",
     "status": "proposed",
     "status_changed": null,
-    "type": "Non-Residential"
+    "type": "Rezoning"
+  },
+  "copper ridge estates": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 20-lot residential major subdivision; preliminary plat was approved 02/06/2023.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Copper Ridge Estates",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-098",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
+  },
+  "cove at steel bridge subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 29-lot major residential subdivision for which the preliminary plat was approved 06/05/2023.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Cove At Steel Bridge Subdivision",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-099",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
   },
   "junior\u2019s tires": {
     "baseline": true,
@@ -39,6 +86,52 @@
     "status": "proposed",
     "type": "Non-Residential"
   },
+  "lexington farms": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 40-lot resiential major subdivision consisting of detached single-family dwellings.  Preliminary plat approved 04/20/2020.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Lexington Farms",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-095",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
+  },
+  "mcmillian lane subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 45 lot residential major subdivison.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "McMillian Lane Subdivision",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-101",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
+  },
   "pointeone data center": {
     "baseline": true,
     "dates": {
@@ -56,6 +149,29 @@
     "name": "PointeOne Data Center",
     "status": "proposed",
     "type": "Non-Residential"
+  },
+  "river falls subdivison": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 118-lot major residential subdivision that was part of the original River Falls development previously approved in the past.  The preliminary plat is currently under review at the conceptual stage.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "River Falls Subdivison",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-062",
+    "status": "under review",
+    "status_changed": null,
+    "type": "Major Subdivision"
   },
   "sanford contractors recycling facility": {
     "baseline": true,
@@ -92,5 +208,74 @@
     "name": "Swanns Station Road Event Venue",
     "status": "proposed",
     "type": "Non-Residential"
+  },
+  "watson ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 29-lot major residential subdivision for which the preliminary plat was approved 12/07/2020.  An additional 43 lots are a part of this subdivision, but are located within Harnett County's jurisdiction and not subject to review or approval by Lee County",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Watson Ridge",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-097",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
+  },
+  "willowbrook farms": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The remaining phase of an existing subdivision, originally approved in 1987, consisting of the last 52 lots.  The preliminary plat was approved 12/04/2023.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Willowbrook Farms",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-021",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
+  },
+  "woodbury farms": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A 29-lot major residential subdivision for which the preliminary plat was approved 07/20/2020.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Major Subdivision",
+    "link": "https://services1.arcgis.com/XuFUQlKbcaxhKrdd/ArcGIS/rest/services/Development/FeatureServer/1",
+    "link_label": "Official development map",
+    "name": "Woodbury Farms",
+    "previous_status": null,
+    "source_adapter": "lee_api",
+    "source_checked": "2026-12-17",
+    "source_id": "LMS-096",
+    "status": "approved",
+    "status_changed": null,
+    "type": "Major Subdivision"
   }
 }

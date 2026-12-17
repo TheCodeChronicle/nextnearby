@@ -5,40 +5,40 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Broadway | Lee | nc-triangle | Critical | 1 | 1 | 0 | 11 | pdflist, lee_api | empty_source | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API |
-| Durham County | Durham | nc-triangle | Critical | 1 | 1 | 0 | 14 | legistar, durham-region leads available | not_connected | 2026-12-17 | — |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
+| Durham County | Durham | nc-triangle | Critical | 1 | 1 | 0 | 14 | legistar, durham-region leads available | not_connected | 2026-12-17 | — |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Kenly | Johnston | nc-triangle | Critical | 1 | 1 | 0 | 38 | pdflist | not_connected | 2026-12-17 | 2026-12-16 | agendas | Find housing · Repair sources · Check GIS/API |
-| Archer Lodge | Johnston | nc-triangle | Critical | 2 | 1 | 0 | 20 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Coats | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 1 | 0 | 70 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Dunn | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 2 | 0 | 1 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Smithfield | Johnston | nc-triangle | Critical | 2 | 2 | 0 | 3 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 undated statuses/openings |
-| Benson | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 322 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 undated statuses/openings |
-| Four Oaks | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 47 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 undated statuses/openings |
-| Lillington | Harnett | nc-triangle, nc-fayetteville | Critical | 3 | 2 | 0 | 18 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Read 18 metadata-only packets · Find housing · Check GIS/API · Review 1 undated statuses/openings |
+| Archer Lodge | Johnston | nc-triangle | Critical | 2 | 1 | 0 | 20 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Coats | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 1 | 0 | 70 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Dunn | Harnett | nc-triangle, nc-fayetteville | Critical | 2 | 2 | 0 | 1 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Smithfield | Johnston | nc-triangle | Critical | 2 | 2 | 0 | 3 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
+| Benson | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 322 | boardbook | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 statuses/openings without manual dates |
+| Four Oaks | Johnston | nc-triangle | Critical | 3 | 3 | 0 | 47 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Find housing · Check GIS/API · Review 2 statuses/openings without manual dates |
+| Lillington | Harnett | nc-triangle, nc-fayetteville | Critical | 3 | 2 | 0 | 18 | pdflist | not_connected | 2026-12-17 | 2026-12-16 |  | Read 18 metadata-only packets · Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Harnett County | Harnett | nc-triangle, nc-fayetteville | Partial | 0 | 0 | 0 | 0 | harnett-projects leads available, harnett leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Johnston County | Johnston | nc-triangle | Partial | 0 | 0 | 0 | 0 | johnston leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Orange County | Orange | nc-triangle, nc-mebane | Partial | 0 | 0 | 0 | 0 | orange leads available | — | 2026-12-17 | — |  | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Hillsborough | Orange | nc-triangle, nc-mebane | Partial | 5 | 3 | 2 | 51 | municode | not_connected | — | 2026-12-16 |  | Check GIS/API · Review 2 undated statuses/openings |
-| Lee County | Lee | nc-triangle | Partial | 5 | 5 | 0 | 0 | lee_api | available | 2026-12-17 | — |  | Find housing · Check agenda archive · Review 5 undated statuses/openings |
-| Selma | Johnston | nc-triangle | Partial | 5 | 5 | 0 | 22 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 4 undated statuses/openings |
-| Carrboro | Orange | nc-triangle | Partial | 13 | 6 | 7 | 5 | legistar, carrboro_arcgis | available | — | — |  | Review 13 undated statuses/openings |
-| Pittsboro | Chatham | nc-triangle | Partial | 13 | 5 | 0 | 31 | civicplus, pittsboro_api | available | 2026-12-17 | — |  | Find housing · Review 13 undated statuses/openings |
-| Angier | Harnett | nc-triangle, nc-fayetteville | Partial | 26 | 4 | 22 | 26 | civicplus | not_connected | — | — |  | Check GIS/API · Review 26 undated statuses/openings |
-| Morrisville | Western Wake | nc-triangle | Partial | 26 | 26 | 0 | 12 | opencities, morrisville_api | available | 2026-12-17 | — |  | Find housing · Review 26 undated statuses/openings |
-| Sanford | Lee | nc-triangle | Partial | 29 | 29 | 0 | 63 | civicplus, lee_api | available | 2026-12-17 | — |  | Find housing · Review 29 undated statuses/openings |
-| Zebulon | Eastern Wake | nc-triangle | Partial | 62 | 19 | 34 | 0 | zebulon_arcgis, permit available | available | 2026-12-17 | — |  | Check agenda archive · Review 62 undated statuses/openings |
-| Rolesville | Greater Raleigh | nc-triangle | Partial | 72 | 1 | 62 | 12 | civicclerk, rolesville_arcgis, permit available | available | 2026-12-17 | — |  | Compare repeated names by site · Review 72 undated statuses/openings |
-| Knightdale | Eastern Wake | nc-triangle | Partial | 84 | 28 | 39 | 11 | escribe, knightdale_arcgis, permit available | available | 2026-12-17 | — |  | Review 84 undated statuses/openings |
-| Chapel Hill | Orange | nc-triangle | Partial | 85 | 41 | 43 | 35 | legistar, chapelhill_arcgis | available | — | — |  | Compare repeated names by site · Review 85 undated statuses/openings |
-| Holly Springs | Southern Wake | nc-triangle | Partial | 97 | 47 | 35 | 23 | civicclerk, holly_arcgis | available | 2026-12-17 | — |  | Compare repeated names by site · Review 97 undated statuses/openings |
-| Wake Forest | Greater Raleigh | nc-triangle | Partial | 109 | 37 | 51 | 10 | wakeforest, wakeforest_arcgis | available | — | — |  | Compare repeated names by site · Review 109 undated statuses/openings |
-| Garner | Southern Wake | nc-triangle | Partial | 113 | 66 | 47 | 25 | escribe, garner_arcgis | available | — | — |  | Review 113 undated statuses/openings |
-| Fuquay-Varina | Southern Wake | nc-triangle | Partial | 117 | 72 | 45 | 39 | civicplus, fuquay_arcgis, permit empty_source | available | 2026-12-17 | — |  | Review 117 undated statuses/openings |
-| Wendell | Eastern Wake | nc-triangle | Partial | 164 | 66 | 73 | 21 | wendell, wendell_arcgis, permit available | available | 2026-12-17 | — |  | Compare repeated names by site · Review 164 undated statuses/openings |
-| Clayton | Johnston | nc-triangle | Partial | 173 | 106 | 54 | 17 | civicclerk, clayton_arcgis | available | — | — |  | Compare repeated names by site · Review 173 undated statuses/openings |
-| Cary | Western Wake | nc-triangle | Partial | 189 | 106 | 35 | 34 | iqm2, cary_open_data, supplement available | available | 2026-12-17 | — |  | Review 189 undated statuses/openings |
-| Apex | Western Wake | nc-triangle | Partial | 196 | 98 | 70 | 0 | apex_arcgis | available | — | — |  | Check agenda archive · Review 196 undated statuses/openings |
-| Raleigh | Greater Raleigh | nc-triangle | Partial | 306 | 30 | 151 | 41 | escribe, raleigh_arcgis, permit available | available | 2026-12-17 | — |  | Reconcile 2 archived keys · Compare repeated names by site · Review 306 undated statuses/openings |
-| Durham | Durham | nc-triangle | Partial | 411 | 78 | 70 | 0 | civicplus_rss, durham_arcgis | available | — | — |  | Check agenda archive · Compare repeated names by site · Review 411 undated statuses/openings |
+| Hillsborough | Orange | nc-triangle, nc-mebane | Partial | 5 | 3 | 2 | 51 | municode | not_connected | — | 2026-12-16 |  | Check GIS/API · Review 2 statuses/openings without manual dates |
+| Selma | Johnston | nc-triangle | Partial | 5 | 5 | 0 | 22 | civicweb | not_connected | — | 2026-12-16 |  | Find housing · Check GIS/API · Review 3 statuses/openings without manual dates |
+| Carrboro | Orange | nc-triangle | Partial | 13 | 6 | 7 | 5 | legistar, carrboro_arcgis | available | — | — |  | Review 13 statuses/openings without manual dates |
+| Lee County | Lee | nc-triangle | Partial | 13 | 4 | 6 | 0 | lee_api | available | 2026-12-17 | — |  | Check agenda archive · Review 13 statuses/openings without manual dates |
+| Pittsboro | Chatham | nc-triangle | Partial | 15 | 5 | 0 | 31 | civicplus, pittsboro_api | available | 2026-12-17 | — |  | Find housing · Review 15 statuses/openings without manual dates |
+| Angier | Harnett | nc-triangle, nc-fayetteville | Partial | 26 | 4 | 22 | 26 | civicplus | not_connected | — | — |  | Check GIS/API · Review 26 statuses/openings without manual dates |
+| Zebulon | Eastern Wake | nc-triangle | Partial | 62 | 19 | 34 | 0 | zebulon_arcgis, permit available | available | 2026-12-17 | — |  | Check agenda archive · Review 62 statuses/openings without manual dates |
+| Morrisville | Western Wake | nc-triangle | Partial | 66 | 28 | 8 | 12 | opencities, morrisville_api | available | 2026-12-17 | — |  | Review 66 statuses/openings without manual dates |
+| Rolesville | Greater Raleigh | nc-triangle | Partial | 72 | 1 | 62 | 12 | civicclerk, rolesville_arcgis, permit available | available | 2026-12-17 | — |  | Compare repeated names by site · Review 72 statuses/openings without manual dates |
+| Knightdale | Eastern Wake | nc-triangle | Partial | 84 | 28 | 39 | 11 | escribe, knightdale_arcgis, permit available | available | 2026-12-17 | — |  | Review 84 statuses/openings without manual dates |
+| Sanford | Lee | nc-triangle | Partial | 84 | 23 | 51 | 63 | civicplus, lee_api | available | 2026-12-17 | — |  | Compare repeated names by site · Review 84 statuses/openings without manual dates |
+| Chapel Hill | Orange | nc-triangle | Partial | 85 | 41 | 43 | 35 | legistar, chapelhill_arcgis | available | — | — |  | Compare repeated names by site · Review 85 statuses/openings without manual dates |
+| Holly Springs | Southern Wake | nc-triangle | Partial | 97 | 47 | 35 | 23 | civicclerk, holly_arcgis | available | 2026-12-17 | — |  | Compare repeated names by site · Review 97 statuses/openings without manual dates |
+| Wake Forest | Greater Raleigh | nc-triangle | Partial | 109 | 37 | 51 | 10 | wakeforest, wakeforest_arcgis | available | — | — |  | Compare repeated names by site · Review 109 statuses/openings without manual dates |
+| Garner | Southern Wake | nc-triangle | Partial | 113 | 66 | 47 | 25 | escribe, garner_arcgis | available | — | — |  | Review 113 statuses/openings without manual dates |
+| Fuquay-Varina | Southern Wake | nc-triangle | Partial | 117 | 72 | 45 | 39 | civicplus, fuquay_arcgis, permit empty_source | available | 2026-12-17 | — |  | Review 117 statuses/openings without manual dates |
+| Wendell | Eastern Wake | nc-triangle | Partial | 164 | 66 | 73 | 21 | wendell, wendell_arcgis, permit available | available | 2026-12-17 | — |  | Compare repeated names by site · Review 164 statuses/openings without manual dates |
+| Clayton | Johnston | nc-triangle | Partial | 173 | 106 | 54 | 17 | civicclerk, clayton_arcgis | available | — | — |  | Compare repeated names by site · Review 173 statuses/openings without manual dates |
+| Cary | Western Wake | nc-triangle | Partial | 189 | 106 | 35 | 34 | iqm2, cary_open_data, supplement available | available | 2026-12-17 | — |  | Review 189 statuses/openings without manual dates |
+| Apex | Western Wake | nc-triangle | Partial | 196 | 98 | 70 | 0 | apex_arcgis | available | — | — |  | Check agenda archive · Review 196 statuses/openings without manual dates |
+| Raleigh | Greater Raleigh | nc-triangle | Partial | 306 | 30 | 151 | 41 | escribe, raleigh_arcgis, permit available | available | 2026-12-17 | — |  | Reconcile 2 archived keys · Compare repeated names by site · Review 306 statuses/openings without manual dates |
+| Durham | Durham | nc-triangle | Partial | 411 | 78 | 70 | 0 | civicplus_rss, durham_arcgis | available | — | — |  | Check agenda archive · Compare repeated names by site · Review 411 statuses/openings without manual dates |
 | Aberdeen | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Alamance | Alamance | nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Alamance County | Alamance | nc-triad, nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | Recheck 1 separate regional findings · Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
