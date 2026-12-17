@@ -139,7 +139,7 @@
         {
           "label": "Combined city/county planning",
           "url": "../county-leads/durham-region/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
@@ -380,7 +380,7 @@
     {
       "area": "Durham City and County",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/durham-region/"
     },
     {
