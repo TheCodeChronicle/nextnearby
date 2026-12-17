@@ -1,9 +1,8 @@
 """Separate business and development evidence directory; municipal counts unchanged."""
 import json
 from pathlib import Path
-from datetime import date
+from datetime import date, datetime
 from urllib.parse import urlsplit, urlencode
-from datetime import datetime
 from zoneinfo import ZoneInfo
 from html import escape
 from verified_tenants import tenants
@@ -57,8 +56,13 @@ def business_preview(today, town=None):
     total = len(rows)
     if not town:
         # Keep the homepage compact and include each available status.
-        rows = [next(b for b in rows if b["status"] == status)
-                for status in STATUS if any(b["status"] == status for b in rows)]
+        highlights = []
+        for status in STATUS:
+            choices = [b for b in rows if b["status"] == status and not b["review_due"]]
+            if choices:
+                selected = {b["name"] for b in highlights}
+                highlights.append(next((b for b in choices if b["name"] not in selected), choices[0]))
+        rows = highlights
     cards = []
     for b in rows:
         label = "Review due" if b["review_due"] else STATUS[b["status"]]
@@ -128,6 +132,7 @@ def generate(root=ROOT):
 #business-query{{width:100%;min-width:0}}#business-controls{{display:flex;align-items:end;gap:10px;flex-wrap:wrap}}
 #business-controls select{{display:block;max-width:100%}}</style>
 <p>Search tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
+<p><a href="../search/?openings=1">Town-reported openings</a> · <a href="../announcement-leads/">Announcement leads</a></p>
 <label for="business-query">Business, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
 <div id="business-controls"><label>Town<select id="business-town" name="town"><option value="">All towns</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
