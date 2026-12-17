@@ -1,9 +1,9 @@
 {
-  "generated": "2026-12-17T05:21:26.701922+00:00",
+  "generated": "2026-12-17T05:25:10.122743+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
-      "count": 1,
+      "count": 3,
       "manual_url": "https://www.commerce.nc.gov/news/press-releases"
     },
     "Fuquay-Varina Chamber": {
@@ -28,6 +28,20 @@
     }
   },
   "items": [
+    {
+      "source": "NC Commerce",
+      "headline": "Governor Stein Announces Lotus Bakeries\u2019 $302 Million Expansion in Mebane Biscoff Manufacturing Facility",
+      "url": "https://www.commerce.nc.gov/news/press-releases/2026/12/03/governor-stein-announces-lotus-bakeries-302-million-expansion-mebane-biscoff-manufacturing-facility",
+      "published": "2026-12-03",
+      "status": "unreviewed"
+    },
+    {
+      "source": "NC Commerce",
+      "headline": "Carvana Selects Alamance County for a $62 Million Inspection and Reconditioning Center",
+      "url": "https://www.commerce.nc.gov/news/press-releases/2026/11/17/carvana-selects-alamance-county-62-million-inspection-and-reconditioning-center",
+      "published": "2026-11-17",
+      "status": "unreviewed"
+    },
     {
       "source": "NC Commerce",
       "headline": "Governor Stein Announces Italian Diagnostic Imaging Company to Invest $230 Million in Sanford for its First U.S. Manufacturing Plant",
