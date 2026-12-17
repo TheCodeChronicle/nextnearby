@@ -17,6 +17,88 @@
     "status": "proposed",
     "type": "Non-Residential"
   },
+  "downtown market street traffic improvements": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Plans include crosswalks, signal changes and a median. Council approved maintenance agreement 13707 on October 20. Construction start unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Transportation",
+    "link": "https://www.smithfield-nc.com/page/open/4957/0/Meeting%20Minutes%20-%20October%2020,%202026",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Downtown Market Street traffic improvements",
+    "status": "Planned",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "neuse bluffs rezoning": {
+    "additional_source": "https://www.smithfield-nc.com/page/open/4958/0/Town%20Council%20Agenda%20-%20December%201%2C%202026#page=13",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council denied CZ-26-02 for a proposed 264-lot subdivision. This decision applies to this application only.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://jocoreport.com/smithfield-council-denies-rezoning-for-264-home-subdivision/",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Neuse Bluffs rezoning",
+    "number": "CZ-26-02",
+    "status": "Denied",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "smithfield tobs baseball stadium": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The December 1 agenda describes prior fiscal-year funding approval and a proposed budget adjustment. Construction and opening dates unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Recreation",
+    "link": "https://www.smithfield-nc.com/page/open/4958/0/Town%20Council%20Agenda%20-%20December%201%2C%202026#page=140",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Smithfield Tobs baseball stadium",
+    "status": "Funding approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "south third street pedestrian connection": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-09-15",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The council approved an accessible alley connection beside Austin Manor contingent on verification of funding. Construction and completion remain unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Pedestrian infrastructure",
+    "link": "https://www.smithfield-nc.com/page/open/4957/0/Meeting%20Minutes%20-%20September%2015,%202026",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "South Third Street pedestrian connection",
+    "status": "Approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "triumvirate environmental": {
     "baseline": false,
     "dates": {
@@ -25,16 +107,16 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "Town reports a facility grand opening on November 12, 2026.",
     "first_seen": "2026-12-16",
     "group": "business",
     "kind": "Commercial development",
-    "type": "Non-Residential",
-    "name": "Triumvirate Environmental",
-    "status": "Open",
-    "description": "Town reports a facility grand opening on November 12, 2026.",
     "link": "https://www.smithfield-nc.com/page/article/3320",
     "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "manual_review": true,
+    "name": "Triumvirate Environmental",
+    "status": "Open",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-16"
   }
 }

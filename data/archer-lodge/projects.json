@@ -2,20 +2,22 @@
   "archer lodge express": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-11-02",
       "completed": null,
       "construction_start": null,
       "proposed": null
     },
-    "description": "Convenience store commercial site plan reported approved September 1, 2026; official town maps include site plan. Opening date not verified.",
+    "description": "Draft minutes in the December packet record a unanimous November 2 conditional approval for redevelopment at 13785 Buffalo Road. No opening date established.",
     "first_seen": "2026-12-15",
     "group": "business",
-    "kind": "Commercial development",
-    "link": "https://www.archerlodgenc.gov/ArcherLodgeMaps",
-    "link_label": "Research source",
+    "kind": "Site plan",
+    "link": "https://townofarcherlodge.civicweb.net/document/72494/Regular%20Council%20-%2007%20Dec%202026.pdf?handle=B588C39F030547EBB4BA06A2BCE44474#page=12",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
     "name": "Archer Lodge Express",
     "status": "approved",
-    "type": "Non-Residential"
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
   },
   "archer lodge town park": {
     "baseline": false,
@@ -25,16 +27,16 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "Town lists playing fields, trails and playground at 2636 Castleberry Road. Later improvements unconfirmed.",
     "first_seen": "2026-12-16",
     "group": "other",
     "kind": "Community project",
-    "type": "Other",
-    "name": "Archer Lodge Town Park",
-    "status": "Open",
-    "description": "Town lists playing fields, trails and playground at 2636 Castleberry Road. Later improvements unconfirmed.",
     "link": "https://www.archerlodgenc.gov/departments/parksandrecreation/TownPark",
     "link_label": "Source checked Dec 16, 2026",
-    "verified_on": "2026-12-16",
-    "manual_review": true
+    "manual_review": true,
+    "name": "Archer Lodge Town Park",
+    "status": "Open",
+    "type": "Other",
+    "verified_on": "2026-12-16"
   }
 }

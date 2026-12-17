@@ -75,3 +75,21 @@ class CoverageTests(unittest.TestCase):
         self.assertEqual(row["group"],"other")
         with self.assertRaises(ValueError):
             mebane.projects(date.today(),lambda *_:{"features":rows,"exceededTransferLimit":True})
+
+    def test_source_points_and_centroids(self):
+        from public_api import map_location
+        self.assertEqual(map_location({"geometry":{"x":-78.7,"y":35.6}})["lat"],35.6)
+        self.assertEqual(map_location({"centroid":{"x":-79.2,"y":35.5}})["lon"],-79.2)
+        for pt in [(0,0),(35,-78),(100000,200000), (float("nan"),35.7),(-78,None)]:
+            self.assertEqual(map_location({"geometry":dict(zip(["x","y"],pt))}),{})
+
+    def test_conflicting_points(self):
+        from public_api import merge_preserving
+        from datetime import date
+        project = dict(name="Two parcels",source_adapter="morrisville_api",source_id="same",status="approved",lat=35.82,lon=-78.82)
+        merged,_ = merge_preserving({},[project,dict(project,lat=35.83),project],date.today())
+        self.assertEqual(len(merged),1)
+        self.assertNotIn("lat",merged["two parcels"])
+        self.assertTrue(merged["two parcels"]["coordinate_conflict"])
+        with self.assertRaises(ValueError):
+            merge_preserving({},[project,dict(project,status="proposed")],date.today())

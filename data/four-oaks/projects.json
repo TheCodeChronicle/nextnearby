@@ -1,4 +1,25 @@
 {
+  "black creek road subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-02-16",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Commissioners approved the single-family plan at 5146 Black Creek Road in the town planning jurisdiction. No construction date confirmed.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Subdivision",
+    "link": "https://fouroaks-nc.com/documents/646/ORC_FEB_26_Minutes_.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "lots": 47,
+    "manual_review": true,
+    "name": "Black Creek Road subdivision",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
   "booyahs bistro": {
     "baseline": true,
     "dates": {
@@ -37,6 +58,87 @@
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
   },
+  "hockaday road subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-01-20",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Commissioners approved the plan for 2469 Hockaday Road in the town planning jurisdiction. Construction unverified.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Subdivision",
+    "link": "https://fouroaks-nc.com/documents/646/ORC_January_20_2026_Minutes.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "lots": 41,
+    "manual_review": true,
+    "name": "Hockaday Road subdivision",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "meadow hills annexation": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The August 17 agenda lists two parcels off East Sanders Street for voluntary annexation. Final vote unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Annexation",
+    "link": "https://fouroaks-nc.com/documents/646/Website_8.17.26_Agenda.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Meadow Hills annexation",
+    "status": "Proposed",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "old school road subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-07-20",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Conditional approval for parcel 08H10042A requires annexation, a managed homeowners association and a connecting road. The final lot count remains unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Subdivision",
+    "link": "https://fouroaks-nc.com/documents/646/July_2026_Minutes_BOC.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Old School Road subdivision",
+    "status": "Approved",
+    "type": "Residential",
+    "verified_on": "2026-12-17"
+  },
+  "parkertown road rezoning": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-03-16",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Commissioners approved the change from CB to RA on parcel 07H10068C. A building permit has not been verified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://fouroaks-nc.com/documents/646/ORC_BOC_Minutes_3.16.26.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Parkertown Road rezoning",
+    "status": "Approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
   "potential pharmaceutical manufacturing site": {
     "baseline": true,
     "dates": {
@@ -54,5 +156,45 @@
     "name": "Potential pharmaceutical manufacturing site",
     "status": "Status unknown",
     "type": "Non-Residential"
+  },
+  "public works property on west wellons street": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-07-20",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The board ratified a purchase contract for 308 W Wellons Street. Closing and annexation remain unverified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Property acquisition",
+    "link": "https://fouroaks-nc.com/documents/646/July_2026_Minutes_BOC.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Public Works property on West Wellons Street",
+    "status": "Approved",
+    "type": "Other",
+    "verified_on": "2026-12-17"
+  },
+  "u-haul rental special use request": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "September 21 hearing agenda lists a rental business at 311 W Wellons Street. Decision and opening unverified.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Special use permit",
+    "link": "https://fouroaks-nc.com/documents/646/ORC_9.21.26_Agenda.pdf",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "U-Haul rental special use request",
+    "status": "Proposed",
+    "type": "Non-Residential",
+    "verified_on": "2026-12-17"
   }
 }

@@ -13,6 +13,20 @@ HOUSING = re.compile(r"\b(?:apartments?|multi[- ]?family|single[- ]?family|townh
 BUSINESS_USE = re.compile(r"\b(?:dance studio|hotel|fitness center|coffee|credit union|event center|hospital|manufacturing|automotive repair|concrete plant)\b",re.I)
 
 
+def map_location(feature):
+    """Use only returned WGS84 points and service-calculated polygon centroids."""
+    for field in ("centroid", "geometry"):
+        point = feature.get(field)
+        if not isinstance(point, dict):
+            continue
+        x, y = point.get("x"), point.get("y")
+        if not all(type(v) in (int,float) for v in (x,y)):
+            continue
+        if -80 < x < -77 and 35 < y < 37:
+            return {"lat":y,"lon":x,"coordinate_source":"ArcGIS "+("centroid" if field=="centroid" else "point")}
+    return {}
+
+
 def use_group(name, desc, typ=""):
     label = name+" "+desc+" "+typ
     if typ.lower()=="rezoning" or "rezoning" in name.lower():
@@ -31,7 +45,7 @@ def fetch_projects(fetch_fn=fetch_json, *, checked=None):
         raise RuntimeError("Morrisville API schema unavailable or changed")
     rows, seen = [], set()
     for offset in range(0, 20000, 500):
-        params = {"where":"1=1", "outFields":FIELDS, "returnGeometry":"false",
+        params = {"where":"1=1", "outFields":FIELDS, "returnGeometry":"false","returnCentroid":"true","outSR":4326,
                   "orderByFields":"OBJECTID ASC", "resultOffset":offset,
                   "resultRecordCount":500, "f":"json"}
         data = fetch_fn(MORRISVILLE + "/query?" + urlencode(params))
@@ -54,7 +68,7 @@ def fetch_projects(fetch_fn=fetch_json, *, checked=None):
                 status = "under review"
             group = use_group(name,desc) if expanded else "business"
             rows.append({"name":name, "status":status, "description":desc,
-                         **({"source_checked":checked.isoformat()} if checked else {}),
+                         **map_location(feature), **({"source_checked":checked.isoformat()} if checked else {}),
                          "group":group, "type":{"business":"Non-Residential","homes":"Residential","other":"Development"}[group],
                          "kind":{"business":"Commercial development","homes":"Housing","other":"Municipal project"}[group], "source_adapter":"morrisville_api",
                          "source_id":str(a.get("PROJ_NUM") or oid),
@@ -86,7 +100,12 @@ def merge_preserving(prev, current, today):
                 record = dict(record, key=key)
             prior[(adapter,number)] = key
         if key in distinct and distinct[key] != record:
-            raise ValueError("Conflicting source records for " + key)
+            ignore = {"lat", "lon", "coordinate_source", "coordinate_conflict"}
+            before = {k:v for k,v in distinct[key].items() if k not in ignore}
+            after = {k:v for k,v in record.items() if k not in ignore}
+            if before != after:
+                raise ValueError("Conflicting source records for " + key)
+            record = dict(after, coordinate_conflict=True)
         distinct[key] = record
     updated, events = merge(prev, list(distinct.values()), today)
     return {**prev, **updated}, events
@@ -111,7 +130,7 @@ def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
         raise RuntimeError("Lee development schema unavailable")
     rows, seen = [], set()
     for offset in range(0, 20000, 250):
-        params = {"where":"1=1", "outFields":LEE_FIELDS, "returnGeometry":"false",
+        params = {"where":"1=1", "outFields":LEE_FIELDS, "returnGeometry":"false","returnCentroid":"true","outSR":4326,
                   "orderByFields":"OBJECTID ASC", "resultOffset":offset,
                   "resultRecordCount":250, "f":"json"}
         data = fetch_fn(LEE + "/query?" + urlencode(params))
@@ -139,7 +158,7 @@ def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
             if expanded and str(a.get("Status") or "").strip().lower() in {"under review","in review"}:
                 status = "under review"
             rows.append({"name":name,"status":status,"description":desc,
-                         **({"source_checked":checked.isoformat()} if checked else {}),
+                         **map_location(feature), **({"source_checked":checked.isoformat()} if checked else {}),
                          "group":group,"type":typ if expanded else "Non-Residential",
                          "kind":typ if expanded else "Commercial development","source_adapter":"lee_api",
                          "source_id":str(a.get("Project_Nu") or oid),
@@ -169,7 +188,7 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
         since = (today - timedelta(days=180)).isoformat()
         where = "UPPER(permitclassmapped) IN ('NON-RESIDENTIAL','COMMERCIAL') AND applieddate >= TIMESTAMP '" + since + " 00:00:00'"
         for offset in range(0, 20000, 500):
-            q = urlencode({"where":where,"outFields":RALEIGH_FIELDS,"returnGeometry":"false",
+            q = urlencode({"where":where,"outFields":RALEIGH_FIELDS,"returnGeometry":"true","outSR":4326,
                            "orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":500,"f":"json"})
             data = fetch_fn(layer + "/query?" + q)
             if "error" in data or not isinstance(data.get("features"),list):
@@ -201,7 +220,7 @@ def fetch_raleigh_permits(today, fetch_fn=fetch_json):
                 key = "permit:raleigh:"+num.lower()
                 records[key] = {"key":key,"name":name,"status":status,"description":desc,
                     "number":num,"group":"business","type":"Non-Residential","kind":"Commercial permit",
-                    "source_adapter":"raleigh_permits","source_id":num,"link":layer,
+                    **map_location(f),"source_adapter":"raleigh_permits","source_id":num,"link":layer,
                     "link_label":"Official permit data","dates":{"proposed":_day(a.get("applieddate")),
                     "approved":issued,"construction_start":None,"completed":co}}
             if not data.get("exceededTransferLimit") and len(features)<500:
@@ -228,7 +247,7 @@ def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
     where = f"DISTRICT = '{district}' AND PERMIT_TYPE = 'Commercial Building' AND APPLICATION_DATE >= TIMESTAMP '{since} 00:00:00'"
     rows, seen = {}, set()
     for offset in range(0,20000,250):
-        q = urlencode({"where":where,"outFields":WAKE_FIELDS,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        q = urlencode({"where":where,"outFields":WAKE_FIELDS,"returnGeometry":"true","outSR":4326,"orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
         data = fetch_fn(WAKE+"/query?"+q)
         if "error" in data or not isinstance(data.get("features"),list):
             raise RuntimeError("Wake permit query failed")
@@ -252,7 +271,7 @@ def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
             key = "permit:wake:"+num.lower()
             rows[key] = {"key":key,"name":"Commercial permit "+num,"number":num,"status":status,
                 "description":"County permit district: "+district+". Commercial construction permit; business identity and opening not verified.",
-                "group":"other","type":"Commercial permit","kind":"Commercial permit","source_adapter":"wake_permits",
+                "group":"other","type":"Commercial permit","kind":"Commercial permit",**map_location(f),"source_adapter":"wake_permits",
                 "source_id":num,"link":WAKE,"link_label":"Official county permit data",
                 "dates":{"proposed":_day(a.get("APPLICATION_DATE")),"approved":issued,"construction_start":None,"completed":final}}
         if not data.get("exceededTransferLimit") and len(features)<250:
@@ -275,7 +294,7 @@ def fetch_cary_plans(today, fetch_fn=fetch_json):
     where = f"ApplicationDate >= TIMESTAMP '{since} 00:00:00'"
     rows, seen = {}, set()
     for offset in range(0,20000,250):
-        q = urlencode({"where":where,"outFields":CARY_FIELDS,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        q = urlencode({"where":where,"outFields":CARY_FIELDS,"returnGeometry":"false","returnCentroid":"true","outSR":4326,"orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
         data = fetch_fn(CARY_PLAN+"/query?"+q)
         if "error" in data or not isinstance(data.get("features"),list):
             raise RuntimeError("Cary plan query failed")
@@ -296,7 +315,7 @@ def fetch_cary_plans(today, fetch_fn=fetch_json):
             if not (sqft>0 or (a.get("HotelRooms") or 0)>0 or group in {"commercial","industrial","mixed - commercial/residential"}):
                 continue
             key = "an:"+num.lower()
-            rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"business","type":"Non-Residential","kind":"Commercial development","source_adapter":"cary_plan_api","source_id":num,"link":CARY_PLAN,"link_label":"Official development plan data","description":"Municipal development application; business opening not verified.","non_res_sq_ft":sqft or None,"dates":{"proposed":_day(a.get("ApplicationDate")),"approved":_day(a.get("ActionDate")) if status!="proposed" else None,"construction_start":None,"completed":_day(a.get("ProjectCompletionDate")) if status=="completed" else None}}
+            rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"business","type":"Non-Residential","kind":"Commercial development",**map_location(f),"source_adapter":"cary_plan_api","source_id":num,"link":CARY_PLAN,"link_label":"Official development plan data","description":"Municipal development application; business opening not verified.","non_res_sq_ft":sqft or None,"dates":{"proposed":_day(a.get("ApplicationDate")),"approved":_day(a.get("ActionDate")) if status!="proposed" else None,"construction_start":None,"completed":_day(a.get("ProjectCompletionDate")) if status=="completed" else None}}
         if not data.get("exceededTransferLimit") and len(features)<250:
             return list(rows.values())
         if not features:
@@ -356,7 +375,7 @@ def read_public_layer(layer, fields, fetch_fn=fetch_json):
         raise RuntimeError("Development layer schema changed")
     rows, seen = [], set()
     for offset in range(0,10000,250):
-        q = urlencode({"where":"1=1","outFields":fields,"returnGeometry":"false","orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        q = urlencode({"where":"1=1","outFields":fields,"returnGeometry":"false",**({"returnCentroid":"true","outSR":4326} if layer==PITTSBORO else {}),"orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})
         data = fetch_fn(layer+"/query?"+q)
         if "error" in data or not isinstance(data.get("features"),list):
             raise RuntimeError("Development layer query failed")
@@ -367,7 +386,7 @@ def read_public_layer(layer, fields, fetch_fn=fetch_json):
             if oid is None or oid in seen:
                 raise RuntimeError("Development layer pagination repeated")
             seen.add(oid)
-            rows.append(a)
+            rows.append(dict(a,_pin=map_location(f)) if layer==PITTSBORO else a)
         if not data.get("exceededTransferLimit") and len(features)<250:
             return rows
         if not features:
@@ -393,7 +412,7 @@ def fetch_pittsboro(today, fetch_fn=fetch_json, *, all_cases=False):
         if raw in ("under review","in review"):
             status = "under review"
         key = "rezoning:pittsboro:"+num.lower()
-        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Rezoning","kind":"Rezoning","source_checked":today.isoformat(),"source_adapter":"pittsboro_api","source_id":num,"description":"Rezoning in Pittsboro planning jurisdiction; construction and opening not verified.","link":PITTSBORO,"link_label":"Official rezoning map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
+        rows[key] = {"key":key,"name":name,"number":num,"status":status,"group":"other","type":"Rezoning","kind":"Rezoning","source_checked":today.isoformat(),**a.get("_pin",{}),"source_adapter":"pittsboro_api","source_id":num,"description":"Rezoning in Pittsboro planning jurisdiction; construction and opening not verified.","link":PITTSBORO,"link_label":"Official rezoning map","dates":dict.fromkeys(("proposed","approved","construction_start","completed"))}
     return list(rows.values())
 
 def fetch_orange_projects(fetch_fn=fetch_json):
