@@ -1,7 +1,459 @@
 {
-  "agendas": {},
-  "meetings": [],
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 13,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "meb-20776": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-november-2-2026-3172028a.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-20776",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Contiguous Annexation Petition- Koury Corporation",
+          "context": "Voluntary Contiguous Annexation Petition- Koury Corporation",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "108 S. Second Street",
+          "case": "REZ General Rezoning .........................................................................",
+          "context": "General Rezoning ........................................................................................ Ms. Ownbey Maria Hernandez- +/- 5,085 square foot property at 106-108 S. Second Street- R-12, Residential District, to B-1, Central Business District",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Reapproval- Cambridge Park, Phase 4A",
+          "context": "Final Plat Reapproval- Cambridge Park, Phase 4A",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Reapproval- Evolve, Ph. 2",
+          "context": "Final Plat Reapproval- Evolve, Ph. 2",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat- Koury Mebane Development",
+          "context": "Final Plat- Koury Mebane Development",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Unified Development Ordinance (UDO) to Table 4-1-1 Text Amendment ........................",
+          "context": "Unified Development Ordinance (UDO) to Table 4-1-1 Text Amendment ............................................... Ashley Ownbey, Development Director",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-02",
+      "ti": true,
+      "title": "City Council Meeting: November 2, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/20776/",
+      "web_checked": true
+    },
+    "meb-city-council-budget-work-session": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/03/a8974702-agenda-march-12-2026-budget-work-session.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-budget-work-session",
+      "items": [],
+      "meeting_date": "2026-03-12",
+      "ti": true,
+      "title": "City Council Budget Work Session- March 12, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-budget-work-session/",
+      "web_checked": true
+    },
+    "meb-city-council-budget-work-session-may-13-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/05/16eb9b82-agenda-council-budget-work-session-may-13-2026.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-budget-work-session-may-13-2026",
+      "items": [],
+      "meeting_date": "2026-05-13",
+      "ti": true,
+      "title": "City Council Budget Work Session- May 13, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-budget-work-session-may-13-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-april-6-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/04/48f0e5cf-agenda-april-6-2026-regular-meeting.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-april-6-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": "429 Tate Avenue",
+          "case": "ANX Annexation Agreement- On the Button Development, LLC- 429 Tate Avenue ....................",
+          "context": "Annexation Agreement- On the Button Development, LLC- 429 Tate Avenue ........................................................................................................ Mr. Brown",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Contiguous Annexation Petition- Grace Outreach Ministry- W. Holt Street",
+          "context": "Voluntary Contiguous Annexation Petition- Grace Outreach Ministry- W. Holt Street",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Non-Contiguous Annexation Petition- Stadler Place- Christian Education Society a",
+          "context": "Voluntary Non-Contiguous Annexation Petition- Stadler Place- Christian Education Society and Hawfields BTR Partners, LLC- S. NC Hwy 119",
+          "pins": []
+        },
+        {
+          "acres": "0.48",
+          "address": "421 West Holt Street",
+          "case": "REZ Public Hearing: General Rezoning- AMM Properties, LLC +/- 0.48 acre 421 West Holt Street f",
+          "context": "Public Hearing: General Rezoning- AMM Properties, LLC +/- 0.48 acre 421 West Holt Street from R-12 to R-8 ......................... Ashley Ownbey, Development Director",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Reapproval- Cambridge, Ph. 4",
+          "context": "Final Plat Reapproval- Cambridge, Ph. 4",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Reapproval- Heritage Downs, Ph. 1",
+          "context": "Final Plat Reapproval- Heritage Downs, Ph. 1",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-06",
+      "ti": true,
+      "title": "City Council Meeting: April 6, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-april-6-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-august-3-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/07/agenda-august-3-2026-regular-meeting-d8811a5f.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-august-3-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- Cambridge Park, Ph. 4A",
+          "context": "Final Plat Approval- Cambridge Park, Ph. 4A",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- Evolve, Ph. 2",
+          "context": "Final Plat Approval- Evolve, Ph. 2",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- Mill Run",
+          "context": "Final Plat Approval- Mill Run",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-03",
+      "ti": true,
+      "title": "City Council Meeting: August 3, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-august-3-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-december-7-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/12/agenda-december-7-2026-57ad27db.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-december-7-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Ordinance to Extend the Corporate Limits- Voluntary Contiguous Annexation- Koury Corporati",
+          "context": "Ordinance to Extend the Corporate Limits- Voluntary Contiguous Annexation- Koury Corporation ..... Lawson Brown, City Attorney",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Petition for Voluntary Contiguous Annexation- Orange County Existing Development",
+          "context": "Petition for Voluntary Contiguous Annexation- Orange County Existing Development",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Tupelo North, Ph. 1",
+          "context": "Final Plat Tupelo North, Ph. 1",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-07",
+      "ti": true,
+      "title": "City Council Meeting: December 7, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-december-7-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-july-6-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/07/agenda-july-6-2026-2f61cd31.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-july-6-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- Evolve, Ph. 1",
+          "context": "Final Plat Approval- Evolve, Ph. 1",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- North First Street Townes, Ph. 2",
+          "context": "Final Plat Approval- North First Street Townes, Ph. 2",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Approval- Tupelo Junction- Ph. 4",
+          "context": "Final Plat Approval- Tupelo Junction- Ph. 4",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-06",
+      "ti": true,
+      "title": "City Council Meeting: July 6, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-july-6-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-june-1-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/05/619a9b27-agenda-june-1-2026.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-june-1-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": "300 Giles Street",
+          "case": "REZ General Rezoning- Antonio Mosqueda- +/- 0.39-acre - 300 Giles Street from B-3, Neighborhoo",
+          "context": "General Rezoning- Antonio Mosqueda- +/- 0.39-acre - 300 Giles Street from B-3, Neighborhood Business District, to R-15, Residential District. ....... Ashley Ownbey (continued from May 4, 2026, meeting) Development Director",
+          "pins": []
+        },
+        {
+          "acres": "0.25",
+          "address": "203 S. Fifth Street",
+          "case": "REZ General Rezoning- Nicole Cockerham- +/- 0.25 acre-203 S. Fifth Street from R-12, Residenti",
+          "context": "General Rezoning- Nicole Cockerham- +/- 0.25 acre-203 S. Fifth Street from R-12, Residential District, to B-3, Neighborhood Business District ............. Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "703 W. McKinley Street",
+          "case": "REZ General Rezoning- Whitt Real Estate Investments, Inc.- +/- 0.689-acre- 703 W. McKinley Str",
+          "context": "General Rezoning- Whitt Real Estate Investments, Inc.- +/- 0.689-acre- 703 W. McKinley Street from R-20, Residential District, to R-8, Residential District ................................................................................... Ms. Ownbey (continued from May 4, 2026, meeting)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Unified Development Ordinance- Text Amendment- Section 4-2(B) .................. Ms. Ownbe",
+          "context": "Unified Development Ordinance- Text Amendment- Section 4-2(B) .................. Ms. Ownbey",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-06-01",
+      "ti": true,
+      "title": "City Council Meeting: June 1, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-june-1-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-march-9-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/03/29f65cd3-agenda-march-9-2026.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-march-9-2026",
+      "items": [
+        {
+          "acres": "26.44",
+          "address": "1053 Gibson Road",
+          "case": "REZ Conditional Rezoning- Oakview Cove- SDH Raleigh, LLC - five properties totaling +/- 26.44",
+          "context": "Conditional Rezoning- Oakview Cove- SDH Raleigh, LLC - five properties totaling +/- 26.44 acres located at or adjacent to 1025 and 1053 Gibson Road from R-20 to R-8 (CD) ..................................... Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ General Rezoning- TRG Capital LLC- +/- 0.30-acre corner of Giles and Vance Street from R-2",
+          "context": "General Rezoning- TRG Capital LLC- +/- 0.30-acre corner of Giles and Vance Street from R-20 to R-8 ............ Ashley Ownbey, Development Director",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-03-09",
+      "ti": true,
+      "title": "City Council Meeting: March 9, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-march-9-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-may-4-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/04/bdc26e58-agenda-may-4-2026-regular-meeting.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-may-4-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Petition for Voluntary Contiguous Annexation- DR Mebane LLC- Creekside Village",
+          "context": "Petition for Voluntary Contiguous Annexation- DR Mebane LLC- Creekside Village",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "300 Giles Street",
+          "case": "REZ General Rezoning- Antonio Mosqueda- +/- 0.39-acre- 300 Giles Street from B-3, Neighborhood",
+          "context": "General Rezoning- Antonio Mosqueda- +/- 0.39-acre- 300 Giles Street from B-3, Neighborhood Business District, to R-15, Residential District. ..... Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "703 W. McKinley Street",
+          "case": "REZ General Rezoning- Whitt Real Estate Investments, Inc.- +/- 0.689-acre 703 W. McKinley Stre",
+          "context": "General Rezoning- Whitt Real Estate Investments, Inc.- +/- 0.689-acre 703 W. McKinley Street from R-20, Residential District, to R-8, Residential District ............................................................................ Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Final Plat Reapproval- Potters Mill",
+          "context": "Final Plat Reapproval- Potters Mill",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "277 Emerson Drive",
+          "case": "VAR Variance- Board of Adjustment- 277 Emerson Drive- Riparian Buffer Impacts to Zone 2 & Setb",
+          "context": "Variance- Board of Adjustment- 277 Emerson Drive- Riparian Buffer Impacts to Zone 2 & Setback Variance ................................. Ashley Ownbey, Development Director",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "403 E. McPherson Street",
+          "case": "VAR Variance- Board of Adjustment- 403 E. McPherson Street Accessory Dwelling Unit............",
+          "context": "Variance- Board of Adjustment- 403 E. McPherson Street Accessory Dwelling Unit................................................................................ Ms. Ownbey",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-05-04",
+      "ti": true,
+      "title": "City Council Meeting: May 4, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-may-4-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-october-20-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/10/agenda-october-20-2026-2ea256d5.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-october-20-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Ordinance to Extend the Corporate Limits ........................ Lawson Brown, City Attor",
+          "context": "Ordinance to Extend the Corporate Limits ........................ Lawson Brown, City Attorney Voluntary Contiguous Annexation- Lebanon Road 3, LLC- Tupelo North",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Conditional Rezoning......................................... Ashley Ownbey, Development D",
+          "context": "Conditional Rezoning......................................... Ashley Ownbey, Development Director TMTLA Associates- Gardens on 11th +/- 13.96-acre property on S. Eleventh Street- R-8 (CD) to R-8 (CD) to allow for a multifamily development of 120 units",
+          "pins": []
+        },
+        {
+          "acres": "0.69",
+          "address": "3970 Wilson Road",
+          "case": "REZ Conditional Rezoning......................................................................",
+          "context": "Conditional Rezoning................................................................................... Ms. Ownbey Roger Shields- Seven Brew- +/- 0.69 acre of a +/- 5.8-acre property at 3970 Wilson Road, R-20, Residential District, to B-2 (CD), General Business Conditional District, for a drive-thro",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-20",
+      "ti": true,
+      "title": "City Council Meeting: October 20, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-october-20-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-september-8-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/09/agenda-september-8-2026-5a991919.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-meeting-september-8-2026",
+      "items": [
+        {
+          "acres": null,
+          "address": "3803 West Ten Road",
+          "case": "ANX Voluntary Annexation Agreement- 3803 West Ten Road .......................................",
+          "context": "Voluntary Annexation Agreement- 3803 West Ten Road .................................................................................................. Mr. Brown",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Voluntary Contiguous Annexation Petition- Tupelo North",
+          "context": "Voluntary Contiguous Annexation Petition- Tupelo North",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-08",
+      "ti": true,
+      "title": "City Council Meeting: September 8, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-september-8-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-special-meeting-april-9-2026": {
+      "baseline": true,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/04/d651bc51-agenda-april-9-2026-special-meeting-bws-and-reac.pdf",
+      "first_seen": "2026-12-17",
+      "id": "meb-city-council-special-meeting-april-9-2026",
+      "items": [],
+      "meeting_date": "2026-04-09",
+      "ti": true,
+      "title": "City Council Special Meeting: April 9, 2026",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-special-meeting-april-9-2026/",
+      "web_checked": true
+    }
+  },
   "baseline": false,
+  "meetings": [],
+  "project_checked": "2026-12-17",
   "project_coverage": "available",
-  "project_success": "2026-12-16"
+  "project_success": "2026-12-17",
+  "review_conflicts": []
 }

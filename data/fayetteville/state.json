@@ -1,6 +1,358 @@
 {
-  "agendas": {},
-  "meetings": [],
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 2,
+  "agenda_result_count": 18,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "lg1610": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/8/1610_A_City_Council_Regular_Meeting_26-08-24_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1610",
+      "items": [
+        {
+          "acres": "61",
+          "address": "610 E Russell Street",
+          "case": "SUP 26-02",
+          "context": "Conservation District (CD) to Heavy Industrial (HI) - [Revised to meet the Planning Commission\u2019s recommendation to only rezone 61+/- acres to HI retaining the existing CD district as well]. ..Title 7.0A6 26-0549 Approve SUP26-02 Order of Approval - Findings of Fact: Special Use Permit to allow for S",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-24",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-08-24",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1610&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1611": {
+      "baseline": true,
+      "board": "City Council Work Session",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/9/1611_A_City_Council_Work_Session_26-09-08_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1611",
+      "items": [],
+      "meeting_date": "2026-09-08",
+      "ti": true,
+      "time": "14:00",
+      "title": "City Council Work Session 2026-09-08",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1611&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1612": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/9/1612_A_City_Council_Regular_Meeting_26-09-14_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1612",
+      "items": [],
+      "meeting_date": "2026-09-14",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-09-14",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1612&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1613": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/9/1613_A_City_Council_Regular_Meeting_26-09-28_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1613",
+      "items": [],
+      "meeting_date": "2026-09-28",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-09-28",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1613&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1614": {
+      "baseline": true,
+      "board": "City Council Work Session",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/10/1614_A_City_Council_Work_Session_26-10-05_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1614",
+      "items": [],
+      "meeting_date": "2026-10-05",
+      "ti": true,
+      "time": "14:00",
+      "title": "City Council Work Session 2026-10-05",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1614&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1615": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/10/1615_A_City_Council_Regular_Meeting_26-10-12_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1615",
+      "items": [],
+      "meeting_date": "2026-10-12",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-10-12",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1615&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1617": {
+      "baseline": true,
+      "board": "City Council Work Session",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/11/1617_A_City_Council_Work_Session_26-11-02_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1617",
+      "items": [],
+      "meeting_date": "2026-11-02",
+      "ti": true,
+      "time": "14:00",
+      "title": "City Council Work Session 2026-11-02",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1617&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1618": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/11/1618_A_City_Council_Regular_Meeting_26-11-09_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1618",
+      "items": [],
+      "meeting_date": "2026-11-09",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-11-09",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1618&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1631": {
+      "baseline": true,
+      "board": "Planning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/10/1631_A_Planning_Commission_26-10-20_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1631",
+      "items": [],
+      "meeting_date": "2026-10-20",
+      "ti": true,
+      "time": "18:00",
+      "title": "Planning Commission 2026-10-20",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1631&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1632": {
+      "baseline": true,
+      "board": "Planning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/11/1632_A_Planning_Commission_26-11-17_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1632",
+      "items": [],
+      "meeting_date": "2026-11-17",
+      "ti": true,
+      "time": "18:00",
+      "title": "Planning Commission 2026-11-17",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1632&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1642": {
+      "baseline": true,
+      "board": "Zoning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/9/1642_A_Zoning_Commission_26-09-08_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1642",
+      "items": [
+        {
+          "acres": null,
+          "address": "521 Suffolk Court",
+          "case": "A26-34",
+          "context": "(910) 433-1FAY (1329) Meeting Agenda - Final Zoning Commission Tuesday, September 8, 2026 6:00 PM City Hall, St. Avold Conference Room 1.0 CALL TO ORDER 2.0 APPROVAL OF AGENDA 3.0 CONSENT 3.01 26-0562 A26-34 . Order of Approval - Findings of Fact: A variance request to reduce required setbacks at 52",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "514 Quality Rd",
+          "case": "A26-35",
+          "context": "Site Plan 3.02 26-0591 Approval of Meeting Minutes: August 11, 2026, meeting Council District(s): All Attachments: Zoning Commission Meeting Minutes September 8,2026 4.0 EVIDENTIARY HEARINGS 4.01 26-0588 A26-35 : A variance request to reduce required setbacks at 514 Quality Rd (0426944091000), owned",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-08",
+      "ti": true,
+      "time": "18:00",
+      "title": "Zoning Commission 2026-09-08",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1642&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1643": {
+      "baseline": true,
+      "board": "Zoning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/10/1643_A_Zoning_Commission_26-10-13_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1643",
+      "items": [
+        {
+          "acres": null,
+          "address": "5103 Hayden Lane",
+          "case": "A26-33",
+          "context": "(910) 433-1FAY (1329) Meeting Agenda - Final Zoning Commission Tuesday, October 13, 2026 6:00 PM City Hall, Lafayette Conference Room 1.0 CALL TO ORDER 2.0 APPROVAL OF AGENDA 3.0 CONSENT 3.01 26-0681 A26-33 : Order to Approve Findings of Fact: A variance at 5103 Hayden Lane (0405976938000) to reduce",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "5103 Hayden Lane",
+          "case": "A26-35",
+          "context": ": Order to Approve Findings of Fact: A variance at 5103 Hayden Lane (0405976938000) to reduce the rear setback to 24 feet in a Single-Family Residential 10 (SF-10) zoning district owned by Raffaella Massa of Castle Rising Properties LLC. 3.02 26-0614 A26-35 Order of Approval - Findings of Fact: A va",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "514 Quality Rd",
+          "case": "A26-36",
+          "context": "Order of Approval - Findings of Fact: A variance request to reduce required setbacks at 514 Quality Rd (0426944091000), owned by Saribet M. Sandoval and Carmelo S. Noyola. 3.03 26-0663 A26-36 : Order of Denial - Findings of Fact: A variance at 505 Broadgate Road (0531664085000) to reduce the rear ya",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "2951 Darien Dr",
+          "case": "A26-45",
+          "context": "Broadgate Road (0531664085000) to reduce the rear yard setback from 35 feet to 25 feet a Single-Family Residential 10 (SF-10) zoning district owned by Rose Builders Inc. 3.04 26-0635 Approval of Meeting Minutes: September 8, 2026, meeting ..Title 4.0 EVIDENTIARY HEARINGS 4.01 26-0632 A26-45 : A vari",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "2951 Darien Dr",
+          "case": "A26-46",
+          "context": ": A variance at 2951 Darien Dr. (0426781549000) to reduce the corner side setback from 30 ft. to 20 ft. in a Single-Family Residential 10 (SF-10) zoning district owned by Donald & Tonya Watkins. ..Title 4.02 26-0652 A26-46 : A variance at 333 Rhew St (0418275618000) to reduce the rear setback from 3",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-13",
+      "ti": true,
+      "time": "18:00",
+      "title": "Zoning Commission 2026-10-13",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1643&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1644": {
+      "baseline": true,
+      "board": "Zoning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/11/1644_A_Zoning_Commission_26-11-10_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1644",
+      "items": [
+        {
+          "acres": null,
+          "address": "2951 Darien Dr",
+          "case": "A26-45",
+          "context": "(910) 433-1FAY (1329) Meeting Agenda - Final Zoning Commission Tuesday, November 10, 2026 6:00 PM City Hall, Lafayette Conference Room 1.0 CALL TO ORDER 2.0 APPROVAL OF AGENDA 3.0 CONSENT 3.01 A26-45 . Order of Approval - Findings of Fact :A variance at 2951 Darien Dr. (0426781549000) to reduce the ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "2951 Darien Dr",
+          "case": "A26-46",
+          "context": "pproval - Findings of Fact :A variance at 2951 Darien Dr. (0426781549000) to reduce the corner side setback from 30 ft. to 20 ft. in a Single-Family Residential 10 (SF-10) zoning district owned by Donald & Tonya Watkins. Recommendation: Option 1 above - Approve the drafted Findings of Fact 3.02 A26-",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "4431 Bragg Boulevard",
+          "case": "A26-55",
+          "context": "vocation of building, electrical, mechanical, and plumbing permits for property located at 4431 Bragg Boulevard (REID # 0418553607000), owned by 4311 Bragg, LLC..Title 3.04 Approval of Meeting Minutes: October 13, 2026 Recommendation: Option 1: Approve draft minutes. 4.0 EVIDENTIARY HEARINGS 4.01 A2",
+          "pins": [
+            "0426928666"
+          ]
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Site Plan 5.0 PUBLIC HEARING City of Fayetteville Page 1 Printed on 11/3/2026 Zoning Commi",
+          "context": "Site Plan 5.0 PUBLIC HEARING City of Fayetteville Page 1 Printed on 11/3/2026 Zoning Commission Meeting Agenda - Final November 10, 2026 5.01 P26-50. A request to initially zone an unaddressed parcel at Aviation Parkway (REID #0435351120000",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-10",
+      "ti": true,
+      "time": "18:00",
+      "title": "Zoning Commission 2026-11-10",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1644&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1645": {
+      "baseline": true,
+      "board": "Zoning Commission",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/12/1645_A_Zoning_Commission_26-12-08_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1645",
+      "items": [
+        {
+          "acres": null,
+          "address": "2217 Jumalon Street",
+          "case": "A26-55",
+          "context": "(910) 433-1FAY (1329) Meeting Agenda - Final Zoning Commission Tuesday, December 8, 2026 6:00 PM City Hall, Lafayette Conference Room 1.0 CALL TO ORDER 2.0 APPROVAL OF AGENDA 3.0 CONSENT 3.01 A26-55 . Order of Approval - Findings of Fact: A variance at 2217 Jumalon Street, (REID: 0426928666000) to r",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "306 Woodcrest Rd",
+          "case": "A26-57",
+          "context": "Family Residential 10 (SF-10) zoning district owned by Sewak LLC. Recommendation: Option 1 - Approve the drafted Findings of Fact 3.02 Approval of Meeting Minutes: November 10, 2026, meeting ..Title Recommendation: Option 1: Approve draft minutes. 4.0 EVIDENTIARY HEARINGS 4.01 A26-57 : A variance at",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-08",
+      "ti": true,
+      "time": "18:00",
+      "title": "Zoning Commission 2026-12-08",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1645&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1657": {
+      "baseline": true,
+      "board": "City Council Special Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/12/1657_A_City_Council_Special_Meeting_26-12-07_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1657",
+      "items": [],
+      "meeting_date": "2026-12-07",
+      "ti": true,
+      "time": "14:00",
+      "title": "City Council Special Meeting 2026-12-07",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1657&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    },
+    "lg1663": {
+      "baseline": true,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "file_url": "https://legistar.granicus.com/cityoffayetteville/meetings/2026/10/1663_A_City_Council_Regular_Meeting_26-10-26_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-17",
+      "id": "lg1663",
+      "items": [],
+      "meeting_date": "2026-10-26",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2026-10-26",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1663&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
+    }
+  },
   "baseline": false,
-  "project_coverage": "not_connected"
+  "meetings": [],
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }

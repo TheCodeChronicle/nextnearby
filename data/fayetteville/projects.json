@@ -1,262 +1,262 @@
 {
-  "publix at rockfish village": {
-    "name": "Publix at Rockfish Village",
-    "kind": "Grocery store",
-    "type": "Grocery store",
+  "0 raeford road (10 acres)": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "0 Raeford Road (10 acres)",
+    "status": "Approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-16"
+  },
+  "127 dunn road": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council approved rezoning to Community Commercial on November 23, 2026. No construction approval inferred.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "127 Dunn Road",
+    "status": "Approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-16"
+  },
+  "2014 progress street": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "2014 Progress Street",
+    "status": "Approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG -2026-01179": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG -2026-01179 for new commercial construction. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "New Commercial Construction",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "626 Hillsboro Street - Inasmuch Gather House",
+    "status": "Permit reported",
+    "type": "New Commercial Construction",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01080": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01080 for new commercial construction,shell. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
     "group": "business",
-    "status": "Open",
+    "kind": "New Commercial Construction,Shell",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Obrecht - Military Business Park - Building A",
+    "status": "Permit reported",
+    "type": "New Commercial Construction,Shell",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01085": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01085 for new commercial construction. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "New Commercial Construction",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "7573 S RAEFORD RD-Panda Express S8-26-D36183",
+    "status": "Permit reported",
+    "type": "New Commercial Construction",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01099": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01099 for new commercial construction. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "New Commercial Construction",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "3895 CLINTON RD -Colts Closet Storage",
+    "status": "Permit reported",
+    "type": "New Commercial Construction",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01103": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01103 for upfit. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Upfit",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "7445 Rockfish Rd Suite 203- Menchies Frozen Yogurt - Fayetteville, NC",
+    "status": "Permit reported",
+    "type": "Upfit",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01115": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01115 for upfit. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Upfit",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "2712 Owen Drive Meat Shop",
+    "status": "Permit reported",
+    "type": "Upfit",
+    "verified_on": "2026-12-16"
+  },
+  "BLDG 2026-01175": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists BLDG 2026-01175 for new commercial construction,new apartment(s) construction,upfit. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "New Commercial Construction,New Apartment(s) Construction,Upfit",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "110 HAY ST- Prior Building - Shell Building Envelope Improvements",
+    "status": "Permit reported",
+    "type": "New Commercial Construction,New Apartment(s) Construction,Upfit",
+    "verified_on": "2026-12-16"
+  },
+  "CU2026-00083": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "City building report lists CU2026-00083 for change of occupant/tenant. This does not establish a start or opening date.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Change of Occupant/Tenant",
+    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
+    "link_label": "Source checked Dec 16, 2026",
+    "manual_review": true,
+    "name": "Maple Street Biscuit Company Fayetteville",
+    "status": "Permit reported",
+    "type": "Change of Occupant/Tenant",
+    "verified_on": "2026-12-16"
+  },
+  "publix at rockfish village": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "Publix confirms an October 21, 2026 opening at 7465 Rockfish Road.",
+    "first_seen": "2026-12-16",
+    "group": "business",
+    "kind": "Grocery store",
     "link": "https://corporate.publix.com/newsroom/news-stories/10212026---publix-opens-new-store-in-fayetteville-north-carolina",
     "link_label": "Source checked Dec 16, 2026",
     "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
+    "name": "Publix at Rockfish Village",
+    "status": "Open",
+    "type": "Grocery store",
+    "verified_on": "2026-12-16"
   },
   "the courts at glenville lake": {
-    "name": "The Courts at Glenville Lake",
-    "kind": "Public recreation",
-    "type": "Public recreation",
-    "group": "other",
-    "status": "Completed",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
     "description": "City reports completion of the tennis center at 730 Filter Plant Drive.",
+    "first_seen": "2026-12-16",
+    "group": "other",
+    "kind": "Public recreation",
     "link": "https://www.fayettevillenc.gov/Media-Releases/City-to-host-ribbon-cutting-for-new-tennis-center",
     "link_label": "Source checked Dec 16, 2026",
     "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "127 dunn road": {
-    "name": "127 Dunn Road",
-    "kind": "Rezoning",
-    "type": "Rezoning",
-    "group": "other",
-    "status": "Approved",
-    "description": "Council approved rezoning to Community Commercial on November 23, 2026. No construction approval inferred.",
-    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "2014 progress street": {
-    "name": "2014 Progress Street",
-    "kind": "Rezoning",
-    "type": "Rezoning",
-    "group": "other",
-    "status": "Approved",
-    "description": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
-    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "0 raeford road (10 acres)": {
-    "name": "0 Raeford Road (10 acres)",
-    "kind": "Rezoning",
-    "type": "Rezoning",
-    "group": "other",
-    "status": "Approved",
-    "description": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
-    "link": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01175": {
-    "name": "110 HAY ST- Prior Building - Shell Building Envelope Improvements",
-    "kind": "New Commercial Construction,New Apartment(s) Construction,Upfit",
-    "type": "New Commercial Construction,New Apartment(s) Construction,Upfit",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01175 for new commercial construction,new apartment(s) construction,upfit. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG -2026-01179": {
-    "name": "626 Hillsboro Street - Inasmuch Gather House",
-    "kind": "New Commercial Construction",
-    "type": "New Commercial Construction",
-    "group": "other",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG -2026-01179 for new commercial construction. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01103": {
-    "name": "7445 Rockfish Rd Suite 203- Menchies Frozen Yogurt - Fayetteville, NC",
-    "kind": "Upfit",
-    "type": "Upfit",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01103 for upfit. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01115": {
-    "name": "2712 Owen Drive Meat Shop",
-    "kind": "Upfit",
-    "type": "Upfit",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01115 for upfit. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01080": {
-    "name": "Obrecht - Military Business Park - Building A",
-    "kind": "New Commercial Construction,Shell",
-    "type": "New Commercial Construction,Shell",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01080 for new commercial construction,shell. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01085": {
-    "name": "7573 S RAEFORD RD-Panda Express S8-26-D36183",
-    "kind": "New Commercial Construction",
-    "type": "New Commercial Construction",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01085 for new commercial construction. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "BLDG 2026-01099": {
-    "name": "3895 CLINTON RD -Colts Closet Storage",
-    "kind": "New Commercial Construction",
-    "type": "New Commercial Construction",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists BLDG 2026-01099 for new commercial construction. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
-  },
-  "CU2026-00083": {
-    "name": "Maple Street Biscuit Company Fayetteville",
-    "kind": "Change of Occupant/Tenant",
-    "type": "Change of Occupant/Tenant",
-    "group": "business",
-    "status": "Permit reported",
-    "description": "City building report lists CU2026-00083 for change of occupant/tenant. This does not establish a start or opening date.",
-    "link": "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-    "link_label": "Source checked Dec 16, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-16",
-    "first_seen": "2026-12-16",
-    "baseline": false,
-    "dates": {
-      "proposed": null,
-      "approved": null,
-      "construction_start": null,
-      "completed": null
-    }
+    "name": "The Courts at Glenville Lake",
+    "status": "Completed",
+    "type": "Public recreation",
+    "verified_on": "2026-12-16"
   }
 }
