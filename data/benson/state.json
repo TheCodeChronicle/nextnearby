@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-17",
+  "agenda_checked": "2026-12-18",
   "agenda_errors": 0,
   "agenda_result_count": 322,
-  "agenda_success": "2026-12-17",
+  "agenda_success": "2026-12-18",
   "agendas": {
     "bb266811": {
       "baseline": false,
@@ -5012,17 +5012,8 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Town Council Regular",
-      "canceled": false,
-      "date": "2026-12-17",
-      "time": "19:00",
-      "title": "Town Council Regular",
-      "url": "https://meetings.boardbook.org/Public/Agenda/1593?meeting=781574"
-    }
-  ],
-  "project_checked": "2026-12-17",
+  "meetings": [],
+  "project_checked": "2026-12-18",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

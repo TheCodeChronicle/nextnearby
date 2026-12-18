@@ -1079,6 +1079,36 @@
     "status_changed": null,
     "type": "Commercial"
   },
+  "dev:190": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Location: 108 and 204 Pearces Rd and 301 Jones St.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "hearing_date": null,
+    "id": 190,
+    "key": "dev:190",
+    "kind": "Commercial",
+    "lat": 35.839853,
+    "link": "https://townofzebulonnc.sites.thrillshare.com/o/planning/page/247fitnessclub",
+    "link_label": "Plans and details",
+    "lon": -78.323173,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "24/7 Fitness Club",
+    "non_res_sq_ft": null,
+    "number": null,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Commercial"
+  },
   "dev:34": {
     "baseline": true,
     "dates": {

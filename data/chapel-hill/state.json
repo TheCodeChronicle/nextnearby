@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-17",
+  "agenda_checked": "2026-12-18",
   "agenda_errors": 0,
-  "agenda_result_count": 33,
-  "agenda_success": "2026-12-17",
+  "agenda_result_count": 34,
+  "agenda_success": "2026-12-18",
   "agendas": {
     "lg2285": {
       "baseline": true,
@@ -678,12 +678,36 @@
       "title": "Board of Adjustment 2026-12-03",
       "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2444&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188",
       "web_checked": true
+    },
+    "lg2497": {
+      "baseline": false,
+      "board": "Historic District Commission",
+      "canceled": false,
+      "file_url": "https://chapelhill.legistar1.com/chapelhill/meetings/2027/1/2497_A_Historic_District_Commission_27-01-12_Meeting_Agenda.pdf",
+      "first_seen": "2026-12-18",
+      "id": "lg2497",
+      "items": [],
+      "meeting_date": "2027-01-12",
+      "ti": true,
+      "time": "18:30",
+      "title": "Historic District Commission 2027-01-12",
+      "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2497&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": [],
-  "project_checked": "2026-12-17",
+  "meetings": [
+    {
+      "board": "Historic District Commission",
+      "canceled": false,
+      "date": "2027-01-12",
+      "time": "18:30",
+      "title": "Historic District Commission",
+      "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2497&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188"
+    }
+  ],
+  "project_checked": "2026-12-18",
   "project_coverage": "available",
-  "project_success": "2026-12-17",
+  "project_success": "2026-12-18",
   "review_conflicts": []
 }

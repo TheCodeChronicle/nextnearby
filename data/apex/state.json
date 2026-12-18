@@ -1,28 +1,10 @@
 {
-  "agenda_checked": "2026-12-17",
+  "agenda_checked": "2026-12-18",
   "agenda_errors": 0,
   "agenda_result_count": 0,
   "agendas": {},
   "baseline": false,
   "meetings": [
-    {
-      "board": "Town Council",
-      "canceled": false,
-      "date": "2026-12-17",
-      "location": "Town Hall - 73 Hunter Street  Apex NC 27502",
-      "time": "16:45",
-      "title": "Special Town Council Meeting - Board of Adjustment Interviews",
-      "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-    },
-    {
-      "board": "Town Council",
-      "canceled": false,
-      "date": "2026-12-17",
-      "location": "Town Hall - 73 Hunter Street  Apex NC 27502",
-      "time": "18:00",
-      "title": "Regular Town Council Meeting",
-      "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
-    },
     {
       "board": "Planning Board",
       "canceled": false,
@@ -501,8 +483,8 @@
       "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
     }
   ],
-  "project_checked": "2026-12-17",
+  "project_checked": "2026-12-18",
   "project_coverage": "available",
-  "project_success": "2026-12-17",
+  "project_success": "2026-12-18",
   "review_conflicts": []
 }

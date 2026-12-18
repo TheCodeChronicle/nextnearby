@@ -502,6 +502,14 @@
     {
       "board": "Town Council",
       "canceled": false,
+      "date": "2027-01-12",
+      "time": "18:00",
+      "title": "Town Council Workshop Meeting",
+      "url": "https://hollyspringsnc.portal.civicclerk.com/event/858/files"
+    },
+    {
+      "board": "Town Council",
+      "canceled": false,
       "date": "2027-01-19",
       "time": "19:00",
       "title": "Town Council Business Meeting",
@@ -530,6 +538,14 @@
       "time": "15:00",
       "title": "Land Use Advisory Committee",
       "url": "https://hollyspringsnc.portal.civicclerk.com/event/846/files"
+    },
+    {
+      "board": "Town Council",
+      "canceled": false,
+      "date": "2027-02-04",
+      "time": "13:00",
+      "title": "Mayor and Council Annual Retreat",
+      "url": "https://hollyspringsnc.portal.civicclerk.com/event/870/files"
     },
     {
       "board": "Town Council",
@@ -574,6 +590,14 @@
     {
       "board": "Town Council",
       "canceled": false,
+      "date": "2027-03-09",
+      "time": "18:00",
+      "title": "Town Council Workshop Meeting",
+      "url": "https://hollyspringsnc.portal.civicclerk.com/event/860/files"
+    },
+    {
+      "board": "Town Council",
+      "canceled": false,
       "date": "2027-03-16",
       "time": "19:00",
       "title": "Town Council Business Meeting",
@@ -602,6 +626,14 @@
       "time": "15:00",
       "title": "Land Use Advisory Committee",
       "url": "https://hollyspringsnc.portal.civicclerk.com/event/848/files"
+    },
+    {
+      "board": "Town Council",
+      "canceled": false,
+      "date": "2027-04-13",
+      "time": "18:00",
+      "title": "Town Council Workshop Meeting",
+      "url": "https://hollyspringsnc.portal.civicclerk.com/event/861/files"
     }
   ],
   "project_checked": "2026-12-18",

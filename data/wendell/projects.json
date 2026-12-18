@@ -693,11 +693,11 @@
     "baseline": true,
     "dates": {
       "approved": null,
-      "completed": null,
-      "construction_start": "2025-11-24",
+      "completed": "2026-12-18",
+      "construction_start": null,
       "proposed": null
     },
-    "description": "Site work has begun on Lowes Foods grocery store and other commercial buildings.",
+    "description": "Site work has been completed on Lowes Foods grocery store and other commercial buildings.",
     "first_seen": "2026-12-03",
     "group": "business",
     "hearing_date": null,
@@ -714,9 +714,9 @@
     "name": "Wendell Commons",
     "non_res_sq_ft": null,
     "number": null,
-    "previous_status": null,
-    "status": "Under Construction",
-    "status_changed": null,
+    "previous_status": "Under Construction",
+    "status": "Completed",
+    "status_changed": "2026-12-18",
     "type": "Commercial"
   },
   "oid:137": {
