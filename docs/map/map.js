@@ -28,6 +28,7 @@
   };
  }
  const colors={business:"#087d65",homes:"#245ba2",other:"#8054aa"};
+ let places={};
  let map=null, layer=null, rows=[], matching=[], markers=[], limit=40, omitted=0;
  function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
  function link(parent,r){
@@ -72,16 +73,25 @@
    if(layer)layer.clearLayers();markers=[];
    if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
    const standalone=matching.filter(r=>r.directory_only).length;
-   count.textContent=(matching.length-standalone)+" mapped projects · "+standalone+" additional business locations · "+omitted+" records lack usable coordinates"+(map?"":" · Map unavailable; list remains available.");
+   const place=places[town.value];
+   const missing=place?place.unmapped:omitted;
+   count.textContent=(matching.length-standalone)+" mapped projects · "+standalone+" additional business locations"+(map?"":" · Map unavailable; list remains available.");
+   if(missing){
+    add(count,"span"," · "+missing+(missing===1?" project lacks":" projects lack")+" coordinates "+(place?"in "+town.value:"across all locations")+". ");
+    if(place&&/^[a-z0-9-]+$/.test(place.slug))add(count,"a","View "+town.value+" records").href="../"+place.slug+"/";
+   }
+   const noPins=place&&!rows.some(r=>r.town===town.value);
+   el("development-map").hidden=!map||!!noPins;
+   el("map-fit").hidden=!map||!!noPins;
    limit=40;showList();fit();
    list.scrollTop=0;
-   if(!matching.length)add(list,"p","No matching locations. Clear filters or try another town.");
+   if(!matching.length)add(list,"p",noPins?"No verified map positions yet. Use the town page for local records.":"No matching locations. Clear filters or try another town.");
  }
  try{
-   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();rows=[...data.records,...(data.business_locations||[])];omitted=data.missing_or_invalid_coordinates;
+   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();places=data.places||{};rows=[...data.records,...(data.business_locations||[])];omitted=data.missing_or_invalid_coordinates;
    for(const r of rows)if(r.stage==="propsoed")r.stage="proposed";
    if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);const pane=map.getPane("tilePane");if(getComputedStyle(pane).position!=="absolute"){map.remove();map=null;layer=null;}else if(typeof ResizeObserver!=="undefined"){new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(el("development-map"));}}
-   for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set(rows.map(r=>r[key]))].sort()){const o=add(select,"option",value);o.value=value;}
+   for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set([...rows.map(r=>r[key]),...(key==="town"?Object.keys(places):[])])].sort()){const o=add(select,"option",value);o.value=value;}
    if(!map){el("development-map").hidden=true;el("map-fit").hidden=true;}
    const params=new URLSearchParams(location.search);
    query.value=params.get("q")||"";

@@ -25,6 +25,13 @@ class CumberlandTests(unittest.TestCase):
                     self.assertTrue(row["link"].startswith("https://"))
                     date.fromisoformat(row["verified_on"])
 
+    def test_map_directory(self):
+        from publish_map import collect
+        data = collect(ROOT)
+        self.assertEqual(sum(p["unmapped"] for p in data["places"].values()),data["missing_or_invalid_coordinates"])
+        for town in TOWNS:
+            self.assertEqual(data["places"][town.replace("-"," ").title()]["slug"],town)
+
     def test_minutes_are_not_agendas(self):
         day = date(2026,12,17)
         good = '<a href="/2026-9-8-Minutes-Town-Council.pdf">September</a>'

@@ -68,6 +68,10 @@ with sync_playwright() as p:
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   probe.locator(".town-bottom a").first.click()
   assert probe.url==base+"/"
+  probe.goto(base+"/map/?town=Linden")
+  probe.locator("#map-count a[href='../linden/']").wait_for()
+  probe.locator("#map-town").select_option(label="Hope Mills")
+  probe.locator("#map-list button").first.wait_for()
   probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)

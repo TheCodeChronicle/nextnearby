@@ -45,14 +45,15 @@ def collect(root):
     today=datetime.now(ZoneInfo('America/New_York')).date()
     reviews,reports=load_reviews(root),load_reports(root)
     extra = directory.project_listings(root,today)
-    slugs = {}
+    slugs, places = {}, {}
     for path in sorted((root / "towns").glob("*.json")):
         town = json.loads(path.read_text())
         slug = town["slug"]
-        slugs[town["name"]] = slug
         source = root / "data" / slug / "projects.json"
         if not source.is_file() or not (root / "docs" / slug / "index.html").is_file():
             continue
+        slugs[town["name"]] = slug
+        places[town["name"]] = dict(slug=slug,unmapped=0)
         for key, p in json.loads(source.read_text()).items():
             group = render.project_group(p)
             if not p.get("name") or group not in {"business", "homes", "other"}:
@@ -63,6 +64,7 @@ def collect(root):
                 point = business_point(business, today)
             if point is None:
                 skipped += 1
+                places[town["name"]]["unmapped"] += 1
                 continue
             rows.append(dict(name=p["name"], town=town["name"], slug=slug, group=group,
                              stage=render.effective_status(p) or "unknown",
@@ -96,7 +98,7 @@ def collect(root):
                 stage="Shared site" if b.get("site") else b["label"],
                 coordinates=point,businesses=[],directory_only=True))
             site["businesses"].append(b)
-    return {"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
+    return {"places":places,"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
 
 def generate(root=ROOT):
     folder = root / "docs" / "map"
