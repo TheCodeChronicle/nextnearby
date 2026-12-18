@@ -1,10 +1,10 @@
 {
   "generated": "2026-12-17",
   "counts": {
-    "available": 32,
+    "available": 35,
     "empty_source": 4,
     "source_error": 1,
-    "not_connected": 14,
+    "not_connected": 22,
     "unknown": 0
   },
   "sources": [
@@ -150,6 +150,32 @@
       "url": "../durham/"
     },
     {
+      "area": "Eastover",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../eastover/",
+      "alternatives": []
+    },
+    {
+      "area": "Eastover",
+      "source": "Meeting minutes index",
+      "status": "available",
+      "url": "../eastover/"
+    },
+    {
+      "area": "Falcon",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../falcon/",
+      "alternatives": []
+    },
+    {
+      "area": "Falcon",
+      "source": "Meeting minutes index",
+      "status": "available",
+      "url": "../falcon/"
+    },
+    {
       "area": "Fayetteville",
       "source": "Development map",
       "status": "not_connected",
@@ -188,6 +214,13 @@
       "url": "../garner/"
     },
     {
+      "area": "Godwin",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../godwin/",
+      "alternatives": []
+    },
+    {
       "area": "Hillsborough",
       "source": "Development map",
       "status": "not_connected",
@@ -205,6 +238,13 @@
       "source": "Development map",
       "status": "available",
       "url": "../holly-springs/"
+    },
+    {
+      "area": "Hope Mills",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../hope-mills/",
+      "alternatives": []
     },
     {
       "area": "Kenly",
@@ -254,6 +294,13 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "area": "Linden",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../linden/",
+      "alternatives": []
     },
     {
       "area": "Mebane",
@@ -328,6 +375,33 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "area": "Spring Lake",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../spring-lake/",
+      "alternatives": []
+    },
+    {
+      "area": "Stedman",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../stedman/",
+      "alternatives": []
+    },
+    {
+      "area": "Wade",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../wade/",
+      "alternatives": []
+    },
+    {
+      "area": "Wade",
+      "source": "Meeting minutes index",
+      "status": "available",
+      "url": "../wade/"
     },
     {
       "area": "Wake Forest",

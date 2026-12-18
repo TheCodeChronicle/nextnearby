@@ -1,6 +1,1043 @@
 {
-  "agendas": {},
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 48,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "215": {
+      "baseline": true,
+      "board": "Zoning Board",
+      "first_seen": "2026-12-17",
+      "id": "215",
+      "items": [],
+      "meeting_date": "2015-01-26",
+      "ti": true,
+      "title": "Notice of Cancellation-ZB-January 26, 2015",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01262015-215",
+      "web_checked": true
+    },
+    "655": {
+      "baseline": true,
+      "board": "Board of Adjustment",
+      "first_seen": "2026-12-17",
+      "id": "655",
+      "items": [
+        {
+          "acres": "10.08",
+          "address": "4221 Black Bride Road",
+          "case": "REZ PUBLIC HEARING. CASE P22-01-HM: Consideration of a Special Use Permit to allow a day care",
+          "context": "PUBLIC HEARING. CASE P22-01-HM: Consideration of a Special Use Permit to allow a day care facility in a RR Rural Residential/CZ Conditional Zoning district on 10.08 +/- acres, located at 4221 Black Bride Road; submitted by Charlotte and Thurston Robinson (agent) on behalf of Charlotte and Thurston R",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2022-08-29",
+      "ti": true,
+      "title": "Board of Adjustment Special Meeting August 29, 2022",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_08292022-655",
+      "web_checked": true
+    },
+    "821": {
+      "baseline": true,
+      "board": "Economic Development Committee",
+      "first_seen": "2026-12-17",
+      "id": "821",
+      "items": [],
+      "meeting_date": "2025-01-14",
+      "ti": true,
+      "title": "Economic Development Committee Meeting Minutes- January 14, 2025",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01142025-821",
+      "web_checked": true
+    },
+    "822": {
+      "baseline": true,
+      "board": "Economic Development Committee",
+      "first_seen": "2026-12-17",
+      "id": "822",
+      "items": [],
+      "meeting_date": "2025-04-04",
+      "ti": true,
+      "title": "Economic Development Committee Meeting Minutes- April 4, 2025",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_04042025-822",
+      "web_checked": true
+    },
+    "845": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "845",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Plat book and page numbers CHECK PAYABLE TO TOWN OF HOPE MILLS IN THE AMOUNT OF $500.00 FO",
+          "context": "Plat book and page numbers CHECK PAYABLE TO TOWN OF HOPE MILLS IN THE AMOUNT OF $500.00 FOR VOLUNTARY ANNEXATION FEE MUST BE SUBMITTED. * (Per the Secretary of State\u2019s Office, said plat must be signed by a surveyor but is not required to be sent through any approval process. Per GS 47-30 paragraph g",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Title block: Annexation Map for Town of Hope Mills Annexation File #",
+          "context": "Title block: Annexation Map for Town of Hope Mills Annexation File #",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX b. Approval of Resolution R2026-001 Fixing Date of Public Hearing for Annexation A2025-011",
+          "context": "b. Approval of Resolution R2026-001 Fixing Date of Public Hearing for Annexation A2025-011 Barham Builders, Inc PIN 040-38-57431 (TAB 4)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-01-05",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- January 5, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01052026-845",
+      "web_checked": true
+    },
+    "847": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "847",
+      "items": [],
+      "meeting_date": "2026-01-05",
+      "ti": true,
+      "title": "Agenda Special Meeting - January 5, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01052026-847",
+      "web_checked": true
+    },
+    "848": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "848",
+      "items": [],
+      "meeting_date": "2026-01-20",
+      "ti": true,
+      "title": "Agenda Special Meeting- January 20, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01202026-848",
+      "web_checked": true
+    },
+    "849": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "849",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Annexation Ordinance A2025-011",
+          "context": "Annexation Ordinance A2025-011",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Staff is requesting authorization to proceed with initially zoning the property under the",
+          "context": "Staff is requesting authorization to proceed with initially zoning the property under the R7.5 Residential District. Annexation Ordinance A2025-011",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Town of Hope Mills voted to accept the petition for annexation on December 1, 2025, submit",
+          "context": "Town of Hope Mills voted to accept the petition for annexation on December 1, 2025, submitted by Lori Epler dba Larry King & Assoc. (agent) on behalf of Edward Barham dba Barham Builders, LLC (owners)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-01-20",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- January 20, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_01202026-849",
+      "web_checked": true
+    },
+    "851": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "851",
+      "items": [],
+      "meeting_date": "2026-02-16",
+      "ti": true,
+      "title": "Agenda Special Meeting- February 16, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_02162026-851",
+      "web_checked": true
+    },
+    "852": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "852",
+      "items": [],
+      "meeting_date": "2026-02-16",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- February 16, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_02162026-852",
+      "web_checked": true
+    },
+    "854": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "854",
+      "items": [],
+      "meeting_date": "2026-02-06",
+      "ti": true,
+      "title": "Agenda Special Budget Meeting- February 6, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_02062026-854",
+      "web_checked": true
+    },
+    "856": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "856",
+      "items": [],
+      "meeting_date": "2026-03-02",
+      "ti": true,
+      "title": "Agenda Special Meeting- March 2, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03022026-856",
+      "web_checked": true
+    },
+    "857": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "857",
+      "items": [],
+      "meeting_date": "2026-03-18",
+      "ti": true,
+      "title": "Agenda Packet Special Meeting- March 18, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03182026-857",
+      "web_checked": true
+    },
+    "859": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "859",
+      "items": [],
+      "meeting_date": "2026-03-02",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- March 2, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03022026-859",
+      "web_checked": true
+    },
+    "860": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "860",
+      "items": [],
+      "meeting_date": "2026-03-06",
+      "ti": true,
+      "title": "Agenda Packet Special Meeting- March 6, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03062026-860",
+      "web_checked": true
+    },
+    "861": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "861",
+      "items": [],
+      "meeting_date": "2026-03-26",
+      "ti": true,
+      "title": "Agenda Special Meeting- March 26, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03262026-861",
+      "web_checked": true
+    },
+    "863": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "863",
+      "items": [],
+      "meeting_date": "2026-03-25",
+      "ti": true,
+      "title": "Agenda Special Meeting- March 25, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_03252026-863",
+      "web_checked": true
+    },
+    "866": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "866",
+      "items": [],
+      "meeting_date": "2026-04-06",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- April 6, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_04062026-866",
+      "web_checked": true
+    },
+    "871": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "871",
+      "items": [
+        {
+          "acres": "50.76",
+          "address": null,
+          "case": "SP The Town of Hope Mills staff received an application request for site plan",
+          "context": "The Town of Hope Mills staff received an application request for site plan",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP The changes requested to the previously approved site plans include changing the layout of",
+          "context": "The changes requested to the previously approved site plans include changing the layout of the streets and buildings of the apartment buildings, resulting in less disturbed land, as well as making slight changes to the layout of the streets and buildings to have fewer individually owned townhomes",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP ZNG-002-26: Request for site plan revision of previously approved site plans for 50.76 +/",
+          "context": "ZNG-002-26: Request for site plan revision of previously approved site plans for 50.76 +/- ac empty lot, located 973 +/- feet from the southwestern intersection of Golfview Rd & Souchak Dr REID 0414127276000, submitted by GMR Capital, LLC (owners). (TAB 7)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The subject property is adjacent to the Golf Acres subdivision, Town property (previously",
+          "context": "The subject property is adjacent to the Golf Acres subdivision, Town property (previously known as the golf course), and across the street from the Eaglewood Forest subdivision",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Will still adhere to the original conditions that were agreed upon, such as installing the",
+          "context": "Will still adhere to the original conditions that were agreed upon, such as installing the six-foot fence between the apartments and the Golf Acres subdivision and installing the vegetative buffer between the townhomes and the Town property",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-04-20",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- April 20, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_04202026-871",
+      "web_checked": true
+    },
+    "872": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "872",
+      "items": [],
+      "meeting_date": "2026-04-30",
+      "ti": true,
+      "title": "Agenda Packet Special Meeting- April 30, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_04302026-872",
+      "web_checked": true
+    },
+    "874": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "874",
+      "items": [],
+      "meeting_date": "2026-05-04",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- May 4, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_05042026-874",
+      "web_checked": true
+    },
+    "875": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "875",
+      "items": [],
+      "meeting_date": "2026-05-11",
+      "ti": true,
+      "title": "Agenda Special Budget Workshop Meeting- May 11, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_05112026-875",
+      "web_checked": true
+    },
+    "876": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "876",
+      "items": [],
+      "meeting_date": "2026-05-18",
+      "ti": true,
+      "title": "Agenda Special Budget Workshop Meeting- May 18, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_05182026-876",
+      "web_checked": true
+    },
+    "878": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "878",
+      "items": [],
+      "meeting_date": "2026-05-18",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- May 18, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_05182026-878",
+      "web_checked": true
+    },
+    "881": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "881",
+      "items": [],
+      "meeting_date": "2026-06-01",
+      "ti": true,
+      "title": "Agenda Special Budget Workshop Meeting- June 1, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06012026-881",
+      "web_checked": true
+    },
+    "882": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "882",
+      "items": [],
+      "meeting_date": "2026-06-01",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- June 1, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06012026-882",
+      "web_checked": true
+    },
+    "883": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "883",
+      "items": [],
+      "meeting_date": "2026-06-08",
+      "ti": true,
+      "title": "Agenda Special Budget Meeting Workshop- June 8, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06082026-883",
+      "web_checked": true
+    },
+    "884": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "884",
+      "items": [],
+      "meeting_date": "2026-06-08",
+      "ti": true,
+      "title": "Agenda Special Public Hearing Meeting- June 8, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06082026-884",
+      "web_checked": true
+    },
+    "885": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "885",
+      "items": [],
+      "meeting_date": "2026-06-15",
+      "ti": true,
+      "title": "Agenda Special Budget Workshop- June 15, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06152026-885",
+      "web_checked": true
+    },
+    "886": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "886",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Resolution for acceptance of streets in Sweetwater Phase 2. This agenda form has been revi",
+          "context": "Resolution for acceptance of streets in Sweetwater Phase 2. This agenda form has been reviewed by: Initial & Date Town Manager Finance Director Town Attorney Department Head (s) DS 6/2/2026 Town Clerk RESOLUTION ACCEPTING THE STREETS IN SWEETWATER SUBDIVISION PHASE 1 INTO THE HOPE MILLS STREET SYSTE",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Standard Bred Drive 175 Linear Feet WHEREAS, THEREFORE, BE IT RESOLVED, that the Town of H",
+          "context": "Standard Bred Drive 175 Linear Feet WHEREAS, THEREFORE, BE IT RESOLVED, that the Town of Hope Mills Board of Commissioners does hereby find and declare the streets and associated infrastructure, more particularly described above, Sweetwater Subdivision Phase 2, to be added to the Town of Hope Mills ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-06-15",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- June 15, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06152026-886",
+      "web_checked": true
+    },
+    "887": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "887",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 1 month (28 days), per image $200.00 Additional Fees - Optional* Customization fee (for us",
+          "context": "1 month (28 days), per image $200.00 Additional Fees - Optional* Customization fee (for use of custom graphics by Town of Hope Mills employees) $30.00 STORMWATER DEPARTMENT Stormwater Permit Fees Subdivision - $450 + $30 per lot (includes 2 reviews) Site - $450 + $150 per acre",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-06-22",
+      "ti": true,
+      "title": "Agenda Special Meeting- June 22, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06222026-887",
+      "web_checked": true
+    },
+    "890": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "890",
+      "items": [],
+      "meeting_date": "2026-06-29",
+      "ti": true,
+      "title": "Agenda Special Meeting- June 29, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06292026-890",
+      "web_checked": true
+    },
+    "897": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "897",
+      "items": [],
+      "meeting_date": "2026-07-27",
+      "ti": true,
+      "title": "Agenda Special Meeting- July 27, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_07272026-897",
+      "web_checked": true
+    },
+    "910": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "910",
+      "items": [],
+      "meeting_date": "2026-07-09",
+      "ti": true,
+      "title": "Agenda Special Meeting- July 9, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_07092026-910",
+      "web_checked": true
+    },
+    "911": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "911",
+      "items": [],
+      "meeting_date": "2026-08-03",
+      "ti": true,
+      "title": "Agenda Special Meeting- August 3, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_08032026-911",
+      "web_checked": true
+    },
+    "912": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "912",
+      "items": [
+        {
+          "acres": "40.70",
+          "address": null,
+          "case": "ANX Consideration of acceptance of a non- contiguous Annexation Request of 40.70 acres of land",
+          "context": "Consideration of acceptance of a non- contiguous Annexation Request of 40.70 acres of land into the Town Limits A2026-007 and adopt Resolution R2026-014 directing Clerk to investigate the sufficiency of the petition (TAB 8)",
+          "pins": []
+        },
+        {
+          "acres": "4.25",
+          "address": null,
+          "case": "ANX Consideration of acceptance of a non-contiguous Annexation Request of 4.25 acres of land i",
+          "context": "Consideration of acceptance of a non-contiguous Annexation Request of 4.25 acres of land into the Town Limits A2026-006 and adopt Resolution R2026-013 directing Clerk to investigate the sufficiency of the petition (TAB 7)",
+          "pins": []
+        },
+        {
+          "acres": "9.25",
+          "address": null,
+          "case": "ANX Consideration of acceptance of a non-contiguous Annexation Request of 9.25 acres of land i",
+          "context": "Consideration of acceptance of a non-contiguous Annexation Request of 9.25 acres of land into the Town Limits A2026-005 and adopt Resolution R2026-012 directing Clerk to investigate the sufficiency of the petition (TAB 6)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Careful Rezoning Evaluation",
+          "context": "Careful Rezoning Evaluation",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Conditional Zoning PAGES 52, 54 - 55 PLAN AREA GOALS & OBJECTIVES Hope Mills Area Land Use",
+          "context": "Conditional Zoning PAGES 52, 54 - 55 PLAN AREA GOALS & OBJECTIVES Hope Mills Area Land Use Plan (2026), p. 94 - 127 LAND USE GOALS & OBJECTIVES OPEN SPACE COMMERCIAL GOAL",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ PowerPoint Presentation This agenda form has been reviewed by: Initial & Date Town Manager",
+          "context": "PowerPoint Presentation This agenda form has been reviewed by: Initial & Date Town Manager Finance Director Town Attorney Department Head (s) EW Town Clerk THE TOWN OF HOPE MILLS Development Projects Rezoning Request Request to Rezone to: C(P) Planned Commercial District Case# ZNG-003-26 Augus",
+          "pins": []
+        },
+        {
+          "acres": "0.88",
+          "address": "3310 N. Main Street",
+          "case": "REZ ZNG-003-26 Rezoning of 0.88 +/- acres from the R10 Residential District to the C(P) Planne",
+          "context": "ZNG-003-26 Rezoning of 0.88 +/- acres from the R10 Residential District to the C(P) Planned Commercial District within town limits, or to a more restrictive zoning, for the developed area located at 3310 N. Main Street. REID 0414361810000, submitted by The ALMS House, Inc (applicant) & (owners). (TA",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Promote Cohesive, Large-Scale Site Planning",
+          "context": "Promote Cohesive, Large-Scale Site Planning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Promote Coordinated Site Planning & Internal Circulation",
+          "context": "Promote Coordinated Site Planning & Internal Circulation",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB 1 month (28 days), per image $200.00 Additional Fees - Optional* Customization fee (for us",
+          "context": "1 month (28 days), per image $200.00 Additional Fees - Optional* Customization fee (for use of custom graphics by Town of Hope Mills employees) $30.00 STORMWATER DEPARTMENT Stormwater Permit Fees Subdivision - $450 + $30 per lot (includes 2 reviews) Site - $450 + $150 per acre",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB Enhance subdivision identity with coordinated landscaping, entrance features, and maintain",
+          "context": "Enhance subdivision identity with coordinated landscaping, entrance features, and maintained streetscapes",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-03",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- August 3, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_08032026-912",
+      "web_checked": true
+    },
+    "916": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "916",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Adoption of Resolution R2026-021 fixing a date for a public hearing on the question of ann",
+          "context": "Adoption of Resolution R2026-021 fixing a date for a public hearing on the question of annexation (TAB 9)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Adoption of Resolution R2026-022 fixing a date for a public hearing on the question of ann",
+          "context": "Adoption of Resolution R2026-022 fixing a date for a public hearing on the question of annexation (TAB 10)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Adoption of Resolution R2026-023 fixing a date for a public hearing on the question of ann",
+          "context": "Adoption of Resolution R2026-023 fixing a date for a public hearing on the question of annexation (TAB 11)",
+          "pins": []
+        },
+        {
+          "acres": "6.23",
+          "address": null,
+          "case": "ANX Consideration of acceptance of a contiguous Annexation Request of 6.23 acres of land into",
+          "context": "Consideration of acceptance of a contiguous Annexation Request of 6.23 acres of land into the Town Limits A2026-008 and to adopt Resolution R2026-024 directing Clerk to investigate the sufficiency of the petition (TAB 12)",
+          "pins": []
+        },
+        {
+          "acres": "1.49",
+          "address": "4955 Legion Rd",
+          "case": "REZ ZNG-004-26 Rezoning of 1.49 +/- acres from the R15 Residential District to the O&I(P) Offi",
+          "context": "ZNG-004-26 Rezoning of 1.49 +/- acres from the R15 Residential District to the O&I(P) Office and Institutional District within town limits, or to a more restrictive zoning, for the developed area located at 4955 Legion Rd. The rear/eastern portion of the property. REID 0414833559000, submitted by th",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The subject property is adjacent to developed and undeveloped residential properties. To t",
+          "context": "The subject property is adjacent to developed and undeveloped residential properties. To the North, there is the Brookridge Subdivision; to the south, there are the Woodland Ridge Apartments; to the West of the property, there is the Clifton Forge Subdivision; and to the East of the property, there ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-17",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- August 17, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_08172026-916",
+      "web_checked": true
+    },
+    "917": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "917",
+      "items": [],
+      "meeting_date": "2026-08-24",
+      "ti": true,
+      "title": "Agenda Special Meeting - August 24, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_08242026-917",
+      "web_checked": true
+    },
+    "918": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "918",
+      "items": [],
+      "meeting_date": "2026-09-04",
+      "ti": true,
+      "title": "Agenda Special Meeting- September 4, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_09042026-918",
+      "web_checked": true
+    },
+    "924": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "924",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Annexation Ordinance A2026-005",
+          "context": "Annexation Ordinance A2026-005",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Annexation Ordinance A2026-006",
+          "context": "Annexation Ordinance A2026-006",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Annexation Ordinance No. A2026-005 To Extend The Corporate Limits Of The Town",
+          "context": "Approval of Annexation Ordinance No. A2026-005 To Extend The Corporate Limits Of The Town Of Hope Mills, North Carolina (TAB 10)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Annexation Ordinance No. A2026-006 To Extend The Corporate Limits Of The Town",
+          "context": "Approval of Annexation Ordinance No. A2026-006 To Extend The Corporate Limits Of The Town Of Hope Mills, North Carolina (TAB 11)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Annexation Ordinance No. A2026-007 To Extend The Corporate Limits Of The Town",
+          "context": "Approval of Annexation Ordinance No. A2026-007 To Extend The Corporate Limits Of The Town Of Hope Mills, North Carolina (TAB 12)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Resolution R2026-027 Fixing a Date for a Public Hearing on the Question of Ann",
+          "context": "Approval of Resolution R2026-027 Fixing a Date for a Public Hearing on the Question of Annexation A2026-008 (TAB 8)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Board of Commissioners Approved Resolution R2026-021 on August 17, 2026, fixing the public",
+          "context": "Board of Commissioners Approved Resolution R2026-021 on August 17, 2026, fixing the public hearing to today\u2019s meeting, September 21, 2026. Annexation Ordinance A2026-005",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Staff is requesting authorization to proceed with initially zoning the property under R7.5",
+          "context": "Staff is requesting authorization to proceed with initially zoning the property under R7.5 Residential District. Annexation Ordinance A2026-007",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Town of Hope Mills voted to accept the petition for a non- contiguous annexation on August",
+          "context": "Town of Hope Mills voted to accept the petition for a non- contiguous annexation on August 3, 2026, submitted by the Estate of Barbara M. Johnson (applicant) & (owner)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Town of Hope Mills voted to accept the petition for a non-contiguous annexation on August",
+          "context": "Town of Hope Mills voted to accept the petition for a non-contiguous annexation on August 3, 2026, submitted by South Woodland Properties, LLC (applicant) & (owner)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ No one spoke in opposition or support. Commissioner Grilley Mitchell made a motion to clos",
+          "context": "No one spoke in opposition or support. Commissioner Grilley Mitchell made a motion to close the public hearing, seconded by Commissioner Bryan Marley. The motion passed, and Mayor Bellflowers declared the public hearing closed. Motion by Mayor Pro Tem Page to approve rezoning case ZNG-004-26 was sec",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Staff is requesting authorization to proceed with initially zoning the property under C(P)",
+          "context": "Staff is requesting authorization to proceed with initially zoning the property under C(P) Planned Commercial with Conditional Zoning. Annexation Ordinance A2026-006",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-09-21",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- September 21, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_09212026-924",
+      "web_checked": true
+    },
+    "928": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "928",
+      "items": [
+        {
+          "acres": "40.70",
+          "address": null,
+          "case": "ANX Annexation A2026-007 Town Planner Xavier Robinson presented the request for noncontiguous",
+          "context": "Annexation A2026-007 Town Planner Xavier Robinson presented the request for noncontiguous annexation of approximately 40.70 acres submitted by the Estate of Barbara M. Johnson and authorization to begin the initial zoning process to designate the property R7.5 Residential District. A motion was made",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Annexation Ordinance A2026-008",
+          "context": "Annexation Ordinance A2026-008",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Annexation Ordinance No. A2026-006 To Extend The Corporate Limits Of The Town",
+          "context": "Approval of Annexation Ordinance No. A2026-006 To Extend The Corporate Limits Of The Town Of Hope Mills, North Carolina",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Annexation Ordinance No. A2026-007 To Extend The Corporate Limits Of The Town",
+          "context": "Approval of Annexation Ordinance No. A2026-007 To Extend The Corporate Limits Of The Town Of Hope Mills, North Carolina",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Approval of Resolution R2026-027 Fixing a Date for a Public Hearing on the Question of Ann",
+          "context": "Approval of Resolution R2026-027 Fixing a Date for a Public Hearing on the Question of Annexation A2026-008",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Board of Commissioners Approved Resolution R2026-027 on September 21, 2026, fixing the pub",
+          "context": "Board of Commissioners Approved Resolution R2026-027 on September 21, 2026, fixing the public hearing to today\u2019s meeting, October 5, 2026. Annexation Ordinance A2026-008",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Consideration and approval of Annexation Ordinance No. A2026-008 to Extend the Corporate L",
+          "context": "Consideration and approval of Annexation Ordinance No. A2026-008 to Extend the Corporate Limits of the Town of Hope Mills, North Carolina (TAB 5)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Town of Hope Mills voted to accept the petition for a contiguous annexation on August 17",
+          "context": "Town of Hope Mills voted to accept the petition for a contiguous annexation on August 17, 2026, submitted by Save Mart of Johnston, Inc. (applicant) & (owner)",
+          "pins": []
+        },
+        {
+          "acres": "4.25",
+          "address": null,
+          "case": "REZ Annexation A2026-006 Town Planner Xavier Robinson presented a request for the noncontiguou",
+          "context": "Annexation A2026-006 Town Planner Xavier Robinson presented a request for the noncontiguous annexation of approximately 4.25 acres and authorization to begin the initial zoning process to designate the property CP Planned Commercial District with Conditional Zoning. A motion was made to open the pub",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-05",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- October 5, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_10052026-928",
+      "web_checked": true
+    },
+    "930": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "930",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ PowerPoint Presentation This agenda form has been reviewed by: Initial & Date Town Manager",
+          "context": "PowerPoint Presentation This agenda form has been reviewed by: Initial & Date Town Manager Finance Director Town Attorney Department Head (s) EW Town Clerk THE TOWN OF HOPE MILLS Development Projects Rezoning Request Request to Rezone to: C(P) Planned Commercial Case# ZNG-005-26 October 19, 2026",
+          "pins": []
+        },
+        {
+          "acres": "0.44",
+          "address": "2723 Hope Mills Rd",
+          "case": "REZ ZNG-005-26: Rezoning of 0.44 +/- acres of land from R10 Residential District to C(P) Plann",
+          "context": "ZNG-005-26: Rezoning of 0.44 +/- acres of land from R10 Residential District to C(P) Planned Commercial District, located at 2723 Hope Mills Rd. The southern portion of the property. REID 0405927785000. (TAB 2)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The State agrees, as the recipient of the LWCF assistance, that it will meet these LWCF Ge",
+          "context": "The State agrees, as the recipient of the LWCF assistance, that it will meet these LWCF General Provisions, and the terms and provisions as contained or referenced in, or attached to, the NPS grant agreement and that it will further impose these terms and provisions upon any political subdivision or",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The term \"State\" as used herein means the State, Territory, or District of Columbia that i",
+          "context": "The term \"State\" as used herein means the State, Territory, or District of Columbia that is a party to the grant agreement to which these general provisions are attached, and, when applicable, the political subdivision or other public agency to which funds are to be subawarded pursuant to this agree",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-10-19",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- October 19, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_10192026-930",
+      "web_checked": true
+    },
+    "931": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "931",
+      "items": [],
+      "meeting_date": "2026-10-26",
+      "ti": true,
+      "title": "Agenda Special Meeting- October 26, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_10262026-931",
+      "web_checked": true
+    },
+    "934": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "934",
+      "items": [],
+      "meeting_date": "2026-11-02",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting- November 2, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_11022026-934",
+      "web_checked": true
+    },
+    "935": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "935",
+      "items": [],
+      "meeting_date": "2026-11-09",
+      "ti": true,
+      "title": "Agenda Special Meeting- November 9, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_11092026-935",
+      "web_checked": true
+    },
+    "936": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "936",
+      "items": [
+        {
+          "acres": "7.266",
+          "address": null,
+          "case": "ANX Consideration of Acceptance of a noncontiguous Annexation Request of 7.266 acres of land i",
+          "context": "Consideration of Acceptance of a noncontiguous Annexation Request of 7.266 acres of land into the Town Limits A2026-010 and to adopt Resolution R2026-030 directing Clerk to investigate the sufficiency of the petition (TAB 8) All items on the Consent Agenda are considered routine, to be enacted by on",
+          "pins": []
+        },
+        {
+          "acres": "4.25",
+          "address": "6529 Camden Road",
+          "case": "REZ ZNG-006-26: Initial Zoning of 4.25 +/- acres from RR Rural Residential District to C(P) Pl",
+          "context": "ZNG-006-26: Initial Zoning of 4.25 +/- acres from RR Rural Residential District to C(P) Planned Commercial District with Conditional Zoning, located at 6529 Camden Road. REID 0404361008000. Submitted by Drafting and Design Services Inc. (applicant), on behalf of Michael Waguespack (owner). (TAB 3)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-11-16",
+      "ti": true,
+      "title": "Agenda Packet Regular Meeting November 16, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_11162026-936",
+      "web_checked": true
+    },
+    "938": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "938",
+      "items": [],
+      "meeting_date": "2026-11-23",
+      "ti": true,
+      "title": "Agenda Special Meeting - November 23, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_11232026-938",
+      "web_checked": true
+    },
+    "940": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-17",
+      "id": "940",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Adoption of Resolution R2026-031 fixing a date for a public hearing on the question of ann",
+          "context": "Adoption of Resolution R2026-031 fixing a date for a public hearing on the question of annexation (TAB 5)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ ADJOURMENT 3 TAB 1 THE TOWN OF HOPE MILLS Development Projects Rezoning Request Request to",
+          "context": "ADJOURMENT 3 TAB 1 THE TOWN OF HOPE MILLS Development Projects Rezoning Request Request to Rezone to: C(P) Planned Commercial Case# ZNG-009-26 December 14, 2026 D E V E L O P M E N T S E R V I C E S CASE ZNG-009-26: Rezoning Request",
+          "pins": []
+        },
+        {
+          "acres": "7.13",
+          "address": "5242 Fisher Road",
+          "case": "REZ ZNG-009-26: Rezoning of 7.13 +/- acres from R5 Residential District to C(P) Planned Commer",
+          "context": "ZNG-009-26: Rezoning of 7.13 +/- acres from R5 Residential District to C(P) Planned Commercial District, located at 5242 Fisher Road. REIDs 0405568102000 & 0405661103000, submitted by Trinity Housing Development, LLC (applicant) On behalf of Mike Wansik Choe (owner). (TAB 1)",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB East - Pebble Creek Subdivision, zoned PND & Exxon gas station, zoned C(P)",
+          "context": "East - Pebble Creek Subdivision, zoned PND & Exxon gas station, zoned C(P)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-14",
+      "ti": true,
+      "title": "Agenda Packet Special Meeting- December 14, 2026",
+      "url": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_12142026-940",
+      "web_checked": true
+    }
+  },
+  "baseline": false,
   "meetings": [],
-  "baseline": true,
-  "project_coverage": "not_connected"
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
 }
