@@ -22,3 +22,10 @@ class RegistryTests(unittest.TestCase):
     def test_future_listings_excluded(self):
         from publish_business_registry import business_preview
         self.assertEqual("",business_preview(date(2000,1,1)))
+
+    def test_proposals_are_not_openings(self):
+        rows = {b["id"]:b for b in collect(today=date(2026,12,17))}
+        self.assertEqual(rows["chase-gold-leaf"]["status"],"under_review")
+        self.assertEqual(rows["dutch-bros-coffee-sanford"]["status"],"proposed")
+        self.assertEqual(rows["kiichi-ramen-academy"]["status"],"announced")
+        self.assertNotIn("chase-gold-leaf", {r["id"] for r in collect(today=date(2026,12,16))})

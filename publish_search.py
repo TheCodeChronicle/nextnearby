@@ -8,6 +8,7 @@ from pathlib import Path
 import render
 from business_evidence import opening_label
 from verified_tenants import tenants
+from publish_business_registry import project_listings
 from publish_regions import page
 from business_categories import tags, CATEGORIES
 
@@ -34,6 +35,7 @@ def collect(root, timeline=None, today=None):
     rows = []
     reviews = load_reviews(root)
     reports = load_reports(root)
+    extra = project_listings(root,today)
     for path in sorted((root / "towns").glob("*.json")):
         town = json.loads(path.read_text())
         slug = town["slug"]
@@ -58,9 +60,12 @@ def collect(root, timeline=None, today=None):
                 rows[-1]["date_conflict"] = True
             rows[-1].update(publication(reviews, reports, rows[-1], p, today))
             businesses=tenants(town["name"],p,today,root)
+            linked = extra.get((town["name"], key))
+            if linked:
+                businesses.append(linked)
             if businesses:
                 rows[-1]["businesses"]=businesses
-                rows[-1]["opening"]="Individual business statuses differ; see details."
+                rows[-1]["opening"]=businesses[0]["label"] if len(businesses)==1 else "See individual business statuses below."
             if timeline is not None:
                 timeline[rows[-1]["id"]] = {} if rows[-1].get("date_conflict") else milestone_months(p,today)
     return sorted(rows, key=lambda r: (r["name"].casefold(), r["town"]))

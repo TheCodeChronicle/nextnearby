@@ -53,6 +53,13 @@ with sync_playwright() as p:
   probe.goto(base+"/map/?town=Fuquay-Varina&q=Paris+Baguette")
   probe.locator('#map-list a:text("Paris Baguette")').first.wait_for()
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.goto(base+"/map/?town=Wendell&q=Great+Clips")
+  probe.locator('#map-list a:text("Great Clips")').first.wait_for()
+  assert probe.locator("#map-list .map-actions").count()==0
+  probe.goto(base+"/business-verification/?town=Sanford&q=Dutch+Bros")
+  probe.locator("#directory article:visible a:text('View map')").click()
+  probe.locator('#map-list a:text("Dutch Bros Coffee")').first.wait_for()
+  assert "Adams Crossing" in probe.locator("#map-list").inner_text()
   probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)

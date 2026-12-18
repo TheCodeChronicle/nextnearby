@@ -8,6 +8,17 @@ from html import escape
 from verified_tenants import tenants
 ROOT=Path(__file__).resolve().parent
 
+LABELS = {"open":"Verified open", "announced":"Announced · opening not confirmed",
+          "coming_soon":"Coming soon · timing subject to change",
+          "proposed":"Proposal submitted · approval and opening unconfirmed"}
+
+
+def project_listings(root, today):
+    if not (root/"independent_businesses.json").exists():
+        return {}
+    return {(b["town"], b["project_key"]):b for b in collect(root,today) if b.get("project_key")}
+
+
 def collect(root=ROOT,today=None):
     today=today or date.today()
     registry=json.loads((root/"verified_tenants.json").read_text())
@@ -25,9 +36,18 @@ def collect(root=ROOT,today=None):
     for b in json.loads((root/"independent_businesses.json").read_text()):
         url=urlsplit(b["source"])
         age=(today-date.fromisoformat(b["verified"])).days
-        if b["status"]!="open" or url.scheme!="https" or not url.hostname or url.username is not None:raise ValueError("Invalid evidence")
+        if b["status"] not in LABELS or url.scheme!="https" or not url.hostname or url.username is not None:raise ValueError("Invalid evidence")
         if age<0:continue
-        add({**b,"review_due":age>90,"label":"Last reported open (review due)" if age>90 else "Verified open","match":"Shopping center only; application unconfirmed" if b.get("center") else "Independent opening evidence"})
+        for field in ("coordinate_source","address_source"):
+            if field in b:
+                origin = urlsplit(b[field])
+                if origin.scheme != "https" or not origin.hostname or origin.username is not None:
+                    raise ValueError("Invalid location evidence")
+        label = LABELS[b["status"]]
+        match = "Shopping center only; application unconfirmed" if b.get("center") else "Independent business evidence"
+        if b["status"] == "proposed":
+            match = "City technical review submission"
+        add({**b,"review_due":age>90,"label":f"Last reported: {label} (review due)" if age>90 else label,"match":match})
     return sorted(rows,key=lambda b:(b["town"],b["name"]))
 
 def developments(root=ROOT,today=None):
@@ -43,7 +63,7 @@ def developments(root=ROOT,today=None):
     return rows
 
 
-STATUS = {"coming_soon": "Coming soon", "announced": "Announced", "open": "Open"}
+STATUS = {"coming_soon": "Coming soon", "announced": "Announced", "open": "Open", "proposed": "Proposed", "under_review": "Under review"}
 
 
 def business_preview(today, town=None):
@@ -142,7 +162,8 @@ def generate(root=ROOT):
     mapped = {}
     path = root/"docs"/"map"/"projects.json"
     if path.exists():
-        for project in json.loads(path.read_text())["records"]:
+        data = json.loads(path.read_text())
+        for project in data["records"] + data.get("business_locations", []):
             for tenant in project.get("businesses", []):
                 mapped[tenant["id"]] = project["name"]
     for b in sorted(rows, key=lambda b:(b["review_due"],list(STATUS).index(b["status"]))):
@@ -153,7 +174,13 @@ def generate(root=ROOT):
         link = ""
         if project:
             params = e(urlencode({"town":town,"q":name}))
-            link = f' · <a href="../map/?{params}">Project map</a>'
+            link = f' · <a href="../map/?{params}">View map</a>'
+            if b.get("site"):
+                link += ' · Shared site, exact unit unconfirmed'
+            if b.get("address_source"):
+                link += f' · <a href="{e(b["address_source"])}">Address evidence</a>'
+            if b.get("coordinate_source"):
+                link += f' · <a href="{e(b["coordinate_source"])}">Location checked {e(b["location_checked"])}</a>' 
         status = "review_due" if b["review_due"] else b["status"]
         body += f"""<article id="{e(b['id'])}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
 <strong>{e(b['label'])}</strong><h2>{e(name)}</h2><b>{e(town)}</b><p>{e(location)}</p>

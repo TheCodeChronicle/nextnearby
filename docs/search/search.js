@@ -230,7 +230,7 @@
   if(!Array.isArray(r.businesses)||!r.businesses.length)return;
   const section=node("section","",parent);
   node("h3","Individual business statuses",section);
-  for(const b of r.businesses){const line=node("p",b.name+" — "+b.label+" · "+b.location+" · Verified "+b.verified+" ",section);if(typeof b.source==="string"&&b.source.startsWith("https://"))node("a","Official source",line).href=b.source;}
+  for(const b of r.businesses){const line=node("p",b.name+" — "+b.label+" · "+b.location+" · Verified "+b.verified+" ",section);if(typeof b.source==="string"&&b.source.startsWith("https://"))node("a","Evidence source",line).href=b.source;}
   node("p","Reported project stage applies to the municipal application.",section);
  }
  function node(tag,value,parent){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
@@ -476,7 +476,7 @@
   if(!found.length)return;
   target.hidden=false;
   node("h2","Independent business listings ("+found.length+")",target);
-  node("p","These openings are separate from municipal project totals.",target);
+  node("p","These listings are separate from municipal project totals.",target);
   const grid=node("div","",target);grid.className="grid";
   for(const b of found){
    const card=node("article","",grid);
@@ -513,7 +513,7 @@
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
   for(const row of rows)row.stage=normalizeStage(row.stage);
-  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,...(r.businesses||[]).flatMap(b=>[b.name,b.location])].join(" ").toLowerCase());
+  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase());
   fetch("../business-verification/registry.json").then(res=>{
    if(!res.ok)throw Error();
    return res.json();

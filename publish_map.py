@@ -2,6 +2,7 @@
 import json
 import source_records
 from verified_tenants import tenants
+import publish_business_registry as directory
 import math
 import hashlib
 from datetime import datetime
@@ -26,13 +27,29 @@ def coordinates(p):
         return None
     return [lat, lon]
 
+def business_point(business, today):
+    point = business.get("coordinates")
+    if point is None:
+        return None
+    if not business.get("coordinate_source") or not business.get("location_checked"):
+        raise ValueError("Missing location evidence")
+    if datetime.fromisoformat(business["location_checked"]).date() > today:
+        return None
+    if not isinstance(point,list) or len(point)!=2 or any(type(x) not in (float,int) for x in point) or not coordinates(dict(lat=point[0],lon=point[1])):
+        raise ValueError("Invalid business point")
+    return point
+
+
 def collect(root):
     rows, skipped = [], 0
     today=datetime.now(ZoneInfo('America/New_York')).date()
     reviews,reports=load_reviews(root),load_reports(root)
+    extra = directory.project_listings(root,today)
+    slugs = {}
     for path in sorted((root / "towns").glob("*.json")):
         town = json.loads(path.read_text())
         slug = town["slug"]
+        slugs[town["name"]] = slug
         source = root / "data" / slug / "projects.json"
         if not source.is_file() or not (root / "docs" / slug / "index.html").is_file():
             continue
@@ -41,6 +58,9 @@ def collect(root):
             if not p.get("name") or group not in {"business", "homes", "other"}:
                 continue
             point = coordinates(p)
+            business = extra.get((town["name"], key))
+            if point is None and business and not business.get("site"):
+                point = business_point(business, today)
             if point is None:
                 skipped += 1
                 continue
@@ -51,6 +71,8 @@ def collect(root):
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
             rows[-1]["id"]=identity
             names = tenants(town["name"], p, today, root)
+            if business:
+                names.append(business)
             if names:
                 rows[-1]["businesses"] = names
             record_url = source_records.public_url(town["name"],p)
@@ -59,14 +81,29 @@ def collect(root):
             if source_records.reversed_dates(p,render.PLACEHOLDER_DATE):
                 rows[-1]["date_conflict"] = True
             rows[-1].update(publication(reviews,reports,rows[-1],p,today))
-    return {"records": rows, "missing_or_invalid_coordinates": skipped}
+    sites = {}
+    if (root/"independent_businesses.json").exists():
+        linked = {b["id"] for r in rows for b in r.get("businesses",[])}
+        for b in directory.collect(root,today):
+            if b["id"] in linked or b.get("application") or b["town"] not in slugs:
+                continue
+            point = business_point(b,today)
+            if point is None:
+                continue
+            name = b.get("site",b["name"])
+            site = sites.setdefault((b["town"],name,tuple(point)),dict(
+                name=name,town=b["town"],slug=slugs[b["town"]],group="business",
+                stage="Shared site" if b.get("site") else b["label"],
+                coordinates=point,businesses=[],directory_only=True))
+            site["businesses"].append(b)
+    return {"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
 
 def generate(root=ROOT):
     folder = root / "docs" / "map"
     folder.mkdir(parents=True, exist_ok=True)
     data = collect(root)
     (folder / "projects.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    body = """<p><a href="../business-verification/">New &amp; Upcoming Businesses</a> includes businesses without pins. Markers show project sites, not individual storefronts. Map pins may be approximate; a completed development does not establish a business opening.</p>
+    body = """<p><a href="../business-verification/">New &amp; Upcoming Businesses</a> lists the sources for business locations. Locations may represent a shared development or an approximate business address. Map pins may be approximate; a completed development does not establish a business opening.</p>
 <style>#development-map{position:relative;overflow:hidden;height:clamp(300px,45vh,550px);border-radius:16px;background:#e6eef3;margin:12px 0;isolation:isolate}#development-map .leaflet-tile{max-width:none!important;max-height:none!important}select,button{font:inherit;min-height:44px}#map-list{max-height:360px;overflow:auto}#map-list button{margin:3px 0;cursor:pointer} .map-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.map-controls label{display:block;font-weight:600}</style>
 <div class="map-controls"><div><label for="map-town">Town</label><select id="map-town"><option value="">All locations</option></select></div><div><label for="map-category">Category</label><select id="map-category"><option value="">All categories</option><option value="business">Business</option><option value="homes">Housing</option><option value="other">Other</option></select></div><div><label for="map-stage">Status</label><select id="map-stage"><option value="">All statuses</option></select></div><button id="map-fit" type="button">Fit results</button></div>
 <label for="map-query">Search projects</label><input id="map-query" type="search" placeholder="Business, project or town">

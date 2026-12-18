@@ -54,6 +54,15 @@ def verify(live=False):
         raise ValueError("Search tenant missing from directory")
     if any(p.get("businesses", []) != linked[p["id"]] for p in mapped):
         raise ValueError("Map and search tenants differ")
+    sites = geo.get("business_locations", [])
+    links = [b["id"] for p in mapped + sites for b in p.get("businesses", [])]
+    if len(set(links)) != len(links) or not set(links) <= listing_ids:
+        raise ValueError("Duplicate or unknown business marker")
+    if any(b["id"] not in links for b in businesses if b.get("coordinates")):
+        raise ValueError("Missing business location")
+    if any(not p.get("directory_only") or p.get("id") or not p.get("businesses") for p in sites):
+        raise ValueError("Directory markers must be separate from municipal projects")
+    print(dict(business_markers=len(links),additional_sites=len(sites)))
     print(dict(live=live, pages=len(pages), search=len(keys), mapped=len(ids),
                unmapped=len(keys)-len(ids), events=len(feed), businesses=len(businesses)))
 

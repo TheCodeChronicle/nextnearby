@@ -7,7 +7,13 @@
     "location": "1940 Golden Spur Lane",
     "status": "open",
     "source": "https://salons.greatclips.com/us/nc/wendell/1940-golden-spur-lane",
-    "verified": "2026-12-16"
+    "verified": "2026-12-16",
+    "coordinates": [
+      35.774081,
+      -78.435058
+    ],
+    "coordinate_source": "https://salons.greatclips.com/us/nc/wendell/1940-golden-spur-lane",
+    "location_checked": "2026-12-17"
   },
   {
     "id": "tropical-smoothie-treelight",
@@ -17,7 +23,13 @@
     "location": "1940 Golden Spur Lane",
     "status": "open",
     "source": "https://locations.tropicalsmoothiecafe.com/nc/wendell/1940-golden-spur-ln",
-    "verified": "2026-12-16"
+    "verified": "2026-12-16",
+    "coordinates": [
+      35.774416,
+      -78.4351587
+    ],
+    "coordinate_source": "https://locations.tropicalsmoothiecafe.com/nc/wendell/1940-golden-spur-ln",
+    "location_checked": "2026-12-17"
   },
   {
     "id": "publix-rockfish",
@@ -26,7 +38,14 @@
     "location": "7465 Rockfish Road",
     "status": "open",
     "source": "https://corporate.publix.com/newsroom/news-stories/10212026---publix-opens-new-store-in-fayetteville-north-carolina",
-    "verified": "2026-12-16"
+    "verified": "2026-12-16",
+    "coordinates": [
+      34.980518,
+      -79.01654
+    ],
+    "coordinate_source": "https://www.publix.com/locations/2101-rockfish-village",
+    "location_checked": "2026-12-17",
+    "project_key": "publix at rockfish village"
   },
   {
     "id": "tractor-supply-2935",
@@ -35,15 +54,478 @@
     "location": "695 NC 210 S",
     "status": "open",
     "source": "https://www.tractorsupply.com/tsc/store_Lillington-NC-27546_2935",
-    "verified": "2026-12-16"
+    "verified": "2026-12-16",
+    "coordinates": [
+      35.389258,
+      -78.820024
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=695+NC+210+S%2C+Lillington%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "tractor supply"
   },
   {
     "id": "triumvirate-smithfield",
     "name": "Triumvirate Environmental",
     "town": "Smithfield",
-    "location": "Smithfield facility",
+    "location": "96 Gulfstream Court",
     "status": "open",
     "source": "https://www.smithfield-nc.com/page/article/3320",
-    "verified": "2026-12-16"
+    "verified": "2026-12-16",
+    "coordinates": [
+      35.554077,
+      -78.378621
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=96+Gulfstream+Ct%2C+Smithfield%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "triumvirate environmental",
+    "address_source": "https://business.triangleeastchamber.com/list/member/triumvirate-environmental-13976"
+  },
+  {
+    "name": "McWally’s Entertainment Center",
+    "id": "mcwallys-fuquay",
+    "town": "Fuquay-Varina",
+    "location": "1475 N Judd Pkwy NE",
+    "status": "open",
+    "source": "https://mcwallys.com/",
+    "verified": "2026-12-17",
+    "coordinates": [
+      35.602723,
+      -78.802068
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=1475+N+Judd+Pkwy+NE%2C+Fuquay-Varina%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "first-horizon-bank-mosaic",
+    "name": "First Horizon Bank",
+    "town": "Pittsboro",
+    "location": "MOSAIC at Chatham Park",
+    "project_key": "first horizon bank",
+    "status": "coming_soon",
+    "source": "https://www.mosaicatchathampark.com/directory/",
+    "verified": "2026-12-17",
+    "site": "MOSAIC at Chatham Park",
+    "address_source": "https://www.mosaicatchathampark.com/contact/",
+    "coordinates": [
+      35.756887,
+      -79.164489
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=367+Freedom+Parkway%2C+Pittsboro%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "flying-biscuit-cafe-mosaic",
+    "name": "Flying Biscuit Cafe",
+    "town": "Pittsboro",
+    "location": "MOSAIC at Chatham Park",
+    "project_key": "flying biscuit cafe",
+    "status": "coming_soon",
+    "source": "https://www.mosaicatchathampark.com/directory/",
+    "verified": "2026-12-17",
+    "site": "MOSAIC at Chatham Park",
+    "address_source": "https://www.mosaicatchathampark.com/contact/",
+    "coordinates": [
+      35.756887,
+      -79.164489
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=367+Freedom+Parkway%2C+Pittsboro%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "new-view-eyecare-mosaic",
+    "name": "New View EyeCare",
+    "town": "Pittsboro",
+    "location": "MOSAIC at Chatham Park",
+    "project_key": "new view eyecare",
+    "status": "coming_soon",
+    "source": "https://www.mosaicatchathampark.com/directory/",
+    "verified": "2026-12-17",
+    "site": "MOSAIC at Chatham Park",
+    "address_source": "https://www.mosaicatchathampark.com/contact/",
+    "coordinates": [
+      35.756887,
+      -79.164489
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=367+Freedom+Parkway%2C+Pittsboro%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "pecan-jacks-ice-cream-candy-kitchen-mosaic",
+    "name": "Pecan Jacks Ice Cream & Candy Kitchen",
+    "town": "Pittsboro",
+    "location": "MOSAIC at Chatham Park",
+    "project_key": "pecan jacks ice cream & candy kitchen",
+    "status": "coming_soon",
+    "source": "https://www.mosaicatchathampark.com/directory/",
+    "verified": "2026-12-17",
+    "site": "MOSAIC at Chatham Park",
+    "address_source": "https://www.mosaicatchathampark.com/contact/",
+    "coordinates": [
+      35.756887,
+      -79.164489
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=367+Freedom+Parkway%2C+Pittsboro%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "academy-sports-outdoors-adams",
+    "name": "Academy Sports + Outdoors",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "academy sports + outdoors",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "bj-s-wholesale-club-adams",
+    "name": "BJ’s Wholesale Club",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "bj’s wholesale club",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "burlington-adams",
+    "name": "Burlington",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "burlington",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "ulta-beauty-adams",
+    "name": "Ulta Beauty",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "ulta beauty",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "five-below-adams",
+    "name": "Five Below",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "five below",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "aspen-dental-adams",
+    "name": "Aspen Dental",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "aspen dental",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "olive-garden-adams",
+    "name": "Olive Garden",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "olive garden",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "longhorn-steakhouse-adams",
+    "name": "LongHorn Steakhouse",
+    "town": "Sanford",
+    "location": "Adams Crossing",
+    "project_key": "longhorn steakhouse",
+    "status": "announced",
+    "source": "https://finance.yahoo.com/real-estate/articles/financing-secured-construction-under-way-045900333.html",
+    "verified": "2026-12-17",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "dutch-bros-coffee-sanford",
+    "name": "Dutch Bros Coffee",
+    "town": "Sanford",
+    "location": "Adams Crossing · TRC-10-49-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "dutch bros coffee at adams crossing",
+    "site": "Adams Crossing",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5694/January-2026-TRC-Agenda",
+    "coordinates": [
+      35.44049,
+      -79.127481
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966115516000%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "7-brew-coffee-sanford",
+    "name": "7 Brew Coffee",
+    "town": "Sanford",
+    "location": "Riverbirch · TRC-10-51-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "7 brew coffee at riverbirch",
+    "coordinates": [
+      35.487571,
+      -79.202054
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27963392845300%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6215/October-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "tru-hotel-sanford",
+    "name": "Tru Hotel",
+    "town": "Sanford",
+    "location": "Broadway Road and Champion Road",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/DocumentCenter/View/5979/May-2026-TRC-Agenda",
+    "project_key": "tru hotel at broadway road",
+    "coordinates": [
+      35.459334,
+      -79.120008
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966242216200%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/5979/May-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "mako-express-sanford",
+    "name": "Mako Express",
+    "town": "Sanford",
+    "location": "US 1 · TRC-09-41-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "mako express at us 1",
+    "coordinates": [
+      35.439633,
+      -79.218177
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27963155003200%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6180/September-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "biscuitville-sanford",
+    "name": "Biscuitville",
+    "town": "Sanford",
+    "location": "Tramway · TRC-11-55-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "biscuitville at tramway",
+    "coordinates": [
+      35.43437,
+      -79.219082
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27963143704800%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6251/November-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "rocket-car-wash-sanford",
+    "name": "Rocket Car Wash",
+    "town": "Sanford",
+    "location": "NC 87 · TRC-11-56-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "rocket car wash at nc 87",
+    "coordinates": [
+      35.440141,
+      -79.125775
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966125513300%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6251/November-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "paradise-towing-sanford",
+    "name": "Paradise Towing",
+    "town": "Sanford",
+    "location": "McNeill Road · TRC-12-59-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "paradise towing at mcneill road",
+    "coordinates": [
+      35.513111,
+      -79.209897
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27963471574300%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6432/December-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "steris-sanford",
+    "name": "STERIS",
+    "town": "Sanford",
+    "location": "Helix Innovation Park · TRC-10-52-26",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/940/2026-TRC-Project-Submittals",
+    "project_key": "steris at helix innovation park",
+    "site": "Helix Innovation Park",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6215/October-2026-TRC-Agenda",
+    "coordinates": [
+      35.54333,
+      -79.2022
+    ],
+    "coordinate_source": "https://sites.ncrr.com/index.php/property/helix-innovation-park/",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "dash-in-sanford",
+    "name": "Dash In",
+    "town": "Sanford",
+    "location": "NC 87 opposite Commerce Drive · concept review",
+    "status": "proposed",
+    "verified": "2026-12-17",
+    "source": "https://sanfordnc.net/DocumentCenter/View/6144/August-2026-TRC-Agenda",
+    "coordinates": [
+      35.423407,
+      -79.117076
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/NC1Map_Parcels/FeatureServer/0/query?where=cntyname%3D%27Lee%27+AND+parno%3D%27966059100200%27&outFields=parno%2Csiteadd%2Cgisacres&outSR=4326&f=json",
+    "address_source": "https://sanfordnc.net/DocumentCenter/View/6144/August-2026-TRC-Agenda",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "target-riverbirch",
+    "name": "Target",
+    "town": "Sanford",
+    "location": "Riverbirch Corner · Spring Lane",
+    "status": "announced",
+    "source": "https://growsanfordnc.com/riverbirch-revitalization-on-target/",
+    "verified": "2026-12-17",
+    "coordinates": [
+      35.487507,
+      -79.199421
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=1015+Spring+Lane%2C+Sanford%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "target",
+    "site": "Riverbirch Corner",
+    "address_source": "https://www.sanfordnc.net/AgendaCenter/ViewFile/Agenda/_01062026-1116#page=20"
+  },
+  {
+    "id": "7brew-garner",
+    "name": "7 Brew Coffee",
+    "town": "Garner",
+    "location": "16074 North Carolina 50",
+    "status": "open",
+    "source": "https://locations.7brew.com/nc/garner/16074-north-carolina-50",
+    "verified": "2026-12-17",
+    "coordinates": [
+      35.5915407,
+      -78.5985063
+    ],
+    "coordinate_source": "https://locations.7brew.com/nc/garner/16074-north-carolina-50",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "bundt-wendell",
+    "name": "Nothing Bundt Cakes",
+    "town": "Wendell",
+    "location": "2257 Wendell Falls Parkway · operating hours unconfirmed",
+    "status": "announced",
+    "source": "https://www.nothingbundtcakes.com/find-a-bakery/nc/wendell/bakery-1351.html",
+    "verified": "2026-12-17",
+    "coordinates": [
+      35.776425,
+      -78.435789
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=2257+Wendell+Falls+Pkwy%2C+Wendell%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  {
+    "id": "wake-radiology-wendell",
+    "name": "Wake Radiology",
+    "town": "Wendell",
+    "location": "2115 Oliver Falls Lane",
+    "status": "coming_soon",
+    "source": "https://wakerad.com/app/uploads/sites/17/2024/09/WR-Rex-Map-Svc-Loc_8-29-24.pdf#page=1",
+    "verified": "2026-12-17",
+    "coordinates": [
+      35.775295,
+      -78.435552
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=2115+Oliver+Falls+Lane%2C+Wendell%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
   }
 ]

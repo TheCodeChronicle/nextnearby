@@ -230,6 +230,56 @@
         "location": "Academy Village — exact lot not confirmed",
         "source": "https://mpvre.com/2026/01/21/new-tenants-signed-at-academy-village/",
         "verified": "2026-12-16"
+      },
+      {
+        "id": "the-toasted-yolk-academy",
+        "name": "The Toasted Yolk",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+        "verified": "2026-12-17"
+      },
+      {
+        "id": "chicken-salad-chick-academy",
+        "name": "Chicken Salad Chick",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+        "verified": "2026-12-17"
+      },
+      {
+        "id": "kiichi-ramen-academy",
+        "name": "Kiichi Ramen",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+        "verified": "2026-12-17"
+      },
+      {
+        "id": "the-little-gym-academy",
+        "name": "The Little Gym",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+        "verified": "2026-12-17"
+      },
+      {
+        "id": "atlantic-union-bank-academy",
+        "name": "Atlantic Union Bank",
+        "status": "announced",
+        "location": "Academy Village — exact lot not confirmed",
+        "source": "https://mpvre.com/2026/09/03/shop-space-at-academy-village-in-fuquay-varina-nc-over-60-leased/",
+        "verified": "2026-12-17"
+      }
+    ],
+    "oid:367": [
+      {
+        "id": "chase-gold-leaf",
+        "name": "Chase Bank",
+        "location": "Gold Leaf Crossing · 3380 Gold Ring Road",
+        "status": "under_review",
+        "source": "https://www.fuquay-varina.org/1908/Chase-Bank--Gold-Leaf",
+        "verified": "2026-12-17"
       }
     ]
   },

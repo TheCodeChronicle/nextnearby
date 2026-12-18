@@ -6,7 +6,7 @@
  const feedback=el("map-feedback");
  let savedIds=new Set(),timer;
  function actions(parent,r){
-  if(!/^[a-f0-9]{32}$/.test(r.id))return;
+  if(r.directory_only||!/^[a-f0-9]{32}$/.test(r.id))return;
   const tools=add(parent,"div","");tools.className="map-actions";
   add(tools,"a","Project details").href="../search/#project="+r.id;
   if(!window.NextNearbyFavorites)return;
@@ -44,7 +44,7 @@
   if(!r.businesses?.length)return;
   const box=add(parent,"div","");
   box.style.cssText="max-height:135px;overflow:auto;overflow-wrap:anywhere;margin:6px 0";
-  add(box,"small","Shared project location · storefronts may vary");
+  add(box,"small",r.businesses.length===1&&r.businesses[0].coordinates&&!r.businesses[0].site?"Approximate business address":"Project location · individual units may vary");
   for(const b of r.businesses){
    const line=add(box,"div","");
    add(line,"a",b.name).href="../business-verification/#"+encodeURIComponent(b.id);
@@ -68,16 +68,17 @@
    try{savedIds=new Set(window.NextNearbyFavorites?.read()||[]);}
    catch{savedIds=new Set();feedback.textContent="Saved items unavailable on this device.";}
    const slugs=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.slug));
-   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,...(r.businesses||[]).flatMap(b=>[b.name,b.location])].join(" ").toLowerCase().includes(t)));
+   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase().includes(t)));
    if(layer)layer.clearLayers();markers=[];
    if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
-   count.textContent=matching.length+" mapped records match · "+omitted+" records lack usable coordinates"+(map?"":" · Map unavailable; list remains available.");
+   const standalone=matching.filter(r=>r.directory_only).length;
+   count.textContent=(matching.length-standalone)+" mapped projects · "+standalone+" additional business locations · "+omitted+" records lack usable coordinates"+(map?"":" · Map unavailable; list remains available.");
    limit=40;showList();fit();
    list.scrollTop=0;
    if(!matching.length)add(list,"p","No matching locations. Clear filters or try another town.");
  }
  try{
-   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();rows=data.records;omitted=data.missing_or_invalid_coordinates;
+   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();rows=[...data.records,...(data.business_locations||[])];omitted=data.missing_or_invalid_coordinates;
    for(const r of rows)if(r.stage==="propsoed")r.stage="proposed";
    if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);const pane=map.getPane("tilePane");if(getComputedStyle(pane).position!=="absolute"){map.remove();map=null;layer=null;}else if(typeof ResizeObserver!=="undefined"){new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(el("development-map"));}}
    for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set(rows.map(r=>r[key]))].sort()){const o=add(select,"option",value);o.value=value;}
