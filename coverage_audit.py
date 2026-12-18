@@ -4,7 +4,8 @@ import re
 from collections import Counter
 from html import escape
 from pathlib import Path
-from publish_map import coordinates
+from publish_map import collect as map_inventory
+from research_queue import build, normalize
 from source_records import public_url, reversed_dates
 from render import PLACEHOLDER_DATE
 
@@ -54,6 +55,7 @@ def area(name, county):
 
 def audit(root=ROOT):
     catalog = read(root / "regions.json")
+    project_counts = Counter(p["slug"] for p in map_inventory(root)["records"])
     places = {k.removeprefix("nc-"): v for k, v in catalog["places"].items()}
     towns = {p.stem: read(p) for p in (root / "towns").glob("*.json")}
     counties = {c for region in catalog["regions"] for c in region["coverage_counties"]}
@@ -79,7 +81,7 @@ def audit(root=ROOT):
         no_link = sum(not public_url(name,p) for p in records)
         if no_link:
             tasks.append(f"Locate {no_link} missing sources")
-        missing_points = sum(coordinates(p) is None for p in records)
+        missing_points = len(records) - project_counts[slug]
         if missing_points:
             tasks.append(f"Verify {missing_points} missing map locations")
         if any(p.get("coordinate_conflict") for p in records):
@@ -146,11 +148,43 @@ def audit(root=ROOT):
 HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Mapped|Unmapped|Research".split("|")
 
 
+def candidate_review(root=ROOT):
+    """Cross-check candidates without interpreting a name match as new evidence."""
+    queue = build(root)
+    if queue["errors"]:
+        raise ValueError(queue["errors"])
+    registry = read(root/"docs"/"business-verification"/"registry.json")
+    names = {(normalize(b["town"]), normalize(b["name"])) for b in registry["businesses"]}
+    review = []
+    for r in queue["records"]:
+        place = normalize(r["jurisdiction"])
+        short = re.split(r" — | at ",r["name"],maxsplit=1)[0]
+        flags = set(r["flags"])
+        if flags & {"conflicting_evidence","negative_status_review","possible_research_duplicate"}:
+            action = "Resolve conflict or duplicate"
+        elif "event_not_opening" in flags or "chamber service" in place or "postal area" in place:
+            action = "Verify event or jurisdiction"
+        elif (place,normalize(short)) in names:
+            action = "Compare registry location"
+        elif r["municipal_exact_matches"] or r["municipal_alias_matches"]:
+            action = "Compare existing project"
+        else:
+            action = "Check primary source"
+        review.append((place.title(),r["name"],action,r["id"],r["source"]))
+    return sorted(review)
+
+
 def generate():
     rows = audit()
+    review = candidate_review()
+    totals = Counter(r[2] for r in review)
+    summary = " · ".join(f"{k} ({n})" for k,n in sorted(totals.items()))
+    business_totals = Counter(b["town"] for b in read(ROOT/"docs"/"business-verification"/"registry.json")["businesses"])
+    summary += "\n\nBusiness directory by town — " + ", ".join(f"{k} ({n})" for k,n in sorted(business_totals.items()))
     note = ("Direct project caches only. County leads and unassigned candidates excluded. "
             "Shared locations count once. A dash means unknown. Success means a nonempty extraction. "
             "Critical means fewer than five projects or a source error. Counts do not prove completeness.")
+    note += "\n\nResearch queue — " + summary + ". Names are screening matches only."
     table = lambda row: "| " + " | ".join(map(str,row)) + " |"
     Path("COVERAGE.md").write_text("# Coverage ledger\n\n"+note+"\n\n"+table(HEAD)+"\n"+
         table(["---"]*len(HEAD))+"\n"+"\n".join(map(table,rows))+"\n")
@@ -166,11 +200,18 @@ def generate():
     <table><thead><tr>""" + "".join("<th>"+x+"</th>" for x in HEAD)+"</tr></thead><tbody>"
     for row in rows:
         html += "<tr>"+"".join("<td>"+escape(str(x))+"</td>" for x in row)+"</tr>"
+    html += '</tbody></table><h2>Research candidates</h2><p>Filter by name or municipality above. Priority applies to the municipal table only.</p>'
+    html += '<table id="queue"><thead><tr><th>Area</th><th>Candidate</th><th>Next check</th><th>Research ID</th><th>Evidence</th></tr></thead><tbody>'
+    for area_name, candidate, action, identity, source in review:
+        link = f'<a href="{escape(source)}" rel="noreferrer">Source</a>' if str(source).startswith("https://") else "Review URL"
+        html += "<tr>"+"".join("<td>"+escape(x)+"</td>" for x in (area_name,candidate,action,identity))+"<td>"+link+"</td></tr>"
     Path("coverage-review.html").write_text(html+"""</tbody></table><script>
     const q=document.querySelector('input'),p=document.querySelector('select');
-    function filter(){let n=0;for(const r of document.querySelectorAll('tbody tr')){
+    function filter(){let n=0;for(const r of document.querySelectorAll('table:not(#queue) tbody tr')){
     r.hidden=!!((p.value&&p.value!==r.cells[3].textContent)||!r.textContent.toLowerCase().includes(q.value.toLowerCase()));
-    if(!r.hidden)n++}document.querySelector('output').value=n+' locations'}
+    if(!r.hidden)n++}let leads=0;for(const r of document.querySelectorAll('#queue tbody tr')){
+    r.hidden=!r.textContent.toLowerCase().includes(q.value.toLowerCase());if(!r.hidden)leads++}
+    document.querySelector('output').value=n+' locations · '+leads+' candidates'}
     q.oninput=p.onchange=filter;filter()</script>""")
 
 

@@ -7,12 +7,14 @@ from collections import Counter
 from pathlib import Path
 from datetime import date
 from verified_tenants import tenants
+from publish_business_registry import project_listings
 from business_names import title_mentions
 ROOT=Path(__file__).resolve().parent
 MULTI=re.compile(r"multi[- ]tenant|shopping cent(?:er|re)|mixed[- ]use|outparcel|multiple tenants",re.I)
 ALTER=re.compile(r"\b(remodel|renovation|expansion|addition|revision|generator|parking|stormwater|infrastructure|grading|utility|sewer|annexation)\b",re.I)
 def collect(root=ROOT,today=None):
     today=today or date.today()
+    linked=project_listings(root,today)
     rows=[]
     for config in sorted((root/"towns").glob("*.json")):
         t=json.loads(config.read_text())
@@ -27,6 +29,8 @@ def collect(root=ROOT,today=None):
             text=name+" "+(p.get("description") or "")
             stage=effective_status(p)
             known=tenants(t["name"],p,today,root)
+            if (t['name'],key) in linked:
+                known.append(linked[t['name'],key])
             flags=[]
             if len(brands)>1 or MULTI.search(text):flags.append("multi_business_review")
             if ALTER.search(name):flags.append("existing_site_work_review")

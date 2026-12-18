@@ -161,3 +161,13 @@ class CoverageTests(unittest.TestCase):
         self.assertIsNone(public_url("Other",dict(row,link="javascript:bad")))
         direct="https://example.org/project"
         self.assertEqual(public_url("Other",dict(row,link=direct)),direct)
+
+    def test_directory_sites_do_not_inflate_project_coverage(self):
+        from publish_map import collect, ROOT
+        from coverage_audit import candidate_review
+        from research_queue import build
+        published = collect(ROOT)
+        ledger = audit()
+        self.assertEqual(sum(row[13] for row in ledger), len(published["records"]))
+        self.assertEqual(sum(row[14] for row in ledger), published["missing_or_invalid_coordinates"])
+        self.assertEqual(len(candidate_review()),build(ROOT)["record_count"])
