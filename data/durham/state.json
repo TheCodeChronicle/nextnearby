@@ -107,6 +107,19 @@
       "retry_document": true,
       "title": "Durham City Council Meeting 2026-12-21",
       "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3664"
+    },
+    "rss3666": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "first_seen": "2026-12-18",
+      "id": "rss3666",
+      "items": [],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3666",
+      "meeting_date": "2027-01-04",
+      "metadata_only": true,
+      "retry_document": true,
+      "title": "Durham City Council Work Session 2027-01-04",
+      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3666"
     }
   },
   "baseline": false,
@@ -118,6 +131,14 @@
       "time": null,
       "title": "Durham City Council Meeting",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12212026-3664"
+    },
+    {
+      "board": "Durham City Council Work Session",
+      "canceled": false,
+      "date": "2027-01-04",
+      "time": null,
+      "title": "Durham City Council Work Session",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_01042027-3666"
     }
   ],
   "project_checked": "2026-12-18",

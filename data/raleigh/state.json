@@ -10020,6 +10020,24 @@
       "time": "13:00",
       "title": "City Council Meeting - First Tuesday - Afternoon & Evening Sessions",
       "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=b8e2b7e3-9592-4a16-b1cb-7898d38c357b&lang=English"
+    },
+    {
+      "board": "City Council",
+      "canceled": false,
+      "category": "City Council Meeting - Second Tuesday - Work Session",
+      "date": "2027-04-13",
+      "time": "16:00",
+      "title": "City Council Meeting - Second Tuesday - Work Session",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=854cac43-e99b-4766-9a1b-122f2e4b034a&lang=English"
+    },
+    {
+      "board": "City Council",
+      "canceled": false,
+      "category": "City Council Meeting - Second Tuesday - Evening Public Comment Session",
+      "date": "2027-04-13",
+      "time": "19:00",
+      "title": "City Council Meeting - Second Tuesday - Evening Public Comment Session",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=f83336e6-f910-4589-a596-a442c912d595&lang=English"
     }
   ],
   "permit_coverage": "available",

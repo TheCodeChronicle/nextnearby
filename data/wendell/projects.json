@@ -183,11 +183,11 @@
     "baseline": true,
     "dates": {
       "approved": null,
-      "completed": null,
-      "construction_start": "2024-08-22",
+      "completed": "2026-12-18",
+      "construction_start": null,
       "proposed": null
     },
-    "description": "Conditional District request for 75 Townhomes. Master Plan has been approved and Construction Documents have been approved and construction is underway.",
+    "description": "The 75 Townhomes along Wendell Falls Parkway has been completed.",
     "first_seen": "2026-12-03",
     "group": "homes",
     "hearing_date": null,
@@ -204,9 +204,9 @@
     "name": "The Parc at Wendell",
     "non_res_sq_ft": null,
     "number": null,
-    "previous_status": null,
-    "status": "Under Construction",
-    "status_changed": null,
+    "previous_status": "Under Construction",
+    "status": "Completed",
+    "status_changed": "2026-12-18",
     "type": "Homes"
   },
   "oid:109": {

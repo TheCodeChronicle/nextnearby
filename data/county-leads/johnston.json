@@ -34,7 +34,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Change Of Tenant. Permit date: 2026-11-18. Reported township: SELMA. Tenant, municipal jurisdiction and opening not verified.",
+      "description": "Change Of Tenant. Permit date: 2026-11-18. Reported township: BLVD. Tenant, municipal jurisdiction and opening not verified.",
       "first_seen": "2026-12-15",
       "group": "other",
       "key": "johnston:235899",
@@ -226,7 +226,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Change Of Tenant. Permit date: 2026-12-11. Reported township: ST. Tenant, municipal jurisdiction and opening not verified.",
+      "description": "Change Of Tenant. Permit date: 2026-12-11. Reported township: SMITHFIELD. Tenant, municipal jurisdiction and opening not verified.",
       "first_seen": "2026-12-18",
       "group": "other",
       "key": "johnston:236385",
@@ -262,6 +262,30 @@
       "previous_status": null,
       "source_adapter": "johnston_permits",
       "source_id": "236472",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial permit"
+    },
+    "johnston:236540": {
+      "baseline": false,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Change Of Tenant. Permit date: 2026-12-18. Reported township: ST. Tenant, municipal jurisdiction and opening not verified.",
+      "first_seen": "2026-12-18",
+      "group": "other",
+      "key": "johnston:236540",
+      "kind": "Commercial permit lead",
+      "link": "https://www.johnstonnc.gov/insp/Worktypelookup.cfm",
+      "link_label": "Official county permit search",
+      "name": "Commercial permit 236540",
+      "number": "236540",
+      "previous_status": null,
+      "source_adapter": "johnston_permits",
+      "source_id": "236540",
       "status": "Status unknown",
       "status_changed": null,
       "type": "Commercial permit"
