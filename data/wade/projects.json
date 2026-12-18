@@ -1,0 +1,22 @@
+{
+  "drinking water asset assessment": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "NC DEQ lists $150,000 for a drinking water asset inventory and assessment. This funding covers planning work.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Water infrastructure",
+    "link": "https://www.deq.nc.gov/water-infrastructure/applications-awarded-funding-swia-feb-18-2026-0/download#page=2",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Drinking water asset assessment",
+    "status": "Funding awarded",
+    "type": "Water infrastructure",
+    "verified_on": "2026-12-17"
+  }
+}

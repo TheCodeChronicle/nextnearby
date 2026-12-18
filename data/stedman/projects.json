@@ -1,0 +1,22 @@
+{
+  "clinton road and autry road initial zoning": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "ZON-26-0037. Stedman requested residential zoning for about 14 acres north of Clinton Road and east of Autry Road. The July hearing notice does not establish a final decision.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Zoning request",
+    "link": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/public-notices/jpb-zon-25-0037.pdf#page=1",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Clinton Road and Autry Road initial zoning",
+    "status": "Hearing noticed",
+    "type": "Zoning request",
+    "verified_on": "2026-12-17"
+  }
+}

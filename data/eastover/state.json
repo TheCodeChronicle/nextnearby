@@ -1,0 +1,85 @@
+{
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 0,
+  "agendas": {},
+  "baseline": false,
+  "meetings": [],
+  "minutes": [
+    {
+      "date": "2026-11-10",
+      "label": "Work session",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/12/2026-11-10-Work-Session-Meeting-Minutes_.pdf"
+    },
+    {
+      "date": "2026-11-10",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/12/2026-11-10-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-10-13",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/11/2026-10-13-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-09-08",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/10/2026-9-8-Minutes-Town-Council-1.pdf"
+    },
+    {
+      "date": "2026-08-11",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/09/2026-8-11-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-07-14",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/08/2026-7-14-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-06-25",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/07/2026-06-25-Emergency-Meeting-Minutes_.pdf"
+    },
+    {
+      "date": "2026-06-09",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/07/2026-6-9-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-05-26",
+      "label": "Work session",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/06/2026-5-26-Work-Session-Meeting-Minutes_.pdf"
+    },
+    {
+      "date": "2026-05-12",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/06/2026-5-12-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-04-14",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/05/2026-4-14-Minutes-Town-Council-1.pdf"
+    },
+    {
+      "date": "2026-03-10",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/04/2026-3-10-Minutes-Town-Council.pdf"
+    },
+    {
+      "date": "2026-02-10",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/03/2026-2-10-Minutes-Town-Council-1.pdf"
+    },
+    {
+      "date": "2026-01-13",
+      "label": "Board minutes",
+      "url": "https://www.eastovernc.com/wp-content/uploads/2026/02/2026-1-13-Minutes-Town-Council.pdf"
+    }
+  ],
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-17",
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
+}

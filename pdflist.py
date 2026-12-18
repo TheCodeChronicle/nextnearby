@@ -118,3 +118,32 @@ def harnett_packets(page, board):
 
     Archive().feed(page)
     return sorted(packets.values(), key=lambda p:p["meeting_date"], reverse=True)
+
+
+def minutes_archive(page, base, town, today):
+    """Index dated municipal minutes separately from upcoming agendas."""
+    origin = urllib.parse.urlsplit(base)
+    found = {}
+    for href in HREF_RE.findall(page):
+        url = urllib.parse.urljoin(base + "/", html.unescape(href).replace(" ", "%20"))
+        parsed = urllib.parse.urlsplit(url)
+        if parsed.scheme != "https" or parsed.netloc != origin.netloc:
+            continue
+        path = urllib.parse.unquote(parsed.path)
+        name = path.rsplit("/",1)[-1]
+        if town == "eastover" and "minutes" in name.lower():
+            match = re.match(r"^(20\d\d)-(\d{1,2})-(\d{1,2})-", name)
+            try:
+                stamp = date(*map(int,match.groups())).isoformat() if match else None
+            except ValueError:
+                continue
+        elif town == "wade" and "/meeting minutes/" in path.lower():
+            stamp = name_date(name)
+        elif town == "falcon" and name.lower().startswith("board-meeting-"):
+            stamp = name_date(name)
+        else:
+            continue
+        if stamp and stamp <= today.isoformat():
+            label = "Work session" if "work-session" in name.lower() else "Board minutes"
+            found[url] = dict(date=stamp,label=label,url=url)
+    return sorted(found.values(),key=lambda r:(r["date"],r["url"]),reverse=True)

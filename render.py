@@ -577,6 +577,8 @@ def render_page(state, today):
     coverage_html = (
         '<p class="sub">Development source unavailable or not connected. Agenda coverage may be incomplete; zero records does not mean no upcoming businesses.</p>'
     ) if coverage != "available" else ""
+    if T.get("cumberland") and coverage != "available":
+        coverage_html = '<p class="sub">Selected records from local sources. A full development feed is not connected. Check the linked sources for other applications and meeting dates.</p>'
     from business_evidence import evidence_groups
     evidence = [g for g in evidence_groups(biz) if len(g) > 1]
     evidence_html = (
@@ -600,12 +602,20 @@ def render_page(state, today):
              f'<div class="stat"><b>{n_building}</b><span>recorded under construction</span></div>') if biz else (
              f'<div class="stat"><b>{len(recent)}</b><span>projects on recent agendas</span></div>'
              f'<div class="stat"><b>{n_up}</b><span>upcoming meetings</span></div>')
+    if dev and not biz:
+        stats = (f'<div class="stat"><b>{len(dev)}</b><span>development records</span></div>'
+                 f'<div class="stat"><b>{len(homes)}</b><span>housing records</span></div>')
     nav = ('<nav class="nav" aria-label="Sections">'
            + ('<a href="#businesses">Businesses</a>' if biz else '')
            + ('<a href="#commercial-leads">Business leads</a>' if leads else '')
            + ('<a href="#homes">Homes</a>' if homes else '')
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
+    minutes = state.get("minutes", [])
+    minutes_html = ""
+    if minutes:
+        links = "".join(f'<li><a href="{esc(m["url"])}">{esc(m["date"])} · {esc(m["label"])}</a></li>' for m in minutes[:12])
+        minutes_html = f'<section><h2>Published meeting minutes</h2><p class="sub">Latest indexed PDFs. The archive may have gaps.</p><ul>{links}</ul></section>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -632,6 +642,7 @@ def render_page(state, today):
 <p>Meetings are at {T['meeting_place']}. Residents can speak at public hearings.</p></details>
 </header>
 
+{'<p><a href="../regions/nc-fayetteville/">Explore Cumberland County and the Sandhills</a></p>' if T.get("cumberland") else ""}
 {business_preview(today,T['name'])}
 {coverage_html}
 {biz_html}
@@ -649,13 +660,14 @@ def render_page(state, today):
 <div class="tools"><div class="filters">{buttons}</div>
 <input class="search" type="search" placeholder="Search by street or name" aria-label="Search agenda items"></div>
 <h3 class="sub" style="font-weight:700;margin-top:8px">On agendas in the last {RECENT_DAYS} days</h3>
-{grid(recent) or '<p class="empty">Nothing in the last 60 days.</p>'}
+{grid(recent) or '<p class="empty">No matching items indexed in the last 60 days.</p>'}
 {('<h3 class="sub" style="font-weight:700;margin-top:32px">Earlier this year</h3>' + grid(earlier)) if earlier else ''}
 <p class="none">No projects match. Try a different filter or search.</p></section>
 
+{minutes_html}
 {research_links_html()}
 <footer>
-<p>Built automatically from public records: the town&rsquo;s <a href="{T['map_page']}">{esc(T['map_label'])}</a>, its meeting calendar, and agendas on its <a href="{T['agenda_center']}">agenda site</a>. Unofficial, and the town&rsquo;s data can lag or contain mistakes, so confirm details with {T['contact']}.</p>
+<p>Public sources · <a href="{esc(T['map_page'])}">{esc(T['map_label'])}</a> · <a href="{esc(T['agenda_center'])}">{esc(T.get('meeting_label','Meeting information'))}</a>. Records may be incomplete. Confirm details with {esc(T['contact'])}.</p>
 </footer>
 </div><nav class="town-bottom" aria-label="Main navigation"><a href="../"><span aria-hidden="true">&#8962;</span>Home</a><a href="../map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="../search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="../saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="../regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav><script>{JS}</script><script src="../premium-town.js" defer></script></body></html>"""
 
@@ -671,6 +683,9 @@ def render_index(towns, today):
         business = t["business"]
         building = t["building"]
         stats = f'{business} business project{"s" if business != 1 else ""} tracked'
+        if not business and t.get("project_total"):
+            total = t["project_total"]
+            stats = f'{total} development record{"s" if total != 1 else ""} tracked'
         if building:
             stats += f' &middot; {building} recorded under construction'
         elif not incomplete:

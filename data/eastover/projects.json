@@ -1,0 +1,42 @@
+{
+  "ballpark road commercial rezoning": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "ZON-26-0043. Council approved planned commercial zoning for 3.4 acres west of Ballpark Road near Glenwood Lane. No tenant confirmed.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Rezoning",
+    "link": "https://www.eastovernc.com/wp-content/uploads/2026/10/2026-9-8-Minutes-Town-Council-1.pdf#page=3",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Ballpark Road commercial rezoning",
+    "status": "Zoning approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-17"
+  },
+  "dunn road rural residential rezoning": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "ZON-26-0044. Council approved agricultural zoning for 15.92 acres east of Dunn Road near I-295. Single-family housing was discussed. No subdivision approval inferred.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Rezoning",
+    "link": "https://www.eastovernc.com/wp-content/uploads/2026/10/2026-9-8-Minutes-Town-Council-1.pdf#page=4",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Dunn Road rural residential rezoning",
+    "status": "Zoning approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-17"
+  }
+}

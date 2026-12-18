@@ -1,0 +1,22 @@
+{
+  "water service extension": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The engineering firm describes extending service to households affected by groundwater contamination. The current phase and completion date are unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Water infrastructure",
+    "link": "https://www.mcgillassociates.com/case-study/godwin-water-improvements/",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Water service extension",
+    "status": "Project documented",
+    "type": "Water infrastructure",
+    "verified_on": "2026-12-17"
+  }
+}

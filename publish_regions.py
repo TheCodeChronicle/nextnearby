@@ -20,7 +20,7 @@ def reviews(root, region):
         if row["region"] != region:
             continue
         # A full municipal page supersedes the regional preview.
-        if row["area"] in ("Fayetteville","Mebane") and (root/"towns"/(row["area"].lower()+".json")).exists():
+        if row["area"] in ("Fayetteville","Mebane","Hope Mills") and (root/"towns"/(row["area"].lower().replace(" ","-")+".json")).exists():
             continue
         key = (row["area"].casefold(), row["name"].casefold())
         url = urlsplit(row["source"])
@@ -54,8 +54,13 @@ def generate(root=ROOT):
     for region in sorted(catalog["regions"], key=lambda r: (r["status"] != "active", r.get("priority") != "high", r["name"])):
         rid = region["id"]
         status = "Active edition" if region["status"] == "active" else "Expansion planned"
+        if rid == "nc-fayetteville":
+            cumberland = [catalog["places"][pid] for pid in region["place_ids"]
+                          if catalog["places"][pid]["primary_county"] == "Cumberland"]
+            active = sum(p["name"].casefold() in towns for p in cumberland)
+            status = f"Cumberland County · {active} of {len(cumberland)} municipal pages available"
         cards = []
-        for pid in sorted(region["place_ids"], key=lambda p: catalog["places"][p]["name"]):
+        for pid in sorted(region["place_ids"], key=lambda p: (rid == "nc-fayetteville" and catalog["places"][p]["primary_county"] != "Cumberland",catalog["places"][p]["name"])):
             place = catalog["places"][pid]
             slug = towns.get(place["name"].casefold())
             label = esc(place["name"])

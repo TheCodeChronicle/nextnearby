@@ -1,0 +1,66 @@
+{
+  "slug": "hope-mills",
+  "name": "Hope Mills",
+  "county": "Cumberland",
+  "base": "https://www.townofhopemills.com",
+  "agendas": {
+    "type": "civicplus",
+    "listing_urls": [
+      "/AgendaCenter"
+    ],
+    "boards": [
+      "Commissioners",
+      "Economic Development",
+      "Adjustment",
+      "Zoning",
+      "Planning"
+    ]
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.townofhopemills.com/AgendaCenter",
+    "map_page": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar",
+    "map_label": "Joint Planning Board calendar",
+    "contact": "the Hope Mills town office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "County municipal directory",
+        "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities"
+      ],
+      [
+        "Joint Planning Board calendar",
+        "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar"
+      ]
+    ],
+    "cumberland": true,
+    "meeting_label": "Town meetings and notices"
+  }
+}

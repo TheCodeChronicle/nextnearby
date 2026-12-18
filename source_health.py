@@ -15,7 +15,7 @@ def main():
         slug = town["slug"]
         state_path = ROOT/"data"/slug/"state.json"
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
-        for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage")):
+        for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue
             row={"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"}

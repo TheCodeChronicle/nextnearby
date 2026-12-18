@@ -1,0 +1,62 @@
+{
+  "slug": "wade",
+  "name": "Wade",
+  "county": "Cumberland",
+  "base": "https://wadenc.com",
+  "agendas": {
+    "type": "minutes_archive",
+    "page": "https://wadenc.com/meetings.pl",
+    "board": "Town Board"
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://wadenc.com/meetings.pl",
+    "map_page": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar",
+    "map_label": "Joint Planning Board calendar",
+    "contact": "the Wade town office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Town Board",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "County municipal directory",
+        "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities"
+      ],
+      [
+        "Joint Planning Board calendar",
+        "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar"
+      ],
+      [
+        "NORCRESS regional study funding application · shared with Falcon, Godwin and Wade",
+        "https://co.cumberland.nc.us/departments/public-information-group/public-information/news-releases/news-release-full-story/2026/09/23/cumberland-county-commissioners-regular-meeting-wrap-up"
+      ]
+    ],
+    "cumberland": true,
+    "meeting_label": "Town meetings and notices"
+  }
+}

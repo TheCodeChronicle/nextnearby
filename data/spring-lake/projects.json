@@ -1,0 +1,90 @@
+{
+  "1523 n bragg boulevard annexation and rezoning": {
+    "baseline": true,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=1523+N+Bragg+Blvd%2C+Spring+Lake%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Ordinance 2026-1 passed unanimously for annexation and planned commercial zoning. The concept includes a convenience store and quick-service restaurant. Tenants and construction are unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Annexation and rezoning",
+    "lat": 35.190577,
+    "link": "https://www.townofspringlake.com/wp-content/uploads/2026/02/BOC-Agenda-Packet-Februay-9-2026-Regular-Meeting.pdf#page=6",
+    "link_label": "Source checked Dec 17, 2026",
+    "location_checked": "2026-12-17",
+    "lon": -78.98572,
+    "manual_review": true,
+    "name": "1523 N Bragg Boulevard annexation and rezoning",
+    "status": "Zoning approved",
+    "type": "Annexation and rezoning",
+    "verified_on": "2026-12-17"
+  },
+  "bragg boulevard and main street resurfacing": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town reported NCDOT posted advance notices for milling and resurfacing along NC 24/87 and Main Street.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Road improvements",
+    "link": "https://www.townofspringlake.com/%F0%9F%9A%A7-upcoming-roadwork-notice-%F0%9F%9A%A7/",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Bragg Boulevard and Main Street resurfacing",
+    "status": "Work announced",
+    "type": "Road improvements",
+    "verified_on": "2026-12-17"
+  },
+  "regina drive paving": {
+    "baseline": true,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=Regina+Drive%2C+Spring+Lake%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town reported paving in New Holly Hills in September 2026. Completion has not been verified. Marker represents the street.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "Road improvements",
+    "lat": 35.179019,
+    "link": "https://www.townofspringlake.com/%F0%9F%9A%A7-regina-drive-paving-update-new-holly-hills-%F0%9F%9A%A7/",
+    "link_label": "Source checked Dec 17, 2026",
+    "location_checked": "2026-12-17",
+    "lon": -78.995736,
+    "manual_review": true,
+    "name": "Regina Drive paving",
+    "status": "Work reported",
+    "type": "Road improvements",
+    "verified_on": "2026-12-17"
+  },
+  "river music apartments": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The December 2025 meeting minutes describe 264 proposed apartments in 11 buildings at 357 Frugal Circle. Current construction status is unconfirmed.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "kind": "Multifamily site plan",
+    "link": "https://www.townofspringlake.com/wp-content/uploads/2025/12/BOC-Minutes-December-4-2025-Special-Meeting.pdf#page=1",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "River Music Apartments",
+    "status": "Plan presented",
+    "type": "Multifamily site plan",
+    "verified_on": "2026-12-17"
+  }
+}

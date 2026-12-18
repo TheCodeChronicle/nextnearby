@@ -627,6 +627,21 @@ def run_town(slug, today):
         except Exception as e:
             state["agenda_errors"] += 1
             print(f"! municode failed: {e}", file=sys.stderr)
+    elif ag["type"] == "minutes_archive":
+        try:
+            page_url = ag["page"]
+            if slug == "eastover":
+                page_url = page_url.replace("/2026-", f"/{today.year}-")
+            page = fetch(page_url).decode("utf-8", "replace")
+            documents = pdflist.minutes_archive(page, town["base"], slug, today)
+            if documents:
+                known = {r["url"]:r for r in state.get("minutes", []) + documents}
+                state["minutes"] = sorted(known.values(),key=lambda r:r["date"],reverse=True)
+                state["minutes_success"] = today.isoformat()
+            state["minutes_coverage"] = "available" if documents else "empty_source"
+        except Exception as exc:
+            state["minutes_coverage"] = "source_error"
+            print(f"Minutes index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "pdflist":
         for source in [ag]+ag.get("additional_pages",[]):
             try:
@@ -844,6 +859,7 @@ def run_town(slug, today):
                "agenda_items": len(render.build_projects(state, today)),
                "commercial_leads": len(render.commercial_agenda_leads(state, today)),
                "project_coverage": state.get("project_coverage", "unknown")}
+    summary["project_total"] = len(merged)
     (data_dir / "summary.json").write_text(json.dumps(summary, indent=2))
     return summary
 

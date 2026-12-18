@@ -216,9 +216,9 @@
       "name": "Fayetteville / Sandhills",
       "state": "NC",
       "country": "US",
-      "status": "planned",
+      "status": "active",
       "priority": "high",
-      "coverage_note": "Proposed expansion scope; coordinate shared Harnett coverage with Triangle and avoid duplicate records.",
+      "coverage_note": "Cumberland municipal pages available. Other Sandhills markets have partial coverage. Shared Harnett pages are listed once.",
       "coverage_counties": [
         "Cumberland",
         "Hoke",

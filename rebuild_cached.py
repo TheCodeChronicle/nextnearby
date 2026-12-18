@@ -20,6 +20,7 @@ def main():
         summary = json.loads((data / "summary.json").read_text())
         biz = [p for p in state["projects"].values() if render.project_group(p) == "business"]
         summary["business"] = len(biz)
+        summary["project_total"] = len(state["projects"])
         summary["building"] = sum(render.effective_status(p) == "under construction" for p in biz)
         summary["commercial_leads"] = len(render.commercial_agenda_leads(state, today))
         summary["project_coverage"] = state["project_coverage"]

@@ -60,6 +60,14 @@ with sync_playwright() as p:
   probe.locator("#directory article:visible a:text('View map')").click()
   probe.locator('#map-list a:text("Dutch Bros Coffee")').first.wait_for()
   assert "Adams Crossing" in probe.locator("#map-list").inner_text()
+  probe.goto(base+"/")
+  probe.locator("#town-search").fill("Cumberland")
+  assert probe.locator('.town[data-county="Cumberland"]:visible').count()==9
+  probe.locator('.town[href="hope-mills/"]').click()
+  assert "Camden Commons" in probe.locator("body").inner_text()
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator(".town-bottom a").first.click()
+  assert probe.url==base+"/"
   probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)

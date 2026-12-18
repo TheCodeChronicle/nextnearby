@@ -1,0 +1,114 @@
+{
+  "planet fitness": {
+    "name": "Planet Fitness",
+    "group": "business",
+    "kind": "Fitness center",
+    "type": "Fitness center",
+    "status": "Open",
+    "description": "3333 N Main St. The operator lists hours for this location. Opening date unconfirmed.",
+    "link": "https://www.planetfitness.com/gyms/hope-mills-nc/",
+    "link_label": "Source checked Dec 17, 2026",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "manual_review": true,
+    "verified_on": "2026-12-17",
+    "baseline": true,
+    "first_seen": "2026-12-17",
+    "lat": 34.97887,
+    "lon": -78.955282,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=3333+N+Main+St%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  "caribou coffee": {
+    "name": "Caribou Coffee",
+    "group": "business",
+    "kind": "Drive-thru and walk-up coffee",
+    "type": "Drive-thru and walk-up coffee",
+    "status": "Open",
+    "description": "5837 Lakewood Drive. The operator lists hours for this location. Opening date unconfirmed.",
+    "link": "https://locations.cariboucoffee.com/us/nc/hope-mills/5837-lakewood-drive",
+    "link_label": "Source checked Dec 17, 2026",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "manual_review": true,
+    "verified_on": "2026-12-17",
+    "baseline": true,
+    "first_seen": "2026-12-17",
+    "lat": 34.982476,
+    "lon": -79.015392,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=5837+Lakewood+Drive%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  "camden commons": {
+    "name": "Camden Commons",
+    "group": "business",
+    "kind": "Shopping center",
+    "type": "Shopping center",
+    "status": "Site plan approved",
+    "description": "The town reports site plan approval and identifies Target as the anchor. The marker shows the Camden Road and Waldos Beach Road intersection. No opening date confirmed.",
+    "link": "https://www.townofhopemills.com/DocumentCenter/View/8984/2025-Comprehensive-Annual-Financial-Report#page=24",
+    "link_label": "Source checked Dec 17, 2026",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "manual_review": true,
+    "verified_on": "2026-12-17",
+    "baseline": true,
+    "first_seen": "2026-12-17",
+    "lat": 34.97342,
+    "lon": -79.008025,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=Camden+Rd+%26+Waldos+Beach+Rd%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17"
+  },
+  "sweetwater phase 2 street acceptance": {
+    "name": "Sweetwater Phase 2 street acceptance",
+    "group": "homes",
+    "kind": "Subdivision infrastructure",
+    "type": "Subdivision infrastructure",
+    "status": "Request documented",
+    "description": "The June 15 agenda includes a request for town maintenance of subdivision streets. The agenda alone does not establish acceptance.",
+    "link": "https://www.townofhopemills.com/AgendaCenter/ViewFile/Agenda/_06152026-886#page=21",
+    "link_label": "Source checked Dec 17, 2026",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "manual_review": true,
+    "verified_on": "2026-12-17",
+    "baseline": true,
+    "first_seen": "2026-12-17"
+  },
+  "rockfish road and golfview road widening": {
+    "name": "Rockfish Road and Golfview Road widening",
+    "group": "other",
+    "kind": "Road improvements",
+    "type": "Road improvements",
+    "status": "Under construction",
+    "description": "U-4709 widens segments of Rockfish Road and Golfview Road to North Main Street. The November 2 management report listed work at 49 percent.",
+    "link": "https://www.townofhopemills.com/DocumentCenter/View/10374/11-NOVEMBER-02-2026-Town-Manager-Report#page=6",
+    "link_label": "Source checked Dec 17, 2026",
+    "dates": {
+      "proposed": null,
+      "approved": null,
+      "construction_start": null,
+      "completed": null
+    },
+    "manual_review": true,
+    "verified_on": "2026-12-17",
+    "baseline": true,
+    "first_seen": "2026-12-17"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "slug": "linden",
+  "name": "Linden",
+  "county": "Cumberland",
+  "base": "https://www.cumberlandcountync.gov",
+  "agendas": {
+    "type": "none"
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities",
+    "map_page": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar",
+    "map_label": "Joint Planning Board calendar",
+    "contact": "the Linden town office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Town Board",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "County municipal directory",
+        "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities"
+      ],
+      [
+        "Joint Planning Board calendar",
+        "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar"
+      ]
+    ],
+    "cumberland": true,
+    "meeting_label": "County municipal directory"
+  }
+}

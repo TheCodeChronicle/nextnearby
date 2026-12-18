@@ -527,5 +527,54 @@
     ],
     "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=2115+Oliver+Falls+Lane%2C+Wendell%2C+NC&outSR=4326&maxLocations=1&f=json",
     "location_checked": "2026-12-17"
+  },
+  {
+    "name": "Planet Fitness",
+    "town": "Hope Mills",
+    "id": "planet-fitness-hope-mills",
+    "location": "3333 N Main St",
+    "status": "open",
+    "source": "https://www.planetfitness.com/gyms/hope-mills-nc/",
+    "verified": "2026-12-17",
+    "coordinates": [
+      34.97887,
+      -78.955282
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=3333+N+Main+St%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "planet fitness"
+  },
+  {
+    "name": "Caribou Coffee",
+    "town": "Hope Mills",
+    "id": "caribou-coffee-hope-mills",
+    "location": "5837 Lakewood Drive",
+    "status": "open",
+    "source": "https://locations.cariboucoffee.com/us/nc/hope-mills/5837-lakewood-drive",
+    "verified": "2026-12-17",
+    "coordinates": [
+      34.982476,
+      -79.015392
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=5837+Lakewood+Drive%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "caribou coffee"
+  },
+  {
+    "name": "Target",
+    "town": "Hope Mills",
+    "id": "target-camden-commons",
+    "location": "Camden Commons · Camden Road and Waldos Beach Road intersection",
+    "site": "Camden Commons",
+    "status": "announced",
+    "source": "https://www.gbtrealty.com/portfolio/camden-commons",
+    "verified": "2026-12-17",
+    "coordinates": [
+      34.97342,
+      -79.008025
+    ],
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=Camden+Rd+%26+Waldos+Beach+Rd%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "location_checked": "2026-12-17",
+    "project_key": "camden commons"
   }
 ]
