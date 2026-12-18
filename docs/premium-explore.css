@@ -92,3 +92,6 @@ body:has(#project-panel[open]){overflow:hidden}
 .premium-explore #map-list .map-actions button{width:auto}
 #map-list>div{overflow-wrap:anywhere}
 #map-feedback:empty{display:none}
+
+.premium-explore article[id^="nc-"]{scroll-margin-top:95px}
+.premium-explore article[id^="nc-"]:target{outline:3px solid var(--brand);outline-offset:2px}

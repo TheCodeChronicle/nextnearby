@@ -4,6 +4,7 @@ One card per *project* (a case number), not per meeting, with plain-English
 labels so anyone can follow it.
 """
 import html
+from municipal_directory import nearby_links, regional_groups
 import re
 from datetime import date, timedelta
 from urllib.parse import quote
@@ -678,6 +679,7 @@ def render_page(state, today):
 </header>
 
 {'<p><a href="../regions/nc-fayetteville/">Explore Cumberland County and the Sandhills</a></p>' if T.get("cumberland") else ""}
+{nearby_links(T["name"])}
 {harnett_directory()}
 {business_preview(today,T['name'])}
 {coverage_html}
@@ -715,6 +717,10 @@ def render_index(towns, today):
         return t["name"].strip().casefold().endswith(" county") or t["slug"].endswith("-county")
 
     def card(t):
+        if "directory" in t:
+            return (f'<a class="town" data-town="{esc(t["name"])}" data-county="{esc(t["county"])}" '
+                    f'href="{esc(t["directory"])}"><p class="sub">Directory only</p><h3>{esc(t["name"])}</h3>'
+                    '<span class="go">View municipality &rarr;</span></a>')
         county = is_county(t)
         incomplete = t.get("project_coverage") != "available"
         business = t["business"]
@@ -739,13 +745,11 @@ def render_index(towns, today):
                 + (f'<p class="sub">{t["meetings"]} upcoming meeting{"s" if t["meetings"] != 1 else ""}</p>' if t["meetings"] else '')
                 + (f'<p class="sub">{t["agenda_items"]} agenda item{"s" if t["agenda_items"] != 1 else ""} tracked</p>' if t["agenda_items"] else '')
                 + f'<span class="go">{"Explore county records" if county else "See what&rsquo;s coming"} &rarr;</span></a>')
-    counties = {}
-    for t in sorted(towns, key=lambda t: t["name"]):
-        counties.setdefault(t.get("county", "Wake"), []).append(t)
+    counties = regional_groups(towns)
     sections = []
     for c, ts in sorted(counties.items()):
-        municipal = [t for t in ts if not is_county(t)]
-        county = [t for t in ts if is_county(t)]
+        municipal = [t for t in ts if "directory" in t or not is_county(t)]
+        county = [t for t in ts if "directory" not in t and is_county(t)]
         n = len(municipal)
         label = f'{n} {"municipality" if n == 1 else "municipalities"}'
         if county:
@@ -781,7 +785,7 @@ def render_index(towns, today):
 <nav class="quick-grid" aria-label="Explore developments"><a href="business-verification/"><span aria-hidden="true">&#9749;</span>Businesses</a><a href="search/?category=homes"><span aria-hidden="true">&#8962;</span>Housing</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
 {business_preview(today)}
 <section class="business-discovery"><div class="section-head"><h2>Browse businesses</h2><a href="search/?category=business">View all &rsaquo;</a></div><div class="business-tiles">{categories}</div></section><section class="discovery"><div class="section-head"><h2>Explore what's next</h2><a href="search/">All projects &rsaquo;</a></div><div class="feature-grid"><a class="feature feature-primary" href="announcement-leads/"><p class="eyebrow">DISCOVERY</p><h3>Recent announcements</h3><p>Explore newly reported development leads.</p><span>Explore &rarr;</span></a><a class="feature" href="map/"><p class="eyebrow">MAP EXPLORER</p><h3>See developments on the map</h3><p>Explore locations with reported coordinates.</p><span>Open map &rarr;</span></a></div></section>
-<section class="discovery"><div class="section-head"><h2>Recent development updates</h2><a href="updates/">View updates &rsaquo;</a></div><div class="feature-grid"><a class="feature" href="updates/"><h3>Latest recorded changes</h3><p>New records and changes observed in public development data.</p></a><a class="feature" href="updates/?following=1"><h3>Updates from My Towns</h3><p>Follow developments in communities you choose.</p></a></div></section><section id="my-towns"><div class="section-head"><h2>My Towns</h2><a href="saved/#followed-towns">Manage &rsaquo;</a></div><p class="muted">Follow communities for quick access to local development records.</p><div id="followed-home" class="business-tiles"></div><p id="follow-feedback" role="status"></p></section><section id="areas"><div class="section-head"><h2>Explore your area</h2><a href="regions/">All regions &rsaquo;</a></div><p class="muted">Triangle edition &middot; Municipality and county records</p><label class="sr" for="town-search">Find a town or county</label><input id="town-search" type="search" placeholder="Find a town or county" autocomplete="off"><p id="town-results" role="status" aria-live="polite" class="muted"></p>{cards}</section>
+<section class="discovery"><div class="section-head"><h2>Recent development updates</h2><a href="updates/">View updates &rsaquo;</a></div><div class="feature-grid"><a class="feature" href="updates/"><h3>Latest recorded changes</h3><p>New records and changes observed in public development data.</p></a><a class="feature" href="updates/?following=1"><h3>Updates from My Towns</h3><p>Follow developments in communities you choose.</p></a></div></section><section id="my-towns"><div class="section-head"><h2>My Towns</h2><a href="saved/#followed-towns">Manage &rsaquo;</a></div><p class="muted">Follow communities for quick access to local development records.</p><div id="followed-home" class="business-tiles"></div><p id="follow-feedback" role="status"></p></section><section id="areas"><div class="section-head"><h2>Explore your area</h2><a href="regions/">All regions &rsaquo;</a></div><p class="muted"><a href="counties/">Browse all 100 North Carolina counties &rsaquo;</a> &middot; Directory-only towns have no dedicated project page yet.</p><label class="sr" for="town-search">Find a town or county</label><input id="town-search" type="search" placeholder="Find a town or county" autocomplete="off"><p id="town-results" role="status" aria-live="polite" class="muted"></p>{cards}</section>
 <section class="more-sources"><h2>More county records</h2><p class="muted">Commercial leads not assigned to individual municipalities.</p><a href="county-leads/harnett/">Harnett commercial permits</a><a href="county-leads/harnett-projects/">Harnett planning projects</a><a href="county-leads/orange/">Orange County development leads</a><a href="county-leads/durham-region/">Durham City &amp; County planning leads</a><a href="county-leads/johnston/">Johnston commercial permits</a></section>
 </main><footer><a href="research-leads/">Research snapshots</a> &middot; <a href="source-health/">Source coverage</a><p>Last checked {fmt(today)}. Public records may be incomplete; verify with the relevant authority.</p></footer></div>
 <nav class="bottom-nav" aria-label="Main navigation"><a href="./" aria-current="page"><span aria-hidden="true">&#8962;</span>Home</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>

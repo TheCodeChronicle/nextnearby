@@ -84,12 +84,25 @@ with sync_playwright() as p:
   assert "Matthews Property" in probe.locator("body").inner_text()
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Harnett")
-  assert probe.locator('.town[data-county="Harnett"]:visible').count()==6
+  assert probe.locator('.town[data-county="Harnett"]:visible').count()==9
+  probe.locator("#town-search").fill("Moore County")
+  assert probe.locator('.town[data-county="Moore"]:visible').count()==12
+  probe.locator('.town[data-town="Taylortown"]:visible').click()
+  assert probe.locator('#nc-taylortown:target').is_visible()
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator("main a:text('All NC counties')").click()
+  assert probe.locator("article[data-search]").count()==100
+  probe.locator("#query").fill("Mebane")
+  assert probe.locator("article:visible").count()==2
+  probe.locator("article:visible a:text('Orange County')").click()
+  probe.locator("#nc-mebane a[href='../../mebane/']").click()
+  probe.locator(".town-bottom a").first.click()
+  assert probe.url==base+"/"
   probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)
    assert a.locator(".follow-town:visible").count()==1
-   a.locator(f'.follow-wrapper:has(a[href="{slug}/"]) button').click()
+   a.locator(f'.follow-wrapper:has(a[href="{slug}/"]) button:visible').click()
   follow("cary")
   a.wait_for_function("localStorage.getItem('nextnearby-snapshot-v1')!==null")
   assert a.locator("#home-updates").is_hidden()

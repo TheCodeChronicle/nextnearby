@@ -1,2 +1,26 @@
 "use strict";
-(()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");let theme="system";try{theme=localStorage.getItem("nextnearby-theme")||"system"}catch(e){}if(!["system","light","dark"].includes(theme))theme="system";function apply(){if(theme==="system")delete document.body.dataset.theme;else document.body.dataset.theme=theme;appearance.textContent=theme[0].toUpperCase()+theme.slice(1);appearance.setAttribute("aria-label","Appearance: "+theme+". Change appearance");}appearance.addEventListener("click",()=>{theme=["system","light","dark"][(["system","light","dark"].indexOf(theme)+1)%3];try{localStorage.setItem("nextnearby-theme",theme)}catch(e){}apply()});apply();for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}function filter(){const q=input.value.trim().toLowerCase();let n=0;for(const c of cards){c.hidden=!(c.dataset.town+" "+c.dataset.county).toLowerCase().includes(q);if(c.parentElement.classList.contains("follow-wrapper"))c.parentElement.hidden=c.hidden;if(!c.hidden)n++;}for(const s of sections){s.hidden=!s.querySelector(".town:not([hidden])");if(q&&!s.hidden)s.querySelector("details").open=true;}document.getElementById("town-results").textContent=q?n+" matching locations":cards.length+" coverage areas";}input.addEventListener("input",filter);filter();})();
+(()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");let theme="system";try{theme=localStorage.getItem("nextnearby-theme")||"system"}catch(e){}if(!["system","light","dark"].includes(theme))theme="system";function apply(){if(theme==="system")delete document.body.dataset.theme;else document.body.dataset.theme=theme;appearance.textContent=theme[0].toUpperCase()+theme.slice(1);appearance.setAttribute("aria-label","Appearance: "+theme+". Change appearance");}appearance.addEventListener("click",()=>{theme=["system","light","dark"][(["system","light","dark"].indexOf(theme)+1)%3];try{localStorage.setItem("nextnearby-theme",theme)}catch(e){}apply()});apply();for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
+const normalize = text => text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
+function filter(){
+  const q=normalize(input.value);
+  const county=q.replace(/ county$/,"");
+  const exactCounty=cards.some(c=>normalize(c.dataset.county)===county);
+  const seen=new Set();
+  for(const card of cards){
+    const name=normalize(card.dataset.town), area=normalize(card.dataset.county);
+    const match=exactCounty ? area===county :
+      !q || area.includes(q) || (name.includes(q) && !seen.has(name));
+    card.hidden=!match;
+    if(card.parentElement.classList.contains("follow-wrapper"))card.parentElement.hidden=!match;
+    if(match)seen.add(name);
+  }
+  for(const section of sections){
+    section.hidden=!section.querySelector(".town:not([hidden])");
+    if(q&&!section.hidden)section.querySelector("details").open=true;
+  }
+  document.getElementById("town-results").textContent=seen.size+
+    (q?" matching locations":" distinct locations in regional directories");
+}
+input.addEventListener("input",filter);
+filter();
+})();

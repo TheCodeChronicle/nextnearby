@@ -1,0 +1,59 @@
+import json
+from datetime import date
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from municipal_directory import ROOT, roster, publish, county_path
+from publish_regions import page
+from render import render_index
+
+
+class MunicipalDirectory(unittest.TestCase):
+    def setUp(self):
+        self.catalog = json.loads((ROOT/"regions.json").read_text())
+        self.places = roster()["municipalities"]
+
+    def test_snapshot(self):
+        counties = set(roster()["counties"])
+        self.assertEqual(len(counties), 100)
+        self.assertEqual(len(self.places), 550)
+        self.assertEqual(len({v[1] for v in self.places.values()}), 550)
+        self.assertEqual(len({v[0] for v in self.places.values()}), 550)
+        self.assertEqual(sum(len(v[3]) for v in self.places.values()), 614)
+        for name, fips, population, parts in self.places.values():
+            self.assertRegex(fips, r"^[0-9]{5}$")
+            self.assertTrue(parts and set(parts) <= counties)
+            self.assertEqual(len(parts), len(set(parts)))
+        self.assertEqual(counties - {c for v in self.places.values() for c in v[3]}, {"Hyde","Currituck"})
+
+    def test_all_county_members_in_regions_and_home(self):
+        home = render_index([], date(2026,12,18))
+        for region in self.catalog["regions"]:
+            for county in region["coverage_counties"]:
+                members = {pid for pid, v in self.places.items() if county in v[3]}
+                self.assertTrue(members)
+                self.assertEqual(home.count(f'data-county="{county}"'), len(members))
+                for pid in members:
+                    self.assertIn(pid, region["place_ids"])
+                    place = self.catalog["places"][pid]
+                    self.assertEqual(place["counties"], self.places[pid][3])
+                    self.assertEqual(place["name"], self.places[pid][0])
+                    self.assertEqual(place["primary_county"],place["counties"][0])
+                    self.assertIn(county_path(county)+"#"+pid+'"',home)
+
+    def test_published_counties(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"nc-municipalities.json").write_bytes((ROOT/"nc-municipalities.json").read_bytes())
+            publish(root,self.catalog,{"mebane":"mebane"},page)
+            for county in roster()["counties"]:
+                html = (root/"docs"/county_path(county)/"index.html").read_text()
+                members = [pid for pid, v in self.places.items() if county in v[3]]
+                self.assertEqual(html.count('<article id="nc-'), len(members))
+                for pid in members:
+                    self.assertEqual(html.count(f'id="{pid}"'), 1)
+                if county in ("Orange","Alamance"):
+                    self.assertIn('href="../../mebane/"',html)
+                if not members:
+                    self.assertIn('no incorporated municipalities',html)

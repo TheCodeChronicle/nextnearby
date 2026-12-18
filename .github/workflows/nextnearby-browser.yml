@@ -30,6 +30,10 @@ on:
       - 'docs/update-summary.js'
       - 'docs/index.html'
       - 'render.py'
+      - 'regions.json'
+      - 'nc-municipalities.json'
+      - 'municipal_directory.py'
+      - 'publish_regions.py'
       - 'docs/map/map.js'
       - 'docs/map/index.html'
       - 'docs/search/index.html'
@@ -59,6 +63,7 @@ jobs:
       - name: Build the current branch from cached records
         run: |
           python rebuild_cached.py
+          python publish_regions.py
           python publish_search.py
           python publish_map.py
           python publish_business_registry.py

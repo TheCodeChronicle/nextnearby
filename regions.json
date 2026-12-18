@@ -21,39 +21,48 @@
         "Lee"
       ],
       "place_ids": [
-        "nc-raleigh",
-        "nc-cary",
-        "nc-apex",
-        "nc-fuquay-varina",
-        "nc-holly-springs",
-        "nc-garner",
-        "nc-knightdale",
-        "nc-morrisville",
-        "nc-rolesville",
-        "nc-wake-forest",
-        "nc-wendell",
-        "nc-zebulon",
-        "nc-durham",
-        "nc-chapel-hill",
-        "nc-carrboro",
-        "nc-hillsborough",
-        "nc-clayton",
-        "nc-archer-lodge",
-        "nc-smithfield",
-        "nc-selma",
-        "nc-four-oaks",
-        "nc-benson",
-        "nc-kenly",
         "nc-angier",
+        "nc-apex",
+        "nc-archer-lodge",
+        "nc-benson",
+        "nc-broadway",
+        "nc-carrboro",
+        "nc-cary",
+        "nc-chapel-hill",
+        "nc-clayton",
         "nc-coats",
         "nc-dunn",
+        "nc-durham",
+        "nc-efland",
         "nc-erwin",
+        "nc-four-oaks",
+        "nc-fuquay-varina",
+        "nc-garner",
+        "nc-goldston",
+        "nc-hillsborough",
+        "nc-holly-springs",
+        "nc-kenly",
+        "nc-knightdale",
         "nc-lillington",
+        "nc-mebane",
+        "nc-micro",
+        "nc-morrisville",
+        "nc-pine-level",
         "nc-pittsboro",
+        "nc-princeton",
+        "nc-raleigh",
+        "nc-rolesville",
         "nc-sanford",
-        "nc-broadway"
+        "nc-selma",
+        "nc-siler-city",
+        "nc-smithfield",
+        "nc-wake-forest",
+        "nc-wendell",
+        "nc-wilsons-mills",
+        "nc-zebulon"
       ],
       "additional_boundary_counties": [
+        "Alamance",
         "Franklin",
         "Wilson"
       ]
@@ -73,36 +82,60 @@
         "Lincoln"
       ],
       "place_ids": [
-        "nc-charlotte",
-        "nc-cornelius",
-        "nc-davidson",
-        "nc-huntersville",
-        "nc-matthews",
-        "nc-mint-hill",
-        "nc-pineville",
-        "nc-concord",
-        "nc-kannapolis",
-        "nc-harrisburg",
-        "nc-mount-pleasant",
-        "nc-midland",
-        "nc-monroe",
-        "nc-indian-trail",
-        "nc-waxhaw",
-        "nc-weddington",
-        "nc-stallings",
-        "nc-gastonia",
         "nc-belmont",
-        "nc-mount-holly",
-        "nc-cramerton",
         "nc-bessemer-city",
+        "nc-charlotte",
+        "nc-cherryville",
+        "nc-concord",
+        "nc-cornelius",
+        "nc-cramerton",
+        "nc-dallas",
+        "nc-davidson",
+        "nc-denver",
+        "nc-fairview",
+        "nc-gastonia",
+        "nc-harmony",
+        "nc-harrisburg",
+        "nc-hemby-bridge",
+        "nc-high-shoals",
+        "nc-huntersville",
+        "nc-indian-trail",
+        "nc-kannapolis",
+        "nc-kings-mountain",
+        "nc-lake-park",
+        "nc-lincolnton",
+        "nc-locust",
+        "nc-love-valley",
+        "nc-lowell",
+        "nc-maiden",
+        "nc-marshville",
+        "nc-marvin",
+        "nc-matthews",
+        "nc-mcadenville",
+        "nc-midland",
+        "nc-mineral-springs",
+        "nc-mint-hill",
+        "nc-monroe",
         "nc-mooresville",
+        "nc-mount-holly",
+        "nc-mount-pleasant",
+        "nc-pineville",
+        "nc-ranlo",
+        "nc-stallings",
+        "nc-stanley",
         "nc-statesville",
         "nc-troutman",
-        "nc-lincolnton",
-        "nc-denver"
+        "nc-unionville",
+        "nc-waxhaw",
+        "nc-weddington",
+        "nc-wesley-chapel",
+        "nc-wingate"
       ],
       "additional_boundary_counties": [
-        "Rowan"
+        "Catawba",
+        "Cleveland",
+        "Rowan",
+        "Stanly"
       ]
     },
     {
@@ -120,32 +153,56 @@
         "Alamance"
       ],
       "place_ids": [
+        "nc-alamance",
+        "nc-archdale",
+        "nc-asheboro",
+        "nc-bermuda-run",
+        "nc-bethania",
+        "nc-burlington",
+        "nc-clemmons",
+        "nc-cooleemee",
+        "nc-denton",
+        "nc-elon",
+        "nc-franklinville",
+        "nc-gibsonville",
+        "nc-graham",
+        "nc-green-level",
         "nc-greensboro",
+        "nc-haw-river",
         "nc-high-point",
         "nc-jamestown",
-        "nc-summerfield",
-        "nc-oak-ridge",
-        "nc-stokesdale",
-        "nc-gibsonville",
-        "nc-winston-salem",
         "nc-kernersville",
-        "nc-clemmons",
+        "nc-king",
         "nc-lewisville",
-        "nc-walkertown",
         "nc-lexington",
-        "nc-thomasville",
-        "nc-asheboro",
-        "nc-archdale",
-        "nc-randleman",
+        "nc-liberty",
+        "nc-mebane",
+        "nc-midway",
         "nc-mocksville",
-        "nc-bermuda-run",
-        "nc-burlington",
-        "nc-graham",
-        "nc-elon",
-        "nc-mebane"
+        "nc-oak-ridge",
+        "nc-ossipee",
+        "nc-pleasant-garden",
+        "nc-ramseur",
+        "nc-randleman",
+        "nc-rural-hall",
+        "nc-saxapahaw",
+        "nc-seagrove",
+        "nc-sedalia",
+        "nc-staley",
+        "nc-stokesdale",
+        "nc-summerfield",
+        "nc-swepsonville",
+        "nc-thomasville",
+        "nc-tobaccoville",
+        "nc-trinity",
+        "nc-walkertown",
+        "nc-wallburg",
+        "nc-whitsett",
+        "nc-winston-salem"
       ],
       "additional_boundary_counties": [
-        "Orange"
+        "Orange",
+        "Stokes"
       ]
     },
     {
@@ -160,22 +217,41 @@
         "Pender"
       ],
       "place_ids": [
-        "nc-wilmington",
-        "nc-carolina-beach",
-        "nc-kure-beach",
-        "nc-wrightsville-beach",
-        "nc-leland",
+        "nc-atkinson",
+        "nc-bald-head-island",
         "nc-belville",
-        "nc-southport",
-        "nc-oak-island",
-        "nc-shallotte",
-        "nc-calabash",
+        "nc-boiling-spring-lakes",
+        "nc-bolivia",
         "nc-burgaw",
+        "nc-calabash",
+        "nc-carolina-beach",
+        "nc-carolina-shores",
+        "nc-caswell-beach",
         "nc-hampstead",
+        "nc-holden-beach",
+        "nc-holly-ridge",
+        "nc-kure-beach",
+        "nc-leland",
+        "nc-navassa",
+        "nc-northwest",
+        "nc-oak-island",
+        "nc-ocean-isle-beach",
+        "nc-sandy-creek",
+        "nc-shallotte",
+        "nc-southport",
+        "nc-st-helena",
+        "nc-st-james",
+        "nc-sunset-beach",
         "nc-surf-city",
-        "nc-topsail-beach"
+        "nc-topsail-beach",
+        "nc-varnamtown",
+        "nc-wallace",
+        "nc-watha",
+        "nc-wilmington",
+        "nc-wrightsville-beach"
       ],
       "additional_boundary_counties": [
+        "Duplin",
         "Onslow"
       ]
     },
@@ -193,24 +269,28 @@
       ],
       "place_ids": [
         "nc-asheville",
-        "nc-weaverville",
-        "nc-black-mountain",
-        "nc-woodfin",
-        "nc-montreat",
         "nc-biltmore-forest",
-        "nc-hendersonville",
-        "nc-fletcher",
-        "nc-flat-rock",
-        "nc-mills-river",
-        "nc-waynesville",
+        "nc-black-mountain",
         "nc-canton",
         "nc-clyde",
+        "nc-flat-rock",
+        "nc-fletcher",
+        "nc-hendersonville",
+        "nc-hot-springs",
+        "nc-laurel-park",
         "nc-maggie-valley",
-        "nc-marshall",
         "nc-mars-hill",
-        "nc-hot-springs"
+        "nc-marshall",
+        "nc-mills-river",
+        "nc-montreat",
+        "nc-saluda",
+        "nc-waynesville",
+        "nc-weaverville",
+        "nc-woodfin"
       ],
-      "additional_boundary_counties": []
+      "additional_boundary_counties": [
+        "Polk"
+      ]
     },
     {
       "id": "nc-fayetteville",
@@ -228,44 +308,59 @@
         "Moore"
       ],
       "place_ids": [
-        "nc-fayetteville",
-        "nc-hope-mills",
-        "nc-spring-lake",
-        "nc-eastover",
-        "nc-stedman",
-        "nc-godwin",
-        "nc-wade",
-        "nc-falcon",
-        "nc-linden",
-        "nc-raeford",
-        "nc-angier",
-        "nc-coats",
-        "nc-dunn",
-        "nc-lillington",
-        "nc-erwin",
-        "nc-lumberton",
-        "nc-lumber-bridge",
-        "nc-parkton",
-        "nc-red-springs",
-        "nc-st-pauls",
-        "nc-pembroke",
-        "nc-southern-pines",
         "nc-aberdeen",
-        "nc-pinehurst",
-        "nc-carthage",
-        "nc-vass",
-        "nc-cameron",
-        "nc-whispering-pines",
-        "nc-robbins",
-        "nc-seven-lakes",
+        "nc-angier",
         "nc-benson",
         "nc-broadway",
-        "nc-fuquay-varina"
+        "nc-cameron",
+        "nc-candor",
+        "nc-carthage",
+        "nc-coats",
+        "nc-dunn",
+        "nc-eastover",
+        "nc-erwin",
+        "nc-fairmont",
+        "nc-falcon",
+        "nc-fayetteville",
+        "nc-foxfire",
+        "nc-fuquay-varina",
+        "nc-godwin",
+        "nc-hope-mills",
+        "nc-lillington",
+        "nc-linden",
+        "nc-lumber-bridge",
+        "nc-lumberton",
+        "nc-marietta",
+        "nc-maxton",
+        "nc-mcdonald",
+        "nc-orrum",
+        "nc-parkton",
+        "nc-pembroke",
+        "nc-pinebluff",
+        "nc-pinehurst",
+        "nc-proctorville",
+        "nc-raeford",
+        "nc-raynham",
+        "nc-red-springs",
+        "nc-rennert",
+        "nc-robbins",
+        "nc-rowland",
+        "nc-seven-lakes",
+        "nc-southern-pines",
+        "nc-spring-lake",
+        "nc-st-pauls",
+        "nc-stedman",
+        "nc-taylortown",
+        "nc-vass",
+        "nc-wade",
+        "nc-whispering-pines"
       ],
       "additional_boundary_counties": [
         "Johnston",
         "Lee",
+        "Montgomery",
         "Sampson",
+        "Scotland",
         "Wake"
       ]
     },
@@ -283,20 +378,41 @@
         "Guilford"
       ],
       "place_ids": [
-        "nc-mebane",
-        "nc-burlington",
-        "nc-graham",
-        "nc-haw-river",
-        "nc-green-level",
-        "nc-swepsonville",
-        "nc-elon",
         "nc-alamance",
-        "nc-saxapahaw",
-        "nc-hillsborough",
+        "nc-archdale",
+        "nc-burlington",
+        "nc-carrboro",
+        "nc-chapel-hill",
+        "nc-durham",
         "nc-efland",
-        "nc-gibsonville"
+        "nc-elon",
+        "nc-gibsonville",
+        "nc-graham",
+        "nc-green-level",
+        "nc-greensboro",
+        "nc-haw-river",
+        "nc-high-point",
+        "nc-hillsborough",
+        "nc-jamestown",
+        "nc-kernersville",
+        "nc-mebane",
+        "nc-oak-ridge",
+        "nc-ossipee",
+        "nc-pleasant-garden",
+        "nc-saxapahaw",
+        "nc-sedalia",
+        "nc-stokesdale",
+        "nc-summerfield",
+        "nc-swepsonville",
+        "nc-whitsett"
       ],
-      "additional_boundary_counties": []
+      "additional_boundary_counties": [
+        "Davidson",
+        "Durham",
+        "Forsyth",
+        "Randolph",
+        "Wake"
+      ]
     }
   ],
   "geography_sources": [
@@ -496,11 +612,12 @@
       "primary_county": "Durham",
       "counties": [
         "Durham",
-        "Wake",
-        "Orange"
+        "Orange",
+        "Wake"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-mebane"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -518,7 +635,8 @@
         "Durham"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-mebane"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -535,7 +653,8 @@
         "Orange"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-mebane"
       ]
     },
     "nc-hillsborough": {
@@ -1092,7 +1211,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ]
     },
     "nc-high-point": {
@@ -1106,7 +1226,8 @@
         "Randolph"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -1123,7 +1244,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ]
     },
     "nc-summerfield": {
@@ -1134,7 +1256,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ]
     },
     "nc-oak-ridge": {
@@ -1145,7 +1268,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ]
     },
     "nc-stokesdale": {
@@ -1156,7 +1280,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ]
     },
     "nc-gibsonville": {
@@ -1198,7 +1323,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -1289,7 +1415,8 @@
         "Guilford"
       ],
       "regions": [
-        "nc-triad"
+        "nc-triad",
+        "nc-mebane"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -1383,6 +1510,7 @@
         "Orange"
       ],
       "regions": [
+        "nc-triangle",
         "nc-triad",
         "nc-mebane"
       ],
@@ -1922,7 +2050,7 @@
       }
     },
     "nc-st-pauls": {
-      "name": "St Pauls",
+      "name": "St. Pauls",
       "type": "municipality",
       "primary_county": "Robeson",
       "counties": [
@@ -2050,6 +2178,7 @@
         "Alamance"
       ],
       "regions": [
+        "nc-triad",
         "nc-mebane"
       ]
     },
@@ -2061,6 +2190,7 @@
         "Alamance"
       ],
       "regions": [
+        "nc-triad",
         "nc-mebane"
       ]
     },
@@ -2072,6 +2202,7 @@
         "Alamance"
       ],
       "regions": [
+        "nc-triad",
         "nc-mebane"
       ]
     },
@@ -2083,6 +2214,7 @@
         "Alamance"
       ],
       "regions": [
+        "nc-triad",
         "nc-mebane"
       ]
     },
@@ -2094,6 +2226,7 @@
         "Alamance"
       ],
       "regions": [
+        "nc-triad",
         "nc-mebane"
       ]
     },
@@ -2105,7 +2238,885 @@
         "Orange"
       ],
       "regions": [
+        "nc-triangle",
         "nc-mebane"
+      ]
+    },
+    "nc-atkinson": {
+      "name": "Atkinson",
+      "type": "municipality",
+      "primary_county": "Pender",
+      "counties": [
+        "Pender"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-bald-head-island": {
+      "name": "Bald Head Island",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-bethania": {
+      "name": "Bethania",
+      "type": "municipality",
+      "primary_county": "Forsyth",
+      "counties": [
+        "Forsyth"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-boiling-spring-lakes": {
+      "name": "Boiling Spring Lakes",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-bolivia": {
+      "name": "Bolivia",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-candor": {
+      "name": "Candor",
+      "type": "municipality",
+      "primary_county": "Montgomery",
+      "counties": [
+        "Montgomery",
+        "Moore"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-carolina-shores": {
+      "name": "Carolina Shores",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-caswell-beach": {
+      "name": "Caswell Beach",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-cherryville": {
+      "name": "Cherryville",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-cooleemee": {
+      "name": "Cooleemee",
+      "type": "municipality",
+      "primary_county": "Davie",
+      "counties": [
+        "Davie"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-dallas": {
+      "name": "Dallas",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-denton": {
+      "name": "Denton",
+      "type": "municipality",
+      "primary_county": "Davidson",
+      "counties": [
+        "Davidson"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-fairmont": {
+      "name": "Fairmont",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-fairview": {
+      "name": "Fairview",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-foxfire": {
+      "name": "Foxfire",
+      "type": "municipality",
+      "primary_county": "Moore",
+      "counties": [
+        "Moore"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-franklinville": {
+      "name": "Franklinville",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-goldston": {
+      "name": "Goldston",
+      "type": "municipality",
+      "primary_county": "Chatham",
+      "counties": [
+        "Chatham"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-harmony": {
+      "name": "Harmony",
+      "type": "municipality",
+      "primary_county": "Iredell",
+      "counties": [
+        "Iredell"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-hemby-bridge": {
+      "name": "Hemby Bridge",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-high-shoals": {
+      "name": "High Shoals",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-holden-beach": {
+      "name": "Holden Beach",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-holly-ridge": {
+      "name": "Holly Ridge",
+      "type": "municipality",
+      "primary_county": "Onslow",
+      "counties": [
+        "Onslow",
+        "Pender"
+      ],
+      "county_evidence": {
+        "source": "https://hollyridgenc.org/DocumentCenter/View/2056/February-23-2026",
+        "reviewed_on": "2026-12-18",
+        "basis": "Camp Davis annexation including land in Pender County"
+      },
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-king": {
+      "name": "King",
+      "type": "municipality",
+      "primary_county": "Stokes",
+      "counties": [
+        "Stokes",
+        "Forsyth"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-kings-mountain": {
+      "name": "Kings Mountain",
+      "type": "municipality",
+      "primary_county": "Cleveland",
+      "counties": [
+        "Cleveland",
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-lake-park": {
+      "name": "Lake Park",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-laurel-park": {
+      "name": "Laurel Park",
+      "type": "municipality",
+      "primary_county": "Henderson",
+      "counties": [
+        "Henderson"
+      ],
+      "regions": [
+        "nc-asheville"
+      ]
+    },
+    "nc-liberty": {
+      "name": "Liberty",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-locust": {
+      "name": "Locust",
+      "type": "municipality",
+      "primary_county": "Stanly",
+      "counties": [
+        "Stanly",
+        "Cabarrus"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-love-valley": {
+      "name": "Love Valley",
+      "type": "municipality",
+      "primary_county": "Iredell",
+      "counties": [
+        "Iredell"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-lowell": {
+      "name": "Lowell",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-maiden": {
+      "name": "Maiden",
+      "type": "municipality",
+      "primary_county": "Catawba",
+      "counties": [
+        "Catawba",
+        "Lincoln"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-marietta": {
+      "name": "Marietta",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-marshville": {
+      "name": "Marshville",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-marvin": {
+      "name": "Marvin",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-maxton": {
+      "name": "Maxton",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson",
+        "Scotland"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-mcadenville": {
+      "name": "McAdenville",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-mcdonald": {
+      "name": "McDonald",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-micro": {
+      "name": "Micro",
+      "type": "municipality",
+      "primary_county": "Johnston",
+      "counties": [
+        "Johnston"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-midway": {
+      "name": "Midway",
+      "type": "municipality",
+      "primary_county": "Davidson",
+      "counties": [
+        "Davidson"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-mineral-springs": {
+      "name": "Mineral Springs",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-navassa": {
+      "name": "Navassa",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-northwest": {
+      "name": "Northwest",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-ocean-isle-beach": {
+      "name": "Ocean Isle Beach",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-orrum": {
+      "name": "Orrum",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-ossipee": {
+      "name": "Ossipee",
+      "type": "municipality",
+      "primary_county": "Alamance",
+      "counties": [
+        "Alamance"
+      ],
+      "regions": [
+        "nc-triad",
+        "nc-mebane"
+      ]
+    },
+    "nc-pine-level": {
+      "name": "Pine Level",
+      "type": "municipality",
+      "primary_county": "Johnston",
+      "counties": [
+        "Johnston"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-pinebluff": {
+      "name": "Pinebluff",
+      "type": "municipality",
+      "primary_county": "Moore",
+      "counties": [
+        "Moore"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-pleasant-garden": {
+      "name": "Pleasant Garden",
+      "type": "municipality",
+      "primary_county": "Guilford",
+      "counties": [
+        "Guilford"
+      ],
+      "regions": [
+        "nc-triad",
+        "nc-mebane"
+      ]
+    },
+    "nc-princeton": {
+      "name": "Princeton",
+      "type": "municipality",
+      "primary_county": "Johnston",
+      "counties": [
+        "Johnston"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-proctorville": {
+      "name": "Proctorville",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-ramseur": {
+      "name": "Ramseur",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-ranlo": {
+      "name": "Ranlo",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-raynham": {
+      "name": "Raynham",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-rennert": {
+      "name": "Rennert",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-rowland": {
+      "name": "Rowland",
+      "type": "municipality",
+      "primary_county": "Robeson",
+      "counties": [
+        "Robeson"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-rural-hall": {
+      "name": "Rural Hall",
+      "type": "municipality",
+      "primary_county": "Forsyth",
+      "counties": [
+        "Forsyth"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-saluda": {
+      "name": "Saluda",
+      "type": "municipality",
+      "primary_county": "Polk",
+      "counties": [
+        "Polk",
+        "Henderson"
+      ],
+      "regions": [
+        "nc-asheville"
+      ]
+    },
+    "nc-sandy-creek": {
+      "name": "Sandy Creek",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-seagrove": {
+      "name": "Seagrove",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-sedalia": {
+      "name": "Sedalia",
+      "type": "municipality",
+      "primary_county": "Guilford",
+      "counties": [
+        "Guilford"
+      ],
+      "regions": [
+        "nc-triad",
+        "nc-mebane"
+      ]
+    },
+    "nc-siler-city": {
+      "name": "Siler City",
+      "type": "municipality",
+      "primary_county": "Chatham",
+      "counties": [
+        "Chatham"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-st-helena": {
+      "name": "St. Helena",
+      "type": "municipality",
+      "primary_county": "Pender",
+      "counties": [
+        "Pender"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-st-james": {
+      "name": "St. James",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-staley": {
+      "name": "Staley",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-stanley": {
+      "name": "Stanley",
+      "type": "municipality",
+      "primary_county": "Gaston",
+      "counties": [
+        "Gaston"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-sunset-beach": {
+      "name": "Sunset Beach",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-taylortown": {
+      "name": "Taylortown",
+      "type": "municipality",
+      "primary_county": "Moore",
+      "counties": [
+        "Moore"
+      ],
+      "regions": [
+        "nc-fayetteville"
+      ]
+    },
+    "nc-tobaccoville": {
+      "name": "Tobaccoville",
+      "type": "municipality",
+      "primary_county": "Forsyth",
+      "counties": [
+        "Forsyth",
+        "Stokes"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-trinity": {
+      "name": "Trinity",
+      "type": "municipality",
+      "primary_county": "Randolph",
+      "counties": [
+        "Randolph"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-unionville": {
+      "name": "Unionville",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-varnamtown": {
+      "name": "Varnamtown",
+      "type": "municipality",
+      "primary_county": "Brunswick",
+      "counties": [
+        "Brunswick"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-wallace": {
+      "name": "Wallace",
+      "type": "municipality",
+      "primary_county": "Duplin",
+      "counties": [
+        "Duplin",
+        "Pender"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-wallburg": {
+      "name": "Wallburg",
+      "type": "municipality",
+      "primary_county": "Davidson",
+      "counties": [
+        "Davidson"
+      ],
+      "regions": [
+        "nc-triad"
+      ]
+    },
+    "nc-watha": {
+      "name": "Watha",
+      "type": "municipality",
+      "primary_county": "Pender",
+      "counties": [
+        "Pender"
+      ],
+      "regions": [
+        "nc-wilmington"
+      ]
+    },
+    "nc-wesley-chapel": {
+      "name": "Wesley Chapel",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
+      ]
+    },
+    "nc-whitsett": {
+      "name": "Whitsett",
+      "type": "municipality",
+      "primary_county": "Guilford",
+      "counties": [
+        "Guilford"
+      ],
+      "regions": [
+        "nc-triad",
+        "nc-mebane"
+      ]
+    },
+    "nc-wilsons-mills": {
+      "name": "Wilson's Mills",
+      "type": "municipality",
+      "primary_county": "Johnston",
+      "counties": [
+        "Johnston"
+      ],
+      "regions": [
+        "nc-triangle"
+      ]
+    },
+    "nc-wingate": {
+      "name": "Wingate",
+      "type": "municipality",
+      "primary_county": "Union",
+      "counties": [
+        "Union"
+      ],
+      "regions": [
+        "nc-charlotte"
       ]
     }
   }

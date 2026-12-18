@@ -1,5 +1,6 @@
 """Generate public regional directories from the validated catalog."""
 import html
+from municipal_directory import county_link, county_path, publish
 import json
 from pathlib import Path
 from validate_regions import validate, unique_object
@@ -50,6 +51,7 @@ def generate(root=ROOT):
             towns[town["name"].casefold()] = town["slug"]
     output = root / "docs" / "regions"
     output.mkdir(parents=True, exist_ok=True)
+    publish(root, catalog, towns, page)
     options = []
     for region in sorted(catalog["regions"], key=lambda r: (r["status"] != "active", r.get("priority") != "high", r["name"])):
         rid = region["id"]
@@ -61,20 +63,26 @@ def generate(root=ROOT):
             status = f"Cumberland County · {active} of {len(cumberland)} municipal pages available"
         intro = ""
         if rid in ("nc-triangle","nc-fayetteville") and "harnett county" in towns:
-            intro = '<article><h2><a href="../../harnett-county/">Harnett County</a></h2><p>Five municipalities, 13 townships, county projects and permit records</p></article>'
+            intro = '<article><h2><a href="../../harnett-county/">Harnett County</a></h2><p>Eight municipalities including shared towns, 13 townships, county projects and permit records</p></article>'
+        links = " · ".join(county_link(c, "../../") for c in sorted(region["coverage_counties"]))
+        intro += '<h2>County directories</h2><p>' + links + '</p>'
         cards = []
         for pid in sorted(region["place_ids"], key=lambda p: (rid == "nc-fayetteville" and catalog["places"][p]["primary_county"] != "Cumberland",catalog["places"][p]["name"])):
             place = catalog["places"][pid]
             slug = towns.get(place["name"].casefold())
             label = esc(place["name"])
-            counties = esc(", ".join(place["counties"]))
+            counties = " · ".join(county_link(c, "../../") for c in place["counties"])
             link = f'<a href="../../{esc(slug)}/">View existing town records</a>' if slug else '<span>Research integration pending</span>'
-            cards.append(f'<article data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p>{counties} County coverage</p>{link}</article>')
+            if place["type"] == "unincorporated_community":
+                link = "<span>Unincorporated community</span>"
+            elif not slug:
+                link = f'<a href="../../{county_path(place["primary_county"])}#{pid}">Directory only · Town details</a>'
+            cards.append(f'<article data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p>{counties}</p>{link}</article>')
         folder = output / rid
         folder.mkdir(exist_ok=True)
         (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{intro}{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
         options.append(f'<article><h2><a href="{esc(rid)}/">{esc(region["name"])}</a></h2><p>{status} · {len(cards)} designated locations</p></article>')
-    (output / "index.html").write_text(page("Explore North Carolina", '<p>Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
+    (output / "index.html").write_text(page("Explore North Carolina", '<p><a href="../counties/">Browse all 100 NC counties</a> · Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 
 def page(title, body, base):
     active = "businesses" if title == "New & Upcoming Businesses" else "search" if title == "Search developments" else "map" if title == "Explore development map" else "saved" if title == "Saved developments" else "updates" if title == "Development updates" else "regions"
