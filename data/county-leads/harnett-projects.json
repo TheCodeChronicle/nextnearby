@@ -601,6 +601,30 @@
       "status": "Status unknown",
       "status_changed": null,
       "type": "Commercial planning"
+    },
+    "harnett-project:prap2610-0010": {
+      "baseline": false,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": "2026-10-20"
+      },
+      "description": "County commercial planning record. Municipal jurisdiction, tenant and opening not verified.",
+      "first_seen": "2026-12-17",
+      "group": "other",
+      "key": "harnett-project:prap2610-0010",
+      "kind": "Planning project lead",
+      "link": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0",
+      "link_label": "Official county project data",
+      "name": "Commercial planning project PRAP2610-0010",
+      "number": "PRAP2610-0010",
+      "previous_status": null,
+      "source_adapter": "harnett_projects",
+      "source_id": "PRAP2610-0010",
+      "status": "proposed",
+      "status_changed": null,
+      "type": "Commercial planning"
     }
   }
 }

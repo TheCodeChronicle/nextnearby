@@ -713,7 +713,7 @@
   "pl:asr-0017-2026": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-16",
       "completed": null,
       "construction_start": null,
       "proposed": "2026-03-10"
@@ -735,9 +735,9 @@
     "name": "Dslc - Unc Health Rex - Macon Pond Road Parking Deck",
     "non_res_sq_ft": null,
     "number": "ASR-0017-2026",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-17",
     "type": "Other development"
   },
   "pl:asr-0018-2026": {
@@ -2483,7 +2483,7 @@
   "pl:asr-0053-2025": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-16",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-08-14"
@@ -2505,9 +2505,9 @@
     "name": "Dslc - Kent Multi-Family",
     "non_res_sq_ft": null,
     "number": "ASR-0053-2025",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-17",
     "type": "Homes"
   },
   "pl:asr-0053-2026": {
@@ -8090,6 +8090,36 @@
     "status_changed": null,
     "type": "Homes"
   },
+  "pl:sub-0072-2026": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-08"
+    },
+    "description": "Plan to divide land into lots. Developer: Crumpler Consulting Services. Near 428 Como Dr.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "hearing_date": null,
+    "id": 54401,
+    "key": "pl:sub-0072-2026",
+    "kind": "Homes",
+    "lat": 35.74351802917351,
+    "link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=SUB-0072-2026",
+    "link_label": "City plan record",
+    "lon": -78.6319328513216,
+    "lots": 6,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Dslc - Como Drive Subdivision",
+    "non_res_sq_ft": null,
+    "number": "SUB-0072-2026",
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Homes"
+  },
   "pl:sub-0073-2025": {
     "baseline": true,
     "dates": {
@@ -8175,6 +8205,36 @@
     "name": "Dslc - Duraleigh Road - 5 Lot Subdivision",
     "non_res_sq_ft": null,
     "number": "SUB-0074-2025",
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Homes"
+  },
+  "pl:sub-0074-2026": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-15"
+    },
+    "description": "Plan to divide land into lots. Near 1421 Old Watkins Rd.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "hearing_date": null,
+    "id": 54404,
+    "key": "pl:sub-0074-2026",
+    "kind": "Homes",
+    "lat": 35.865630068049555,
+    "link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=SUB-0074-2026",
+    "link_label": "City plan record",
+    "lon": -78.5060599812595,
+    "lots": 1,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Dslc - Beagle Retreat Storage",
+    "non_res_sq_ft": null,
+    "number": "SUB-0074-2026",
     "previous_status": null,
     "status": "Proposed",
     "status_changed": null,
