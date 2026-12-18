@@ -1,6 +1,6 @@
 {
   "coverage": "available",
-  "last_success": "2026-12-17",
+  "last_success": "2026-12-18",
   "projects": {
     "johnston:235870": {
       "baseline": true,
@@ -154,7 +154,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Commercial. Permit date: 2026-12-08. Reported township: RD. Tenant, municipal jurisdiction and opening not verified.",
+      "description": "Commercial. Permit date: 2026-12-08. Reported township: WILDERS. Tenant, municipal jurisdiction and opening not verified.",
       "first_seen": "2026-12-15",
       "group": "other",
       "key": "johnston:236280",

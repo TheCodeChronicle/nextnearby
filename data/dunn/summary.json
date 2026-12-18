@@ -1,11 +1,11 @@
 {
   "slug": "dunn",
   "name": "Dunn",
-  "business": 4,
+  "business": 5,
   "building": 1,
   "meetings": 0,
   "agenda_items": 99,
   "commercial_leads": 0,
   "project_coverage": "not_connected",
-  "project_total": 10
+  "project_total": 13
 }

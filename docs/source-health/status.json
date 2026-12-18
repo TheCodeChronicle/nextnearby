@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-17",
+  "generated": "2026-12-18",
   "counts": {
-    "available": 35,
-    "empty_source": 4,
+    "available": 40,
+    "empty_source": 5,
     "source_error": 1,
-    "not_connected": 22,
+    "not_connected": 24,
     "unknown": 0
   },
   "sources": [
@@ -25,6 +25,12 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "area": "Angier",
+      "source": "County application status and boundaries",
+      "status": "empty_source",
+      "url": "../angier/"
     },
     {
       "area": "Apex",
@@ -113,6 +119,12 @@
       ]
     },
     {
+      "area": "Coats",
+      "source": "County application status and boundaries",
+      "status": "available",
+      "url": "../coats/"
+    },
+    {
       "area": "Dunn",
       "source": "Development map",
       "status": "not_connected",
@@ -129,6 +141,12 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "area": "Dunn",
+      "source": "County application status and boundaries",
+      "status": "available",
+      "url": "../dunn/"
     },
     {
       "area": "Durham County",
@@ -161,6 +179,30 @@
       "source": "Meeting minutes index",
       "status": "available",
       "url": "../eastover/"
+    },
+    {
+      "area": "Erwin",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../erwin/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "area": "Erwin",
+      "source": "County application status and boundaries",
+      "status": "available",
+      "url": "../erwin/"
     },
     {
       "area": "Falcon",
@@ -219,6 +261,30 @@
       "status": "not_connected",
       "url": "../godwin/",
       "alternatives": []
+    },
+    {
+      "area": "Harnett County",
+      "source": "Development map",
+      "status": "not_connected",
+      "url": "../harnett-county/",
+      "alternatives": [
+        {
+          "label": "County permits",
+          "url": "../county-leads/harnett/",
+          "status": "available"
+        },
+        {
+          "label": "County planning projects",
+          "url": "../county-leads/harnett-projects/",
+          "status": "available"
+        }
+      ]
+    },
+    {
+      "area": "Harnett County",
+      "source": "County application status and boundaries",
+      "status": "available",
+      "url": "../harnett-county/"
     },
     {
       "area": "Hillsborough",
@@ -294,6 +360,12 @@
           "status": "available"
         }
       ]
+    },
+    {
+      "area": "Lillington",
+      "source": "County application status and boundaries",
+      "status": "available",
+      "url": "../lillington/"
     },
     {
       "area": "Linden",

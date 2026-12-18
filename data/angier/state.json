@@ -692,5 +692,7 @@
   "meetings": [],
   "project_checked": "2026-12-17",
   "project_coverage": "not_connected",
-  "review_conflicts": []
+  "review_conflicts": [],
+  "supplement_checked": "2026-12-18",
+  "supplement_coverage": "empty_source"
 }

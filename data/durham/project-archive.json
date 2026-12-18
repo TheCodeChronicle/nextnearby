@@ -1,0 +1,37 @@
+{
+  "case:D2600092": [
+    {
+      "absent_on": "2026-12-18",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": null,
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2026-04-21"
+        },
+        "description": "Bunkers and greens updates, retaining walls, trails and restrooms added. Level 4 - Administrative Site Plan; planner JALISA HARRIS.",
+        "first_seen": "2026-12-05",
+        "group": "other",
+        "hearing_date": null,
+        "id": 22276,
+        "key": "case:D2600092",
+        "kind": "Site plan",
+        "lat": 35.94552269940049,
+        "link": null,
+        "link_label": "Town project page",
+        "lon": -78.94782725406402,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Hope Valley Country Club - Golf Course Renovation",
+        "non_res_sq_ft": null,
+        "number": "D2600092",
+        "previous_status": null,
+        "status": "Proposed",
+        "status_changed": null,
+        "type": "Site plan"
+      }
+    }
+  ]
+}

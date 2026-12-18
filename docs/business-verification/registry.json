@@ -1,6 +1,25 @@
 {
   "businesses": [
     {
+      "id": "taco-bell-angier",
+      "name": "Taco Bell",
+      "status": "under_review",
+      "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+      "verified": "2026-12-17",
+      "town": "Angier",
+      "project_key": "taco bell at 817 n raleigh street",
+      "location": "817 North Raleigh Street",
+      "coordinates": [
+        35.51902553323926,
+        -78.74154043325439
+      ],
+      "location_checked": "2026-12-17",
+      "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=817+N+Raleigh+St%2C+Angier%2C+NC&outSR=4326&maxLocations=1&f=json",
+      "review_due": false,
+      "label": "Under review · opening unconfirmed",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "mavis-clayton",
       "name": "Mavis Tires & Brakes",
       "status": "open",
@@ -12,6 +31,44 @@
       "town": "Clayton",
       "application": "2024-05-SP_CD",
       "match": "Municipal application"
+    },
+    {
+      "id": "sprinkles-homemade-ice-cream-dunn",
+      "name": "Sprinkles Homemade Ice Cream",
+      "status": "open",
+      "source": "https://www.sprinklesicecreamshop.com/index.html",
+      "verified": "2026-12-17",
+      "town": "Dunn",
+      "project_key": "sprinkles homemade ice cream",
+      "location": "217 East Broad Street",
+      "coordinates": [
+        35.307448317908815,
+        -78.60860663401508
+      ],
+      "location_checked": "2026-12-17",
+      "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=217+E+Broad+St%2C+Dunn%2C+NC&outSR=4326&maxLocations=1&f=json",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "circle-k-erwin",
+      "name": "Circle K",
+      "status": "proposed",
+      "source": "https://www.erwin-nc.org/wp-content/uploads/Agenda-for-November-6-2025.pdf#page=72",
+      "verified": "2026-12-17",
+      "town": "Erwin",
+      "project_key": "circle k at east jackson boulevard",
+      "location": "East Jackson Boulevard at NC 55 · intersection only",
+      "coordinates": [
+        35.336917706459644,
+        -78.67591566344676
+      ],
+      "location_checked": "2026-12-17",
+      "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=E+Jackson+Blvd+%26+NC+55%2C+Erwin%2C+NC&outSR=4326&maxLocations=1&f=json",
+      "review_due": false,
+      "label": "Proposal submitted · approval and opening unconfirmed",
+      "match": "Commercial proposal"
     },
     {
       "id": "publix-rockfish",
@@ -368,6 +425,58 @@
       "match": "Municipal application"
     },
     {
+      "id": "hc-site2604-0001",
+      "town": "Harnett County",
+      "project_key": "harnett:site2604-0001",
+      "name": "Esensoy Medical & Retail Center",
+      "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2604-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "status": "approved",
+      "label": "Site plan approved · opening unconfirmed",
+      "location": "Barbecue Township · SITE2604-0001",
+      "match": "County site plan"
+    },
+    {
+      "id": "hc-site2609-0001",
+      "town": "Harnett County",
+      "project_key": "harnett:site2609-0001",
+      "name": "Minuteman Gas Station: Ray Rd",
+      "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2609-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "status": "under_review",
+      "label": "Under review · opening unconfirmed",
+      "location": "Anderson Creek Township · SITE2609-0001",
+      "match": "County site plan"
+    },
+    {
+      "id": "hc-site2606-0004",
+      "town": "Harnett County",
+      "project_key": "harnett:site2606-0004",
+      "name": "New Beginning Healthcare",
+      "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2606-0004%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "status": "under_review",
+      "label": "Under review · opening unconfirmed",
+      "location": "Black River Township · SITE2606-0004",
+      "match": "County site plan"
+    },
+    {
+      "id": "hc-site2603-0001",
+      "town": "Harnett County",
+      "project_key": "harnett:site2603-0001",
+      "name": "Sandhar Child Care Center: Afreya's Playground",
+      "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2603-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "status": "approved",
+      "label": "Site plan approved · opening unconfirmed",
+      "location": "Buckhorn Township · SITE2603-0001",
+      "match": "County site plan"
+    },
+    {
       "id": "alpaca-collins",
       "name": "Alpaca Chicken",
       "status": "open",
@@ -580,6 +689,25 @@
       "town": "Knightdale",
       "application": "oid:42",
       "match": "Municipal application"
+    },
+    {
+      "id": "publix-lillington",
+      "name": "Publix",
+      "status": "announced",
+      "source": "https://jocoreport.com/plans-announced-for-new-publix-anchored-shopping-center/",
+      "verified": "2026-12-17",
+      "town": "Lillington",
+      "project_key": "publix – lillington village",
+      "location": "Lillington Village · North Main and Pine State streets",
+      "coordinates": [
+        35.42065053033988,
+        -78.8011637603884
+      ],
+      "location_checked": "2026-12-17",
+      "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=N+Main+Street+%26+Pine+State+Street%2C+Lillington%2C+NC&outSR=4326&maxLocations=1&f=json",
+      "review_due": false,
+      "label": "Announced · opening not confirmed",
+      "match": "Independent business evidence"
     },
     {
       "id": "tractor-supply-2935",
