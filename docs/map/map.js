@@ -52,7 +52,7 @@
    add(line,"span"," · "+b.label);
   }
  }
- function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);businessLinks(d,r);link(d,r);actions(d,r);return d;}
+ function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+(r.township?" · "+r.township+" Township":"")+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);businessLinks(d,r);link(d,r);actions(d,r);return d;}
  function fit(){if(map)map.invalidateSize({pan:false});if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();
@@ -69,7 +69,7 @@
    try{savedIds=new Set(window.NextNearbyFavorites?.read()||[]);}
    catch{savedIds=new Set();feedback.textContent="Saved items unavailable on this device.";}
    const slugs=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.slug));
-   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase().includes(t)));
+   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase().includes(t)));
    if(layer)layer.clearLayers();markers=[];
    if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
    const standalone=matching.filter(r=>r.directory_only).length;

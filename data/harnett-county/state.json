@@ -1,0 +1,51 @@
+{
+  "agenda_checked": "2026-12-17",
+  "agenda_errors": 0,
+  "agenda_result_count": 1,
+  "agenda_success": "2026-12-17",
+  "agendas": {
+    "hc-pb-2026-12-07": {
+      "baseline": true,
+      "board": "Planning Board",
+      "first_seen": "2026-12-17",
+      "format": "harnett_planning",
+      "id": "hc-pb-2026-12-07",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PLAN2610-0003",
+          "context": "Referenced in a meeting packet. See the source for the decision.",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PLAN2611-0001",
+          "context": "Referenced in a meeting packet. See the source for the decision.",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PLAN2611-0002",
+          "context": "Referenced in a meeting packet. See the source for the decision.",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-07",
+      "ti": true,
+      "title": "Planning Board 2026-12-07",
+      "url": "https://www.harnett.org/planning/downloads/pb-agenda-december-2026.pdf",
+      "web_checked": true
+    }
+  },
+  "baseline": false,
+  "meetings": [],
+  "project_checked": "2026-12-17",
+  "project_coverage": "not_connected",
+  "review_conflicts": [],
+  "supplement_checked": "2026-12-17",
+  "supplement_coverage": "available",
+  "supplement_success": "2026-12-17"
+}

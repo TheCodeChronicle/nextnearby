@@ -18,6 +18,8 @@ def main():
         for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue
+            if key=="supplement_coverage" and town.get("county")=="Harnett":
+                kind="County application status and boundaries"
             row={"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"}
             if kind=="Development map" and row["status"]=="not_connected":
                 supplements={

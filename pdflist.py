@@ -147,3 +147,31 @@ def minutes_archive(page, base, town, today):
             label = "Work session" if "work-session" in name.lower() else "Board minutes"
             found[url] = dict(date=stamp,label=label,url=url)
     return sorted(found.values(),key=lambda r:(r["date"],r["url"]),reverse=True)
+
+
+def harnett_planning(page,base):
+    """The county names the month in the PDF URL and prints the day in the paragraph."""
+    found = []
+    for paragraph in re.findall(r"<p\b[^>]*>(.*?)</p>",page,re.I|re.S):
+        text = " ".join(html.unescape(re.sub(r"<[^>]+>"," ",paragraph)).split())
+        stamp = name_date(text)
+        if not stamp:
+            continue
+        for href in HREF_RE.findall(paragraph):
+            url = urllib.parse.urljoin(base,html.unescape(href))
+            parsed = urllib.parse.urlsplit(url)
+            if parsed.netloc != urllib.parse.urlsplit(base).netloc or parsed.scheme != "https":
+                continue
+            if not re.search(r"/pb-agenda-",parsed.path,re.I):
+                continue
+            found.append(dict(id="hc-pb-"+stamp,meeting_date=stamp,board="Planning Board",
+                              title="Planning Board "+stamp,url=url))
+    return found
+
+
+def planning_refs(text, county=False):
+    """Return explicit docket numbers only. Supporting exhibits are not new projects."""
+    pattern = r"\bPLAN\d{4}-\d{4}\b" if county else r"\b(?:ZT-\d{2,4}-\d{2}-\d{3}|SU[P]?-\d{4}-\d{3})\b"
+    refs = sorted(set(re.findall(pattern,text.upper())))
+    return [dict(case=ref,address=None,acres=None,pins=[],
+                 context="Referenced in a meeting packet. See the source for the decision.") for ref in refs]

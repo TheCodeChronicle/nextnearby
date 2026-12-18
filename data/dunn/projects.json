@@ -78,6 +78,64 @@
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
   },
+  "harnett:mudev2606-0002": {
+    "baseline": false,
+    "coordinate_source": "Harnett County project polygon",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-06-24"
+    },
+    "description": "Averasboro Township \u00b7 Municipal residential application \u00b7 MUDEV2606-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "key": "harnett:mudev2606-0002",
+    "kind": "Municipal residential application",
+    "lat": 35.305241,
+    "link": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27MUDEV2606-0002%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+    "link_label": "County case MUDEV2606-0002",
+    "lon": -78.630336,
+    "name": "Susan Tart Townhomes (Dunn)",
+    "number": "MUDEV2606-0002",
+    "previous_status": null,
+    "source_adapter": "harnett_gis",
+    "source_id": "MUDEV2606-0002",
+    "status": "Decision unconfirmed",
+    "status_changed": null,
+    "township": "Averasboro",
+    "type": "Municipal residential application",
+    "verified_on": "2026-12-17"
+  },
+  "harnett:mudev2612-0002": {
+    "baseline": false,
+    "coordinate_source": "Harnett County project polygon",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-14"
+    },
+    "description": "Averasboro Township \u00b7 Municipal residential application \u00b7 MUDEV2612-0002. County application status only. The marker represents the project area.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "key": "harnett:mudev2612-0002",
+    "kind": "Municipal residential application",
+    "lat": 35.328932,
+    "link": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27MUDEV2612-0002%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+    "link_label": "County case MUDEV2612-0002",
+    "lon": -78.624985,
+    "name": "Seasons Phase 1A (Dunn)",
+    "number": "MUDEV2612-0002",
+    "previous_status": null,
+    "source_adapter": "harnett_gis",
+    "source_id": "MUDEV2612-0002",
+    "status": "under review",
+    "status_changed": null,
+    "township": "Averasboro",
+    "type": "Municipal residential application",
+    "verified_on": "2026-12-17"
+  },
   "machine and welding outfall": {
     "baseline": false,
     "dates": {
@@ -138,6 +196,31 @@
     "number": "SUP-26-02",
     "status": "Denied",
     "type": "Non-Residential",
+    "verified_on": "2026-12-17"
+  },
+  "sprinkles homemade ice cream": {
+    "baseline": true,
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=217+E+Broad+St%2C+Dunn%2C+NC&outSR=4326&maxLocations=1&f=json",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Averasboro Township \u00b7 The downtown shop opened February 28, 2026 at 217 East Broad Street.",
+    "first_seen": "2026-12-17",
+    "group": "business",
+    "kind": "Ice cream shop",
+    "lat": 35.307448,
+    "link": "https://bizfayetteville.com/restaurants/2026/3/3/family-owned-ice-cream-shop-opens-second-location-in-dunn/5229",
+    "link_label": "Source checked Dec 17, 2026",
+    "location_checked": "2026-12-17",
+    "lon": -78.608607,
+    "manual_review": true,
+    "name": "Sprinkles Homemade Ice Cream",
+    "status": "Open",
+    "township": "Averasboro",
+    "type": "Ice cream shop",
     "verified_on": "2026-12-17"
   },
   "srf sewer collection improvements": {

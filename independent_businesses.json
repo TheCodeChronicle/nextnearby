@@ -576,5 +576,69 @@
     "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=Camden+Rd+%26+Waldos+Beach+Rd%2C+Hope+Mills%2C+NC&outSR=4326&maxLocations=1&f=json",
     "location_checked": "2026-12-17",
     "project_key": "camden commons"
+  },
+  {
+    "id": "circle-k-erwin",
+    "name": "Circle K",
+    "status": "proposed",
+    "source": "https://www.erwin-nc.org/wp-content/uploads/Agenda-for-November-6-2025.pdf#page=72",
+    "verified": "2026-12-17",
+    "town": "Erwin",
+    "project_key": "circle k at east jackson boulevard",
+    "location": "East Jackson Boulevard at NC 55 · intersection only",
+    "coordinates": [
+      35.336917706459644,
+      -78.67591566344676
+    ],
+    "location_checked": "2026-12-17",
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=E+Jackson+Blvd+%26+NC+55%2C+Erwin%2C+NC&outSR=4326&maxLocations=1&f=json"
+  },
+  {
+    "id": "sprinkles-homemade-ice-cream-dunn",
+    "name": "Sprinkles Homemade Ice Cream",
+    "status": "open",
+    "source": "https://www.sprinklesicecreamshop.com/index.html",
+    "verified": "2026-12-17",
+    "town": "Dunn",
+    "project_key": "sprinkles homemade ice cream",
+    "location": "217 East Broad Street",
+    "coordinates": [
+      35.307448317908815,
+      -78.60860663401508
+    ],
+    "location_checked": "2026-12-17",
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=217+E+Broad+St%2C+Dunn%2C+NC&outSR=4326&maxLocations=1&f=json"
+  },
+  {
+    "id": "taco-bell-angier",
+    "name": "Taco Bell",
+    "status": "under_review",
+    "source": "https://www.angier.org/AgendaCenter/ViewFile/Agenda/_12012026-159#page=128",
+    "verified": "2026-12-17",
+    "town": "Angier",
+    "project_key": "taco bell at 817 n raleigh street",
+    "location": "817 North Raleigh Street",
+    "coordinates": [
+      35.51902553323926,
+      -78.74154043325439
+    ],
+    "location_checked": "2026-12-17",
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=817+N+Raleigh+St%2C+Angier%2C+NC&outSR=4326&maxLocations=1&f=json"
+  },
+  {
+    "id": "publix-lillington",
+    "name": "Publix",
+    "status": "announced",
+    "source": "https://jocoreport.com/plans-announced-for-new-publix-anchored-shopping-center/",
+    "verified": "2026-12-17",
+    "town": "Lillington",
+    "project_key": "publix – lillington village",
+    "location": "Lillington Village · North Main and Pine State streets",
+    "coordinates": [
+      35.42065053033988,
+      -78.8011637603884
+    ],
+    "location_checked": "2026-12-17",
+    "coordinate_source": "https://services.nconemap.gov/secure/rest/services/AddressNC/AddressNC_geocoder/GeocodeServer/findAddressCandidates?SingleLine=N+Main+Street+%26+Pine+State+Street%2C+Lillington%2C+NC&outSR=4326&maxLocations=1&f=json"
   }
 ]

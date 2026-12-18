@@ -1,0 +1,659 @@
+{
+  "MUDEV2602-0001": {
+    "name": "Masons Mill (formerly Bryant Road)",
+    "source_name": "MASONS MILL FKA BRYANT ROAD",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Erwin",
+    "township": "Duke"
+  },
+  "MUDEV2602-0002": {
+    "name": "The Townes at Two-Ten",
+    "source_name": "THE TOWNES AT TWO-TEN- LIILINGTON",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Neills Creek"
+  },
+  "MUDEV2602-0003": {
+    "name": "Matthews Landing Phase 2 C",
+    "source_name": "MATTHEWS LANDING PH 2 C",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Black River"
+  },
+  "MUDEV2602-0004": {
+    "name": "Matthews Landing Phase 2 B-Lillington",
+    "source_name": "MATTHEWS LANDING PH 2 B-LILLINGTON",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Black River"
+  },
+  "MUDEV2603-0001": {
+    "name": "Matthews Ridge Phase 2 - Lillington",
+    "source_name": "MATTHEWS RIDGE PH 2 - LILLINGTON",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Neills Creek"
+  },
+  "MUDEV2603-0002": {
+    "name": "Cape Overlook Phase 2 - Lillington",
+    "source_name": "CAPE OVERLOOK PH 2 - LILLINGTON",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Lillington"
+  },
+  "MUDEV2604-0001": {
+    "name": "Brookside-Coats",
+    "source_name": "BROOKSIDE-COATS",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Coats",
+    "township": "Grove"
+  },
+  "MUDEV2606-0001": {
+    "name": "Caitlin Crossing Phase 2",
+    "source_name": "CAITLIN CROSSING PH 2",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Neills Creek"
+  },
+  "MUDEV2606-0002": {
+    "name": "Susan Tart Townhomes (Dunn)",
+    "source_name": "Susan Tart Townhomes (Dunn)",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Dunn",
+    "township": "Averasboro"
+  },
+  "MUDEV2607-0001": {
+    "name": "Milton West Phase 1 (Lillington)",
+    "source_name": "MILTON WEST PH 1 (LILLINGTON)",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Lillington"
+  },
+  "MUDEV2607-0002": {
+    "name": "Providence Creek Phase 4",
+    "source_name": "PROVIDENCE CREEK PH 4",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Black River"
+  },
+  "MUDEV2611-0001": {
+    "name": "Cape Overlook Phase 4 - Lillington",
+    "source_name": "CAPE OVERLOOK PH 4 - LILLINGTON",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Lillington"
+  },
+  "MUDEV2611-0002": {
+    "name": "Partridge Village Phase 4",
+    "source_name": "PARTRIDGE VILLAGE PH 4",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Black River"
+  },
+  "MUDEV2612-0001": {
+    "name": "Front Street Square- Lillington",
+    "source_name": "Front Street Square- Lillington",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Lillington",
+    "township": "Lillington"
+  },
+  "MUDEV2612-0002": {
+    "name": "Seasons Phase 1A (Dunn)",
+    "source_name": "SEASONS PH 1A (DUNN)",
+    "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
+    "kind": "Municipal residential application",
+    "group": "homes",
+    "city": "Dunn",
+    "township": "Averasboro"
+  },
+  "SITE2603-0001": {
+    "name": "Sandhar Child Care Center: Afreya's Playground",
+    "source_name": "Sandhar Child Care Center: Afreya's Playground",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "business",
+    "city": null,
+    "township": "Buckhorn"
+  },
+  "SITE2604-0001": {
+    "name": "Esensoy Medical & Retail Center",
+    "source_name": "Esensoy Medical & Retail Center",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "business",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SITE2606-0004": {
+    "name": "New Beginning Healthcare",
+    "source_name": "New Beginning Healthcare",
+    "subtype": "COMMUNITY",
+    "kind": "Site plan",
+    "group": "business",
+    "city": null,
+    "township": "Black River"
+  },
+  "SITE2607-0001": {
+    "name": "Mission Valley Amenity Center",
+    "source_name": "Mission Valley Amenity Center",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SITE2607-0002": {
+    "name": "Achievement Charter Academy: modular classroom",
+    "source_name": "Achievement Charter Academy: modular classroom",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SITE2607-0003": {
+    "name": "Full Gospel Tabernacle Church Phase 2",
+    "source_name": "Full Gospel Tabernacle Church Phase 2",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Grove"
+  },
+  "SITE2607-0004": {
+    "name": "Shady Grove Rd: Anderson Creek EMS station",
+    "source_name": "Shady Grove Rd: Anderson Creek EMS station",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SITE2609-0001": {
+    "name": "Minuteman Gas Station: Ray Rd",
+    "source_name": "Minuteman Gas Station: Ray Rd",
+    "subtype": "COMMUNITY",
+    "kind": "Site plan",
+    "group": "business",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SITE2609-0002": {
+    "name": "Highland High School",
+    "source_name": "Highland High School",
+    "subtype": "REGIONAL",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SITE2609-0003": {
+    "name": "Harnett Station Amenity Center",
+    "source_name": "Harnett Station Amenity Center",
+    "subtype": "NEIGHBORHOOD",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SITE2610-0001": {
+    "name": "Harnett County Animal Adoption Center",
+    "source_name": "Harnett County Animal Adoption Center",
+    "subtype": "COMMUNITY",
+    "kind": "Site plan",
+    "group": "other",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2601-0003": {
+    "name": "Homes at Reedy Branch Phase II (Lots 14-55)",
+    "source_name": "Homes at Reedy Branch Phase II (Lots 14-55)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2601-0014": {
+    "name": "Wellers Knoll Phase 2",
+    "source_name": "Wellers Knoll Phase 2",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2601-0015": {
+    "name": "Cotton Farms Phase 2 & 3 (Lots 60-132)",
+    "source_name": "Cotton Farms Phase 2 & 3 (Lots 60-132)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2601-0016": {
+    "name": "Bloom South Phase 1 (Lots 1-28 & 108-118)",
+    "source_name": "Bloom South Phase 1 (Lots 1-28 & 108-118)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2601-0024": {
+    "name": "Travolina Pines",
+    "source_name": "Travolina Pines",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2602-0012": {
+    "name": "Mitchell Farms Ph. 1 (lots 17-24; 165&166, 180-212, 226&227)",
+    "source_name": "Mitchell Farms Ph. 1 (lots 17-24; 165&166, 180-212, 226&227)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2602-0017": {
+    "name": "Anderson Creek Ph 9 Sect 1&2 (lots 1182-1245): Lower Valley",
+    "source_name": "Anderson Creek Ph 9 Sect 1&2 (lots 1182-1245): Lower Valley",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2602-0020": {
+    "name": "Hidden Pines: Final",
+    "source_name": "Hidden Pines: Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2603-0015": {
+    "name": "Stage Station Village",
+    "source_name": "Stage Station Village",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2603-0016": {
+    "name": "Misty Creek",
+    "source_name": "Misty Creek",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2603-0017": {
+    "name": "Waypoint Crossings AKA Brick Mill Tract South",
+    "source_name": "Waypoint Crossings AKA Brick Mill Tract South",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Grove"
+  },
+  "SUB2604-0005": {
+    "name": "Bloom South Phase 2 (Lots 29-103)",
+    "source_name": "Bloom South Phase 2 (Lots 29-103)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2604-0006": {
+    "name": "Sicily Point Phase 1 (Lots 1-16)",
+    "source_name": "Sicily Point Phase 1 (Lots 1-16)",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2604-0010": {
+    "name": "Ambrosia Farms Phase 4",
+    "source_name": "Ambrosia Farms Phase 4",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Stewarts Creek"
+  },
+  "SUB2604-0012": {
+    "name": "Terra Vista",
+    "source_name": "Terra Vista",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Buckhorn"
+  },
+  "SUB2605-0008": {
+    "name": "Sharpes Pointe",
+    "source_name": "Sharpes Pointe",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Stewarts Creek"
+  },
+  "SUB2605-0009": {
+    "name": "Eagles Landing: Final",
+    "source_name": "Eagles Landing: Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Neills Creek"
+  },
+  "SUB2605-0012": {
+    "name": "Willow Trace",
+    "source_name": "Willow Trace",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Averasboro"
+  },
+  "SUB2605-0031": {
+    "name": "McDougald Downs Phase 2 (Lots 28-75, ETAL)",
+    "source_name": "McDougald Downs Phase 2 (Lots 28-75, ETAL)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2605-0032": {
+    "name": "Ballard Woods Phase 6 Final",
+    "source_name": "BALLARD WOODS PH 6 FINAL",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2606-0010": {
+    "name": "Woodcreek: Preliminary",
+    "source_name": "Woodcreek: Preliminary",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2606-0027": {
+    "name": "Laken Ridge Subdivision Final Plat approval",
+    "source_name": "Laken Ridge Subdivision Final Plat approval",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Neills Creek"
+  },
+  "SUB2606-0028": {
+    "name": "Curtis Grove: Preliminary",
+    "source_name": "Curtis Grove: Preliminary",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SUB2606-0034": {
+    "name": "Hayes Pointe",
+    "source_name": "Hayes Pointe",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2606-0035": {
+    "name": "Bella Brook Place",
+    "source_name": "Bella Brook Place",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SUB2607-0001": {
+    "name": "Everley Rose Hills fka Raven Ridge Preserve",
+    "source_name": "Everley Rose Hills fka Raven Ridge Preserve",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2607-0035": {
+    "name": "Serenity Phase 9A >9000 sq ft: (Lots 685-704, ETAL)",
+    "source_name": "Serenity Phase 9A >9000 sq ft: (Lots 685-704, ETAL)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2607-0036": {
+    "name": "Carolina Meadows Phases I & 2: Preliminary",
+    "source_name": "Carolina Meadows Phases I & 2: Preliminary",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Stewarts Creek"
+  },
+  "SUB2607-0037": {
+    "name": "Leeland Farms Phase 100 (Lots 1-3 & 57-61)",
+    "source_name": "Leeland Farms Phase 100 (Lots 1-3 & 57-61)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2607-0039": {
+    "name": "Cameron Meadows: Preliminary",
+    "source_name": "Cameron Meadows: Preliminary",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2607-0041": {
+    "name": "Jackson Farm: Final",
+    "source_name": "Jackson Farm: Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Upper Little River"
+  },
+  "SUB2608-0030": {
+    "name": "Adams Meadows: Final",
+    "source_name": "Adams Meadows: Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Neills Creek"
+  },
+  "SUB2608-0034": {
+    "name": "Cornelia Campbell Heights Additional 3 lots",
+    "source_name": "Cornelia Campbell Heights Additional 3 lots",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Neills Creek"
+  },
+  "SUB2609-0017": {
+    "name": "Silverstone Farms",
+    "source_name": "Silverstone Farms",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Lillington"
+  },
+  "SUB2609-0022": {
+    "name": "Ryderbrook",
+    "source_name": "Ryderbrook",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2609-0023": {
+    "name": "Heritage Hollow",
+    "source_name": "Heritage Hollow",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2609-0024": {
+    "name": "Hall's Grove FKA HALLS FARM",
+    "source_name": "Hall's Grove FKA HALLS FARM",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Black River"
+  },
+  "SUB2609-0025": {
+    "name": "Summit Springs",
+    "source_name": "Summit Springs",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2610-0018": {
+    "name": "Warren Farm Phase 1 (Lots 1-24 & 44-53)",
+    "source_name": "Warren Farm Phase 1 (Lots 1-24 & 44-53)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Averasboro"
+  },
+  "SUB2610-0020": {
+    "name": "Harnett Creek FKA Rustwood",
+    "source_name": "Harnett Creek FKA Rustwood",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Barbecue"
+  },
+  "SUB2610-0022": {
+    "name": "Ambrosia Farm Phase 2 & 3",
+    "source_name": "Ambrosia Farm Phase 2 & 3",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Stewarts Creek"
+  },
+  "SUB2610-0023": {
+    "name": "Summit Pines Phase 1A (Lots 1-8, 24-29, 46-51)",
+    "source_name": "Summit Pines Phase 1A (Lots 1-8, 24-29, 46-51)",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Johnsonville"
+  },
+  "SUB2611-0021": {
+    "name": "Morgan Meadows: Prelim",
+    "source_name": "Morgan Meadows: Prelim",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Hectors Creek"
+  },
+  "SUB2611-0022": {
+    "name": "Highlands at Highgrove: Preliminary",
+    "source_name": "Highlands at Highgrove: Preliminary",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2611-0023": {
+    "name": "Forest Ridge: Prelim",
+    "source_name": "Forest Ridge: Prelim",
+    "subtype": "MAJOR PRELIMINARY",
+    "kind": "Preliminary subdivision plan",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2612-0008": {
+    "name": "Anderson Creek PH 8 Sect 5 Final",
+    "source_name": "Anderson Creek PH 8 Sect 5 Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Anderson Creek"
+  },
+  "SUB2612-0009": {
+    "name": "Weaver Farms Final",
+    "source_name": "Weaver Farms Final",
+    "subtype": "MAJOR FINAL",
+    "kind": "Final subdivision plat",
+    "group": "homes",
+    "city": null,
+    "township": "Grove"
+  }
+}

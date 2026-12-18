@@ -72,6 +72,19 @@ with sync_playwright() as p:
   probe.locator("#map-count a[href='../linden/']").wait_for()
   probe.locator("#map-town").select_option(label="Hope Mills")
   probe.locator("#map-list button").first.wait_for()
+  probe.goto(base+"/harnett-county/")
+  probe.locator("#townships summary").click()
+  assert probe.locator("#townships .local-links a").count()==13
+  probe.locator("#townships a:text('Anderson Creek')").first.click()
+  probe.locator("#results article").first.wait_for()
+  assert "Anderson Creek Township" in probe.locator("#results").inner_text()
+  probe.goto(base+"/harnett-county/")
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator(".county-guide a[href='../erwin/']").click()
+  assert "Matthews Property" in probe.locator("body").inner_text()
+  probe.locator(".town-bottom a").first.click()
+  probe.locator("#town-search").fill("Harnett")
+  assert probe.locator('.town[data-county="Harnett"]:visible').count()==6
   probe.close()
   def follow(slug):
    a.locator("#town-search").fill(slug)

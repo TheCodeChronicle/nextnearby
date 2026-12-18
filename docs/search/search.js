@@ -244,7 +244,8 @@
   return rows.filter((r,i)=>(ignoreTown||!f.location||r.town===f.location)
    &&(!f.opening||!!r.opening_source)&&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
    &&(!f.category||r.group===f.category)&&(!f.type||(r.business_categories||[]).includes(f.type))
-   &&terms.every(t=>index[i].includes(t)));
+   &&(/ township$/.test(f.query.toLowerCase()) ? (r.township||"").toLowerCase()+" township"===f.query.toLowerCase()
+       : terms.every(t=>index[i].includes(t))));
  }
  function savedSearches(){
   const panel=byId("watches"),list=byId("watch-list"),note=byId("watch-note"),badge=byId("watch-count");
@@ -513,7 +514,7 @@
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
   for(const row of rows)row.stage=normalizeStage(row.stage);
-  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase());
+  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase());
   fetch("../business-verification/registry.json").then(res=>{
    if(!res.ok)throw Error();
    return res.json();

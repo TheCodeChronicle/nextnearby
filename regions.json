@@ -47,6 +47,7 @@
         "nc-angier",
         "nc-coats",
         "nc-dunn",
+        "nc-erwin",
         "nc-lillington",
         "nc-pittsboro",
         "nc-sanford",
@@ -256,9 +257,14 @@
         "nc-cameron",
         "nc-whispering-pines",
         "nc-robbins",
-        "nc-seven-lakes"
+        "nc-seven-lakes",
+        "nc-benson",
+        "nc-broadway",
+        "nc-fuquay-varina"
       ],
       "additional_boundary_counties": [
+        "Johnston",
+        "Lee",
         "Sampson",
         "Wake"
       ]
@@ -365,7 +371,8 @@
         "Harnett"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-fayetteville"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -614,7 +621,8 @@
         "Harnett"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-fayetteville"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -727,7 +735,8 @@
         "Harnett"
       ],
       "regions": [
-        "nc-triangle"
+        "nc-triangle",
+        "nc-fayetteville"
       ],
       "county_evidence": {
         "source": "https://www.osbm.nc.gov/facts-figures/population-demographics/state-demographer/municipal-population-estimates/land-area-distribution-municipalities-more-one-county",
@@ -1857,6 +1866,7 @@
         "Harnett"
       ],
       "regions": [
+        "nc-triangle",
         "nc-fayetteville"
       ]
     },

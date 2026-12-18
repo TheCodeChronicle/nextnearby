@@ -66,6 +66,35 @@
     "type": "Other",
     "verified_on": "2026-12-16"
   },
+  "harnett:mudev2604-0001": {
+    "baseline": false,
+    "coordinate_source": "Harnett County project polygon",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-04-01"
+    },
+    "description": "Grove Township \u00b7 Municipal residential application \u00b7 MUDEV2604-0001. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "first_seen": "2026-12-17",
+    "group": "homes",
+    "key": "harnett:mudev2604-0001",
+    "kind": "Municipal residential application",
+    "lat": 35.414479,
+    "link": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27MUDEV2604-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
+    "link_label": "County case MUDEV2604-0001",
+    "lon": -78.669226,
+    "name": "Brookside-Coats",
+    "number": "MUDEV2604-0001",
+    "previous_status": null,
+    "source_adapter": "harnett_gis",
+    "source_id": "MUDEV2604-0001",
+    "status": "Decision unconfirmed",
+    "status_changed": null,
+    "township": "Grove",
+    "type": "Municipal residential application",
+    "verified_on": "2026-12-17"
+  },
   "lumos fiber installation": {
     "baseline": false,
     "dates": {

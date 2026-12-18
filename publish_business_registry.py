@@ -8,7 +8,7 @@ from html import escape
 from verified_tenants import tenants
 ROOT=Path(__file__).resolve().parent
 
-LABELS = {"open":"Verified open", "announced":"Announced · opening not confirmed",
+LABELS = {"approved":"Site plan approved · opening unconfirmed", "under_review":"Under review · opening unconfirmed", "open":"Verified open", "announced":"Announced · opening not confirmed",
           "coming_soon":"Coming soon · timing subject to change",
           "proposed":"Proposal submitted · approval and opening unconfirmed"}
 
@@ -46,8 +46,27 @@ def collect(root=ROOT,today=None):
         label = LABELS[b["status"]]
         match = "Shopping center only; application unconfirmed" if b.get("center") else "Independent business evidence"
         if b["status"] == "proposed":
-            match = "City technical review submission"
+            match = "City technical review submission" if b["town"]=="Sanford" else "Commercial proposal"
         add({**b,"review_due":age>90,"label":f"Last reported: {label} (review due)" if age>90 else label,"match":match})
+    # Only the reviewed commercial site plans qualify. Read dates and status from the same
+    # observation used by project search so later decisions cannot leave a stale label.
+    county = root/"data"/"harnett-county"/"projects.json"
+    if county.exists():
+        for key, project in json.loads(county.read_text()).items():
+            if project.get("source_adapter") != "harnett_gis" or project.get("group") != "business":
+                continue
+            status = project["status"].replace(" ","_")
+            if status not in ("approved","under_review"):
+                continue
+            age = (today-date.fromisoformat(project["verified_on"])).days
+            if age < 0:
+                continue
+            add(dict(id="hc-"+project["source_id"].lower(),town="Harnett County",
+                     project_key=key,name=project["name"],source=project["link"],
+                     verified=project["verified_on"],review_due=age>90,status=status,
+                     label=LABELS[status]+(" (review due)" if age>90 else ""),
+                     location=project["township"]+" Township · "+project["source_id"],
+                     match="County site plan"))
     return sorted(rows,key=lambda b:(b["town"],b["name"]))
 
 def developments(root=ROOT,today=None):
@@ -63,7 +82,7 @@ def developments(root=ROOT,today=None):
     return rows
 
 
-STATUS = {"coming_soon": "Coming soon", "announced": "Announced", "open": "Open", "proposed": "Proposed", "under_review": "Under review"}
+STATUS = {"coming_soon": "Coming soon", "announced": "Announced", "open": "Open", "proposed": "Proposed", "under_review": "Under review", "approved": "Site plan approved"}
 
 
 def business_preview(today, town=None):
@@ -151,10 +170,10 @@ def generate(root=ROOT):
 #directory strong{{color:var(--brand);font-size:14px}}#directory h2{{margin-top:6px}}
 #business-query{{width:100%;min-width:0}}#business-controls{{display:flex;align-items:end;gap:10px;flex-wrap:wrap}}
 #business-controls select{{display:block;max-width:100%}}</style>
-<p>Search tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
+<p>Search proposals, site plans, tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
 <p><a href="../search/?openings=1">Town-reported openings</a> · <a href="../announcement-leads/">Announcement leads</a></p>
 <label for="business-query">Business, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
-<div id="business-controls"><label>Town<select id="business-town" name="town"><option value="">All towns</option>{places}</select></label>
+<div id="business-controls"><label>Location<select id="business-town" name="town"><option value="">All locations</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
 <button id="business-clear">Clear filters</button></div>
 <p id="business-count" role="status">{len(rows)} businesses</p><div class="grid" id="directory">"""

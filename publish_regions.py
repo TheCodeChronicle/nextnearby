@@ -59,6 +59,9 @@ def generate(root=ROOT):
                           if catalog["places"][pid]["primary_county"] == "Cumberland"]
             active = sum(p["name"].casefold() in towns for p in cumberland)
             status = f"Cumberland County · {active} of {len(cumberland)} municipal pages available"
+        intro = ""
+        if rid in ("nc-triangle","nc-fayetteville") and "harnett county" in towns:
+            intro = '<article><h2><a href="../../harnett-county/">Harnett County</a></h2><p>Five municipalities, 13 townships, county projects and permit records</p></article>'
         cards = []
         for pid in sorted(region["place_ids"], key=lambda p: (rid == "nc-fayetteville" and catalog["places"][p]["primary_county"] != "Cumberland",catalog["places"][p]["name"])):
             place = catalog["places"][pid]
@@ -69,7 +72,7 @@ def generate(root=ROOT):
             cards.append(f'<article data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p>{counties} County coverage</p>{link}</article>')
         folder = output / rid
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
+        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{intro}{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
         options.append(f'<article><h2><a href="{esc(rid)}/">{esc(region["name"])}</a></h2><p>{status} · {len(cards)} designated locations</p></article>')
     (output / "index.html").write_text(page("Explore North Carolina", '<p>Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 

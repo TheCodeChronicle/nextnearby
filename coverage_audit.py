@@ -121,7 +121,8 @@ def audit(root=ROOT):
         sources = [town[k]["type"] for k in ("agendas","projects") if town and town[k]["type"] != "none"]
         for key in ("permit","supplement"):
             if key+"_coverage" in state:
-                sources.append(key+" "+state[key+"_coverage"])
+                label = "Harnett GIS" if county=="Harnett" and key=="supplement" else key
+                sources.append(label+" "+state[key+"_coverage"])
         success = max((v for k,v in state.items() if k.endswith("_success") and isinstance(v,str)), default="—")
         if slug.endswith("-county"):
             for path in sorted((root / "data" / "county-leads").glob(slug[:-7]+"*.json")):

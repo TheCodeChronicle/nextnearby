@@ -53,6 +53,10 @@ def collect(root, timeline=None, today=None):
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
                              kind="Municipal development record"))
+            if p.get("township"):
+                rows[-1]["township"]=p["township"]
+            if slug=="harnett-county":
+                rows[-1]["kind"]="County development record"
             record_url = source_records.public_url(town["name"],p)
             if isinstance(record_url,str) and record_url.startswith("https://"):
                 rows[-1]["record_source"] = record_url

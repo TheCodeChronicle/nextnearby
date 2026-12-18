@@ -1,0 +1,48 @@
+{
+  "slug": "erwin",
+  "name": "Erwin",
+  "county": "Harnett",
+  "base": "https://www.erwin-nc.org",
+  "agendas": {
+    "type": "pdflist",
+    "board": "Board of Commissioners",
+    "page": "https://www.erwin-nc.org/archive-of-minutes-and-agendas-2026/",
+    "format": "erwin_archive"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "display": {
+    "agenda_center": "https://www.erwin-nc.org/archive-of-minutes-and-agendas-2026/",
+    "map_page": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0",
+    "map_label": "Harnett County planning GIS",
+    "contact": "Erwin planning staff",
+    "meeting_place": "the location in each official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Planning Board and Board of Adjustment",
+        "https://www.erwin-nc.org/planning-board-board-of-adjustments/"
+      ],
+      [
+        "Board meeting archives",
+        "https://www.erwin-nc.org/archive-of-minutes-and-agendas-2026/"
+      ]
+    ]
+  }
+}

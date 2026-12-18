@@ -1,0 +1,56 @@
+{
+  "slug": "harnett-county",
+  "name": "Harnett County",
+  "county": "Harnett",
+  "base": "https://www.harnett.org",
+  "agendas": {
+    "type": "pdflist",
+    "board": "Planning Board",
+    "page": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
+    "format": "harnett_planning"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "display": {
+    "agenda_center": "https://www.harnett.org/planning/current-projects-and-applications-.asp",
+    "map_page": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0",
+    "map_label": "Harnett County planning GIS",
+    "contact": "Harnett County planning staff",
+    "meeting_place": "the location in each official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "commissioner",
+        "Board of Commissioners"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Current county applications",
+        "https://www.harnett.org/planning/current-projects-and-applications-.asp"
+      ],
+      [
+        "Development Review Board",
+        "https://www.harnett.org/planning/development-review-board.asp"
+      ],
+      [
+        "Recommended county capital program",
+        "https://www.harnett.org/budget/downloads/recommended-cip-2028-2034.pdf"
+      ],
+      [
+        "County municipal directory",
+        "https://www.harnett.org/municipalities.asp"
+      ]
+    ]
+  }
+}

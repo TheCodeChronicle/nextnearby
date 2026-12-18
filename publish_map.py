@@ -70,6 +70,8 @@ def collect(root):
                              stage=render.effective_status(p) or "unknown",
                              opening=opening_label(p) if group == "business" else "",
                              coordinates=point))
+            if p.get("township"):
+                rows[-1]["township"]=p["township"]
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
             rows[-1]["id"]=identity
             names = tenants(town["name"], p, today, root)

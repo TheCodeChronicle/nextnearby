@@ -544,6 +544,33 @@ def research_links_html():
 
 from publish_business_registry import business_preview
 
+def harnett_directory():
+    towns = ("Angier", "Coats", "Dunn", "Erwin", "Lillington")
+    if T["name"] in towns:
+        return '<p><a href="../harnett-county/">All Harnett County projects and townships</a></p>'
+    if T["name"] != "Harnett County":
+        return ""
+    areas = ("Anderson Creek","Averasboro","Barbecue","Black River","Buckhorn","Duke",
+             "Grove","Hectors Creek","Johnsonville","Lillington","Neills Creek",
+             "Stewarts Creek","Upper Little River")
+    municipal = "".join(f'<a href="../{name.lower()}/">{name} &rsaquo;</a>' for name in towns)
+    locations = "".join(f'<a href="../search/?q={quote(area+" Township")}">{area}</a>' for area in areas)
+    return f"""<section class="county-guide">
+<style>
+.county-guide .local-links{{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,142px),1fr));gap:8px;margin:12px 0 18px}}
+.county-guide .local-links a{{display:flex;align-items:center;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.3;overflow-wrap:anywhere;background:var(--surface);color:var(--brand);font-weight:650;text-decoration:none}}
+.county-guide .local-links a:hover{{border-color:currentColor}}
+</style><h2>Explore Harnett County</h2>
+<p>Choose a municipality or browse county records below. <a href="../search/?q=Harnett">Search across the county</a></p>
+<div class="local-links">{municipal}</div>
+<p class="sub">Also crossing the county line · <a href="../benson/">Benson</a> · <a href="../broadway/">Broadway</a> · <a href="../fuquay-varina/">Fuquay-Varina</a></p>
+<details class="how" id="townships"><summary>Browse all 13 townships</summary>
+<p>Find records with a verified township across county and municipal pages. Township boundaries differ from town limits.</p>
+<div class="local-links">{locations}</div>
+<a href="https://gis.harnett.org/mapgallery/PDF/Harnett_TownshipsTrue_36x48.pdf">Official township map</a></details>
+<p>County sources · <a href="../county-leads/harnett/">Commercial permits</a> · <a href="../county-leads/harnett-projects/">Planning leads</a> · <a href="../map/?town=Harnett%20County">Map</a></p></section>"""
+
+
 def render_page(state, today):
     projects = build_projects(state, today)
     cutoff = today - timedelta(days=RECENT_DAYS)
@@ -579,6 +606,8 @@ def render_page(state, today):
     ) if coverage != "available" else ""
     if T.get("cumberland") and coverage != "available":
         coverage_html = '<p class="sub">Selected records from local sources. A full development feed is not connected. Check the linked sources for other applications and meeting dates.</p>'
+    if T["name"] in ("Angier","Coats","Dunn","Erwin","Lillington","Harnett County"):
+        coverage_html = '<p class="sub">Selected planning records and verified research. See <a href="../source-health/">source coverage</a> for gaps and refresh results.</p>'
     from business_evidence import evidence_groups
     evidence = [g for g in evidence_groups(biz) if len(g) > 1]
     evidence_html = (
@@ -611,6 +640,12 @@ def render_page(state, today):
            + ('<a href="#homes">Homes</a>' if homes else '')
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
+    packets_html = ""
+    if T["name"] in ("Erwin","Harnett County"):
+        packets = sorted(state["agendas"].values(),key=lambda a:a["meeting_date"],reverse=True)
+        links = "".join(f'<li><a href="{esc(a["url"])}">{esc(a["meeting_date"])} · {esc(a["board"])}</a></li>' for a in packets)
+        if links:
+            packets_html = f'<details class="how"><summary>Meeting packets ({len(packets)})</summary><ul>{links}</ul></details>'
     minutes = state.get("minutes", [])
     minutes_html = ""
     if minutes:
@@ -643,6 +678,7 @@ def render_page(state, today):
 </header>
 
 {'<p><a href="../regions/nc-fayetteville/">Explore Cumberland County and the Sandhills</a></p>' if T.get("cumberland") else ""}
+{harnett_directory()}
 {business_preview(today,T['name'])}
 {coverage_html}
 {biz_html}
@@ -664,6 +700,7 @@ def render_page(state, today):
 {('<h3 class="sub" style="font-weight:700;margin-top:32px">Earlier this year</h3>' + grid(earlier)) if earlier else ''}
 <p class="none">No projects match. Try a different filter or search.</p></section>
 
+{packets_html}
 {minutes_html}
 {research_links_html()}
 <footer>
@@ -691,6 +728,8 @@ def render_index(towns, today):
         elif not incomplete:
             stats += ' &middot; No confirmed construction in tracked records'
         name = t["name"] + (" planning records" if county else "")
+        if county and t.get("project_total"):
+            stats = str(t["project_total"]) + " county records tracked"
         label = "County-level coverage" if county else "Municipal coverage"
         leads = t.get("commercial_leads", 0)
         return (f'<a class="town" data-town="{esc(t["name"])}" data-county="{esc(t.get("county", "Wake"))}" href="{esc(t["slug"])}/"><p class="sub">{label}</p><h3>{esc(name)}</h3>'
@@ -714,7 +753,7 @@ def render_index(towns, today):
             if not n:
                 label = 'County records'
         sections.append(f'<section class="region-county"><h2 class="county">{esc(c)} County <span>{label}</span></h2>'
-                        f'<div class="towns">{"".join(card(t) for t in municipal + county)}</div></section>')
+                        f'<div class="towns">{"".join(card(t) for t in (county + municipal if c=="Harnett" else municipal + county))}</div></section>')
     cards = "".join(sections)
     from business_categories import CATEGORIES
     categories = "".join(f'<a href="search/?type={key}">{esc(label)} <span aria-hidden="true">›</span></a>' for key, label in CATEGORIES.items())

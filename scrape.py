@@ -499,7 +499,10 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             print(f"  ! could not read {err}", file=sys.stderr)
             continue
         a = dict(a)
-        a["items"] = extract_items(text)
+        if a.get("format") in ("erwin_archive","harnett_planning"):
+            a["items"] = pdflist.planning_refs(text,a["format"]=="harnett_planning")
+        else:
+            a["items"] = extract_items(text)
         if not a["items"] and a.get("alt_url"):
             # the PDF may be only a cover sheet: the web version of the agenda lists every item
             try:
@@ -653,8 +656,20 @@ def run_town(slug, today):
                     if not found:
                         state["agenda_errors"] += 1
                 else:
-                    page = fetch(source["page"]).decode("utf-8", "replace")
-                    found = pdflist.listings(page, town["base"], source.get("board", "Board"))
+                    url = source["page"]
+                    if source.get("format") == "erwin_archive":
+                        url = url.replace("-2026/",f"-{today.year}/")
+                    page = fetch(url).decode("utf-8", "replace")
+                    if source.get("format") == "harnett_planning":
+                        found = pdflist.harnett_planning(page,town["base"])
+                    else:
+                        found = pdflist.listings(page, town["base"], source.get("board", "Board"))
+                    if source.get("format") == "erwin_archive":
+                        found = [r for r in found if "cancel" not in r["url"].lower()
+                                 and r["meeting_date"] != "2026-07-27"]
+                    if source.get("format") in ("erwin_archive","harnett_planning"):
+                        for entry in found:
+                            entry["format"]=source["format"]
                     if slug == "dunn":
                         found.extend(pdflist.dunn_documents(page, source["board"]))
                 listings.extend(found)
@@ -832,7 +847,7 @@ def run_town(slug, today):
             print(f"! Cary plans failed: {e}", file=sys.stderr)
     state["project_checked"] = today.isoformat()
     for field in ("project", "permit", "supplement"):
-        if state.get(field + "_coverage") == "available":
+        if state.get(field + "_coverage") == "available" and not (field == "supplement" and town.get("county") == "Harnett"):
             state[field + "_success"] = today.isoformat()
     from coverage_audit import preserve
     state["review_conflicts"] = preserve(prev, merged)
