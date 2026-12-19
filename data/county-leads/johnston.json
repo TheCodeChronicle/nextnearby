@@ -1,6 +1,6 @@
 {
   "coverage": "available",
-  "last_success": "2026-12-18",
+  "last_success": "2026-12-19",
   "projects": {
     "johnston:235870": {
       "baseline": true,
@@ -202,7 +202,7 @@
         "construction_start": null,
         "proposed": null
       },
-      "description": "Change Of Tenant. Permit date: 2026-12-11. Reported township: SELMA. Tenant, municipal jurisdiction and opening not verified.",
+      "description": "Change Of Tenant. Permit date: 2026-12-11. Reported township: CIR. Tenant, municipal jurisdiction and opening not verified.",
       "first_seen": "2026-12-15",
       "group": "other",
       "key": "johnston:236373",

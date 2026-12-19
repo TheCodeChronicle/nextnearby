@@ -9,6 +9,12 @@
       "location": "1803 N Sandhills Boulevard",
       "source": "https://sandhills.news/2026/06/19/aberdeen-nc-project-proposals-7-brew-coffee-74-homes/",
       "verified": "2026-12-18",
+      "coordinates": [
+        35.1549039,
+        -79.4156422
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/5065551",
+      "location_checked": "2026-12-19",
       "review_due": false,
       "label": "Proposal submitted · approval and opening unconfirmed",
       "match": "Commercial proposal"
@@ -22,6 +28,12 @@
       "location": "109 W Main Street",
       "source": "https://www.novavitacoffee.com/",
       "verified": "2026-12-18",
+      "coordinates": [
+        35.1318213,
+        -79.4275093
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/5078898",
+      "location_checked": "2026-12-19",
       "review_due": false,
       "label": "Verified open",
       "match": "Independent business evidence"
@@ -54,6 +66,12 @@
       "location": "403 Carthage Street",
       "source": "https://www.thepilot.com/business/carthage-street-trading-co-opens-in-cameron/article_96d748a8-eaa4-49fa-87a4-7c32c9c6a41a.html",
       "verified": "2026-12-18",
+      "coordinates": [
+        35.3258194,
+        -79.2523441
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/5032468",
+      "location_checked": "2026-12-19",
       "review_due": false,
       "label": "Verified open",
       "match": "Independent business evidence"
@@ -469,7 +487,7 @@
       "project_key": "harnett:site2604-0001",
       "name": "Esensoy Medical & Retail Center",
       "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2604-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
-      "verified": "2026-12-18",
+      "verified": "2026-12-19",
       "review_due": false,
       "status": "approved",
       "label": "Site plan approved · opening unconfirmed",
@@ -482,7 +500,7 @@
       "project_key": "harnett:site2609-0001",
       "name": "Minuteman Gas Station: Ray Rd",
       "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2609-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
-      "verified": "2026-12-18",
+      "verified": "2026-12-19",
       "review_due": false,
       "status": "under_review",
       "label": "Under review · opening unconfirmed",
@@ -495,7 +513,7 @@
       "project_key": "harnett:site2606-0004",
       "name": "New Beginning Healthcare",
       "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2606-0004%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
-      "verified": "2026-12-18",
+      "verified": "2026-12-19",
       "review_due": false,
       "status": "under_review",
       "label": "Under review · opening unconfirmed",
@@ -508,7 +526,7 @@
       "project_key": "harnett:site2603-0001",
       "name": "Sandhar Child Care Center: Afreya's Playground",
       "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27SITE2603-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
-      "verified": "2026-12-18",
+      "verified": "2026-12-19",
       "review_due": false,
       "status": "approved",
       "label": "Site plan approved · opening unconfirmed",
@@ -849,6 +867,44 @@
       "location_checked": "2026-12-17",
       "review_due": false,
       "label": "Coming soon · timing subject to change",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "la-isla-raeford",
+      "name": "La Isla Cafe",
+      "town": "Raeford",
+      "project_key": "la-isla-raeford",
+      "location": "504 East Central Avenue",
+      "source": "https://fromtherestaurant.com/la-isla-cafe/locations/",
+      "verified": "2026-12-19",
+      "status": "open",
+      "coordinates": [
+        34.978558,
+        -79.2165593
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/203830",
+      "location_checked": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "corner-cut-raeford",
+      "name": "The Corner Cut",
+      "town": "Raeford",
+      "project_key": "corner-cut-raeford",
+      "location": "107 North Main Street",
+      "source": "https://thecornercut.com/",
+      "verified": "2026-12-19",
+      "status": "open",
+      "coordinates": [
+        34.978995,
+        -79.2242611
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/203804",
+      "location_checked": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
       "match": "Independent business evidence"
     },
     {
@@ -1222,6 +1278,26 @@
       "match": "Independent business evidence"
     },
     {
+      "id": "arts-pizzeria",
+      "name": "Art’s Pizzeria",
+      "town": "Siler City",
+      "project_key": "arts-pizzeria",
+      "location": "102 Food Lion Plaza",
+      "source": "https://chathamnewsrecord.com/family-opens-pizzeria-to-honor-late-patriarch/",
+      "verified": "2026-12-19",
+      "status": "open",
+      "coordinates": [
+        35.7348509,
+        -79.4416179
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/1757220",
+      "location_checked": "2026-12-19",
+      "address_source": "https://www.countydesk.org/chatham/inspections/1089904",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "triumvirate-smithfield",
       "name": "Triumvirate Environmental",
       "town": "Smithfield",
@@ -1250,6 +1326,12 @@
       "location": "215 Southern Road",
       "source": "https://sandhillssentinel.com/new-starbucks-perks-up-southern-pines-with-opening-at-morganton-park-south/",
       "verified": "2026-12-18",
+      "coordinates": [
+        35.169294,
+        -79.4190537
+      ],
+      "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/5100433",
+      "location_checked": "2026-12-19",
       "review_due": false,
       "label": "Verified open",
       "match": "Independent business evidence"

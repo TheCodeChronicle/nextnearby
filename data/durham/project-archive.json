@@ -1,4 +1,39 @@
 {
+  "case:D2400290": [
+    {
+      "absent_on": "2026-12-19",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-04-30",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2024-12-18"
+        },
+        "description": "Improvements to an existing gas station and convenience store. Level 4 - Administrative Site Plan; planner Cole Renigar.",
+        "first_seen": "2026-12-05",
+        "group": "business",
+        "hearing_date": null,
+        "id": 20871,
+        "key": "case:D2400290",
+        "kind": "Site plan",
+        "lat": 35.96528182210904,
+        "link": null,
+        "link_label": "Town project page",
+        "lon": -78.8460944230588,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Han-Dee Hugo's #76",
+        "non_res_sq_ft": null,
+        "number": "D2400290",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Site plan"
+      }
+    }
+  ],
   "case:D2600092": [
     {
       "absent_on": "2026-12-18",
