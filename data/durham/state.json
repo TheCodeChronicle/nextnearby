@@ -1,8 +1,14 @@
 {
   "agenda_checked": "2026-12-19",
-  "agenda_errors": 0,
-  "agenda_index_failures": [],
-  "agenda_result_count": 26,
+  "agenda_errors": 5,
+  "agenda_index_failures": [
+    "Board-of-Adjustment-BOA-10",
+    "Historic-Preservation-Commission-HPC-5",
+    "Joint-CityCounty-Planning-Committee-JCCP-13",
+    "Planning-Commission-PC-15",
+    "Agenda Center"
+  ],
+  "agenda_result_count": 19,
   "agenda_success": "2026-12-19",
   "agendas": {
     "onbase762": {
@@ -1102,7 +1108,7 @@
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01062026-3247"
     }
   ],
-  "minutes_coverage": "available",
+  "minutes_coverage": "source_error",
   "minutes_success": "2026-12-19",
   "project_checked": "2026-12-19",
   "project_coverage": "available",
