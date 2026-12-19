@@ -1,0 +1,24 @@
+{
+  "carthage-street-trading": {
+    "additional_source": "https://citizenportal.ai/articles/11642564/North-Carolina/Moore-County/Cameron/Board-weighs-late-permit-for-403-Carhtage-Street-for-antiques-market-and-coffee-shop",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The market and coffee shop opened in the former Sullivan\u2019s Antiques building on Carthage Street.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Vendor market and coffee shop",
+    "link": "https://www.thepilot.com/business/carthage-street-trading-co-opens-in-cameron/article_96d748a8-eaa4-49fa-87a4-7c32c9c6a41a.html",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Carthage Street Trading Co.",
+    "site_address": "403 Carthage Street",
+    "status": "Open",
+    "type": "Vendor market and coffee shop",
+    "verified_on": "2026-12-18"
+  }
+}

@@ -32,11 +32,13 @@ def regional_groups(towns):
     """Keep county datasets separate and reuse a single tracked page across county lines."""
     regions = json.loads((ROOT / "regions.json").read_text())["regions"]
     groups = {c: [] for region in regions for c in region["coverage_counties"]}
+    for town in towns:
+        groups.setdefault(town.get("county", "Wake"), [])
     known = {t["name"]: t for t in towns}
     for pid, (name, _, _, parts) in roster()["municipalities"].items():
         town = known.pop(name, None)
         for county in parts:
-            if county in groups or (town and county == town.get("county")):
+            if county in groups:
                 entry = town or {"name": name, "directory": county_path(county) + "#" + pid}
                 groups.setdefault(county, []).append(dict(entry, county=county))
     for t in known.values():

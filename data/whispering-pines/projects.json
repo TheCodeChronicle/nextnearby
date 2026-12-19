@@ -1,0 +1,22 @@
+{
+  "thagard-dam": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The village selected replacement of the existing four-section dam as a priority. The project overview confirms the plan without a construction start date.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Dam infrastructure",
+    "link": "https://whisperingpinesnc.municipalone.com/pview.aspx?catid=557&id=55054",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Thagard Lake Dam replacement",
+    "status": "Planned",
+    "type": "Dam infrastructure",
+    "verified_on": "2026-12-18"
+  }
+}

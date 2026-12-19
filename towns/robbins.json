@@ -1,0 +1,75 @@
+{
+  "slug": "robbins",
+  "name": "Robbins",
+  "county": "Moore",
+  "base": "https://www.townofrobbins.com",
+  "agendas": {
+    "type": "civicclerk",
+    "tenant": "robbinsnc",
+    "categories": [
+      "Board of Commissioners",
+      "General"
+    ],
+    "metadata_only": true
+  },
+  "meetings": {
+    "type": "civicclerk"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.townofrobbins.com/agendasandmeetings",
+    "map_page": "https://www.townofrobbins.com/meetingschedule",
+    "map_label": "Local planning and project information",
+    "contact": "the Robbins municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Local planning and project information",
+        "https://www.townofrobbins.com/meetingschedule"
+      ],
+      [
+        "Meetings and agendas",
+        "https://www.townofrobbins.com/agendasandmeetings"
+      ]
+    ],
+    "meeting_label": "Meetings and agendas",
+    "moore": true,
+    "agenda_links_only": true
+  }
+}

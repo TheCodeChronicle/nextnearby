@@ -1,0 +1,23 @@
+{
+  "hotel-parcels": {
+    "additional_source": "https://www.thepilot.com/news/state-removes-taylortown-s-zoning-authority-for-two-hotel-properties/article_e83d3842-5d45-4ba0-bd66-609a29e2c5bb.html",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Session Law 2026-66 shifts planning jurisdiction for parcels 00022796701 and 00015594 to Moore County. The change does not establish construction or an opening date for either hotel site.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Planning jurisdiction",
+    "link": "https://www3.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-66.html",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Hotel development parcels",
+    "status": "Zoning jurisdiction changed",
+    "type": "Planning jurisdiction",
+    "verified_on": "2026-12-18"
+  }
+}

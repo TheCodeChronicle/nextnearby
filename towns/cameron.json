@@ -1,0 +1,69 @@
+{
+  "slug": "cameron",
+  "name": "Cameron",
+  "county": "Moore",
+  "base": "https://www.townofcameron.com",
+  "agendas": {
+    "type": "none"
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.townofcameron.com/meetings/",
+    "map_page": "https://www.townofcameron.com/",
+    "map_label": "Local planning and project information",
+    "contact": "the Cameron municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Local planning and project information",
+        "https://www.townofcameron.com/"
+      ],
+      [
+        "Meetings and agendas",
+        "https://www.townofcameron.com/meetings/"
+      ]
+    ],
+    "meeting_label": "Meetings and agendas",
+    "moore": true,
+    "agenda_links_only": false
+  }
+}

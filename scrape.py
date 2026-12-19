@@ -468,7 +468,9 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         if old and old.get("retry_document"):
             recheck = True
         if old and a.get("metadata_only") and old.get("metadata_only") and old.get("url") != a["url"]:
-            old.update(url=a["url"], previous_urls=list(dict.fromkeys(old.get("previous_urls", []) + [old["url"]])))
+            if old["url"].split("?")[0] != a["url"].split("?")[0]:
+                old["previous_urls"] = list(dict.fromkeys(old.get("previous_urls", []) + [old["url"]]))
+            old["url"] = a["url"]
         if old and not recheck:
             continue
         if len(new) >= MAX_PDFS_PER_RUN:
@@ -665,7 +667,10 @@ def run_town(slug, today):
                     if source.get("format") == "erwin_archive":
                         url = url.replace("-2026/",f"-{today.year}/")
                     page = fetch(url).decode("utf-8", "replace")
-                    if source.get("format") == "carthage_packets":
+                    if source.get("format") == "pinebluff_agendas":
+                        found, failures = pdflist.pinebluff_agendas(page, state["agendas"], fetch)
+                        state["agenda_errors"] += failures
+                    elif source.get("format") == "carthage_packets":
                         found = pdflist.carthage_packets(page, town["base"])
                     elif source.get("format") == "harnett_planning":
                         found = pdflist.harnett_planning(page,town["base"])

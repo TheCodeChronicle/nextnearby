@@ -1,0 +1,22 @@
+{
+  "fitzgerald-park-phase-1": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town requested bids for playgrounds, a quarter-mile walking trail, courts and a shelter. The work is in Candor, whose primary county is Montgomery.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Park improvements",
+    "link": "https://citadel.planscope.com/projects/1554/details/candor-fitzgerald-park-phase-1-improvements",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Fitzgerald Park phase one",
+    "status": "Bidding",
+    "type": "Park improvements",
+    "verified_on": "2026-12-18"
+  }
+}

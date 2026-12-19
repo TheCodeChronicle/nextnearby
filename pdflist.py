@@ -210,3 +210,43 @@ def carthage_packets(page, base):
             packets[key] = dict(id=key, meeting_date=day, board=board, title=f"{board} {day}",
                                 url=url, metadata_only=True)
     return sorted(packets.values(), key=lambda row: row["meeting_date"], reverse=True)
+
+
+def pinebluff_header(pdf):
+    """Read only the first page. These scanned agendas have no embedded text."""
+    import subprocess
+    if not pdf.startswith(b"%PDF-") or len(pdf) > 12000000:
+        raise ValueError("Unexpected agenda file")
+    image = subprocess.run(["pdftoppm", "-singlefile", "-scale-to", "1450", "-png", "-"],
+                           input=pdf, capture_output=True, check=True, timeout=25).stdout
+    return subprocess.run(["tesseract", "stdin", "stdout"], input=image, capture_output=True,
+                          check=True, timeout=35).stdout.decode(errors="replace")
+
+
+def pinebluff_agendas(page, known, fetch, read=pinebluff_header):
+    """Ignore CDN version changes. Never infer a meeting date from a previous month's minutes."""
+    import hashlib
+    prefix = "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/"
+    out, seen, errors = [], set(), 0
+    for href in HREF_RE.findall(page):
+        url = urllib.parse.urljoin("https://townofpinebluffnc.org/", html.unescape(href))
+        path = url.split("?")[0]
+        if not path.startswith(prefix) or path in seen or not re.fullmatch(r"[a-f0-9-]{36}/[^/]+\.pdf",path[len(prefix):],re.I):
+            continue
+        seen.add(path)
+        key = "pinebluff-" + hashlib.sha256(path.encode()).hexdigest()[:20]
+        if key in known:
+            out.append(dict(known[key], url=url))
+            continue
+        try:
+            header = " ".join(read(fetch(url)).upper().split())[:240]
+            match = re.search(r"TOWN OF PINEBLUFF REGULAR MEETING OF THE BOARD [0-9: .APM]+ ([A-Z]+ \d{1,2}[.,] 20\d\d) AGENDA", header)
+            day = name_date(match.group(1).replace(".",",")) if match else None
+            if not day:
+                errors += 1
+                continue
+            out.append(dict(id=key, board="Board of Commissioners", title="Regular board meeting "+day,
+                            meeting_date=day, url=url, metadata_only=True))
+        except Exception:
+            errors += 1
+    return out, errors

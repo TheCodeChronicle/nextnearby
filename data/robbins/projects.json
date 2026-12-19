@@ -1,0 +1,23 @@
+{
+  "2022-water-improvements": {
+    "additional_source": "https://sandhillssentinel.com/robbins-commissioners-continue-water-infrastructure-upgrades/",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The April 2026 manager report documented pipe installation and a contract worth approximately $3.56 million. The November completion target has passed without a verified completion report here.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Water infrastructure",
+    "link": "https://mccmeetings.blob.core.usgovcloudapi.net/robbinsnc-pubu/MEET-Packet-52533f3d9682437989c4fe5a6a691b80.pdf#page=16",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Water System Improvements",
+    "status": "Construction reported",
+    "type": "Water infrastructure",
+    "verified_on": "2026-12-18"
+  }
+}

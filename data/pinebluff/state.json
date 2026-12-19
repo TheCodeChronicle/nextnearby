@@ -1,0 +1,121 @@
+{
+  "agenda_checked": "2026-12-18",
+  "agenda_errors": 0,
+  "agenda_result_count": 9,
+  "agenda_success": "2026-12-18",
+  "agendas": {
+    "pinebluff-1be1e8a31dd2093fc681": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-1be1e8a31dd2093fc681",
+      "items": [],
+      "meeting_date": "2026-08-20",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-08-20",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/8d05378b-cf2a-4d27-a67a-4d12cc2ea2e4/August%202026%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-1d4b75cc26f1cfae566c": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-1d4b75cc26f1cfae566c",
+      "items": [],
+      "meeting_date": "2026-09-17",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-09-17",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/7f538b62-3049-4591-99cf-67200c814515/September%202026%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-4e04f318f36bce8b5362": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-4e04f318f36bce8b5362",
+      "items": [],
+      "meeting_date": "2026-05-21",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-05-21",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/c8539de0-cada-406f-9229-4ffac223af83/May%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-5fda7ca4b9463da69e10": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-5fda7ca4b9463da69e10",
+      "items": [],
+      "meeting_date": "2026-06-18",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-06-18",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/f07c20ad-ffbf-4841-b77a-81d0f26ddcf4/June%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-663198993eb49c5e4b92": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-663198993eb49c5e4b92",
+      "items": [],
+      "meeting_date": "2026-11-19",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-11-19",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/c17aeee9-da5c-430f-a283-dfc5405a3eb6/November%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-a019ce6198ec0ddbd46f": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-a019ce6198ec0ddbd46f",
+      "items": [],
+      "meeting_date": "2026-07-23",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-07-23",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/304330b9-ff03-4146-a962-21376d4c06b2/July%20Agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-b0910275471e84546a25": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-b0910275471e84546a25",
+      "items": [],
+      "meeting_date": "2026-12-09",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-12-09",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/6eced6aa-19d7-4fb1-950f-3f5df5662562/December%202026%20agenda.pdf?ver=1797610317416"
+    },
+    "pinebluff-be0fc99993027fec7800": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-be0fc99993027fec7800",
+      "items": [],
+      "meeting_date": "2026-10-15",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-10-15",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/9486803d-b785-4e24-bb45-6a489f2ad8ed/0215_001.pdf?ver=1797610317416"
+    },
+    "pinebluff-ebe695393519063906b7": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-18",
+      "id": "pinebluff-ebe695393519063906b7",
+      "items": [],
+      "meeting_date": "2026-02-19",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Regular board meeting 2026-02-19",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/53bdc75d-0a85-4b54-b918-e26657bf1d35/0824_001.pdf?ver=1797610317416"
+    }
+  },
+  "baseline": false,
+  "meetings": [],
+  "project_checked": "2026-12-18",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
+}

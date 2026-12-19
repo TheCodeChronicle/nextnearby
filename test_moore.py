@@ -53,3 +53,33 @@ class MooreCountyTests(unittest.TestCase):
         self.assertTrue({"7-brew-aberdeen","whataburger-southern-pines","starbucks-morganton-park","nova-vita-aberdeen"} <= {b["id"] for b in linked})
         for b in linked:
             self.assertEqual(b["status"],records[b["town"],b["project_key"]]["status"].lower())
+
+    def test_pinebluff_scans_require_dated_header_and_cache_by_document(self):
+        href = "//img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/6eced6aa-19d7-4fb1-950f-3f5df5662562/December%202026%20agenda.pdf"
+        page = f'<a href="{href}?ver=1">agenda</a><a href="https://example.org/file.pdf">skip</a>'
+        header = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 9, 2026 AGENDA"
+        rows, errors = pdflist.pinebluff_agendas(page, {}, lambda url:b"test", lambda data:header)
+        self.assertEqual(errors,0)
+        self.assertEqual([r["meeting_date"] for r in rows],["2026-12-09"])
+        known = {r["id"]:r for r in rows}
+        cached, failures = pdflist.pinebluff_agendas(page.replace("ver=1","ver=2"), known, self.fail)
+        self.assertEqual((len(cached), failures),(1,0))
+        self.assertTrue(cached[0]["url"].endswith("?ver=2"))
+        self.assertEqual(pdflist.pinebluff_agendas(page,{},lambda url:b"",lambda data:"Minutes November 19, 2026"),([],1))
+
+    def test_moore_and_montgomery_coverage(self):
+        from municipal_directory import regional_groups, roster
+        towns = [json.loads(path.read_text()) for path in (ROOT/"towns").glob("*.json")]
+        groups = regional_groups(towns)
+        for county in ("Moore","Montgomery"):
+            actual = [x["name"] for x in groups[county]]
+            expected = [name for name,_,_,parts in roster()["municipalities"].values() if county in parts]
+            self.assertCountEqual(actual,expected)
+            self.assertEqual([x["slug"] for x in groups[county] if x["name"]=="Candor"],["candor"])
+        for town in groups["Moore"]:
+            records = json.loads((ROOT/"data"/town["slug"]/"projects.json").read_text())
+            self.assertTrue(records)
+            for row in records.values():
+                if row.get("manual_review"):
+                    self.assertTrue(urlsplit(row["link"]).hostname)
+                    date.fromisoformat(row["verified_on"])

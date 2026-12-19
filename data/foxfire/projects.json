@@ -1,0 +1,22 @@
+{
+  "new-village-well": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "In July the village confirmed that a new well had increased the water system\u2019s capacity. The notice does not identify a commissioning date.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Water infrastructure",
+    "link": "https://www.foxfirenc.gov/news/11514/stage-2-mandatory-water-conservation-in-effect",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Village water supply well",
+    "status": "In service",
+    "type": "Water infrastructure",
+    "verified_on": "2026-12-18"
+  }
+}

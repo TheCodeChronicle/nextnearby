@@ -644,11 +644,11 @@ def render_page(state, today):
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
     packets_html = ""
-    if T["name"] in ("Erwin","Harnett County","Southern Pines","Carthage"):
+    if T["name"] in ("Erwin","Harnett County") or T.get("agenda_links_only"):
         packets = sorted(state["agendas"].values(),key=lambda a:a["meeting_date"],reverse=True)
         links = "".join(f'<li><a href="{esc(a["url"])}">{esc(a["meeting_date"])} · {esc(a["board"])}</a></li>' for a in packets)
         if links:
-            label = "Published agendas" if T["name"] in ("Southern Pines","Carthage") else "Meeting packets"
+            label = "Published agendas" if T.get("agenda_links_only") else "Meeting packets"
             packets_html = f'<details class="how"><summary>{label} ({len(packets)})</summary><ul>{links}</ul></details>'
     agenda_intro = ("Follow the published agenda links below for individual cases. Meeting details are indexed separately from case decisions."
                     if T.get("agenda_links_only") else

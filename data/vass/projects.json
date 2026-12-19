@@ -1,0 +1,44 @@
+{
+  "cz-2673": {
+    "additional_source": "https://www.townofvassnc.gov/apps/boards/meetings/viewdoc/minutes.ashx?meetingid=10774#page=2",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The board minutes record approval after a tie-breaking vote. CZ-2673 revises the subdivision\u2019s conditional zoning to include an additional parcel. This vote concerns zoning only.",
+    "first_seen": "2026-12-18",
+    "group": "homes",
+    "kind": "Conditional zoning",
+    "link": "https://www.townofvassnc.gov/apps/boards/meetings/viewdoc/minutes.ashx?meetingid=10774#page=4",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Longleaf Commons subdivision amendment",
+    "status": "Approved",
+    "type": "Conditional zoning",
+    "verified_on": "2026-12-18"
+  },
+  "rz-26-02": {
+    "additional_source": "https://www.townofvassnc.gov/apps/boards/meetings/viewdoc/packet.ashx?meetingid=10791#page=22",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "RZ-26-02 requests a change from R-1 to R-2 on about two acres. The December 14 hearing notice specifies no associated site plan. The outcome remains unconfirmed.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://www.townofvassnc.gov/calendar/2772/public-hearing-rz-26-02-at-board-meeting",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "440 Etta Grove Court rezoning",
+    "status": "Hearing noticed",
+    "type": "Rezoning",
+    "verified_on": "2026-12-18"
+  }
+}

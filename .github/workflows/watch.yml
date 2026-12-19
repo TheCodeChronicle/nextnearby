@@ -18,7 +18,7 @@ jobs:
       TZ: America/New_York
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get install -y poppler-utils
+      - run: sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Build cached town pages before coverage tests
         run: python3 rebuild_cached.py
       - run: python3 -m unittest test_moore test_municipal_directory test_harnett test_cumberland_towns test_coverage_audit test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history test_verified_tenants test_business_registry
@@ -27,7 +27,7 @@ jobs:
         if: github.event_name == 'push'
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py southern-pines carthage erwin harnett-county hope-mills eastover spring-lake falcon wade godwin linden stedman durham carrboro mebane fayetteville coats dunn lillington kenly morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks holly-springs fuquay-varina
+      - run: python3 scrape.py robbins pinebluff southern-pines carthage erwin harnett-county hope-mills eastover spring-lake falcon wade godwin linden stedman durham carrboro mebane fayetteville coats dunn lillington kenly morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks holly-springs fuquay-varina
         if: github.event_name == 'push'
       - run: python3 scrape.py
         if: github.event_name != 'push'

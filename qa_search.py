@@ -87,9 +87,19 @@ with sync_playwright() as p:
   assert probe.locator('.town[data-county="Harnett"]:visible').count()==9
   probe.locator("#town-search").fill("Moore County")
   assert probe.locator('.town[data-county="Moore"]:visible').count()==12
-  probe.locator('.town[data-town="Taylortown"]:visible').click()
-  assert probe.locator('#nc-taylortown:target').is_visible()
+  probe.locator('.town[data-town="Vass"]:visible').click()
+  assert "Longleaf Commons" in probe.locator("body").inner_text()
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator("a[href='../counties/moore/']").first.click()
+  assert probe.locator('article a:text("View town records")').count()==12
+  probe.locator("#nc-pinebluff a:text('View town records')").click()
+  probe.locator("summary:text('Published agendas')").click()
+  assert probe.locator('details[open] a[href*="img1.wsimg.com"]').count()>=9
+  probe.locator(".town-bottom a").first.click()
+  probe.locator("#town-search").fill("Montgomery County")
+  probe.locator('.town[data-town="Candor"]:visible').click()
+  assert "Fitzgerald Park" in probe.locator("body").inner_text()
+  probe.locator("a[href='../counties/moore/']").first.click()
   probe.locator("main a:text('All NC counties')").click()
   assert probe.locator("article[data-search]").count()==100
   probe.locator("#query").fill("Mebane")
