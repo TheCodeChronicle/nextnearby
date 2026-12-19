@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby | Traffic</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:5vw 20px;font:16px/1.5 system-ui;color:#122841;background:#f3f6fa}header{font-weight:800;color:#01665d}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.05em;margin:8px 0}h2{font-size:18px;margin:0 0 12px}button,input,textarea{border:1px solid #bfccd9;padding:12px;border-radius:10px;font:inherit;max-width:100%}button{background:#00665d;color:white;border:0;font-weight:650;cursor:pointer}[hidden]{display:none!important}form,nav{display:flex;gap:8px;flex-wrap:wrap}p,small{color:#50637a}#charts,#cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:18px 0}#cards{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}article,details{background:white;border-radius:16px;border:1px solid #dce4ef;padding:18px;min-width:0}strong{font-size:30px;display:block}summary{cursor:pointer}textarea{width:100%}.row{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;font-size:14px}b{font-variant-numeric:tabular-nums}a{color:#00665d}
+</style>
+<header>NextNearby / Owner reports</header><h1>Website traffic</h1>
+<form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>View live totals</button></form>
+<p id="notice" role="status">Use REPORT_KEY from this service’s Environment settings in Render. The key stays in this tab.</p>
+<nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Clear report</button></nav>
+<div id="cards"></div><div id="charts"></div>
+<details><summary>Review older Render logs</summary><p>Filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
+<p>Live counts reset when the server restarts. Dates use UTC. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
+<script>
+const el=id=>document.getElementById(id);
+let report,token='';
+function node(tag,text,parent){let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function show(data,label){
+ report=data;el('notice').textContent=label;el('actions').hidden=false;el('refresh').hidden=!token;el('login').hidden=!!token;
+ const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();
+ for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',leave:'Page departures'})){
+ const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0),box)}
+ for(const [name,event,field] of [['Inbound domains','entry',3],['Outbound domains','outbound',3],['Landing pages','entry',2],['Pages sending visitors out','outbound',2],['Top pages','view',2],['Views by date','view',0],['Internal paths','internal',5],['Time visible before departure','leave',3]]){
+ const counts=new Map();for(const r of data)if(r[1]===event){const k=field===5?r[2]+' → '+r[3]:r[field];counts.set(k,(counts.get(k)||0)+r[4])}
+ const box=node('article','',charts);node('h2',name,box);if(!counts.size)node('small','No events yet',box);
+ for(const [key,n] of [...counts].sort((a,b)=>field===0?b[0].localeCompare(a[0]):b[1]-a[1]).slice(0,15)){const row=node('div','',box);row.className='row';node('span',key,row);node('b',n,row)}
+ }}
+async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load. Check your report key.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString())}catch(e){el('notice').textContent=e.message}}
+el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
+el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
+el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_day','event','page','via','count'],rows:report})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('read').onclick=()=>{const rows=[];for(const line of el('logs').value.split('\n')){const m=line.match(/NN_TRAFFIC (\{[^{}]+\})/);if(m)try{let r=JSON.parse(m[1]);if([r.at,r.event,r.page,r.via].every(s=>typeof s==='string'))rows.push([r.at.slice(0,10),r.event,r.page,r.via,1])}catch{}}
+if(rows.length){el('logs').value='';show(rows,'Imported '+rows.length+' log events · separate from live totals')}else el('notice').textContent='No matching event lines found.'};
+</script></html>
