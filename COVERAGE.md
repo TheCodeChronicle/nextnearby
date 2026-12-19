@@ -2,9 +2,9 @@
 
 Direct project caches only. County leads and unassigned candidates excluded. Shared locations count once. A dash means unknown. Success means a nonempty extraction. Critical means fewer than five projects or a source error. Counts do not prove completeness.
 
-Research queue — Check primary source (204) · Compare existing project (93) · Compare registry location (39) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
+Research queue — Check primary source (203) · Compare existing project (93) · Compare registry location (40) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
 
-Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (22), Garner (3), Harnett County (4), Holly Springs (10), Hope Mills (3), Knightdale (2), Lillington (2), Pittsboro (4), Raeford (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wendell (5). Names are screening matches only.
+Business directory by town — Aberdeen (2), Angier (1), Apex (2), Cameron (1), Cary (6), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (23), Garner (4), Harnett County (4), Holly Springs (11), Hope Mills (3), Knightdale (4), Lillington (2), Morrisville (1), Pittsboro (4), Raeford (2), Raleigh (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wake Forest (2), Wendell (31), Zebulon (1). Names are screening matches only.
 
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Mapped | Unmapped | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -34,6 +34,7 @@ Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1
 | Durham | Durham | nc-triangle, nc-mebane | Critical | 416 | 77 | 71 | 26 | civicplus_rss, durham_arcgis | available | 2026-12-19 | — | minutes_coverage, agendas | 416 | 0 | Reconcile 2 archived keys · Repair sources · Compare repeated names by site · Review 416 statuses/openings without manual dates |
 | Johnston County | Johnston | nc-triangle | Partial | 0 | 0 | 0 | 0 | johnston leads available | — | 2026-12-19 | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Orange County | Orange | nc-triangle, nc-mebane | Partial | 0 | 0 | 0 | 0 | orange leads available | — | 2026-12-19 | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Wake County | Greater Raleigh | nc-triangle | Partial | 0 | 0 | 0 | 0 | wake leads available | — | 2026-12-19 | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Archer Lodge | Johnston | nc-triangle | Partial | 5 | 1 | 0 | 20 | civicweb | not_connected | 2026-12-18 | 2026-12-17 |  | 0 | 5 | Verify 5 missing map locations · Find housing · Check GIS/API |
 | Broadway | Lee | nc-triangle, nc-fayetteville | Partial | 5 | 2 | 0 | 11 | pdflist, lee_api | empty_source | 2026-12-19 | 2026-12-17 |  | 0 | 5 | Verify 5 missing map locations · Find housing · Check GIS/API |
 | Durham County | Durham | nc-triangle | Partial | 5 | 1 | 0 | 14 | legistar, durham-region leads available | not_connected | 2026-12-19 | 2026-12-17 |  | 0 | 5 | Verify 5 missing map locations · Find housing · Check GIS/API · Review 1 statuses/openings without manual dates |
@@ -243,7 +244,6 @@ Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1
 | Union County | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Unionville | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Varnamtown | Brunswick | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Wake County | Greater Raleigh | nc-triangle | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Walkertown | Forsyth | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wallace | Duplin | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wallburg | Davidson | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |

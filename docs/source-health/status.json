@@ -2,7 +2,7 @@
   "generated": "2026-12-19",
   "counts": {
     "review": 0,
-    "available": 87,
+    "available": 88,
     "empty_source": 5,
     "source_error": 2,
     "not_connected": 62,
@@ -1431,6 +1431,12 @@
       "source": "Permit supplement",
       "status": "available",
       "url": "../zebulon/"
+    },
+    {
+      "area": "Wake County permits",
+      "source": "County development leads",
+      "status": "available",
+      "url": "../county-leads/wake/"
     },
     {
       "area": "Harnett County permits",
