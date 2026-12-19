@@ -103,6 +103,8 @@ def audit(root=ROOT):
         if not groups["homes"]:
             tasks.append("Find housing")
         failures = [k for k,v in state.items() if k.endswith("_coverage") and v == "source_error"]
+        if state.get("agenda_archive_gaps"):
+            tasks.append("Check archived agenda replacements")
         if state.get("agenda_errors"):
             failures.append("agendas")
         if failures:

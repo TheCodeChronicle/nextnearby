@@ -118,6 +118,8 @@ def build_projects(state, today):
                 {"case": it["case"], "address": None, "acres": None, "pins": [],
                  "context": "", "appearances": [], "new": False},
             )
+            if it.get("title"):
+                p["title"] = it["title"]
             if p["address"] is None and it["address"]:
                 p["address"], p["context"] = it["address"], it["context"]
             elif not p["context"]:
@@ -134,12 +136,20 @@ def build_projects(state, today):
 
 
 def type_of(case):
+    if re.fullmatch(r"Z\d{7}[A-Z]?",case):
+        return TYPES["REZ"]
+    if re.fullmatch(r"B\d{7}",case):
+        return ("Adjustment","permit","Board of Adjustment request")
+    if re.fullmatch(r"COA\d{7}",case):
+        return ("Historic review","permit","Historic preservation request")
     prefix = case.split(" ")[0]
     return TYPES.get(prefix, ("Other", "other", "A development item on a town agenda."))
 
 
 def project_card(p):
     label, group, meaning = type_of(p["case"])
+    if p.get("title") and p["case"].startswith("PR "):
+        label, group, meaning = TYPES["ANX" if "annexation" in p["context"].lower() else "REZ"]
     what, applicant = parse_context(p["context"])
     new = '<span class="new">New</span>' if p["new"] else ""
     if p["address"]:
@@ -148,7 +158,7 @@ def project_card(p):
         maplink = (f'<a class="map" href="https://www.google.com/maps/search/?api=1&amp;query={q}" '
                    f'target="_blank" rel="noopener">View on map &#8599;</a>')
     else:
-        title, maplink = "Address not listed", ""
+        title, maplink = esc(p.get("title") or "Address not listed"), ""
     facts = []
     if what:
         facts.append(esc(what))
@@ -167,7 +177,7 @@ def project_card(p):
     pins = ""
     if p["pins"]:
         pins = f'<p class="pins">Parcel ID{"s" if len(p["pins"]) > 1 else ""}: {esc(", ".join(p["pins"]))}</p>'
-    search = esc(f'{p["address"] or ""} {p["case"]} {applicant or ""}'.lower())
+    search = esc(f'{p["address"] or p.get("title") or ""} {p["case"]} {applicant or ""}'.lower())
     return (
         f'<article class="card" data-group="{group}" data-search="{search}">'
         f'<div class="row"><span class="chip t-{group}">{esc(label)}</span>{new}'
@@ -208,6 +218,8 @@ def upcoming_html(state, today):
             n = len(a["items"])
             status = (f'<span class="mstatus ok">Agenda posted &middot; {n} development '
                       f'item{"s" if n != 1 else ""}</span>')
+            if a.get("metadata_only"):
+                status = '<span class="mstatus wait">Agenda link · Cases not indexed</span>'
             href = a["url"]
         elif T.get("agenda_note"):
             status = f'<span class="mstatus wait">{esc(T["agenda_note"])}</span>'
@@ -648,11 +660,11 @@ def render_page(state, today):
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
     packets_html = ""
-    if T["name"] in ("Erwin","Harnett County") or T.get("agenda_links_only"):
+    if T["name"] in ("Erwin","Harnett County","Durham") or T.get("agenda_links_only"):
         packets = sorted(state["agendas"].values(),key=lambda a:a["meeting_date"],reverse=True)
         links = "".join(f'<li><a href="{esc(a["url"])}">{esc(a["meeting_date"])} · {esc(a["board"])}</a></li>' for a in packets)
         if links:
-            label = "Published agendas" if T.get("agenda_links_only") else "Meeting packets"
+            label = "Published agendas" if T.get("agenda_links_only") or T["name"] == "Durham" else "Meeting packets"
             packets_html = f'<details class="how"><summary>{label} ({len(packets)})</summary><ul>{links}</ul></details>'
     agenda_intro = ("Follow the published agenda links below for individual cases. Meeting details are indexed separately from case decisions."
                     if T.get("agenda_links_only") else
@@ -662,6 +674,8 @@ def render_page(state, today):
     if minutes:
         links = "".join(f'<li><a href="{esc(m["url"])}">{esc(m["date"])} · {esc(m["label"])}</a></li>' for m in minutes[:12])
         minutes_html = f'<section><h2>Published meeting minutes</h2><p class="sub">Latest indexed PDFs. The archive may have gaps.</p><ul>{links}</ul></section>'
+    for gap in state.get("agenda_archive_gaps",[]):
+        minutes_html += f'<p class="sub">Original agenda unavailable for {esc(gap["date"])}. <a href="{esc(gap["minutes"])}">Read the meeting minutes</a></p>'
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">

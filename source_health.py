@@ -27,7 +27,9 @@ def main():
                 outcome = "empty_source" if state.get("agenda_checked") else "unknown"
             rows.append(dict(area=town["name"],source="Agenda links" if town.get("display",{}).get("agenda_links_only") else "Meeting agendas",
                              status=outcome,url="../"+slug+"/#agendas",checked=state.get("agenda_checked"),
-                             last_success=state.get("agenda_success"),count=state.get("agenda_result_count")))
+                             last_success=state.get("agenda_success"),count=state.get("agenda_result_count"),
+                             failures=state.get("agenda_errors",0),indexes=state.get("agenda_index_failures",[]),
+                             archive_gaps=state.get("agenda_archive_gaps",[])))
         for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue
@@ -56,7 +58,7 @@ def main():
     if announcement_path.exists():
         announcement = json.loads(announcement_path.read_text())
         for name, outcome in announcement.get("sources",{}).items():
-            rows.append({"area":name,"source":"Announcement RSS","status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url")})
+            rows.append({"area":name,"source":"Announcement RSS","status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url"),"count":outcome.get("count")})
     addresses = ROOT/"data"/"addressnc-health.json"
     if addresses.exists():
         report = json.loads(addresses.read_text())
@@ -70,6 +72,10 @@ def main():
         manual = f'<p class="sub"><a href="{render.esc(r["manual_url"])}">Manual source review</a></p>' if r.get("manual_url") else ""
         if r.get("checked"):
             manual += '<p class="sub">Checked '+render.esc(r["checked"])+' · Last success '+render.esc(r.get("last_success") or "unknown")+'</p>'
+        if r.get("failures"):
+            manual += f'<p class="sub">{r["failures"]} retrieval errors. Check the meeting archive.</p>'
+        for gap in r.get("archive_gaps",[]):
+            manual += f'<p class="sub">Missing agenda for {render.esc(gap["date"])} · <a href="{render.esc(gap["minutes"])}">Minutes available</a></p>'
         if r.get("issues"):
             manual += '<p class="sub">Location review needed for '+render.esc(", ".join(r["issues"]))+'</p>'
         return manual+"".join(f'<p class="sub"><a href="{render.esc(a["url"])}">{render.esc(a["label"])}</a> · {render.esc(LABELS.get(a["status"],a["status"]))} (regional supplement, not municipal coverage)</p>' for a in r.get("alternatives",[]))

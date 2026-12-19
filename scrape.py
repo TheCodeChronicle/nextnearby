@@ -465,7 +465,7 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         old = state["agendas"].get(a["id"])
         # an agenda read before with no cases gets one retry through its web page
         recheck = bool(old and not old.get("items") and ((a.get("alt_url") and not old.get("web_checked")) or (TITLE_ITEMS and not old.get("ti"))))
-        if old and old.get("retry_document"):
+        if old and (old.get("retry_document") or (a.get("format") == "durham_council" and not old.get("file_url"))):
             recheck = True
         if old and a.get("metadata_only") and old.get("metadata_only") and old.get("url") != a["url"]:
             if old["url"].split("?")[0] != a["url"].split("?")[0]:
@@ -487,6 +487,8 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                 continue
             try:
                 text = text_fn(fetch_fn(u))
+                if a.get("format") in ("durham_council","durham_board") and not re.search(r"\bagenda\b",text,re.I):
+                    raise ValueError("Unexpected Durham agenda content")
                 if a["id"].startswith("rss") and not text.strip():
                     raise ValueError("No readable agenda text")
                 if a["id"].startswith("lf") and "agenda" not in text.lower():
@@ -503,7 +505,10 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             print(f"  ! could not read {err}", file=sys.stderr)
             continue
         a = dict(a)
-        if a.get("format") in ("erwin_archive","harnett_planning"):
+        if a.get("format") in ("durham_board","durham_council"):
+            import durham_agendas
+            a["items"] = durham_agendas.cases(text,a["format"] == "durham_council")
+        elif a.get("format") in ("erwin_archive","harnett_planning"):
             a["items"] = pdflist.planning_refs(text,a["format"]=="harnett_planning")
         else:
             a["items"] = extract_items(text)
@@ -620,6 +625,11 @@ def run_town(slug, today):
         except Exception as e:
             state["agenda_errors"] += 1
             print(f"! legistar failed: {e}", file=sys.stderr)
+    elif slug == "durham" and ag["type"] == "civicplus_rss":
+        import durham_agendas
+        listings, errors = durham_agendas.read(town,state["agendas"],today,fetch,parse_listing,civicplusrss.listings)
+        state["agenda_index_failures"] = errors
+        state["agenda_errors"] += len(errors)
     elif ag["type"] == "civicplus_rss":
         try:
             listings = civicplusrss.listings(fetch(ag["feed"]).decode("utf-8", "replace"), town["base"], ag.get("keywords"))
@@ -700,12 +710,22 @@ def run_town(slug, today):
                     if source.get("format") in ("erwin_archive","harnett_planning"):
                         for entry in found:
                             entry["format"]=source["format"]
+                    if slug == "kenly":
+                        found, minutes, gaps = pdflist.kenly_index(page,town["base"],found,today)
+                        state["agenda_archive_gaps"] = gaps
+                        if minutes:
+                            archive = {r["url"]:r for r in state.get("minutes",[]) + minutes}
+                            state["minutes"] = sorted(archive.values(),key=lambda m:m["date"],reverse=True)
+                            state["minutes_success"] = today.isoformat()
+                        state["minutes_coverage"] = "available" if minutes else "empty_source"
                     if slug == "dunn":
                         found.extend(pdflist.dunn_documents(page, source["board"]))
                 listings.extend(found)
                 print(f"pdflist {source.get('board','Board')}: {len(found)} agendas")
             except Exception as e:
                 state["agenda_errors"] += 1
+                if slug == "kenly":
+                    state["minutes_coverage"] = "source_error"
                 print(f"! pdflist failed: {e}", file=sys.stderr)
         listings = list({a["url"]:a for a in listings}.values())
         if slug == "dunn":

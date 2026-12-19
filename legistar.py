@@ -31,6 +31,9 @@ def fetch_events(client, today, fetch, before=120, after=120):
 def listings(events, keywords=None):
     out = []
     for e in events:
+        # Hidden includes training entries with no public meeting page.
+        if (e.get("EventAgendaStatusName") or "").strip().casefold() == "hidden":
+            continue
         board = (e.get("EventBodyName") or "").strip()
         if not board or (keywords and not any(k in board.lower() for k in keywords)):
             continue

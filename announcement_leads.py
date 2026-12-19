@@ -173,6 +173,38 @@ def fetch_commerce(now):
 
 
 CHAMBER_URL="https://members.fuquay-varina.com/events"
+CHAMBER_FEED="https://members.fuquay-varina.com/Feed/rss/UpcomingEvents.rss"
+
+
+def parse_chamber_rss(raw, now):
+    if re.search(br"<!DOCTYPE|<!ENTITY",raw,re.I):
+        raise ValueError("Unexpected XML declaration")
+    channel=ET.fromstring(raw).find("channel")
+    if channel is None or channel.findtext("title") != "Upcoming Events":
+        raise ValueError("Unrecognized event feed")
+    rows={}
+    for item in channel.findall("item"):
+        url=(item.findtext("link") or "").strip()
+        if not re.fullmatch(r"https://members\.fuquay-varina\.com/events/details/[a-zA-Z0-9_-]+",url):
+            continue
+        match=re.fullmatch(r"(\d{1,2}/\d{1,2}/\d{4})\s*[-–]\s*(.{1,200})",plain(item.findtext("title") or ""))
+        if not match or not chamber_opening(match[2]):
+            continue
+        try:
+            day=datetime.strptime(match[1],"%m/%d/%Y").date()
+        except ValueError:
+            continue
+        if now.date()-timedelta(days=90)<=day<=now.date()+timedelta(days=180):
+            rows[url]=dict(source="Fuquay-Varina Chamber",headline=match[2],url=url,
+                           published=now.date().isoformat(),event_date=day.isoformat(),status="unreviewed")
+    return list(rows.values())
+
+
+def chamber_opening(title):
+    return (re.search(r"\bribbon cutting\b|\bgrand opening\b",title,re.I) and not EXCLUDED.search(title)
+            and not re.search(r"\b(?:bar|pub|brewery|distillery|winery|smoke|vape|casino|gun|tobacco|liquor)\b",title,re.I))
+
+
 class ChamberLinks(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -199,7 +231,7 @@ def parse_chamber(raw,now):
     rows=[]
     for url,labels in p.links.items():
         title=next((t for t in labels if re.search(r"\bribbon cutting\b|\bgrand opening\b",t,re.I) and len(t)<=200),None)
-        if not title or EXCLUDED.search(title) or re.search(r"\b(?:bar|pub|brewery|distillery|winery|smoke|vape|casino|gun|tobacco|liquor)\b",title,re.I): continue
+        if not title or not chamber_opening(title): continue
         day=None
         for label in labels:
             try: day=datetime.strptime(label,"%A %b %d, %Y").date(); break
@@ -226,9 +258,13 @@ def main():
         health["NC Commerce"]["note"]="Press release index extraction requires review."
         print("NC Commerce",type(e).__name__,str(e)[:150])
     try:
-        if not permitted(CHAMBER_URL): raise PermissionError("Chamber robots policy")
-        rows=parse_chamber(fetch(CHAMBER_URL),now)
-        items.update({r["url"]:r for r in rows})
+        if not permitted(CHAMBER_FEED): raise PermissionError("Chamber robots policy")
+        rows=parse_chamber_rss(fetch(CHAMBER_FEED),now)
+        for row in rows:
+            old=items.get(row["url"])
+            if old and old.get("event_date")==row["event_date"]:
+                row["published"]=old["published"]
+            items[row["url"]]=row
         health["Fuquay-Varina Chamber"]={"status":"available" if rows else "empty_source","count":len(rows),"manual_url":CHAMBER_URL}
     except Exception as e:
         health["Fuquay-Varina Chamber"]={"status":"not_connected" if isinstance(e,PermissionError) else "source_error","count":0,"manual_url":CHAMBER_URL}

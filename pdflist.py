@@ -250,3 +250,25 @@ def pinebluff_agendas(page, known, fetch, read=pinebluff_header):
         except Exception:
             errors += 1
     return out, errors
+
+
+def kenly_index(page, base, agendas, today):
+    """Keep archived minutes distinct. Only the verified 404 has a replacement link."""
+    minutes = {}
+    for raw in HREF_RE.findall(page):
+        url = urllib.parse.urljoin(base, html.unescape(raw))
+        if not url.startswith("https://townofkenly.com/wp-content/uploads/"):
+            continue
+        name = urllib.parse.unquote(urllib.parse.urlsplit(url).path.split("/")[-1])
+        if "minutes" not in name.lower() or "agenda" in name.lower():
+            continue
+        stamp = name_date(name)
+        if stamp and stamp <= today.isoformat():
+            minutes[url] = dict(date=stamp,label="Council minutes",url=url)
+    broken = "https://townofkenly.com/wp-content/uploads/2023/04/May-8-2023-Agenda-CONDENSED.pdf"
+    fallback = "https://townofkenly.com/wp-content/uploads/2023/06/May-08-2023-minutes-1.pdf"
+    gaps = []
+    if fallback in minutes and any(a["url"] == broken for a in agendas):
+        gaps.append(dict(date="2023-05-08", original=broken, minutes=fallback))
+        agendas = [a for a in agendas if a["url"] != broken]
+    return agendas, list(minutes.values()), gaps

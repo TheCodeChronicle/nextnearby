@@ -1,0 +1,73 @@
+from datetime import date, datetime, timezone
+import json
+import unittest
+from pathlib import Path
+
+import announcement_leads as leads
+import durham_agendas as durham
+import legistar
+import pdflist
+import render
+import scrape
+
+DAY = date(2026,12,19)
+
+
+class SourceRecovery(unittest.TestCase):
+    def test_hidden_events_are_not_public_meetings(self):
+        base=dict(EventBodyName="City Council",EventDate="2026-12-20",EventInSiteURL="https://example.org/")
+        events=[dict(base,EventId=i,EventAgendaStatusName=status) for i,status in enumerate(("Hidden"," hidden ","Final",None))]
+        self.assertEqual([a["id"] for a in legistar.listings(events)],["lg2","lg3"])
+
+    def test_chamber(self):
+        def item(slug,title):
+            return f'<item><title>{title}</title><link>https://members.fuquay-varina.com/events/details/{slug}</link></item>'
+        content = (2*item("sample-1","01/08/2027 - Ribbon Cutting - Example Bakery") +
+                   item("old","03/01/2010 - Grand opening") + item("wrong","02/31/2027 - Grand opening") +
+                   item("sample-3","12/20/2026 - Lunch") + item("outside","12/20/2026 - Grand opening").replace("members.","other."))
+        raw=f'<rss><channel><title>Upcoming Events</title>{content}</channel></rss>'.encode()
+        now=datetime(2026,12,19,tzinfo=timezone.utc)
+        rows=leads.parse_chamber_rss(raw,now)
+        self.assertEqual([(r["event_date"],r["status"]) for r in rows],[("2027-01-08","unreviewed")])
+        with self.assertRaises(ValueError):
+            leads.parse_chamber_rss(b"<html/>",now)
+
+    def test_council_identity_and_time(self):
+        row=dict(ID=774,Time="2026-12-21T19:00:00-05:00",Name="City Council Meeting",IsAgendaAvailable=True)
+        page='showSearchResults(new SearchResults('+json.dumps({"Meetings":[row,dict(row,ID=777,IsAgendaAvailable=False)]})+'));'
+        candidates=durham.council(page,DAY)
+        self.assertEqual(len(candidates),1)
+        rss=dict(id="rss3664",meeting_date="2026-12-21",board="City Council Meeting")
+        for active in ([rss],[]):
+            merged=durham.merge(active,[],candidates,{"rss3664":rss},DAY)
+            self.assertEqual([(a["id"],a["time"]) for a in merged],[("rss3664","19:00")])
+            self.assertIn("meetingId=774",merged[0]["file_url"])
+        self.assertEqual(durham.merge([rss],[],candidates,{"onbase774":candidates[0]},DAY)[0]["id"],"onbase774")
+
+    def test_docket_extraction(self):
+        text="a. Sample Street (Z2600013)\nAttachment: Z2600013 (PDF)\nb. COA2600035 – 204 Place – Work\nB2600018 – County: A request located at 9807 Lane zoned Rural.\nAttachment: B2600018"
+        self.assertEqual([x["case"] for x in durham.cases(text)],["Z2600013","COA2600035","B2600018"])
+        council="21. Consolidated Annexation – Alexan Farrington\nMotion 1: To adopt\n(PR# 20845)\n22. Zoning Map Change – Missing number\n23. Other\n(PR# 999)"
+        rows=durham.cases(council,True)
+        self.assertEqual([x["case"] for x in rows],["PR 20845"])
+        self.assertIsNone(rows[0]["address"])
+
+    def test_repeated_appearance_is_one_card(self):
+        agenda=dict(board="Planning Commission",url="https://example.org/",baseline=True,
+                    items=durham.cases("a. 902 Slater Road (Z2500043)"))
+        state={"agendas":{str(i):dict(agenda,meeting_date=f"2026-{i}-08") for i in (11,12)}}
+        cards=render.build_projects(state,DAY)
+        self.assertEqual(len(cards),1)
+        self.assertEqual(len(cards[0]["appearances"]),2)
+        self.assertIn("902 Slater Road",render.project_card(cards[0]))
+
+    def test_kenly_archive_exception_requires_minutes(self):
+        base="https://townofkenly.com"
+        broken=base+"/wp-content/uploads/2023/04/May-8-2023-Agenda-CONDENSED.pdf"
+        minutes=base+"/wp-content/uploads/2023/06/May-08-2023-minutes-1.pdf"
+        agendas=[dict(url=broken),dict(url=base+"/agenda.pdf")]
+        self.assertEqual(pdflist.kenly_index("",base,agendas,DAY),(agendas,[],[]))
+        active, archive, gaps=pdflist.kenly_index(f'<a href="{minutes}">Minutes</a>',base,agendas,DAY)
+        self.assertEqual(active,agendas[1:])
+        self.assertEqual(archive[0]["date"],"2023-05-08")
+        self.assertEqual(gaps[0]["original"],broken)

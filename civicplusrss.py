@@ -57,6 +57,6 @@ def listings(feed, base, keywords=None):
 
 
 def upcoming(items, today):
-    return sorted(({"date": a["meeting_date"], "time": None, "title": a["board"], "board": a["board"],
+    return sorted(({"date": a["meeting_date"], "time": a.get("time"), "title": a["board"], "board": a["board"],
                     "url": a["url"], "canceled": False} for a in items if a["meeting_date"] >= today.isoformat()),
                   key=lambda m: m["date"])

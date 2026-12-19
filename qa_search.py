@@ -72,6 +72,14 @@ with sync_playwright() as p:
   probe.locator("#map-count a[href='../linden/']").wait_for()
   probe.locator("#map-town").select_option(label="Hope Mills")
   probe.locator("#map-list button").first.wait_for()
+  probe.goto(base+"/durham/")
+  assert probe.locator("#agendas article:has-text('902 Slater Road')").count()==1
+  assert probe.locator("#agendas article:has-text('Alexan Farrington') a[href*='OnBaseAgendaOnline']").count()>=2
+  probe.locator("summary:text('Published agendas')").click()
+  assert probe.locator("details[open] a[href*='ViewMeeting']").count()>0
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator(".town-bottom a").first.click()
+  assert probe.url==base+"/"
   probe.goto(base+"/harnett-county/")
   probe.locator("#townships summary").click()
   assert probe.locator("#townships .local-links a").count()==13

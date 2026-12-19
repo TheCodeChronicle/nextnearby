@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-19T05:32:54.308637+00:00",
+  "generated": "2026-12-19T13:02:44.099661+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
@@ -7,8 +7,8 @@
       "manual_url": "https://www.commerce.nc.gov/news/press-releases"
     },
     "Fuquay-Varina Chamber": {
-      "status": "source_error",
-      "count": 0,
+      "status": "available",
+      "count": 2,
       "manual_url": "https://members.fuquay-varina.com/events"
     },
     "Triangle Food Blog": {
@@ -26,6 +26,22 @@
     }
   },
   "items": [
+    {
+      "source": "Fuquay-Varina Chamber",
+      "headline": "RIBBON CUTTING- Express Employment Professionals",
+      "url": "https://members.fuquay-varina.com/events/details/ribbon-cutting-express-employment-professionals-28163",
+      "published": "2026-12-19",
+      "event_date": "2027-01-08",
+      "status": "unreviewed"
+    },
+    {
+      "source": "Fuquay-Varina Chamber",
+      "headline": "RIBBON CUTTING- I PUT YOUR JUNK IN MY TRUNK",
+      "url": "https://members.fuquay-varina.com/events/details/ribbon-cutting-i-put-your-junk-in-my-trunk-28158",
+      "published": "2026-12-19",
+      "event_date": "2027-01-28",
+      "status": "unreviewed"
+    },
     {
       "source": "NC Commerce",
       "headline": "Governor Stein Announces Lotus Bakeries\u2019 $302 Million Expansion in Mebane Biscoff Manufacturing Facility",

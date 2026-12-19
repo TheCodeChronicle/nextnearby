@@ -1,7 +1,14 @@
 {
+  "agenda_archive_gaps": [
+    {
+      "date": "2023-05-08",
+      "minutes": "https://townofkenly.com/wp-content/uploads/2023/06/May-08-2023-minutes-1.pdf",
+      "original": "https://townofkenly.com/wp-content/uploads/2023/04/May-8-2023-Agenda-CONDENSED.pdf"
+    }
+  ],
   "agenda_checked": "2026-12-19",
-  "agenda_errors": 1,
-  "agenda_result_count": 39,
+  "agenda_errors": 0,
+  "agenda_result_count": 38,
   "agenda_success": "2026-12-19",
   "agendas": {
     "plapril102023agendacondensed1pdf": {
@@ -615,6 +622,185 @@
   },
   "baseline": false,
   "meetings": [],
+  "minutes": [
+    {
+      "date": "2025-11-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/November-10-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-10-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/October-13-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-08-11",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/August-11-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-07-14",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/July-14-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-06-09",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/June-09-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-05-12",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/May-12-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-04-14",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/April-14-2025-Minutes.pdf"
+    },
+    {
+      "date": "2025-03-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/March-10-2025-minutes.pdf"
+    },
+    {
+      "date": "2025-02-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/February-10-2025-minutes.pdf"
+    },
+    {
+      "date": "2025-01-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/January-13-2025-minutes.pdf"
+    },
+    {
+      "date": "2024-12-09",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2026/02/December-09-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-08-12",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/10/Aug-12-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-07-08",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/July-8-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-06-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/June-10-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-05-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/May-13-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-04-08",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/April-8-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-03-11",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/March-11-2024-minutes.pdf"
+    },
+    {
+      "date": "2024-02-12",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/February-12-2024-Minutes.pdf"
+    },
+    {
+      "date": "2024-01-08",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/January-8-2024-Minutes.pdf"
+    },
+    {
+      "date": "2023-12-11",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/08/December-11-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-11-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2024/01/November-13-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-09-11",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/11/September-11-2023-minutes-1.pdf"
+    },
+    {
+      "date": "2023-08-14",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/10/August-14-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-07-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/10/July-10-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-06-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/07/June-10-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-05-08",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/06/May-08-2023-minutes-1.pdf"
+    },
+    {
+      "date": "2023-04-10",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/05/April-10-2023-minutes.pdf"
+    },
+    {
+      "date": "2023-03-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/04/March-13-2023-Minutes.pdf"
+    },
+    {
+      "date": "2023-02-13",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/03/February-13-2023-minutes-1.pdf"
+    },
+    {
+      "date": "2023-01-09",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/03/January-9-2023-minutes-.pdf"
+    },
+    {
+      "date": "2022-12-12",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/03/December-12-2022-Regular-Session-Minutes.pdf"
+    },
+    {
+      "date": "2022-11-14",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2023/03/November-14-2022-Minutes-Regular-Session.pdf"
+    },
+    {
+      "date": "2022-09-12",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2022/11/September-12-2022-Minutes.pdf"
+    },
+    {
+      "date": "2022-08-30",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2022/10/August-30-2022-Special-Meeting-Minutes.pdf"
+    },
+    {
+      "date": "2022-08-08",
+      "label": "Council minutes",
+      "url": "https://townofkenly.com/wp-content/uploads/2022/10/August-8-2022-Minutes.pdf"
+    }
+  ],
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-19",
   "project_checked": "2026-12-19",
   "project_coverage": "not_connected",
   "review_conflicts": []

@@ -1,125 +1,879 @@
 {
   "agenda_checked": "2026-12-19",
-  "agenda_errors": 8,
-  "agenda_result_count": 8,
+  "agenda_errors": 0,
+  "agenda_index_failures": [],
+  "agenda_result_count": 26,
   "agenda_success": "2026-12-19",
   "agendas": {
+    "onbase762": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=762&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase762",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20519",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "MIS Durham Headquarters Two"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20520",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "3815 Wake Forest Highway"
+        }
+      ],
+      "meeting_date": "2026-09-24",
+      "ti": false,
+      "time": "13:00",
+      "title": "September 24, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=762",
+      "web_checked": true
+    },
+    "onbase763": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=763&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase763",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20612",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Courtyards at Leesville"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20613",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "508 Olive Branch"
+        }
+      ],
+      "meeting_date": "2026-10-08",
+      "ti": false,
+      "time": "13:00",
+      "title": "October 8, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=763",
+      "web_checked": true
+    },
+    "onbase765": {
+      "baseline": false,
+      "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=765&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase765",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20613",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "508 Olive Branch"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20612",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Courtyards at Leesville"
+        }
+      ],
+      "meeting_date": "2026-10-19",
+      "ti": false,
+      "time": "19:00",
+      "title": "October 19, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=765",
+      "web_checked": true
+    },
+    "onbase766": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=766&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase766",
+      "items": [],
+      "meeting_date": "2026-10-22",
+      "ti": false,
+      "time": "13:00",
+      "title": "October 22, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=766",
+      "web_checked": true
+    },
+    "onbase767": {
+      "baseline": false,
+      "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=767&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase767",
+      "items": [],
+      "meeting_date": "2026-11-02",
+      "ti": false,
+      "time": "19:00",
+      "title": "November 2, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=767",
+      "web_checked": true
+    },
+    "onbase768": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=768&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase768",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20844",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Reserve at Rocky Branch"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20845",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Alexan Farrington"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20846",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "4702 Farrington Road"
+        }
+      ],
+      "meeting_date": "2026-11-05",
+      "ti": false,
+      "time": "13:00",
+      "title": "November 5, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=768",
+      "web_checked": true
+    },
+    "onbase769": {
+      "baseline": false,
+      "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=769&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase769",
+      "items": [],
+      "meeting_date": "2026-11-16",
+      "ti": false,
+      "time": "17:00",
+      "title": "November 16, 2026 Special Meeting of Council",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=769",
+      "web_checked": true
+    },
+    "onbase770": {
+      "baseline": false,
+      "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=770&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase770",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20844",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Reserve at Rocky Branch"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20845",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Alexan Farrington"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20846",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "4702 Farrington Road"
+        }
+      ],
+      "meeting_date": "2026-11-16",
+      "ti": false,
+      "time": "19:00",
+      "title": "November 16, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=770",
+      "web_checked": true
+    },
+    "onbase771": {
+      "baseline": false,
+      "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=771&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase771",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20937",
+          "context": "Zoning Map Change",
+          "pins": [],
+          "title": "Mosby Bragtown"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20936",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Thompson Village"
+        }
+      ],
+      "meeting_date": "2026-11-19",
+      "ti": false,
+      "time": "13:00",
+      "title": "November 19, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=771",
+      "web_checked": true
+    },
+    "onbase772": {
+      "baseline": false,
+      "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=772&type=agenda&doctype=1",
+      "first_seen": "2026-12-19",
+      "format": "durham_council",
+      "id": "onbase772",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20937",
+          "context": "Zoning Map Change",
+          "pins": [],
+          "title": "Mosby Bragtown"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20936",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Thompson Village"
+        }
+      ],
+      "meeting_date": "2026-12-07",
+      "ti": false,
+      "time": "19:00",
+      "title": "December 7, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=772",
+      "web_checked": true
+    },
+    "rss3568": {
+      "baseline": false,
+      "board": "Board of Adjustment (BOA)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3568",
+      "items": [
+        {
+          "acres": null,
+          "address": "2801 Angier Avenue",
+          "case": "B2600008",
+          "context": "Board of Adjustment \u00b7 City",
+          "pins": [],
+          "title": "2801 Angier Avenue"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600010",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600011",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600012",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600013",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        }
+      ],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3568",
+      "meeting_date": "2026-09-22",
+      "ti": false,
+      "title": "Durham Board of Adjustment Meeting Agenda - September 22, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09222026-3568",
+      "web_checked": true
+    },
     "rss3582": {
       "baseline": true,
       "board": "Durham Planning Commission",
       "first_seen": "2026-12-17",
+      "format": "durham_board",
       "id": "rss3582",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TC2600003",
+          "context": "Text amendment",
+          "pins": [],
+          "title": "Omnibus 20"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500026",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Thompson Village"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500024",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Glenn School Road Mixed Use"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500047",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Mosby Bragtown"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600011",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Shannon at Old Chapel Hill Road Text Modification"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3582",
       "meeting_date": "2026-10-13",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": false,
       "title": "Durham Planning Commission 2026-10-13",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3582"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10132026-3582",
+      "web_checked": true
+    },
+    "rss3583": {
+      "baseline": false,
+      "board": "Joint City-County Planning Committee (JCCPC)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3583",
+      "items": [],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3583",
+      "meeting_date": "2026-10-07",
+      "ti": false,
+      "title": "Joint City-County Planning Committee Meeting Agenda - October 7, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10072026-3583",
+      "web_checked": true
     },
     "rss3585": {
       "baseline": true,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=764&type=agenda&doctype=1",
       "first_seen": "2026-12-17",
+      "format": "durham_council",
       "id": "rss3585",
-      "items": [],
-      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3585",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20519",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "MIS Durham Headquarters Two"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20520",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "3815 Wake Forest Highway"
+        }
+      ],
       "meeting_date": "2026-10-05",
-      "metadata_only": true,
-      "retry_document": true,
-      "title": "Durham City Council Meeting 2026-10-05",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3585"
+      "ti": false,
+      "time": "19:00",
+      "title": "October 5, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=764",
+      "web_checked": true
+    },
+    "rss3594": {
+      "baseline": false,
+      "board": "Board of Adjustment (BOA)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3594",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "B2600009",
+          "context": "Board of Adjustment \u00b7 City",
+          "pins": [],
+          "title": "City adjustment request"
+        }
+      ],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3594",
+      "meeting_date": "2026-10-27",
+      "ti": false,
+      "title": "Durham Board of Adjustment Meeting Agenda - October 27, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10272026-3594",
+      "web_checked": true
+    },
+    "rss3600": {
+      "baseline": false,
+      "board": "Historic Preservation Commission (HPC)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3600",
+      "items": [
+        {
+          "acres": null,
+          "address": "204 N. Buchanan Blvd",
+          "case": "COA2600035",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "204 N. Buchanan Blvd"
+        },
+        {
+          "acres": null,
+          "address": "1102 Arnette Avenue",
+          "case": "COA2600061",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "1102 Arnette Avenue"
+        },
+        {
+          "acres": null,
+          "address": "1102 Arnette Avenue",
+          "case": "COA2600067",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "1102 Arnette Avenue"
+        },
+        {
+          "acres": null,
+          "address": "1219 Broad Street",
+          "case": "COA2600063",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "1219 Broad Street"
+        }
+      ],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3600",
+      "meeting_date": "2026-11-03",
+      "ti": false,
+      "title": "Durham Historic Preservation Commission Meeting Agenda - November 3, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11032026-3600",
+      "web_checked": true
     },
     "rss3603": {
       "baseline": true,
       "board": "Durham Board of Adjustment",
       "first_seen": "2026-12-17",
+      "format": "durham_board",
       "id": "rss3603",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600010",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600011",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600012",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        },
+        {
+          "acres": null,
+          "address": "728 Scott King Road",
+          "case": "B2600013",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "728 Scott King Road"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3603",
       "meeting_date": "2026-11-10",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": false,
       "title": "Durham Board of Adjustment 2026-11-10",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3603"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11102026-3603",
+      "web_checked": true
+    },
+    "rss3604": {
+      "baseline": false,
+      "board": "Joint City-County Planning Committee (JCCPC)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3604",
+      "items": [],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3604",
+      "meeting_date": "2026-11-04",
+      "ti": false,
+      "title": "Joint City-County Planning Committee Meeting Agenda - November 4, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11042026-3604",
+      "web_checked": true
     },
     "rss3605": {
       "baseline": true,
       "board": "Durham Planning Commission",
       "first_seen": "2026-12-17",
+      "format": "durham_board",
       "id": "rss3605",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600010",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Bragtown Walk"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600034",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Morgan Farm II"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600012",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "4517 Grandale Drive"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500043",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "902 Slater Road"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3605",
       "meeting_date": "2026-11-10",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": false,
       "title": "Durham Planning Commission 2026-11-10",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3605"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11102026-3605",
+      "web_checked": true
     },
     "rss3632": {
       "baseline": true,
       "board": "Durham Historic Preservation Commission",
       "first_seen": "2026-12-17",
+      "format": "durham_board",
       "id": "rss3632",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": "204 N. Buchanan Blvd",
+          "case": "COA2600035",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "204 N. Buchanan Blvd"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3632",
       "meeting_date": "2026-12-01",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": false,
       "title": "Durham Historic Preservation Commission 2026-12-01",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3632"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12012026-3632",
+      "web_checked": true
+    },
+    "rss3637": {
+      "baseline": false,
+      "board": "Joint City-County Planning Committee (JCCPC)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3637",
+      "items": [],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3637",
+      "meeting_date": "2026-12-02",
+      "ti": false,
+      "title": "Joint City-County Planning Committee Meeting Agenda - December 2, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12022026-3637",
+      "web_checked": true
+    },
+    "rss3639": {
+      "baseline": false,
+      "board": "Planning Commission (PC)",
+      "first_seen": "2026-12-19",
+      "format": "durham_board",
+      "id": "rss3639",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500043",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "902 Slater Road"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600013",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "3209 E Geer"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500031",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "5368 N Roxboro"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600006",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Massey Chapel Road Assemblage"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2600008",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "Highlands"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "Z2500042A",
+          "context": "Zoning map change",
+          "pins": [],
+          "title": "4321 & 4403 Pope Road"
+        }
+      ],
+      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3639",
+      "meeting_date": "2026-12-08",
+      "ti": false,
+      "title": "Durham Planning Commission, Meeting Agenda - December 8, 2026",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12082026-3639",
+      "web_checked": true
     },
     "rss3642": {
       "baseline": true,
       "board": "Durham Board of Adjustment",
       "first_seen": "2026-12-17",
+      "format": "durham_board",
       "id": "rss3642",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": "2519 Hardwood Lane",
+          "case": "B2600014",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "2519 Hardwood Lane"
+        },
+        {
+          "acres": null,
+          "address": "9807 Straightway Lane",
+          "case": "B2600018",
+          "context": "Board of Adjustment \u00b7 County",
+          "pins": [],
+          "title": "9807 Straightway Lane"
+        },
+        {
+          "acres": null,
+          "address": "6 Geneva Court",
+          "case": "B2600015",
+          "context": "Board of Adjustment \u00b7 City",
+          "pins": [],
+          "title": "6 Geneva Court"
+        },
+        {
+          "acres": null,
+          "address": "3307 Rugby Road",
+          "case": "B2600016",
+          "context": "Board of Adjustment \u00b7 City",
+          "pins": [],
+          "title": "3307 Rugby Road"
+        },
+        {
+          "acres": null,
+          "address": "4113 Swarthmore Road",
+          "case": "B2600017",
+          "context": "Board of Adjustment \u00b7 City",
+          "pins": [],
+          "title": "4113 Swarthmore Road"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3642",
       "meeting_date": "2026-12-08",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": false,
       "title": "Durham Board of Adjustment 2026-12-08",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3642"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12082026-3642",
+      "web_checked": true
     },
     "rss3658": {
       "baseline": true,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=773&type=agenda&doctype=1",
       "first_seen": "2026-12-17",
+      "format": "durham_council",
       "id": "rss3658",
-      "items": [],
-      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3658",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20845",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Alexan Farrington"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 21018",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Glenn School Road Mixed Use"
+        }
+      ],
       "meeting_date": "2026-12-10",
-      "metadata_only": true,
-      "retry_document": true,
-      "title": "Durham City Council Work Session 2026-12-10",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3658"
+      "ti": false,
+      "time": "13:00",
+      "title": "December 10, 2026 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=773",
+      "web_checked": true
     },
     "rss3664": {
       "baseline": false,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=774&type=agenda&doctype=1",
       "first_seen": "2026-12-17",
+      "format": "durham_council",
       "id": "rss3664",
-      "items": [],
-      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3664",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20845",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Alexan Farrington"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 21018",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Glenn School Road Mixed Use"
+        }
+      ],
       "meeting_date": "2026-12-21",
-      "metadata_only": true,
-      "retry_document": true,
-      "title": "Durham City Council Meeting 2026-12-21",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3664"
+      "ti": false,
+      "time": "19:00",
+      "title": "December 21, 2026 City Council Meeting",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=774",
+      "web_checked": true
     },
     "rss3666": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=775&type=agenda&doctype=1",
       "first_seen": "2026-12-18",
+      "format": "durham_council",
       "id": "rss3666",
-      "items": [],
-      "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3666",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 21136",
+          "context": "Zoning Map Change",
+          "pins": [],
+          "title": "Shannon at Old Chapel Hill Text Modification"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 21151",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Thompson Village"
+        }
+      ],
       "meeting_date": "2027-01-04",
-      "metadata_only": true,
-      "retry_document": true,
-      "title": "Durham City Council Work Session 2027-01-04",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3666"
+      "ti": false,
+      "time": "10:00",
+      "title": "January 4, 2027 City Council Work Session",
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=775",
+      "web_checked": true
     }
   },
   "baseline": false,
@@ -128,17 +882,17 @@
       "board": "Durham City Council Meeting",
       "canceled": false,
       "date": "2026-12-21",
-      "time": null,
+      "time": "19:00",
       "title": "Durham City Council Meeting",
-      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12212026-3664"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=774"
     },
     {
       "board": "Durham City Council Work Session",
       "canceled": false,
       "date": "2027-01-04",
-      "time": null,
+      "time": "10:00",
       "title": "Durham City Council Work Session",
-      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_01042027-3666"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=775"
     }
   ],
   "project_checked": "2026-12-19",
