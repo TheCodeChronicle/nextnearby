@@ -1,6 +1,11 @@
 // NextNearby public page traffic. No cookies, user identifiers or query strings.
 (()=>{
-  if(window.nnTrafficActive||navigator.globalPrivacyControl||navigator.doNotTrack==='1')return;
+  if(window.nnTrafficActive)return;
+  const blocked=()=>navigator.globalPrivacyControl||navigator.doNotTrack==='1';
+  const choice='nn-analytics-v1',dayKey='nn-last-traffic-day';
+  function permitted(){
+    try{return !blocked()&&Number(localStorage.getItem(choice))>Date.now()}catch{return false}
+  }
   const base='https://thecodechronicle.github.io/wake-watch/';
   const allowed=new Set(["home","aberdeen","angier","apex","archer-lodge","benson","broadway","business-verification","cameron","candor","carrboro","carthage","cary","chapel-hill","clayton","coats","counties","counties/alamance","counties/alexander","counties/alleghany","counties/anson","counties/ashe","counties/avery","counties/beaufort","counties/bertie","counties/bladen","counties/brunswick","counties/buncombe","counties/burke","counties/cabarrus","counties/caldwell","counties/camden","counties/carteret","counties/caswell","counties/catawba","counties/chatham","counties/cherokee","counties/chowan","counties/clay","counties/cleveland","counties/columbus","counties/craven","counties/cumberland","counties/currituck","counties/dare","counties/davidson","counties/davie","counties/duplin","counties/durham","counties/edgecombe","counties/forsyth","counties/franklin","counties/gaston","counties/gates","counties/graham","counties/granville","counties/greene","counties/guilford","counties/halifax","counties/harnett","counties/haywood","counties/henderson","counties/hertford","counties/hoke","counties/hyde","counties/iredell","counties/jackson","counties/johnston","counties/jones","counties/lee","counties/lenoir","counties/lincoln","counties/macon","counties/madison","counties/martin","counties/mcdowell","counties/mecklenburg","counties/mitchell","counties/montgomery","counties/moore","counties/nash","counties/new-hanover","counties/northampton","counties/onslow","counties/orange","counties/pamlico","counties/pasquotank","counties/pender","counties/perquimans","counties/person","counties/pitt","counties/polk","counties/randolph","counties/richmond","counties/robeson","counties/rockingham","counties/rowan","counties/rutherford","counties/sampson","counties/scotland","counties/stanly","counties/stokes","counties/surry","counties/swain","counties/transylvania","counties/tyrrell","counties/union","counties/vance","counties/wake","counties/warren","counties/washington","counties/watauga","counties/wayne","counties/wilkes","counties/wilson","counties/yadkin","counties/yancey","dunn","durham","durham-county","eastover","erwin","falcon","fayetteville","four-oaks","foxfire","fuquay-varina","garner","godwin","goldston","harnett-county","hillsborough","holly-springs","hope-mills","kenly","knightdale","lee-county","lillington","linden","map","mebane","micro","morrisville","pine-level","pinebluff","pinehurst","pittsboro","princeton","raeford","raleigh","red-springs","regions","regions/nc-fayetteville","regions/nc-triangle","robbins","rolesville","sanford","search","selma","siler-city","smithfield","southern-pines","spring-lake","stedman","taylortown","updates","vass","wade","wake-forest","wendell","whispering-pines","wilsons-mills","zebulon"]);
   function route(url){
@@ -11,12 +16,38 @@
   const page=route(new URL(location.href));
   if(!page)return;
   window.nnTrafficActive=true;
+  if(document.createElement){
+    const panel=document.createElement('details');
+    panel.style.cssText='position:relative;margin:24px auto calc(110px + env(safe-area-inset-bottom));max-width:640px;background:#f1f6fa;color:#153449;border-radius:12px;padding:14px;font:15px/1.5 system-ui';
+    panel.innerHTML='<summary style="cursor:pointer;font-weight:650">Privacy &amp; analytics</summary><p>Optional analytics help us understand popular pages and links. We count visits, approximate screen width, referral and destination domains, town selections, business link clicks, time ranges and country when available. Your last visit date stays in this browser to estimate return visits. No advertising or visitor ID. Allow for 90 days or decline. Change your mind here anytime.</p><a style="color:#005d56;text-decoration:underline">Read the privacy notice</a><p role="status"></p>';
+    panel.querySelector('a').href=base+'privacy/';
+    const note=panel.querySelector('p[role]');
+    function update(){note.textContent=blocked()?'Off. Your browser privacy signal takes priority.':permitted()?'Optional analytics are on.':'Optional analytics are off.'}
+    for(const yes of [true,false]){
+      const button=document.createElement('button');button.type='button';
+      button.style.cssText='margin:4px;padding:12px;background:#075f5b;color:white;border:none;border-radius:8px;font:inherit';
+      button.textContent=yes?'Allow analytics':'Decline or turn off';
+      button.disabled=yes&&!!blocked();
+      button.onclick=()=>{
+        try{
+          if(yes&&!blocked())localStorage.setItem(choice,String(Date.now()+90*86400000));
+          else{localStorage.removeItem(choice);localStorage.removeItem(dayKey);active=false}
+          update();if(permitted())start(false);
+        }catch{note.textContent='Browser storage unavailable. Analytics are off.'}
+      };
+      panel.append(button);
+    }
+    document.body.append(panel);update();
+    window.addEventListener('storage',()=>{update();if(!permitted())active=false});
+    if(!permitted())try{localStorage.removeItem(dayKey)}catch{}
+  }
   const width=window.innerWidth;
   const screen=!width?'unknown':width<768?'small':width<1024?'medium':'large';
   function send(event,via,item=''){
+    if(!permitted())return;
     try{
       fetch('https://nextnearby-traffic.onrender.com/event',{
-        method:'POST',body:JSON.stringify({event,page,via,screen,item}),keepalive:true,
+        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
     }catch{}
@@ -28,7 +59,7 @@
     since=document.visibilityState==='visible'?performance.now():null;
   }
   function start(restored){
-    if(active||document.prerendering)return;
+    if(!permitted()||active||document.prerendering)return;
     active=true;visible=0;since=null;visibility();
     let ref;
     try{ref=new URL(document.referrer)}catch{}
@@ -36,6 +67,17 @@
     const via=restored||type==='back_forward'?'restored':type==='reload'?'reload':
       ref?.href.startsWith(base)?'internal':'entry';
     send('view',via);
+    // Only the date stays in the browser. No token links today's counts to yesterday's.
+    try{
+      const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+      const key=dayKey;
+      if(!permitted())return;
+      const previous=localStorage.getItem(key);
+      if(previous!==today){
+        localStorage.setItem(key,today);
+        send('browser',previous?'returning':'first');
+      }
+    }catch{ /* Storage disabled: omit this estimate. */ }
     if(via==='entry')send('entry',ref?.hostname||'direct');
   }
   function click(e){

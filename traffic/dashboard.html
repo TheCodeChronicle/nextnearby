@@ -13,8 +13,8 @@
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
 <button id="reset">Clear filters</button></div><p id="period"></p>
 <div id="cards"></div><div id="charts"></div>
-<details><summary>Import a report or Render logs</summary><p>Paste exported JSON here or filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
-<p>Live counts reset when the server restarts. Dates and hours use Eastern time. Older daily exports retain their UTC date. Counts are events, not unique people. Town selections count dropdown changes. Listing clicks count external links on business cards. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
+<details><summary>Import a report or Render logs</summary><p>Paste exported JSON here or filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><label>Load one or more daily JSON backups<input type="file" accept=".json" multiple id="archives"></label><p id="importNote" role="status">Choose non-overlapping days. Use full daily backups in place of partial snapshots.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
+<p>Daily browser estimates count the first observed page per browser each Eastern day. Only the last date is stored locally. Clearing storage can inflate first-time counts. Filtering by page shows the first page of that day. Country codes come from the hosting network when available and may be inaccurate. Weekly groups begin Monday. Days without data are omitted. Live counts reset when the server restarts. Dates and hours use Eastern time. Older daily exports retain their UTC date. Counts are events, not unique people. Town selections count dropdown changes. Listing clicks count external links on business cards. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
 <script>
 const el=id=>document.getElementById(id);
 let report,token='';
@@ -36,6 +36,9 @@ function show(data,label,labels={}){
  for(const page of [...new Set(data.map(r=>r[2]))].sort())scope.add(new Option(page,page));
  scope.value=old;draw()
 }
+function week(day){
+ const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)
+}
 function draw(){
  const from=el('from').value,to=el('to').value,page=el('scope').value,size=el('size').value;
  const data=report=all.filter(r=>{
@@ -48,6 +51,11 @@ function draw(){
  for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',town:'Town selections',leave:'Departures'})){
  const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0).toLocaleString(),box)}
  for(const [name,event,field,chrono] of [
+ ['Daily browser estimates','browser',r=>local(r[0]).slice(0,10),true],
+ ['First seen vs returning · browser-days','browser',r=>r[3]],
+ ['Views by country code','view',r=>r[7]||'unknown'],
+ ['Weekly views · week starting','view',r=>week(local(r[0]).slice(0,10)),true],
+ ['Monthly views','view',r=>local(r[0]).slice(0,7),true],
  ['Views by date','view',r=>local(r[0]).slice(0,10),true],
  ['Views by hour · ET','view',r=>r[0].length>10?local(r[0]).slice(-2)+':00':null,true],
  ['Entry channels','entry',r=>channel(r[3])],['Screen widths','view',r=>screens[r[5]]||'Unknown'],
@@ -74,12 +82,33 @@ el('reset').onclick=()=>{for(const k of ['from','to','scope','size'])el(k).value
 async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load. Check your report key.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings)}catch(e){el('notice').textContent=e.message}}
 el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
 el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
-el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing','country'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('archives').onchange=async e=>{
+ const files=[...e.target.files],seen=new Set(),rows=[],labels={...names};
+ try{
+ for(const file of files){
+ const data=JSON.parse(await file.text()),days=new Set();
+ if(!Array.isArray(data.rows))throw Error('Choose NextNearby JSON reports.');
+ for(const r of data.rows){
+ if(!Array.isArray(r)||r.length<5||!r.slice(0,4).every(x=>typeof x==='string')||!Number.isSafeInteger(r[4])||r[4]<1||!/^\d{4}-\d\d-\d\d(T\d\d)?$/.test(r[0]))throw Error('Invalid report row.');
+ const day=local(r[0]).slice(0,10);
+ if(seen.has(day))throw Error('Overlapping reports on '+day+'. Choose one backup per day.');
+ days.add(day);rows.push(r)
+ }
+ for(const day of days)seen.add(day);
+ Object.assign(labels,data.listings||{});
+ }
+ if(!files.length)return;
+ el('reset').click();show(rows,'Archive · '+files.length+' files · '+seen.size+' days with activity',labels);
+ el('importNote').textContent='Reports loaded. Use Refresh to return to live data after signing in.';
+ }catch(err){el('importNote').textContent=err.message}
+ e.target.value='';
+};
 el('read').onclick=()=>{
  const raw=el('logs').value;let rows=[],labels={};
  try{const obj=JSON.parse(raw);if(Array.isArray(obj.rows)){rows=obj.rows;labels=obj.listings||{}}}catch{}
  if(!rows.length)for(const line of raw.split('\n')){
- const m=line.match(/NN_TRAFFIC (\{[^{}]+\})/);if(m)try{const r=JSON.parse(m[1]);rows.push([r.at.slice(0,13),r.event,r.page,r.via,1,r.screen||'unknown',r.listing||''])}catch{}}
+ const m=line.match(/NN_TRAFFIC (\{[^{}]+\})/);if(m)try{const r=JSON.parse(m[1]);rows.push([r.at.slice(0,13),r.event,r.page,r.via,1,r.screen||'unknown',r.listing||'',r.country||'unknown'])}catch{}}
  rows=rows.filter(r=>Array.isArray(r)&&r.slice(0,4).every(x=>typeof x==='string')&&/^\d{4}-\d\d-\d\d(T\d\d)?$/.test(r[0])&&Number.isFinite(Date.parse(r[0].length===10?r[0]:r[0]+':00:00Z'))&&Number.isSafeInteger(r[4])&&r[4]>0&&(!r[6]||typeof r[6]==='string'));
  if(rows.length){el('logs').value='';show(rows,'Imported report · separate from live totals',{...names,...labels})}else el('notice').textContent='No matching report rows or log lines found.';
 };
