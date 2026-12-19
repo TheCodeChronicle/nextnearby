@@ -1337,12 +1337,12 @@
     {
       "area": "Wendell",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../wendell/#agendas",
       "checked": "2026-12-19",
       "last_success": "2026-12-19",
-      "count": 17,
-      "failures": 0,
+      "count": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": []
     },
