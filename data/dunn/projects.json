@@ -21,6 +21,7 @@
     "verified_on": "2026-12-17"
   },
   "east end at harnett crossing": {
+    "additional_source": "https://www.commercialsearch.com/commercial-property/us/nc/dunn/east-end-at-harnett-crossing/",
     "baseline": true,
     "dates": {
       "approved": null,
@@ -34,11 +35,10 @@
     "kind": "Commercial development",
     "link": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
     "link_label": "Research source",
+    "manual_review": true,
     "name": "East End at Harnett Crossing",
     "status": "Proposed",
     "type": "Non-Residential",
-    "additional_source": "https://www.commercialsearch.com/commercial-property/us/nc/dunn/east-end-at-harnett-crossing/",
-    "manual_review": true,
     "verified_on": "2026-12-19"
   },
   "east side pump station": {
@@ -61,7 +61,7 @@
     "type": "Other",
     "verified_on": "2026-12-17"
   },
-  "harnett 95 industrial center – building 1": {
+  "harnett 95 industrial center \u2013 building 1": {
     "baseline": false,
     "dates": {
       "approved": null,
@@ -76,7 +76,7 @@
     "link": "https://harnettedc.org/featured-properties.asp?bid=1976",
     "link_label": "Source checked Dec 16, 2026",
     "manual_review": true,
-    "name": "Harnett 95 Industrial Center – Building 1",
+    "name": "Harnett 95 Industrial Center \u2013 Building 1",
     "status": "Under construction",
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
@@ -90,7 +90,7 @@
       "construction_start": null,
       "proposed": "2026-06-24"
     },
-    "description": "Averasboro Township · Municipal residential application · MUDEV2606-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Averasboro Township \u00b7 Municipal residential application \u00b7 MUDEV2606-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2606-0002",
@@ -119,7 +119,7 @@
       "construction_start": null,
       "proposed": "2026-12-14"
     },
-    "description": "Averasboro Township · Municipal residential application · MUDEV2612-0002. County application status only. The marker represents the project area.",
+    "description": "Averasboro Township \u00b7 Municipal residential application \u00b7 MUDEV2612-0002. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2612-0002",
@@ -210,7 +210,7 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Averasboro Township · The downtown shop opened February 28, 2026 at 217 East Broad Street.",
+    "description": "Averasboro Township \u00b7 The downtown shop opened February 28, 2026 at 217 East Broad Street.",
     "first_seen": "2026-12-17",
     "group": "business",
     "kind": "Ice cream shop",
@@ -267,6 +267,26 @@
     "type": "Non-Residential",
     "verified_on": "2026-12-17"
   },
+  "stout landing / stout cottages": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Final plats show 26 single-family homes on nine acres along Erwin Road. The council accepted an offer of dedication in November 2026. Construction timing is unconfirmed.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Residential subdivision",
+    "link": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Stout Landing / Stout Cottages",
+    "status": "Dedication accepted",
+    "type": "Residential subdivision",
+    "verified_on": "2026-12-19"
+  },
   "us 301 south elevated water tank": {
     "baseline": false,
     "dates": {
@@ -286,25 +306,5 @@
     "status": "Capital plan",
     "type": "Other",
     "verified_on": "2026-12-17"
-  },
-  "stout landing / stout cottages": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Final plats show 26 single-family homes on nine acres along Erwin Road. The council accepted an offer of dedication in November 2026. Construction timing is unconfirmed.",
-    "first_seen": "2026-12-19",
-    "group": "homes",
-    "kind": "Residential subdivision",
-    "type": "Residential subdivision",
-    "link": "https://jocoreport.com/new-shopping-center-homes-planned-for-dunn/",
-    "link_label": "Source checked Dec 19, 2026",
-    "manual_review": true,
-    "verified_on": "2026-12-19",
-    "name": "Stout Landing / Stout Cottages",
-    "status": "Dedication accepted"
   }
 }
