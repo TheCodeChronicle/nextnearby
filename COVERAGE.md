@@ -2,9 +2,9 @@
 
 Direct project caches only. County leads and unassigned candidates excluded. Shared locations count once. A dash means unknown. Success means a nonempty extraction. Critical means fewer than five projects or a source error. Counts do not prove completeness.
 
-Research queue — Check primary source (203) · Compare existing project (93) · Compare registry location (40) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
+Research queue — Check primary source (198) · Compare existing project (91) · Compare registry location (47) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
 
-Business directory by town — Aberdeen (2), Angier (1), Apex (2), Cameron (1), Cary (6), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (23), Garner (4), Harnett County (4), Holly Springs (11), Hope Mills (3), Knightdale (4), Lillington (2), Morrisville (1), Pittsboro (4), Raeford (2), Raleigh (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wake Forest (2), Wendell (31), Zebulon (1). Names are screening matches only.
+Business directory by town — Aberdeen (2), Angier (1), Apex (2), Cameron (1), Cary (6), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (39), Garner (4), Harnett County (4), Holly Springs (29), Hope Mills (3), Knightdale (4), Lillington (2), Morrisville (1), Pittsboro (4), Raeford (2), Raleigh (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wake Forest (3), Wendell (31), Zebulon (1). Names are screening matches only.
 
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Mapped | Unmapped | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
