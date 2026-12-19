@@ -48,3 +48,19 @@ class TenantTests(unittest.TestCase):
     def test_garner_phase_two_not_open(self):
         rows=tenants("Garner",{"number":"SP-26-007"},date(2026,12,16))
         self.assertEqual(rows[0]["status"],"coming_soon")
+    def test_rolesville_mixed_use(self):
+        import rolesvillemap
+        def project(status):
+            return rolesvillemap.fetch_projects(lambda url: {"features": [{"attributes": {
+                "OBJECTID": 50, "DevName": "Wallbrook", "Status": status,
+                "Case_": "SUP20-02; SP21-02", "dev_lots": 140}}]})[0]
+        record = project("In Review")
+        self.assertEqual((record["group"], record["status"], record["lots"]),
+                         ("business", "Under Construction", 140))
+        self.assertEqual(project("Complete")["status"], "Completed")
+        rows = tenants("Rolesville", record, date(2026,12,19))
+        states = {row["name"]:row["status"] for row in rows}
+        self.assertEqual(states["Chipotle"], "open")
+        self.assertEqual(states["Pineapple Sol"], "coming_soon")
+        self.assertEqual(states["PNC Bank"], "announced")
+        self.assertNotIn("Trattoria Franko", states)

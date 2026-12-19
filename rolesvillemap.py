@@ -51,4 +51,14 @@ def fetch_projects(fetch_fn=devmap.fetch_json):
                     "lat": lat, "lon": lon, "master_plan": None,
                     "dates": {"proposed": None, "approved": None, "construction_start": None, "completed": None},
                     "hearing_date": None})
+        # Match both case and name so new GIS features cannot inherit this review.
+        row = out[-1]
+        if (name, row["number"]) == ("Wallbrook", "SUP20-02"):
+            row.update(group="business", kind="Mixed use", type="Mixed use",
+                       link="https://www.rolesvillenc.gov/project/wallbrook-0", lots=n_lots)
+            if status == "Proposed":
+                row.update(status="Under Construction", description="The town reports 140 completed townhomes and finished retail buildings. More shops on Lot 5C received site plan approval in November 2026. Individual tenant openings are tracked separately.")
+        elif (name, row["number"]) == ("Cobblestone", "SP21-01"):
+            row.update(group="business", kind="Mixed use", type="Mixed use",
+                       link="https://www.rolesvillenc.gov/project/cobblestone")
     return out

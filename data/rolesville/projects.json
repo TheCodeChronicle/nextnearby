@@ -1357,15 +1357,15 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Zoning: CO SUD (UDO). 58 acres. Cases: SUP20-02; SP21-02; PR21-04; MA21-09.",
+    "description": "The town reports 140 completed townhomes and finished retail buildings. More shops on Lot 5C received site plan approval in November 2026. Individual tenant openings are tracked separately.",
     "first_seen": "2026-12-04",
-    "group": "homes",
+    "group": "business",
     "hearing_date": null,
     "id": 50,
     "key": "oid:50",
-    "kind": "Homes",
+    "kind": "Mixed use",
     "lat": 35.911584,
-    "link": "https://www.rolesvillenc.gov/projects/wallbrook",
+    "link": "https://www.rolesvillenc.gov/project/wallbrook-0",
     "link_label": "Town project page",
     "lon": -78.474565,
     "lots": 140,
@@ -1375,9 +1375,9 @@
     "non_res_sq_ft": null,
     "number": "SUP20-02",
     "previous_status": null,
-    "status": "Proposed",
+    "status": "Under Construction",
     "status_changed": null,
-    "type": "Homes"
+    "type": "Mixed use"
   },
   "oid:51": {
     "baseline": true,
@@ -1389,13 +1389,13 @@
     },
     "description": "Zoning: TC (LDO). 11 acres. Cases: SP21-01.",
     "first_seen": "2026-12-04",
-    "group": "other",
+    "group": "business",
     "hearing_date": null,
     "id": 51,
     "key": "oid:51",
-    "kind": "Other development",
+    "kind": "Mixed use",
     "lat": 35.923307,
-    "link": "https://www.rolesvillenc.gov/projects/cobblestone",
+    "link": "https://www.rolesvillenc.gov/project/cobblestone",
     "link_label": "Town project page",
     "lon": -78.459349,
     "lots": null,
@@ -1407,7 +1407,7 @@
     "previous_status": null,
     "status": "Under Construction",
     "status_changed": null,
-    "type": "Other development"
+    "type": "Mixed use"
   },
   "oid:52": {
     "baseline": true,
