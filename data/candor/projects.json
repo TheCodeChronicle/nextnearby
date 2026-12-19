@@ -1,4 +1,24 @@
 {
+  "downtown-streetscape": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "In December 2025 Candor reported a $300,000 award and three designs for the west side of the downtown traffic light. Options included water lines, parking, curbs and paving. Construction timing remains unconfirmed.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Streetscape",
+    "link": "https://www.townofcandornc.com/_files/ugd/60b23b_cccc3cf1cd96454eafaa4f3f7375f640.pdf#page=1",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Downtown intersection improvements",
+    "status": "Funding awarded",
+    "type": "Streetscape",
+    "verified_on": "2026-12-19"
+  },
   "fitzgerald-park-phase-1": {
     "baseline": false,
     "dates": {
@@ -20,6 +40,7 @@
     "verified_on": "2026-12-18"
   },
   "peachtree-works": {
+    "additional_source": "https://www.townofcandornc.com/_files/ugd/60b23b_cccc3cf1cd96454eafaa4f3f7375f640.pdf#page=1",
     "baseline": false,
     "dates": {
       "approved": null,
@@ -37,27 +58,6 @@
     "name": "Peachtree Works at the former Klaussner plant",
     "status": "Operations began in 2025",
     "type": "Furniture manufacturing",
-    "verified_on": "2026-12-19",
-    "additional_source": "https://www.townofcandornc.com/_files/ugd/60b23b_cccc3cf1cd96454eafaa4f3f7375f640.pdf#page=1"
-  },
-  "downtown-streetscape": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "In December 2025 Candor reported a $300,000 award and three designs for the west side of the downtown traffic light. Options included water lines, parking, curbs and paving. Construction timing remains unconfirmed.",
-    "first_seen": "2026-12-19",
-    "group": "other",
-    "kind": "Streetscape",
-    "link": "https://www.townofcandornc.com/_files/ugd/60b23b_cccc3cf1cd96454eafaa4f3f7375f640.pdf#page=1",
-    "link_label": "Source checked Dec 19, 2026",
-    "manual_review": true,
-    "name": "Downtown intersection improvements",
-    "status": "Funding awarded",
-    "type": "Streetscape",
     "verified_on": "2026-12-19"
   }
 }

@@ -8,7 +8,7 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "The market and coffee shop opened in the former Sullivan’s Antiques building on Carthage Street.",
+    "description": "The market and coffee shop opened in the former Sullivan\u2019s Antiques building on Carthage Street.",
     "first_seen": "2026-12-18",
     "group": "business",
     "kind": "Vendor market and coffee shop",
@@ -20,6 +20,26 @@
     "status": "Open",
     "type": "Vendor market and coffee shop",
     "verified_on": "2026-12-18"
+  },
+  "pond-dam": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "According to Civic IQ\u2019s summary of the July 28, 2026 minutes, the town sought estimates after a maintenance contractor identified erosion beneath the dam. No repair award has been verified.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Dam maintenance",
+    "link": "https://civiciq.com/public-contract/town-of-cameron-nc-pond-services-maintenance-2026-07-28",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Town pond dam erosion repairs",
+    "status": "Estimates sought",
+    "type": "Dam maintenance",
+    "verified_on": "2026-12-19"
   },
   "well-study": {
     "baseline": false,
@@ -39,26 +59,6 @@
     "name": "Town well site study",
     "status": "Study discussed",
     "type": "Water supply",
-    "verified_on": "2026-12-19"
-  },
-  "pond-dam": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "According to Civic IQ’s summary of the July 28, 2026 minutes, the town sought estimates after a maintenance contractor identified erosion beneath the dam. No repair award has been verified.",
-    "first_seen": "2026-12-19",
-    "group": "other",
-    "kind": "Dam maintenance",
-    "link": "https://civiciq.com/public-contract/town-of-cameron-nc-pond-services-maintenance-2026-07-28",
-    "link_label": "Source checked Dec 19, 2026",
-    "manual_review": true,
-    "name": "Town pond dam erosion repairs",
-    "status": "Estimates sought",
-    "type": "Dam maintenance",
     "verified_on": "2026-12-19"
   }
 }

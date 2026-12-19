@@ -1,11 +1,11 @@
 {
-  "name": "Raeford",
   "slug": "raeford",
+  "name": "Raeford",
   "business": 3,
   "building": 1,
   "meetings": 0,
   "agenda_items": 0,
-  "project_total": 3,
   "commercial_leads": 0,
-  "project_coverage": "not_connected"
+  "project_coverage": "not_connected",
+  "project_total": 3
 }
