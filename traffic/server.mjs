@@ -2,7 +2,7 @@ import http from 'node:http';
 import {timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
-const origin='https://thecodechronicle.github.io';
+const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=readFileSync(new URL('./dashboard.html',import.meta.url));
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
@@ -46,8 +46,8 @@ function handle(req,res){
     return end(200,JSON.stringify({started,rows:Array.from(rows,([s,n])=>[...JSON.parse(s),n])}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
-  if(req.headers.origin!==origin||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
-  res.setHeader('Access-Control-Allow-Origin',origin);
+  if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
+  res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
   if(req.url==='/check')return end(204);
   const now=Math.floor(Date.now()/60000);
   if(now!==minute){minute=now;used=0}

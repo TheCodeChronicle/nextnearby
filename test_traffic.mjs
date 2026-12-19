@@ -23,6 +23,8 @@ try{
  for(const body of ['bad','{"event":"view","page":"admin","via":"entry"}','{"event":"outbound","page":"home","via":"a.org/private"}'])assert.equal((await fetch(base+'/event',{method:'POST',headers:{origin},body})).status,400);
  assert.equal((await fetch(base+'/event',{method:'POST',body:events[0]})).status,403);
  assert.equal((await fetch(base+'/report',{method:'POST'})).status,401);
+ assert.equal((await fetch(base+'/check',{method:'POST',headers:{origin:'https://nextnearby.onrender.com'},body:'check'})).status,204);
+ assert.equal((await fetch(base+'/check',{method:'POST',headers:{origin:'https://elsewhere.onrender.com'},body:'check'})).status,403);
  const data=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(data.rows.length,6);
  for(const ctx of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
