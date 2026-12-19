@@ -1,0 +1,43 @@
+{
+  "chinquapin-magnolia": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The village confirmed completion of the four-way stop, pedestrian improvements and stormwater work downtown.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Intersection improvements",
+    "link": "https://www.vopnc.org/our-government/departments/administration/hot-topics/chinquapin-and-magnolia-intersection-improvements",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Chinquapin Road and Magnolia Road improvements",
+    "status": "Completed",
+    "type": "Intersection improvements",
+    "verified_on": "2026-12-18"
+  },
+  "given-memorial-library": {
+    "additional_source": "https://www.vopnc.org/our-government/mayor-and-village-council/council-and-board-meetings-agenda-minutes-site/village-council-meeting-highlights",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The village broke ground at the Magnolia Road site in January 2026 and later reported completion of the slab and underground utilities.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Public library",
+    "link": "https://www.vopnc.org/our-government/departments/administration/hot-topics/given-memorial-library-construction-updates",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Given Memorial Library",
+    "status": "Under construction",
+    "type": "Public library",
+    "verified_on": "2026-12-18"
+  }
+}

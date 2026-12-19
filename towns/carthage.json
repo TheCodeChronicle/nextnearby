@@ -1,0 +1,72 @@
+{
+  "slug": "carthage",
+  "name": "Carthage",
+  "county": "Moore",
+  "base": "https://www.townofcarthage.org",
+  "agendas": {
+    "type": "pdflist",
+    "page": "https://www.townofcarthage.org/Government/Meeting-Agendas",
+    "format": "carthage_packets",
+    "board": "Commissioners and Planning Board"
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.townofcarthage.org/Government/Meeting-Agendas",
+    "map_page": "https://www.townofcarthage.org/Government/Town-Departments/Planning-Zoning-Permitting",
+    "map_label": "Local planning and project information",
+    "contact": "the Carthage municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Local planning and project information",
+        "https://www.townofcarthage.org/Government/Town-Departments/Planning-Zoning-Permitting"
+      ],
+      [
+        "Meetings and agendas",
+        "https://www.townofcarthage.org/Government/Meeting-Agendas"
+      ]
+    ],
+    "meeting_label": "Meetings and agendas",
+    "moore": true,
+    "agenda_links_only": true
+  }
+}

@@ -467,6 +467,8 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         recheck = bool(old and not old.get("items") and ((a.get("alt_url") and not old.get("web_checked")) or (TITLE_ITEMS and not old.get("ti"))))
         if old and old.get("retry_document"):
             recheck = True
+        if old and a.get("metadata_only") and old.get("metadata_only") and old.get("url") != a["url"]:
+            old.update(url=a["url"], previous_urls=list(dict.fromkeys(old.get("previous_urls", []) + [old["url"]])))
         if old and not recheck:
             continue
         if len(new) >= MAX_PDFS_PER_RUN:
@@ -572,6 +574,9 @@ def run_town(slug, today):
             from collections import Counter
             print(f"civicclerk: {len(events)} events; categories: {dict(Counter(civicclerk.category(e) for e in events))}")
             listings = civicclerk.listings(events, ag["tenant"], ag["categories"])
+            if ag.get("metadata_only"):
+                for entry in listings:
+                    entry["metadata_only"] = True
             print(f"  {len(listings)} posted agendas")
         except Exception as e:
             state["agenda_errors"] += 1
@@ -660,7 +665,9 @@ def run_town(slug, today):
                     if source.get("format") == "erwin_archive":
                         url = url.replace("-2026/",f"-{today.year}/")
                     page = fetch(url).decode("utf-8", "replace")
-                    if source.get("format") == "harnett_planning":
+                    if source.get("format") == "carthage_packets":
+                        found = pdflist.carthage_packets(page, town["base"])
+                    elif source.get("format") == "harnett_planning":
                         found = pdflist.harnett_planning(page,town["base"])
                     else:
                         found = pdflist.listings(page, town["base"], source.get("board", "Board"))

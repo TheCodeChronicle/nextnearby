@@ -1,0 +1,128 @@
+{
+  "ar-08-26": {
+    "additional_source": "https://mytownview.com/north-carolina/moore/southern-pines/meetings/16238-town-council-2026-08-11",
+    "baseline": false,
+    "dates": {
+      "approved": "2026-08-11",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "AR-08-26 covers architectural approval for a 27,678-square-foot office at Air Tool Drive and Tyler Industrial Court. Construction timing remains unverified.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Architectural permit",
+    "link": "https://northcarolinarecord.org/southernpines/development/veterans-guardian-headquarters",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Veterans Guardian headquarters",
+    "status": "Approved",
+    "type": "Architectural permit",
+    "verified_on": "2026-12-18"
+  },
+  "ar-10-26": {
+    "additional_source": "https://mytownview.com/north-carolina/moore/southern-pines/meetings/16238-town-council-2026-08-11",
+    "baseline": false,
+    "dates": {
+      "approved": "2026-08-11",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "AR-10-26 covers changes to the apartment design on US 1 opposite Air Tool Drive. Council approved revised roof and fa\u00e7ade plans, not an occupancy date.",
+    "first_seen": "2026-12-18",
+    "group": "homes",
+    "kind": "Architectural amendment",
+    "link": "https://northcarolinarecord.org/southernpines/development/hawthorne-at-southern-pines-apartments",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Hawthorne at Southern Pines apartments",
+    "status": "Approved",
+    "type": "Architectural amendment",
+    "verified_on": "2026-12-18"
+  },
+  "pd-04-26": {
+    "additional_source": "https://www.southernpines.net/DocumentCenter/View/12557/PD-04-26-Proposed-Preliminary-Development-Plan-for-Phase-3B-of-Ace-Hardware-Planned-Development#page=4",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Council supported the final restaurant parcel off Airport Road. PD-04-26 describes a building of about 2,500 square feet. No tenant or opening date is confirmed here.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Restaurant site plan",
+    "link": "https://www.thepilot.com/news/drive-through-restaurant-to-wrap-up-ace-anchored-complex/article_f9901454-c50b-44d6-a9da-27efd307adea.html",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Provision Ace Hardware Phase 3B drive-through restaurant",
+    "status": "Approved",
+    "type": "Restaurant site plan",
+    "verified_on": "2026-12-18"
+  },
+  "starbucks-morganton-park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The caf\u00e9 at 215 Southern Road opened January 2, 2026 in front of BJ\u2019s Wholesale Club.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Coffee shop",
+    "link": "https://sandhillssentinel.com/new-starbucks-perks-up-southern-pines-with-opening-at-morganton-park-south/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Starbucks at Morganton Park South",
+    "site_address": "215 Southern Road",
+    "status": "Open",
+    "type": "Coffee shop",
+    "verified_on": "2026-12-18"
+  },
+  "whataburger-southern-pines": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The restaurant at 200 Southern Road celebrated its grand opening on June 18, 2026 in Morganton Park South.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Restaurant",
+    "link": "https://sandhills.news/2026/06/19/old-glory-honors-whatburger-southern-pines-grand-opening/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Whataburger",
+    "site_address": "200 Southern Road",
+    "status": "Open",
+    "type": "Restaurant",
+    "verified_on": "2026-12-18"
+  },
+  "z-03-26": {
+    "additional_source": "https://mytownview.com/north-carolina/moore/southern-pines/meetings/16238-town-council-2026-08-11",
+    "baseline": false,
+    "dates": {
+      "approved": "2026-08-11",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The council approved Z-03-26 with a sidewalk condition. The vote concerns land use and does not establish a construction start.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Rezoning",
+    "link": "https://northcarolinarecord.org/southernpines/meetings/2026-08-11-town-council-aug-11-2026-40557ab6-c9e4-4b76-b119-7e87e4d5f2f2",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "1039 Old US Highway 1 mixed-use rezoning",
+    "status": "Approved",
+    "type": "Rezoning",
+    "verified_on": "2026-12-18"
+  }
+}

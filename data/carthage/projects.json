@@ -1,0 +1,44 @@
+{
+  "downtown-revitalization": {
+    "additional_source": "https://www.townofcarthage.org/Community/Community-Projects/Downtown-Revitalization",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Construction around Courthouse Square was reported underway in October 2026. No final completion date has been verified.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Downtown improvements",
+    "link": "https://sandhillssentinel.com/carthage-businesses-urge-community-support-during-downtown-revitalization/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Downtown Carthage revitalization",
+    "status": "Under construction",
+    "type": "Downtown improvements",
+    "verified_on": "2026-12-18"
+  },
+  "priest-hill": {
+    "additional_source": "https://www.townofcarthage.org/Government/Public-Notices/Public-Hearings/Priest-Hill-Development",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Rhetson proposed housing, retail and flexible commercial space on roughly 134 acres. The planning board recommended rezoning. A final decision has not been confirmed here.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Conditional zoning",
+    "link": "https://sandhillssentinel.com/carthage-board-recommends-rezoning-for-mixed-use-development/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Priest Hill mixed-use development",
+    "status": "Planning board recommendation",
+    "type": "Conditional zoning",
+    "verified_on": "2026-12-18"
+  }
+}

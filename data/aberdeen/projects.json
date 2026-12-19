@@ -1,0 +1,84 @@
+{
+  "7-brew-aberdeen": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-06-01"
+    },
+    "description": "The June application proposes two drive-through lanes at 1803 N Sandhills Boulevard. Approval and an opening date remain unconfirmed.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Drive-through coffee shop",
+    "link": "https://sandhills.news/2026/06/19/aberdeen-nc-project-proposals-7-brew-coffee-74-homes/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "7 Brew Coffee",
+    "site_address": "1803 N Sandhills Boulevard",
+    "status": "Proposed",
+    "type": "Drive-through coffee shop",
+    "verified_on": "2026-12-18"
+  },
+  "cottages-legacy-lakes": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-06-04"
+    },
+    "description": "McKee Homes proposed 74 single-family homes across from Heflin Road on US 15-501. The plan includes new water and sewer infrastructure.",
+    "first_seen": "2026-12-18",
+    "group": "homes",
+    "kind": "Subdivision",
+    "link": "https://sandhills.news/2026/06/19/aberdeen-nc-project-proposals-7-brew-coffee-74-homes/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "The Cottages at Legacy Lakes",
+    "status": "Proposed",
+    "type": "Subdivision",
+    "verified_on": "2026-12-18"
+  },
+  "nova-vita-aberdeen": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The coffee shop and gluten-free bakery opened at 109 W Main Street. The owner lists this downtown location.",
+    "first_seen": "2026-12-18",
+    "group": "business",
+    "kind": "Coffee shop and bakery",
+    "link": "https://sandhillssentinel.com/nova-vita-brings-gluten-free-bakery-craft-coffee-to-aberdeen/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Nova Vita Coffee",
+    "site_address": "109 W Main Street",
+    "status": "Open",
+    "type": "Coffee shop and bakery",
+    "verified_on": "2026-12-18"
+  },
+  "za-26-02": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "ZA-26-02 concerns two parcels between Pee Dee Road and Hight Road. The October hearing notice covers changes to a prior approval. The outcome of the amendment is unverified.",
+    "first_seen": "2026-12-18",
+    "group": "homes",
+    "kind": "Zoning amendment",
+    "link": "https://www.townofaberdeen.net/newsview.aspx?nid=6310",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Habitat for Humanity planned development amendment",
+    "status": "Hearing noticed",
+    "type": "Zoning amendment",
+    "verified_on": "2026-12-18"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "slug": "southern-pines",
+  "name": "Southern Pines",
+  "county": "Moore",
+  "base": "https://www.southernpines.net",
+  "agendas": {
+    "type": "civicclerk",
+    "tenant": "southernpinesnc",
+    "categories": [
+      "Town Council",
+      "Technical Review Committee",
+      "Planning Board",
+      "Historic District Commission",
+      "Board of Adjustment"
+    ],
+    "metadata_only": true
+  },
+  "meetings": {
+    "type": "civicclerk"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://southernpinesnc.portal.civicclerk.com/",
+    "map_page": "https://www.southernpines.net/143/Planning-Board",
+    "map_label": "Local planning and project information",
+    "contact": "the Southern Pines municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Town Council",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Local planning and project information",
+        "https://www.southernpines.net/143/Planning-Board"
+      ],
+      [
+        "Meetings and agendas",
+        "https://southernpinesnc.portal.civicclerk.com/"
+      ]
+    ],
+    "meeting_label": "Meetings and agendas",
+    "moore": true,
+    "agenda_links_only": true
+  }
+}

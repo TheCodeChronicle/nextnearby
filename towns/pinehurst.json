@@ -1,0 +1,69 @@
+{
+  "slug": "pinehurst",
+  "name": "Pinehurst",
+  "county": "Moore",
+  "base": "https://www.vopnc.org",
+  "agendas": {
+    "type": "none"
+  },
+  "meetings": {
+    "type": "none"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.vopnc.org/our-government/mayor-and-village-council/council-and-board-meetings-agenda-minutes-site",
+    "map_page": "https://www.vopnc.org/our-government/departments/administration/hot-topics/given-memorial-library-construction-updates",
+    "map_label": "Local planning and project information",
+    "contact": "the Pinehurst municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Village Council",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Local planning and project information",
+        "https://www.vopnc.org/our-government/departments/administration/hot-topics/given-memorial-library-construction-updates"
+      ],
+      [
+        "Meetings and agendas",
+        "https://www.vopnc.org/our-government/mayor-and-village-council/council-and-board-meetings-agenda-minutes-site"
+      ]
+    ],
+    "meeting_label": "Meetings and agendas",
+    "moore": true,
+    "agenda_links_only": false
+  }
+}

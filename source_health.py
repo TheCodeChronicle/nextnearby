@@ -15,6 +15,19 @@ def main():
         slug = town["slug"]
         state_path = ROOT/"data"/slug/"state.json"
         state = json.loads(state_path.read_text()) if state_path.exists() else {}
+        ag = town["agendas"]
+        if ag["type"] != "minutes_archive":
+            if ag["type"] == "none":
+                outcome = "not_connected"
+            elif state.get("agenda_errors"):
+                outcome = "source_error"
+            elif state.get("agenda_result_count"):
+                outcome = "available"
+            else:
+                outcome = "empty_source" if state.get("agenda_checked") else "unknown"
+            rows.append(dict(area=town["name"],source="Agenda links" if town.get("display",{}).get("agenda_links_only") else "Meeting agendas",
+                             status=outcome,url="../"+slug+"/#agendas",checked=state.get("agenda_checked"),
+                             last_success=state.get("agenda_success"),count=state.get("agenda_result_count")))
         for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue

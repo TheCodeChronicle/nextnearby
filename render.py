@@ -344,6 +344,8 @@ def dev_card(p, today):
     if official:
         caption = (p.get("link_label") or "Town project page") if official == p.get("link") else "Official data record"
         links.append(f'<a href="{esc(official)}" target="_blank" rel="noopener">{esc(caption)} &#8599;</a>')
+    if (p.get("additional_source") or "").startswith("https://"):
+        links.append(f'<a href="{esc(p["additional_source"])}" target="_blank" rel="noopener">Supporting source &#8599;</a>')
     timeline = '<ol class="stages">' + "".join(steps) + '</ol>' if steps else ""
     desc = esc(p["description"]) if p.get("description") else "No description posted by the town."
     group = esc(st.replace(" ", "-") or "unknown")
@@ -605,7 +607,7 @@ def render_page(state, today):
     coverage_html = (
         '<p class="sub">Development source unavailable or not connected. Agenda coverage may be incomplete; zero records does not mean no upcoming businesses.</p>'
     ) if coverage != "available" else ""
-    if T.get("cumberland") and coverage != "available":
+    if (T.get("cumberland") or T.get("moore")) and coverage != "available":
         coverage_html = '<p class="sub">Selected records from local sources. A full development feed is not connected. Check the linked sources for other applications and meeting dates.</p>'
     if T["name"] in ("Angier","Coats","Dunn","Erwin","Lillington","Harnett County"):
         coverage_html = '<p class="sub">Selected planning records and verified research. See <a href="../source-health/">source coverage</a> for gaps and refresh results.</p>'
@@ -642,11 +644,15 @@ def render_page(state, today):
            + ('<a href="#other">Annexations &amp; more</a>' if other else '')
            + '<a href="#meetings">Meetings</a><a href="#agendas">Rezonings &amp; agenda items</a></nav>')
     packets_html = ""
-    if T["name"] in ("Erwin","Harnett County"):
+    if T["name"] in ("Erwin","Harnett County","Southern Pines","Carthage"):
         packets = sorted(state["agendas"].values(),key=lambda a:a["meeting_date"],reverse=True)
         links = "".join(f'<li><a href="{esc(a["url"])}">{esc(a["meeting_date"])} · {esc(a["board"])}</a></li>' for a in packets)
         if links:
-            packets_html = f'<details class="how"><summary>Meeting packets ({len(packets)})</summary><ul>{links}</ul></details>'
+            label = "Published agendas" if T["name"] in ("Southern Pines","Carthage") else "Meeting packets"
+            packets_html = f'<details class="how"><summary>{label} ({len(packets)})</summary><ul>{links}</ul></details>'
+    agenda_intro = ("Follow the published agenda links below for individual cases. Meeting details are indexed separately from case decisions."
+                    if T.get("agenda_links_only") else
+                    f"Requests heading to the Planning Board and {T['governing']}, one card each. The list on each card shows every meeting where it has appeared, newest first.")
     minutes = state.get("minutes", [])
     minutes_html = ""
     if minutes:
@@ -694,7 +700,7 @@ def render_page(state, today):
 {upcoming_html(state, today)}</section>
 
 <section class="fsec" id="agendas"><h2>Rezonings &amp; agenda items</h2>
-<p class="sub">Requests heading to the Planning Board and {T['governing']}, one card each. The list on each card shows every meeting where it has appeared, newest first.</p>
+<p class="sub">{agenda_intro}</p>
 <div class="tools"><div class="filters">{buttons}</div>
 <input class="search" type="search" placeholder="Search by street or name" aria-label="Search agenda items"></div>
 <h3 class="sub" style="font-weight:700;margin-top:8px">On agendas in the last {RECENT_DAYS} days</h3>

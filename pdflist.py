@@ -175,3 +175,38 @@ def planning_refs(text, county=False):
     refs = sorted(set(re.findall(pattern,text.upper())))
     return [dict(case=ref,address=None,acres=None,pins=[],
                  context="Referenced in a meeting packet. See the source for the decision.") for ref in refs]
+
+
+def carthage_packets(page, base):
+    """Index the town's board packets, retaining amendments in preference to originals."""
+    import hashlib
+    packets = {}
+    for raw in HREF_RE.findall(page):
+        url = urllib.parse.urljoin(base, html.unescape(raw))
+        parts = urllib.parse.urlsplit(url)
+        if parts.scheme != "https" or parts.netloc != "www.townofcarthage.org":
+            continue
+        path = urllib.parse.unquote(parts.path).lower()
+        name = path.split("/")[-1]
+        if "minutes" in name or "cancel" in name or not ("agenda" in name or "packet" in name):
+            continue
+        if "/planning-board/agendas/" in path:
+            board = "Planning Board"
+        elif "/boc-files/" in path:
+            board = "Board of Commissioners"
+        else:
+            continue
+        day = name_date(name.replace("-", "."))
+        if day is None:
+            day = name_date(name)
+        if not day:
+            continue
+        if "special" in name:
+            board += " Special Meeting"
+        elif "budget" in name:
+            board += " Budget Meeting"
+        key = "carthage-" + hashlib.sha256((board + day).encode()).hexdigest()[:20]
+        if key not in packets or "amended" in name:
+            packets[key] = dict(id=key, meeting_date=day, board=board, title=f"{board} {day}",
+                                url=url, metadata_only=True)
+    return sorted(packets.values(), key=lambda row: row["meeting_date"], reverse=True)
