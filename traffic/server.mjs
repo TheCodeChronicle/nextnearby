@@ -45,9 +45,10 @@ function handle(req,res){
     res.setHeader('Content-Type','application/json');
     return end(200,JSON.stringify({started,rows:Array.from(rows,([s,n])=>[...JSON.parse(s),n])}));
   }
-  if(req.method!=='POST'||req.url!=='/event')return end(404);
+  if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(req.headers.origin!==origin||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
   res.setHeader('Access-Control-Allow-Origin',origin);
+  if(req.url==='/check')return end(204);
   const now=Math.floor(Date.now()/60000);
   if(now!==minute){minute=now;used=0}
   if(++used>3000)return end(429);

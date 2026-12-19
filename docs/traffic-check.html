@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby traffic check</title><meta name="robots" content="noindex"><style>body{font:18px/1.6 system-ui;color:#17314a;max-width:630px;margin:10vh auto;padding:20px}a{color:#00655e}p{padding:18px;border-radius:12px;background:#eef7f5}</style><a href="./">NextNearby home</a><h1>Traffic connection test</h1><p id="result" role="status">Checking the tracker and Render connection…</p><small>This page does not count as a visit. Browser privacy settings can prevent tracking on other pages.</small><script>
+(async()=>{
+ const result=document.getElementById('result');
+ try{
+ const scripts=await Promise.all(['premium.js','premium-town.js','traffic.js'].map(async name=>(await fetch(name,{cache:'reload'})).text()));
+ if(!scripts[0].includes('nnTrafficLoading')||!scripts[1].includes('nnTrafficLoading')||!scripts[2].includes('nnTrafficActive'))throw Error('The public site is still missing at least one tracker file.');
+ const r=await fetch('https://nextnearby-traffic.onrender.com/check',{method:'POST',body:'check',credentials:'omit',referrerPolicy:'no-referrer'});
+ result.textContent=r.status===204?'Tracker files are published and Render accepted this browser’s connection.':'Render returned HTTP '+r.status;
+ if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')result.textContent+=' This browser has opted out of tracking.';
+ }catch(e){result.textContent='Check incomplete. '+e.message}
+})();
+</script></html>
