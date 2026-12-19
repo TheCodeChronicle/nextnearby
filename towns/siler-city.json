@@ -1,0 +1,82 @@
+{
+  "slug": "siler-city",
+  "name": "Siler City",
+  "county": "Chatham",
+  "base": "https://www.silercity.org",
+  "agendas": {
+    "type": "civicplus",
+    "page": "https://www.silercity.org/AgendaCenter",
+    "metadata_only": true,
+    "listing_urls": [
+      "/AgendaCenter"
+    ],
+    "boards": [
+      "Commissioners",
+      "Planning Board",
+      "Adjustment",
+      "Downtown",
+      "Airport Authority",
+      "Parks & Recreation"
+    ]
+  },
+  "meetings": {
+    "type": "pdflist"
+  },
+  "projects": {
+    "type": "none"
+  },
+  "title_items": true,
+  "display": {
+    "agenda_center": "https://www.silercity.org/AgendaCenter",
+    "map_page": "https://www.silercity.org",
+    "map_label": "Local planning and project information",
+    "contact": "the Siler City municipal office",
+    "meeting_place": "the venue listed in the official notice",
+    "governing": "Board of Commissioners",
+    "agenda_due": null,
+    "canon": [
+      [
+        "planning board",
+        "Planning Board"
+      ],
+      [
+        "adjustment",
+        "Board of Adjustment"
+      ],
+      [
+        "commissioners",
+        "Board of Commissioners"
+      ],
+      [
+        "town council",
+        "Town Council"
+      ],
+      [
+        "technical review",
+        "Technical Review Committee"
+      ],
+      [
+        "village council",
+        "Village Council"
+      ],
+      [
+        "historic district",
+        "Historic District Commission"
+      ]
+    ],
+    "agenda_note": null,
+    "research_links": [
+      [
+        "Project information",
+        "https://www.silercity.org"
+      ],
+      [
+        "Meetings and minutes",
+        "https://www.silercity.org/AgendaCenter"
+      ]
+    ],
+    "meeting_label": "Meetings and minutes",
+    "agenda_links_only": true,
+    "curated": true
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "community-center": {
+    "additional_source": "https://johnstonnow.com/venues/princeton-community-center/",
+    "address_source": "https://www.myprincetonnc.com/vertical/sites/%7BCDD0C22E-4AA4-4868-8F75-ACA4543A3EF7%7D/uploads/Princeton_Community_Center_Rental_Contract_.pdf#page=1",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/2118133",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The new gathering space at 107 North Pearl Street hosts public and private events.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.4659533,
+    "link": "https://johnstonnow.com/princeton-prepares-for-whats-next/",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -78.1577612,
+    "manual_review": true,
+    "name": "Princeton Community Center",
+    "site_address": "107 NORTH PEARL STREET",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "library": {
+    "address_source": "https://www.myprincetonnc.com/library",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/2055196",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Local reporting confirms a permanent home for the library, including a children\u2019s section and space for programs.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.466143,
+    "link": "https://johnstonnow.com/princeton-prepares-for-whats-next/",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -78.1583698,
+    "manual_review": true,
+    "name": "Princeton public library",
+    "site_address": "106 NORTH CENTER STREET",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "massey-meadows": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Massey Meadows was identified as a developing neighborhood in Johnston Now\u2019s 2026 profile of Princeton. A construction start and lot count remain unverified.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://johnstonnow.com/princeton-prepares-for-whats-next/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Massey Meadows",
+    "status": "Development reported",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "pine-croft": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Pine Croft was identified as a developing neighborhood in Johnston Now\u2019s 2026 profile of Princeton. A construction start and lot count remain unverified.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://johnstonnow.com/princeton-prepares-for-whats-next/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Pine Croft",
+    "status": "Development reported",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

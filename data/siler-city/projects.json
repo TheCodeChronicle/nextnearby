@@ -1,0 +1,201 @@
+{
+  "arts-pizzeria": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The family-run pizzeria began serving customers August 31 in the former Pizza Hut at the Food Lion plaza.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://chathamnewsrecord.com/family-opens-pizzeria-to-honor-late-patriarch/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Art\u2019s Pizzeria",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "asheboro-main": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "TriRiver reported Phase I complete. The November update did not confirm that the water connection was in service.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Asheboro transmission main Phase I",
+    "status": "Completed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "bray-field": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A four-field concept was scaled back to one field. Staff presented a design estimate within the existing $250,000 appropriation.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Bray Park athletic field expansion",
+    "status": "Design proposed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "bray-pool": {
+    "address_source": "https://www.silercity.org/vertical/sites/%7B3856B9B8-1C42-483B-A4CB-C0D6B1FE7142%7D/uploads/Siler_City_Recreation_Master_Plan_w_Aquatic_Study.pdf#page=30",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/1750137",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town reported $90,000 in approved capital funding. Final pricing was pending in the November update.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.71823,
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939#page=6",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -79.4530438,
+    "manual_review": true,
+    "name": "Bray Park pool resurfacing",
+    "site_address": "700 ALSTON BRIDGE ROAD",
+    "status": "Funding approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "center-active-living": {
+    "additional_source": "https://www.chathamcountync.gov/Home/Components/News/News/17465/",
+    "address_source": "https://www.chathamcountync.gov/Home/Components/News/News/17381/5394",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/1758361",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The center held its reopening on June 23 after renovations to its program spaces.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.7390313,
+    "link": "https://chathammagazinenc.com/major-commercial-development-updates-in-chatham-county/",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -79.4687182,
+    "manual_review": true,
+    "name": "Siler City Center for Active Living",
+    "site_address": "112 VILLAGE LAKE ROAD",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "r26-0801": {
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/1756521",
+    "dates": {
+      "approved": "2026-11-02",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The November 2 meeting record shows approval of Highway Commercial zoning for parcel 16683. No particular tenant or site plan was authorized by that vote.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.7327031,
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -79.4558474,
+    "manual_review": true,
+    "name": "910 East Eleventh Street commercial rezoning",
+    "site_address": "910 EAST ELEVENTH STREET",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "ramsey-gym": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town reported $95,000 in approved capital funding and an update on roof replacement bids.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939#page=6",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Ramsey Gym roof replacement",
+    "status": "Funding approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "siler-village": {
+    "additional_source": "https://mytownview.com/north-carolina/chatham/siler-city/meetings/16233-siler-city-board-of-commissioners-2026-12-07",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The December hearing concerned adding six parcels and replacing apartments in the original plan with a revised mix of 692 homes. The final terms still need confirmation from adopted minutes.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Siler Village rezoning amendment",
+    "status": "Hearing held",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "water-treatment": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "TriRiver presented a preliminary $20 million estimate for a proposed treatment plant at the November 2 meeting.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Water treatment plant proposal",
+    "status": "Proposed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

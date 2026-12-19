@@ -1,0 +1,142 @@
+{
+  "203804": {
+    "address": "107 NORTH MAIN STREET",
+    "coordinates": [
+      34.978995,
+      -79.2242611
+    ],
+    "key": "corner-cut-raeford",
+    "municipality": "RAEFORD",
+    "slug": "raeford"
+  },
+  "203830": {
+    "address": "504 EAST CENTRAL AVENUE, UNIT 2",
+    "coordinates": [
+      34.978558,
+      -79.2165593
+    ],
+    "key": "la-isla-raeford",
+    "municipality": "RAEFORD",
+    "slug": "raeford"
+  },
+  "1740964": {
+    "address": "9235 PITTSBORO GOLDSTON ROAD",
+    "coordinates": [
+      35.595021,
+      -79.328872
+    ],
+    "key": "library",
+    "municipality": "GOLDSTON",
+    "slug": "goldston"
+  },
+  "1750137": {
+    "address": "700 ALSTON BRIDGE ROAD",
+    "coordinates": [
+      35.71823,
+      -79.4530438
+    ],
+    "key": "bray-pool",
+    "municipality": "SILER CITY",
+    "slug": "siler-city"
+  },
+  "1756521": {
+    "address": "910 EAST ELEVENTH STREET",
+    "coordinates": [
+      35.7327031,
+      -79.4558474
+    ],
+    "key": "r26-0801",
+    "municipality": "SILER CITY",
+    "slug": "siler-city"
+  },
+  "1757220": {
+    "address": "102 FOOD LION PLAZA",
+    "coordinates": [
+      35.7348509,
+      -79.4416179
+    ],
+    "key": "arts-pizzeria",
+    "municipality": "SILER CITY",
+    "slug": "siler-city"
+  },
+  "1758361": {
+    "address": "112 VILLAGE LAKE ROAD",
+    "coordinates": [
+      35.7390313,
+      -79.4687182
+    ],
+    "key": "center-active-living",
+    "municipality": "SILER CITY",
+    "slug": "siler-city"
+  },
+  "2055196": {
+    "address": "106 NORTH CENTER STREET",
+    "coordinates": [
+      35.466143,
+      -78.1583698
+    ],
+    "key": "library",
+    "municipality": "PRINCETON",
+    "slug": "princeton"
+  },
+  "2118133": {
+    "address": "107 NORTH PEARL STREET",
+    "coordinates": [
+      35.4659533,
+      -78.1577612
+    ],
+    "key": "community-center",
+    "municipality": "PRINCETON",
+    "slug": "princeton"
+  },
+  "2164497": {
+    "address": "475 TALTON FARM ROAD",
+    "coordinates": [
+      35.5728819,
+      -78.3289026
+    ],
+    "key": "high-school",
+    "municipality": "WILSON'S MILLS",
+    "slug": "wilsons-mills"
+  },
+  "5032468": {
+    "address": "403 CARTHAGE STREET",
+    "coordinates": [
+      35.3258194,
+      -79.2523441
+    ],
+    "key": "carthage-street-trading",
+    "municipality": "CAMERON",
+    "slug": "cameron"
+  },
+  "5065551": {
+    "address": "1803 NORTH SANDHILLS BOULEVARD",
+    "coordinates": [
+      35.1549039,
+      -79.4156422
+    ],
+    "key": "7-brew-aberdeen",
+    "municipality": "ABERDEEN",
+    "slug": "aberdeen"
+  },
+  "5078898": {
+    "address": "109 WEST MAIN STREET",
+    "coordinates": [
+      35.1318213,
+      -79.4275093
+    ],
+    "key": "nova-vita-aberdeen",
+    "municipality": "ABERDEEN",
+    "slug": "aberdeen"
+  },
+  "5100433": {
+    "address": "215 SOUTHERN ROAD",
+    "coordinates": [
+      35.169294,
+      -79.4190537
+    ],
+    "key": "starbucks-morganton-park",
+    "municipality": "SOUTHERN PINES",
+    "slug": "southern-pines"
+  }
+}

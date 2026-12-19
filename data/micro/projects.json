@@ -1,0 +1,62 @@
+{
+  "dwight-geri": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town scheduled infrastructure repairs for November and milling and paving for December 2026. Completion has not been verified.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.townofmicro.net/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Dwight Drive and Geri Street improvements",
+    "status": "Scheduled",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "us301": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The December 8 agenda pairs 2026-135-RZ and 2026-136-SUP for part of 301 S US 301. A possible deferral appears in the packet. No final vote is confirmed.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.townofmicro.net/_files/ugd/af3729_d3d9a5868dab42bf868ddf902684e4b3.pdf#page=2",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "US 301 rezoning and special use request",
+    "status": "Hearing noticed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "wellons-park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town\u2019s utility assessment describes a subdivision east of West Main Street with a proposed pump station connecting to Station 5. The assessment does not authorize construction.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.townofmicro.net/_files/ugd/af3729_d3d9a5868dab42bf868ddf902684e4b3.pdf",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Wellons Park subdivision and pump station",
+    "status": "Proposed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

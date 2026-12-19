@@ -1,0 +1,289 @@
+{
+  "agenda_checked": "2026-12-19",
+  "agenda_errors": 0,
+  "agenda_result_count": 16,
+  "agenda_success": "2026-12-19",
+  "agendas": {
+    "board-02c2c464d985b57b07b9": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-02c2c464d985b57b07b9",
+      "items": [],
+      "meeting_date": "2026-03-10",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-03-10",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_196a37acc954404e8e61b9b35c3c404b.pdf"
+    },
+    "board-26d5a9c4b87a151374ae": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-26d5a9c4b87a151374ae",
+      "items": [],
+      "meeting_date": "2026-04-14",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-04-14",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_e9d5d3010c18467c91ce94c4d93c2df2.pdf"
+    },
+    "board-36de2090ca96c5ed2b4d": {
+      "baseline": true,
+      "board": "Board of Commissioners Special Meeting",
+      "first_seen": "2026-12-19",
+      "id": "board-36de2090ca96c5ed2b4d",
+      "items": [],
+      "meeting_date": "2026-01-23",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting \u00b7 2026-01-23",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_59e688091e254eeaba02973dfb6331ab.pdf"
+    },
+    "board-439b3d4b9149dc54614b": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-439b3d4b9149dc54614b",
+      "items": [],
+      "meeting_date": "2026-11-10",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-11-10",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_5e600efdbc7c43f88b61eff6fbdb5d1d.pdf"
+    },
+    "board-4bf762fdb32847be3539": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-4bf762fdb32847be3539",
+      "items": [],
+      "meeting_date": "2026-01-06",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-01-06",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_c73e6342e22942a3a3b6f1f2d41e32fe.pdf"
+    },
+    "board-7cfd44b1db4fafc9fa59": {
+      "baseline": true,
+      "board": "Board of Commissioners Special Meeting",
+      "first_seen": "2026-12-19",
+      "id": "board-7cfd44b1db4fafc9fa59",
+      "items": [],
+      "meeting_date": "2026-08-04",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting \u00b7 2026-08-04",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_6e1120b8541f4d20bf9b04b7d6fce943.pdf"
+    },
+    "board-80960c64d7d3b54cb8e6": {
+      "baseline": true,
+      "board": "Board of Commissioners Special Meeting",
+      "first_seen": "2026-12-19",
+      "id": "board-80960c64d7d3b54cb8e6",
+      "items": [],
+      "meeting_date": "2026-03-26",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting \u00b7 2026-03-26",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_7c7b3d9455a64c4883eb455385ac60dc.pdf"
+    },
+    "board-b1ad6fd35440d001d117": {
+      "baseline": true,
+      "board": "Board of Commissioners Special Meeting",
+      "first_seen": "2026-12-19",
+      "id": "board-b1ad6fd35440d001d117",
+      "items": [],
+      "meeting_date": "2026-04-16",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting \u00b7 2026-04-16",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_0039842c26ed43bd8f1ce6037cb2052a.pdf"
+    },
+    "board-c3188b2e47a2d0a489a6": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-c3188b2e47a2d0a489a6",
+      "items": [],
+      "meeting_date": "2026-08-11",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-08-11",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_e1caed01c9264fb89976a8e30846a215.pdf"
+    },
+    "board-d450aaf815939e086fe3": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-d450aaf815939e086fe3",
+      "items": [],
+      "meeting_date": "2026-06-09",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-06-09",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_5bd919e498ac4d93bf4e4a778a1576d8.pdf"
+    },
+    "board-d9616a94c8c6b49006d1": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-d9616a94c8c6b49006d1",
+      "items": [],
+      "meeting_date": "2026-10-13",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-10-13",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_812a73f2c5474a36bc443f43fa2ca776.pdf"
+    },
+    "board-e1ecd36066fc6e5b38fa": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-e1ecd36066fc6e5b38fa",
+      "items": [],
+      "meeting_date": "2026-07-14",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-07-14",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_afe1017745da4602ab90c66308dae129.pdf"
+    },
+    "board-e7a4b627d510a3293803": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-e7a4b627d510a3293803",
+      "items": [],
+      "meeting_date": "2026-09-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-09-08",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_4e5e1a7205cb4494b930a23963f87cfb.pdf"
+    },
+    "board-eb78cada2065e4c32861": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-eb78cada2065e4c32861",
+      "items": [],
+      "meeting_date": "2026-12-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-12-08",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_d3d9a5868dab42bf868ddf902684e4b3.pdf"
+    },
+    "board-f27119f9bc099a33366d": {
+      "baseline": true,
+      "board": "Board of Commissioners",
+      "first_seen": "2026-12-19",
+      "id": "board-f27119f9bc099a33366d",
+      "items": [],
+      "meeting_date": "2026-02-10",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners \u00b7 2026-02-10",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_8699741f6a1e41f4b1d19ed6548a1fb9.pdf"
+    },
+    "board-f552585bb61de186bb8d": {
+      "baseline": true,
+      "board": "Board of Commissioners Special Meeting",
+      "first_seen": "2026-12-19",
+      "id": "board-f552585bb61de186bb8d",
+      "items": [],
+      "meeting_date": "2026-05-11",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Commissioners Special Meeting \u00b7 2026-05-11",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_51eaf046622647189193514460a5377f.pdf"
+    }
+  },
+  "baseline": false,
+  "meetings": [],
+  "minutes": [
+    {
+      "date": "2026-10-13",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_2d4488ed43f54289bb3d3563ae2f3748.pdf"
+    },
+    {
+      "date": "2026-08-20",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_c7651d7faaec4d97a032d08d184c5d24.pdf"
+    },
+    {
+      "date": "2026-08-11",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_8c75c1bcb44f4a0f991db8eee85579c0.pdf"
+    },
+    {
+      "date": "2026-07-24",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_98fd6700d14a47cb9bc3d42b00010349.pdf"
+    },
+    {
+      "date": "2026-07-14",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_2f5c55e3eab4452087bd79d78ca59ce2.pdf"
+    },
+    {
+      "date": "2026-06-16",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_2f3ba0f479c44b16b7a8f91244784d28.pdf"
+    },
+    {
+      "date": "2026-06-09",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_9190e7a225cd47b59d2e9a2023cff2e8.pdf"
+    },
+    {
+      "date": "2026-05-12",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_21c8070fcb4e4dfca2a1ce545b64d0e4.pdf"
+    },
+    {
+      "date": "2026-05-11",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_061f372c8d8b4839971f0d15ca32238d.pdf"
+    },
+    {
+      "date": "2026-04-16",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_4d9bc47144d04a5d89fd5bf836eaebd3.pdf"
+    },
+    {
+      "date": "2026-04-14",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_a7fc6593acc54324bbd080ca4634e82e.pdf"
+    },
+    {
+      "date": "2026-03-26",
+      "label": "Board of Commissioners Special Meeting minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_3edef6fa8c8c40a2a801eb9787afa4e6.pdf"
+    },
+    {
+      "date": "2026-03-10",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_78f42e7fac8b45128fdf97f41b7c001a.pdf"
+    },
+    {
+      "date": "2026-02-10",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_53215511cf1e4383a429f04a0b732c1a.pdf"
+    },
+    {
+      "date": "2026-01-23",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_321e7ff9cfd146ba9f68117669379c9a.pdf"
+    },
+    {
+      "date": "2026-01-06",
+      "label": "Board of Commissioners minutes",
+      "url": "https://www.townofmicro.net/_files/ugd/af3729_e4d7f7f3f2b34b0ca2e5504fc10858d7.pdf"
+    }
+  ],
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-19",
+  "project_checked": "2026-12-19",
+  "project_coverage": "not_connected",
+  "review_conflicts": []
+}

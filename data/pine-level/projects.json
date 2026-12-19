@@ -1,0 +1,104 @@
+{
+  "emily-gardens": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-09-14",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The board approved the final plat. The meeting discussion covered sidewalks, street paving, lighting and related guarantees.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://pinelevel.org/wp-content/uploads/2026/10/09_14_2026.pdf#page=6",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Emily Gardens Phase 2B",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "hil-sher": {
+    "additional_source": "https://pinelevel.org/wp-content/uploads/2026/09/August10_2026.pdf#page=5",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The developer proposed replacing 42 townhomes with 33 patio homes. The September hearing was cancelled at the developer\u2019s request. The minutes do not establish cancellation of the development.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://pinelevel.org/wp-content/uploads/2026/10/09_14_2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Hil Sher residential redesign",
+    "status": "Hearing cancelled",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "labelle": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-09-14",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The board approved an amended preliminary plat with a cul-de-sac in place of the Kingston through connection.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://pinelevel.org/wp-content/uploads/2026/10/09_14_2026.pdf#page=6",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "The Meadows at Labelle Acres",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "park": {
+    "additional_source": "https://pinelevel.org/wp-content/uploads/2026/09/August10_2026.pdf#page=3",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "September minutes report work on drainage and improvements to the fields and concession facilities. Parking upgrades were also planned.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://pinelevel.org/wp-content/uploads/2026/10/09_14_2026.pdf#page=6",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Town park field and drainage improvements",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "wwps": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": "2025-05-01",
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Johnston County reports completion on May 1, 2025. Replacement pumps, piping and backup power increased capacity from 700 to 1,000 gallons per minute.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.johnstonnc.gov/utilities/projectsinfoDB.cfm?id=31",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Pine Level wastewater pump station upgrade",
+    "status": "Completed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

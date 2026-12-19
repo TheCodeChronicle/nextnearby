@@ -1,0 +1,65 @@
+{
+  "corner-cut-raeford": {
+    "additional_source": "https://wearehoke.com/the-corner-cut-in-raeford-nc-local-food-and-downtown-hoke-county/",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The sandwich shop lists service hours at 107 North Main Street downtown.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://thecornercut.com/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "The Corner Cut",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "la-isla-raeford": {
+    "additional_source": "https://www.countydesk.org/hoke/inspections/1178217",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The caf\u00e9 lists ordering and service hours at 504 East Central Avenue. A July restaurant inspection also identifies the location.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://fromtherestaurant.com/la-isla-cafe/locations/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "La Isla Cafe",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "ptt": {
+    "additional_source": "https://governor.nc.gov/news/press-releases/2025/12/10/governor-stein-celebrates-pennsylvania-transformer-technology-groundbreaking-hoke-county",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The manufacturer reported construction progress on its pad-mounted transformer facility. Neither completion nor the start of shipments has been confirmed here.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://www.patransformer.com/news/pad-mount-transformer-facility/",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Pennsylvania Transformer Technology expansion",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

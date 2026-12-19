@@ -1,0 +1,50 @@
+{
+  "goldston-fields": {
+    "additional_source": "https://www.smithdouglas.com/communities/raleigh-nc/bear-creek/goldston-fields",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Smith Douglas Homes reported breaking ground with town officials in October 2025. The builder describes a 92-home community and uses a Bear Creek mailing location.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.smithdouglas.com/blog/goldston-fields-groundbreaking-for-new-single-family-homes-in-goldston-nc",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Goldston Fields",
+    "status": "Groundbreaking reported",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "library": {
+    "additional_source": "https://www.chathamcountync.gov/Home/Components/News/News/17066/5394",
+    "address_source": "https://www.chathamcountync.gov/Home/Components/News/News/17381/5394",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/1740964",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Chatham County documents an expansion of 2,020 square feet that began in fall 2025, including a story room and more shelving. A final completion date is unverified.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.595021,
+    "link": "https://chathamnc.legistar.com/LegislationDetail.aspx?FullText=1&GUID=C745A8D7-9A45-4552-BE5C-8FC996873072&ID=8055580&Options=&Search=",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -79.328872,
+    "manual_review": true,
+    "name": "Goldston Public Library expansion",
+    "site_address": "9235 PITTSBORO GOLDSTON ROAD",
+    "status": "Construction reported",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

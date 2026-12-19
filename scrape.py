@@ -576,9 +576,6 @@ def run_town(slug, today):
             from collections import Counter
             print(f"civicclerk: {len(events)} events; categories: {dict(Counter(civicclerk.category(e) for e in events))}")
             listings = civicclerk.listings(events, ag["tenant"], ag["categories"])
-            if ag.get("metadata_only"):
-                for entry in listings:
-                    entry["metadata_only"] = True
             print(f"  {len(listings)} posted agendas")
         except Exception as e:
             state["agenda_errors"] += 1
@@ -637,13 +634,34 @@ def run_town(slug, today):
         except Exception as e:
             state["agenda_errors"] += 1
             print(f"! municode failed: {e}", file=sys.stderr)
+    elif ag["type"] == "board_index":
+        import municipal_packets
+        try:
+            page = fetch(ag["page"]).decode("utf-8","replace")
+            if slug == "wilsons-mills":
+                listings, documents = municipal_packets.wilsons_mills(page,town["base"],today)
+            else:
+                listings, documents = municipal_packets.dated_links(page,town["base"],slug,today)
+            if documents:
+                known = {r["url"]:r for r in state.get("minutes", []) + documents}
+                state["minutes"] = sorted(known.values(),key=lambda r:r["date"],reverse=True)
+                state["minutes_success"] = today.isoformat()
+            state["minutes_coverage"] = "available" if documents else "empty_source"
+        except Exception as exc:
+            state["agenda_errors"] += 1
+            state["minutes_coverage"] = "source_error"
+            print(f"Board index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "minutes_archive":
         try:
             page_url = ag["page"]
             if slug == "eastover":
                 page_url = page_url.replace("/2026-", f"/{today.year}-")
             page = fetch(page_url).decode("utf-8", "replace")
-            documents = pdflist.minutes_archive(page, town["base"], slug, today)
+            if slug == "pine-level":
+                import municipal_packets
+                _, documents = municipal_packets.dated_links(page, town["base"], slug, today)
+            else:
+                documents = pdflist.minutes_archive(page, town["base"], slug, today)
             if documents:
                 known = {r["url"]:r for r in state.get("minutes", []) + documents}
                 state["minutes"] = sorted(known.values(),key=lambda r:r["date"],reverse=True)
@@ -727,6 +745,9 @@ def run_town(slug, today):
     global IGNORE_CASES, TITLE_ITEMS
     TITLE_ITEMS = town.get("title_items", True)
     IGNORE_CASES = re.compile(town["ignore_cases"]) if town.get("ignore_cases") else None
+    if ag.get("metadata_only"):
+        for listing in listings:
+            listing["metadata_only"] = True
     state["agenda_result_count"] = len(listings)
     if listings:
         state["agenda_success"] = today.isoformat()

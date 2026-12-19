@@ -340,6 +340,10 @@ def dev_card(p, today):
     if p.get("lat") and p.get("lon"):
         links.append(f'<a href="https://www.google.com/maps/search/?api=1&amp;query={p["lat"]},{p["lon"]}" '
                      f'target="_blank" rel="noopener">View on map &#8599;</a>')
+    if (p.get("coordinate_source") or "").startswith("https://"):
+        links.append(f'<a href="{esc(p["coordinate_source"])}" target="_blank" rel="noopener">AddressNC location</a>')
+    if (p.get("address_source") or "").startswith("https://"):
+        links.append(f'<a href="{esc(p["address_source"])}" target="_blank" rel="noopener">Address evidence</a>')
     official = public_url(T.get("name"), p)
     if official:
         caption = (p.get("link_label") or "Town project page") if official == p.get("link") else "Official data record"
@@ -607,7 +611,7 @@ def render_page(state, today):
     coverage_html = (
         '<p class="sub">Development source unavailable or not connected. Agenda coverage may be incomplete; zero records does not mean no upcoming businesses.</p>'
     ) if coverage != "available" else ""
-    if (T.get("cumberland") or T.get("moore")) and coverage != "available":
+    if (T.get("cumberland") or T.get("moore") or T.get("curated")) and coverage != "available":
         coverage_html = '<p class="sub">Selected records from local sources. A full development feed is not connected. Check the linked sources for other applications and meeting dates.</p>'
     if T["name"] in ("Angier","Coats","Dunn","Erwin","Lillington","Harnett County"):
         coverage_html = '<p class="sub">Selected planning records and verified research. See <a href="../source-health/">source coverage</a> for gaps and refresh results.</p>'

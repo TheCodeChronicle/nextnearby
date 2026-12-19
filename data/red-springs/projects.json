@@ -1,0 +1,23 @@
+{
+  "splash-pad": {
+    "additional_source": "https://www.robesonian.com/news/340957/red-springs-board-approves-new-zoning-map",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The Robesonian reported the public splash pad opened in July following grant funding and water line work.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.robesonian.com/news/425808/new-splashpad-opens-in-red-springs",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Red Springs splash pad",
+    "status": "Open",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

@@ -1,0 +1,392 @@
+{
+  "blakes-landing": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Infrastructure work was underway near Swift Creek at the end of Strickland Road after the Phase 1 plat was recorded.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Blake\u2019s Landing",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "cobalt": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Revised plans beside East Hampton on Business 70 call for single-family homes only.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Cobalt",
+    "status": "Under review",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "cottages": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The Planning Board recommended adding Hanover Court, Wicklow Court, Imperial Drive and Montrose Lane to the town street system. Council action remains unverified.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=3",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "The Cottages street acceptance",
+    "status": "Recommendation",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "crescent-mills": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. The Phase 6B plat was recorded and the town reported construction on the east side.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Crescent Mills",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "eason-creek": {
+    "additional_source": "https://www.wilsonsmillsnc.org/development",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Homebuilding was nearing completion on Powhatan Road. Town acceptance of the streets was pending.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Eason Creek",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "fire-dept-assisted": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town staff reported special use permit approval for multi-unit assisted housing. Construction and occupancy remain unconfirmed.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "214 Fire Dept Road assisted housing",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "glass": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town listed a proposed new building for the expansion and was waiting for the developer to proceed.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Clayton Glass & Mirror expansion",
+    "status": "Awaiting developer",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "high-school": {
+    "address_source": "https://www.johnston.k12.nc.us/o/wmhs/article/3021407",
+    "baseline": false,
+    "coordinate_source": "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0/2164497",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town staff listed the school construction project as complete in the October report.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Local development",
+    "lat": 35.5728819,
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "location_checked": "2026-12-19",
+    "lon": -78.3289026,
+    "manual_review": true,
+    "name": "Wilson\u2019s Mills High School",
+    "site_address": "475 TALTON FARM ROAD",
+    "status": "Completed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "johnston-farms": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. The town reported approved construction plans on Waterview Way and was awaiting developer action.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Johnston Farms",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "jones-assisted": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "SUP-04-2026 requests a multi-unit assisted home on an existing residential lot. The December 7 board packet documents the request.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=7",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "144 Jones Court assisted housing",
+    "status": "Proposed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "merus": {
+    "additional_source": "https://wilsonsmillsnc.org/sites/default/files/uploads/minutes/august-24-minutes.pdf#page=1",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Town staff listed warehouse plans under review. The annexation and industrial zoning at 4800 US 70 Business West were approved separately. No tenant was confirmed.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Merus industrial warehouse",
+    "status": "Under review",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "miller-ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. The construction plans were approved. The next step was with the developer.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Miller Ridge",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "olive-branch": {
+    "additional_source": "https://www.wilsonsmillsnc.org/development",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. The town reported homes being built in Phase 3A and work on Phase 4 along West Olive Road.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Olive Branch",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "southerland-mills": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Construction plans were approved and the Phase 4 final plat was recorded.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Southerland Mills",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "strickland-distribution": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Annexation and rezoning were in process at 1899 and 1921 Strickland Road. The report listed November 16 hearings. No final vote is confirmed here.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=5",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Strickland Road warehouse or distribution proposal",
+    "status": "Hearing noticed",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "wellons-property": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. The planning department marked the connecting development on hold after reviewing construction plans.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Wellons property at Wilson\u2019s Ridge",
+    "status": "On hold",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "willis-crossing": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Construction plans were approved. The town reported that building had yet to start.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Willis Crossing",
+    "status": "Approved",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "wilsons-ridge": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Building continued after the Phase 5 final plat was recorded.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Wilson\u2019s Ridge",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  },
+  "wilsons-walk": {
+    "additional_source": "https://www.wilsonsmillsnc.org/development",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "October 2026 planning report. Phase 3 construction on Cole Road was underway, with all final plats recorded.",
+    "first_seen": "2026-12-19",
+    "group": "homes",
+    "kind": "Local development",
+    "link": "https://www.wilsonsmillsnc.org/sites/default/files/uploads/other-agenda-files/pb-packet-december-7-2026.pdf#page=4",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Wilson\u2019s Walk",
+    "status": "Under construction",
+    "type": "Local development",
+    "verified_on": "2026-12-19"
+  }
+}

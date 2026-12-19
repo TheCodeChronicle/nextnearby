@@ -85,6 +85,20 @@ with sync_playwright() as p:
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Harnett")
   assert probe.locator('.town[data-county="Harnett"]:visible').count()==9
+  probe.locator("#town-search").fill("Johnston County")
+  assert probe.locator('.town[data-county="Johnston"]:visible').count()==12
+  probe.locator("#town-search").fill("Wilsons Mills")
+  probe.locator('.town[href="wilsons-mills/"]:visible').click()
+  assert "Merus industrial warehouse" in probe.locator("body").inner_text()
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  probe.locator("summary:text('Published agendas')").click()
+  assert probe.locator('details[open] a[href*="other-agenda-files"]').count()>0
+  probe.locator(".town-bottom a").first.click()
+  probe.locator("#town-search").fill("Hoke County")
+  assert probe.locator('.town[data-county="Hoke"]:visible').count()==2
+  probe.locator('.town[href="red-springs/"]:visible').click()
+  assert "Red Springs splash pad" in probe.locator("body").inner_text()
+  probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Moore County")
   assert probe.locator('.town[data-county="Moore"]:visible').count()==12
   probe.locator('.town[data-town="Vass"]:visible').click()
