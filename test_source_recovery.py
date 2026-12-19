@@ -79,3 +79,22 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual((len(rows),len(minutes)),(1,1))
         for bad in (link.replace("3639","3638"),link.replace("12082026","12072026"),link.replace('href="/','href="https://example.org/')):
             self.assertEqual(durham.board_archive([agenda+bad],scrape.parse_listing,DAY)[1],[])
+
+    def test_durham_category_search_rejects_wrong_board_and_preserves_minutes(self):
+        agenda = '<h2>Planning Commission (PC)</h2><a href="/AgendaCenter/ViewFile/Agenda/_12082026-3639">Meeting</a>'
+        minutes = '<a href="/AgendaCenter/ViewFile/Minutes/_12082026-3639">Minutes</a>'
+        def fetch(url):
+            if url == "rss":
+                return b"feed"
+            if "CIDs=" in url:
+                return (agenda + minutes).encode()
+            raise OSError("offline")
+
+        town = dict(agendas=dict(feed="rss", keywords=[]), base="")
+        state = dict(agendas={}, minutes=[dict(url="old", date="2025-01-01")])
+        rows, errors = durham.read(town, state, DAY, fetch, scrape.parse_listing, lambda *args: [])
+        self.assertEqual([row["id"] for row in rows], ["rss3639"])
+        self.assertEqual(set(errors).intersection(durham.BOARDS), set(durham.BOARDS[:-1]))
+        self.assertEqual(state["minutes_coverage"], "source_error")
+        self.assertEqual(len(state["minutes"]), 2)
+        self.assertEqual(state["minutes"][-1]["url"], "old")
