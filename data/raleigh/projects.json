@@ -1,4 +1,31 @@
 {
+  "permit:raleigh:bldnr-029770-2026": {
+    "baseline": false,
+    "coordinate_source": "ArcGIS point",
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-07-17"
+    },
+    "description": "Commercial building permit BLDNR-029770-2026. Permit application; approval and opening not verified.",
+    "first_seen": "2026-12-19",
+    "group": "business",
+    "key": "permit:raleigh:bldnr-029770-2026",
+    "kind": "Commercial permit",
+    "lat": 35.773054243703,
+    "link": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Building_Permits_Pending/FeatureServer/0",
+    "link_label": "Official permit data",
+    "lon": -78.63759493349852,
+    "name": "DSLC - LENOIR STREET MIXED USE",
+    "number": "BLDNR-029770-2026",
+    "previous_status": null,
+    "source_adapter": "raleigh_permits",
+    "source_id": "BLDNR-029770-2026",
+    "status": "proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "permit:raleigh:bldnr-043683-2026": {
     "baseline": true,
     "coordinate_source": "ArcGIS point",

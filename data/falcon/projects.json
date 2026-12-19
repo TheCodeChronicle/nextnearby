@@ -1,24 +1,4 @@
 {
-  "falcon · capital projects grant": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "NC OSBM lists a $120,000 allocation under SL 2026-41, item 620. No individual construction site or start date is identified.",
-    "first_seen": "2026-12-17",
-    "group": "other",
-    "kind": "State capital funding",
-    "link": "https://www.osbm.nc.gov/grants/legislative-grants-database",
-    "link_label": "Source checked Dec 17, 2026",
-    "manual_review": true,
-    "name": "Falcon · Capital projects grant",
-    "status": "Allocation listed",
-    "type": "State capital funding",
-    "verified_on": "2026-12-17"
-  },
   "electronic-sign": {
     "baseline": false,
     "dates": {
@@ -38,5 +18,25 @@
     "status": "Board motion passed",
     "type": "Public signage",
     "verified_on": "2026-12-19"
+  },
+  "falcon \u00b7 capital projects grant": {
+    "baseline": true,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "NC OSBM lists a $120,000 allocation under SL 2026-41, item 620. No individual construction site or start date is identified.",
+    "first_seen": "2026-12-17",
+    "group": "other",
+    "kind": "State capital funding",
+    "link": "https://www.osbm.nc.gov/grants/legislative-grants-database",
+    "link_label": "Source checked Dec 17, 2026",
+    "manual_review": true,
+    "name": "Falcon \u00b7 Capital projects grant",
+    "status": "Allocation listed",
+    "type": "State capital funding",
+    "verified_on": "2026-12-17"
   }
 }
