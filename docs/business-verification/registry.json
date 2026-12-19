@@ -244,6 +244,18 @@
       "match": "Independent business evidence"
     },
     {
+      "id": "all-time-performance-physical-therapy-fuquay-varina",
+      "name": "All Time Performance Physical Therapy",
+      "town": "Fuquay-Varina",
+      "location": "301 S Main Street",
+      "status": "open",
+      "source": "https://www.alltimeperformance.com/faqs",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "alpaca-chicken-gold-leaf",
       "name": "Alpaca Chicken",
       "status": "announced",
@@ -322,6 +334,19 @@
       "match": "Municipal application"
     },
     {
+      "id": "circle-k-fuquay-varina",
+      "name": "Circle K",
+      "town": "Fuquay-Varina",
+      "location": "7104 Kennebec Road",
+      "status": "under_review",
+      "source": "https://www.fuquay-varina.org/1880/Circle-K-Hwy-42-Kennebec-Rd",
+      "verified": "2026-12-19",
+      "project_key": "circle k (hwy 42 & kennebec rd)",
+      "review_due": false,
+      "label": "Under review · opening unconfirmed",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "club-pilates-academy",
       "name": "Club Pilates",
       "status": "announced",
@@ -374,6 +399,44 @@
       "match": "Shopping center only; application unconfirmed"
     },
     {
+      "id": "international-kids-club-fuquay-varina",
+      "name": "International Kids Club",
+      "town": "Fuquay-Varina",
+      "location": "7618 Purfoy Road",
+      "status": "under_review",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "verified": "2026-12-19",
+      "project_key": "international kids club",
+      "supporting_source": "https://www.fuquay-varina.org/1934/International-Kids-Club",
+      "review_due": false,
+      "label": "Under review · opening unconfirmed",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "jump-sphere-fuquay-varina",
+      "name": "Jump Sphere",
+      "town": "Fuquay-Varina",
+      "location": "1001 Bridge Street",
+      "status": "announced",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Announced · opening not confirmed",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "kidstrong-fuquay-varina",
+      "name": "KidStrong",
+      "town": "Fuquay-Varina",
+      "location": "1864 Broad Street",
+      "status": "open",
+      "source": "https://www.kidstrong.com/locations/fuquayvarina/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "kiichi-ramen-academy",
       "name": "Kiichi Ramen",
       "status": "announced",
@@ -385,6 +448,44 @@
       "town": "Fuquay-Varina",
       "application": "oid:315",
       "match": "Municipal application"
+    },
+    {
+      "id": "lane-associates-family-dentistry-fuquay-varina",
+      "name": "Lane & Associates Family Dentistry",
+      "town": "Fuquay-Varina",
+      "location": "1890 Broad Street",
+      "status": "open",
+      "source": "https://lanedds.com/office/fuquay-varina-broad-st/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "level-6-training-fuquay-varina",
+      "name": "Level 6 Training",
+      "town": "Fuquay-Varina",
+      "location": "301 S Main Street",
+      "status": "open",
+      "source": "https://level6training.com/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "little-caesars-fuquay-varina",
+      "name": "Little Caesars",
+      "town": "Fuquay-Varina",
+      "location": "1223 E Broad Street",
+      "status": "under_review",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-whats-coming-to-fuquay-varina-19/",
+      "verified": "2026-12-19",
+      "project_key": "little ceasars",
+      "supporting_source": "https://www.fuquay-varina.org/1918/Little-Ceasars",
+      "review_due": false,
+      "label": "Under review · opening unconfirmed",
+      "match": "Independent business evidence"
     },
     {
       "id": "lowes-foods-academy",
@@ -431,6 +532,18 @@
       "match": "Municipal application"
     },
     {
+      "id": "momo-station-fuquay-varina",
+      "name": "Momo Station",
+      "town": "Fuquay-Varina",
+      "location": "405 E Broad Street, Suite 249",
+      "status": "open",
+      "source": "https://momostationnc.com/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "nothing-bundt-cakes-gold-leaf",
       "name": "Nothing Bundt Cakes",
       "status": "announced",
@@ -442,6 +555,20 @@
       "town": "Fuquay-Varina",
       "application": "oid:159",
       "match": "Municipal application"
+    },
+    {
+      "id": "panda-express-fuquay-varina",
+      "name": "Panda Express",
+      "town": "Fuquay-Varina",
+      "location": "1950 Cinema Drive",
+      "status": "approved",
+      "source": "https://www.fuquay-varina.org/1852/Panda-Express",
+      "verified": "2026-12-19",
+      "project_key": "panda express",
+      "supporting_source": "https://www.ldiplanroom.com/projects/15710/details/panda-express-fuquay-varina-nc",
+      "review_due": false,
+      "label": "Site plan approved · opening unconfirmed",
+      "match": "Independent business evidence"
     },
     {
       "id": "paris-baguette-gold-leaf",
@@ -470,6 +597,34 @@
       "match": "Municipal application"
     },
     {
+      "id": "spices-hut-indian-grocery-fuquay-varina",
+      "name": "Spices Hut Indian Grocery",
+      "town": "Fuquay-Varina",
+      "location": "1301 N Judd Parkway NE",
+      "status": "coming_soon",
+      "source": "https://www.fuquay-varina.org/1616/The-Spices-Hut",
+      "verified": "2026-12-19",
+      "project_key": "spices hut",
+      "supporting_source": "https://www.linkedin.com/posts/me-ali_alphabravoconstruction-spiceshut-businessexpansion-activity-7361927207251800064-292w",
+      "review_due": false,
+      "label": "Coming soon · timing subject to change",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "sprouts-farmers-market-fuquay-varina",
+      "name": "Sprouts Farmers Market",
+      "town": "Fuquay-Varina",
+      "location": "900 Casburn Woods Drive",
+      "status": "under_review",
+      "source": "https://www.fuquay-varina.org/AgendaCenter/ViewFile/Minutes/_09142026-584#page=8",
+      "verified": "2026-12-19",
+      "project_key": "sprouts shopping center",
+      "supporting_source": "https://www.ldiline.com/projects/13315/details/sprouts-fuquay-varina-nc",
+      "review_due": false,
+      "label": "Under review · opening unconfirmed",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "starbucks-target-fuquay",
       "name": "Starbucks Café inside Target",
       "status": "open",
@@ -481,6 +636,18 @@
       "town": "Fuquay-Varina",
       "application": "oid:159",
       "match": "Municipal application"
+    },
+    {
+      "id": "stuf-d-donuts-fuquay-varina",
+      "name": "Stuf’d Donuts",
+      "town": "Fuquay-Varina",
+      "location": "400 Broad Street · inside Bolt Drinks",
+      "status": "open",
+      "source": "https://fuquay-varina.suburbanlivingmag.com/whats-new-coming-to-fuquay-varina-6/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
     },
     {
       "id": "super-chix-gold-leaf",
@@ -533,6 +700,45 @@
       "town": "Fuquay-Varina",
       "application": "oid:315",
       "match": "Municipal application"
+    },
+    {
+      "id": "tru-by-hilton-fuquay-varina",
+      "name": "Tru by Hilton",
+      "town": "Fuquay-Varina",
+      "location": "1800 Gathering Square Court · 91 rooms",
+      "status": "coming_soon",
+      "source": "https://www.fuquay-varina.org/1744/TRU-by-Hilton-Hotels",
+      "verified": "2026-12-19",
+      "project_key": "tru by hilton hotels",
+      "review_due": false,
+      "label": "Coming soon · timing subject to change",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "tryseafood-grill-fuquay-varina",
+      "name": "TrySeafood Grill",
+      "town": "Fuquay-Varina",
+      "location": "525 E Broad Street",
+      "status": "open",
+      "source": "https://www.tryseafoodgrill.com/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "wakemed-fuquay-varina-healthplex-fuquay-varina",
+      "name": "WakeMed Fuquay-Varina Healthplex",
+      "town": "Fuquay-Varina",
+      "location": "2400 N Main Street · planned standalone emergency department",
+      "status": "announced",
+      "source": "https://www.wakemed.org/news/nc-dhhs-certifies-wakemeds-healthplex-fuquay-varina",
+      "verified": "2026-12-19",
+      "project_key": "wakemed fv saed",
+      "supporting_source": "https://www.fuquay-varina.org/1920/WakeMed-FV-SAED",
+      "review_due": false,
+      "label": "Announced · opening not confirmed",
+      "match": "Independent business evidence"
     },
     {
       "id": "wells-family-dentistry-academy",
@@ -656,6 +862,19 @@
       "match": "County site plan"
     },
     {
+      "id": "access-fitness-recovery-holly-springs",
+      "name": "Access Fitness & Recovery",
+      "town": "Holly Springs",
+      "location": "131 Oakview Commons Drive, Suite 105–107",
+      "status": "open",
+      "source": "https://accessfitnesshollysprings.com/",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
       "id": "alpaca-collins",
       "name": "Alpaca Chicken",
       "status": "open",
@@ -682,6 +901,32 @@
       "match": "Municipal application"
     },
     {
+      "id": "arita-ramen-and-sushi-holly-springs",
+      "name": "Arita Ramen and Sushi",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 109",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/arita-ramen-and-sushi",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "astoria-nail-bar-holly-springs",
+      "name": "Astoria Nail Bar",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 101",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/astoria-nail-salon",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
       "id": "aura-peterson",
       "name": "Aura Nail House",
       "status": "open",
@@ -695,6 +940,18 @@
       "match": "Municipal application"
     },
     {
+      "id": "bibibop-asian-grill-holly-springs",
+      "name": "BIBIBOP Asian Grill",
+      "town": "Holly Springs",
+      "location": "169 Grand Hill Place",
+      "status": "open",
+      "source": "https://bibibop.com/locations/coming-soon-bibibop-holly-springs-nc-grand-hill-place/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "betty-jane-peterson",
       "name": "Betty & Jane Boutique",
       "status": "open",
@@ -706,6 +963,44 @@
       "town": "Holly Springs",
       "application": "16-DP-17-A04",
       "match": "Municipal application"
+    },
+    {
+      "id": "carolina-elite-physical-therapy-holly-springs",
+      "name": "Carolina Elite Physical Therapy",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 104",
+      "status": "open",
+      "source": "https://hollysprings.suburbanlivingmag.com/whats-new-whats-coming-to-holly-springs-26/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "cold-stone-creamery-holly-springs",
+      "name": "Cold Stone Creamery",
+      "town": "Holly Springs",
+      "location": "161 Oakview Commons Drive, Suite 102",
+      "status": "open",
+      "source": "https://www.coldstonecreamery.com/stores/ice-cream-near-holly-springs/24308",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "degree-wellness-holly-springs",
+      "name": "Degree Wellness",
+      "town": "Holly Springs",
+      "location": "161 Oakview Commons Drive, Suite 101",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/degree-wellness",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
     },
     {
       "id": "fujifilm-initial",
@@ -732,6 +1027,94 @@
       "town": "Holly Springs",
       "application": "24-DP-04",
       "match": "Municipal application"
+    },
+    {
+      "id": "flying-biscuit-cafe-holly-springs",
+      "name": "Flying Biscuit Cafe",
+      "town": "Holly Springs",
+      "location": "161 Oakview Commons Drive, Suite 105",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/flying-biscuit",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "golf-hour-holly-springs",
+      "name": "Golf Hour",
+      "town": "Holly Springs",
+      "location": "131 Oakview Commons Drive, Suite 104",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/golf-hour",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "grain-and-berry-holly-springs",
+      "name": "Grain and Berry",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 102",
+      "status": "open",
+      "source": "https://grainandberry.com/location/holly-springs-nc/",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "image-studios-holly-springs",
+      "name": "IMAGE Studios",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 107",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/image-studios",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
+      "id": "jetset-pilates-holly-springs",
+      "name": "JETSET Pilates",
+      "town": "Holly Springs",
+      "location": "3141 McChesney Hill Loop",
+      "status": "open",
+      "source": "https://jetsetpilates.com/nc/holly-springs/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "jack-the-dipper-holly-springs",
+      "name": "Jack the Dipper",
+      "town": "Holly Springs",
+      "location": "3137 McChesney Hill Loop",
+      "status": "open",
+      "source": "https://hollysprings.suburbanlivingmag.com/whats-new-whats-coming-to-holly-springs-24/",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "jim-n-nick-s-community-bar-b-q-holly-springs",
+      "name": "Jim ’N Nick’s Community Bar-B-Q",
+      "town": "Holly Springs",
+      "location": "115 Grand Hill Place",
+      "status": "open",
+      "source": "https://jimnnicks.com/locations/nc/holly-springs/115-grand-hill-place",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
     },
     {
       "id": "lil-ricci-s-ny-pizza-pasta-holly-springs",
@@ -773,6 +1156,43 @@
       "match": "Municipal application"
     },
     {
+      "id": "og-prime-restaurant-holly-springs",
+      "name": "OG Prime Restaurant",
+      "town": "Holly Springs",
+      "location": "Holly Springs · development plan 24-DP-02",
+      "status": "proposed",
+      "source": "https://www.hollyspringsnc.gov/2765/24-DP-02-PLDP202400037",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Proposal submitted · approval and opening unconfirmed",
+      "match": "Commercial proposal"
+    },
+    {
+      "id": "shake-shack-holly-springs",
+      "name": "Shake Shack",
+      "town": "Holly Springs",
+      "location": "153 Grand Hill Place",
+      "status": "open",
+      "source": "https://shakeshack.com/location/holly-springs-nc",
+      "verified": "2026-12-19",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "thanks-a-latte-holly-springs",
+      "name": "Thanks a Latte",
+      "town": "Holly Springs",
+      "location": "161 Oakview Commons Drive, Suite 104",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/thanks-a-latte",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
+    },
+    {
       "id": "perch-peterson",
       "name": "The Perch",
       "status": "open",
@@ -784,6 +1204,19 @@
       "town": "Holly Springs",
       "application": "16-DP-17-A04",
       "match": "Municipal application"
+    },
+    {
+      "id": "virge-yoga-holly-springs",
+      "name": "Virge Yoga",
+      "town": "Holly Springs",
+      "location": "101 Oakview Commons Drive, Suite 103",
+      "status": "open",
+      "source": "https://www.oakviewcommonsnc.com/virge-yoga",
+      "verified": "2026-12-19",
+      "center": "Oakview Commons",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
     },
     {
       "id": "wegmans",
@@ -1732,6 +2165,19 @@
       "review_due": false,
       "label": "Verified open",
       "match": "Independent business evidence"
+    },
+    {
+      "id": "bibibop-asian-grill-wake-forest",
+      "name": "BIBIBOP Asian Grill",
+      "town": "Wake Forest",
+      "location": "535 Dr. Calvin Jones Highway",
+      "status": "open",
+      "source": "https://www.bibibop.com/locations/bibibop-wake-forest-nc-grove-98/",
+      "verified": "2026-12-19",
+      "center": "Grove 98",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Shopping center only; application unconfirmed"
     },
     {
       "id": "biscuit-belly-wake-forest",

@@ -38,7 +38,7 @@ def collect(root=ROOT,today=None):
         age=(today-date.fromisoformat(b["verified"])).days
         if b["status"] not in LABELS or url.scheme!="https" or not url.hostname or url.username is not None:raise ValueError("Invalid evidence")
         if age<0:continue
-        for field in ("coordinate_source","address_source"):
+        for field in ("coordinate_source","address_source","supporting_source"):
             if field in b:
                 origin = urlsplit(b[field])
                 if origin.scheme != "https" or not origin.hostname or origin.username is not None:
@@ -212,6 +212,8 @@ def generate(root=ROOT):
                 link += f' · <a href="{e(b["address_source"])}">Address evidence</a>'
             if b.get("coordinate_source"):
                 link += f' · <a href="{e(b["coordinate_source"])}">Location checked {e(b["location_checked"])}</a>' 
+        if b.get("supporting_source"):
+            link += f' · <a href="{e(b["supporting_source"])}" rel="noopener">Supporting source</a>'
         status = "review_due" if b["review_due"] else b["status"]
         body += f"""<article id="{e(b['id'])}" data-wake="{int(town in wake_towns)}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
 <strong>{e(b['label'])}</strong><h2>{e(name)}</h2><b>{e(town)}</b><p>{e(location)}</p>

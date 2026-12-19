@@ -36,3 +36,12 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(len(primary), 12)
         self.assertTrue({"Raleigh", "Morrisville", "Wake Forest"} <= primary)
         self.assertFalse({"Clayton", "Angier", "Durham"} & primary)
+
+    def test_southern_wake_evidence(self):
+        listings = {b["id"]: b for b in collect(today=date(2026,12,19))}
+        for ident, stage in [("panda-express-fuquay-varina","approved"),
+                             ("sprouts-farmers-market-fuquay-varina","under_review")]:
+            self.assertEqual(listings[ident]["status"], stage)
+            self.assertIn("/projects/", listings[ident]["supporting_source"])
+        self.assertEqual(listings["cold-stone-creamery-holly-springs"]["status"], "open")
+        self.assertNotEqual(listings["little-caesars-fuquay-varina"]["status"], "open")
