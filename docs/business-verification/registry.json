@@ -1,6 +1,32 @@
 {
   "businesses": [
     {
+      "id": "7-brew-aberdeen",
+      "name": "7 Brew Coffee",
+      "town": "Aberdeen",
+      "project_key": "7-brew-aberdeen",
+      "status": "proposed",
+      "location": "1803 N Sandhills Boulevard",
+      "source": "https://sandhills.news/2026/06/19/aberdeen-nc-project-proposals-7-brew-coffee-74-homes/",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "label": "Proposal submitted · approval and opening unconfirmed",
+      "match": "Commercial proposal"
+    },
+    {
+      "id": "nova-vita-aberdeen",
+      "name": "Nova Vita Coffee",
+      "town": "Aberdeen",
+      "project_key": "nova-vita-aberdeen",
+      "status": "open",
+      "location": "109 W Main Street",
+      "source": "https://www.novavitacoffee.com/",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "taco-bell-angier",
       "name": "Taco Bell",
       "status": "under_review",
@@ -1198,6 +1224,38 @@
       "location_checked": "2026-12-17",
       "project_key": "triumvirate environmental",
       "address_source": "https://business.triangleeastchamber.com/list/member/triumvirate-environmental-13976",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "starbucks-morganton-park",
+      "name": "Starbucks",
+      "town": "Southern Pines",
+      "project_key": "starbucks-morganton-park",
+      "status": "open",
+      "location": "215 Southern Road",
+      "source": "https://sandhillssentinel.com/new-starbucks-perks-up-southern-pines-with-opening-at-morganton-park-south/",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
+      "id": "whataburger-southern-pines",
+      "name": "Whataburger",
+      "town": "Southern Pines",
+      "project_key": "whataburger-southern-pines",
+      "status": "open",
+      "location": "200 Southern Road",
+      "source": "https://locations.whataburger.com/nc/southern-pines/200-southern-road.html",
+      "verified": "2026-12-18",
+      "coordinates": [
+        35.1687052,
+        -79.4198336
+      ],
+      "coordinate_source": "https://locations.whataburger.com/nc/southern-pines/200-southern-road.html",
+      "location_checked": "2026-12-18",
       "review_due": false,
       "label": "Verified open",
       "match": "Independent business evidence"
