@@ -2,9 +2,9 @@
 
 Direct project caches only. County leads and unassigned candidates excluded. Shared locations count once. A dash means unknown. Success means a nonempty extraction. Critical means fewer than five projects or a source error. Counts do not prove completeness.
 
-Research queue — Check primary source (205) · Compare existing project (93) · Compare registry location (38) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
+Research queue — Check primary source (204) · Compare existing project (93) · Compare registry location (39) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
 
-Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (22), Garner (3), Harnett County (4), Holly Springs (10), Hope Mills (3), Knightdale (2), Lillington (2), Pittsboro (4), Raeford (2), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wendell (5). Names are screening matches only.
+Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (22), Garner (3), Harnett County (4), Holly Springs (10), Hope Mills (3), Knightdale (2), Lillington (2), Pittsboro (4), Raeford (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wendell (5). Names are screening matches only.
 
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Mapped | Unmapped | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -59,7 +59,7 @@ Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1
 | Angier | Harnett | nc-triangle, nc-fayetteville | Partial | 26 | 4 | 22 | 26 | civicplus, Harnett GIS empty_source | not_connected | 2026-12-18 | — |  | 1 | 25 | Verify 25 missing map locations · Check GIS/API · Review 26 statuses/openings without manual dates |
 | Zebulon | Eastern Wake | nc-triangle | Partial | 63 | 20 | 34 | 0 | zebulon_arcgis, permit available | available | 2026-12-19 | — |  | 63 | 0 | Check agenda archive · Review 63 statuses/openings without manual dates |
 | Morrisville | Western Wake | nc-triangle | Partial | 66 | 28 | 8 | 12 | opencities, morrisville_api | available | 2026-12-19 | — |  | 62 | 4 | Verify 4 missing map locations · Resolve conflicting GIS points · Review 66 statuses/openings without manual dates |
-| Rolesville | Greater Raleigh | nc-triangle | Partial | 72 | 1 | 62 | 12 | civicclerk, rolesville_arcgis, permit available | available | 2026-12-19 | — |  | 72 | 0 | Compare repeated names by site · Review 72 statuses/openings without manual dates |
+| Rolesville | Greater Raleigh | nc-triangle | Partial | 72 | 3 | 61 | 12 | civicclerk, rolesville_arcgis, permit available | available | 2026-12-19 | — |  | 72 | 0 | Compare repeated names by site · Review 72 statuses/openings without manual dates |
 | Knightdale | Eastern Wake | nc-triangle | Partial | 84 | 28 | 39 | 11 | escribe, knightdale_arcgis, permit available | available | 2026-12-19 | — |  | 84 | 0 | Review 84 statuses/openings without manual dates |
 | Sanford | Lee | nc-triangle | Partial | 84 | 23 | 51 | 63 | civicplus, lee_api | available | 2026-12-19 | — |  | 71 | 13 | Verify 13 missing map locations · Compare repeated names by site · Review 84 statuses/openings without manual dates |
 | Chapel Hill | Orange | nc-triangle, nc-mebane | Partial | 85 | 41 | 43 | 36 | legistar, chapelhill_arcgis | available | 2026-12-18 | — |  | 85 | 0 | Compare repeated names by site · Review 85 statuses/openings without manual dates |
