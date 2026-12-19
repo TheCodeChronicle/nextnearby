@@ -88,5 +88,77 @@
     "status": "Planning stage east of Percy Flowers Crossroads. The developer describes hotel, dining and condominium uses. Individual operators remain unconfirmed.",
     "source": "https://flowersnc.com/the-waterfront-district/",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "southeast-flowers-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "Southeast Flowers Crossroads",
+    "status": "The developer is marketing a 4,000–5,000 sq ft restaurant site and a 9,950 sq ft multi-tenant building near Chick-fil-A. Tenants remain unconfirmed.",
+    "source": "https://www.seflowerscrossroads.com/",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "advancetec-expansion-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "AdvanceTEC manufacturing expansion",
+    "status": "The company announced a $7.5 million expansion in July 2026. Plans call for over 32,000 additional square feet and 160 new jobs.",
+    "source": "https://www.growwithjoco.com/news/cleanroom-and-stainless-tanking-manufacturers-launch-7-5-million-expansion/",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "unc-beds-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "UNC Health Johnston · Clayton campus",
+    "status": "A state certificate effective August 28, 2026 authorizes up to 35 additional acute care beds. The approved project budget is about $13.48 million.",
+    "source": "https://info.ncdhhs.gov/DHSR/coneed/pdf/certificates/2026/CertificatesAugust2026.pdf?ver=1#page=24",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "clayton-high-rebuild-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "Clayton High School rebuild",
+    "status": "The district marked completion of the structural framework on October 1, 2026. Phase one is scheduled for late 2027.",
+    "source": "https://www.johnston.k12.nc.us/o/jcps/article/3165666",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "south-lake-townes-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "Flowers Plantation · South Lake Townes",
+    "status": "Caruso Homes announced sales in June 2026. The builder lists move-in-ready townhomes.",
+    "source": "https://www.carusohomes.com/new-homes/nc/clayton/south-lake-townes-at-flowers-plantation/17534/",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "north-district-townhomes-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "Flowers Plantation · North District",
+    "status": "True Homes is selling townhomes in the Waterfront District.",
+    "source": "https://www.truehomes.com/new-home-communities/north-district-at-flowers-plantation-townhomes",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "novo-fill-finish-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "Novo Nordisk · second fill and finish facility",
+    "status": "The manufacturer announced a $4.1 billion investment in 2024 with phased completion projected for 2027–2029. This is the original schedule.",
+    "source": "https://www.novonordisk.com/news-and-media/news-and-ir-materials/news-details.html?id=168528",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "42-west-clayton",
+    "town": "Clayton",
+    "application": null,
+    "name": "42 West Business Park",
+    "status": "CBRE reports two buildings totaling 125,000 sq ft delivered in late 2023. The Clayton ReStore occupies the first building.",
+    "source": "https://www.cbre.com/press-releases/cbre-secures-five-new-leases-at-42-west-business-park-in-clayton-north-carolina",
+    "checked": "2026-12-19"
   }
 ]

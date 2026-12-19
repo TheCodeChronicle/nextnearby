@@ -2041,5 +2041,185 @@
     "status": "coming_soon",
     "verified": "2026-12-19",
     "center": "Flowers Crossroads"
+  },
+  {
+    "id": "the-magnolia-inn-clayton-507",
+    "name": "The Magnolia Inn",
+    "town": "Clayton",
+    "location": "507 E Second Street",
+    "source": "https://claytonmagnolia.com/",
+    "status": "open",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "habitat-restore-clayton-3329",
+    "name": "Habitat ReStore",
+    "town": "Clayton",
+    "location": "3329 Veterans Parkway · relocated in 2024",
+    "source": "https://www.trianglerestores.org/clayton",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "42 West Business Park",
+    "supporting_source": "https://www.cbre.com/press-releases/cbre-secures-five-new-leases-at-42-west-business-park-in-clayton-north-carolina"
+  },
+  {
+    "id": "direction-volleyball-club-clayton-3335",
+    "name": "Direction Volleyball Club",
+    "town": "Clayton",
+    "location": "3335 Veterans Parkway, Suite 203",
+    "source": "https://www.directionvolleyballclub.com/locations",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "42 West Business Park"
+  },
+  {
+    "id": "advancetec-cleanroom-innovation-center-clayton-3926",
+    "name": "AdvanceTEC Cleanroom Innovation Center",
+    "town": "Clayton",
+    "location": "3926 US 70 Business West · existing facility",
+    "source": "https://www.advancetecllc.com/contact-advancetec",
+    "status": "open",
+    "verified": "2026-12-19",
+    "supporting_source": "https://www.growwithjoco.com/news/cleanroom-and-stainless-tanking-manufacturers-launch-7-5-million-expansion/"
+  },
+  {
+    "id": "knapheide-truck-equipment-center-clayton-8277",
+    "name": "Knapheide Truck Equipment Center",
+    "town": "Clayton",
+    "location": "8277 Clayton Boulevard · truck assembly facility",
+    "source": "https://arcoconstruction.com/knapheide-clayton-nc/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "supporting_source": "https://www.townofclaytonnc.org/DocumentCenter/View/8345/06-09-Public-Notice-Knapheide-Open-House#page=1"
+  },
+  {
+    "id": "anthony-s-corner-on-42-clayton-50",
+    "name": "Anthony’s Corner on 42",
+    "town": "Clayton",
+    "location": "50 Neuse River Parkway, Suite 1 · formerly Boba Beans Bistro",
+    "source": "https://www.johnstoncountync.org/listing/anthonys-corner-on-42/4983/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://fliphtml5.com/FlowersPlantation/Nov_Dec2026lr/"
+  },
+  {
+    "id": "inspire-nutrition-clayton-50",
+    "name": "Inspire Nutrition",
+    "town": "Clayton",
+    "location": "50 Neuse River Parkway, Suite 12",
+    "source": "https://business.triangleeastchamber.com/list/member/inspire-nutrition-13640",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "food-lion-clayton-50",
+    "name": "Food Lion",
+    "town": "Clayton",
+    "location": "50 Neuse River Parkway, Suite 11",
+    "source": "https://stores.foodlion.com/nc/clayton",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "biscuitville-clayton-2621",
+    "name": "Biscuitville",
+    "town": "Clayton",
+    "location": "2621 NC 42 E",
+    "source": "https://biscuitville.com/location/2621-nc-hwy-42-e-clayton-nc-27527/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "plantation-park-animal-hospital-clayton-18",
+    "name": "Plantation Park Animal Hospital",
+    "town": "Clayton",
+    "location": "18 Plantation Drive",
+    "source": "https://plantationanimalhospitalnc.com/vet-clinic/veterinarian-hospital-clayton",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "strickland-brothers-10-minute-oil-change-clayton-70",
+    "name": "Strickland Brothers 10 Minute Oil Change",
+    "town": "Clayton",
+    "location": "70 Neuse River Parkway",
+    "source": "https://sboilchange.com/locations/flowers-nc-0194/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "hwy-55-burgers-shakes-fries-clayton-2451",
+    "name": "Hwy 55 Burgers Shakes & Fries",
+    "town": "Clayton",
+    "location": "2451 NC 42",
+    "source": "https://hwy55.com/locations",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "riccobene-associates-family-dentistry-clayton-31",
+    "name": "Riccobene Associates Family Dentistry",
+    "town": "Clayton",
+    "location": "31 Oleander Drive",
+    "source": "https://www.brushandfloss.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "victory-power-yoga-clayton-34",
+    "name": "Victory Power Yoga",
+    "town": "Clayton",
+    "location": "34 Oleander Drive, Suite 105",
+    "source": "https://www.johnstoncountync.org/listing/victory-power-yoga/5164/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "academy-of-music-and-vocal-arts-clayton-34",
+    "name": "Academy of Music and Vocal Arts",
+    "town": "Clayton",
+    "location": "34 Oleander Drive, Suite 102",
+    "source": "https://www.cylex.us.com/company/academy-of-music-and-vocal-arts--llc-33599502.html",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End",
+    "supporting_source": "https://flowersnc.com/west-end/"
+  },
+  {
+    "id": "bounce-blow-dry-salon-clayton-34",
+    "name": "Bounce Blow Dry Salon",
+    "town": "Clayton",
+    "location": "34 Oleander Drive, Suite 106",
+    "source": "https://flowersnc.com/west-end/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End"
+  },
+  {
+    "id": "dunkin--clayton-2627",
+    "name": "Dunkin’",
+    "town": "Clayton",
+    "location": "2627 NC 42 E",
+    "source": "https://flowersnc.com/west-end/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · West End"
   }
 ]
