@@ -93,18 +93,30 @@ def read(town, state, today, fetch, parse_center, parse_rss):
             errors.append(name)
             return []
     rss = source("RSS",ag["feed"],lambda s:parse_rss(s,town["base"],ag["keywords"]))
-    pages=[]
-    for board in BOARDS:
-        pages.extend(source(board,CENTER+"/"+board,lambda page:[page] if parse_center(page,CENTER) else []))
-    if len(pages)<len(BOARDS):
-        # The combined index can recover a temporarily unavailable board page.
-        fallback=source("Agenda Center",CENTER,lambda page:[page] if parse_center(page,CENTER) else [])
+    pages = []
+    labels = dict(zip(BOARDS, ("board of adjustment", "historic preservation commission",
+                               "joint city-county planning committee", "planning commission")))
+
+    def index(page, expected):
+        boards = {row["board"].split(" (")[0].strip().casefold()
+                  for row in parse_center(page, CENTER)}
+        return [page] if boards.intersection(expected) else []
+
+    for board, label in labels.items():
+        found = source(board, CENTER+"/"+board, lambda page: index(page, {label}))
+        if not found:
+            # CivicPlus also publishes a category search independent of the slug.
+            cid = board.rsplit("-", 1)[1]
+            errors.remove(board)
+            found = source(board, CENTER+"/Search/?CIDs="+cid,
+                           lambda page: index(page, {label}))
+        pages.extend(found)
+    if len(pages) < len(BOARDS):
+        fallback = source("Agenda Center", CENTER, lambda page: index(page, labels.values()))
         if fallback:
             pages.extend(fallback)
-            covered={row["board"].split(" (")[0].casefold() for row in parse_center(fallback[0],CENTER)}
-            for board, label in zip(BOARDS,("board of adjustment","historic preservation commission",
-                                          "joint city-county planning committee","planning commission")):
-                if label in covered and board in errors:
+            for board, label in labels.items():
+                if board in errors and index(fallback[0], {label}):
                     errors.remove(board)
     center, minutes=board_archive(pages,parse_center,today)
     if minutes:
