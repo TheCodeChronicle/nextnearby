@@ -1,10 +1,8 @@
 {
   "agenda_checked": "2026-12-19",
-  "agenda_errors": 1,
-  "agenda_index_failures": [
-    "Agenda Center"
-  ],
-  "agenda_result_count": 19,
+  "agenda_errors": 0,
+  "agenda_index_failures": [],
+  "agenda_result_count": 26,
   "agenda_success": "2026-12-19",
   "agendas": {
     "onbase762": {
@@ -33,7 +31,7 @@
         }
       ],
       "meeting_date": "2026-09-24",
-      "ti": false,
+      "ti": true,
       "time": "13:00",
       "title": "September 24, 2026 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=762",
@@ -65,7 +63,7 @@
         }
       ],
       "meeting_date": "2026-10-08",
-      "ti": false,
+      "ti": true,
       "time": "13:00",
       "title": "October 8, 2026 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=763",
@@ -97,7 +95,7 @@
         }
       ],
       "meeting_date": "2026-10-19",
-      "ti": false,
+      "ti": true,
       "time": "19:00",
       "title": "October 19, 2026 City Council Meeting",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=765",
@@ -167,7 +165,7 @@
         }
       ],
       "meeting_date": "2026-11-05",
-      "ti": false,
+      "ti": true,
       "time": "13:00",
       "title": "November 5, 2026 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=768",
@@ -222,7 +220,7 @@
         }
       ],
       "meeting_date": "2026-11-16",
-      "ti": false,
+      "ti": true,
       "time": "19:00",
       "title": "November 16, 2026 City Council Meeting",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=770",
@@ -254,7 +252,7 @@
         }
       ],
       "meeting_date": "2026-11-19",
-      "ti": false,
+      "ti": true,
       "time": "13:00",
       "title": "November 19, 2026 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=771",
@@ -286,7 +284,7 @@
         }
       ],
       "meeting_date": "2026-12-07",
-      "ti": false,
+      "ti": true,
       "time": "19:00",
       "title": "December 7, 2026 City Council Meeting",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=772",
@@ -342,7 +340,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3568",
       "meeting_date": "2026-09-22",
-      "ti": false,
+      "ti": true,
       "title": "Durham Board of Adjustment Meeting Agenda - September 22, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09222026-3568",
       "web_checked": true
@@ -397,7 +395,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3582",
       "meeting_date": "2026-10-13",
-      "ti": false,
+      "ti": true,
       "title": "Durham Planning Commission 2026-10-13",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10132026-3582",
       "web_checked": true
@@ -411,7 +409,7 @@
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3583",
       "meeting_date": "2026-10-07",
-      "ti": false,
+      "ti": true,
       "title": "Joint City-County Planning Committee Meeting Agenda - October 7, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10072026-3583",
       "web_checked": true
@@ -442,7 +440,7 @@
         }
       ],
       "meeting_date": "2026-10-05",
-      "ti": false,
+      "ti": true,
       "time": "19:00",
       "title": "October 5, 2026 City Council Meeting",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=764",
@@ -466,7 +464,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3594",
       "meeting_date": "2026-10-27",
-      "ti": false,
+      "ti": true,
       "title": "Durham Board of Adjustment Meeting Agenda - October 27, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_10272026-3594",
       "web_checked": true
@@ -513,7 +511,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3600",
       "meeting_date": "2026-11-03",
-      "ti": false,
+      "ti": true,
       "title": "Durham Historic Preservation Commission Meeting Agenda - November 3, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11032026-3600",
       "web_checked": true
@@ -560,7 +558,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3603",
       "meeting_date": "2026-11-10",
-      "ti": false,
+      "ti": true,
       "title": "Durham Board of Adjustment 2026-11-10",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11102026-3603",
       "web_checked": true
@@ -574,7 +572,7 @@
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3604",
       "meeting_date": "2026-11-04",
-      "ti": false,
+      "ti": true,
       "title": "Joint City-County Planning Committee Meeting Agenda - November 4, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11042026-3604",
       "web_checked": true
@@ -621,7 +619,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3605",
       "meeting_date": "2026-11-10",
-      "ti": false,
+      "ti": true,
       "title": "Durham Planning Commission 2026-11-10",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_11102026-3605",
       "web_checked": true
@@ -644,7 +642,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3632",
       "meeting_date": "2026-12-01",
-      "ti": false,
+      "ti": true,
       "title": "Durham Historic Preservation Commission 2026-12-01",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12012026-3632",
       "web_checked": true
@@ -658,7 +656,7 @@
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3637",
       "meeting_date": "2026-12-02",
-      "ti": false,
+      "ti": true,
       "title": "Joint City-County Planning Committee Meeting Agenda - December 2, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12022026-3637",
       "web_checked": true
@@ -721,7 +719,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3639",
       "meeting_date": "2026-12-08",
-      "ti": false,
+      "ti": true,
       "title": "Durham Planning Commission, Meeting Agenda - December 8, 2026",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12082026-3639",
       "web_checked": true
@@ -776,7 +774,7 @@
       ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3642",
       "meeting_date": "2026-12-08",
-      "ti": false,
+      "ti": true,
       "title": "Durham Board of Adjustment 2026-12-08",
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12082026-3642",
       "web_checked": true
@@ -807,7 +805,7 @@
         }
       ],
       "meeting_date": "2026-12-10",
-      "ti": false,
+      "ti": true,
       "time": "13:00",
       "title": "December 10, 2026 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=773",
@@ -839,7 +837,7 @@
         }
       ],
       "meeting_date": "2026-12-21",
-      "ti": false,
+      "ti": true,
       "time": "19:00",
       "title": "December 21, 2026 City Council Meeting",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=774",
@@ -871,7 +869,7 @@
         }
       ],
       "meeting_date": "2027-01-04",
-      "ti": false,
+      "ti": true,
       "time": "10:00",
       "title": "January 4, 2027 City Council Work Session",
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=775",
@@ -897,6 +895,215 @@
       "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=775"
     }
   ],
+  "minutes": [
+    {
+      "date": "2026-11-10",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_11102026-3603"
+    },
+    {
+      "date": "2026-11-10",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_11102026-3605"
+    },
+    {
+      "date": "2026-11-04",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_11042026-3604"
+    },
+    {
+      "date": "2026-11-03",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_11032026-3600"
+    },
+    {
+      "date": "2026-10-27",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_10272026-3594"
+    },
+    {
+      "date": "2026-10-13",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_10132026-3582"
+    },
+    {
+      "date": "2026-10-07",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_10072026-3583"
+    },
+    {
+      "date": "2026-10-06",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_10062026-3589"
+    },
+    {
+      "date": "2026-09-22",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_09222026-3568"
+    },
+    {
+      "date": "2026-09-02",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_09022026-3559"
+    },
+    {
+      "date": "2026-09-01",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_09012026-3558"
+    },
+    {
+      "date": "2026-08-25",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_08252026-3551"
+    },
+    {
+      "date": "2026-08-11",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_08112026-3526"
+    },
+    {
+      "date": "2026-08-05",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_08052026-3525"
+    },
+    {
+      "date": "2026-08-04",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_08042026-3515"
+    },
+    {
+      "date": "2026-07-28",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_07282026-3514"
+    },
+    {
+      "date": "2026-07-14",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_07142026-3496"
+    },
+    {
+      "date": "2026-07-07",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_07072026-3495"
+    },
+    {
+      "date": "2026-07-06",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_07062026-3493"
+    },
+    {
+      "date": "2026-06-23",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_06232026-3485"
+    },
+    {
+      "date": "2026-06-09",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_06092026-3466"
+    },
+    {
+      "date": "2026-06-03",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_06032026-3468"
+    },
+    {
+      "date": "2026-06-02",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_06022026-3465"
+    },
+    {
+      "date": "2026-05-26",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_05262026-3460"
+    },
+    {
+      "date": "2026-05-12",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_05122026-3452"
+    },
+    {
+      "date": "2026-05-06",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_05062026-3451"
+    },
+    {
+      "date": "2026-05-05",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_05052026-3437"
+    },
+    {
+      "date": "2026-04-28",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_04282026-3431"
+    },
+    {
+      "date": "2026-04-14",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_04142026-3416"
+    },
+    {
+      "date": "2026-04-01",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_04012026-3413"
+    },
+    {
+      "date": "2026-03-24",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_03242026-3397"
+    },
+    {
+      "date": "2026-03-10",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_03102026-3388"
+    },
+    {
+      "date": "2026-03-04",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_03042026-3387"
+    },
+    {
+      "date": "2026-02-24",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_02242026-3373"
+    },
+    {
+      "date": "2026-02-10",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_02102026-3355"
+    },
+    {
+      "date": "2026-02-04",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_02042026-3357"
+    },
+    {
+      "date": "2026-02-03",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_02032026-3354"
+    },
+    {
+      "date": "2026-01-27",
+      "label": "Board of Adjustment (BOA) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01272026-3277"
+    },
+    {
+      "date": "2026-01-13",
+      "label": "Planning Commission (PC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01132026-3250"
+    },
+    {
+      "date": "2026-01-07",
+      "label": "Joint City-County Planning Committee (JCCPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01072026-3248"
+    },
+    {
+      "date": "2026-01-06",
+      "label": "Historic Preservation Commission (HPC) minutes",
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01062026-3247"
+    }
+  ],
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-19",
   "project_checked": "2026-12-19",
   "project_coverage": "available",
   "project_success": "2026-12-19",

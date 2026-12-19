@@ -58,7 +58,28 @@ def merge(rss, center, onbase, history, today):
     return list(result.values())
 
 
-def read(town, history, today, fetch, parse_center, parse_rss):
+BOARDS = ("Board-of-Adjustment-BOA-10", "Historic-Preservation-Commission-HPC-5",
+          "Joint-CityCounty-Planning-Committee-JCCP-13", "Planning-Commission-PC-15")
+
+
+def board_archive(pages, parse_center, today):
+    """Index minutes only when a link is explicitly posted for that board and date."""
+    rows, minutes = {}, {}
+    for page in pages:
+        published = set(re.findall(r'href="(/AgendaCenter/ViewFile/Minutes/_\d{8}-\d+)"',page,re.I))
+        for row in parse_center(page,CENTER):
+            if not re.search("planning commission|board of adjustment|historic preservation|joint city-county",row["board"],re.I):
+                continue
+            rows[row["id"]]=row
+            day=date.fromisoformat(row["meeting_date"])
+            path=f"/AgendaCenter/ViewFile/Minutes/_{day:%m%d%Y}-{row['id']}"
+            if day <= today and path in published:
+                minutes[path]=dict(date=row["meeting_date"],label=row["board"]+" minutes",
+                                   url="https://www.durhamnc.gov"+path)
+    return list(rows.values()), list(minutes.values())
+
+
+def read(town, state, today, fetch, parse_center, parse_rss):
     ag = town["agendas"]
     errors = []
     def source(name, url, parse):
@@ -72,9 +93,28 @@ def read(town, history, today, fetch, parse_center, parse_rss):
             errors.append(name)
             return []
     rss = source("RSS",ag["feed"],lambda s:parse_rss(s,town["base"],ag["keywords"]))
-    center = source("Agenda Center",CENTER,lambda s:parse_center(s,CENTER))
+    pages=[]
+    for board in BOARDS:
+        pages.extend(source(board,CENTER+"/"+board,lambda page:[page] if parse_center(page,CENTER) else []))
+    if len(pages)<len(BOARDS):
+        # The combined index can recover a temporarily unavailable board page.
+        fallback=source("Agenda Center",CENTER,lambda page:[page] if parse_center(page,CENTER) else [])
+        if fallback:
+            pages.extend(fallback)
+            covered={row["board"].split(" (")[0].casefold() for row in parse_center(fallback[0],CENTER)}
+            for board, label in zip(BOARDS,("board of adjustment","historic preservation commission",
+                                          "joint city-county planning committee","planning commission")):
+                if label in covered and board in errors:
+                    errors.remove(board)
+    center, minutes=board_archive(pages,parse_center,today)
+    if minutes:
+        archive={x["url"]:x for x in state.get("minutes",[])+minutes}
+        state["minutes"]=sorted(archive.values(),key=lambda x:x["date"],reverse=True)
+        state["minutes_success"]=today.isoformat()
+    state["minutes_coverage"]=("source_error" if any(name in errors for name in BOARDS)
+                               else "available" if minutes else "empty_source")
     meetings = source("OnBase",ONBASE,lambda s:council(s,today))
-    return merge(rss,center,meetings,history,today), errors
+    return merge(rss,center,meetings,state["agendas"],today), errors
 
 
 def cases(text, council_document=False):

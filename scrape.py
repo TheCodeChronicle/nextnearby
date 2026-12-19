@@ -627,7 +627,7 @@ def run_town(slug, today):
             print(f"! legistar failed: {e}", file=sys.stderr)
     elif slug == "durham" and ag["type"] == "civicplus_rss":
         import durham_agendas
-        listings, errors = durham_agendas.read(town,state["agendas"],today,fetch,parse_listing,civicplusrss.listings)
+        listings, errors = durham_agendas.read(town,state,today,fetch,parse_listing,civicplusrss.listings)
         state["agenda_index_failures"] = errors
         state["agenda_errors"] += len(errors)
     elif ag["type"] == "civicplus_rss":

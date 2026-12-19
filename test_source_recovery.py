@@ -71,3 +71,11 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(active,agendas[1:])
         self.assertEqual(archive[0]["date"],"2023-05-08")
         self.assertEqual(gaps[0]["original"],broken)
+
+    def test_board_minutes_are_linked_not_inferred(self):
+        agenda='<h2>Planning Commission (PC)</h2><a href="/AgendaCenter/ViewFile/Agenda/_12082026-3639">Planning Commission</a>'
+        link='<a href="/AgendaCenter/ViewFile/Minutes/_12082026-3639">Minutes</a>'
+        rows,minutes=durham.board_archive([agenda,agenda+link,agenda+link],scrape.parse_listing,DAY)
+        self.assertEqual((len(rows),len(minutes)),(1,1))
+        for bad in (link.replace("3639","3638"),link.replace("12082026","12072026"),link.replace('href="/','href="https://example.org/')):
+            self.assertEqual(durham.board_archive([agenda+bad],scrape.parse_listing,DAY)[1],[])

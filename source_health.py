@@ -74,6 +74,8 @@ def main():
             manual += '<p class="sub">Checked '+render.esc(r["checked"])+' · Last success '+render.esc(r.get("last_success") or "unknown")+'</p>'
         if r.get("failures"):
             manual += f'<p class="sub">{r["failures"]} retrieval errors. Check the meeting archive.</p>'
+        if r.get("indexes"):
+            manual += '<p class="sub">Unavailable indexes · '+render.esc(", ".join(r["indexes"]))+'</p>'
         for gap in r.get("archive_gaps",[]):
             manual += f'<p class="sub">Missing agenda for {render.esc(gap["date"])} · <a href="{render.esc(gap["minutes"])}">Minutes available</a></p>'
         if r.get("issues"):
