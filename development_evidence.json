@@ -61,5 +61,32 @@
     "status": "Developer announced a new European bistro in December 2026. Opening unconfirmed.",
     "source": "https://www.visitnorthhills.com/news/conor-delaney-jordan-jospeh",
     "checked": "2026-12-19"
+  },
+  {
+    "id": "west-edge-clayton",
+    "name": "West Edge · Evolve Clayton",
+    "town": "Clayton",
+    "application": "2026-112-SPCD",
+    "status": "Apartment plans submitted for the residential portion of West Edge. The town application lists 300 units.",
+    "source": "https://www.bizjournals.com/triad/news/2026/11/19/apartments-join-costco-target-north-carolina-town.html",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "steel-70-clayton",
+    "name": "Steel 70 Industrial",
+    "town": "Clayton",
+    "application": null,
+    "status": "The town reported a February 2026 groundbreaking for approximately 346,400 square feet of industrial space. Completion remains unverified.",
+    "source": "https://www.townofclaytonnc.org/m/NewsFlash/Home/Detail/892",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "flowers-north-waterfront",
+    "name": "Flowers Plantation · North Waterfront District",
+    "town": "Clayton",
+    "application": null,
+    "status": "Planning stage east of Percy Flowers Crossroads. The developer describes hotel, dining and condominium uses. Individual operators remain unconfirmed.",
+    "source": "https://flowersnc.com/the-waterfront-district/",
+    "checked": "2026-12-19"
   }
 ]

@@ -1707,5 +1707,339 @@
     "source": "https://www.capefearvalley.com/locations/cape-fear-valley-cancer-center-lillington",
     "status": "open",
     "verified": "2026-12-19"
+  },
+  {
+    "id": "costco-clayton",
+    "name": "Costco",
+    "town": "Clayton",
+    "location": "12649 Clayton Boulevard · West Edge",
+    "source": "https://whatnow.com/charlotte/retail/costco-eyes-clayton-for-first-johnston-county-location/",
+    "status": "proposed",
+    "verified": "2026-12-19",
+    "project_key": "oid:184",
+    "supporting_source": "https://www.bizjournals.com/triad/news/2026/11/19/apartments-join-costco-target-north-carolina-town.html"
+  },
+  {
+    "id": "target-clayton",
+    "name": "Target",
+    "town": "Clayton",
+    "location": "Clayton Boulevard · opening date unconfirmed",
+    "source": "https://www.bizjournals.com/triad/news/2026/11/19/apartments-join-costco-target-north-carolina-town.html",
+    "status": "announced",
+    "verified": "2026-12-19",
+    "center": "West Edge",
+    "supporting_source": "https://www.aol.com/articles/target-could-open-store-triangle-163242000.html"
+  },
+  {
+    "id": "aroma-indian-cuisine-clayton",
+    "name": "Aroma Indian Cuisine",
+    "town": "Clayton",
+    "location": "905 E Main Street",
+    "source": "https://aromanc.com/",
+    "status": "open",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "triangle-coffee-shop-clayton",
+    "name": "Triangle Coffee Shop",
+    "town": "Clayton",
+    "location": "102 E Second Street",
+    "source": "https://www.johnstoncountync.org/listing/triangle-coffee-shop/6736/",
+    "status": "open",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "char-grill-clayton",
+    "name": "Char-Grill",
+    "town": "Clayton",
+    "location": "11581 Clayton Boulevard",
+    "source": "https://www.johnstoncountync.org/listing/char-grill/1319/",
+    "status": "open",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "outback-steakhouse-clayton",
+    "name": "Outback Steakhouse",
+    "town": "Clayton",
+    "location": "11756 Clayton Boulevard",
+    "source": "https://jocoreport.com/outback-steakhouse-opens-in-clayton/",
+    "status": "open",
+    "verified": "2026-12-19"
+  },
+  {
+    "id": "dunkin--clayton",
+    "name": "Dunkin’",
+    "town": "Clayton",
+    "location": "2165 Pritchard Road, Suite B",
+    "source": "https://jocoreport.com/dunkin-celebrates-new-clayton-store-with-donut-giveaway/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "supporting_source": "https://find-open.com/clayton/dunkin-16904077"
+  },
+  {
+    "id": "crescendo-restaurant-and-music-hall-clayton",
+    "name": "Crescendo Restaurant and Music Hall",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite G01",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "the-station-market-clayton",
+    "name": "The Station Market",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 201",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "wisp-candle-studio-clayton",
+    "name": "Wisp Candle Studio",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 303",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "roast-roll-cafe-clayton",
+    "name": "Roast & Roll Cafe",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 101",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "brushes-brows-clayton",
+    "name": "Brushes & Brows",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 301",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "something-art-related-clayton",
+    "name": "Something Art Related",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 303",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "happy-vibes-nutrition-clayton",
+    "name": "Happy Vibes Nutrition",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 102",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "empowered-wellness-clayton",
+    "name": "Empowered Wellness",
+    "town": "Clayton",
+    "location": "231 E Second Street, Suite 302",
+    "source": "https://www.thestationclayton.com/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "The Station Clayton"
+  },
+  {
+    "id": "panera-bread-clayton",
+    "name": "Panera Bread",
+    "town": "Clayton",
+    "location": "81 District Way, Suite 102",
+    "source": "https://www.panerabread.com/en-us/cafe/locations/nc/clayton/81-district-way",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Waterfront District",
+    "supporting_source": "https://flowersnc.com/the-waterfront-district/"
+  },
+  {
+    "id": "waterfront-dental-care-clayton",
+    "name": "Waterfront Dental Care",
+    "town": "Clayton",
+    "location": "81 District Way, Suite 101",
+    "source": "https://flowersnc.com/waterfront-dental/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Waterfront District",
+    "supporting_source": "https://flowersnc.com/the-waterfront-district/"
+  },
+  {
+    "id": "fifth-third-bank-clayton",
+    "name": "Fifth Third Bank",
+    "town": "Clayton",
+    "location": "55 District Way",
+    "source": "https://locations.53.com/nc/clayton/55-district-way.html",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Waterfront District",
+    "supporting_source": "https://flowersnc.com/the-waterfront-district/"
+  },
+  {
+    "id": "at-t-clayton",
+    "name": "AT&T",
+    "town": "Clayton",
+    "location": "29 District Way, Suite 102",
+    "source": "https://www.att.com/stores/north-carolina/clayton/307182",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Waterfront District",
+    "supporting_source": "https://flowersnc.com/the-waterfront-district/"
+  },
+  {
+    "id": "chipotle-clayton",
+    "name": "Chipotle",
+    "town": "Clayton",
+    "location": "29 District Way",
+    "source": "https://jocoreport.com/chipotle-opens-flowers-plantation-location-in-clayton/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Waterfront District",
+    "supporting_source": "https://flowersnc.com/the-waterfront-district/"
+  },
+  {
+    "id": "chick-fil-a-clayton",
+    "name": "Chick-fil-A",
+    "town": "Clayton",
+    "location": "10 SE Flowers Parkway",
+    "source": "https://www.chick-fil-a.com/locations/nc/flowers",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation",
+    "supporting_source": "https://www.chick-fil-a.com/press-room/announcing-chick-fil-a-flowers"
+  },
+  {
+    "id": "autozone-clayton",
+    "name": "AutoZone",
+    "town": "Clayton",
+    "location": "38 SW Flowers Parkway",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "smithfield-s-chicken-n-bar-b-q-clayton",
+    "name": "Smithfield’s Chicken ’N Bar-B-Q",
+    "town": "Clayton",
+    "location": "15 Publix Drive",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "woof-gang-bakery-grooming-clayton",
+    "name": "Woof Gang Bakery & Grooming",
+    "town": "Clayton",
+    "location": "20 Publix Drive, Suite 101",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "the-ups-store-clayton",
+    "name": "The UPS Store",
+    "town": "Clayton",
+    "location": "20 Publix Drive, Suite 104",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "great-clips-clayton",
+    "name": "Great Clips",
+    "town": "Clayton",
+    "location": "20 Publix Drive, Suite 105",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "publix-clayton",
+    "name": "Publix",
+    "town": "Clayton",
+    "location": "24 Publix Drive",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "taco-bell-clayton",
+    "name": "Taco Bell",
+    "town": "Clayton",
+    "location": "25 S Merchant Avenue",
+    "source": "https://flowersnc.com/flowers-marketplace/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Marketplace"
+  },
+  {
+    "id": "petco-clayton",
+    "name": "Petco",
+    "town": "Clayton",
+    "location": "95 Flowers Commerce Drive",
+    "source": "https://flowersnc.com/flowers-crossroads/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Crossroads"
+  },
+  {
+    "id": "flowers-crossroads-dental-clayton",
+    "name": "Flowers Crossroads Dental",
+    "town": "Clayton",
+    "location": "50 Flowers Commerce Drive",
+    "source": "https://flowersnc.com/flowers-crossroads/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Crossroads"
+  },
+  {
+    "id": "mcdonald-s-clayton",
+    "name": "McDonald’s",
+    "town": "Clayton",
+    "location": "24 Flowers Commerce Drive",
+    "source": "https://flowersnc.com/flowers-crossroads/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Crossroads"
+  },
+  {
+    "id": "unc-health-primary-care-clayton",
+    "name": "UNC Health Primary Care",
+    "town": "Clayton",
+    "location": "37 Pineville Boulevard, Suite 101",
+    "source": "https://flowersnc.com/flowers-crossroads/",
+    "status": "open",
+    "verified": "2026-12-19",
+    "center": "Flowers Plantation · Flowers Crossroads"
+  },
+  {
+    "id": "mellow-mushroom-clayton",
+    "name": "Mellow Mushroom",
+    "town": "Clayton",
+    "location": "Flowers Plantation · exact address unconfirmed",
+    "source": "https://flowersnc.com/flowers-crossroads/",
+    "status": "coming_soon",
+    "verified": "2026-12-19",
+    "center": "Flowers Crossroads"
   }
 ]
