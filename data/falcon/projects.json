@@ -1,5 +1,5 @@
 {
-  "falcon \u00b7 capital projects grant": {
+  "falcon · capital projects grant": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -14,9 +14,29 @@
     "link": "https://www.osbm.nc.gov/grants/legislative-grants-database",
     "link_label": "Source checked Dec 17, 2026",
     "manual_review": true,
-    "name": "Falcon \u00b7 Capital projects grant",
+    "name": "Falcon · Capital projects grant",
     "status": "Allocation listed",
     "type": "State capital funding",
     "verified_on": "2026-12-17"
+  },
+  "electronic-sign": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "On April 21, 2025 the board voted unanimously to proceed with an electronic sign subject to checking the pedestal height. Installation remains unconfirmed.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Public signage",
+    "link": "https://town-of-falcon.com/wp-content/uploads/2025/06/Board-Meeting-April-21-2025.pdf#page=2",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "name": "Town electronic sign",
+    "status": "Board motion passed",
+    "type": "Public signage",
+    "verified_on": "2026-12-19"
   }
 }
