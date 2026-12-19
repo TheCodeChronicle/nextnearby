@@ -120,7 +120,10 @@ def business_preview(today, town=None):
 <div class="listing-grid">{''.join(cards)}</div></section>"""
 
 
-WAKE_TOWNS = ["Zebulon","Knightdale","Wake Forest","Wendell","Fuquay-Varina","Holly Springs","Garner","Apex","Cary","Morrisville","Raleigh","Wake County","Rolesville"]
+def wake_scope(root=ROOT):
+    from municipal_directory import roster
+    members = roster(root)["municipalities"].values()
+    return {"Wake County"} | {name for name, _, _, counties in members if counties[0] == "Wake"}
 
 FILTERS = """
 <script>
@@ -136,6 +139,7 @@ FILTERS = """
   c.addEventListener("input",()=>filter(true));
  }
  function filter(update){
+  get("wake-context").hidden=town.value!=="wake-all";
   const terms=query.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
   let n=0;
   for(const card of cards){
@@ -168,7 +172,8 @@ def generate(root=ROOT):
     (out/"registry.json").write_text(json.dumps({"businesses": rows, "developments": dev},
                                                 ensure_ascii=False, indent=2), encoding="utf-8")
     e = escape
-    places = '<option value="wake-all">Wake County area · all 12 towns</option>' + "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
+    wake_towns = wake_scope(root)
+    places = '<option value="wake-all">Wake area · primary municipalities</option>' + "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in STATUS.items())
     if any(b["review_due"] for b in rows):
         options += '<option value="review_due">Review due</option>'
@@ -178,6 +183,7 @@ def generate(root=ROOT):
 #business-controls select{{display:block;max-width:100%}}</style>
 <p>Search proposals, site plans, tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
 <p><a href="../search/?openings=1">Town-reported openings</a> · <a href="?town=wake-all">Wake County area</a> · <a href="https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/SUBDIV_APP/FeatureServer">Wake subdivision GIS</a> · <a href="../announcement-leads/">Announcement leads</a></p>
+<p id="wake-context" hidden>Includes the 12 municipalities with Wake as their primary county. Some locations cross county lines. <a href="../counties/wake/">See all 15 municipalities</a> · <a href="../county-leads/wake/">County commercial permits</a></p>
 <label for="business-query">Business, development, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
 <div id="business-controls"><label>Location<select id="business-town" name="town"><option value="">All locations</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
@@ -207,13 +213,13 @@ def generate(root=ROOT):
             if b.get("coordinate_source"):
                 link += f' · <a href="{e(b["coordinate_source"])}">Location checked {e(b["location_checked"])}</a>' 
         status = "review_due" if b["review_due"] else b["status"]
-        body += f"""<article id="{e(b['id'])}" data-wake="{int(town in WAKE_TOWNS)}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
+        body += f"""<article id="{e(b['id'])}" data-wake="{int(town in wake_towns)}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
 <strong>{e(b['label'])}</strong><h2>{e(name)}</h2><b>{e(town)}</b><p>{e(location)}</p>
 <p>{e(b['match'])} · Checked {e(b['verified'])}</p>
 <a href="{e(b['source'])}" rel="noopener">View source</a>{link}</article>"""
     body += '</div><section id="development-updates"><h2>Development updates</h2><p>These updates cover entire developments. Individual tenant openings may differ.</p><div class="grid">'
     for d in dev:
-        body += f'<article data-wake="{int(d["town"] in WAKE_TOWNS)}" data-town="{e(d["town"])}"><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><a href="{e(d["source"])}">Source checked {e(d["checked"])}</a></article>'
+        body += f'<article data-wake="{int(d["town"] in wake_towns)}" data-town="{e(d["town"])}"><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><a href="{e(d["source"])}">Source checked {e(d["checked"])}</a></article>'
     (out/"index.html").write_text(page("New & Upcoming Businesses",body+"</div></section>"+FILTERS,"../"),encoding="utf-8")
 
 

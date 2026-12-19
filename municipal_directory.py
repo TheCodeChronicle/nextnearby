@@ -75,6 +75,8 @@ def publish(root, catalog, towns, page):
         slug = towns.get(county.casefold()+" county")
         if slug:
             body += f'<p><a href="../../{escape(slug)}/">Browse {escape(county)} County planning records</a></p>'
+        if county == "Wake":
+            body += '<p><a href="../../business-verification/?town=wake-all">Wake area businesses</a> · <a href="../../county-leads/wake/">County commercial permits</a></p>'
         if cards:
             body += ('<label for="query">Find a municipality</label><input id="query" type="search">'
                      '<p id="count" role="status"></p><div class="grid">' + "".join(cards) + '</div>')

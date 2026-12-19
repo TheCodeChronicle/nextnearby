@@ -29,3 +29,10 @@ class RegistryTests(unittest.TestCase):
         self.assertEqual(rows["dutch-bros-coffee-sanford"]["status"],"proposed")
         self.assertEqual(rows["kiichi-ramen-academy"]["status"],"announced")
         self.assertNotIn("chase-gold-leaf", {r["id"] for r in collect(today=date(2026,12,16))})
+
+    def test_wake_scope(self):
+        from publish_business_registry import wake_scope
+        primary = wake_scope() - {"Wake County"}
+        self.assertEqual(len(primary), 12)
+        self.assertTrue({"Raleigh", "Morrisville", "Wake Forest"} <= primary)
+        self.assertFalse({"Clayton", "Angier", "Durham"} & primary)
