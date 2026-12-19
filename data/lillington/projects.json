@@ -68,7 +68,7 @@
       "construction_start": null,
       "proposed": "2026-02-17"
     },
-    "description": "Neills Creek Township \u00b7 Municipal residential application \u00b7 MUDEV2602-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Neills Creek Township · Municipal residential application · MUDEV2602-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2602-0002",
@@ -97,7 +97,7 @@
       "construction_start": null,
       "proposed": "2026-02-19"
     },
-    "description": "Black River Township \u00b7 Municipal residential application \u00b7 MUDEV2602-0003. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Black River Township · Municipal residential application · MUDEV2602-0003. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2602-0003",
@@ -126,7 +126,7 @@
       "construction_start": null,
       "proposed": "2026-02-19"
     },
-    "description": "Black River Township \u00b7 Municipal residential application \u00b7 MUDEV2602-0004. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Black River Township · Municipal residential application · MUDEV2602-0004. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2602-0004",
@@ -155,7 +155,7 @@
       "construction_start": null,
       "proposed": "2026-03-03"
     },
-    "description": "Neills Creek Township \u00b7 Municipal residential application \u00b7 MUDEV2603-0001. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Neills Creek Township · Municipal residential application · MUDEV2603-0001. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2603-0001",
@@ -184,7 +184,7 @@
       "construction_start": null,
       "proposed": "2026-03-05"
     },
-    "description": "Lillington Township \u00b7 Municipal residential application \u00b7 MUDEV2603-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Lillington Township · Municipal residential application · MUDEV2603-0002. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2603-0002",
@@ -213,7 +213,7 @@
       "construction_start": null,
       "proposed": "2026-06-11"
     },
-    "description": "Neills Creek Township \u00b7 Municipal residential application \u00b7 MUDEV2606-0001. County application status only. The marker represents the project area.",
+    "description": "Neills Creek Township · Municipal residential application · MUDEV2606-0001. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2606-0001",
@@ -242,7 +242,7 @@
       "construction_start": null,
       "proposed": "2026-07-16"
     },
-    "description": "Lillington Township \u00b7 Municipal residential application \u00b7 MUDEV2607-0001. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
+    "description": "Lillington Township · Municipal residential application · MUDEV2607-0001. County application status only. The marker represents the project area. The file has a closing date but still says under review.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2607-0001",
@@ -271,7 +271,7 @@
       "construction_start": null,
       "proposed": "2026-07-23"
     },
-    "description": "Black River Township \u00b7 Municipal residential application \u00b7 MUDEV2607-0002. County application status only. The marker represents the project area.",
+    "description": "Black River Township · Municipal residential application · MUDEV2607-0002. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2607-0002",
@@ -300,7 +300,7 @@
       "construction_start": null,
       "proposed": "2026-11-13"
     },
-    "description": "Lillington Township \u00b7 Municipal residential application \u00b7 MUDEV2611-0001. County application status only. The marker represents the project area.",
+    "description": "Lillington Township · Municipal residential application · MUDEV2611-0001. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2611-0001",
@@ -329,7 +329,7 @@
       "construction_start": null,
       "proposed": "2026-11-19"
     },
-    "description": "Black River Township \u00b7 Municipal residential application \u00b7 MUDEV2611-0002. County application status only. The marker represents the project area.",
+    "description": "Black River Township · Municipal residential application · MUDEV2611-0002. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2611-0002",
@@ -358,7 +358,7 @@
       "construction_start": null,
       "proposed": "2026-12-07"
     },
-    "description": "Lillington Township \u00b7 Municipal residential application \u00b7 MUDEV2612-0001. County application status only. The marker represents the project area.",
+    "description": "Lillington Township · Municipal residential application · MUDEV2612-0001. County application status only. The marker represents the project area.",
     "first_seen": "2026-12-17",
     "group": "homes",
     "key": "harnett:mudev2612-0001",
@@ -378,7 +378,7 @@
     "type": "Municipal residential application",
     "verified_on": "2026-12-19"
   },
-  "publix \u2013 lillington village": {
+  "publix – lillington village": {
     "baseline": true,
     "dates": {
       "approved": null,
@@ -386,15 +386,18 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "2028 target; shopping center planned",
+    "description": "Branch Properties acquired 14.9 acres at North Main and Pine State for a planned 75,525-square-foot center. Publix is the announced anchor. The developer’s 2028 estimate is not a confirmed opening date.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://rebusinessonline.com/branch-properties-acquires-site-in-lillington-north-carolina-for-publix-anchored-shopping-center/",
     "link_label": "Research source",
-    "name": "Publix \u2013 Lillington Village",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "name": "Publix – Lillington Village",
+    "status": "Proposed",
+    "type": "Non-Residential",
+    "additional_source": "https://shoppingcenterbusiness.com/branch-properties-acquires-site-in-lillington-north-carolina-for-publix-anchored-shopping-center/",
+    "manual_review": true,
+    "verified_on": "2026-12-19"
   },
   "tractor supply": {
     "baseline": false,
@@ -415,5 +418,25 @@
     "status": "Open",
     "type": "Non-Residential",
     "verified_on": "2026-12-16"
+  },
+  "byrd industrial site b access road": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "A $500,000 railroad grant supports engineering, clearing and grading for an access road serving 58 developable acres. No industrial tenant has been announced in the grant notice.",
+    "first_seen": "2026-12-19",
+    "group": "other",
+    "kind": "Industrial infrastructure",
+    "type": "Industrial infrastructure",
+    "link": "https://harnettedc.org/press-releases.asp?bid=3249",
+    "link_label": "Source checked Dec 19, 2026",
+    "manual_review": true,
+    "verified_on": "2026-12-19",
+    "name": "Byrd Industrial Site B access road",
+    "status": "Grant awarded"
   }
 }
