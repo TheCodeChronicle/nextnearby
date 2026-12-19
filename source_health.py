@@ -50,7 +50,7 @@ def main():
                         outcome=json.loads(cache.read_text())
                         row["alternatives"].append({"label":label,"url":"../county-leads/"+county_slug+"/","status":outcome.get("coverage","unknown")})
             rows.append(row)
-    for slug,name in (("harnett","Harnett County permits"),("harnett-projects","Harnett County planning projects"),("orange","Orange County"),("durham-region","Durham City and County"),("johnston","Johnston County")):
+    for slug,name in (("wake","Wake County permits"),("harnett","Harnett County permits"),("harnett-projects","Harnett County planning projects"),("orange","Orange County"),("durham-region","Durham City and County"),("johnston","Johnston County")):
         path = ROOT/"data"/"county-leads"/(slug+".json")
         d = json.loads(path.read_text()) if path.exists() else {}
         rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})

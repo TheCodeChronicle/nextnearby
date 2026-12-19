@@ -217,3 +217,18 @@ class PublicApiTests(unittest.TestCase):
 
     def test_fuquay_wake_permit_district(self):
         self.assertEqual(public_api.WAKE_DISTRICTS["fuquay-varina"],"Fuquay Varina")
+
+    def test_wake_county_isolated(self):
+        def fetch(url):
+            if "returnDistinctValues" in url:
+                return {"features":[{"attributes":{"DISTRICT":d}} for d in ("Wake County","Knightdale")]}
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.WAKE_FIELDS.split(",")]}
+            return {"features":[{"attributes":dict(OBJECTID=i,PERMIT_NUMBER=str(i),
+                DISTRICT=d,PERMIT_TYPE="Commercial Building",WORK_CLASS="New Building",
+                PROPOSED_USE="Retail")} for i,d in enumerate(("Knightdale","Wake County","Raleigh"))]}
+        rows=public_api.fetch_wake_county(date(2026,12,19),fetch)
+        self.assertEqual([r["number"] for r in rows],["1"])
+        for data in ({"features":[]},{"error":{}},{"features":[],"exceededTransferLimit":True}):
+            with self.assertRaises(RuntimeError):
+                public_api.fetch_wake_county(date(2026,12,19),lambda url:data)

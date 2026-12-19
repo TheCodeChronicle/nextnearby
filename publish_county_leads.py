@@ -8,7 +8,7 @@ from johnston_permits import fetch_johnston
 import render
 
 ROOT = Path(__file__).resolve().parent
-SOURCES = {"harnett-projects": ("Harnett County planning projects", public_api.fetch_harnett_projects), "johnston": ("Johnston County", fetch_johnston), "durham-region": ("Durham City and County", public_api.fetch_durham_region), "harnett": ("Harnett County", public_api.fetch_harnett_permits), "orange": ("Orange County", lambda today: public_api.fetch_orange_projects())}
+SOURCES = {"wake": ("Wake County", public_api.fetch_wake_county), "harnett-projects": ("Harnett County planning projects", public_api.fetch_harnett_projects), "johnston": ("Johnston County", fetch_johnston), "durham-region": ("Durham City and County", public_api.fetch_durham_region), "harnett": ("Harnett County", public_api.fetch_harnett_permits), "orange": ("Orange County", lambda today: public_api.fetch_orange_projects())}
 
 def main():
     today = datetime.now(ZoneInfo("America/New_York")).date()

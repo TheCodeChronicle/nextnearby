@@ -236,10 +236,29 @@ WAKE = "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/Build
 WAKE_FIELDS = "OBJECTID,PERMIT_NUMBER,APPLICATION_DATE,ISSUE_DATE,FINALED_DATE,PERMIT_STATUS,DISTRICT,PERMIT_TYPE,WORK_CLASS,PROPOSED_USE"
 WAKE_DISTRICTS = {"fuquay-varina":"Fuquay Varina","knightdale":"Knightdale","wendell":"Wendell","rolesville":"Rolesville","zebulon":"Zebulon"}
 
+def fetch_wake_county(today, fetch_fn=fetch_json):
+    """Use explicit county districts only. Never infer a district from a postal city."""
+    q = urlencode({"where":"DISTRICT IS NOT NULL", "outFields":"DISTRICT",
+                   "returnDistinctValues":"true", "returnGeometry":"false", "f":"json"})
+    data = fetch_fn(WAKE+"/query?"+q)
+    if "error" in data or data.get("exceededTransferLimit") or not isinstance(data.get("features"),list):
+        raise RuntimeError("Could not verify Wake permit districts")
+    allowed = {"wake county", "unincorporated wake county", "wake county unincorporated",
+               "wake county (unincorporated)", "unincorporated"}
+    districts = {f["attributes"]["DISTRICT"] for f in data["features"]}
+    matches = sorted(d for d in districts if isinstance(d,str) and d.casefold() in allowed)
+    if not matches:
+        raise RuntimeError("No recognized Wake County permit district")
+    return [row for district in matches for row in _wake_district(district,today,fetch_fn)]
+
+
 def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
+    return _wake_district(WAKE_DISTRICTS[slug],today,fetch_fn)
+
+
+def _wake_district(district, today, fetch_fn):
     from datetime import timedelta
     from devmap import _day
-    district = WAKE_DISTRICTS[slug]
     meta = fetch_fn(WAKE + "?f=json")
     if not set(WAKE_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
         raise RuntimeError("Wake permit schema changed")

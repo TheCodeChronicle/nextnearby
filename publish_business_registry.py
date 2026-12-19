@@ -120,11 +120,14 @@ def business_preview(today, town=None):
 <div class="listing-grid">{''.join(cards)}</div></section>"""
 
 
+WAKE_TOWNS = ["Zebulon","Knightdale","Wake Forest","Wendell","Fuquay-Varina","Holly Springs","Garner","Apex","Cary","Morrisville","Raleigh","Wake County","Rolesville"]
+
 FILTERS = """
 <script>
 (()=>{
  const get=id=>document.getElementById(id);
  const query=get("business-query"),town=get("business-town"),status=get("business-status");
+ const inScope=card=>!town.value || (town.value==="wake-all" ? card.dataset.wake==="1" : card.dataset.town===town.value);
  const cards=[...document.querySelectorAll("#directory article")];
  const params=new URLSearchParams(location.search);
  for(const c of [query,town,status]){
@@ -136,11 +139,14 @@ FILTERS = """
   const terms=query.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
   let n=0;
   for(const card of cards){
-   card.hidden=!!((town.value&&card.dataset.town!==town.value)||(status.value&&card.dataset.status!==status.value)
+   card.hidden=!!(!inScope(card)||(status.value&&card.dataset.status!==status.value)
      ||!terms.every(t=>card.dataset.key.toLowerCase().includes(t)));
    if(!card.hidden)n++;
   }
-  get("business-count").textContent=n?n+" of "+cards.length+" businesses":"No matches. Try another town or clear filters.";
+  const updates=[...document.querySelectorAll("#development-updates article")];
+  for(const card of updates)card.hidden=!inScope(card)||!!status.value||!terms.every(t=>card.textContent.toLowerCase().includes(t));
+  get("development-updates").hidden=!updates.some(card=>!card.hidden);
+  get("business-count").textContent=n?n+" of "+cards.length+" businesses":get("development-updates").hidden?"No matches. Try another town or clear filters.":"No business matches. See development updates below.";
   if(update){
    const p=new URLSearchParams();
    for(const c of [query,town,status])if(c.value)p.set(c.name,c.value);
@@ -162,17 +168,17 @@ def generate(root=ROOT):
     (out/"registry.json").write_text(json.dumps({"businesses": rows, "developments": dev},
                                                 ensure_ascii=False, indent=2), encoding="utf-8")
     e = escape
-    places = "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
+    places = '<option value="wake-all">Wake County area · all 12 towns</option>' + "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in STATUS.items())
     if any(b["review_due"] for b in rows):
         options += '<option value="review_due">Review due</option>'
-    body = f"""<style>#directory article{{scroll-margin-top:90px}}#directory article:target{{outline:3px solid var(--brand)}}
+    body = f"""<style>#directory article[hidden],#development-updates[hidden],#development-updates article[hidden]{{display:none!important}}#directory article{{scroll-margin-top:90px}}#directory article:target{{outline:3px solid var(--brand)}}
 #directory strong{{color:var(--brand);font-size:14px}}#directory h2{{margin-top:6px}}
 #business-query{{width:100%;min-width:0}}#business-controls{{display:flex;align-items:end;gap:10px;flex-wrap:wrap}}
 #business-controls select{{display:block;max-width:100%}}</style>
 <p>Search proposals, site plans, tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
-<p><a href="../search/?openings=1">Town-reported openings</a> · <a href="../announcement-leads/">Announcement leads</a></p>
-<label for="business-query">Business, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
+<p><a href="../search/?openings=1">Town-reported openings</a> · <a href="?town=wake-all">Wake County area</a> · <a href="https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/SUBDIV_APP/FeatureServer">Wake subdivision GIS</a> · <a href="../announcement-leads/">Announcement leads</a></p>
+<label for="business-query">Business, development, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
 <div id="business-controls"><label>Location<select id="business-town" name="town"><option value="">All locations</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
 <button id="business-clear">Clear filters</button></div>
@@ -201,14 +207,14 @@ def generate(root=ROOT):
             if b.get("coordinate_source"):
                 link += f' · <a href="{e(b["coordinate_source"])}">Location checked {e(b["location_checked"])}</a>' 
         status = "review_due" if b["review_due"] else b["status"]
-        body += f"""<article id="{e(b['id'])}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
+        body += f"""<article id="{e(b['id'])}" data-wake="{int(town in WAKE_TOWNS)}" data-town="{e(town)}" data-status="{status}" data-key="{e(key)}">
 <strong>{e(b['label'])}</strong><h2>{e(name)}</h2><b>{e(town)}</b><p>{e(location)}</p>
 <p>{e(b['match'])} · Checked {e(b['verified'])}</p>
 <a href="{e(b['source'])}" rel="noopener">View source</a>{link}</article>"""
-    body += '</div><h2>Development updates</h2><p>These updates cover entire developments. Individual tenant openings may differ.</p><div class="grid">'
+    body += '</div><section id="development-updates"><h2>Development updates</h2><p>These updates cover entire developments. Individual tenant openings may differ.</p><div class="grid">'
     for d in dev:
-        body += f'<article><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><a href="{e(d["source"])}">Source checked {e(d["checked"])}</a></article>'
-    (out/"index.html").write_text(page("New & Upcoming Businesses",body+"</div>"+FILTERS,"../"),encoding="utf-8")
+        body += f'<article data-wake="{int(d["town"] in WAKE_TOWNS)}" data-town="{e(d["town"])}"><h2>{e(d["name"])}</h2><p>{e(d["town"])} · {e(d["status"])} {"(review due)" if d["review_due"] else ""}</p><a href="{e(d["source"])}">Source checked {e(d["checked"])}</a></article>'
+    (out/"index.html").write_text(page("New & Upcoming Businesses",body+"</div></section>"+FILTERS,"../"),encoding="utf-8")
 
 
 if __name__ == "__main__":

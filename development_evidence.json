@@ -25,5 +25,41 @@
     "status": "Individual business openings reported",
     "source": "https://www.wendellfalls.com/whats-happening/blog/posts-by-date/2025/september/two-new-businesses-open-at-treelight-square/",
     "checked": "2026-12-16"
+  },
+  {
+    "id": "zebulon-village",
+    "town": "Zebulon",
+    "application": null,
+    "name": "Zebulon Village",
+    "status": "Grocery-anchored retail proposed. No grocery tenant confirmed.",
+    "source": "https://www.townofzebulon.org/o/planning/page/zebulon-village-planned-development",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "holland-church-5316",
+    "town": "Wake County",
+    "application": null,
+    "name": "5316 Holland Church Road subdivision",
+    "status": "County staff reported preliminary approval in February 2025 in unincorporated Wake County. Current construction status unverified.",
+    "source": "https://s3.us-west-1.amazonaws.com/wakegov.com.if-us-west-1/s3fs-public/documents/2025-02/Garner%20ETJ%20Report%20Feb.pdf#page=13",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "new-hill-data-center",
+    "town": "Wake County",
+    "application": null,
+    "name": "New Hill data center proposal",
+    "status": "Developer withdrew the Apex annexation and rezoning applications in March 2026.",
+    "source": "https://indyweek.com/news/apex-data-center-application-withdrawn-by-developer/",
+    "checked": "2026-12-19"
+  },
+  {
+    "id": "north-hills-bistro",
+    "town": "Raleigh",
+    "application": null,
+    "name": "North Hills replacement for Las Ramblas",
+    "status": "Developer announced a new European bistro in December 2026. Opening unconfirmed.",
+    "source": "https://www.visitnorthhills.com/news/conor-delaney-jordan-jospeh",
+    "checked": "2026-12-19"
   }
 ]
