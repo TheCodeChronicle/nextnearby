@@ -27,6 +27,14 @@ try{
  assert.equal((await fetch(base+'/check',{method:'POST',headers:{origin:'https://elsewhere.onrender.com'},body:'check'})).status,403);
  const data=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(data.rows.length,6);
+ assert(data.rows.every(r=>r[0].length===13));
+ const id=Object.keys(data.listings)[0];
+ for(const event of [{event:'outbound',page:'business-verification',via:'example.org',screen:'small',item:id},{event:'town',page:'map',via:'clayton',screen:'medium'}]){
+  assert.equal((await fetch(base+'/event',{method:'POST',headers:{origin},body:JSON.stringify(event)})).status,204);
+ }
+ const next=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
+ assert(next.rows.some(r=>r[5]==='small'&&r[6]===id));
+ assert(next.rows.some(r=>r[1]==='town'&&r[3]==='clayton'));
  for(const ctx of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
  assert.equal(events.length,6);
  console.log('PASS: traffic, privacy, history, validation and authenticated report');

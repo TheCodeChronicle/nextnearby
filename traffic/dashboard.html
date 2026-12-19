@@ -1,32 +1,86 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby | Traffic</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:5vw 20px;font:16px/1.5 system-ui;color:#122841;background:#f3f6fa}header{font-weight:800;color:#01665d}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.05em;margin:8px 0}h2{font-size:18px;margin:0 0 12px}button,input,textarea{border:1px solid #bfccd9;padding:12px;border-radius:10px;font:inherit;max-width:100%}button{background:#00665d;color:white;border:0;font-weight:650;cursor:pointer}[hidden]{display:none!important}form,nav{display:flex;gap:8px;flex-wrap:wrap}p,small{color:#50637a}#charts,#cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:18px 0}#cards{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}article,details{background:white;border-radius:16px;border:1px solid #dce4ef;padding:18px;min-width:0}strong{font-size:30px;display:block}summary{cursor:pointer}textarea{width:100%}.row{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;font-size:14px}b{font-variant-numeric:tabular-nums}a{color:#00665d}
+#filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px}label{font-size:13px;font-weight:650;max-width:100%}select{font:16px system-ui;background:white;border:1px solid #bfccd9;padding:11px;border-radius:10px;color:inherit;max-width:100%}label input,label select{display:block;margin-top:4px}#cards article{border-top:4px solid #008578}#charts article{max-height:410px;overflow:auto}.row{gap:14px;padding:10px 4px}#charts h2{position:sticky;top:-18px;background:white;padding:9px 0}nav button:not(:first-child),#reset{background:#dae9ef;color:#12324a}button{cursor:pointer}#notice{font-size:15px}
 </style>
 <header>NextNearby / Owner reports</header><h1>Website traffic</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>View live totals</button></form>
-<p id="notice" role="status">Use REPORT_KEY from this service’s Environment settings in Render. The key stays in this tab.</p>
+<p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. The key stays in this tab.</p>
 <nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Clear report</button></nav>
+<div id="filters" hidden>
+<label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
+<label>Page<select id="scope"><option value="">All pages</option></select></label>
+<label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
+<button id="reset">Clear filters</button></div><p id="period"></p>
 <div id="cards"></div><div id="charts"></div>
-<details><summary>Review older Render logs</summary><p>Filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
-<p>Live counts reset when the server restarts. Dates use UTC. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
+<details><summary>Import a report or Render logs</summary><p>Paste exported JSON here or filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
+<p>Live counts reset when the server restarts. Dates and hours use Eastern time. Older daily exports retain their UTC date. Counts are events, not unique people. Town selections count dropdown changes. Listing clicks count external links on business cards. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
 <script>
 const el=id=>document.getElementById(id);
 let report,token='';
 function node(tag,text,parent){let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
-function show(data,label){
- report=data;el('notice').textContent=label;el('actions').hidden=false;el('refresh').hidden=!token;el('login').hidden=!!token;
+let all=[],names={};
+const zone=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'});
+function local(h){return h.length===10?h:zone.format(new Date(h+':00:00Z'))}
+function channel(d){
+ if(d==='direct')return 'Direct or unknown';
+ if(/(^|\.)(google|bing|yahoo|duckduckgo|brave)\./.test(d))return 'Search';
+ if(/(^|\.)(facebook|instagram|linkedin|reddit|pinterest|tiktok|nextdoor|x|t)\.(com|co)$/.test(d))return 'Social';
+ if(d==='thecodechronicle.github.io')return 'Previous site';
+ return 'Other referrals';
+}
+const screens={small:'Under 768 px',medium:'768–1023 px',large:'1024 px or wider',unknown:'Unknown'};
+function show(data,label,labels={}){
+ all=data;names=labels;el('notice').textContent=label;el('actions').hidden=false;el('filters').hidden=false;el('refresh').hidden=!token;el('login').hidden=!!token;
+ const scope=el('scope'),old=scope.value;scope.replaceChildren(new Option('All pages',''));
+ for(const page of [...new Set(data.map(r=>r[2]))].sort())scope.add(new Option(page,page));
+ scope.value=old;draw()
+}
+function draw(){
+ const from=el('from').value,to=el('to').value,page=el('scope').value,size=el('size').value;
+ const data=report=all.filter(r=>{
+  const day=local(r[0]).slice(0,10);
+  return (!from||day>=from)&&(!to||day<=to)&&(!page||r[2]===page)&&(!size||size===(r[5]||'unknown'))
+ });
+ const dates=data.map(r=>local(r[0]).slice(0,10)).sort();
+ el('period').textContent=dates.length?'Recorded events · '+dates[0]+' to '+dates.at(-1)+' · Eastern time':'No events in this selection.';
  const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();
- for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',leave:'Page departures'})){
- const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0),box)}
- for(const [name,event,field] of [['Inbound domains','entry',3],['Outbound domains','outbound',3],['Landing pages','entry',2],['Pages sending visitors out','outbound',2],['Top pages','view',2],['Views by date','view',0],['Internal paths','internal',5],['Time visible before departure','leave',3]]){
- const counts=new Map();for(const r of data)if(r[1]===event){const k=field===5?r[2]+' → '+r[3]:r[field];counts.set(k,(counts.get(k)||0)+r[4])}
- const box=node('article','',charts);node('h2',name,box);if(!counts.size)node('small','No events yet',box);
- for(const [key,n] of [...counts].sort((a,b)=>field===0?b[0].localeCompare(a[0]):b[1]-a[1]).slice(0,15)){const row=node('div','',box);row.className='row';node('span',key,row);node('b',n,row)}
+ for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',town:'Town selections',leave:'Departures'})){
+ const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0).toLocaleString(),box)}
+ for(const [name,event,field,chrono] of [
+ ['Views by date','view',r=>local(r[0]).slice(0,10),true],
+ ['Views by hour · ET','view',r=>r[0].length>10?local(r[0]).slice(-2)+':00':null,true],
+ ['Entry channels','entry',r=>channel(r[3])],['Screen widths','view',r=>screens[r[5]]||'Unknown'],
+ ['Top pages','view',r=>r[2]],['Town selections','town',r=>r[3]],
+ ['Inbound domains','entry',r=>r[3]],['Landing pages','entry',r=>r[2]],
+ ['Referrer → landing page','entry',r=>r[3]+' → '+r[2]],
+ ['Internal paths','internal',r=>r[2]+' → '+r[3]],
+ ['Business listing clicks','outbound',r=>r[6]&&(names[r[6]]||r[6])],
+ ['Outbound domains','outbound',r=>r[3]],
+ ['Page → external site','outbound',r=>r[2]+' → '+r[3]],
+ ['Time visible before departure','leave',r=>r[3]],
+ ['Page departures','leave',r=>r[2]],['View type','view',r=>r[3]]
+ ]){
+ const counts=new Map();let total=0;
+ for(const r of data)if(r[1]===event){const k=field(r);if(k){counts.set(k,(counts.get(k)||0)+r[4]);total+=r[4]}}
+ const box=node('article','',charts);node('h2',name,box);if(!counts.size)node('small','No matching events',box);
+ for(const [key,n] of [...counts].sort((a,b)=>chrono?a[0].localeCompare(b[0]):b[1]-a[1])){
+ const row=node('div','',box);row.className='row';const pct=100*n/total;
+ row.style.background='linear-gradient(to right,#ddf4ef '+pct+'%,transparent '+pct+'%)';
+ node('span',key,row);node('b',n+' · '+pct.toFixed(1)+'%',row).style.whiteSpace='nowrap'}
  }}
-async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load. Check your report key.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString())}catch(e){el('notice').textContent=e.message}}
+el('filters').onchange=draw;
+el('reset').onclick=()=>{for(const k of ['from','to','scope','size'])el(k).value='';draw()};
+async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load. Check your report key.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings)}catch(e){el('notice').textContent=e.message}}
 el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
 el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
-el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_day','event','page','via','count'],rows:report})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
-el('read').onclick=()=>{const rows=[];for(const line of el('logs').value.split('\n')){const m=line.match(/NN_TRAFFIC (\{[^{}]+\})/);if(m)try{let r=JSON.parse(m[1]);if([r.at,r.event,r.page,r.via].every(s=>typeof s==='string'))rows.push([r.at.slice(0,10),r.event,r.page,r.via,1])}catch{}}
-if(rows.length){el('logs').value='';show(rows,'Imported '+rows.length+' log events · separate from live totals')}else el('notice').textContent='No matching event lines found.'};
+el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+el('read').onclick=()=>{
+ const raw=el('logs').value;let rows=[],labels={};
+ try{const obj=JSON.parse(raw);if(Array.isArray(obj.rows)){rows=obj.rows;labels=obj.listings||{}}}catch{}
+ if(!rows.length)for(const line of raw.split('\n')){
+ const m=line.match(/NN_TRAFFIC (\{[^{}]+\})/);if(m)try{const r=JSON.parse(m[1]);rows.push([r.at.slice(0,13),r.event,r.page,r.via,1,r.screen||'unknown',r.listing||''])}catch{}}
+ rows=rows.filter(r=>Array.isArray(r)&&r.slice(0,4).every(x=>typeof x==='string')&&/^\d{4}-\d\d-\d\d(T\d\d)?$/.test(r[0])&&Number.isFinite(Date.parse(r[0].length===10?r[0]:r[0]+':00:00Z'))&&Number.isSafeInteger(r[4])&&r[4]>0&&(!r[6]||typeof r[6]==='string'));
+ if(rows.length){el('logs').value='';show(rows,'Imported report · separate from live totals',{...names,...labels})}else el('notice').textContent='No matching report rows or log lines found.';
+};
 </script></html>

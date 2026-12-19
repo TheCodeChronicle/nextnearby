@@ -11,10 +11,12 @@
   const page=route(new URL(location.href));
   if(!page)return;
   window.nnTrafficActive=true;
-  function send(event,via){
+  const width=window.innerWidth;
+  const screen=!width?'unknown':width<768?'small':width<1024?'medium':'large';
+  function send(event,via,item=''){
     try{
       fetch('https://nextnearby-traffic.onrender.com/event',{
-        method:'POST',body:JSON.stringify({event,page,via}),keepalive:true,
+        method:'POST',body:JSON.stringify({event,page,via,screen,item}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
     }catch{}
@@ -46,8 +48,16 @@
     if(url.href.startsWith(base)){
       const dest=route(url);
       if(dest&&dest!==page)send('internal',dest);
-    }else send('outbound',url.hostname);
+    }else{
+      const card=page==='business-verification'?link.closest?.('#directory article[id]'):null;
+      send('outbound',url.hostname,card?.id||'');
+    }
   }
+  document.addEventListener('change',e=>{
+    if(!active||!e.isTrusted||!['town','map-town','business-town'].includes(e.target.id))return;
+    const town=e.target.value.toLowerCase().trim().replace(/ +/g,'-');
+    if(allowed.has(town))send('town',town);
+  });
   document.addEventListener('visibilitychange',visibility);
   document.addEventListener('prerenderingchange',()=>start(false));
   window.addEventListener('click',click);
