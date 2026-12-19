@@ -4,18 +4,26 @@ Direct project caches only. County leads and unassigned candidates excluded. Sha
 
 Research queue — Check primary source (205) · Compare existing project (93) · Compare registry location (38) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
 
-Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (22), Garner (3), Harnett County (4), Holly Springs (10), Hope Mills (3), Knightdale (2), Lillington (2), Pittsboro (4), Sanford (18), Smithfield (1), Southern Pines (2), Wendell (5). Names are screening matches only.
+Business directory by town — Aberdeen (2), Angier (1), Cameron (1), Clayton (1), Dunn (1), Erwin (1), Fayetteville (1), Fuquay-Varina (22), Garner (3), Harnett County (4), Holly Springs (10), Hope Mills (3), Knightdale (2), Lillington (2), Pittsboro (4), Sanford (18), Smithfield (1), Southern Pines (2), Wendell (5). Names are screening matches only.
 
 | Location | Area | Regions | Priority | Records | Business | Homes | Agendas | Configured | Project feed | Last source success | Latest manual check | Errors | Mapped | Unmapped | Research |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Cameron | Moore | nc-fayetteville | Critical | 1 | 1 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Find housing · Check GIS/API · Check agenda archive |
+| Candor | Montgomery | nc-fayetteville | Critical | 1 | 0 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Falcon | Cumberland | nc-fayetteville | Critical | 1 | 0 | 0 | 0 | minutes_archive | not_connected | 2026-12-18 | 2026-12-17 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Foxfire | Moore | nc-fayetteville | Critical | 1 | 0 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Godwin | Cumberland | nc-fayetteville | Critical | 1 | 0 | 0 | 0 |  | not_connected | — | 2026-12-17 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Linden | Cumberland | nc-fayetteville | Critical | 1 | 0 | 0 | 0 |  | not_connected | — | 2026-12-17 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Pinebluff | Moore | nc-fayetteville | Critical | 1 | 0 | 0 | 9 | pdflist | not_connected | 2026-12-18 | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Read 9 metadata-only packets · Find commercial projects · Find housing · Check GIS/API |
+| Robbins | Moore | nc-fayetteville | Critical | 1 | 0 | 0 | 4 | civicclerk | not_connected | 2026-12-18 | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Read 4 metadata-only packets · Find commercial projects · Find housing · Check GIS/API |
 | Stedman | Cumberland | nc-fayetteville | Critical | 1 | 0 | 1 | 0 |  | not_connected | — | 2026-12-17 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Check GIS/API · Check agenda archive |
+| Taylortown | Moore | nc-fayetteville | Critical | 1 | 1 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Find housing · Check GIS/API · Check agenda archive |
 | Wade | Cumberland | nc-fayetteville | Critical | 1 | 0 | 0 | 0 | minutes_archive | not_connected | 2026-12-18 | 2026-12-17 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Whispering Pines | Moore | nc-fayetteville | Critical | 1 | 0 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 1 | Verify 1 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Carthage | Moore | nc-fayetteville | Critical | 2 | 0 | 0 | 27 | pdflist | not_connected | 2026-12-18 | 2026-12-18 |  | 0 | 2 | Verify 2 missing map locations · Read 27 metadata-only packets · Find commercial projects · Find housing · Check GIS/API |
 | Eastover | Cumberland | nc-fayetteville | Critical | 2 | 1 | 1 | 0 | minutes_archive | not_connected | 2026-12-18 | 2026-12-17 |  | 0 | 2 | Verify 2 missing map locations · Check GIS/API · Check agenda archive |
 | Pinehurst | Moore | nc-fayetteville | Critical | 2 | 0 | 0 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 2 | Verify 2 missing map locations · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Vass | Moore | nc-fayetteville | Critical | 2 | 0 | 1 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 2 | Verify 2 missing map locations · Find commercial projects · Check GIS/API · Check agenda archive |
 | Aberdeen | Moore | nc-fayetteville | Critical | 4 | 2 | 2 | 0 |  | not_connected | — | 2026-12-18 |  | 0 | 4 | Verify 4 missing map locations · Check GIS/API · Check agenda archive |
 | Spring Lake | Cumberland | nc-fayetteville | Critical | 4 | 1 | 1 | 1 | pdflist | not_connected | 2026-12-18 | 2026-12-17 |  | 2 | 2 | Verify 2 missing map locations · Check GIS/API |
 | Kenly | Johnston | nc-triangle | Critical | 6 | 1 | 1 | 38 | pdflist | not_connected | 2026-12-18 | 2026-12-17 | agendas | 0 | 6 | Verify 6 missing map locations · Repair sources · Check GIS/API |
@@ -80,8 +88,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Burlington | Alamance | nc-triad, nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Cabarrus County | Cabarrus | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Calabash | Brunswick | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Cameron | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Candor | Montgomery | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Canton | Haywood | nc-asheville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Carolina Beach | New Hanover | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Carolina Shores | Brunswick | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -109,7 +115,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Flat Rock | Henderson | nc-asheville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Fletcher | Henderson | nc-asheville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Forsyth County | Forsyth | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Foxfire | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Franklinville | Randolph | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Gaston County | Gaston | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Gastonia | Gaston | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -193,7 +198,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Pembroke | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Pender County | Pender | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Pine Level | Johnston | nc-triangle | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Pinebluff | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Pineville | Mecklenburg | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Pleasant Garden | Guilford | nc-triad, nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Princeton | Johnston | nc-triangle | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -206,7 +210,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Raynham | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Red Springs | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Rennert | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Robbins | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Robeson County | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Rowland | Robeson | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Rural Hall | Forsyth | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -231,7 +234,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Sunset Beach | Brunswick | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Surf City | Pender | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Swepsonville | Alamance | nc-triad, nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Taylortown | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Thomasville | Davidson | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Tobaccoville | Forsyth | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Topsail Beach | Pender | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -240,7 +242,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Union County | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Unionville | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Varnamtown | Brunswick | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Vass | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wake County | Greater Raleigh | nc-triangle | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Walkertown | Forsyth | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wallace | Duplin | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
@@ -251,7 +252,6 @@ Business directory by town — Aberdeen (2), Angier (1), Clayton (1), Dunn (1), 
 | Weaverville | Buncombe | nc-asheville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Weddington | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wesley Chapel | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Whispering Pines | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Whitsett | Guilford | nc-triad, nc-mebane | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wilmington | New Hanover | nc-wilmington | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Wilson's Mills | Johnston | nc-triangle | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |

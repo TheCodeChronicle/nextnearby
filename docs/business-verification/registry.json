@@ -46,6 +46,19 @@
       "match": "Independent business evidence"
     },
     {
+      "id": "carthage-street-trading",
+      "name": "Carthage Street Trading Co.",
+      "town": "Cameron",
+      "project_key": "carthage-street-trading",
+      "status": "open",
+      "location": "403 Carthage Street",
+      "source": "https://www.thepilot.com/business/carthage-street-trading-co-opens-in-cameron/article_96d748a8-eaa4-49fa-87a4-7c32c9c6a41a.html",
+      "verified": "2026-12-18",
+      "review_due": false,
+      "label": "Verified open",
+      "match": "Independent business evidence"
+    },
+    {
       "id": "mavis-clayton",
       "name": "Mavis Tires & Brakes",
       "status": "open",
