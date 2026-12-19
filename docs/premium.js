@@ -1,3 +1,9 @@
+
+;(()=>{if(location.origin!=='https://thecodechronicle.github.io'||window.nnTrafficLoading)return;
+window.nnTrafficLoading=true;
+const script=document.createElement('script');
+script.src='/wake-watch/traffic.js';script.referrerPolicy='no-referrer';document.head.append(script);
+})();
 "use strict";
 (()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");let theme="system";try{theme=localStorage.getItem("nextnearby-theme")||"system"}catch(e){}if(!["system","light","dark"].includes(theme))theme="system";function apply(){if(theme==="system")delete document.body.dataset.theme;else document.body.dataset.theme=theme;appearance.textContent=theme[0].toUpperCase()+theme.slice(1);appearance.setAttribute("aria-label","Appearance: "+theme+". Change appearance");}appearance.addEventListener("click",()=>{theme=["system","light","dark"][(["system","light","dark"].indexOf(theme)+1)%3];try{localStorage.setItem("nextnearby-theme",theme)}catch(e){}apply()});apply();for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
 const normalize = text => text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();

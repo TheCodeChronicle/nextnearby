@@ -1,0 +1,31 @@
+import {readFileSync} from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
+import {once} from 'node:events';
+const token=randomBytes(32).toString('hex'), port=19322, base='http://127.0.0.1:'+port;
+const child=spawn(process.execPath,['traffic/server.mjs'],{env:{...process.env,PORT:port,REPORT_KEY:token}});
+try{
+ for(let i=0;i<40;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ const origin='https://thecodechronicle.github.io',handlers={},events=[];
+ const on=(name,handler)=>handlers[name]=handler;
+ let clock=0;
+ const context={window:{addEventListener:on},navigator:{},URL,location:{href:origin+'/wake-watch/clayton/?private=hidden'},document:{referrer:'https://example.org/private?secret=yes',visibilityState:'visible',addEventListener:on},performance:{now:()=>clock,getEntriesByType:()=>[]},fetch:async(url,options)=>{assert.equal(options.referrerPolicy,'no-referrer');events.push(options.body)}};
+ const script=readFileSync('docs/traffic.js','utf8');
+ vm.runInNewContext(script,context);
+ handlers.pageshow({persisted:false});
+ for(const href of ['https://example.net/path?q=secret',origin+'/wake-watch/map/',origin+'/wake-watch/saved/','mailto:private@example.com'])handlers.click({target:{closest:()=>({href})},isTrusted:true,button:0});
+ clock=12000;handlers.pagehide();handlers.pageshow({persisted:true});
+ assert.deepEqual(events.map(e=>JSON.parse(e).event),['view','entry','outbound','internal','leave','view']);
+ assert(!/private|secret|hidden/.test(events.join('')));
+ for(const raw of events)assert.equal((await fetch(base+'/event',{method:'POST',headers:{origin},body:raw})).status,204);
+ for(const body of ['bad','{"event":"view","page":"admin","via":"entry"}','{"event":"outbound","page":"home","via":"a.org/private"}'])assert.equal((await fetch(base+'/event',{method:'POST',headers:{origin},body})).status,400);
+ assert.equal((await fetch(base+'/event',{method:'POST',body:events[0]})).status,403);
+ assert.equal((await fetch(base+'/report',{method:'POST'})).status,401);
+ const data=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
+ assert.equal(data.rows.length,6);
+ for(const ctx of [{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
+ assert.equal(events.length,6);
+ console.log('PASS: traffic, privacy, history, validation and authenticated report');
+}finally{child.kill()}
