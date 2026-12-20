@@ -227,6 +227,56 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   page(route,'Development records in '+label+', NC | NextNearby','Browse '+rows.length+' individual source-linked municipal development records for '+label+', North Carolina.','<section class="hero"><h1>Development records in '+esc(label)+'</h1><p>'+rows.length+' records with individual project pages.</p></section><ul>'+rows.map(r=>'<li><a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a> — '+esc(r.stage)+'</li>').join('')+'</ul><p><a href="/search/">Search all records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[label,publicUrl(route+'/')]]);
   extraRoutes.add(route);projectIndexes.push([label,route,rows.length]);
  }
+ // Neighbouring records in the same published location, never a geographic proximity claim.
+ function appendNav(route,title,links){
+  if(!links.length)return;
+  const target=join('docs',route,'index.html'),html=readFileSync(target,'utf8');
+  const items=links.map(([slug,name])=>'<li><a href="/'+esc(slug)+'/">'+esc(name)+'</a></li>').join('');
+  const block='<nav data-nn-discovery aria-label="'+esc(title)+'"><h2>'+esc(title)+'</h2><ul>'+items+'</ul></nav>';
+  if(html.includes('data-nn-discovery '))return;
+  const marker=html.includes('</main>')?'</main>':'<footer';
+  if(!html.includes(marker))throw Error('No navigation target '+route);
+  writeFileSync(target,html.replace(marker,()=>block+marker));
+ }
+ for(const [id,rows] of byLocation){
+  const label=towns[id]||rows[0].town,index='project-index/'+id;
+  const sections=categories.filter(([key])=>extraRoutes.has('projects/'+key+'/'+id)).map(([key,name])=>['projects/'+key+'/'+id,name]);
+  const townLinks=[[index,'Browse '+rows.length+' individual project records'],...sections.slice(0,3)];
+  for(const r of rows.filter(r=>rows.filter(y=>y.group===r.group).length===1))townLinks.push([projectDetails.get(r.id),r.name]);
+  if(fs.existsSync(join('docs',id,'index.html')))appendNav(id,'Explore projects in '+label,townLinks);
+  if(extraRoutes.has('businesses/locations/'+id))appendNav('businesses/locations/'+id,'Local project records',townLinks);
+  const browse=[...sections];
+  if(towns[id])browse.unshift([id,label+' town guide']);
+  if(extraRoutes.has('businesses/locations/'+id))browse.push(['businesses/locations/'+id,'Business openings in '+label]);
+  appendNav(index,'Explore '+label,browse);
+  const grouped=new Map();
+  for(const r of rows){if(!grouped.has(r.group))grouped.set(r.group,[]);grouped.get(r.group).push(r)}
+  for(const group of grouped.values()){
+   group.sort((a,b)=>a.name.localeCompare(b.name));
+   group.forEach((r,i)=>{
+    const related=[group[i-1],group[i+1]].filter(Boolean).map(x=>[projectDetails.get(x.id),x.name]);
+    appendNav(projectDetails.get(r.id),'More in '+label,[[index,'All project records in '+label],...related]);
+   });
+  }
+ }
+ for(const [id,name] of Object.entries(towns)){
+  if(!byLocation.has(id))appendNav(id,'Browse project categories in '+name,categories.filter(([k])=>extraRoutes.has('projects/'+k+'/'+id)).map(([k,n])=>['projects/'+k+'/'+id,n]));
+ }
+ for(const [slug,label,key] of categories){
+  if(!extraRoutes.has('projects/'+slug))continue;
+  const family=['homes','business','other'].includes(key);
+  const related=categories.filter(([s,,k])=>s!==slug&&extraRoutes.has('projects/'+s)&&(family?k==='business'||key==='business':k==='business')).map(([s,n])=>['projects/'+s,n]);
+  appendNav('projects/'+slug,'Explore other project categories',related);
+ }
+ for(const [slug] of groups){
+  if(extraRoutes.has('businesses/'+slug))appendNav('businesses/'+slug,'Browse other business statuses',groups.filter(([s])=>s!==slug&&extraRoutes.has('businesses/'+s)).map(([s,n])=>['businesses/'+s,n]));
+ }
+ for(const r of developments){
+  const id=Object.keys(towns).find(k=>towns[k]===r.place);
+  const more=developments.filter(x=>x.place===r.place&&x.route!==r.route).slice(0,3).map(x=>[x.route,x.label]);
+  if(id)more.unshift([id,r.place+' town guide']);
+  appendNav(r.route,'More in '+r.place,more);
+ }
  const pi='docs/projects/index.html',piHtml=readFileSync(pi,'utf8');
  writeFileSync(pi,piHtml.replace('</main>','<h2>Individual development records by location</h2><ul>'+projectIndexes.sort((a,b)=>a[0].localeCompare(b[0])).map(([n,l,c])=>'<li><a href="/'+l+'/">'+esc(n)+'</a> — '+c+' records</li>').join('')+'</ul></main>'));
 
@@ -241,6 +291,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
  for(const r of records)urls.add(publicUrl('businesses/'+r.id+'/'));
+ const countyPaths=[...urls].map(u=>new URL(u).pathname.slice(1,-1)).filter(x=>/^counties\/[a-z-]+$/.test(x)).sort();
+ countyPaths.forEach((p,i)=>{
+  const siblings=[countyPaths[i-1],countyPaths[i+1]].filter(Boolean).map(x=>[x,plain(readFileSync(join('docs',x,'index.html'),'utf8').match(/<title>(.*?)<\/title>/i)?.[1]||x).replace(/^NextNearby\s*\|\s*/,'')]);
+  appendNav(p,'Counties A–Z',[...siblings,['counties','All North Carolina counties']]);
+ });
+ const regions=[...urls].map(u=>new URL(u).pathname.slice(1,-1)).filter(x=>/^regions\/[a-z-]+$/.test(x));
+ appendNav('counties','Browse regional guides',regions.map(x=>[x,x.slice(8).replace(/^nc-/,'').replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())+' region']));
+ const inventory={town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths};
+ writeFileSync('docs/discovery-sample.json',JSON.stringify(Object.fromEntries(Object.entries(inventory).map(([k,v])=>[k,v.filter(x=>urls.has(base+'/'+x+'/')).sort()]))));
  let metadata=0;
  for(const url of urls){
   const route=new URL(url).pathname;
@@ -257,6 +316,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!/<meta\b[^>]*name=["']description["']/i.test(html))tags+='<meta name="description" content="'+esc(desc)+'">';
   if(!/<meta\b[^>]*property=["']og:title["']/i.test(html))tags+='<meta property="og:title" content="'+esc(title)+'">';
   if(!/<meta\b[^>]*property=["']og:url["']/i.test(html))tags+='<meta property="og:url" content="'+esc(url)+'">';
+  if(!html.includes('application/ld+json')){
+   const graph={'@context':'https://schema.org','@type':town||route.startsWith('/counties/')?'CollectionPage':'WebPage',url,name:title,inLanguage:'en-US',isPartOf:{'@type':'WebSite',name:'NextNearby',url:base+'/'}};
+   tags+='<script type="application/ld+json">'+json(graph)+'</script>';
+  }
+  if(!html.includes('property="og:description"'))tags+='<meta property="og:description" content="'+esc(desc)+'">';
   if(tags){writeFileSync(file,html.replace(/<\/head>/i,()=>tags+'</head>'));metadata++}
  }
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
@@ -266,7 +330,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
- const inbound=new Set();
+ const inbound=new Set(),edges=new Map(),parents=new Map();
+ const known=new Set([...urls].map(x=>new URL(x).pathname));
  audit.canonicalCount=0;audit.structuredPages=0;
 
  const root=path.resolve('docs');
@@ -283,7 +348,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(u.origin!==base||u.search||u.hash||!u.pathname.endsWith('/'))audit.issues.push({route:u.pathname,issue:'Unexpected sitemap URL'});
   if(/<meta[^>]*name=["']robots["'][^>]*noindex/i.test(html))audit.issues.push({route:u.pathname,issue:'Noindex in sitemap'});
   for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
-   try{const dest=new URL(link,href);if(dest.origin===base&&dest.pathname!==u.pathname)inbound.add(dest.pathname)}catch{}
+   try{
+    const dest=new URL(link,href),p=dest.pathname.replace(/index\.html$/,'');
+    if(dest.origin!==base||p===u.pathname||!known.has(p))continue;
+    inbound.add(p);
+    if(!edges.has(u.pathname))edges.set(u.pathname,new Set());
+    edges.get(u.pathname).add(p);
+    if(!parents.has(p))parents.set(p,new Set());
+    parents.get(p).add(u.pathname);
+   }catch{}
   }
   if(html.includes('application/ld+json'))audit.structuredPages++;
   const generated=html.includes('data-nn-seo-generated');
@@ -302,6 +375,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    for(const [,raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)){try{JSON.parse(raw)}catch{audit.issues.push({route:u.pathname,issue:'Invalid structured JSON'})}}
   }
  }
+ const distance=new Map([['/',0]]);
+ for(const [source,n] of distance)for(const dest of edges.get(source)||[])if(!distance.has(dest))distance.set(dest,n+1);
+ const depth={};
+ for(const n of distance.values())depth[n]=(depth[n]||0)+1;
+ audit.discovery={depth,maxDepth:Math.max(...distance.values()),unreachable:[...known].filter(p=>!distance.has(p)),singleSource:[...known].filter(p=>p!=='/'&&parents.get(p)?.size===1)};
  audit.unlinked=[...urls].map(x=>new URL(x).pathname).filter(p=>p!=='/'&&!inbound.has(p));
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
  writeFileSync('docs/seo-health.json',JSON.stringify(audit));
