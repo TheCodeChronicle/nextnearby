@@ -40,5 +40,45 @@
     "status": "Planning board recommendation",
     "type": "Conditional zoning",
     "verified_on": "2026-12-18"
+  },
+  "little-subdivision": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town describes a 35-home subdivision subject to site plan review by the Planning Board and Board of Commissioners. The posted notice does not confirm a final decision or construction.",
+    "first_seen": "2026-12-20",
+    "group": "homes",
+    "kind": "Residential subdivision",
+    "link": "https://www.townofcarthage.org/Government/Public-Notices/Public-Hearings/Subdivision-Decision-Pending",
+    "link_label": "Source checked Dec 20, 2026",
+    "manual_review": true,
+    "name": "Little Subdivision",
+    "status": "Decision unconfirmed",
+    "type": "Residential subdivision",
+    "verified_on": "2026-12-20"
+  },
+  "needmore-road-00990242": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town scheduled a March 16, 2026 hearing on contiguous annexation of parcel 00990242 on Needmore Road. No final annexation decision or development use is established by the notice.",
+    "first_seen": "2026-12-20",
+    "group": "other",
+    "kind": "Annexation request",
+    "link": "https://www.townofcarthage.org/Government/Public-Notices/Public-Hearings/Annexation-TBD-Needmore-Rd",
+    "link_label": "Source checked Dec 20, 2026",
+    "manual_review": true,
+    "name": "Needmore Road annexation",
+    "status": "Hearing noticed",
+    "type": "Annexation request",
+    "verified_on": "2026-12-20"
   }
 }
