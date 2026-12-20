@@ -77,7 +77,7 @@
       "url": "https://www.eastovernc.com/wp-content/uploads/2026/02/2026-1-13-Minutes-Town-Council.pdf"
     }
   ],
-  "minutes_coverage": "available",
+  "minutes_coverage": "source_error",
   "minutes_success": "2026-12-20",
   "project_checked": "2026-12-20",
   "project_coverage": "not_connected",
