@@ -582,7 +582,7 @@ function presentMonitor(data){
  node('p','Checked '+when(monitor.checked)+' · '+(monitor.permission||'property check unavailable')+(monitor.unsaved?' · snapshot could not be saved':'')+' · up to 6 hours between checks while running. Sleep may delay updates.',box);
  const cards=node('div','',box);cards.className='indexCards';
  for(const [k,v] of [['Indexed',ok.length],['Unknown to Google',unknown.length],['Other verdicts',urls.length-ok.length-unknown.length-failed.length],['Unavailable',failed.length]])seoMetric(cards,k,v);
- node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Five priority pages plus one town, county, business, development and project each day.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
+ node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Priority pages plus a daily rotation of one town, county, business, development and project.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
  if(monitor.history?.length){
  const log=node('details','',box);node('summary','Daily inspection history · up to 14 days',log);
  node('small','UTC days. The sample changes daily. These are counts for each sample, not sitewide trends.',log);
