@@ -16,6 +16,8 @@ try{
  const api='http://127.0.0.1:'+port;
  for(let i=0;i<60;i++){try{if((await fetch(api+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
  const post=(p,body,auth=false)=>fetch(api+p,{method:'POST',headers:{origin:'https://nextnearby.onrender.com',...(auth?{Authorization:'Bearer '+key}:{})},body:JSON.stringify(body)});
+ assert.equal((await post('/vault',{})).status,401);
+ assert.equal((await post('/vault',{},true)).status,503);
  assert.equal((await post('/town-health',{})).status,401);
  assert.equal((await post('/report',{})).status,401);
  assert.equal((await post('/sandbox',{})).status,401);

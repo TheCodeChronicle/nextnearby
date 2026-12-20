@@ -32,10 +32,10 @@
 </form><p id="hint"></p></div>
 <p id="feedback" role="status"></p>
 <div id="entries"></div>
-<details id="storage"><summary>Backups and privacy</summary>
-<p>Use a trusted device. Private records stay encrypted in this browser. Back up after changes. Clearing site data removes local records. The same REPORT_KEY is required to restore a backup, so retain it securely before rotating. Restore is available in an empty workspace. Do not enter customer contact information or payment details.</p>
+<details id="syncPanel"><summary>Encrypted cloud sync</summary><p>Sync manually before and after editing on each device. Only encrypted owner records transfer. Keep a separate backup before switching devices or changing keys.</p><p id="syncState" role="status">Cloud storage is not connected. Your records remain on this device.</p><button id="syncNow" hidden>Sync now</button> <button id="cloudCopy" hidden>Save conflicting cloud backup</button></details><details id="storage"><summary>Backups and privacy</summary>
+<p>Use a trusted device. Private records are encrypted in this browser. Sync is manual when configured. Back up after changes. Clearing site data removes local records. Keep the original REPORT_KEY securely before rotating. To migrate, unlock an empty browser with the new key and restore the file using the original key. Restore is available in an empty workspace. Do not enter customer contact information or payment details.</p>
 <button id="backup">Save encrypted backup</button>
-<label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
+<label>Original key if rotated (optional)<input id="priorKey" type="password" autocomplete="off"></label><label>Verify an encrypted backup without changing records<input id="verify" type="file" accept=".json"></label><p role="status" id="verifyResult"></p><label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
 </details>
 </section>
 <div id="filters" hidden>
@@ -261,10 +261,10 @@ const office=(()=>{
  const iv=crypto.getRandomValues(new Uint8Array(12));
  return JSON.stringify({version:1,iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(value))))})
  }
- async function open(raw){
+ async function open(raw,decryptionKey=key){
  const f=JSON.parse(raw);
  if(f.version!==1)throw Error();
- const value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(f.iv)},key,bytes(f.data))));
+ const value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(f.iv)},decryptionKey,bytes(f.data))));
  if(!Array.isArray(value.items)||!Array.isArray(value.history)||value.items.some(x=>!Object.hasOwn(allowed,x.type)||!allowed[x.type].includes(x.status)))throw Error();
  return value
  }
@@ -277,8 +277,8 @@ const office=(()=>{
  try{
  const next=structuredClone(state),action=await change(next);
  next.history.unshift({time:new Date().toISOString(),action});
- const raw=await seal(next);
- assertCurrent();localStorage.setItem(storage,raw);saved=raw;state=next;drawOffice();say('Saved on this device. '+action);
+ const raw=await seal(next);if(raw.length>5000000)throw Error("Record limit reached. Export a backup before continuing.");
+ assertCurrent();localStorage.setItem(storage,raw);saved=raw;state=next;drawOffice();if(!$('syncNow').hidden)syncState.textContent='Local changes saved. Sync now to update the cloud.';say('Saved on this device. '+action);
  return true
  }catch(e){say(e.message||'Could not save changes.')}finally{busy=false}
  }
@@ -405,27 +405,88 @@ const office=(()=>{
  });
  if(ok&&tab===type)setup();
  };
+ const syncState=$('syncState');
+ const marker=storage+'-sync';
+ const fingerprint=async raw=>b64(await crypto.subtle.digest('SHA-256',enc.encode(raw)));
+ function downloadRaw(raw,prefix){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download=prefix+new Date().toISOString().replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ }
+ async function exchange(input){
+ const response=await fetch('/vault',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw Error(({409:'Cloud changed during sync. Sync again to compare versions.',401:'Lock and sign in again.',503:'Cloud storage is not connected.'})[response.status]||'Cloud request failed. Check your connection and try syncing again.');
+ return response.json();
+ }
+ let conflict=null;
+ $('cloudCopy').onclick=()=>{if(conflict)downloadRaw(conflict,'NextNearby-cloud-')};
+ $('syncNow').onclick=async()=>{
+ if(busy||!key)return;
+ busy=true;$('syncNow').disabled=true;conflict=null;$('cloudCopy').hidden=true;
+ syncState.textContent='Comparing encrypted records…';
+ try{
+ assertCurrent();
+ const base=JSON.parse(localStorage.getItem(marker)||'null');
+ const remote=await exchange({op:'read'});
+ const digest=saved?await fingerprint(saved):null;
+ let revision=remote.revision,hash=digest,action;
+ const remember=()=>localStorage.setItem(marker,JSON.stringify({revision,hash,time:new Date().toISOString()}));
+ if(!revision&&!saved){syncState.textContent='No owner records on either device or server.';return}
+ if(saved===remote.payload)action='Already in sync';
+ else if(!revision&&!base||revision&&base?.revision===revision&&saved&&base.hash!==digest){
+ if(!saved)throw Error('No local data to upload.');
+ assertCurrent();
+ const result=await exchange({op:'save',base:revision,payload:saved});
+ revision=result.revision;action='Uploaded encrypted records';
+ }else if(revision&&(!saved||base?.hash===digest&&base?.revision!==revision)){
+ const incoming=await open(remote.payload);hash=await fingerprint(remote.payload);
+ assertCurrent();localStorage.setItem(storage,remote.payload);
+ saved=remote.payload;state=incoming;drawOffice();action='Downloaded and verified '+state.items.length+' records';
+ }else{
+ conflict=remote.payload;$('cloudCopy').hidden=!conflict;
+ throw Error('Versions differ. Nothing overwritten. Save both encrypted copies for review before reconciling manually.');
+ }
+ assertCurrent();remember();syncState.textContent=action+' · '+new Date().toLocaleString();
+ }catch(err){syncState.textContent=err.name==='OperationError'?'Cannot unlock cloud records with this key. Local records preserved.':err.message||'Sync incomplete. Check your backups.'}
+ finally{busy=false;$('syncNow').disabled=false}
+ };
  $('backup').onclick=()=>{
  if(!saved)return say('No saved records yet.');
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download='NextNearby-private-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download='NextNearby-private-'+new Date().toISOString().replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ };
+ async function derive(secret){
+ const raw=await crypto.subtle.digest('SHA-256',enc.encode('NextNearby private office v1/'+secret));
+ return crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ }
+ async function readFile(f){
+ const previous=$('priorKey').value.trim();$('priorKey').value='';
+ if(f.size>5000000)throw Error('Backup exceeds the 5 MB limit.');
+ try{return await open(await f.text(),previous?await derive(previous):key)}
+ catch{throw Error('Backup could not be verified. Check the file and original key. No changes made.')}
+ }
+ $('verify').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ const result=$('verifyResult');result.textContent='Checking file…';
+ try{const backup=await readFile(f);
+ result.textContent='Verified locally · '+backup.items.length+' records · '+backup.history.length+' history entries. No changes made.'}
+ catch(err){result.textContent=err.message}
  };
  $('restore').onchange=async e=>{
  const f=e.target.files[0];e.target.value='';if(!f)return;
  if(saved||f.size>5000000)return say('Use an empty workspace and a backup under 5 MB.');
  await write(async next=>{
- try{Object.assign(next,await open(await f.text()))}catch{throw Error('Unable to decrypt this backup with this report key.')}
+ Object.assign(next,await readFile(f));
  return 'Restored encrypted backup';
  });
  };
  function touch(){if(token){clearTimeout(timer);timer=setTimeout(()=>location.reload(),15*60*1000)}}
  for(const event of ['pointerdown','keydown','scroll'])window.addEventListener(event,touch,{passive:true});
  window.addEventListener('pageshow',e=>{if(e.persisted&&token)location.reload()});
- return async data=>{
+ return async (data,enabled=false)=>{
  touch();inventory=data;
+ $('syncNow').hidden=!enabled;
+ if(enabled&&!key)syncState.textContent='Ready to compare copies. Sync now to check for changes.';
  if(key){drawOffice();return}
  try{
- const raw=await crypto.subtle.digest('SHA-256',enc.encode('NextNearby private office v1/'+token));
- key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ key=await derive(token);
  saved=localStorage.getItem(storage);
  if(saved)state=await open(saved);
  for(const [id,name] of Object.entries(inventory.towns).sort((a,b)=>a[1].localeCompare(b[1])))$('area').add(new Option(name,id));
@@ -433,7 +494,7 @@ const office=(()=>{
  }catch{key=null;$('notice').textContent='Analytics loaded. Private storage unavailable or encrypted with another report key. Existing records were left intact.'}
  };
 })();
-async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners)}catch(e){el('notice').textContent=e.message}}
+async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud)}catch(e){el('notice').textContent=e.message}}
 el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
 el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
 el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing','country'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};

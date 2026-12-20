@@ -34,13 +34,41 @@ console.log('PASS');
  await form('Other company');await approve();
  assert.match(els.feedback.textContent,/overlapping/);
  const copy=cipher;
+ const verify=raw=>els.verify.onchange({target:{files:[{size:raw.length,text:async()=>raw}]}});
+ await verify(copy);assert.match(els.verifyResult.textContent,/Verified locally/);
+ await verify(copy.slice(0,-4)+'0000');assert.match(els.verifyResult.textContent,/could not/);assert.equal(cipher,copy);
  const fresh={...ctx};vm.runInNewContext(code,fresh);
  await vm.runInNewContext("token='b'.repeat(48);office(roster)",fresh);
  assert.match(els.notice.textContent,/another report key/);assert.equal(copy,cipher);
  const next={...ctx};vm.runInNewContext(code,next);
  cipher=null;
- await vm.runInNewContext("token='a'.repeat(48);office(roster)",next);
+ await vm.runInNewContext("token='b'.repeat(48);office(roster)",next);
+ getElementById('priorKey').value='a'.repeat(48);
  await els.restore.onchange({target:{files:[{size:copy.length,text:async()=>copy}]}});
  assert.match(JSON.stringify(els.entries),/Example company/);
+ assert.equal(els.priorKey.value,'');
+ await verify(cipher);assert.match(els.verifyResult.textContent,/Verified locally/);
+ let cloud={revision:null};
+ const storage=new Map([['nn-office-v1',cipher]]);
+ ctx.localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v)};
+ ctx.fetch=async(url,{body})=>{
+ const x=JSON.parse(body);
+ if(x.op==='save'){assert.equal(x.base,cloud.revision);cloud={revision:'first',payload:x.payload}}
+ return {ok:true,json:()=>cloud}
+ };
+ const client=async()=>{
+ const context={...ctx};vm.runInNewContext(code,context);
+ await vm.runInNewContext("token='b'.repeat(48);office(roster,true)",context);
+ return els.syncNow.onclick;
+ };
+ const sync1=await client();await sync1();assert.equal(cloud.payload,cipher);
+ storage.clear();
+ const sync2=await client();await sync2();assert.equal(storage.get('nn-office-v1'),cipher);
+ await form('Independent edit');
+ cloud={revision:'second',payload:copy};
+ const local=storage.get('nn-office-v1');
+ await sync2();assert.match(els.syncState.textContent,/Versions differ/);
+ assert.equal(storage.get('nn-office-v1'),local);assert.equal(cloud.payload,copy);
+ console.log('PASS manual sync, empty device recovery and conflict preservation');
  console.log('PASS encrypted storage, conflict check, wrong key preservation and restore');
 })().catch(e=>{console.error(e);process.exitCode=1})
