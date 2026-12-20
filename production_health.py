@@ -5,6 +5,7 @@ from datetime import datetime, timezone, date
 from urllib.request import Request, urlopen
 from pathlib import Path
 from urllib.error import HTTPError
+from zoneinfo import ZoneInfo
 import argparse
 
 BASE="https://nextnearby.onrender.com"
@@ -17,10 +18,12 @@ def validate(kind, raw, today):
         if b"<urlset" not in raw and b"<sitemapindex" not in raw: raise ValueError("Sitemap missing")
     elif kind=="projects":
         data=json.loads(raw)
-        if not isinstance(data,list) or not data: raise ValueError("Empty or invalid search records")
+        if not isinstance(data,list) or not data or any(not isinstance(r,dict) or not isinstance(r.get("id"),str) or not r["id"] for r in data): raise ValueError("Empty or invalid search records")
+        if len({r["id"] for r in data})!=len(data): raise ValueError("Duplicate search record IDs")
+        return {"records":len(data)}
     elif kind=="source":
         data=json.loads(raw)
-        if not isinstance(data.get("sources"),list) or not data["sources"]: raise ValueError("Source report missing")
+        if not isinstance(data,dict) or not isinstance(data.get("sources"),list) or not data["sources"] or not isinstance(data.get("generated"),str) or any(not isinstance(r,dict) for r in data["sources"]): raise ValueError("Source report missing")
         age=(today-date.fromisoformat(data["generated"])).days
         if age<0 or age>3: raise ValueError("Source report date outside freshness threshold")
         return {"age_days":age,"source_errors":sum(r.get("status")=="source_error" for r in data["sources"]),"unconnected":sum(r.get("status")=="not_connected" for r in data["sources"])}
@@ -36,7 +39,7 @@ def check(name,path,kind,fetch=None,sleep=time.sleep):
                 return raw
     for attempt in range(1,4):
         try:
-            details=validate(kind,fetch(BASE+path),datetime.now(timezone.utc).date())
+            details=validate(kind,fetch(BASE+path),datetime.now(ZoneInfo("America/New_York")).date())
             return {"check":name,"status":"healthy" if attempt==1 else "recovered","attempts":attempt,**details}
         except HTTPError as e:
             reason="HTTP "+str(e.code)

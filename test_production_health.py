@@ -17,3 +17,13 @@ class ProductionHealthTest(unittest.TestCase):
             validate("source",b'{"generated":"2026-01-01","sources":[{}]}',date(2026,12,20))
     def test_empty(self):
         with self.assertRaises(ValueError): validate("projects",b"[]",date.today())
+
+    def test_malformed_source_reports(self):
+        for raw in (b"[]",b'{"sources":[{}]}',b'{"generated":"2026-12-20","sources":[null]}'):
+            with self.subTest(raw=raw):
+                self.assertEqual(check("source","/","source",lambda _:raw,lambda _:None)["status"],"failed")
+    def test_search_record_identity(self):
+        self.assertEqual(validate("projects",b'[{"id":"sample"}]',date.today()),{"records":1})
+        for raw in (b'[null]',b'[{}]',b'[{"id":"a"},{"id":"a"}]'):
+            with self.subTest(raw=raw),self.assertRaises(ValueError):
+                validate("projects",raw,date.today())
