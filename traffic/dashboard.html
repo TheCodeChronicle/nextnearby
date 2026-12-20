@@ -15,7 +15,7 @@
 <div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
 <label>Rank by <select id="rank"><option value="view">Views</option><option value="entry">Entries</option><option value="outbound">Outbound clicks</option><option value="internal">Internal clicks</option><option value="engaged">60+ seconds visible</option></select></label>
 <p>Select a page to filter the entire report. Swipe across for more columns. Clicks per 100 views can exceed 100 when a page gets multiple clicks. The 60+ second share uses recorded departures only.</p>
-<div class="scroll"><table aria-label="Page performance"><thead><tr><th>Page</th><th>Views</th><th>Entries</th><th>Internal clicks</th><th>Outbound clicks</th><th>Outbound / 100 views</th><th>60+ sec / departures</th></tr></thead><tbody id="pages"></tbody></table></div></article><div id="charts"></div>
+<div class="scroll"><table aria-label="Page performance"><thead><tr><th>Page</th><th>Views</th><th>Entries</th><th>Internal clicks</th><th>Outbound clicks</th><th>Outbound / 100 views</th><th>60+ sec / departures</th></tr></thead><tbody id="pages"></tbody></table></div></article><article hidden id="campaigns"><h2>Town sponsors</h2><p>Each download contains only the selected campaign’s aggregate counts. Clear country and screen filters first. Check coverage before sharing.</p><div id="sponsors"></div><button id="sandbox" hidden>Open $79 test checkout</button><p id="payment" role="status"></p></article><div id="charts"></div>
 <details><summary>Import a report or Render logs</summary><p>Paste exported JSON here or filter service logs by NN_TRAFFIC. Paste the matching lines once for the period you want to review. This replaces the visible report. Processing stays in this browser.</p><label>Load one or more daily JSON backups<input type="file" accept=".json" multiple id="archives"></label><p id="importNote" role="status">Choose non-overlapping days. Use full daily backups in place of partial snapshots.</p><textarea id="logs" rows="5" aria-label="Traffic log lines"></textarea><button id="read">Analyze pasted lines</button></details>
 <p>Daily browser estimates count the first observed page per browser each Eastern day. Only the last date is stored locally. Clearing storage can inflate first-time counts. Filtering by page shows the first page of that day. Country codes come from the hosting network when available and may be inaccurate. Weekly groups begin Monday. Days without data are omitted. Live counts reset when the server restarts. Dates and hours use Eastern time. Older daily exports retain their UTC date. Counts are events, not unique people. Town selections count dropdown changes. Listing clicks count external links on business cards. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p>
 <script>
@@ -127,6 +127,36 @@ function interest(data,geo,page,size){
  if(!rising.length)node('small','No recorded increases in listing clicks.',panel);
  for(const [k,pair] of rising)line(names[k]||k,pair);
 }
+function sponsorReports(data){
+ el('campaigns').hidden=false;el('sandbox').hidden=!token;
+ const box=el('sponsors');box.replaceChildren();
+ const groups=new Map();
+ for(const [hour,event,page,id,n] of data){
+ if(!['sponsor_click','sponsor_display'].includes(event)||!/^[a-z0-9-]{1,60}$/.test(id))continue;
+ const key=page+' / '+id;
+ if(!groups.has(key))groups.set(key,{format:'nextnearby-partner-1',name:key,displays:0,clicks:0,dates:[]});
+ const item=groups.get(key);item[event==='sponsor_click'?'clicks':'displays']+=n;
+ item.dates.push(local(hour).slice(0,10));
+ }
+ if(!groups.size)node('p','No opted-in campaign activity in this selection.',box);
+ for(const {dates,...item} of groups.values()){
+ dates.sort();item.period='Recorded activity · '+dates[0]+' to '+dates.at(-1)+' ET';
+ node('p',item.name+' · '+item.displays+' displays · '+item.clicks+' clicks',box);
+ const btn=node('button','Export campaign report',box);
+ btn.onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(item)],{type:'application/json'}));
+ a.download='partner-'+item.name.split(' / ').at(-1)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+ };
+ }
+}
+el('sandbox').onclick=async()=>{
+ const button=el('sandbox');button.disabled=true;
+ try{
+ const r=await fetch('/sandbox',{method:'POST',headers:{Authorization:'Bearer '+token}});
+ if(!r.ok)throw Error(r.status===503?'Set STRIPE_TEST_SECRET in Render to use sandbox checkout.':'Test checkout unavailable.');
+ const {url}=await r.json();if(new URL(url).origin==='https://checkout.stripe.com')location.assign(url);
+ }catch(e){el('payment').textContent=e.message}finally{button.disabled=false}
+};
 function draw(){
  const geo=el('geo').value;
  const from=el('from').value,to=el('to').value,page=el('scope').value,size=el('size').value;
@@ -134,7 +164,7 @@ function draw(){
   const day=local(r[0]).slice(0,10);
   return (!geo||country(r)===geo)&&(!from||day>=from)&&(!to||day<=to)&&(!page||r[2]===page)&&(!size||size===(r[5]||'unknown'))
  });
- performanceRows(data);interest(data,geo,page,size);
+ sponsorReports(data);performanceRows(data);interest(data,geo,page,size);
  const dates=data.map(r=>local(r[0]).slice(0,10)).sort();
  el('period').textContent=dates.length?'Recorded events · '+dates[0]+' to '+dates.at(-1)+' · Eastern time':'No events in this selection.';
  const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();

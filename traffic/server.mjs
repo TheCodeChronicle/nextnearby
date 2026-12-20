@@ -8,6 +8,20 @@ const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
 const pages=new Set(JSON.parse(readFileSync(new URL('./pages.json',import.meta.url))));
 const listings=JSON.parse(readFileSync(new URL('./listings.json',import.meta.url)));
+const partners=JSON.parse(readFileSync(new URL('./partners.json',import.meta.url)));
+async function sandbox(req,res){
+ const secret=process.env.STRIPE_TEST_SECRET||'';
+ const fail=s=>{res.writeHead(s);res.end()};
+ if(!/^sk_test_[a-zA-Z0-9]+$/.test(secret))return fail(503);
+ try{
+ const body=new URLSearchParams({mode:'payment',success_url:'https://nextnearby-traffic.onrender.com/?sandbox=returned',cancel_url:'https://nextnearby-traffic.onrender.com/?sandbox=cancelled',
+ 'line_items[0][price_data][currency]':'usd','line_items[0][price_data][product_data][name]':'TEST ONLY · NextNearby founding sponsor month','line_items[0][price_data][unit_amount]':'7900','line_items[0][quantity]':'1'});
+ const result=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+secret},body,redirect:'error',signal:AbortSignal.timeout(8000)});
+ const data=await result.json();
+ if(!result.ok||data.livemode!==false||!data.id.startsWith('cs_test_')||!data.url.startsWith('https://checkout.stripe.com/'))return fail(502);
+ res.writeHead(200,{'Content-Type':'application/json'});res.end(JSON.stringify({url:data.url}));
+ }catch{fail(502)}
+}
 let minute=0,used=0;
 const rows=new Map();
 function record(body,geo){
@@ -18,6 +32,14 @@ function record(body,geo){
   const listing=event==='outbound'&&page==='business-verification'&&Object.hasOwn(listings,item)?item:'';
   if(!pages.has(page)||typeof via!=='string'||via.length>100)return false;
   const domain=/^(?:[a-z0-9-]{1,63}\.)+[a-z]{2,24}$/;
+  if(event==='sponsor_display'||event==='sponsor_click'){
+    const p=partners.placements.find(x=>x.id===via&&x.town===page);
+    if(!p||JSON.parse(body).sponsorConsent!==1)return false;
+    const at=new Date().toISOString(),slot=JSON.stringify([at.slice(0,13),event,page,via,'unknown','','unknown']);
+    if(!rows.has(slot)&&rows.size>=20000)return false;
+    rows.set(slot,(rows.get(slot)||0)+1);
+    console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via}));return true;
+  }
   if(event==='entry'||event==='outbound'){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
   }else if(event==='view'){
@@ -48,9 +70,10 @@ function handle(req,res){
   if(req.method==='GET'&&req.url==='/'){
     res.setHeader('Content-Type','text/html; charset=utf-8');return end(200,dashboard);
   }
-  if(req.method==='POST'&&req.url==='/report'){
+  if(req.method==='POST'&&['/report','/sandbox'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied))return end(401);
+    if(req.url==='/sandbox')return sandbox(req,res);
     res.setHeader('Content-Type','application/json');
     return end(200,JSON.stringify({started,listings,rows:Array.from(rows,([s,n])=>{
       const [hour,event,page,via,screen,item,country]=JSON.parse(s);
