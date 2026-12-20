@@ -1,0 +1,34 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {spawn} from 'node:child_process';
+import {randomBytes} from 'node:crypto';
+import net from 'node:net';
+import {once} from 'node:events';
+
+test('private API authorization and response security',async t=>{
+ const port=await new Promise((resolve,reject)=>{
+ const s=net.createServer();s.on('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p))});
+ });
+ const key=randomBytes(32).toString('hex');
+ const child=spawn(process.execPath,[new URL('./server.mjs',import.meta.url).pathname],{env:{PATH:process.env.PATH,PORT:String(port),REPORT_KEY:key},stdio:'ignore'});
+ t.after(()=>child.kill());
+ const base='http://127.0.0.1:'+port;
+ let ready=false;
+ for(let i=0;i<100;i++){try{ready=(await fetch(base+'/health')).ok;if(ready)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ assert.ok(ready,'server starts');
+ const root=await fetch(base+'/dashboard.html');
+ assert.equal(root.status,200);
+ assert.equal(root.headers.get('cache-control'),'no-store');
+ assert.equal(root.headers.get('x-frame-options'),'DENY');
+ assert.equal(root.headers.get('x-content-type-options'),'nosniff');
+ assert.match(root.headers.get('content-security-policy'),/frame-ancestors 'none'/);
+ assert.match(root.headers.get('strict-transport-security'),/max-age=/);
+ for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health']){
+ const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
+ }
+ const r=await fetch(base+'/security-health',{method:'POST',headers:{Authorization:'Bearer '+key}});
+ assert.equal(r.status,200);const data=await r.json();assert.ok(data.counts.denied>=6);
+ const invalid=await fetch(base+'/event',{method:'POST',headers:{Origin:'https://invalid.example','Content-Type':'text/plain'},body:'{}'});
+ assert.equal(invalid.status,403);
+ assert.equal((await fetch(base+'/security-health')).status,404);
+});
