@@ -7,6 +7,15 @@ const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
+const securityCounts={denied:0,throttled:0,oversized:0,errors:0};
+let authWindow=0,authFailures=0;
+function securityEvent(kind){
+ securityCounts[kind]++;
+ // Log aggregate milestones only, never request headers, keys, bodies or IPs.
+ if(securityCounts[kind]===1||securityCounts[kind]%25===0)
+ console.log('NN_SECURITY '+JSON.stringify({kind,count:securityCounts[kind],at:new Date().toISOString()}));
+}
+
 const pages=new Set(JSON.parse(readFileSync(new URL('./pages.json',import.meta.url))));
 const listings=JSON.parse(readFileSync(new URL('./listings.json',import.meta.url)));
 const partners=JSON.parse(readFileSync(new URL('./partners.json',import.meta.url)));
@@ -91,6 +100,10 @@ async function handle(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
+  res.setHeader('X-Frame-Options','DENY');
+  res.setHeader('Strict-Transport-Security','max-age=31536000');
+  res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
+  if(req.method==='GET'||req.method==='HEAD')res.setHeader('Cross-Origin-Resource-Policy','same-origin');
   res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
@@ -98,9 +111,19 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/seo-health','/vault'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/seo-health','/vault','/security-health'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
-    if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied))return end(401);
+    if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied)){
+      const window=Math.floor(Date.now()/60000);
+      if(window!==authWindow){authWindow=window;authFailures=0}
+      securityEvent('denied');
+      if(++authFailures>30){securityEvent('throttled');res.setHeader('Retry-After','60');return end(429)}
+      return end(401);
+    }
+    if(req.url==='/security-health'){
+      res.setHeader('Content-Type','application/json');
+      return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
+    }
     if(req.url==='/vault')return vault(req,res);
     if(req.url==='/seo-health'){
       try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
@@ -127,8 +150,14 @@ async function handle(req,res){
   let raw='',size=0;
   req.on('data',part=>{size+=part.length;if(size<=512)raw+=part});
   req.on('end',async()=>{
-    if(size>512)return end(413);
+    if(size>512){securityEvent('oversized');return end(413)}
     try{end(await record(raw,req.headers["cf-ipcountry"])?204:400)}catch{end(400)}
   });
 }
-http.createServer(handle).listen(Number(process.env.PORT||10000),'0.0.0.0');
+http.createServer({requestTimeout:30000,headersTimeout:15000,maxHeaderSize:16384},(req,res)=>{
+ Promise.resolve(handle(req,res)).catch(()=>{
+ securityEvent('errors');
+ if(!res.headersSent)res.writeHead(500);
+ res.end();
+ });
+}).listen(Number(process.env.PORT||10000),'0.0.0.0');
