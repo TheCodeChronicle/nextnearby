@@ -18,7 +18,7 @@ def observations(p,today):
             day=date.fromisoformat(raw)
         except (TypeError,ValueError):
             continue
-        if today-timedelta(days=90)<=day<=today:
+        if today-timedelta(days=89)<=day<=today:
             events.append({"date":day.isoformat(),"event":kind,"stage":(p.get("status") or "unknown") if field=="status_changed" else None,"previous_stage":p.get("previous_status") if field=="status_changed" else None})
     return events
 

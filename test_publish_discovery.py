@@ -4,6 +4,12 @@ from publish_discovery import observations
 
 class DiscoveryTests(unittest.TestCase):
     today=date(2026,12,16)
+    def test_exact_calendar_window(self):
+        from datetime import timedelta
+        for age, count in [(0,1),(89,1),(90,0)]:
+            day=(self.today-timedelta(days=age)).isoformat()
+            self.assertEqual(len(observations({"first_seen":day},self.today)),count)
+
     def test_baseline_excluded(self):
         self.assertEqual(observations({"baseline":True,"first_seen":"2026-12-15"},self.today),[])
     def test_future_old_invalid_dates(self):
