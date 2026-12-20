@@ -1,22 +1,26 @@
 // Local search pages derive only from this build's published records.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
+import {communityMetrics,communityReport} from './community-intelligence.mjs';
 export function localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base}){
  const guides=[],groups=new Map(),titles=new Set(),descriptions=new Set();
  const stages=['coming_soon','announced','approved','under_review','proposed'];
  const label={coming_soon:'Coming soon',announced:'Announced',approved:'Approved',under_review:'Under review',proposed:'Proposed'};
  const updates=new Map();
- for(const event of JSON.parse(readFileSync('docs/updates/events.json','utf8'))){
+ const events=JSON.parse(readFileSync('docs/updates/events.json','utf8'));
+ const milestoneData=JSON.parse(readFileSync('docs/search/milestones.json','utf8'));
+ for(const event of events){
   if(/^\d{4}-\d{2}-\d{2}$/.test(event.date)&&(!updates.has(event.id)||event.date>updates.get(event.id)))updates.set(event.id,event.date);
  }
  const count=(n,s)=>n+' '+s+(n===1?'':'s');
  const list=xs=>xs.length<2?xs.join(''):xs.slice(0,-1).join(', ')+' and '+xs.at(-1);
  const link=(slug,text)=>'<a href="/'+slug+'/">'+esc(text)+'</a>';
- const styles='<style>.nn-local{margin:16px 0 22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}.nn-local h2{margin:0;font-size:1.12rem}.nn-local ul{margin:10px 0;padding:0;list-style:none}.nn-local li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.nn-local small{color:var(--mute);font-size:.82rem}.nn-local a{color:var(--brand);font-weight:650}.nn-local p{margin:6px 0;font-size:.9rem}.nn-local li:last-child{padding-bottom:0}@media(max-width:520px){.nn-local li{grid-template-columns:minmax(0,1fr);gap:3px}}</style>';
+ const styles='<style>.nn-community{margin:16px 0 22px;padding:16px;border:1px solid var(--line);border-radius:16px;overflow-wrap:anywhere}.nn-community h2{margin-top:0}.nn-community-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:10px}.nn-community-metrics div{padding:12px;border:1px solid var(--line);border-radius:10px}.nn-community-metrics dt{font-size:.85rem}.nn-community-metrics dd{font-size:1.45rem;font-weight:750;margin:4px 0 0}.nn-community-scroll{overflow:auto;max-width:100%}.nn-community table{border-collapse:collapse;width:100%;font-size:.85rem}.nn-community th,.nn-community td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.nn-local{margin:16px 0 22px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--surface);color:var(--ink);overflow-wrap:anywhere}.nn-local h2{margin:0;font-size:1.12rem}.nn-local ul{margin:10px 0;padding:0;list-style:none}.nn-local li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;border-top:1px solid var(--line);padding:10px 0}.nn-local small{color:var(--mute);font-size:.82rem}.nn-local a{color:var(--brand);font-weight:650}.nn-local p{margin:6px 0;font-size:.9rem}.nn-local li:last-child{padding-bottom:0}@media(max-width:520px){.nn-local li{grid-template-columns:minmax(0,1fr);gap:3px}}</style>';
  for(const [id,town] of Object.entries(towns).sort((a,b)=>a[1].localeCompare(b[1]))){
   const file=join('docs',id,'index.html');
   let html=readFileSync(file,'utf8');
   const local=projectRows.filter(r=>r.slug===id);
+  const intelligence=communityReport(communityMetrics(local,milestoneData.months,events,id,milestoneData.as_of),esc);
   const detail=local.filter(r=>projectDetails.has(r.id)).sort((a,b)=>(updates.get(b.id)||'').localeCompare(updates.get(a.id)||'')||a.name.localeCompare(b.name));
   const businesses=records.filter(r=>r.place===town);
   const upcoming=businesses.filter(r=>stages.includes(r.status)).sort((a,b)=>stages.indexOf(a.status)-stages.indexOf(b.status));
@@ -55,7 +59,7 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
     .replace(/<meta name="description"[^>]*>/i,()=>'<meta name="description" content="'+esc(desc)+'">')
     .replace(/<p class="lede">.*?<\/p>/i,()=>'<p class="lede">'+lead+'</p>')
     .replace('</head>',()=>styles+'<meta property="og:description" content="'+esc(desc)+'"><script type="application/ld+json">'+json(graph)+'</script></head>')
-    .replace('</header>',()=>'</header>'+block);
+    .replace('</header>',()=>'</header>'+block+intelligence);
    if(!html.includes('class="nn-local"')||!html.includes(esc(title)))throw Error('Missing local template '+id);
    writeFileSync(file,html);
   }
