@@ -75,3 +75,71 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  writeFileSync(join(root,'town-health.json'),JSON.stringify({built:new Date().toISOString(),checks}));
 }
+
+// SEO publishing: derive detail pages only from existing public, sourced records.
+{
+ const fs=await import('node:fs');
+ const path=await import('node:path');
+ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+ const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
+ const publicUrl=p=>base+'/'+p;
+ const dir='docs/business-verification/index.html';
+ let source=readFileSync(dir,'utf8');
+ const records=[];
+ const seen=new Set();
+ function page(route,title,description,body,crumbs){
+  const folder=join('docs',route);
+  fs.mkdirSync(folder,{recursive:true});
+  const target=join(folder,'index.html');
+  if(fs.existsSync(target)&&!readFileSync(target,'utf8').includes('data-nn-seo-generated'))throw Error('SEO route conflict: '+route);
+  const url=publicUrl(route+'/');
+  const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:link}))};
+  writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(schema)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
+ }
+ source=source.replace(/<article\b([^>]*?)>([\s\S]*?)<\/article>/gi,(whole,attrs,body)=>{
+  const id=attrs.match(/\bid="([a-z0-9-]+)"/)?.[1],town=attrs.match(/\bdata-town="([^"]+)"/)?.[1],status=attrs.match(/\bdata-status="([^"]+)"/)?.[1];
+  const name=body.match(/<h2>([\s\S]*?)<\/h2>/i)?.[1];
+  if(!id||!town||!status||!name||!(/href="https:\/\//.test(body))||seen.has(id))return whole;
+  seen.add(id);
+  const label=plain(name),place=plain(town),state=plain(body.match(/<strong>([\s\S]*?)<\/strong>/i)?.[1]||status);
+  const desc=label+' in '+place+', NC: '+state+'. See the recorded location, source and verification details.';
+  const townId=Object.keys(towns).find(k=>towns[k]===place);
+  const route='businesses/'+id;
+  // Reuse only known text and HTTPS source links, not arbitrary embedded HTML.
+  const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
+  const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
+  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
+  records.push({id,label,place,state});
+  return whole.replace('</article>','<p><a data-nn-detail href="/'+route+'/">Full business record &rarr;</a></p></article>');
+ });
+ writeFileSync(dir,source);
+ const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('');
+ page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><ul>'+listing+'</ul><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
+ const home='docs/index.html';
+ const h=readFileSync(home,'utf8');
+ if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/businesses/">Business opening and development records</a></p></footer>'));
+ const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
+ urls.add(publicUrl('businesses/'));
+ for(const r of records)urls.add(publicUrl('businesses/'+r.id+'/'));
+ let metadata=0;
+ for(const url of urls){
+  const route=new URL(url).pathname;
+  const file=join('docs',route,'index.html');
+  if(!fs.existsSync(file))continue;
+  let html=readFileSync(file,'utf8');
+  if(!/<\/head>/i.test(html))continue;
+  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'NextNearby');
+  const name=title.replace(/^NextNearby\s*\|\s*/,'');
+  const town=towns[route.replace(/^\/|\/$/g,'')];
+  const desc=town?'Explore new businesses, housing, planning and development records in '+town+', North Carolina. Check project statuses and cited sources.':'Explore '+name+' on NextNearby, with local discovery resources and available North Carolina development records.';
+  let tags='';
+  if(!/<link\b[^>]*rel=["']canonical["']/i.test(html))tags+='<link rel="canonical" href="'+esc(url)+'">';
+  if(!/<meta\b[^>]*name=["']description["']/i.test(html))tags+='<meta name="description" content="'+esc(desc)+'">';
+  if(!/<meta\b[^>]*property=["']og:title["']/i.test(html))tags+='<meta property="og:title" content="'+esc(title)+'">';
+  if(!/<meta\b[^>]*property=["']og:url["']/i.test(html))tags+='<meta property="og:url" content="'+esc(url)+'">';
+  if(tags){writeFileSync(file,html.replace(/<\/head>/i,()=>tags+'</head>'));metadata++}
+ }
+ writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
+ console.log('SEO build: '+records.length+' business detail pages, '+metadata+' metadata updates, '+urls.size+' sitemap URLs');
+}
