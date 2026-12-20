@@ -21,7 +21,7 @@ def probe(source, fetch=fetch_json):
     geometry = meta.get("geometryType")
     expected = {"point":"esriGeometryPoint", "line":"esriGeometryPolyline"}[source["geometry"]]
     if meta.get("error") or not isinstance(fields,list) or not fields or geometry != expected:
-        raise ValueError("Unexpected layer schema or geometry")
+        raise ValueError("Unexpected layer schema or geometry: "+str(geometry) if isinstance(geometry,str) and geometry.startswith("esriGeometry") and len(geometry)<40 else "Unexpected layer schema or geometry")
     names = [f["name"] for f in fields]
     oid = [f["name"] for f in fields if f.get("type")=="esriFieldTypeOID"]
     if len(oid)!=1 or len(names)!=len(set(names)):
@@ -46,7 +46,7 @@ def run():
         try:
             results.append(probe(source))
         except (ValueError, OSError, KeyError, TypeError, AttributeError) as e:
-            results.append({"id":source["id"],"status":"validation_failed","error_type":type(e).__name__,"publication_allowed":False})
+            results.append({"id":source["id"],"status":"validation_failed","error_type":type(e).__name__,"diagnostic":str(e) if isinstance(e,ValueError) and str(e).startswith(("Unexpected layer schema","Invalid object ID","No valid positive","Sample query")) else "Request or schema validation failed","publication_allowed":False})
     print(json.dumps({"checked_at":datetime.now(timezone.utc).isoformat(),"results":results,"publication_allowed":False},indent=2))
     return int(any(r["status"]!="query_validated" for r in results))
 

@@ -5,6 +5,8 @@ on:
     paths:
       - probe_ncdot.py
       - test_probe_ncdot.py
+      - stage_ncdot.py
+      - test_stage_ncdot.py
       - expansion_api_sources.json
       - .github/workflows/ncdot-validation.yml
 permissions:
@@ -17,5 +19,8 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest test_probe_ncdot
-      - run: python3 probe_ncdot.py
+      - run: python3 -m unittest test_probe_ncdot test_stage_ncdot
+      - name: Stage corridor dataset
+        run: python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
+      - name: Validate both feeds
+        run: python3 probe_ncdot.py
