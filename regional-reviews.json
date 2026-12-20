@@ -133,5 +133,20 @@
     "details": "Council approved rezoning to Mixed Residential 5 on November 23, 2026. No construction approval inferred.",
     "source": "https://www.fayettevillenc.gov/Media-Releases/City-Council-Regular-Meeting-Recap-%E2%80%93-November-23-2026",
     "checked": "2026-12-16"
+  },
+  {
+    "id": "norcress-rehabilitation",
+    "region": "nc-fayetteville",
+    "area": "Cumberland County",
+    "communities": [
+      "wade",
+      "godwin",
+      "falcon"
+    ],
+    "name": "NORCRESS Wastewater System Rehabilitation",
+    "status": "Engineering agreement approved",
+    "details": "County commissioners approved the engineering service agreement May 18, 2026. The project addresses aging infrastructure, reliability and capacity in Wade, Godwin, Falcon and surrounding rural communities. Construction start and completion remain unconfirmed.",
+    "source": "https://www.cumberlandcountync.gov/home/2026/05/19/cumberland-county-commissioners-may-18-regular-meeting-wrap-up",
+    "checked": "2026-12-20"
   }
 ]

@@ -1,3 +1,4 @@
+import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
 import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
@@ -295,6 +296,18 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const hubs=[...extraRoutes].filter(x=>x.startsWith('businesses/')||x==='developments'||x==='projects');
  writeFileSync(directoryFile,directoryHtml.replace('</main>','<h2>Explore by location or status</h2><ul>'+hubs.map(x=>'<li><a href="/'+x+'/">'+esc(x==='developments'?'Development updates':towns[x.split('/').at(-1)]||x.split('/').at(-1).replaceAll('-',' '))+'</a></li>').join('')+'</ul></main>'));
  const guides=localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base});
+ const shared=sharedProjects(JSON.parse(readFileSync('regional-reviews.json','utf8')),towns);
+ if(shared.length){
+ page('regional-projects','Shared regional development projects | NextNearby','Source-linked infrastructure and other developments serving multiple North Carolina communities. Separate from municipal totals.','<section class="hero"><h1>Shared regional projects</h1><p>'+shared.length+' distinct shared projects. Each is counted once here and excluded from municipal totals.</p></section>'+shared.map(r=>sharedCard(r,towns,esc)).join(''),[['Home',base+'/'],['Shared regional projects',base+'/regional-projects/']]);
+ extraRoutes.add('regional-projects');
+ for(const [slug,name] of Object.entries(towns)){
+ const relevant=shared.filter(r=>r.communities.includes(slug));if(!relevant.length)continue;
+ const file=join('docs',slug,'index.html');const html=readFileSync(file,'utf8');
+ if(!html.includes('id="shared-regional-projects"'))writeFileSync(file,html.replace('</header>',()=>'</header><section class="nn-local" id="shared-regional-projects"><h2>Shared regional projects</h2><p>Separate from municipal project totals.</p><ul>'+relevant.map(r=>'<li><a href="/regional-projects/#'+esc(r.id)+'">'+esc(r.name)+'</a><small>'+esc(r.status)+'</small></li>').join('')+'</ul><p><a href="/regional-projects/">All shared regional projects</a></p></section>'));
+ }
+ const file='docs/local/index.html';writeFileSync(file,readFileSync(file,'utf8').replace('</main>','<p><a href="/regional-projects/">Shared regional projects</a></p></main>'));
+ }
+
  const market=marketRows(towns,projectRows,records);
  page('market','North Carolina Commercial Development Market Explorer | NextNearby','Compare sourced commercial and housing development records by town and business category.',marketPage(market,esc),[['Home',base+'/'],['Market Explorer',base+'/market/']]);
  extraRoutes.add('market');
