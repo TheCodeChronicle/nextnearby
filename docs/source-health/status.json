@@ -2,9 +2,9 @@
   "generated": "2026-12-20",
   "counts": {
     "review": 0,
-    "available": 82,
+    "available": 81,
     "empty_source": 4,
-    "source_error": 9,
+    "source_error": 10,
     "not_connected": 62,
     "unknown": 0
   },
