@@ -164,6 +164,29 @@ def pending_municipal_cases(data,boundaries,cities,approved):
     return {slug:sorted(refs) for slug,refs in cases.items()}
 
 
+def candidate_evidence(data,boundaries,cities,approved):
+    """Non-personal public application fields for manual evidence review only."""
+    refs=pending_municipal_cases(data,boundaries,cities,approved)
+    out={}
+    for slug,ids in refs.items():
+        for ref in ids:
+            parts=[f for f in data if f.get("attributes",{}).get("PROJECT_NO")==ref]
+            attrs=parts[0]["attributes"]
+            keys=("PROJECT_NAME","PROJECTSUBTYPE","STATUS","APPLIED","APPROVED","CLOSED","EXPIRED")
+            if any(any(f["attributes"].get(k)!=attrs.get(k) for k in keys) for f in parts):
+                continue
+            townships={locate(representative(f),boundaries,"TOWNSHIP_NAME") for f in parts}
+            if len(townships)!=1 or None in townships:
+                continue
+            out[ref]={"municipality":slug,"township":next(iter(townships)),
+                "name":attrs.get("PROJECT_NAME"),"subtype":attrs.get("PROJECTSUBTYPE"),
+                "status":attrs.get("STATUS"),"applied":_day(attrs.get("APPLIED")),
+                "approved":_day(attrs.get("APPROVED")),"closed":_day(attrs.get("CLOSED")),
+                "expired":bool(attrs.get("EXPIRED")),"review_state":"unreviewed",
+                "source":query(HARNETT_PROJECTS,where="PROJECT_NO='"+ref+"'",outFields=FIELDS,returnGeometry="false").replace("f=json","f=html")}
+    return out
+
+
 def pending_municipal_counts(data,boundaries,cities,approved):
     return {slug:len(refs) for slug,refs in pending_municipal_cases(data,boundaries,cities,approved).items()}
 
@@ -177,6 +200,8 @@ def refresh(root=ROOT,fetch=fetch_json):
         candidate_cases=pending_municipal_cases(*inventory,rules)
         candidate_counts={slug:len(refs) for slug,refs in candidate_cases.items()}
         print("Municipal candidates requiring review:",candidate_cases)
+        evidence=candidate_evidence(*inventory,rules)
+        (root/"data"/"harnett-candidate-evidence.json").write_text(json.dumps({"checked":today.isoformat(),"cases":evidence},indent=2,sort_keys=True))
         if not any(rows.values()):
             raise ValueError("No verified matches")
         print("Harnett application checks:",sum(map(len,rows.values())),"matched.",pending)

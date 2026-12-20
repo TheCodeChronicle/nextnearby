@@ -51,6 +51,24 @@
         "Board of Adjustment"
       ]
     ],
-    "agenda_note": "Coverage is partial; verify meeting information on the official site."
+    "agenda_note": "Coverage is partial; verify meeting information on the official site.",
+    "research_links": [
+      [
+        "Angier Planning Board",
+        "https://www.angier.org/1284/Planning-Board"
+      ],
+      [
+        "Angier Planning and Permitting",
+        "https://www.angier.org/1244/Planning-Permitting-Information"
+      ],
+      [
+        "Harnett County current projects and applications",
+        "https://beta.harnett.org/planning/current-projects-and-applications-.asp"
+      ],
+      [
+        "Harnett County Development Review Board",
+        "https://www.harnett.org/planning/development-review-board.asp"
+      ]
+    ]
   }
 }

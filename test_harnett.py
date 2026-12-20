@@ -52,6 +52,16 @@ class HarnettTests(unittest.TestCase):
         rows,_=h.normalize([self.part],self.township,self.city,{},DAY)
         self.assertFalse(rows)
 
+    def test_candidate_evidence_excludes_conflicts_and_remains_unreviewed(self):
+        self.city[0]["attributes"]["CITY"]="Angier"
+        evidence=h.candidate_evidence([self.part],self.township,self.city,{})
+        row=evidence["SITE2601-0001"]
+        self.assertEqual(row["municipality"],"angier")
+        self.assertEqual(row["review_state"],"unreviewed")
+        self.assertEqual(row["name"],"Example")
+        conflict=dict(self.part,attributes=dict(self.attrs,STATUS="APPROVED"))
+        self.assertEqual(h.candidate_evidence([self.part,conflict],self.township,self.city,{}),{})
+
     def test_incomplete_download(self):
         with self.assertRaises(ValueError):
             h.download(lambda u:dict(objectIds=[1,2],features=[self.part],spatialReference=dict(wkid=4326)))
