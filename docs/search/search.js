@@ -511,6 +511,7 @@
    card.dataset.project=r.id;
    node("a",r.name,node("h2","",card)).href="#project="+r.id;node("p",r.town+" · "+r.group+" · "+r.stage,card);
    if(type&&r.business_categories?.length){const labels=r.business_categories.map(k=>[...type.options].find(o=>o.value===k)?.textContent||k);node("p","Project type: "+labels.join(", "),card);}
+   if(r.date_conflict)node("p","Milestone dates conflict in the source record; timeline unconfirmed.",card);
    if(r.opening)node("p",r.opening,card);
    showBusinesses(r,card);
    if(typeof r.opening_source==="string"&&/^https:\/\//i.test(r.opening_source))node("a","Opening source",card).href=r.opening_source;

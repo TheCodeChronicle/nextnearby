@@ -307,7 +307,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
  function validSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
  function projectCards(rows){
-  return '<div class="grid">'+rows.map(r=>'<article><h2>'+(projectDetails.has(r.id)?'<a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a>':esc(r.name))+'</h2><p>'+esc(r.town)+' · '+esc(r.stage||'Status unknown')+'</p><p>'+esc(r.description||'See the source for details.')+'</p>'+(r.opening?'<p>'+esc(r.opening)+'</p>':'')+'<p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+r.slug+'/">Town records</a>':'')+'</p></article>').join('')+'</div>';
+  return '<div class="grid">'+rows.map(r=>'<article><h2>'+(projectDetails.has(r.id)?'<a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a>':esc(r.name))+'</h2><p>'+esc(r.town)+' · '+esc(r.stage||'Status unknown')+'</p><p>'+esc(r.description||'See the source for details.')+'</p>'+(r.date_conflict?'<p class="muted">Milestone dates conflict in the source record; timeline unconfirmed.</p>':'')+(r.opening?'<p>'+esc(r.opening)+'</p>':'')+'<p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+r.slug+'/">Town records</a>':'')+'</p></article>').join('')+'</div>';
  }
  for(const [slug,label,key] of categories){
   const matched=projectRows.filter(r=>r.name&&r.town&&r.description&&validSource(r.record_source)&&(['homes','business','other'].includes(key)?r.group===key:Array.isArray(r.business_categories)&&r.business_categories.includes(key)));

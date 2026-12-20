@@ -53,7 +53,7 @@
    add(line,"span"," · "+b.label);
   }
  }
- function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+(r.township?" · "+r.township+" Township":"")+" · "+r.stage);if(r.opening&&!r.opening_source)add(d,"p",r.opening);businessLinks(d,r);link(d,r);actions(d,r);return d;}
+ function detail(r){const d=document.createElement("div");add(d,"strong",r.name);add(d,"p",r.town+(r.township?" · "+r.township+" Township":"")+" · "+r.stage);if(r.date_conflict)add(d,"p","Milestone dates conflict in the source record; timeline unconfirmed.");if(r.opening&&!r.opening_source)add(d,"p",r.opening);businessLinks(d,r);link(d,r);actions(d,r);return d;}
  function fit(){if(map)map.invalidateSize({pan:false});if(map&&markers.length){const b=L.latLngBounds(markers.map(m=>m.getLatLng()));map.fitBounds(b,{padding:[25,25],maxZoom:15});}}
  function showList(){
    list.replaceChildren();
