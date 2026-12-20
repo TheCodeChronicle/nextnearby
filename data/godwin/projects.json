@@ -18,5 +18,25 @@
     "status": "Project documented",
     "type": "Water infrastructure",
     "verified_on": "2026-12-17"
+  },
+  "zon-26-0061": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Case ZON-26-0061 seeks planned commercial zoning for approximately 5.76 acres in Godwin west of I-95. A Joint Planning Board meeting was scheduled for December 15, 2026; decision, tenant and opening are unconfirmed.",
+    "first_seen": "2026-12-20",
+    "group": "business",
+    "kind": "Commercial zoning request",
+    "link": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+    "link_label": "Source checked Dec 20, 2026",
+    "manual_review": true,
+    "name": "Planned commercial zoning near I-95",
+    "status": "Hearing noticed",
+    "type": "Commercial zoning request",
+    "verified_on": "2026-12-20"
   }
 }
