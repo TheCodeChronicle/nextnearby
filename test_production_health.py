@@ -27,3 +27,14 @@ class ProductionHealthTest(unittest.TestCase):
         for raw in (b'[null]',b'[{}]',b'[{"id":"a"},{"id":"a"}]'):
             with self.subTest(raw=raw),self.assertRaises(ValueError):
                 validate("projects",raw,date.today())
+
+    def test_canonical_sitemap(self):
+        prefix='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        suffix='</urlset>'
+        home='<url><loc>https://nextnearby.onrender.com/</loc></url>'
+        def xml(body): return (prefix+body+suffix).encode()
+        self.assertEqual(validate("xml",xml(home),date.today()),{"sitemap_urls":1})
+        for body in ("",home+home,home+'<url/>',home+'<url><loc>https://example.com/</loc></url>',home+'<url><loc>https://nextnearby.onrender.com/search/?q=x</loc></url>',home+'<url><loc>https://nextnearby.onrender.com/search</loc></url>'):
+            with self.subTest(body=body),self.assertRaises(ValueError):
+                validate("xml",xml(body),date.today())
+        self.assertEqual(check("sitemap","/sitemap.xml","xml",lambda _:b"<urlset>",lambda _:None)["status"],"failed")

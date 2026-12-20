@@ -7,6 +7,8 @@ from pathlib import Path
 from urllib.error import HTTPError
 from zoneinfo import ZoneInfo
 import argparse
+from urllib.parse import urlsplit
+from xml.etree import ElementTree
 
 BASE="https://nextnearby.onrender.com"
 CHECKS=[("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml")]
@@ -15,7 +17,31 @@ def validate(kind, raw, today):
     if kind=="html":
         if b"<html" not in raw.lower(): raise ValueError("HTML missing")
     elif kind=="xml":
-        if b"<urlset" not in raw and b"<sitemapindex" not in raw: raise ValueError("Sitemap missing")
+        # This site publishes a single canonical URL sitemap, not a sitemap index.
+        if b"<!DOCTYPE" in raw.upper() or b"<!ENTITY" in raw.upper():
+            raise ValueError("Unexpected XML declaration")
+        try:
+            root=ElementTree.fromstring(raw)
+        except ElementTree.ParseError as exc:
+            raise ValueError("Malformed sitemap XML") from exc
+        ns="{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        if root.tag!=ns+"urlset": raise ValueError("Unexpected sitemap root")
+        urls=[]
+        for entry in root.findall(ns+"url"):
+            locs=entry.findall(ns+"loc")
+            if len(locs)!=1 or not locs[0].text: raise ValueError("Missing sitemap URL")
+            loc=locs[0].text
+            p=urlsplit(loc)
+            if (p.scheme!="https" or p.netloc!=urlsplit(BASE).netloc or
+                not p.path.startswith("/") or not p.path.endswith("/") or
+                p.query or p.fragment or loc!=loc.strip() or
+                any(ch.isspace() for ch in loc) or "/../" in p.path or "/./" in p.path or "//" in p.path):
+                raise ValueError("Noncanonical sitemap URL")
+            urls.append(loc)
+        if not urls or len(urls)>50000 or len(set(urls))!=len(urls):
+            raise ValueError("Empty, oversized or duplicate sitemap")
+        if BASE+"/" not in urls: raise ValueError("Homepage missing from sitemap")
+        return {"sitemap_urls":len(urls)}
     elif kind=="projects":
         data=json.loads(raw)
         if not isinstance(data,list) or not data or any(not isinstance(r,dict) or not isinstance(r.get("id"),str) or not r["id"] for r in data): raise ValueError("Empty or invalid search records")
