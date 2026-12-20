@@ -2,9 +2,9 @@
   "generated": "2026-12-20",
   "counts": {
     "review": 0,
-    "available": 89,
+    "available": 78,
     "empty_source": 4,
-    "source_error": 2,
+    "source_error": 13,
     "not_connected": 62,
     "unknown": 0
   },
@@ -55,19 +55,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Angier",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../angier/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -354,19 +354,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Coats",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../coats/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -376,12 +376,12 @@
     {
       "area": "Dunn",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../dunn/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 132,
-      "failures": 0,
+      "count": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -397,19 +397,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Dunn",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../dunn/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -522,19 +522,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Erwin",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../erwin/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -727,12 +727,12 @@
     {
       "area": "Harnett County",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../harnett-county/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 1,
-      "failures": 0,
+      "count": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -748,19 +748,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Harnett County",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../harnett-county/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -933,12 +933,12 @@
     {
       "area": "Lillington",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../lillington/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 18,
-      "failures": 0,
+      "count": 0,
+      "failures": 2,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -954,19 +954,19 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "available"
+          "status": "source_error"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "available"
+          "status": "source_error"
         }
       ]
     },
     {
       "area": "Lillington",
       "source": "County application status and boundaries",
-      "status": "available",
+      "status": "source_error",
       "url": "../lillington/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
@@ -1685,13 +1685,13 @@
     {
       "area": "Harnett County permits",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
-      "status": "available",
+      "status": "source_error",
       "url": "../county-leads/harnett-projects/"
     },
     {
