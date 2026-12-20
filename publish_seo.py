@@ -4,7 +4,7 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-BASE = "https://thecodechronicle.github.io/wake-watch/"
+BASE = "https://nextnearby.onrender.com/"
 ROOT = Path(__file__).resolve().parent
 
 
