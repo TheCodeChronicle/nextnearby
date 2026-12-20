@@ -124,3 +124,15 @@
 #areas .area-county-grid .towns{padding:8px 12px 12px}
 #areas .area-show-counties{display:block;width:100%;min-height:46px;margin:12px 0;background:var(--panel);color:var(--brand);border:1px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
 @media(min-width:900px){#areas .area-county-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Icon-first horizontal category rail, matching the compact reference. */
+#browse-categories{min-width:0;max-width:100%;padding:16px;background:var(--panel);border:1px solid var(--line);border-radius:20px}
+#browse-categories .section-head{margin:0 0 14px}
+#browse-categories .section-head h2{font-size:20px;line-height:1.25}
+.nn-category-rail{display:flex;flex-wrap:nowrap;gap:10px;overflow-x:auto;max-width:100%;padding:2px 2px 8px;scroll-snap-type:x proximity;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.nn-category-rail a{display:flex;flex:0 0 auto;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-width:94px;min-height:88px;padding:12px 17px;border:1px solid var(--line);border-radius:999px;color:var(--ink);white-space:nowrap;font-weight:650;font-size:14px;scroll-snap-align:start;text-decoration:none}
+.nn-category-rail a svg{width:25px;height:25px;color:var(--brand)}
+.nn-category-rail a:hover{border-color:var(--brand)}
+.nn-category-hint{margin:8px 0 0;font-size:12px}
+/* Retain the legacy town-follow controls without displaying the list on Home. */
+#my-towns[hidden]{display:none!important}
