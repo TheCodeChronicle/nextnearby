@@ -1,3 +1,4 @@
+import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
 import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
 import {configured} from './vault.mjs';
@@ -48,15 +49,29 @@ export async function callback(req,res){
 async function report(){
  const payload=await db();if(!payload)return null;
  const d=await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)});
- const end=new Date(Date.now()-3*86400000),start=new Date(end.getTime()-55*86400000);
- const date=x=>x.toISOString().slice(0,10);
- const result={start:date(start),end:date(end),property,updated:new Date().toISOString()};
+ const result={...windowPT(),property,updated:new Date().toISOString(),failures:{}};
  await Promise.all([['dates','date'],['queries','query'],['pages','page']].map(async ([key,dim])=>{
- const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions:[dim],rowLimit:dim==='date'?100:250,dataState:'final'})});
- if(!r.ok)throw Error('report');
- const data=await r.json();result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
+ result[key]=[];
+ try{
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions:[dim],rowLimit:dim==='date'?180:250,dataState:'all',type:'web'})});
+ if(!r.ok){result.failures[key]=r.status;return}
+ const data=await r.json();
+ if(dim==='date')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
+ result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
+ }catch{result.failures[key]='unavailable'}
  }));
+ const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
+ result.monitor=await monitor(d.access_token,request,counts).catch(()=>null);
  return result;
+}
+export async function checkSEO(){
+ if(!ready()||busy||inflight)return;
+ try{
+ const previous=await snapshot(request);
+ if(Date.now()-Date.parse(previous?.checked)<21600000||busy||inflight)return;
+ inflight=report().then(data=>{if(data)cached={at:Date.now(),data}}).finally(()=>{inflight=null});
+ await inflight;
+ }catch{console.warn('NN_SEO scheduled check unavailable')}
 }
 export async function google(req,res){
  const reply=(s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d))};
@@ -80,6 +95,7 @@ export async function google(req,res){
  }
  if(req.url==='/google/report'){
  if(busy)return reply(409,{});
+ if(inflight)await inflight;
  if(!cached||Date.now()-cached.at>3600000){
  if(!inflight)inflight=report().then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  await inflight;

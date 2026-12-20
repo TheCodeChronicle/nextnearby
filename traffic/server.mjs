@@ -1,4 +1,4 @@
-import {google,callback as googleCallback} from './google-oauth.mjs';
+import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
 import {timingSafeEqual} from 'node:crypto';
@@ -164,3 +164,7 @@ http.createServer({requestTimeout:30000,headersTimeout:15000,maxHeaderSize:16384
  res.end();
  });
 }).listen(Number(process.env.PORT||10000),'0.0.0.0');
+
+// Free instances may sleep. Also check on owner report load.
+setTimeout(checkSEO,8000).unref();
+setInterval(checkSEO,21600000).unref();

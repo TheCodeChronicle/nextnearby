@@ -20,7 +20,8 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status});
  t.mock.method(globalThis,'fetch',async(url,o)=>{
   assert.equal(o.redirect,'error');
-  if(url.includes('.supabase.co/')){
+  if(url.includes('/nn_seo_monitor'))return json([]);
+  if(url.includes('.supabase.co/rest/v1/nn_google_token')){
    if(o.method==='GET')return json(stored?[{payload:stored}]:[]);
    if(o.method==='POST'){stored=JSON.parse(o.body).payload;return json({})}
    if(o.method==='DELETE'){stored=null;return json({})}
@@ -31,6 +32,9 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
   }
   if(url==='https://oauth2.googleapis.com/revoke')return json({});
   if(url.includes('/searchAnalytics/query')){reports++;assert.equal(o.headers.Authorization,'Bearer synthetic-access');return json({rows:[{keys:['sample'],clicks:2,impressions:10,position:3}]})}
+  if(url.includes('urlInspection/index:inspect'))return json({inspectionResult:{indexStatusResult:{verdict:'PASS'}}});
+  if(url.endsWith('/sitemaps'))return json({sitemap:[]});
+  if(url.includes('webmasters/v3/sites/'))return json({permissionLevel:'siteOwner'});
   throw Error('unexpected URL');
  });
  async function call(path){const res=response();await google({url:'/google/'+path},res);return res}
@@ -45,7 +49,7 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
  assert.match((await cb(cookie)).headers.Location,/failed$/);assert.equal(authCalls,1);
  assert.equal((await call('status')).body.connected,true);
  assert.equal((await call('connect')).status,409);
- res=await call('report');assert.equal(res.status,200);assert.equal(res.body.report.dates[0].clicks,2);assert.equal(reports,3);
+ res=await call('report');assert.equal(res.status,200);assert.equal(res.body.report.dates[0].clicks,2);assert.equal(res.body.report.monitor.urls.length,6);assert.equal(res.body.report.monitor.permission,'siteOwner');assert.equal(unseal(stored,env),'synthetic-refresh');assert.equal(reports,3);
  await call('report');assert.equal(reports,3);
  assert.equal((await call('disconnect')).body.connected,false);assert.equal(stored,null);
  assert.equal((await call('status')).body.connected,false);
