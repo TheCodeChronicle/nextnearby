@@ -3,6 +3,7 @@ export const tipKinds=['announcement','opening','closure','construction','replac
 export function normalizeTip(raw,towns){
  if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['town','kind','subject','source','website'].includes(k))||raw.website)return null;
  if(typeof raw.town!=='string'||!Object.hasOwn(towns,raw.town)||!tipKinds.includes(raw.kind)||typeof raw.subject!=='string'||typeof raw.source!=='string')return null;
+ if(/[\u0000-\u001f\u007f]/.test(raw.subject.replace(/[\t\n\r]/g,' '))||/[\u0000-\u0020\u007f]/.test(raw.source.trim()))return null;
  const subject=raw.subject.trim().replace(/\s+/g,' ');
  if(!subject||subject.length>160||/[<>\u0000-\u001f]/.test(subject)||/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/.test(subject)||raw.source.length>1000)return null;
  let u;try{u=new URL(raw.source);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||u.hostname==='localhost'||/^\d+(?:\.\d+){3}$/.test(u.hostname))return null}catch{return null}
@@ -11,7 +12,10 @@ export function normalizeTip(raw,towns){
  if(/(?:^|\.)(?:localhost|local|internal|invalid|test)$/.test(u.hostname.toLowerCase()))return null;
  // Reject links with obvious credential parameters; never access submitted URLs.
  for(const name of u.searchParams.keys())if(/^(?:access_token|refresh_token|token|password|secret|api_key|apikey|signature|authorization)$/i.test(name))return null;
+ // Remove only known marketing tags; keep parameters that identify the evidence.
+ for(const name of [...u.searchParams.keys()])if(/^(?:utm_(?:source|medium|campaign|term|content|id)|fbclid|gclid|msclkid)$/i.test(name))u.searchParams.delete(name);
  u.hash='';const source=u.href;
+ if(source.length>1000)return null;
  const fingerprint=createHash('sha256').update(JSON.stringify([raw.town,raw.kind,subject.toLowerCase(),source])).digest('hex');
  return {town:raw.town,kind:raw.kind,subject,source,fingerprint};
 }

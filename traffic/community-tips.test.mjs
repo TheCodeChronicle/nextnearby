@@ -6,3 +6,6 @@ test('review is limited to explicit nonpublishing decisions',()=>{const id='1234
 test('body limits',async()=>{assert.equal(await boundedJson(Readable.from([Buffer.from('12345')]),4),null);assert.deepEqual(await boundedJson(Readable.from([Buffer.from('{"a":1}')])),{a:1})});
 
 test('reject private and credential-bearing source links',()=>{for(const source of ['https://example.com/?access_token=placeholder','https://example.com:8443/news','https://example.internal/news'])assert.equal(normalizeTip({...row,source},towns),null)});
+
+test('marketing links deduplicate without losing evidence identifiers',()=>{const a=normalizeTip({...row,source:'https://example.com/news?id=2'},towns);const b=normalizeTip({...row,source:'https://example.com/news?id=2&utm_source=sample#top'},towns);assert.equal(a.fingerprint,b.fingerprint);assert.notEqual(a.fingerprint,normalizeTip({...row,source:'https://example.com/news?id=3'},towns).fingerprint)});
+test('reject malformed links and oversized normalized sources',()=>{for(const source of ['https://example.com/ne\nws','https://example.com/'+ 'é'.repeat(170)])assert.equal(normalizeTip({...row,source},towns),null)});
