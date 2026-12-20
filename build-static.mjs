@@ -495,6 +495,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  for(const route of extraRoutes){const file=join('docs',route,'index.html'),html=readFileSync(file,'utf8');if(!html.includes('rel="canonical" href="'+publicUrl(route+'/')+'"'))throw Error('SEO canonical mismatch '+route)}
  for(const r of records){const route='businesses/'+r.id+'/';const html=readFileSync(join('docs',route,'index.html'),'utf8');if(!html.includes('rel="canonical" href="'+publicUrl(route)+'"'))throw Error('SEO detail canonical mismatch '+route)}
 
+ // Install shared navigation and footer before measuring the final crawl graph.
+ await import('./install-design.mjs');
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
@@ -560,5 +562,3 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const performance=performanceReport();writeFileSync('docs/performance-health.json',JSON.stringify(performance));console.log('Performance inventory: '+performance.assets.length+' assets; '+performance.assets.reduce((n,a)=>n+a.savedBytes,0)+' bytes removed by lossless JSON compaction');
 }
 
-// Install shared design assets after all public pages are generated.
-await import('./install-design.mjs');
