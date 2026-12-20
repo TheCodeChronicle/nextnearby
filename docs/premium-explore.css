@@ -155,3 +155,21 @@ body:has(#project-panel[open]){overflow:hidden}
  .premium-explore .saved-links a{padding:10px 18px}
  .premium-shell>footer{border-top:1px solid var(--line);padding:20px 0;margin-top:36px;line-height:1.6}
 }
+
+/* Source-linked project detail workspace; all evidence remains visible on mobile. */
+.nn-project-workspace{display:grid;gap:16px}
+.nn-project-workspace>*{min-width:0}
+.nn-project-stage{background:var(--bg);border-left:3px solid var(--brand);padding:12px;border-radius:6px;color:var(--ink)!important}
+.nn-project-actions{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:12px}
+.nn-project-actions a{display:block!important;padding:10px 12px!important;background:var(--bg);border-radius:8px}
+body[data-nn-seo-generated] main>nav[aria-label="Breadcrumb"]{font-size:14px;color:var(--muted);margin:12px 0;line-height:1.8}
+body[data-nn-seo-generated] nav[data-nn-discovery]{margin:24px 0;padding:20px;border:1px solid var(--line);background:var(--panel);border-radius:16px}
+body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
+@media(min-width:1100px){
+ .nn-project-workspace{grid-template-columns:minmax(0,1fr) minmax(280px,360px);align-items:start;gap:24px}
+ .nn-project-workspace article{padding:26px}
+ .nn-project-main p{font-size:16px;line-height:1.7}
+ .nn-project-sidebar h2{margin-top:16px}
+ .nn-project-sidebar h2:first-child{margin-top:0}
+ body[data-nn-seo-generated] nav[data-nn-discovery] ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
+}

@@ -86,7 +86,7 @@ jobs:
       - run: python qa_desktop.py chromium
       - run: python qa_search.py
       - run: python qa_portal.py
-      - run: node build-static.mjs && python qa_local.py chromium && python qa_value.py chromium
+      - run: node build-static.mjs && python qa_project_desktop.py chromium && python qa_local.py chromium && python qa_value.py chromium
 
   webkit-map:
     runs-on: ubuntu-24.04
@@ -106,4 +106,4 @@ jobs:
       - run: python publish_search.py
       - run: python qa_desktop.py webkit
       - run: python qa_map_webkit.py
-      - run: node build-static.mjs && python qa_local.py webkit && python qa_value.py webkit
+      - run: node build-static.mjs && python qa_project_desktop.py webkit && python qa_local.py webkit && python qa_value.py webkit
