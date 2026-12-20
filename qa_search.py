@@ -1,3 +1,13 @@
+def verify_record(page, name):
+    # Open collapsed sections through their visible summaries, then check rendered text.
+    if name not in page.locator("body").inner_text():
+        for _ in range(4):
+            closed = page.locator("details:not([open])").filter(has_text=name)
+            if not closed.count():
+                break
+            closed.first.locator(":scope > summary").click(timeout=5000)
+    assert name in page.locator("body").inner_text(), (page.url, name)
+
 """Run from a checkout with Playwright Chromium installed."""
 from playwright.sync_api import sync_playwright
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
@@ -64,7 +74,7 @@ with sync_playwright() as p:
   probe.locator("#town-search").fill("Cumberland")
   assert probe.locator('.town[data-county="Cumberland"]:visible').count()==9
   probe.locator('.town[href="hope-mills/"]').click()
-  assert "Camden Commons" in probe.locator("body").inner_text()
+  verify_record(probe,"Camden Commons")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   probe.locator(".town-bottom a").first.click()
   assert probe.url==base+"/"
@@ -90,7 +100,7 @@ with sync_playwright() as p:
   probe.goto(base+"/harnett-county/")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   probe.locator(".county-guide a[href='../erwin/']").click()
-  assert "Matthews Property" in probe.locator("body").inner_text()
+  verify_record(probe,"Matthews Property")
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Harnett")
   assert probe.locator('.town[data-county="Harnett"]:visible').count()==9
@@ -98,7 +108,7 @@ with sync_playwright() as p:
   assert probe.locator('.town[data-county="Johnston"]:visible').count()==12
   probe.locator("#town-search").fill("Wilsons Mills")
   probe.locator('.town[href="wilsons-mills/"]:visible').click()
-  assert "Merus industrial warehouse" in probe.locator("body").inner_text()
+  verify_record(probe,"Merus industrial warehouse")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
   probe.locator("summary:text('Published agendas')").click()
@@ -107,12 +117,12 @@ with sync_playwright() as p:
   probe.locator("#town-search").fill("Hoke County")
   assert probe.locator('.town[data-county="Hoke"]:visible').count()==2
   probe.locator('.town[href="red-springs/"]:visible').click()
-  assert "Red Springs splash pad" in probe.locator("body").inner_text()
+  verify_record(probe,"Red Springs splash pad")
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Moore County")
   assert probe.locator('.town[data-county="Moore"]:visible').count()==12
   probe.locator('.town[data-town="Vass"]:visible').click()
-  assert "Longleaf Commons" in probe.locator("body").inner_text()
+  verify_record(probe,"Longleaf Commons")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   probe.locator("a[href='../counties/moore/']").first.click()
   assert probe.locator('article a:text("View town records")').count()==12
@@ -123,7 +133,7 @@ with sync_playwright() as p:
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Montgomery County")
   probe.locator('.town[data-town="Candor"]:visible').click()
-  assert "Fitzgerald Park" in probe.locator("body").inner_text()
+  verify_record(probe,"Fitzgerald Park")
   probe.locator("a[href='../counties/moore/']").first.click()
   probe.locator("main a:text('All NC counties')").click()
   assert probe.locator("article[data-search]").count()==100
