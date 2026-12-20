@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T08:59:59.841733+00:00",
+  "generated": "2026-12-20T09:49:22.206490+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
@@ -7,8 +7,8 @@
       "manual_url": "https://www.commerce.nc.gov/news/press-releases"
     },
     "Fuquay-Varina Chamber": {
-      "status": "source_error",
-      "count": 0,
+      "status": "available",
+      "count": 2,
       "manual_url": "https://members.fuquay-varina.com/events"
     },
     "Triangle Food Blog": {

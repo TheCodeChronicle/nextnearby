@@ -2,9 +2,9 @@
   "generated": "2026-12-20",
   "counts": {
     "review": 0,
-    "available": 87,
+    "available": 88,
     "empty_source": 5,
-    "source_error": 3,
+    "source_error": 2,
     "not_connected": 62,
     "unknown": 0
   },
@@ -1479,10 +1479,10 @@
     {
       "area": "Fuquay-Varina Chamber",
       "source": "Announcement RSS",
-      "status": "source_error",
+      "status": "available",
       "url": "../announcement-leads/",
       "manual_url": "https://members.fuquay-varina.com/events",
-      "count": 0
+      "count": 2
     },
     {
       "area": "Triangle Food Blog",
