@@ -71,6 +71,31 @@ def check_browser(browser, width, disputed, health, local, key):
         for pair in r["date_conflict_pairs"]:
             assert pair["earlier_date"] in detail and pair["later_date"] in detail
         assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth")
+    # Use a public project point as a simulated fix, never a visitor's location.
+    ctx.set_geolocation({"latitude":35.626735, "longitude":-78.506819, "accuracy":20})
+    ctx.grant_permissions(["geolocation"],origin=PUBLIC)
+    page.goto(PUBLIC+"/nearby/")
+    kind = page.locator("#kind")
+    page.locator("#kind option[value='type:restaurants']").wait_for(state="attached")
+    assert not page.locator("#list article").count() and page.locator("#radius").is_disabled()
+    assert kind.locator("optgroup option").count() == 12
+    page.locator("#place").select_option("clayton")
+    kind.select_option("type:restaurants")
+    cards = page.locator("#list article")
+    assert cards.count() and all("Restaurants" in s for s in cards.all_inner_texts())
+    assert page.locator("#radius").is_disabled()
+    calls = []
+    page.on("request", lambda req: calls.append(req.url + (req.post_data or "")))
+    page.locator("#locate").click()
+    page.locator("#radius").select_option(label="1 mile")
+    page.locator("#list article").first.wait_for()
+    assert cards.count() and all("Restaurants" in s and " mi" in s for s in cards.all_inner_texts())
+    assert "Case " in cards.first.inner_text() or "Case " in page.locator("#list").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#clear").click()
+    assert not cards.count() and page.locator("#radius").is_disabled()
+    assert not any("35.626735" in url or "78.506819" in url for url in calls)
+    print("Verified nearby category selector, town, simulated position and clear at", width)
     response = page.goto(OWNER+"/dashboard.html")
     assert response.ok and response.headers.get("x-frame-options") == "DENY"
     assert "no-store" in response.headers.get("cache-control","")
