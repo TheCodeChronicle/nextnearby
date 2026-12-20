@@ -1,0 +1,52 @@
+"""Owner layout regression, with synthetic content and no private credentials."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+import sys
+import threading
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(Path(__file__).resolve().parent/"traffic")))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+try:
+    with sync_playwright() as p:
+        browser=getattr(p,sys.argv[1]).launch()
+        for width in (320,390,430,874,1440):
+            page=browser.new_page(viewport={"width":width,"height":844},has_touch=width<900,is_mobile=width<900)
+            page.route("**/*",lambda route:route.continue_() if route.request.url==base+"/dashboard.html" else route.abort())
+            page.goto(base+"/dashboard.html")
+            # Render tall fixtures into actual CSS containers, without logging in
+            # or requesting owner APIs. Never change authentication in the app.
+            page.evaluate("""()=>{
+              document.querySelectorAll('[hidden]').forEach(n=>n.hidden=false);
+              const add=(root,cls,tag='div')=>{let n=document.createElement(tag);n.className=cls;root.append(n);return n};
+              const chart=add(document.querySelector('#charts'),'','article');
+              const trend=add(document.querySelector('#audience'),'trend');
+              const quality=add(document.querySelector('#qualityReview'),'');
+              const repair=add(document.querySelector('#sourceRepairQueue'),'source-repair-list');
+              const table=add(document.querySelector('#seoTables'),'googleTable');
+              for(const n of [chart,trend,quality,repair,table,...['#entries','#seoIssues','#dataHealthAreas','#tipsRows','#flow .scroll'].map(s=>document.querySelector(s))]){
+                const inner=add(n,'');inner.style.height='1000px';inner.textContent='Synthetic layout fixture';
+              }
+            }""")
+            result=page.evaluate("""()=>{
+              const selectors=['#charts article','#entries','#audience .trend','#seoIssues','#dataHealthAreas','#qualityReview>div','#tipsRows','.source-repair-list','#flow .scroll','#seoTables .googleTable','.heat'];
+              return {containers:selectors.flatMap(s=>Array.from(document.querySelectorAll(s)).map(n=>({selector:s,overflow:getComputedStyle(n).overflowY,max:getComputedStyle(n).maxHeight,scroll:n.scrollHeight-n.clientHeight}))),pageHeight:document.scrollingElement.scrollHeight,windowHeight:innerHeight}
+            }""")
+            if width<=900:
+                assert result["pageHeight"]>result["windowHeight"],(width,result)
+                for item in result["containers"]:
+                    assert item["max"]=="none" and item["overflow"] not in ("auto","scroll") and item["scroll"]<=2,(width,item)
+                page.evaluate("window.scrollTo(0,document.scrollingElement.scrollHeight)")
+                assert page.evaluate("window.scrollY")>0,width
+            else:
+                assert page.locator("#entries").evaluate("n=>getComputedStyle(n).maxHeight")=="540px"
+            page.close()
+        browser.close()
+finally:
+    server.shutdown()
+    server.server_close()

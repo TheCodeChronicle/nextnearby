@@ -42,6 +42,18 @@ input,select,textarea{font-size:16px;min-width:0;max-width:100%}input[type=date]
 html{color-scheme:dark;background:#0b1524}body{color:#f2f7fc;background:#0b1524}a{color:#40d9b0}input,select,textarea{background:#17273a;color:#f2f7fc;border-color:#304256}button{background:#08745f;color:#fff}#googleStatus[data-connected=true],.command-grid span{color:#40d9b0}td button{color:#9cf3dc}#cards article,#totals article,#seoCards article,#seoPerformance article{background:#17273a;border:1px solid #304256;border-top:3px solid #40d9b0}#googleTrend svg text{fill:#b2c1d2}#googleTrend svg line{stroke:#304256}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:#40d9b0}
 
 #visitorGeography{margin:18px 0;scroll-margin-top:16px}#visitorGeography progress{width:100%;height:10px;accent-color:#40d9b0;margin:4px 0 12px}#visitorGeography button{margin-top:12px}
+/* Owner mobile: the document is the sole vertical scroll surface.
+   Wide tables and the heatmap retain horizontal scrolling only. */
+.source-repair-list{max-height:420px;overflow:auto}
+@media(max-width:900px){
+  #charts article,#entries,#audience .trend,#seoIssues,#dataHealthAreas,#qualityReview>div,#tipsRows,.source-repair-list{
+    height:auto;max-height:none;overflow:visible;overscroll-behavior:auto
+  }
+  #flow .scroll,#seoTables .googleTable,.heat{
+    height:auto;max-height:none;overflow-x:auto;overflow-y:hidden;overscroll-behavior-y:auto;
+  }
+  #charts h2,#flow th,#seoTables th{position:static}
+}
 </style>
 <header>NextNearby / Private access</header><h1>Owner Command Center</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
@@ -778,7 +790,7 @@ function dataHealthDraw(){
  const matches=queue.filter(x=>(x.area+' '+x.source+' '+x.status).toLowerCase().includes(term));
  node('h3','Source repair queue',repair);
  node('p',matches.length+' matching source review tasks · no automatic status changes.',repair);
- const list=node('div','',repair);list.style.maxHeight='420px';list.style.overflow='auto';
+ const list=node('div','',repair);list.classList.add('source-repair-list');
  for(const x of matches){const card=node('article','',list);node('h3',x.area+' · '+x.source,card);node('p','Priority '+x.priority+' · '+x.status.replaceAll('_',' ')+' · '+x.action,card);node('p','Last success: '+(x.lastSuccess||'unknown')+' · Last check: '+(x.checked||'unknown'),card);if(x.pendingCaseIds?.length)node('p','Public case references awaiting review: '+x.pendingCaseIds.join(', '),card);}
  const root=el('dataHealthAreas');root.replaceChildren();
  const q=el('dataHealthQuery').value.trim().toLowerCase();

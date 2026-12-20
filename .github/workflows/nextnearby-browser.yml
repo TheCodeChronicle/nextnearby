@@ -84,6 +84,7 @@ jobs:
       - run: node --check docs/map/map.js
       - run: python qa_seo.py chromium
       - run: node install-design.mjs
+      - run: python qa_owner_scroll.py chromium
       - run: python qa_desktop.py chromium
       - run: python qa_search.py
       - run: python qa_portal.py
@@ -106,6 +107,7 @@ jobs:
       - run: python qa_seo.py webkit
       - run: python publish_search.py
       - run: node install-design.mjs
+      - run: python qa_owner_scroll.py webkit
       - run: python qa_desktop.py webkit
       - run: python qa_map_webkit.py
       - run: node build-static.mjs && python qa_project_desktop.py webkit && python qa_local.py webkit && python qa_value.py webkit
