@@ -2,6 +2,8 @@
 import json
 import re
 from datetime import date, timedelta
+from urllib.parse import urlsplit
+from html.parser import HTMLParser
 
 ONBASE = "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/"
 CENTER = "https://www.durhamnc.gov/AgendaCenter"
@@ -59,21 +61,35 @@ def merge(rss, center, onbase, history, today):
 
 
 BOARDS = ("Board-of-Adjustment-BOA-10", "Historic-Preservation-Commission-HPC-5",
-          "Joint-CityCounty-Planning-Committee-JCCP-13", "Planning-Commission-PC-15")
+          "Joint-CityCounty-Planning-Committee-13", "Planning-Commission-PC-15")
 
 
 def board_archive(pages, parse_center, today):
     """Index minutes only when a link is explicitly posted for that board and date."""
     rows, minutes = {}, {}
     for page in pages:
-        published = set(re.findall(r'href="(/AgendaCenter/ViewFile/Minutes/_\d{8}-\d+)"',page,re.I))
+        published = set()
+        class MinutesLinks(HTMLParser):
+            def handle_starttag(self, tag, attrs):
+                if tag != "a":
+                    return
+                href = dict(attrs).get("href") or ""
+                try:
+                    u = urlsplit(href)
+                except ValueError:
+                    return
+                if u.netloc and (u.scheme != "https" or u.netloc.lower() != "www.durhamnc.gov"):
+                    return
+                if re.fullmatch(r"/AgendaCenter/ViewFile/Minutes/_\d{8}-\d+",u.path,re.I):
+                    published.add(u.path.casefold())
+        MinutesLinks().feed(page)
         for row in parse_center(page,CENTER):
             if not re.search("planning commission|board of adjustment|historic preservation|joint city-county",row["board"],re.I):
                 continue
             rows[row["id"]]=row
             day=date.fromisoformat(row["meeting_date"])
             path=f"/AgendaCenter/ViewFile/Minutes/_{day:%m%d%Y}-{row['id']}"
-            if day <= today and path in published:
+            if day <= today and path.casefold() in published:
                 minutes[path]=dict(date=row["meeting_date"],label=row["board"]+" minutes",
                                    url="https://www.durhamnc.gov"+path)
     return list(rows.values()), list(minutes.values())
@@ -98,7 +114,7 @@ def read(town, state, today, fetch, parse_center, parse_rss):
                                "joint city-county planning committee", "planning commission")))
 
     def index(page, expected):
-        boards = {row["board"].split(" (")[0].strip().casefold()
+        boards = {re.sub(r"\s*\([^)]*\)\s*$", "", row["board"]).strip().casefold()
                   for row in parse_center(page, CENTER)}
         return [page] if boards.intersection(expected) else []
 
@@ -113,6 +129,9 @@ def read(town, state, today, fetch, parse_center, parse_rss):
         pages.extend(found)
     if len(pages) < len(BOARDS):
         fallback = source("Agenda Center", CENTER, lambda page: index(page, labels.values()))
+        if not fallback:
+            errors.remove("Agenda Center")
+            fallback = source("Agenda Center", CENTER+"/Search/?CIDs=10%2C5%2C13%2C15&dateRange=&dateSelector=&endDate=&startDate=&term=", lambda page: index(page, labels.values()))
         if fallback:
             pages.extend(fallback)
             for board, label in labels.items():

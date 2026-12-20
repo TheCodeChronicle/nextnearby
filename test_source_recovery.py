@@ -99,6 +99,15 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(len(state["minutes"]), 2)
         self.assertEqual(state["minutes"][-1]["url"], "old")
 
+    def test_durham_current_committee_route_and_absolute_minutes(self):
+        self.assertIn("Joint-CityCounty-Planning-Committee-13",durham.BOARDS)
+        agenda = '<h2>Joint City-County Planning Committee (JCCPC)</h2><a href="/AgendaCenter/ViewFile/Agenda/_12022026-3637">Meeting</a>'
+        link = "<a href='https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_12022026-3637?html=true'>Minutes</a>"
+        rows, minutes = durham.board_archive([agenda+link],scrape.parse_listing,DAY)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(len(minutes),1)
+        self.assertEqual(durham.board_archive([agenda+link.replace("www.durhamnc.gov","example.org")],scrape.parse_listing,DAY)[1],[])
+
     def test_addressnc_transient_retry_and_access_denial(self):
         import addressnc
         from urllib.error import HTTPError
