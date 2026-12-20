@@ -1,3 +1,4 @@
+import {propertyRows,propertyBody} from './property-finder.mjs';
 import {progressRows,progressBody} from './progress-tracker.mjs';
 import {digestRows,digestBody} from './community-digest.mjs';
 import {replacementRows,replacementBody} from './replacement-tracker.mjs';
@@ -261,6 +262,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  for(const file of ['docs/index.html','docs/updates/index.html','docs/saved/index.html']){
  const html=readFileSync(file,'utf8');if(!html.includes('href="/progress/"'))writeFileSync(file,html.replace('</main>','<p><a href="/progress/">Development progress tracker</a></p></main>'));
  }
+ const propertyCandidates=propertyRows(projectRows,projectDetails);
+ page('commercial-properties','Commercial Property Finder | NextNearby','Discover source-linked commercial development sites and property research candidates in North Carolina.',propertyBody(propertyCandidates,esc),[['Home',base+'/'],['Commercial properties',publicUrl('commercial-properties/')]]);
+ extraRoutes.add('commercial-properties');
+ {const file='docs/index.html',html=readFileSync(file,'utf8');if(!html.includes('href="/commercial-properties/"'))writeFileSync(file,html.replace('</main>','<p><a href="/commercial-properties/">Commercial Property Finder</a></p></main>'));}
+ console.log('Commercial property candidates: '+propertyCandidates.length);
  console.log('SEO project details: '+detailRoutes.size+' eligible individual records; '+(projectRows.length-detailRoutes.size)+' retained in existing search only');
 
  function validSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
@@ -371,6 +377,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const market=marketRows(towns,projectRows,records);
  page('market','North Carolina Commercial Development Market Explorer | NextNearby','Compare sourced commercial and housing development records by town and business category.',marketPage(market,esc),[['Home',base+'/'],['Market Explorer',base+'/market/']]);
  extraRoutes.add('market');
+ {const file='docs/market/index.html',html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</main>','<p><a href="/commercial-properties/">Find commercial development sites</a></p></main>'));}
  const localFile='docs/local/index.html';writeFileSync(localFile,readFileSync(localFile,'utf8').replace('</main>','<p><a href="/market/">Explore commercial development by industry</a></p></main>'));
  const home='docs/index.html';
  const h=readFileSync(home,'utf8').replace('<a href="counties/">Browse all 100','<a href="/local/">Compare projects by town &rsaquo;</a> &middot; <a href="counties/">Browse all 100');

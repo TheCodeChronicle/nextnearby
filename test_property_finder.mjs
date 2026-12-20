@@ -1,0 +1,4 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {propertyRows,propertyBody} from './property-finder.mjs';const r={id:'a'.repeat(32),name:'Broad Street Market Outparcels',town:'Apex',group:'business',stage:'proposed',record_source:'https://example.com/'};
+test('classifies sourced commercial property candidates and deduplicates exact IDs',()=>{const rows=propertyRows([r,r],new Map());assert.equal(rows.length,1);assert.equal(rows[0].kind,'Outparcels and pad sites');});
+test('excludes unrelated modifications, housing and unsafe sources',()=>{assert.equal(propertyRows([{...r,name:'Shopping Center Charging Stations'},{...r,group:'homes'},{...r,record_source:'javascript:alert(1)'}],new Map()).length,0)});
+test('never advertises unverified leasing availability',()=>assert.match(propertyBody(propertyRows([r],new Map()),String),/Lease or sale availability not verified/));
