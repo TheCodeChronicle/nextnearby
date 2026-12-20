@@ -15,8 +15,15 @@ export function qualityReview(projects,businesses,areas,asOf){
   if(new Set(g.map(r=>r.id)).size>1)add('possible_duplicate_location',g[0].town,g[0].name,g.map(r=>r.id),'Same normalized business name and numbered location; review before merging.');
   if(g.some(r=>terminal(r.status))&&g.some(r=>early(r.status)))add('possible_status_conflict',g[0].town,g[0].name,g.map(r=>r.id),'Open and earlier-stage records share the same normalized location.');
  }
- const pmap=new Map();for(const p of projects){if(p.id)pmap.set(p.id,p)}
- for(const b of businesses){const p=pmap.get(b.project_key);if(p&&norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],'Linked municipal and business stages differ; construction completion does not establish an opening.');
+ const pmap=new Map(),linked=new Map();
+ for(const p of projects){
+  if(p.id)pmap.set(p.id,p);
+  for(const tenant of p.businesses||[]){if(!tenant.id)continue;if(!linked.has(tenant.id))linked.set(tenant.id,[]);linked.get(tenant.id).push(p);}
+  if(p.date_conflict===true)add('project_date_conflict',p.town,p.name,[p.id],'Reported milestone dates conflict; verify original records before correcting.');
+ }
+ for(const b of businesses){
+ const candidates=linked.get(b.id)||[pmap.get(b.project_key)].filter(Boolean);
+ for(const p of candidates)if(norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],'Individual business and development stages differ; phased construction or separate opening dates may explain this. Verify before changing either.');
  if(!validSource(b.source))add('missing_business_source',b.town,b.name,[b.id],'Primary evidence URL missing or invalid.');
  const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.');}
  for(const p of projects){if(!validSource(p.record_source))add('missing_project_source',p.town,p.name,[p.id],'Record source missing or invalid.');}
