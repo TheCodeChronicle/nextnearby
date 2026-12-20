@@ -1,0 +1,81 @@
+import {randomBytes} from 'node:crypto';
+import {seal,unseal,challenge} from './google-crypto.mjs';
+import {configured} from './vault.mjs';
+const scope='https://www.googleapis.com/auth/webmasters.readonly';
+const redirect='https://nextnearby-traffic.onrender.com/google/callback';
+const property='https://nextnearby.onrender.com/';
+const states=new Map();
+let cached=null,inflight=null,busy=false;
+export function ready(env=process.env){
+ return configured(env)&&/^[\w.-]+\.apps\.googleusercontent\.com$/.test(env.NN_GOOGLE_CLIENT_ID||'')&&!!env.NN_GOOGLE_CLIENT_SECRET&&/^[a-fA-F0-9]{64}$/.test(env.NN_GOOGLE_TOKEN_KEY||'');
+}
+const request=(url,opts={})=>fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(12000)});
+async function db(method='GET',payload){
+ const url=process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_google_token';
+ const headers={apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};
+ const r=await request(url+(method==='POST'?'?on_conflict=id':'?id=eq.1&select=payload'),{method,headers,...(payload?{body:JSON.stringify({id:1,payload,updated_at:new Date().toISOString()})}:{})});
+ if(!r.ok)throw Error('storage');
+ if(method==='GET'){const rows=await r.json();if(!Array.isArray(rows)||rows.length>1)throw Error('storage');return rows[0]?.payload||null}
+}
+async function exchange(fields){
+ const r=await request('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...fields,client_id:process.env.NN_GOOGLE_CLIENT_ID,client_secret:process.env.NN_GOOGLE_CLIENT_SECRET})});
+ if(!r.ok)throw Error('authorization');
+ const d=await r.json();if(typeof d.access_token!=='string')throw Error('authorization');return d;
+}
+function prune(){for(const [k,v] of states)if(v.expires<Date.now())states.delete(k)}
+function cookie(value,age){return 'nn_google_state='+value+'; Path=/google/callback; Secure; HttpOnly; SameSite=Lax; Max-Age='+age}
+export async function callback(req,res){
+ const finish=(ok)=>{res.setHeader('Set-Cookie',cookie('',0));res.writeHead(303,{Location:'/dashboard.html?google='+(ok?'connected':'failed')});res.end()};
+ if(!ready()||busy)return finish(false);
+ prune();const q=new URL(req.url,'https://nextnearby-traffic.onrender.com').searchParams;
+ const state=q.get('state'),v=states.get(state);
+ const supplied=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('nn_google_state='))?.slice(16);
+ if(!v||supplied!==state||!q.get('code')||q.has('error'))return finish(false);
+ states.delete(state);busy=true;
+ try{const d=await exchange({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:v.verifier});
+ if(typeof d.refresh_token!=='string'||!d.scope?.split(' ').includes(scope))throw Error('scope');
+ await db('POST',seal(d.refresh_token));cached=null;finish(true);
+ }catch{finish(false)}finally{busy=false}
+}
+async function report(){
+ const payload=await db();if(!payload)return null;
+ const d=await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)});
+ const end=new Date(Date.now()-3*86400000),start=new Date(end.getTime()-55*86400000);
+ const date=x=>x.toISOString().slice(0,10);
+ const result={start:date(start),end:date(end),property,updated:new Date().toISOString()};
+ for(const [key,dim] of [['dates','date'],['queries','query'],['pages','page']]){
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions:[dim],rowLimit:dim==='date'?100:250,dataState:'final'})});
+ if(!r.ok)throw Error('report');
+ const data=await r.json();result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
+ }
+ return result;
+}
+export async function google(req,res){
+ const reply=(s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d))};
+ if(!ready())return reply(503,{configured:false});
+ try{
+ if(req.url==='/google/status')return reply(200,{configured:true,connected:!!await db(),property});
+ if(req.url==='/google/connect'){
+ prune();if(states.size>=32)return reply(429,{});
+ const state=randomBytes(32).toString('base64url'),verifier=randomBytes(48).toString('base64url');
+ states.set(state,{verifier,expires:Date.now()+600000});
+ res.setHeader('Set-Cookie',cookie(state,600));
+ const q=new URLSearchParams({client_id:process.env.NN_GOOGLE_CLIENT_ID,redirect_uri:redirect,response_type:'code',scope,access_type:'offline',prompt:'consent',state,code_challenge:challenge(verifier),code_challenge_method:'S256'});
+ return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+q});
+ }
+ if(req.url==='/google/disconnect'){
+ if(busy||inflight)return reply(409,{});
+ busy=true;
+ try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
+ }
+ if(req.url==='/google/report'){
+ if(busy)return reply(409,{});
+ if(!cached||Date.now()-cached.at>3600000){
+ if(!inflight)inflight=report().then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
+ await inflight;
+ }
+ return reply(200,{connected:!!cached.data,report:cached.data});
+ }
+ return reply(404,{});
+ }catch{return reply(502,{error:'Google connection or report unavailable'})}
+}
