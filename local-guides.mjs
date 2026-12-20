@@ -29,7 +29,7 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
   const desc='Explore '+count(local.length,'development record')+' in '+town+', NC'+(feature?'. Read updates on '+feature.label:'')+'. Review sources and project stages.';
   if(titles.has(title)||descriptions.has(desc))throw Error('Local metadata collision '+id);
   titles.add(title);descriptions.add(desc);
-  const summary='The '+town+' tracker covers '+count(local.length,'project')+' ('+mix+').';
+  const summary='The '+town+' tracker covers '+count(local.length,'project')+(mix?' ('+mix+')':'')+'.';
   const lead=esc(summary)+(feature?' '+link('businesses/'+feature.id,feature.label)+' is listed as '+esc(label[feature.status].toLowerCase())+'.':'');
   const highlights=[];
   const add=(slug,name,stage)=>highlights.push({slug,name,stage});
@@ -42,7 +42,7 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
    add(projectDetails.get(r.id),r.name,r.stage+(updates.has(r.id)?' · Record updated '+updates.get(r.id):''));
   }
   if(!highlights.length&&upcoming.length)for(const r of upcoming.slice(0,2))add('businesses/'+r.id,r.label,label[r.status]);
-  const browse=[link('local','Compare towns')];
+  const browse=[link('local','Compare towns'),'<a href="/updates/?days=30&amp;town='+esc(id)+'">Recent local updates</a>'];
   if(detail.length)browse.unshift(link('project-index/'+id,'Browse '+count(detail.length,'project page')));
   if(extraRoutes.has('businesses/locations/'+id))browse.unshift(link('businesses/locations/'+id,'Business directory'));
   const block='<section class="nn-local" aria-labelledby="local-highlights"><h2 id="local-highlights">'+esc(highlights.length?'Local records to explore':'Explore '+town)+'</h2>'+

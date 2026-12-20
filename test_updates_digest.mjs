@@ -10,3 +10,5 @@ const filter=f=>ctx.digestFilter(rows,{...defaults,...f},'2026-12-20');
 test('digest bounds are inclusive and exclude future observations',()=>{assert.equal(filter({}).length,2);assert.equal(filter({days:30}).length,3)});
 test('digest supports combined community, search, stage-event and followed filters',()=>{assert.equal(filter({query:'oak apex',town:'apex',kind:'Record added',group:'business'}).length,1);assert.equal(filter({following:true}).length,0);assert.equal(filter({days:30,following:true,towns:new Set(['cary'])}).length,1)});
 test('digest totals distinguish events from community counts',()=>{const t=ctx.digestTotals(filter({}));assert.equal(t.added,1);assert.equal(t.changed,1);assert.equal(t.communities,1)});
+
+test('digest calendar date is stable in Eastern time at UTC midnight',()=>{assert.equal(ctx.digestToday(new Date('2026-12-20T02:00:00Z')),'2026-12-19');assert.equal(ctx.digestToday(new Date('2026-12-20T06:00:00Z')),'2026-12-20')});
