@@ -18,15 +18,18 @@ if(typeof document!=="undefined")(()=>{
  if(!scope)return;
  const key="nextnearby-community-reviewed-v1";
  let rows=[],reviewed=null,loaded=false;
+ const visitKey="nextnearby-community-visit-v1";let previous=null;try{const v=JSON.parse(localStorage.getItem(visitKey)||"null");if(Array.isArray(v)&&v.every(x=>typeof x==="string"))previous=new Set(v)}catch{}
  function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(raw)&&raw.every(x=>typeof x==="string")?new Set(raw):null}catch{return null}}
- function write(){try{localStorage.setItem(key,JSON.stringify(rows.map(communityKey)));reviewed=new Set(rows.map(communityKey));return true}catch{return false}}
+ function write(){try{const matches=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:towns()});const next=new Set([...(reviewed||[]),...matches.map(communityKey)]);const retained=rows.map(communityKey).filter(k=>next.has(k));localStorage.setItem(key,JSON.stringify(retained));reviewed=new Set(retained);return true}catch{return false}}
  const towns=()=>new Set(window.NextNearbyTowns?.read().map(t=>t.slug)||[]);
  const add=(p,t,v)=>{const n=document.createElement(t);n.textContent=v;p.append(n);return n};
  function show(){
   if(!loaded)return;
   const followed=towns(),matches=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:followed}),changes=communityChanges(matches,reviewed),unseen=new Set(changes.map(communityKey));
+  const since=previous===null?null:matches.filter(r=>!previous.has(communityKey(r))).length;
   out.replaceChildren();
   status.textContent=scope.value==="following"&&!followed.size?"Follow towns to personalize this feed.":matches.length.toLocaleString()+" recorded updates in the last 30 days"+(reviewed!==null?" · "+changes.length+" unreviewed":" · First visit: recent activity");
+  if(since!==null)status.textContent+=" · "+since+" new since previous homepage visit";
   const ordered=[...changes,...matches.filter(r=>!unseen.has(communityKey(r)))];
   for(const r of ordered.slice(0,6)){
    const a=add(out,"article","");a.className="community-item";
@@ -44,5 +47,5 @@ if(typeof document!=="undefined")(()=>{
  scope.addEventListener("change",show);kind.addEventListener("change",show);
  window.addEventListener("nextnearby-town",show);window.addEventListener("storage",()=>{reviewed=read();show()});
  button.addEventListener("click",()=>{if(write())show();else status.textContent="Unable to save reviewed updates on this device."});
- fetch("updates/events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();rows=communityEvents(data,communityToday());loaded=true;show()}).catch(()=>{status.textContent="The feed could not load. You can still browse all updates and business records.";});
+ fetch("updates/events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();rows=communityEvents(data,communityToday());loaded=true;show();try{localStorage.setItem(visitKey,JSON.stringify(rows.map(communityKey)))}catch{}}).catch(()=>{status.textContent="The feed could not load. You can still browse all updates and business records.";});
 })();

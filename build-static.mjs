@@ -1,3 +1,4 @@
+import {digestRows,digestBody} from './community-digest.mjs';
 import {replacementRows,replacementBody} from './replacement-tracker.mjs';
 import {calendarRows,calendarBody} from './opening-calendar.mjs';
 import {discoveryRows,discoveryBody} from './business-discovery.mjs';
@@ -180,6 +181,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const replacements=replacementRows(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')),records,developments);
  page('replacements','What’s Replacing It? North Carolina Business Changes | NextNearby','Explore reviewed tenant transitions, announced replacements and unconfirmed redevelopment leads.',replacementBody(replacements,esc),[['Home',base+'/'],['Replacement tracker',publicUrl('replacements/')]]);
  extraRoutes.add('replacements');
+ const digest=digestRows(JSON.parse(readFileSync('docs/updates/events.json','utf8')),evidenceAsOf,30);
+ page('community-digest','My Community Digest | NextNearby','Catch up on recent recorded local development changes and filter by followed communities.',digestBody(digest,esc),[['Home',base+'/'],['Community digest',publicUrl('community-digest/')]]);
+ extraRoutes.add('community-digest');
+ for(const file of ['docs/index.html','docs/saved/index.html','docs/updates/index.html']){
+ const html=readFileSync(file,'utf8');if(!html.includes('href="/community-digest/"'))writeFileSync(file,html.replace('</main>','<p><a href="/community-digest/">My Community Digest</a></p></main>'));
+ }
+
  for(const file of ['docs/index.html','docs/business-discovery/index.html','docs/businesses/index.html']){
  const html=readFileSync(file,'utf8');if(!html.includes('href="/replacements/"'))writeFileSync(file,html.replace('</main>','<p><a href="/replacements/">What’s replacing it? Track business replacements</a></p></main>'));
  }
