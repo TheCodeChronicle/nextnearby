@@ -1,0 +1,43 @@
+name: Internal link audit
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 14 * * *'
+  push:
+    branches: [main]
+    paths:
+      - internal_link_audit.py
+      - test_internal_link_audit.py
+      - build-static.mjs
+      - '.github/workflows/internal-links.yml'
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_internal_link_audit
+      - run: node build-static.mjs
+      - name: Audit generated site
+        run: python3 internal_link_audit.py --output "$RUNNER_TEMP/internal-links.json"
+      - name: Summarize link findings
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          r=json.loads((Path(os.environ["RUNNER_TEMP"])/"internal-links.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Internal links\n\n")
+              for key in ("pages","internal_links_checked","broken_pairs","broken_occurrences"):
+                  f.write(f"- {key}: {r[key]}\n")
+              f.write("\nThe artifact contains every missing destination. Initial rollout is report-only.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: internal-links-${{ github.run_id }}
+          path: ${{ runner.temp }}/internal-links.json
+          retention-days: 14
