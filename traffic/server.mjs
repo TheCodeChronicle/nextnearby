@@ -4,7 +4,7 @@ import {timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
-const dashboard=readFileSync(new URL('./dashboard.html',import.meta.url));
+const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
 const pages=new Set(JSON.parse(readFileSync(new URL('./pages.json',import.meta.url))));
@@ -25,7 +25,33 @@ async function sandbox(req,res){
 }
 let minute=0,used=0;
 const rows=new Map();
-function record(body,geo){
+let pending=0;
+const dbHeaders=()=>({apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json'});
+const dbBase=()=>process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
+async function persist(slot){
+ if(!configured(process.env)||pending>=20)return false;
+ pending++;
+ try{
+ const [hour,event,page,via,screen,item,country]=JSON.parse(slot);
+ const r=await fetch(dbBase()+'rpc/nn_increment_traffic',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_hour:hour+':00:00Z',p_event:event,p_page:page,p_via:via,p_screen:screen,p_item:item,p_country:country}),redirect:'error',signal:AbortSignal.timeout(5000)});
+ return r.ok;
+ }catch{return false}finally{pending--}
+}
+async function reportRows(){
+ if(!configured(process.env))throw Error('not configured');
+ const result=[],cutoff=new Date(Date.now()-90*86400000).toISOString();
+ for(let offset=0;offset<20000;offset+=500){
+ const q=new URLSearchParams({select:'hour,event,page,via,screen,item,country,total',hour:'gte.'+cutoff,order:'hour.desc,event,page,via,screen,item,country',limit:'500',offset:String(offset)});
+ const r=await fetch(dbBase()+'nn_traffic_hourly?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(5000)});
+ if(!r.ok)throw Error('database read failed');
+ const data=await r.json();if(!Array.isArray(data))throw Error('invalid response');
+ for(const x of data)result.push([new Date(x.hour).toISOString().slice(0,13),x.event,x.page,x.via,Number(x.total),x.screen,x.item,x.country]);
+ if(data.length<500)return result;
+ }
+ throw Error('report exceeds bounded row limit');
+}
+function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via,screen,item,country]=JSON.parse(s);return [hour,event,page,via,n,screen,item,country]})}
+async function record(body,geo){
   const country=/^[A-Z]{2}$/.test(geo||'')&&geo!=='XX'?geo:'unknown';
   const {event,page,via,screen='unknown',item='',consent}=JSON.parse(body);
   if(consent!==1)return false;
@@ -39,7 +65,7 @@ function record(body,geo){
     const at=new Date().toISOString(),slot=JSON.stringify([at.slice(0,13),event,page,via,'unknown','','unknown']);
     if(!rows.has(slot)&&rows.size>=20000)return false;
     rows.set(slot,(rows.get(slot)||0)+1);
-    console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via}));return true;
+    const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
   }
   if(event==='entry'||event==='outbound'){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
@@ -58,10 +84,10 @@ function record(body,geo){
   const slot=JSON.stringify([at.slice(0,13),event,page,via,screen,listing,country]);
   if(!rows.has(slot)&&rows.size>=20000)return false;
   rows.set(slot,(rows.get(slot)||0)+1);
-  console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country}));
+  const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
   return true;
 }
-function handle(req,res){
+async function handle(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
@@ -84,10 +110,9 @@ function handle(req,res){
     }
     if(req.url==='/sandbox')return sandbox(req,res);
     res.setHeader('Content-Type','application/json');
-    return end(200,JSON.stringify({started,listings,partners,cloud:configured(process.env),rows:Array.from(rows,([s,n])=>{
-      const [hour,event,page,via,screen,item,country]=JSON.parse(s);
-      return [hour,event,page,via,n,screen,item,country];
-    })}));
+    let data,persistence;
+    try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
+    return end(200,JSON.stringify({started,listings,partners,cloud:configured(process.env),persistence,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
@@ -98,9 +123,9 @@ function handle(req,res){
   if(++used>3000)return end(429);
   let raw='',size=0;
   req.on('data',part=>{size+=part.length;if(size<=512)raw+=part});
-  req.on('end',()=>{
+  req.on('end',async()=>{
     if(size>512)return end(413);
-    try{end(record(raw,req.headers["cf-ipcountry"])?204:400)}catch{end(400)}
+    try{end(await record(raw,req.headers["cf-ipcountry"])?204:400)}catch{end(400)}
   });
 }
 http.createServer(handle).listen(Number(process.env.PORT||10000),'0.0.0.0');
