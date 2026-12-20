@@ -8,7 +8,7 @@
 #totals article{background:#112f43;color:white;height:100%;padding:16px}#totals small{color:#acf3d6}#totals strong{font-size:24px}
 #office p{font-size:14px}#office input,#office select{width:100%;min-width:0}#office label{min-width:0}#office .tabs,#office .choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 #office button{font-size:14px;padding:11px 14px}#office .tabs button[aria-pressed=false],#office .choices button{color:#12374b;background:#edf4f6}#editor{padding:16px;background:#f2f7f7;border-radius:14px}#entries article{margin:10px 0}#entries h3{font-size:17px;margin:0}#feedback{font-weight:700;color:#88420b}#storage{margin-top:18px}#office details input{margin-top:10px}#entries{max-height:540px;overflow:auto}#office button:disabled{opacity:.6}#office .choices button:hover{background:#d3ece4}#office a{display:inline-block;margin-right:12px}
-@media(max-width:600px){#totals{grid-template-columns:1fr 1fr;gap:6px}#totals article{padding:10px}#totals strong{font-size:20px}#office .tabs button{flex-grow:1}#office{padding:12px}}</style>
+@media(max-width:600px){#totals{grid-template-columns:1fr 1fr;gap:6px}#totals article{padding:10px}#totals strong{font-size:20px}#office .tabs button{flex-grow:1}#office{padding:12px}}#audience{margin:18px 0}#audience .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#audience .audience-grid article{border-top:3px solid #008578}#audience .trend{max-height:320px;overflow:auto}#audience .row b{white-space:nowrap}</style>
 <header>NextNearby / Private access</header><h1>Owner Command Center</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
 <p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>
@@ -42,8 +42,8 @@
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
-<label>Country code<select id="geo"></select></label><label>Compare through latest data<select id="range"><option value="">Custom / all</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="28">Last 28 days</option></select></label><button id="reset">Clear filters</button></div><p id="period"></p>
-<div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
+<label>Country code<select id="geo"></select></label><label>Compare through latest data<select id="range"><option value="">Custom / all</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button id="reset">Clear filters</button></div><p id="period"></p>
+<section id="audience" hidden aria-label="Audience analytics"></section><div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
 <label>Rank by <select id="rank"><option value="view">Views</option><option value="entry">Entries</option><option value="outbound">Outbound clicks</option><option value="internal">Internal clicks</option><option value="engaged">60+ seconds visible</option></select></label>
 <p>Select a page to filter the entire report. Swipe across for more columns. Clicks per 100 views can exceed 100 when a page gets multiple clicks. The 60+ second share uses recorded departures only.</p>
 <div class="scroll"><table aria-label="Page performance"><thead><tr><th>Page</th><th>Views</th><th>Entries</th><th>Internal clicks</th><th>Outbound clicks</th><th>Outbound / 100 views</th><th>60+ sec / departures</th></tr></thead><tbody id="pages"></tbody></table></div></article><article hidden id="campaigns"><h2>Town sponsors</h2><p>Each download contains only the selected campaign’s aggregate counts. Clear country and screen filters first. Check coverage before sharing.</p><div id="sponsors"></div><button id="sandbox" hidden>Open $79 test checkout</button><p id="payment" role="status"></p></article><div id="charts"></div>
@@ -188,6 +188,25 @@ el('sandbox').onclick=async()=>{
  const {url}=await r.json();if(new URL(url).origin==='https://checkout.stripe.com')location.assign(url);
  }catch(e){el('payment').textContent=e.message}finally{button.disabled=false}
 };
+function audience(data){
+ const root=el('audience');root.hidden=false;root.replaceChildren();
+ node('h2','Audience overview',root);
+ const observed=data.filter(r=>r[1]==='browser'&&['first','returning'].includes(r[3]));
+ const days=new Map();
+ for(const r of observed){const d=dayOf(r);if(!days.has(d))days.set(d,[0,0]);days.get(d)[r[3]==='first'?0:1]+=r[4]}
+ const first=observed.filter(r=>r[3]==='first').reduce((s,r)=>s+r[4],0);
+ const repeat=observed.filter(r=>r[3]==='returning').reduce((s,r)=>s+r[4],0);
+ const total=first+repeat, selectedSingle=el('from').value&&el('from').value===el('to').value;
+ const grid=node('div','',root);grid.className='audience-grid';
+ for(const [label,value] of [[selectedSingle?'Estimated unique browsers':'Recorded browser-days',total?total.toLocaleString():'—'],['First-seen browser-days',total?first.toLocaleString():'—'],['Returning browser-days',total?repeat.toLocaleString():'—'],['Returning share',total?(100*repeat/total).toFixed(1)+'%':'—'],['Days with audience data',days.size.toLocaleString()]]){
+ const card=node('article','',grid);node('small',label,card);node('strong',value,card)
+ }
+ node('p',total?'Daily estimates count consenting browsers once per Eastern day when local storage works. Across multiple days, the same browser can count again. Returning means previously observed by this browser, not necessarily during this reporting period. This is not cohort retention.':'No audience measurements recorded in this selection. Historical page views cannot establish unique visitors. A dash means unavailable, not zero.',root);
+ if(el('scope').value||el('geo').value||el('size').value)node('small','Audience filters describe the first recorded page, country and screen of each browser-day.',root);
+ if(days.size){const panel=node('article','',root);node('h2','Daily new and returning browser estimates',panel);const trend=node('div','',panel);trend.className='trend';
+ for(const [d,[a,b]] of [...days].sort((x,y)=>y[0].localeCompare(x[0]))){const row=node('div','',trend);row.className='row';node('span',d+' · '+(a+b)+' total',row);node('b',a+' new / '+b+' returning',row)}
+ }
+}
 function draw(){
  const geo=el('geo').value;
  const from=el('from').value,to=el('to').value,page=el('scope').value,size=el('size').value;
@@ -195,7 +214,7 @@ function draw(){
   const day=local(r[0]).slice(0,10);
   return (!geo||country(r)===geo)&&(!from||day>=from)&&(!to||day<=to)&&(!page||r[2]===page)&&(!size||size===(r[5]||'unknown'))
  });
- sponsorReports(data);performanceRows(data);interest(data,geo,page,size);
+ audience(data);sponsorReports(data);performanceRows(data);interest(data,geo,page,size);
  const dates=data.map(r=>local(r[0]).slice(0,10)).sort();
  el('period').textContent=dates.length?'Recorded events · '+dates[0]+' to '+dates.at(-1)+' · Eastern time':'No events in this selection.';
  const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();
