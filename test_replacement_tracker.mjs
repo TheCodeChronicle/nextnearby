@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {replacementRows,replacementBody} from './replacement-tracker.mjs';
+const row={id:'anthony-s-corner-on-42-clayton-50',name:'Anthony',town:'Clayton',location:'formerly Boba Beans Bistro',source:'https://example.com/',supporting_source:'https://example.org/'};
+test('explicit registry transition requires both source links and known listing',()=>{assert.equal(replacementRows({businesses:[row],developments:[]},[{id:row.id}],[]).length,1);assert.equal(replacementRows({businesses:[row],developments:[]},[],[]).length,0);assert.equal(replacementRows({businesses:[{...row,supporting_source:'javascript:alert(1)'}],developments:[]},[{id:row.id}],[]).length,0);});
+test('no replacement inferred from same brand or location',()=>assert.equal(replacementRows({businesses:[{...row,location:'Same street'}],developments:[]},[{id:row.id}],[]).length,0));
+test('empty tracker states coverage limitation',()=>assert.match(replacementBody([],String),/do not infer closures/));

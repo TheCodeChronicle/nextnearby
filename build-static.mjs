@@ -1,3 +1,4 @@
+import {replacementRows,replacementBody} from './replacement-tracker.mjs';
 import {calendarRows,calendarBody} from './opening-calendar.mjs';
 import {discoveryRows,discoveryBody} from './business-discovery.mjs';
 import {transportationPages} from './transportation-seo.mjs';
@@ -176,6 +177,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
  page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery,esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
  extraRoutes.add('business-discovery');
+ const replacements=replacementRows(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')),records,developments);
+ page('replacements','What’s Replacing It? North Carolina Business Changes | NextNearby','Explore reviewed tenant transitions, announced replacements and unconfirmed redevelopment leads.',replacementBody(replacements,esc),[['Home',base+'/'],['Replacement tracker',publicUrl('replacements/')]]);
+ extraRoutes.add('replacements');
+ for(const file of ['docs/index.html','docs/business-discovery/index.html','docs/businesses/index.html']){
+ const html=readFileSync(file,'utf8');if(!html.includes('href="/replacements/"'))writeFileSync(file,html.replace('</main>','<p><a href="/replacements/">What’s replacing it? Track business replacements</a></p></main>'));
+ }
+
  {const file='docs/business-discovery/index.html',html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</main>','<p><a href="/opening-calendar/">Upcoming business openings calendar</a></p></main>'));}
  for(const file of ['docs/index.html','docs/businesses/index.html','docs/business-verification/index.html']){
   const html=readFileSync(file,'utf8');
