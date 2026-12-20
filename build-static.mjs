@@ -1,3 +1,4 @@
+import {progressRows,progressBody} from './progress-tracker.mjs';
 import {digestRows,digestBody} from './community-digest.mjs';
 import {replacementRows,replacementBody} from './replacement-tracker.mjs';
 import {calendarRows,calendarBody} from './opening-calendar.mjs';
@@ -253,6 +254,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
   page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
+ }
+ const progress=progressRows(projectRows,timelineData.months,observedHistory,projectDetails,timelineData.as_of);
+ page('progress','Development Progress Tracker | NextNearby','Browse documented municipal development milestones and observed project status changes.',progressBody(progress,esc),[['Home',base+'/'],['Progress tracker',publicUrl('progress/')]]);
+ extraRoutes.add('progress');
+ for(const file of ['docs/index.html','docs/updates/index.html','docs/saved/index.html']){
+ const html=readFileSync(file,'utf8');if(!html.includes('href="/progress/"'))writeFileSync(file,html.replace('</main>','<p><a href="/progress/">Development progress tracker</a></p></main>'));
  }
  console.log('SEO project details: '+detailRoutes.size+' eligible individual records; '+(projectRows.length-detailRoutes.size)+' retained in existing search only');
 

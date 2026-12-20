@@ -1,0 +1,13 @@
+const stages={proposed:'Proposed',under_review:'Under review',approved:'Approved',construction_start:'Construction start',completed:'Completed'};
+const month=/^\d{4}-(0[1-9]|1[0-2])$/;
+export function progressRows(projects,milestones,history,details,asOf){
+ return projects.filter(r=>r&&details.has(r.id)).map(r=>{
+ const dates=Object.entries(milestones[r.id]||{}).filter(([k,v])=>Object.hasOwn(stages,k)&&typeof v==='string'&&month.test(v)&&v<=asOf.slice(0,7)).sort((a,b)=>b[1].localeCompare(a[1]));
+ const changes=(Array.isArray(history[r.id])?history[r.id]:[]).filter(e=>e.id===r.id&&e.event==='Recorded status changed'&&typeof e.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&e.date<=asOf).sort((a,b)=>b.date.localeCompare(a.date));
+ return {id:r.id,route:details.get(r.id),name:r.name,town:r.town,slug:r.slug,stage:r.stage,dates,change:changes[0]||null,latest:changes[0]?.date||dates[0]?.[1]||''};
+ }).filter(r=>r.dates.length||r.change).sort((a,b)=>b.latest.localeCompare(a.latest)||a.name.localeCompare(b.name));
+}
+export function progressBody(rows,esc){
+ const towns=[...new Set(rows.map(r=>r.town))].sort();
+ return '<section class="hero"><h1>Development progress tracker</h1><p>Follow documented milestones and observed status changes. Missing stages are not inferred; completion does not confirm a business opening.</p></section><label for="progress-town">Community</label><select id="progress-town"><option value="">All communities</option>'+towns.map(t=>'<option>'+esc(t)+'</option>').join('')+'</select><label><input type="checkbox" id="progress-follow"> My towns only</label><label for="progress-type">Evidence type</label><select id="progress-type"><option value="">All evidence</option><option value="milestone">Reported milestone</option><option value="change">Observed change</option></select><p id="progress-status" role="status"></p><div id="progress-results" class="grid">'+rows.map(r=>'<article data-progress-town="'+esc(r.town)+'" data-progress-slug="'+esc(r.slug)+'" data-milestone="'+Number(!!r.dates.length)+'" data-change="'+Number(!!r.change)+'"><h2><a href="/'+esc(r.route)+'/">'+esc(r.name)+'</a></h2><p>'+esc(r.town)+' · Recorded stage: '+esc(r.stage||'Unknown')+'</p>'+(r.dates.length?'<p>Latest documented milestone month: '+esc(stages[r.dates[0][0]])+' · '+esc(r.dates[0][1])+'</p>':'')+(r.change?'<p>Observed change '+esc(r.change.date)+' · '+esc(r.change.previous_stage||'Unknown')+' → '+esc(r.change.stage||'Unknown')+'</p>':'')+'<a href="/'+esc(r.route)+'/">Full timeline and sources</a></article>').join('')+'</div><p><a href="/search/">Search all development records</a> · <a href="/community-digest/">Community digest</a></p><script src="/my-towns.js" defer></script><script src="/progress-tracker.js" defer></script>';
+}
