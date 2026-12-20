@@ -53,3 +53,29 @@ function filter(){
 input.addEventListener("input",filter);
 filter();
 })();
+
+;(()=>{
+ const main=document.querySelector("main");
+ if(!main||!main.querySelector(".business-preview"))return;
+ const mobile=matchMedia("(max-width:699px)");
+ const panels=[];
+ for(const section of main.querySelectorAll(":scope > .business-discovery,:scope > .discovery,:scope > .more-sources")){
+   const heading=section.querySelector("h2");
+   if(!heading)continue;
+   const details=document.createElement("details");
+   details.className="mobile-home-panel";
+   const summary=document.createElement("summary");
+   summary.textContent=heading.textContent;
+   section.before(details);
+   details.append(summary,section);
+   panels.push({details,section});
+ }
+ function layout(){
+   for(const {details,section} of panels){
+     if(mobile.matches){if(section.parentNode!==details)details.append(section);details.hidden=false}
+     else{details.before(section);details.hidden=true}
+   }
+ }
+ mobile.addEventListener("change",layout);
+ layout();
+})();

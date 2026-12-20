@@ -65,3 +65,34 @@
  .towns{grid-template-columns:repeat(4,minmax(0,1fr))}
  .section-head{margin-top:16px}
 }
+
+/* Mobile discovery: fewer visible choices without removing any feature. */
+.mobile-home-shortcuts{display:none}
+@media(max-width:699px){
+ .premium-shell{padding-top:12px;padding-inline:14px}
+ .premium-header .wordmark{font-size:25px}
+ .location-line{margin:10px 0}
+ main:has(>.business-preview)>.hero{padding:20px 16px;border-radius:18px}
+ main:has(>.business-preview)>.hero h1{font-size:32px;line-height:1.08}
+ main:has(>.business-preview)>.hero p:not(.eyebrow){font-size:14px;margin:8px 0 14px}
+ .global-search input{font-size:16px;padding:10px}
+ .global-search button{padding:0 12px}
+ .quick-grid{gap:6px;margin:10px 0 18px;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .quick-grid a{padding:9px 2px;font-size:11px;min-height:60px}
+ .quick-grid span{font-size:21px}
+ .business-preview .listing-grid{grid-template-columns:1fr!important;gap:6px!important}
+ .business-preview .listing-grid a{grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 10px;padding:11px 12px;border-radius:10px}
+ .business-preview .listing-grid a small{grid-column:2;grid-row:1;font-size:11px;max-width:105px;text-align:right}
+ .business-preview .listing-grid a strong{grid-column:1;grid-row:1}
+ .business-preview .listing-grid a span{grid-column:1/-1}
+ .mobile-home-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+ .mobile-home-shortcuts a{display:flex;align-items:center;min-height:44px;padding:10px 12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;font-weight:650}
+ .mobile-home-panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;margin:8px 0;padding:0 12px}
+ .mobile-home-panel>summary{cursor:pointer;min-height:48px;padding:13px 0;font-weight:650}
+ .mobile-home-panel[open]{padding-bottom:12px}
+ .mobile-home-panel .section-head{margin-top:8px}
+ .mobile-home-panel .feature{padding:12px}
+ #areas .region-county{padding-bottom:6px}
+ #areas .county{font-size:15px;margin:8px 0}
+ #areas .county span{font-size:11px}
+}
