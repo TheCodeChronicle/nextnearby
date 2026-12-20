@@ -2,9 +2,9 @@
   "generated": "2026-12-20",
   "counts": {
     "review": 0,
-    "available": 88,
-    "empty_source": 5,
-    "source_error": 2,
+    "available": 83,
+    "empty_source": 6,
+    "source_error": 6,
     "not_connected": 62,
     "unknown": 0
   },
@@ -228,12 +228,12 @@
     {
       "area": "Cary",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../cary/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 34,
-      "failures": 0,
+      "count": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": []
     },
@@ -471,7 +471,7 @@
     {
       "area": "Falcon",
       "source": "Meeting minutes index",
-      "status": "available",
+      "status": "empty_source",
       "url": "../falcon/"
     },
     {
@@ -496,12 +496,12 @@
     {
       "area": "Four Oaks",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../four-oaks/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 47,
-      "failures": 0,
+      "count": 0,
+      "failures": 2,
       "indexes": [],
       "archive_gaps": []
     },
@@ -693,7 +693,7 @@
     {
       "area": "Holly Springs",
       "source": "Development map",
-      "status": "available",
+      "status": "source_error",
       "url": "../holly-springs/"
     },
     {
@@ -1337,12 +1337,12 @@
     {
       "area": "Wendell",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "source_error",
       "url": "../wendell/#agendas",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "count": 17,
-      "failures": 0,
+      "count": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": []
     },
