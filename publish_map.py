@@ -118,7 +118,7 @@ def generate(root=ROOT):
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="map.js" defer></script>"""
     (folder / "index.html").write_text(page("Explore development map", body, "../").replace("</head>",
         '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">'
-        '<link rel="canonical" href="https://thecodechronicle.github.io/wake-watch/map/">'
+        '<link rel="canonical" href="https://nextnearby.onrender.com/map/">'
         '<meta name="description" content="Explore mapped North Carolina development records by town, category and project stage. Filter saved projects and municipal opening reports."></head>'), encoding="utf-8")
     print("Mapped records:", len(data["records"]), "without usable coordinates:", data["missing_or_invalid_coordinates"])
 

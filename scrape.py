@@ -58,7 +58,7 @@ from render import canon_board, render_index, render_page
 HERE = Path(__file__).parent
 TOWNS = HERE / "towns"
 
-UA = "wake-watch/0.1 (resident tool; contact: see repo)"
+UA = "nextnearby/0.1 (resident tool; contact: see repo)"
 MAX_PDFS_PER_RUN = 80
 NEW_BADGE_DAYS = 7
 
@@ -358,7 +358,7 @@ def collect_meetings(cfg, today, fetch_fn=None):
 # ---------------------------------------------------------------- network
 
 
-COMPAT_UA = "Mozilla/5.0 (compatible; wake-watch-probe/0.1)"
+COMPAT_UA = "Mozilla/5.0 (compatible; nextnearby-probe/0.1)"
 BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
               "Chrome/124.0 Safari/537.36")
 

@@ -1,11 +1,12 @@
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
-import {timingSafeEqual} from 'node:crypto';
+import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+const scriptHash=createHash('sha256').update(dashboard.toString().split('<script>')[1].split('</script>')[0].replace(/\r\n?/g,'\n')).digest('base64');
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
 const securityCounts={denied:0,throttled:0,oversized:0,errors:0};
@@ -105,7 +106,7 @@ async function handle(req,res){
   res.setHeader('Strict-Transport-Security','max-age=31536000');
   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
   if(req.method==='GET'||req.method==='HEAD')res.setHeader('Cross-Origin-Resource-Policy','same-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');

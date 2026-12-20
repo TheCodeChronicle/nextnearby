@@ -10,7 +10,7 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 DOCS = ROOT / "docs"
-BASE = "https://thecodechronicle.github.io/wake-watch/"
+BASE = "https://nextnearby.onrender.com/"
 
 
 def verify(live=False):
@@ -23,7 +23,7 @@ def verify(live=False):
     def home(page):
         route = page.relative_to(DOCS).as_posix().removesuffix("index.html")
         markup = read(route if live else route+"index.html")
-        links = re.findall(r'<a href="([^"]+)"[^>]*>(?:<span[^>]*>[^<]*</span>)?Home</a>',markup)
+        links = re.findall(r'<a href="([^"]+)"[^>]*>(?:<span[^>]*>[^<]*</span>)?(?:Home|(?:← )?NextNearby home)</a>',markup)
         if not links or any(urljoin(BASE+route,link)!=BASE for link in links):
             raise ValueError("Invalid Home target in "+route)
         return route
@@ -71,11 +71,19 @@ def verify_assets():
     """Check every deployed file against the release checkout, including icons and scripts."""
     def check(path):
         relative = path.relative_to(DOCS).as_posix()
-        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        expected = path.read_bytes()
+        digest = hashlib.sha256(expected).hexdigest()
         route = relative.removesuffix("index.html") if path.name == "index.html" else relative
         try:
             with urlopen(BASE + quote(route) + "?revision=" + digest[:16], timeout=45) as response:
-                if hashlib.sha256(response.read()).hexdigest() != digest:
+                content = response.read()
+                if relative in {"seo-health.json", "town-health.json"}:
+                    local, remote = json.loads(expected), json.loads(content)
+                    local.pop("built", None)
+                    remote.pop("built", None)
+                    if local == remote:
+                        return None
+                if hashlib.sha256(content).hexdigest() != digest:
                     return relative + " differs"
         except OSError as error:
             return relative + " " + str(error)
@@ -95,4 +103,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     verify(args.live)
     if args.assets:
+        if not (DOCS / 'seo-health.json').exists():
+            raise SystemExit('Run node build-static.mjs in a clean checkout before comparing Render assets.')
         verify_assets()

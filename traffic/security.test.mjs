@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
@@ -23,6 +24,10 @@ test('private API authorization and response security',async t=>{
  assert.equal(root.headers.get('x-content-type-options'),'nosniff');
  assert.match(root.headers.get('content-security-policy'),/frame-ancestors 'none'/);
  assert.match(root.headers.get('strict-transport-security'),/max-age=/);
+ const script=(await root.text()).split('<script>')[1].split('</script>')[0];
+ const hash=createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64');
+ assert.ok(root.headers.get('content-security-policy').includes("script-src 'sha256-"+hash+"'"));
+ new Function(script);
  for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report']){
  const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
  }

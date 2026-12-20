@@ -12,7 +12,7 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-UA = "Mozilla/5.0 (compatible; wake-watch-probe/0.1)"
+UA = "Mozilla/5.0 (compatible; nextnearby-probe/0.1)"
 KEYWORDS = re.compile(
     r"agenda|minutes|packet|meeting|calendar|ical|rss|arcgis|featureserver|mapserver|portal|/idm|"
     r"civicclerk|legistar|granicus|municode|destiny|iqm2|novus|boarddocs|swagit|cityview|permit|"

@@ -8,7 +8,7 @@ import urllib.parse
 import urllib.request
 from datetime import date, timedelta
 
-UA = "wake-watch/0.1 (resident tool)"
+UA = "nextnearby/0.1 (resident tool)"
 
 
 def api(tenant):

@@ -95,7 +95,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(fs.existsSync(target)&&!readFileSync(target,'utf8').includes('data-nn-seo-generated'))throw Error('SEO route conflict: '+route);
   const url=publicUrl(route+'/');
   const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:link}))};
-  writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(schema)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
+  const graph={'@context':'https://schema.org','@graph':[
+   {'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'NextNearby'},
+   {...schema,'@id':url+'#breadcrumbs'},
+   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
+  ]};
+  writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta name="twitter:card" content="summary"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="NextNearby"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(graph)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
  }
  source=source.replace(/<article\b([^>]*?)>([\s\S]*?)<\/article>/gi,(whole,attrs,body)=>{
   const id=attrs.match(/\bid="([a-z0-9-]+)"/)?.[1],town=attrs.match(/\bdata-town="([^"]+)"/)?.[1],status=attrs.match(/\bdata-status="([^"]+)"/)?.[1];
@@ -114,7 +119,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   }
   if(!id||!town||!status||!name||!(/href="https:\/\//.test(body))||seen.has(id))return whole;
   seen.add(id);
-  const label=plain(name),place=plain(town),state=plain(body.match(/<strong>([\s\S]*?)<\/strong>/i)?.[1]||status);
+  const locationDetail=placeName=>placeName==='Clayton'&&/^Dunkin[’']?$/i.test(plain(name))?plain(body.match(/<p>([\s\S]*?)<\/p>/i)?.[1]||'').split(' · ').at(-1):'';
+  const place=plain(town),address=locationDetail(place);
+  const label=plain(name)+(address?' — '+address:''),state=plain(body.match(/<strong>([\s\S]*?)<\/strong>/i)?.[1]||status);
   const desc=label+' in '+place+', NC: '+state+'. See the recorded location, source and verification details.';
   const townId=Object.keys(towns).find(k=>towns[k]===place);
   const route='businesses/'+id;
@@ -146,6 +153,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const route='businesses/locations/'+id;
   page(route,'New businesses in '+name+', NC | NextNearby','Explore '+items.length+' source-linked business records in '+name+', including reported openings and proposed developments.','<section class="hero"><h1>New businesses in '+esc(name)+', NC</h1><p>Recorded proposals, announcements, approvals and openings. Check the individual source and status.</p></section>'+indexList(items)+'<p><a href="/'+id+'/">Explore all local developments</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[name,publicUrl(route+'/')]]);
   extraRoutes.add(route);
+  for(const record of items){
+   const detail=join('docs','businesses',record.id,'index.html');
+   const more=items.filter(r=>r.id!==record.id).slice(0,3);
+   const nav='<nav aria-label="More in this town"><h2><a href="/'+route+'/">More businesses in '+esc(name)+'</a></h2>'+indexList(more)+'</nav>';
+   writeFileSync(detail,readFileSync(detail,'utf8').replace('</main>',()=>nav+'</main>'));
+  }
   const file=join('docs',id,'index.html'),html=readFileSync(file,'utf8');
   if(!html.includes('data-nn-local-businesses'))writeFileSync(file,html.replace(/<footer\b/i,'<p data-nn-local-businesses><a href="/'+route+'/">Browse business opening records in '+esc(name)+'</a></p><footer'));
  }
@@ -223,7 +236,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  writeFileSync(directoryFile,directoryHtml.replace('</main>','<h2>Explore by location or status</h2><ul>'+hubs.map(x=>'<li><a href="/'+x+'/">'+esc(x==='developments'?'Development updates':towns[x.split('/').at(-1)]||x.split('/').at(-1).replaceAll('-',' '))+'</a></li>').join('')+'</ul></main>'));
  const home='docs/index.html';
  const h=readFileSync(home,'utf8');
- if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a></p></footer>'));
+ if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a> · <a href="/developments/">Development updates</a> · <a href="/businesses/coming-soon/">Coming soon</a></p></footer>'));
  const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
@@ -253,6 +266,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
+ const inbound=new Set();
+ audit.canonicalCount=0;audit.structuredPages=0;
+
  const root=path.resolve('docs');
  function fileFor(url){
   const target=path.resolve(root,'.'+decodeURIComponent(url.pathname));
@@ -264,10 +280,16 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const u=new URL(href),file=fileFor(u);
   if(!file||!fs.existsSync(file)){audit.issues.push({route:u.pathname,issue:'Missing sitemap target'});continue}
   const html=readFileSync(file,'utf8');
+  if(u.origin!==base||u.search||u.hash||!u.pathname.endsWith('/'))audit.issues.push({route:u.pathname,issue:'Unexpected sitemap URL'});
+  if(/<meta[^>]*name=["']robots["'][^>]*noindex/i.test(html))audit.issues.push({route:u.pathname,issue:'Noindex in sitemap'});
+  for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
+   try{const dest=new URL(link,href);if(dest.origin===base&&dest.pathname!==u.pathname)inbound.add(dest.pathname)}catch{}
+  }
+  if(html.includes('application/ld+json'))audit.structuredPages++;
   const generated=html.includes('data-nn-seo-generated');
   if(generated)audit.generated++;
   const canon=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
-  if(canon.length!==1||canon[0][0].match(/\bhref=["']([^"']+)["']/i)?.[1]!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});
+  if(canon.length!==1||canon[0][0].match(/\bhref=["']([^"']+)["']/i)?.[1]!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});else audit.canonicalCount++;
   const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
   if(!title)audit.issues.push({route:u.pathname,issue:'Missing title'});
   else{if(!titleRoutes.has(title))titleRoutes.set(title,[]);titleRoutes.get(title).push(u.pathname)}
@@ -280,6 +302,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    for(const [,raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)){try{JSON.parse(raw)}catch{audit.issues.push({route:u.pathname,issue:'Invalid structured JSON'})}}
   }
  }
+ audit.unlinked=[...urls].map(x=>new URL(x).pathname).filter(p=>p!=='/'&&!inbound.has(p));
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
  writeFileSync('docs/seo-health.json',JSON.stringify(audit));
  console.log('SEO audit: '+audit.total+' sitemap targets; '+audit.generated+' generated pages; '+audit.issues.length+' issues; '+audit.duplicateTitles.length+' duplicate title groups');

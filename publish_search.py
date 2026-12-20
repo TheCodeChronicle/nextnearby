@@ -126,7 +126,7 @@ def generate(root=ROOT):
 <p id="save-feedback" role="status"></p><script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="search.js" defer></script>"""
     markup = page("Search developments", body, "../").replace("</head>",
         '<meta name="description" content="Search North Carolina municipal development records by town, project type and stage. Compare activity and follow changes in your towns.">'
-        '<link rel="canonical" href="https://thecodechronicle.github.io/wake-watch/search/"></head>')
+        '<link rel="canonical" href="https://nextnearby.onrender.com/search/"></head>')
     (folder / "index.html").write_text(markup, encoding="utf-8")
     print("Search records:", len(rows))
 

@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 
 LAYER = ("https://gis1.fuquay-varina.org/server/rest/services/Public/"
          "Town_Information/MapServer/152")
-UA = "wake-watch/0.1 (resident tool)"
+UA = "nextnearby/0.1 (resident tool)"
 BLANKS = {"", "-", "n/a", "none", "null"}
 
 

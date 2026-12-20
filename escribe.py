@@ -9,7 +9,7 @@ import json
 import urllib.request
 from datetime import timedelta
 
-UA = "wake-watch/0.1 (resident tool)"
+UA = "nextnearby/0.1 (resident tool)"
 
 
 def post_json(url, body):
