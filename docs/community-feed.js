@@ -76,6 +76,8 @@ if(typeof document!=="undefined")(()=>{
   if(!manual)scope.value=towns().size?"following":"all";
   reviewed=read();show();
  }
+ // The generated feed script can precede my-towns.js in deferred script order.
+ document.addEventListener("DOMContentLoaded",reconcile,{once:true});
  window.addEventListener("nextnearby-town",reconcile);
  window.addEventListener("storage",e=>{if(!e.key||e.key===key||e.key==="nextnearby-followed-towns-v1")reconcile()});
  window.addEventListener("pageshow",e=>{if(e.persisted)reconcile()});
