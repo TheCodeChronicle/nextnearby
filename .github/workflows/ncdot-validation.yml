@@ -11,6 +11,8 @@ on:
       - test_stage_ncdot.py
       - publish_transportation.py
       - test_publish_transportation.py
+      - publish_transportation_geometry.py
+      - test_transportation_geometry.py
       - expansion_api_sources.json
       - .github/workflows/ncdot-validation.yml
 permissions:
@@ -26,13 +28,15 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation
+      - run: python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation test_transportation_geometry
       - name: Stage combined transportation dataset
         run: python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
       - name: Validate both feeds
         run: python3 probe_ncdot.py
       - name: Validate public snapshot format
-        run: python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
+        run: |
+          python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
+          python3 publish_transportation_geometry.py
   publish:
     needs: validate
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -46,14 +50,15 @@ jobs:
           ref: main
       - name: Validate and generate complete snapshot
         run: |
-          python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation
+          python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation test_transportation_geometry
           python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
           python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
+          python3 publish_transportation_geometry.py
       - name: Publish only the validated data file
         run: |
           git config user.name "nextnearby"
           git config user.email "actions@users.noreply.github.com"
-          git add docs/transportation-data.json
+          git add docs/transportation-data.json docs/transportation-geometry.json
           git diff --cached --quiet && exit 0
           git commit -m "Refresh validated NCDOT transportation snapshot"
           git push origin HEAD:main
