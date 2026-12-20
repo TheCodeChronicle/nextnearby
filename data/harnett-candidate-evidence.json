@@ -1,18 +1,4 @@
 {
-  "cases": {
-    "MUDEV2610-0001": {
-      "applied": "2026-10-26",
-      "approved": null,
-      "closed": "2026-10-27",
-      "expired": false,
-      "municipality": "angier",
-      "name": "GARDNER FARMS-PH 1 FINAL - ANGIER",
-      "review_state": "unreviewed",
-      "source": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0/query?where=PROJECT_NO%3D%27MUDEV2610-0001%27&outFields=OBJECTID%2CPROJECT_NO%2CPROJECTTYPE%2CPROJECTSUBTYPE%2CPROJECT_NAME%2CSTATUS%2CAPPLIED%2CAPPROVED%2CCLOSED%2CEXPIRED&returnGeometry=false&f=html",
-      "status": "UNDER REVIEW",
-      "subtype": "MUNICIPAL DEVELOPMENT RESIDENTIAL",
-      "township": "Black River"
-    }
-  },
+  "cases": {},
   "checked": "2026-12-20"
 }
