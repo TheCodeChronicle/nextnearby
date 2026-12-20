@@ -31,7 +31,10 @@ HOSTS = frozenset({
     "www.smithfield-nc.com", "www.growwithjoco.com", "www.fayettevillenc.gov",
     "www.ncdot.gov", "www.chathamcountync.gov", "www.tractorsupply.com",
     "corporate.publix.com", "www.planetfitness.com", "www.broadwaync.com",
-    "harnettedc.org", "www.crosspointlogisticscenter.com", "jocoreport.com", "abc11.com",
+    "www.cumberlandcountync.gov", "cumberlandcountync.gov", "co.cumberland.nc.us",
+    "www.moorecountync.gov", "moorecountync.gov", "gis.moorecountync.gov",
+    "www.vopnc.org", "vopnc.org", "www.harnett.org", "harnett.org",
+    "meetings.boardbook.org", "harnettedc.org", "www.crosspointlogisticscenter.com", "jocoreport.com", "abc11.com",
 })
 
 def allowed(url):
@@ -109,8 +112,19 @@ def inventory_with_reviews(root, queue):
         rows.append({"id":item["area"]+"/"+item["name"], "source":item["source"]})
     for path in sorted((root/"data").glob("*/projects.json")):
         for key, project in json.loads(path.read_text()).items():
-            if project.get("manual_review"):
+            if isinstance(project,dict) and project.get("link"):
                 rows.append({"id":path.parent.name+"/"+key, "source":project["link"]})
+    # Include published municipal planning and agenda references, even where a
+    # structured project feed is not connected. Only approved hosts are fetched.
+    for path in sorted((root/"towns").glob("*.json")):
+        town=json.loads(path.read_text())
+        display=town.get("display",{})
+        for field in ("agenda_center","map_page"):
+            if display.get(field):
+                rows.append({"id":"municipal/"+path.stem+"/"+field,"source":display[field]})
+        for idx, item in enumerate(display.get("research_links",[])):
+            if isinstance(item,list) and len(item)>=2:
+                rows.append({"id":"municipal/"+path.stem+"/research/"+str(idx),"source":item[1]})
     return inventory({"records":rows})
 
 

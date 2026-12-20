@@ -135,6 +135,23 @@ class MonitorTests(unittest.TestCase):
                     "https://127.0.0.1/", "file:///tmp/a"):
             self.assertFalse(allowed(url))
 
+    def test_expanded_official_hosts_and_published_inventory(self):
+        from research_source_monitor import allowed, inventory_with_reviews
+        self.assertTrue(allowed("https://www.cumberlandcountync.gov/example"))
+        self.assertTrue(allowed("https://www.moorecountync.gov/example"))
+        self.assertFalse(allowed("https://www.moorecountync.gov.example.org/example"))
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/"towns").mkdir()
+            (root/"data"/"sample").mkdir(parents=True)
+            (root/"regional-reviews.json").write_text("[]")
+            (root/"towns"/"sample.json").write_text(json.dumps({"display":{"agenda_center":"https://www.moorecountync.gov/agenda","research_links":[["Planning","https://www.cumberlandcountync.gov/planning"]]}}))
+            (root/"data"/"sample"/"projects.json").write_text(json.dumps({"p":{"link":"https://www.moorecountync.gov/project","manual_review":False}}))
+            report=inventory_with_reviews(root,{"records":[]})
+            self.assertEqual(report["unique_sources"],3)
+            self.assertFalse(report["publication_allowed"])
+            self.assertTrue(all(not row["claim_verified"] for row in report["sources"]))
+
     def test_http_classification(self):
         from research_source_monitor import classify
         for code, expected in [(200, "reachable"), (302, "redirect_review"),
