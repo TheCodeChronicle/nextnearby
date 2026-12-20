@@ -560,7 +560,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 // NN-UI-01: install shared appearance after page generation; report unconverted pages.
 {
  const report={shared:[],converted:[],legacy:[]};
- const legacyRoutes=new Set(['docs/privacy/index.html','docs/source-health/index.html']);
+ const legacyRoutes=new Set(['docs/privacy/index.html','docs/source-health/index.html','docs/advertise/index.html']);
  const assets='<link rel="stylesheet" href="/nn-theme.css"><script src="/nn-appearance.js"></script>';
  function unify(dir){
   for(const entry of readdirSync(dir,{withFileTypes:true})){
