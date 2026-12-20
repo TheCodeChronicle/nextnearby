@@ -70,12 +70,18 @@ function handle(req,res){
   if(req.method==='GET'&&req.url==='/'){
     res.setHeader('Content-Type','text/html; charset=utf-8');return end(200,dashboard);
   }
-  if(req.method==='POST'&&['/report','/sandbox'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied))return end(401);
+    if(req.url==='/town-health'){
+      fetch('https://nextnearby.onrender.com/town-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'})
+        .then(async r=>{if(!r.ok)throw Error();const data=await r.json();res.setHeader('Content-Type','application/json');end(200,JSON.stringify(data))})
+        .catch(()=>end(502));
+      return;
+    }
     if(req.url==='/sandbox')return sandbox(req,res);
     res.setHeader('Content-Type','application/json');
-    return end(200,JSON.stringify({started,listings,rows:Array.from(rows,([s,n])=>{
+    return end(200,JSON.stringify({started,listings,partners,rows:Array.from(rows,([s,n])=>{
       const [hour,event,page,via,screen,item,country]=JSON.parse(s);
       return [hour,event,page,via,n,screen,item,country];
     })}));

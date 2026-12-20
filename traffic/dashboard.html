@@ -1,12 +1,43 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby | Traffic</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NextNearby | Owner Command Center</title>
 <style>
 *{box-sizing:border-box}body{margin:0 auto;max-width:1100px;padding:5vw 20px;font:16px/1.5 system-ui;color:#122841;background:#f3f6fa}header{font-weight:800;color:#01665d}h1{font-size:clamp(32px,6vw,52px);letter-spacing:-.05em;margin:8px 0}h2{font-size:18px;margin:0 0 12px}button,input,textarea{border:1px solid #bfccd9;padding:12px;border-radius:10px;font:inherit;max-width:100%}button{background:#00665d;color:white;border:0;font-weight:650;cursor:pointer}[hidden]{display:none!important}form,nav{display:flex;gap:8px;flex-wrap:wrap}p,small{color:#50637a}#charts,#cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));margin:18px 0}#cards{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}article,details{background:white;border-radius:16px;border:1px solid #dce4ef;padding:18px;min-width:0}strong{font-size:30px;display:block}summary{cursor:pointer}textarea{width:100%}.row{display:flex;justify-content:space-between;gap:8px;padding:9px 4px;border-bottom:1px solid #edf0f4;overflow-wrap:anywhere;font-size:14px}b{font-variant-numeric:tabular-nums}a{color:#00665d}
 #filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin-top:20px}label{font-size:13px;font-weight:650;max-width:100%}select{font:16px system-ui;background:white;border:1px solid #bfccd9;padding:11px;border-radius:10px;color:inherit;max-width:100%}label input,label select{display:block;margin-top:4px}#cards article{border-top:4px solid #008578}#charts article{max-height:410px;overflow:auto}.row{gap:14px;padding:10px 4px}#charts h2{position:sticky;top:-18px;background:white;padding:9px 0}nav button:not(:first-child),#reset{background:#dae9ef;color:#12324a}button{cursor:pointer}#notice{font-size:15px}
-#flow{margin:18px 0}#flow .scroll{overflow:auto;max-height:440px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid #e4edf2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;max-width:34vw;white-space:normal;overflow-wrap:anywhere}th{position:sticky;top:0;background:#eff6f6;z-index:1}th:first-child{z-index:2}#flow button{font-size:14px;padding:6px 9px}td button{background:#e4f5f1;color:#00665d;overflow-wrap:anywhere;max-width:100%}#flow p{font-size:14px}#flow select{display:inline-block}#flow h2{margin-bottom:4px}#intel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 0}.heat{display:grid;grid-template-columns:38px repeat(24,minmax(24px,1fr));gap:3px;overflow:auto;padding:3px}.heat button{padding:0;height:31px;border-radius:5px}.heat button:is(:focus,:hover){outline:2px solid #132e44}.heat small{text-align:center;position:sticky;left:0;background:white;align-content:center}#intel h2:not(:first-child){margin-top:20px}#intel b{white-space:nowrap}header{letter-spacing:.09em;text-transform:uppercase;font-size:12px}#cards article{background:#103246;color:white;border:0}#cards small{color:#ade8db}#intel p{font-size:14px}#charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}@media(max-width:600px){body{padding:22px 12px}#filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#filters>*{min-width:0}#filters input,#filters select,#login>*{width:100%;min-width:0}#cards{grid-template-columns:1fr 1fr;gap:8px}article{padding:13px}.heat{grid-template-columns:36px repeat(24,32px)}#intel{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}}</style>
-<header>NextNearby / Owner reports</header><h1>NextNearby Intelligence</h1>
-<form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>View live totals</button></form>
-<p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. The key stays in this tab.</p>
-<nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Clear report</button></nav>
+#flow{margin:18px 0}#flow .scroll{overflow:auto;max-height:440px}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{text-align:right;padding:10px;white-space:nowrap;border-bottom:1px solid #e4edf2}td:first-child,th:first-child{text-align:left;position:sticky;left:0;background:white;max-width:34vw;white-space:normal;overflow-wrap:anywhere}th{position:sticky;top:0;background:#eff6f6;z-index:1}th:first-child{z-index:2}#flow button{font-size:14px;padding:6px 9px}td button{background:#e4f5f1;color:#00665d;overflow-wrap:anywhere;max-width:100%}#flow p{font-size:14px}#flow select{display:inline-block}#flow h2{margin-bottom:4px}#intel{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:16px 0}.heat{display:grid;grid-template-columns:38px repeat(24,minmax(24px,1fr));gap:3px;overflow:auto;padding:3px}.heat button{padding:0;height:31px;border-radius:5px}.heat button:is(:focus,:hover){outline:2px solid #132e44}.heat small{text-align:center;position:sticky;left:0;background:white;align-content:center}#intel h2:not(:first-child){margin-top:20px}#intel b{white-space:nowrap}header{letter-spacing:.09em;text-transform:uppercase;font-size:12px}#cards article{background:#103246;color:white;border:0}#cards small{color:#ade8db}#intel p{font-size:14px}#charts{grid-template-columns:repeat(auto-fit,minmax(min(100%,310px),1fr))}@media(max-width:600px){body{padding:22px 12px}#filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#filters>*{min-width:0}#filters input,#filters select,#login>*{width:100%;min-width:0}#cards{grid-template-columns:1fr 1fr;gap:8px}article{padding:13px}.heat{grid-template-columns:36px repeat(24,32px)}#intel{grid-template-columns:minmax(0,1fr)}h1{font-size:30px}}#office{background:white;border:1px solid #d1dedf;border-radius:22px;margin:18px 0;padding:clamp(14px,3vw,28px);overflow-wrap:anywhere}
+#office .ribbon{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:#007065;font-weight:750;letter-spacing:.07em;margin-bottom:10px}
+#office h2{font-size:26px;letter-spacing:-.03em}#totals,#caseForm{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:12px;align-items:end}
+#totals article{background:#112f43;color:white;height:100%;padding:16px}#totals small{color:#acf3d6}#totals strong{font-size:24px}
+#office p{font-size:14px}#office input,#office select{width:100%;min-width:0}#office label{min-width:0}#office .tabs,#office .choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#office button{font-size:14px;padding:11px 14px}#office .tabs button[aria-pressed=false],#office .choices button{color:#12374b;background:#edf4f6}#editor{padding:16px;background:#f2f7f7;border-radius:14px}#entries article{margin:10px 0}#entries h3{font-size:17px;margin:0}#feedback{font-weight:700;color:#88420b}#storage{margin-top:18px}#office details input{margin-top:10px}#entries{max-height:540px;overflow:auto}#office button:disabled{opacity:.6}#office .choices button:hover{background:#d3ece4}#office a{display:inline-block;margin-right:12px}
+@media(max-width:600px){#totals{grid-template-columns:1fr 1fr;gap:6px}#totals article{padding:10px}#totals strong{font-size:20px}#office .tabs button{flex-grow:1}#office{padding:12px}}</style>
+<header>NextNearby / Private access</header><h1>Owner Command Center</h1>
+<form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
+<p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>
+<nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Lock &amp; clear</button><a href="#filters">Traffic analytics ↓</a><a href="https://nextnearby.onrender.com/" target="_blank" rel="noreferrer">Public site ↗</a></nav><section id="office" hidden>
+<div class="ribbon"><span>PRIVATE WORKSPACE</span><span>Payments off</span></div>
+<h2>Business overview</h2>
+<div id="totals"></div>
+<p id="context"></p>
+<div class="tabs" id="sections" aria-label="Management sections"></div>
+<div id="editor">
+<form id="caseForm" autocomplete="off">
+<label id="subjectLabel">Business or offer code<input id="subject" required maxlength="80" placeholder="Business name"></label>
+<label id="areaField">Town<select id="area"></select></label>
+<label id="addressField">Public website<input id="address" type="url" maxlength="220" placeholder="https://example.com"></label>
+<label id="rateField"><span id="unit">Monthly rate in USD</span><input type="number" id="rate" min="0" max="100000" step="0.01" value="79"></label>
+<label id="startField">Starts<input type="date" id="begins" required></label>
+<label id="untilField">Through (Eastern)<input type="date" id="until" required></label>
+<label id="couponField">Monthly discount<select id="coupon"></select></label>
+<label id="memoField">Review note or source<input id="memo" maxlength="220" placeholder="Public information only"></label>
+<button id="create">Add for review</button>
+</form><p id="hint"></p></div>
+<p id="feedback" role="status"></p>
+<div id="entries"></div>
+<details id="storage"><summary>Backups and privacy</summary>
+<p>Use a trusted device. Private records stay encrypted in this browser. Back up after changes. Clearing site data removes local records. The same REPORT_KEY is required to restore a backup, so retain it securely before rotating. Restore is available in an empty workspace. Do not enter customer contact information or payment details.</p>
+<button id="backup">Save encrypted backup</button>
+<label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
+</details>
+</section>
 <div id="filters" hidden>
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
@@ -212,7 +243,197 @@ el('filters').onchange=e=>{
  draw()
 };
 el('reset').onclick=()=>{for(const k of ['from','to','scope','size','geo','range'])el(k).value='';draw()};
-async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load. Check your report key.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings)}catch(e){el('notice').textContent=e.message}}
+// Owner records are local. Never copy them into the analytics export.
+const office=(()=>{
+ const storage='nn-office-v1',enc=new TextEncoder(),dec=new TextDecoder();
+ const $=el,day=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+ const money=n=>n.toLocaleString('en-US',{style:'currency',currency:'USD'});
+ const categories=['Sponsors','Claims','Discounts','Receipts','Placements','Health','History'];
+ const allowed={Sponsors:['Pending','Approved','Rejected','Ended'],Claims:['Pending','Verified','Rejected','Resolved'],Discounts:['Enabled','Disabled'],Receipts:['Recorded','Voided']};
+ let key,inventory,tab='Sponsors',saved=null,state={items:[],history:[]},busy=false,timer;
+ const say=t=>$('feedback').textContent=t;
+ const b64=a=>Array.from(new Uint8Array(a),x=>x.toString(16).padStart(2,'0')).join('');
+ function bytes(hex){
+ if(typeof hex!=='string'||!/^(?:[a-f0-9]{2})+$/.test(hex))throw Error('Invalid encrypted file.');
+ return Uint8Array.from(hex.match(/../g),s=>parseInt(s,16))
+ }
+ async function seal(value){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ return JSON.stringify({version:1,iv:b64(iv),data:b64(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(JSON.stringify(value))))})
+ }
+ async function open(raw){
+ const f=JSON.parse(raw);
+ if(f.version!==1)throw Error();
+ const value=JSON.parse(dec.decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes(f.iv)},key,bytes(f.data))));
+ if(!Array.isArray(value.items)||!Array.isArray(value.history)||value.items.some(x=>!Object.hasOwn(allowed,x.type)||!allowed[x.type].includes(x.status)))throw Error();
+ return value
+ }
+ function assertCurrent(){
+ if(localStorage.getItem(storage)!==saved)throw Error('Records changed in another tab. Lock and reopen before editing.');
+ }
+ async function write(change){
+ if(busy||!key)return;
+ busy=true;
+ try{
+ const next=structuredClone(state),action=await change(next);
+ next.history.unshift({time:new Date().toISOString(),action});
+ const raw=await seal(next);
+ assertCurrent();localStorage.setItem(storage,raw);saved=raw;state=next;drawOffice();say('Saved on this device. '+action);
+ return true
+ }catch(e){say(e.message||'Could not save changes.')}finally{busy=false}
+ }
+ const overlaps=(a,b)=>a.start<=b.end&&a.end>=b.start;
+ const current=x=>x.start<=day()&&day()<=x.end;
+ const sponsors=()=>state.items.filter(x=>x.type==='Sponsors'&&x.status==='Approved');
+ const price=x=>Math.round(x.amount*(100-(day()<=x.discountEnd?x.percent:0)))/100;
+ function approve(items,x){
+ if(x.type!=='Sponsors')return;
+ if(inventory.placements.some(p=>p.town===x.area)||items.some(y=>y.id!==x.id&&y.type==='Sponsors'&&y.status==='Approved'&&y.area===x.area&&overlaps(x,y)))throw Error('A live placement or overlapping approval already occupies this town.');
+ if(x.end<day())throw Error('This request has expired.');
+ if(x.percent&&!items.some(y=>y.type==='Discounts'&&y.id===x.offer&&y.status==='Enabled'&&y.end>=day()))throw Error('Discount unavailable. Create a new request.');
+ }
+ function status(id,value){
+ return write(next=>{
+ const x=next.items.find(r=>r.id===id);
+ if(!x||!allowed[x.type].includes(value))throw Error('Invalid action.');
+ if(value==='Approved')approve(next.items,x);
+ const prior=x.status;x.status=value;
+ return x.type+' · '+x.name+' · '+(inventory.towns[x.area]||x.start)+' · '+prior+' → '+value;
+ })
+ }
+ function button(parent,title,fn){const b=node('button',title,parent);b.type='button';b.onclick=fn;return b}
+ function link(parent,title,href){const a=node('a',title,parent);a.href=href;a.target='_blank';a.rel='noreferrer';return a}
+ function metric(label,value){const box=node('article','',$('totals'));node('small',label,box);node('strong',value,box)}
+ function drawOffice(){
+ const rows=$('entries');rows.replaceChildren();$('totals').replaceChildren();
+ const live=sponsors().filter(current);
+ metric('Awaiting review',state.items.filter(x=>x.status==='Pending').length);
+ metric('Live town ads',inventory.placements.length);
+ metric('Approved / month',money(live.reduce((s,x)=>s+price(x),0)));
+ metric('Recorded this month',money(state.items.filter(x=>x.status==='Recorded'&&x.start.slice(0,7)===day().slice(0,7)).reduce((s,x)=>s+x.amount,0)));
+ $('context').textContent='Approved rates are projections. Receipts are manual. '+(25-inventory.founders.length)+' founding places unassigned in published inventory. '+live.filter(x=>x.end<=shift(day(),14)).length+' approvals expire within 14 days.';
+ const tabs=$('sections');tabs.replaceChildren();
+ for(const name of categories)button(tabs,name,()=>{tab=name;say('');setup();drawOffice()}).setAttribute('aria-pressed',String(tab===name));
+ $('editor').hidden=!Object.hasOwn(allowed,tab);
+ if(tab==='History'){
+ for(const h of state.history)node('p',new Date(h.time).toLocaleString()+' · '+h.action,rows)
+ }else if(tab==='Health'){
+ node('p','Collector responded at last sign-in or refresh. Check the latest build for missing internal links and town pages last checked over 7 days ago.',rows);
+ button(rows,'Check town pages',async()=>{
+ try{const r=await fetch('/town-health',{method:'POST',headers:{Authorization:'Bearer '+token}});
+ if(!r.ok)throw Error();
+ const data=await r.json();if(tab!=='Health')return;
+ rows.replaceChildren();const problems=data.checks.filter(x=>x.broken.length||!x.checked||Date.parse(x.checked+' UTC')<Date.parse(shift(day(),-7)));
+ node('p',data.checks.length+' towns · '+data.checks.reduce((a,c)=>a+c.links,0)+' link checks · '+problems.length+' towns to review · build '+new Date(data.built).toLocaleString(),rows);
+ for(const x of problems){const a=node('article','',rows);link(a,inventory.towns[x.town],'https://nextnearby.onrender.com/'+x.town+'/');node('p','Last checked '+(x.checked||'unknown')+' · '+x.broken.length+' missing links '+x.broken.join(', '),a)}
+ }catch{say('Could not retrieve the current town audit. Try again after deployment.')}
+ });
+ link(rows,'Source coverage','https://nextnearby.onrender.com/source-health/');
+ }else if(tab==='Placements'){
+ node('p','Published inventory and private approvals are separate. Approval, termination and expiry require a publishing update to change the public site.',rows);
+ for(const [area,name] of Object.entries(inventory.towns).sort((a,b)=>a[1].localeCompare(b[1]))){
+ const box=node('article','',rows),p=inventory.placements.find(x=>x.town===area);
+ link(box,name,'https://nextnearby.onrender.com/'+area+'/');
+ node('span',p?'Live · '+p.name:'No live sponsor',box);
+ for(const x of sponsors().filter(x=>x.area===area))node('p',x.name+' · '+x.start+' to '+x.end+(x.end<day()?' · Expired':current(x)?' · Approved':' · Scheduled'),box);
+ }
+ }else{
+ for(const x of state.items.filter(x=>x.type===tab)){
+ const box=node('article','',rows);
+ node('h3',x.name+' · '+x.status,box);
+ const desc=[inventory.towns[x.area],x.type==='Claims'?'':x.start+(x.end?' through '+x.end:''),
+ x.type==='Discounts'?x.amount+'% off':x.type==='Claims'?'':money(x.amount)+(x.type==='Sponsors'?' / month':''),
+ x.percent?x.percent+'% off until '+x.discountEnd:'',x.end&&x.end<day()?'Expired':'',x.note].filter(Boolean);
+ node('p',desc.join(' · '),box);
+ if(x.url&&x.url.startsWith('https://'))link(box,'Review website',x.url);
+ const choices=node('div','',box);choices.className='choices';
+ if(x.type==='Sponsors'&&x.status==='Approved'&&current(x)){
+ button(choices,'Preview placement',()=>{
+ const preview=node('aside','',box);
+ node('h3','Sponsored · '+x.name,preview);
+ if(x.url.startsWith('https://'))link(preview,'Visit sponsor website ↗',x.url);
+ node('p','Public fields only. Review before adding to the placements list. Remove manually after '+x.end+'.',preview);
+ const snippet=node('textarea','',preview);snippet.rows=5;snippet.readOnly=true;
+ snippet.value=JSON.stringify({id:'partner-'+x.id,town:x.area,name:x.name,url:x.url},null,2);
+ link(preview,'Open inventory on GitHub','https://github.com/TheCodeChronicle/wake-watch/blob/main/traffic/partners.json');
+ });
+ }
+ const options=x.status==='Pending'?[tab==='Claims'?'Verified':'Approved','Rejected']:({Approved:['Ended'],Verified:['Resolved','Rejected'],Enabled:['Disabled'],Disabled:['Enabled'],Recorded:['Voided']})[x.status]||[];
+ for(const value of options)button(choices,({Approved:'Approve',Rejected:'Reject',Verified:'Verify',Resolved:'Mark resolved',Ended:'End approval',Enabled:'Enable',Disabled:'Disable',Voided:'Void receipt'})[value],()=>status(x.id,value));
+ }
+ }
+ if(!rows.childElementCount)node('p','No '+tab.toLowerCase()+' recorded on this device.',rows);
+ const picker=$('coupon'),prior=picker.value;picker.replaceChildren(new Option('No discount',''));
+ for(const x of state.items.filter(x=>x.type==='Discounts'&&x.status==='Enabled'&&x.end>=day()))picker.add(new Option(x.name+' · '+x.amount+'%',x.id));
+ picker.value=prior||'';
+ }
+ function setup(){
+ $('caseForm').reset();
+ const sponsor=tab==='Sponsors',offer=tab==='Discounts',claim=tab==='Claims';
+ for(const [id,visible] of Object.entries({areaField:sponsor||claim,addressField:sponsor,rateField:!claim,startField:!claim,untilField:offer||sponsor,couponField:sponsor})){
+ $(id).hidden=!visible;$(id).querySelector('input,select').disabled=!visible;
+ }
+ $('address').required=sponsor;$('rate').required=!claim;
+ $('subject').placeholder=offer?'Example: LOCAL10':'Business name';
+ $('unit').textContent=offer?'Percent off':sponsor?'Monthly rate in USD':'Amount received in USD';
+ $('rate').max=offer?100:100000;$('rate').step=offer?1:0.01;$('rate').value=offer?10:sponsor?79:'';
+ $('begins').value=day();$('until').value=shift(day(),29);
+ $('create').textContent=offer?'Create offer':tab==='Receipts'?'Record receipt':'Add for review';
+ $('hint').textContent=({Sponsors:'Enter emailed inquiries manually. Approval records a private plan only. Set the agreed end date and publish separately.',Claims:'Check business authority and sources before verifying. Update the listing separately before marking resolved.',Discounts:'Private planning codes apply to new sponsor approvals. Disabling a code preserves existing approved terms.',Receipts:'Record received amounts only. No charge is made. Use the start date for the payment date.'})[tab]||'';
+ }
+ $('caseForm').onsubmit=async e=>{
+ e.preventDefault();const type=tab;
+ const ok=await write(next=>{
+ const val=id=>$(id).disabled?'':$(id).value.trim();
+ const x={type,id:crypto.randomUUID(),status:allowed[type][0],name:val('subject'),area:val('area'),start:val('begins'),end:val('until'),amount:Number(val('rate')),note:val('memo'),url:val('address')};
+ if(!x.name||x.end&&x.end<x.start)throw Error('Check the name and date range.');
+ if(type==='Receipts'&&(x.start>day()||x.amount<=0))throw Error('Use a positive amount and a date no later than today.');
+ if(type==='Discounts'){
+ x.name=x.name.toUpperCase();
+ if(!/^[A-Z0-9-]{2,30}$/.test(x.name)||!x.amount||next.items.some(y=>y.type===type&&y.name===x.name))throw Error('Use a unique code of 2–30 letters, digits or hyphens and a positive percentage.');
+ }
+ if(type==='Sponsors'){
+ const u=new URL(x.url);
+ if(u.protocol!=='https:'||u.username||u.password||u.search||u.hash)throw Error('Use a clean HTTPS website without private details or tracking parameters.');
+ const discount=next.items.find(y=>y.id===val('coupon')&&y.type==='Discounts');
+ if(discount){
+ if(x.start<discount.start||x.start>discount.end)throw Error('The offer must cover the sponsorship start date.');
+ Object.assign(x,{percent:discount.amount,offer:discount.id,discountEnd:discount.end});
+ }
+ }
+ next.items.unshift(x);return 'Added '+type+' · '+x.name+' · '+(x.area||x.start)+' · '+x.status;
+ });
+ if(ok&&tab===type)setup();
+ };
+ $('backup').onclick=()=>{
+ if(!saved)return say('No saved records yet.');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([saved],{type:'application/json'}));a.download='NextNearby-private-'+day()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ };
+ $('restore').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ if(saved||f.size>5000000)return say('Use an empty workspace and a backup under 5 MB.');
+ await write(async next=>{
+ try{Object.assign(next,await open(await f.text()))}catch{throw Error('Unable to decrypt this backup with this report key.')}
+ return 'Restored encrypted backup';
+ });
+ };
+ function touch(){if(token){clearTimeout(timer);timer=setTimeout(()=>location.reload(),15*60*1000)}}
+ for(const event of ['pointerdown','keydown','scroll'])window.addEventListener(event,touch,{passive:true});
+ window.addEventListener('pageshow',e=>{if(e.persisted&&token)location.reload()});
+ return async data=>{
+ touch();inventory=data;
+ if(key){drawOffice();return}
+ try{
+ const raw=await crypto.subtle.digest('SHA-256',enc.encode('NextNearby private office v1/'+token));
+ key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ saved=localStorage.getItem(storage);
+ if(saved)state=await open(saved);
+ for(const [id,name] of Object.entries(inventory.towns).sort((a,b)=>a[1].localeCompare(b[1])))$('area').add(new Option(name,id));
+ setup();drawOffice();$('office').hidden=false;
+ }catch{key=null;$('notice').textContent='Analytics loaded. Private storage unavailable or encrypted with another report key. Existing records were left intact.'}
+ };
+})();
+async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners)}catch(e){el('notice').textContent=e.message}}
 el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
 el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
 el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing','country'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};

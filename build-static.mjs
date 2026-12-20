@@ -48,3 +48,28 @@ for(const [id,name] of Object.entries(towns)){
 }
 const client='docs/advertise/partners.js';
 writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JSON.stringify(partners)));
+
+// Scan internal anchors on the published town pages without contacting outside hosts.
+{
+ const fs=await import('node:fs');
+ const {resolve,sep}=await import('node:path');
+ const root=resolve('docs');
+ const checks=[];
+ for(const town of Object.keys(towns)){
+  const html=readFileSync(join(root,town,'index.html'),'utf8');
+  const seen=new Set(),broken=[];
+  for(const [,href] of html.matchAll(/<a\b[^>]*?\bhref=["']([^"']+)["']/gi)){
+   try{
+    const url=new URL(href,base+'/'+town+'/');
+    if(url.origin!==base||seen.has(url.pathname))continue;
+    seen.add(url.pathname);
+    const file=resolve(root,'.'+decodeURIComponent(url.pathname));
+    if(file!==root&&!file.startsWith(root+sep))continue;
+    if(!fs.existsSync(file)||fs.statSync(file).isDirectory()&&!fs.existsSync(join(file,'index.html')))broken.push(url.pathname);
+   }catch{broken.push('Invalid link')}
+  }
+  const date=html.match(/Last checked ([A-Za-z]+ \d{1,2}, \d{4})/)?.[1];
+  checks.push({town,checked:date||null,links:seen.size,broken:[...new Set(broken)]});
+ }
+ writeFileSync(join(root,'town-health.json'),JSON.stringify({built:new Date().toISOString(),checks}));
+}
