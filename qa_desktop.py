@@ -19,6 +19,7 @@ try:
         for width in (390,1099,1100,1440,1920):
             for theme in ("light","dark"):
                 page=browser.new_page(viewport={"width":width,"height":900},color_scheme=theme)
+                page.add_init_script(f"localStorage.setItem('nextnearby-theme', '{theme}')")
                 # Exercise layout without relying on third-party tile/CDN availability.
                 page.route("**/*",lambda route: route.continue_() if route.request.url.startswith(base+"/") else route.abort())
                 for path,selector,left,right in [
@@ -84,9 +85,12 @@ try:
                 page.goto(base+"/saved/")
                 if width<700:
                     assert page.locator(".bottom-nav>a:visible").count()==3
+                    assert page.locator(".nn-mobile-more").is_visible()
                     page.locator(".nn-mobile-more").click()
                     assert page.locator(".nn-more-dialog").is_visible()
                     assert page.locator(".nn-more-dialog a").filter(has_text="Development map").is_visible()
+                    assert page.locator(".nn-more-dialog a").filter(has_text="My Towns").get_attribute("href").endswith("/saved/#followed-towns")
+                    assert page.locator(".nn-more-dialog a").filter(has_text="Coming Around Me").is_visible()
                     page.locator(".nn-more-close").click()
                     assert page.locator(".nn-more-dialog").is_hidden()
                 a,b=[page.locator(s).bounding_box() for s in ("#watchboard","#followed-towns")]
