@@ -20,3 +20,11 @@ class RecoveryDrill(unittest.TestCase):
         with TemporaryDirectory() as tmp:
             with self.assertRaises(ValueError):
                 verify_snapshot(lambda _:b"[]",Path(tmp))
+
+    def test_missing_cross_reference_fails(self):
+        rows = [{"id":"sample"}]
+        for project, mapped in ((rows,[{"id":"missing"}]),([{"id":"sample","businesses":[{"id":"missing"}]}],rows)):
+            data = dict(zip(FILES+EXTRA,[project,{"businesses":rows},{"records":mapped},{"sources":rows}]))
+            with TemporaryDirectory() as tmp:
+                with self.assertRaises(ValueError):
+                    verify_snapshot(lambda name:json.dumps(data[name]).encode(),Path(tmp))
