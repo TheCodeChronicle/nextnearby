@@ -37,6 +37,15 @@ def link(town, record):
     return layer+"/query?"+urlencode(query)
 
 
+def conflict_pairs(record, placeholder=None):
+    """Return the reported, adjacent out-of-order dates, not inferred corrections."""
+    dates = record.get("dates") or {}
+    known = [(key, dates[key]) for key in ("proposed", "approved", "construction_start", "completed")
+             if isinstance(dates.get(key), str) and dates[key] != placeholder and re.fullmatch(r"\d{4}-\d{2}-\d{2}", dates[key])]
+    return [{"earlier_field": left[0], "earlier_date": left[1], "later_field": right[0], "later_date": right[1]}
+            for left, right in zip(known, known[1:]) if left[1] > right[1]]
+
+
 def reversed_dates(record, placeholder=None):
     dates = record.get("dates") or {}
     sequence = [dates[k] for k in ("proposed","approved","construction_start","completed")

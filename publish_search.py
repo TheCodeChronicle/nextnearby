@@ -62,6 +62,7 @@ def collect(root, timeline=None, today=None):
                 rows[-1]["record_source"] = record_url
             if source_records.reversed_dates(p,render.PLACEHOLDER_DATE):
                 rows[-1]["date_conflict"] = True
+                rows[-1]["date_conflict_pairs"] = source_records.conflict_pairs(p,render.PLACEHOLDER_DATE)
             rows[-1].update(publication(reviews, reports, rows[-1], p, today))
             businesses=tenants(town["name"],p,today,root)
             linked = extra.get((town["name"], key))
