@@ -1,7 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {randomBytes} from 'node:crypto';
-import {google,callback,ready} from './google-oauth.mjs';
+import {google,callback,ready,configurationIssues} from './google-oauth.mjs';
 import {unseal,challenge} from './google-crypto.mjs';
 function response(){return {headers:{},setHeader(k,v){this.headers[k]=v},writeHead(s,h){this.status=s;Object.assign(this.headers,h)},end(b){this.body=b?JSON.parse(b):null}}}
 test('OAuth lifecycle using synthetic credentials and mocked external APIs',async t=>{
@@ -11,6 +11,10 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
  t.after(()=>{for(const [k,v] of Object.entries(saved))if(v===undefined)delete process.env[k];else process.env[k]=v});
  assert.equal(ready({}),false);
  assert.equal(ready(),true);
+ assert.deepEqual(configurationIssues({...env,NN_GOOGLE_CLIENT_ID:'  '+env.NN_GOOGLE_CLIENT_ID+'  ',NN_GOOGLE_CLIENT_SECRET:' '+env.NN_GOOGLE_CLIENT_SECRET+' '}),[]);
+ assert.deepEqual(configurationIssues({...env,NN_GOOGLE_CLIENT_ID:'invalid'}),['NN_GOOGLE_CLIENT_ID']);
+ assert.deepEqual(configurationIssues({...env,NN_GOOGLE_TOKEN_KEY:'invalid'}),['NN_GOOGLE_TOKEN_KEY']);
+ assert.deepEqual(configurationIssues({...env,NN_GOOGLE_CLIENT_SECRET:'  '}),['NN_GOOGLE_CLIENT_SECRET']);
  let stored=null,authCalls=0,reports=0,verifier;
  const scope='https://www.googleapis.com/auth/webmasters.readonly';
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status});
