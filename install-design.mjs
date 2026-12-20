@@ -21,6 +21,11 @@ import {join} from 'node:path';
     }
     report.converted.push(file);
    }else{report.legacy.push(file);continue}
+   if(!html.includes('class="nn-privacy-links"')){
+    const footer='<nav class="nn-privacy-links" aria-label="Privacy links"><a href="/privacy/">Privacy Policy</a><a href="/privacy/#preferences">Cookie Preferences</a></nav>';
+    if(/<\/footer>/i.test(html))html=html.replace(/<\/footer>/i,footer+'</footer>');
+    else if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,footer+'</body>');
+   }
    writeFileSync(file,html);
   }
  }

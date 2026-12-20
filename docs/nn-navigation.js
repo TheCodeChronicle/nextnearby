@@ -26,7 +26,7 @@
   ["Coming Around Me","nearby/"],["Development map","map/"],["My Towns","saved/#followed-towns"],["Browse categories","projects/"],["Opening calendar","opening-calendar/"],["Find a town","#areas"],
   ["Latest updates","updates/"],["NextNearby Intelligence","search/#intel"],
   ["Regions","regions/"],["All counties","counties/"],["Business directory","business-verification/"],
-  ["All discovery tools","#areas"]
+  ["Privacy Policy","privacy/"],["Cookie Preferences","privacy/#preferences"],["All discovery tools","#areas"]
  ]){
    const a=document.createElement("a");a.href=new URL(path,root).href;a.textContent=title;
    a.addEventListener("click",()=>dialog.close());menu.append(a);

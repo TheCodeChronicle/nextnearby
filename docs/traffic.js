@@ -36,34 +36,20 @@
     observer.observe(sponsor);
   }
   if(document.createElement){
-    const panel=document.createElement('details');
-    panel.style.cssText='position:relative;margin:24px auto calc(110px + env(safe-area-inset-bottom));max-width:640px;background:#f1f6fa;color:#153449;border-radius:12px;padding:14px;font:15px/1.5 system-ui';
-    panel.innerHTML='<summary style="cursor:pointer;font-weight:650">Privacy &amp; analytics</summary><p>Optional analytics help us understand popular pages and links. We count visits, approximate screen width, referral and destination domains, town selections, business link clicks, time ranges and country when available. Your last visit date stays in this browser to estimate return visits. No visitor ID or personalized ads. Allow for 90 days or decline. Change your mind here anytime.</p><a style="color:#005d56;text-decoration:underline">Read the privacy notice</a><p>Privacy questions or requests? Email <a href="mailto:nextnearby.privacy@proton.me" style="color:#005d56;overflow-wrap:anywhere;text-decoration:underline">nextnearby.privacy@proton.me</a>.</p><p role="status"></p>';
-    panel.querySelector('a').href=base+'privacy/';
-    const note=panel.querySelector('p[role]');
-    function update(){note.textContent=blocked()?'Off. Your browser privacy signal takes priority.':permitted()?'Optional analytics are on.':'Optional analytics are off.'}
-    for(const yes of [true,false]){
-      const button=document.createElement('button');button.type='button';
-      button.style.cssText='margin:4px;padding:12px;background:#075f5b;color:white;border:none;border-radius:8px;font:inherit';
-      button.textContent=yes?'Allow analytics':'Decline or turn off';
-      button.disabled=yes&&!!blocked();
-      button.onclick=()=>{
-        try{
-          if(yes&&!blocked())localStorage.setItem(choice,String(Date.now()+90*86400000));
-          else{localStorage.removeItem(choice);localStorage.removeItem(dayKey);active=false;if(sponsorChoice)sponsorChoice.checked=false}
-          update();if(permitted())start(false);
-        }catch{note.textContent='Browser storage unavailable. Analytics are off.'}
-      };
-      panel.append(button);
-    }
+    const panel=document.createElement('div');
+    panel.className='nn-traffic-privacy';
+    const link=document.createElement('a');link.href=base+'privacy/#preferences';link.textContent='Cookie preferences';
+    // The shared footer already provides privacy links; retain a fallback for older pages.
+    if(!document.querySelector('.nn-privacy-links'))panel.append(link);
+    function update(){if(!permitted()){active=false;if(sponsorChoice)sponsorChoice.checked=false;}}
     if(sponsor){
       const label=document.createElement('label');label.style.display='block';
       sponsorChoice=document.createElement('input');sponsorChoice.type='checkbox';sponsorChoice.autocomplete='off';
       label.append(sponsorChoice,' Also count sponsor displays and clicks on this page for aggregate sponsor reports. Requires analytics. Applies only to this visit.');
       sponsorChoice.onchange=watchSponsor;panel.append(label);
     }
-    document.body.append(panel);update();
-    window.addEventListener('storage',()=>{update();if(!permitted()){active=false;if(sponsorChoice)sponsorChoice.checked=false}});
+    if(panel.childNodes.length)document.body.append(panel);
+    window.addEventListener('storage',()=>{update();if(permitted())start(false);});
     if(!permitted())try{localStorage.removeItem(dayKey)}catch{}
   }
   const width=window.innerWidth;
