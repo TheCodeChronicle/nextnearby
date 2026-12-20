@@ -115,3 +115,24 @@
    el("map-fit").addEventListener("click",fit);more.addEventListener("click",()=>{limit+=40;showList();});filter();if(map)document.dispatchEvent(new CustomEvent("nextnearby-map-ready",{detail:{map}}));
  }catch(e){count.textContent="Development map data could not load. Please use universal search.";}
 })();
+
+;(()=>{
+ const compact=matchMedia("(max-width:699px)");
+ const advanced=document.getElementById("map-extra-filters");
+ const transport=document.getElementById("map-transport-disclosure");
+ const link=document.getElementById("map-search-link");
+ if(!advanced||!transport||!link)return;
+ function layout(){advanced.open=!compact.matches;transport.open=!compact.matches;}
+ layout();compact.addEventListener("change",layout);
+ function sync(){
+  const p=new URLSearchParams();
+  for(const [id,key] of [["map-query","q"],["map-town","town"],["map-category","category"],["map-stage","stage"]]){
+   const value=document.getElementById(id)?.value;
+   if(value)p.set(key,value);
+  }
+  if(document.getElementById("map-followed")?.checked)p.set("following","1");
+  if(document.getElementById("map-reports")?.checked)p.set("openings","1");
+  link.href="../search/"+(p.toString()?"?"+p.toString():"");
+ }
+ link.addEventListener("click",sync);
+})();

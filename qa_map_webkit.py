@@ -23,6 +23,12 @@ try:
             assert pane.evaluate("e => getComputedStyle(e).position === 'absolute'")
             assert page.locator("#development-map").evaluate("e => getComputedStyle(e).overflow === 'hidden'")
             assert page.evaluate("document.documentElement.scrollWidth") <= width
+            assert not page.locator("#map-extra-filters").evaluate("e=>e.open")
+            assert not page.locator("#map-transport-disclosure").evaluate("e=>e.open")
+            page.locator("#map-extra-filters summary").click()
+            assert page.locator("#map-saved").is_visible()
+            page.locator("#map-extra-filters summary").click()
+            assert page.locator("#map-search-link").is_visible()
             page.locator("#map-town").select_option(label="Cary")
             page.locator("#map-fit").click()
             page.locator("#map-list button").first.click()
