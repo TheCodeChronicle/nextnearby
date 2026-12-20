@@ -1,5 +1,10 @@
 "use strict";
 (()=>{
+ // Honor the same saved appearance choice as the homepage.
+ function syncAppearance(){let theme="system";try{theme=localStorage.getItem("nextnearby-theme")||"system"}catch{}if(theme==="dark"||theme==="light")document.body.dataset.theme=theme;else delete document.body.dataset.theme;}
+ syncAppearance();
+ window.addEventListener("pageshow",syncAppearance);
+ window.addEventListener("storage",event=>{if(!event.key||event.key==="nextnearby-theme")syncAppearance()});
  const $=id=>document.getElementById(id);
  const place=$("place"),status=$("status"),list=$("list"),radius=$("radius"),kind=$("kind");
  $("locate").disabled=true;
