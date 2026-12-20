@@ -189,7 +189,7 @@ Business directory by town — Aberdeen (2), Angier (7), Apex (2), Cameron (1), 
 | Mocksville | Davie | nc-triad | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Monroe | Union | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Montreat | Buncombe | nc-asheville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
-| Moore County | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
+| Moore County | Moore | nc-fayetteville | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Recheck 1 separate regional findings · Check county leads and onboard sources · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Mooresville | Iredell | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Mount Holly | Gaston | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
 | Mount Pleasant | Cabarrus | nc-charlotte | Unconnected | 0 | 0 | 0 | 0 |  | — | — | — |  | 0 | 0 | Onboard municipality · Find commercial projects · Find housing · Check GIS/API · Check agenda archive |
