@@ -20,27 +20,6 @@
     "type": "Downtown improvements",
     "verified_on": "2026-12-18"
   },
-  "priest-hill": {
-    "additional_source": "https://www.townofcarthage.org/Government/Public-Notices/Public-Hearings/Priest-Hill-Development",
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "Rhetson proposed housing, retail and flexible commercial space on roughly 134 acres. The planning board recommended rezoning. A final decision has not been confirmed here.",
-    "first_seen": "2026-12-18",
-    "group": "other",
-    "kind": "Conditional zoning",
-    "link": "https://sandhillssentinel.com/carthage-board-recommends-rezoning-for-mixed-use-development/",
-    "link_label": "Source checked Dec 18, 2026",
-    "manual_review": true,
-    "name": "Priest Hill mixed-use development",
-    "status": "Planning board recommendation",
-    "type": "Conditional zoning",
-    "verified_on": "2026-12-18"
-  },
   "little-subdivision": {
     "baseline": false,
     "dates": {
@@ -80,5 +59,26 @@
     "status": "Hearing noticed",
     "type": "Annexation request",
     "verified_on": "2026-12-20"
+  },
+  "priest-hill": {
+    "additional_source": "https://www.townofcarthage.org/Government/Public-Notices/Public-Hearings/Priest-Hill-Development",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Rhetson proposed housing, retail and flexible commercial space on roughly 134 acres. The planning board recommended rezoning. A final decision has not been confirmed here.",
+    "first_seen": "2026-12-18",
+    "group": "other",
+    "kind": "Conditional zoning",
+    "link": "https://sandhillssentinel.com/carthage-board-recommends-rezoning-for-mixed-use-development/",
+    "link_label": "Source checked Dec 18, 2026",
+    "manual_review": true,
+    "name": "Priest Hill mixed-use development",
+    "status": "Planning board recommendation",
+    "type": "Conditional zoning",
+    "verified_on": "2026-12-18"
   }
 }
