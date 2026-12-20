@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {inspect,windowPT,monitor} from './seo-monitor.mjs';
+import {dailyPaths,inspect,windowPT,monitor} from './seo-monitor.mjs';
 test('Pacific day boundary, sitemap matching and unavailable inspections',async()=>{
  const now=Date.parse('2026-12-20T02:00:00Z');
  assert.deepEqual(windowPT(now),{start:'2026-06-23',end:'2026-12-19'});
@@ -22,7 +22,20 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={checked:new Date().toISOString(),urls:[]};
+ const prior={version:8,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
+});
+test('daily inspection pool accepts only production paths and separates public and Google requests',async()=>{
+ const inventory={town:['../private','angier','dunn','clayton'],county:['counties/wake'],project:['project/'+'a'.repeat(32)],development:['developments/sample'],business:['businesses/test','businesses/dunkin--clayton','https://invalid.example']};
+ const first=dailyPaths(inventory,0);
+ assert.equal(first.length,10);assert.equal(new Set(first).size,10);
+ assert(!first.some(p=>p.includes('..')||p.includes(':')));
+ assert(first.includes('angier/'));assert(dailyPaths(inventory,86400000).includes('dunn/'));
+ const result=await inspect('synthetic',async(url,opts)=>{
+ if(url.endsWith('discovery-sample.json')){assert(!opts.headers);return Response.json(inventory)}
+ assert.equal(opts.headers.Authorization,'Bearer synthetic');
+ return Response.json({});
+ },0);
+ assert.equal(result.urls.length,10);
 });
