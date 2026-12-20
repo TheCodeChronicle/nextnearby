@@ -8,7 +8,7 @@
 #totals article{background:#112f43;color:white;height:100%;padding:16px}#totals small{color:#acf3d6}#totals strong{font-size:24px}
 #office p{font-size:14px}#office input,#office select{width:100%;min-width:0}#office label{min-width:0}#office .tabs,#office .choices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 #office button{font-size:14px;padding:11px 14px}#office .tabs button[aria-pressed=false],#office .choices button{color:#12374b;background:#edf4f6}#editor{padding:16px;background:#f2f7f7;border-radius:14px}#entries article{margin:10px 0}#entries h3{font-size:17px;margin:0}#feedback{font-weight:700;color:#88420b}#storage{margin-top:18px}#office details input{margin-top:10px}#entries{max-height:540px;overflow:auto}#office button:disabled{opacity:.6}#googleControls button:disabled{opacity:.45;cursor:not-allowed}#office .choices button:hover{background:#d3ece4}#office a{display:inline-block;margin-right:12px}
-@media(max-width:600px){#totals{grid-template-columns:1fr 1fr;gap:6px}#totals article{padding:10px}#totals strong{font-size:20px}#office .tabs button{flex-grow:1}#office{padding:12px}}#audience{margin:18px 0}#audience .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#audience .audience-grid article{border-top:3px solid #008578}#audience .trend{max-height:320px;overflow:auto}#audience .row b{white-space:nowrap}#seoPanel{margin:18px 0}#seoCards,#seoPerformance{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0}#seoCards article,#seoPerformance article{background:#103246;color:white;padding:12px}#seoCards small,#seoPerformance small{color:#ade8db}#seoIssues,#seoTables{max-height:420px;overflow:auto}#seoPanel label{display:block;margin:8px 0}#seoPanel a{overflow-wrap:anywhere}</style>
+@media(max-width:600px){#totals{grid-template-columns:1fr 1fr;gap:6px}#totals article{padding:10px}#totals strong{font-size:20px}#office .tabs button{flex-grow:1}#office{padding:12px}}#audience{margin:18px 0}#audience .audience-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}#audience .audience-grid article{border-top:3px solid #008578}#audience .trend{max-height:320px;overflow:auto}#audience .row b{white-space:nowrap}#seoPanel{margin:18px 0}#seoCards,#seoPerformance{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:8px;margin:12px 0}#seoCards article,#seoPerformance article{background:#103246;color:white;padding:12px}#seoCards small,#seoPerformance small{color:#ade8db}#seoIssues,#seoTables{max-height:420px;overflow:auto}#seoPanel label{display:block;margin:8px 0}#seoPanel a{overflow-wrap:anywhere}#googleControls{border-top:1px solid #dce4ef;margin-top:20px;padding-top:12px}#googleControls h3,#googlePerformanceDetails h3{margin:8px 0}#googleStatus[data-connected=true]{color:#00665d;font-weight:700}.googleActions,.googleDates{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.googleActions .secondary{background:#eaf1f4;color:#15394a}#googleAdvanced button:disabled,#googleControls button:disabled{opacity:.45;cursor:not-allowed}#googlePerformanceDetails{margin:18px 0}#googleReportStatus{font-size:14px;overflow-wrap:anywhere}#googleTrend{margin:12px 0}#googleTrend svg{width:100%;height:auto;display:block}#seoTables{max-height:none;overflow:visible}#seoTables .googleTable{overflow:auto;max-height:360px;margin-bottom:14px}#seoPerformance strong{font-size:clamp(22px,5vw,30px)}@media(max-width:600px){#seoPerformance{grid-template-columns:repeat(2,minmax(0,1fr))}.googleActions button{font-size:14px}.googleDates label{flex:1;min-width:0}.googleDates input{width:100%;min-width:0}}</style>
 <header>NextNearby / Private access</header><h1>Owner Command Center</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
 <p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>
@@ -38,7 +38,7 @@
 <label>Original key if rotated (optional)<input id="priorKey" type="password" autocomplete="off"></label><label>Verify an encrypted backup without changing records<input id="verify" type="file" accept=".json"></label><p role="status" id="verifyResult"></p><label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
 </details>
 </section>
-<section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console · read-only connection</h3><p id="googleStatus" role="status">Checking connection…</p><button id="googleCheck">Check configuration</button> <button id="googleConnect" disabled>Connect Google</button> <button id="googleRefresh" disabled>Refresh Google report</button> <button id="googleDisconnect" disabled>Disconnect Google</button></div><details id="googlePerformanceDetails"><summary>Google search performance · automatic report or manual CSV import</summary><p>Export the Dates, Queries and Pages tables separately from the verified property in Google Search Console. Choose the same Search type and date range when comparing exports. Data stays in this tab; no Google credentials are requested. Indexing counts remain available in Search Console.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label><div id="seoPerformance"></div><div id="seoTables"></div><button id="seoClear">Clear imported reports</button></details></article></section><div id="filters" hidden>
+<section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console</h3><p id="googleStatus" role="status">Checking connection…</p><div class="googleActions"><button id="googleConnect" disabled>Connect Google</button><button id="googleRefresh" disabled>Refresh Google report</button><button id="googleCheck" class="secondary">Check connection</button></div></div><section id="googlePerformanceDetails" aria-label="Google search performance"><h3>Google search performance</h3><p id="googleReportStatus" role="status">Checking for an automatic report…</p><div class="googleDates"><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label></div><div id="seoPerformance"></div><div id="googleTrend"></div><div id="seoTables"></div></section><details id="googleAdvanced"><summary>Advanced settings · manual CSV import &amp; disconnect</summary><p>Optional fallback. Export matching Dates, Queries and Pages CSVs from Search Console. Imported data is held only in this tab.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><div class="googleActions"><button id="seoClear" class="secondary">Clear displayed reports</button><button id="googleDisconnect" class="secondary" disabled>Disconnect Google</button></div></details></article></section><div id="filters" hidden>
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
@@ -515,6 +515,7 @@ const office=(()=>{
 })();
 let seoAudit=null;
 const seoData={dates:[],queries:[],pages:[]};
+let googleReportReady=false,googleLoading=false;
 function seoMetric(root,label,value){const a=node('article','',root);node('small',label,a);node('strong',value,a)}
 async function seoLoad(){
  if(!token)return;
@@ -542,12 +543,15 @@ function seoCsv(text){
  return rows.filter(r=>r.some(Boolean));
 }
 function seoDraw(){
- const root=el('seoPerformance'),tables=el('seoTables');root.replaceChildren();tables.replaceChildren();
+ const root=el('seoPerformance'),tables=el('seoTables'),trend=el('googleTrend');root.replaceChildren();tables.replaceChildren();trend.replaceChildren();
  const from=el('seoFrom').value,to=el('seoTo').value;
  const rows=seoData.dates.filter(r=>(!from||r.name>=from)&&(!to||r.name<=to));
+ if(!rows.length){for(const label of ['Google clicks','Impressions','CTR','Average position'])seoMetric(root,label,'—');node('p',googleReportReady?'No daily search performance rows returned for this date range. New properties can take time to accumulate data.':'No daily performance report loaded yet.',trend)}
  if(rows.length){
  const clicks=rows.reduce((a,r)=>a+r.clicks,0),impressions=rows.reduce((a,r)=>a+r.impressions,0),weighted=rows.reduce((a,r)=>a+r.position*r.impressions,0);
  for(const [k,v] of [['Google clicks',clicks.toLocaleString()],['Impressions',impressions.toLocaleString()],['CTR',impressions?(100*clicks/impressions).toFixed(2)+'%':'—'],['Average position',impressions?(weighted/impressions).toFixed(2):'—']])seoMetric(root,k,v);
+ const series=[...rows].sort((a,b)=>a.name.localeCompare(b.name));node('h3','Daily Google clicks',trend);
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 320 110');svg.setAttribute('role','img');svg.setAttribute('aria-label','Daily Google clicks trend');const max=Math.max(1,...series.map(r=>r.clicks));const line=document.createElementNS(ns,'polyline');line.setAttribute('fill','none');line.setAttribute('stroke','#008578');line.setAttribute('stroke-width','2');line.setAttribute('points',series.map((r,i)=>(10+300*i/Math.max(1,series.length-1))+','+(95-80*r.clicks/max)).join(' '));svg.append(line);trend.append(svg);node('small',series[0].name+' — '+series.at(-1).name+' · peak '+max.toLocaleString()+' clicks (scale minimum 1)',trend);
  const days=rows.map(r=>r.name).sort();const start=from||days[0],end=to||days.at(-1);
  const n=1+(Date.parse(end)-Date.parse(start))/86400000;
  const previous=seoData.dates.filter(r=>r.name>=shift(start,-n)&&r.name<start);
@@ -557,7 +561,7 @@ function seoDraw(){
  for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
- const t=node('table','',tables),head=node('tr','',node('thead','',t));for(const k of ['Date / query / page','Clicks','Impressions','CTR','Position'])node('th',k,head);
+ const wrap=node('div','',tables);wrap.className='googleTable';const t=node('table','',wrap),head=node('tr','',node('thead','',t));for(const k of ['Date / query / page','Clicks','Impressions','CTR','Position'])node('th',k,head);
  const body=node('tbody','',t);
  for(const r of [...items].sort((a,b)=>key==='dates'?b.name.localeCompare(a.name):b.clicks-a.clicks).slice(0,key==='dates'?366:100)){const tr=node('tr','',body);for(const v of [r.name,r.clicks,r.impressions,r.impressions?(100*r.clicks/r.impressions).toFixed(2)+'%':'—',r.position.toFixed(2)])node('td',String(v),tr)}
  }
@@ -570,11 +574,11 @@ for(const [id,key] of [['seoDates','dates'],['seoQueries','queries'],['seoPages'
  if(key==='dates'&&headers[0]!=='date'||key==='queries'&&!/quer/.test(headers[0])||key==='pages'&&!/page/.test(headers[0]))throw Error('Choose the matching export type.');
  const seen=new Set(),parsed=[];
  for(const row of rows){const name=row[0]?.trim(),clicks=Number(row[ci]?.replaceAll(',','')),impressions=Number(row[ii]?.replaceAll(',','')),position=Number(row[pi]);if(!name||name.length>2048||seen.has(name)||!Number.isSafeInteger(clicks)||!Number.isSafeInteger(impressions)||clicks<0||impressions<0||clicks>impressions||!Number.isFinite(position)||position<0||key==='dates'&&!/^\d{4}-\d{2}-\d{2}$/.test(name))throw Error('Invalid or duplicate performance row.');seen.add(name);parsed.push({name,clicks,impressions,position})}
- seoData[key]=parsed;el('seoImportStatus').textContent='Imported '+parsed.length+' '+key+' rows. Data is held in this tab only.';seoDraw();
+ seoData[key]=parsed;el('googleReportStatus').textContent='Manual CSV data displayed; refresh Google to restore the automatic report.';el('seoImportStatus').textContent='Imported '+parsed.length+' '+key+' rows. Data is held in this tab only.';seoDraw();
  }catch(err){el('seoImportStatus').textContent=err.message||'CSV import failed.'}
 };
 el('seoFrom').onchange=seoDraw;el('seoTo').onchange=seoDraw;
-el('seoClear').onclick=()=>{for(const k of Object.keys(seoData))seoData[k]=[];el('seoImportStatus').textContent='Imported reports cleared.';seoDraw()};
+el('seoClear').onclick=()=>{for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('googleReportStatus').textContent='Displayed data cleared. Refresh Google report to reload.';el('seoImportStatus').textContent='Displayed reports cleared.';seoDraw()};
 async function googleCall(path){
  const r=await fetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
  const d=await r.json().catch(()=>({}));
@@ -587,22 +591,35 @@ function googleControls(configured,connected){
  el('googleDisconnect').disabled=!configured||!connected;
 }
 async function googleLoad(report=true){
- if(!token)return;
+ if(!token||googleLoading)return;
+ googleLoading=true;
+ const owner=token;
+ const status=el('googleStatus'),reportStatus=el('googleReportStatus');
+ let connected=false,configured=false;
  googleControls(false,false);
- try{const d=await googleCall('status');googleControls(d.configured,d.connected);
- el('googleStatus').textContent=d.connected?'Google connected · '+d.property:'Google is not connected.';
- if(d.connected&&report){const data=(await googleCall('report')).report;if(!data)return;
- for(const k of Object.keys(seoData))seoData[k]=data[k];
+ el('googleCheck').disabled=true;
+ if(report)reportStatus.textContent='Checking Google connection and loading performance…';
+ try{
+ const d=await googleCall('status');if(token!==owner)return;
+ configured=d.configured;connected=d.connected;
+ status.dataset.connected=String(connected);
+ status.textContent=connected?'Connected · read-only · '+d.property:'Google is not connected.';
+ if(!connected){reportStatus.textContent='Connect Google to load automatic search performance.';seoDraw();return}
+ if(!report)return;
+ reportStatus.textContent='Connected. Retrieving Google search performance…';
+ const data=(await googleCall('report')).report;if(token!==owner)return;
+ if(!data)throw Error('No report returned. Check the connection and retry.');
+ for(const k of Object.keys(seoData))seoData[k]=Array.isArray(data[k])?data[k]:[];
+ googleReportReady=true;
  el('seoFrom').value=data.start;el('seoTo').value=data.end;
- el('seoImportStatus').textContent='Google Search Console · '+data.start+' through '+data.end+' · fetched '+new Date(data.updated).toLocaleString()+' · top query/page rows limited.';
- el('googlePerformanceDetails').open=true;seoDraw();
- }
- }catch(e){el('googleStatus').textContent=e.message}
+ reportStatus.textContent='Google Search Console · '+data.start+' through '+data.end+' · last successful retrieval '+new Date(data.updated).toLocaleString()+' · top query/page rows limited.';seoDraw();
+ }catch(e){if(token!==owner)return;if(!connected){status.dataset.connected='false';status.textContent=e.message}reportStatus.textContent=(connected?'Connected, but report could not be retrieved. ':'')+e.message+(googleReportReady?' Previously loaded data remains visible.':'');seoDraw()}
+ finally{googleLoading=false;if(token===owner){googleControls(configured,connected);el('googleCheck').disabled=false}}
 }
 el('googleConnect').onclick=async()=>{try{const d=await googleCall('connect');const u=new URL(d.url);if(u.origin!=='https://accounts.google.com')throw Error('Invalid authorization URL');location.assign(u.href)}catch(e){el('googleStatus').textContent=e.message}};
 el('googleCheck').onclick=()=>googleLoad();
 el('googleRefresh').onclick=()=>googleLoad();
-el('googleDisconnect').onclick=async()=>{if(!confirm('Disconnect Google Search Console and revoke access?'))return;try{await googleCall('disconnect');for(const k of Object.keys(seoData))seoData[k]=[];seoDraw();await googleLoad(false)}catch(e){el('googleStatus').textContent=e.message}};
+el('googleDisconnect').onclick=async()=>{if(!confirm('Disconnect Google Search Console and revoke access?'))return;try{await googleCall('disconnect');for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;seoDraw();await googleLoad(false)}catch(e){el('googleStatus').textContent=e.message}};
 
 async function securityLoad(){
  if(!token)return;
