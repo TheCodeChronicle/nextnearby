@@ -148,5 +148,48 @@
     "details": "County commissioners approved the engineering service agreement May 18, 2026. The project addresses aging infrastructure, reliability and capacity in Wade, Godwin, Falcon and surrounding rural communities. Construction start and completion remain unconfirmed.",
     "source": "https://www.cumberlandcountync.gov/home/2026/05/19/cumberland-county-commissioners-may-18-regular-meeting-wrap-up",
     "checked": "2026-12-20"
+  },
+  {
+    "id": "nc55-harnett-wake-r5705",
+    "region": "nc-triangle",
+    "area": "Harnett and Wake counties",
+    "communities": [
+      "angier",
+      "fuquay-varina"
+    ],
+    "name": "N.C. 55 Widening and Angier Bypass",
+    "status": "Partially under construction",
+    "details": "NCDOT reports construction underway on portions of the corridor. Segments A and B include the bypass and have construction contracts; segment C toward N.C. 42 in Fuquay-Varina awaits future funding. The entire corridor is not complete.",
+    "source": "https://www.ncdot.gov/projects/nc-55-widening-harnett-wake/Pages/default.aspx",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "sandhills-road-improvements",
+    "region": "nc-fayetteville",
+    "area": "Moore County",
+    "communities": [
+      "aberdeen",
+      "southern-pines",
+      "pinehurst"
+    ],
+    "name": "Sandhills Area Transportation Improvements",
+    "status": "Mixed stages",
+    "details": "NCDOT groups U-5814, U-5815B and U-5756 corridor improvements across these towns. October 2026 drainage and traffic-shift work confirms activity on the U.S. 15-501 corridor; construction or completion of every component is not established.",
+    "source": "https://www.ncdot.gov/projects/sandhills-improvement-projects/Pages/default.aspx",
+    "checked": "2026-12-20"
+  },
+  {
+    "id": "nc54-u5774",
+    "region": "nc-triangle",
+    "area": "Orange and Durham counties",
+    "communities": [
+      "chapel-hill",
+      "durham"
+    ],
+    "name": "N.C. 54 Corridor Improvements",
+    "status": "Preliminary engineering",
+    "details": "NCDOT lists U-5774 between Chapel Hill and Durham. Improvements are being evaluated and funding will be reprioritized in the next STIP cycle; construction schedule not finalized.",
+    "source": "https://www.ncdot.gov/projects/nc-54-corridor-improvements/Pages/default.aspx",
+    "checked": "2026-12-20"
   }
 ]
