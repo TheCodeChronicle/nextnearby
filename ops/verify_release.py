@@ -96,7 +96,13 @@ def check_browser(browser, width, disputed, health, local, key):
     assert not cards.count() and page.locator("#radius").is_disabled()
     assert not any("35.626735" in url or "78.506819" in url for url in calls)
     print("Verified nearby category selector, town, simulated position and clear at", width)
+    # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
+    for _ in range(12):
+        if page.locator("#workspaceNav").count():break
+        page.wait_for_timeout(5000)
+        response=page.reload() 
+    assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
     assert response.ok and response.headers.get("x-frame-options") == "DENY"
     assert "no-store" in response.headers.get("cache-control","")
     assert page.locator("#secret").is_visible() and not page.locator("#dataHealthPanel").is_visible()

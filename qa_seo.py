@@ -39,6 +39,8 @@ try:
         page.goto(base + "/dashboard.html")
         page.locator("#secret").fill(key)
         page.locator("#login button").click()
+        page.locator("#workspaceNav").wait_for(timeout=15000)
+        page.locator("#workspaceSelect").select_option("seo")
         page.locator(".searchBars button").wait_for(timeout=10000)
         page.locator("#searchRange").select_option("7")
         assert page.locator("#seoFrom").input_value() == "2026-12-13"
@@ -46,7 +48,8 @@ try:
         assert "Peak 3" in page.locator("#googleTrend").inner_text()
         for width in [320,375,390,430,768,1280]:
             page.set_viewport_size({"width":width,"height":800})
-            for left,right in [("seoFrom","seoTo"),("from","to"),("begins","until")]:
+            for workspace,left,right in [("seo","seoFrom","seoTo"),("traffic","from","to"),("business","begins","until")]:
+                page.locator("#workspaceSelect").select_option(workspace)
                 a,b = [page.locator("#"+i).bounding_box() for i in [left,right]]
                 assert a and b
                 assert all(v["x"] >= -1 and v["x"]+v["width"]<=width+1 for v in [a,b]), (width,left,a,b)

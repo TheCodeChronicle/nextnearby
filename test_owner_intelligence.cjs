@@ -3,7 +3,7 @@ const els={};class E{constructor(t,v=''){this.value=v;this.style={};this.items=[
 const getElementById=k=>els[k]??=new E();
 getElementById('rank').value='view';
 let cipher=null;
-const ctx={window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:()=>cipher,setItem:(k,v)=>cipher=v},document:{getElementById,createElement:()=>new E()},Option:E};
+const ctx={window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:()=>cipher,setItem:(k,v)=>cipher=v},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[]},Option:E};
 const code=require('fs').readFileSync('traffic/dashboard.html','utf8').split('<script>')[1].split('</script>')[0];
 vm.runInNewContext(code,ctx);
 getElementById('searchMetric').value='impressions';
