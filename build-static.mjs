@@ -9,7 +9,9 @@ function build(dir){
   if(file.isDirectory()){build(path);continue}
   if(!/\.(html|css|js|xml|txt|json|webmanifest)$/.test(path))continue;
   const before=readFileSync(path,'utf8');
-  const after=before.replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
+  const source=path==='docs/fuquay-varina/index.html'
+    ?before.replaceAll('href="/common/modules/iCalendar/iCalendar.aspx?feed=calendar&amp;catID=14"','href="https://www.fuquay-varina.org/calendar.aspx"'):before;
+  const after=source.replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
     .replaceAll('/wake-watch/','/')
     .replaceAll("'https://thecodechronicle.github.io'","'"+base+"'")
     .replace(/\/\* legacy-start \*\/[\s\S]*?\/\* legacy-end \*\//g,'');
