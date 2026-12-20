@@ -68,5 +68,40 @@
         "type": "Site plan"
       }
     }
+  ],
+  "case:Z2400047": [
+    {
+      "absent_on": "2026-12-20",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-06-16",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2024-12-19"
+        },
+        "description": "New construction and adaptive reuse of multiple properties for residential and commercial uses. Zoning Map Change; planner Andrew Lester.",
+        "first_seen": "2026-12-05",
+        "group": "other",
+        "hearing_date": null,
+        "id": 20880,
+        "key": "case:Z2400047",
+        "kind": "Rezoning",
+        "lat": 35.98023337954017,
+        "link": null,
+        "link_label": "Town project page",
+        "lon": -78.87691301573975,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Garland District",
+        "non_res_sq_ft": null,
+        "number": "Z2400047",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Rezoning"
+      }
+    }
   ]
 }

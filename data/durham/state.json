@@ -1,5 +1,5 @@
 {
-  "agenda_checked": "2026-12-19",
+  "agenda_checked": "2026-12-20",
   "agenda_errors": 5,
   "agenda_index_failures": [
     "Board-of-Adjustment-BOA-10",
@@ -9,7 +9,7 @@
     "Agenda Center"
   ],
   "agenda_result_count": 19,
-  "agenda_success": "2026-12-19",
+  "agenda_success": "2026-12-20",
   "agendas": {
     "onbase762": {
       "baseline": false,
@@ -1110,8 +1110,8 @@
   ],
   "minutes_coverage": "source_error",
   "minutes_success": "2026-12-19",
-  "project_checked": "2026-12-19",
+  "project_checked": "2026-12-20",
   "project_coverage": "available",
-  "project_success": "2026-12-19",
+  "project_success": "2026-12-20",
   "review_conflicts": []
 }
