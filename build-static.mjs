@@ -156,6 +156,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  writeFileSync(dir,source);
  const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('');
  page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><ul>'+listing+'</ul><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
+ // Install business watch buttons on generated detail pages and a separate saved-business panel.
+ for(const r of records){
+  const file='docs/businesses/'+r.id+'/index.html',html=readFileSync(file,'utf8');
+  writeFileSync(file,html.replace('</main>','<p><button type="button" data-watch-business="'+esc(r.id)+'" aria-pressed="false">Watch business</button> · <a href="/saved/#business-watchlist">My business watchlist</a></p><script src="/business-watchlist.js" defer></script></main>'));
+ }
+ {
+  const file='docs/saved/index.html',html=readFileSync(file,'utf8');
+  if(!html.includes('id="business-watchlist"'))writeFileSync(file,html.replace('</main>','<section id="business-watchlist"><h2>My business watchlist</h2><p>Follow individual businesses. Your list stays in this browser and is separate from saved projects and their backups.</p><p id="business-watchlist-status" role="status">Loading business records…</p><div class="grid" id="business-watchlist-results"></div><p><a href="/business-discovery/">Discover businesses to watch</a></p></section><script src="/business-watchlist.js" defer></script></main>'));
+ }
  const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
  page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery,esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
  extraRoutes.add('business-discovery');
