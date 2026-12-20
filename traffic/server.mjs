@@ -68,8 +68,9 @@ function handle(req,res){
   res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
-  if(req.method==='GET'&&req.url==='/'){
-    res.setHeader('Content-Type','text/html; charset=utf-8');return end(200,dashboard);
+  if((req.method==='GET'||req.method==='HEAD')&&['/','/dashboard.html','/dashboard'].includes(req.url.split('?')[0])){
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
+    return res.end(req.method==='HEAD'?undefined:dashboard);
   }
   if(req.method==='POST'&&['/report','/sandbox','/town-health','/vault'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
