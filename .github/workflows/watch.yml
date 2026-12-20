@@ -67,11 +67,20 @@ jobs:
           git config user.name "nextnearby"
           git config user.email "actions@users.noreply.github.com"
           git add data docs COVERAGE.md
-          git diff --cached --quiet || git commit -m "Update agendas"
-          for i in 1 2 3; do
-            if git pull --rebase -X ours origin main && git push; then exit 0; fi
-            git rebase --abort 2>/dev/null || true
-            sleep 5
-          done
-          echo 'Failed to publish generated records after three attempts' >&2
-          exit 1
+          if git diff --cached --quiet; then
+            echo 'No generated changes to publish'
+            exit 0
+          fi
+          baseline="$(git rev-parse HEAD)"
+          git fetch --no-tags origin refs/heads/main
+          if [ "$(git rev-parse FETCH_HEAD)" != "$baseline" ]; then
+            echo '::error::Main changed after checkout. The validated snapshot was not published. Run the refresh against current main.'
+            exit 1
+          fi
+          git commit -m "Update agendas"
+          # Normal fast-forward push is the atomic concurrency check.
+          # Never rebase or force-push after publication validation.
+          if ! git push origin HEAD:refs/heads/main; then
+            echo '::error::Publication rejected. Preserve the verified snapshot and rerun against current main.'
+            exit 1
+          fi
