@@ -67,6 +67,17 @@ def main():
             page.wait_for_selector(".community-spotlight a",state="attached")
             page.locator("#community-reviewed").evaluate("e=>e.click()")
             assert page.evaluate("JSON.parse(localStorage.getItem('nextnearby-community-reviewed-v1')).length")==3
+            page.add_init_script("""Object.defineProperty(navigator, 'geolocation', {value:{getCurrentPosition(success){success({coords:{latitude:35.1549039,longitude:-79.4156422,accuracy:20}})}}})""")
+            visit("/nearby/")
+            assert page.locator("#list article").count()==0
+            page.locator("#locate").click()
+            page.wait_for_selector("#list article", timeout=5000)
+            assert "mi" in page.locator("#list article").first.inner_text()
+            page.locator("#clear").click()
+            assert page.locator("#list article").count()==0
+            page.locator("#place").select_option("clayton")
+            assert page.locator("#list article").count()>0
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
             assert not errors,errors
             browser.close()
     finally:

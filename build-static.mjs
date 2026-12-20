@@ -441,6 +441,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  html=html.replace(/<p>\s*<a href="([^"]+)">[^<]*<\/a>\s*<\/p>/g,(match,href)=>grouped.has(href)?'':match);
  for(const route of grouped)if(!fs.existsSync(join('docs',route,'index.html')))throw Error('Homepage destination missing: '+route);
  writeFileSync(file,html);}
+ for(const [file,marker] of [['docs/index.html','</form>'],['docs/map/index.html','</h1>']]){
+  const source=readFileSync(file,'utf8');
+  if(!source.includes(marker))throw Error('Missing nearby link target '+file);
+  if(!source.includes('href="/nearby/"'))writeFileSync(file,source.replace(marker,marker+'<p><a href="/nearby/" style="display:inline-block;padding:9px 0;font-weight:700">◎ Coming Around Me →</a></p>'));
+ }
  const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
@@ -454,6 +459,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  appendNav('counties','Browse regional guides',regions.map(x=>[x,x.slice(8).replace(/^nc-/,'').replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())+' region']));
  const inventory={town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths,...(transportRoutes.length?{transportation:transportRoutes}:{})};
  writeFileSync('docs/discovery-sample.json',JSON.stringify(Object.fromEntries(Object.entries(inventory).map(([k,v])=>[k,v.filter(x=>urls.has(base+'/'+x+'/')).sort()]))));
+ urls.add(base+'/nearby/');
  let metadata=0;
  for(const url of urls){
   const route=new URL(url).pathname;
