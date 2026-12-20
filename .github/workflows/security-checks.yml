@@ -19,7 +19,7 @@ jobs:
           node --check traffic/vault.mjs
           node --check traffic/google-oauth.mjs
       - name: Run isolated security tests
-        run: node --test traffic/*.test.mjs
+        run: node --test traffic/*.test.mjs test_updates_digest.mjs
       - run: node test_owner_intelligence.cjs
       - name: Verify public sitemap reachability and structured data
         run: |
