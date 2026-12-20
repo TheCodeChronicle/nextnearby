@@ -733,7 +733,7 @@ function dataHealthDraw(){
  for(const a of d.areas.filter(x=>x.name.toLowerCase().includes(q))){
   const card=node('article','',root);node('h3',a.name,card);
   node('p',a.records+' project records · '+a.businesses+' business listings · '+a.homes+' housing records',card);
-  node('p',a.sourceErrors+' source errors · '+a.unconnected+' unconnected sources · '+a.missingSources+' missing project links · '+a.dateConflicts+' date conflicts · '+a.reviewDue+' business reviews due',card);
+  node('p',a.sourceErrors+' source errors · '+a.unconnected+' unconnected sources ('+a.countyBacked+' with available county alternatives) · '+a.missingSources+' missing project links · '+a.dateConflicts+' date conflicts · '+a.reviewDue+' business reviews due',card);
  }
 }
 async function dataHealthLoad(){
@@ -741,7 +741,7 @@ async function dataHealthLoad(){
  const owner=token;el('dataHealthPanel').hidden=false;el('dataHealthStatus').textContent='Loading published data health…';
  try{const r=await fetch('/data-health',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(token!==owner)return;
  dataHealthSnapshot=d;const root=el('dataHealthCards');root.replaceChildren();
- for(const [k,v] of [['Source errors',d.counts.source_error],['Unconnected sources',d.counts.not_connected],['Missing project sources',d.summary.missingSources],['Date conflicts',d.summary.dateConflicts],['Business reviews due',d.summary.reviewDue],['Town checks over 7 days / unknown',d.summary.staleTowns],['Broken town links',d.summary.brokenLinks]])seoMetric(root,k,v.toLocaleString());
+ for(const [k,v] of [['Source errors',d.counts.source_error],['Unconnected sources',d.counts.not_connected],['County alternative available',d.summary.countyBacked],['No available alternative listed',d.summary.withoutAlternative],['Missing project sources',d.summary.missingSources],['Date conflicts',d.summary.dateConflicts],['Business reviews due',d.summary.reviewDue],['Town checks over 7 days / unknown',d.summary.staleTowns],['Broken town links',d.summary.brokenLinks]])seoMetric(root,k,v.toLocaleString());
  el('dataHealthStatus').textContent='Source report '+(d.sourceGenerated||'unknown')+' · town audit '+(d.townBuilt||'unknown')+' · retrieved '+new Date(d.asOf).toLocaleString()+'. Counts do not prove completeness.';dataHealthDraw();
  }catch{if(token===owner)el('dataHealthStatus').textContent='Data health unavailable. Try refresh. Previous results, if any, remain visible.'}
 }

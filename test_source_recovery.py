@@ -98,3 +98,23 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(state["minutes_coverage"], "source_error")
         self.assertEqual(len(state["minutes"]), 2)
         self.assertEqual(state["minutes"][-1]["url"], "old")
+
+    def test_addressnc_transient_retry_and_access_denial(self):
+        import addressnc
+        from urllib.error import HTTPError
+        attempts, delays = [], []
+        def transient(ids):
+            attempts.append(ids)
+            if len(attempts) < 3:
+                raise OSError("temporary outage")
+            return ["sample"]
+        self.assertEqual(addressnc.fetch(iter(["1"]), transient, delays.append), ["sample"])
+        self.assertEqual(attempts, [("1",)] * 3)
+        self.assertEqual(delays, [1, 2])
+        attempts.clear()
+        def denied(ids):
+            attempts.append(ids)
+            raise HTTPError("https://example.org", 403, "Forbidden", {}, None)
+        with self.assertRaises(HTTPError):
+            addressnc.fetch(["1"], denied, delays.append)
+        self.assertEqual(len(attempts), 1)

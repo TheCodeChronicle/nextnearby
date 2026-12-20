@@ -4,12 +4,14 @@ from pathlib import Path
 import json
 from urllib.parse import urlencode
 from urllib.request import urlopen
+from urllib.error import HTTPError
+from time import sleep
 
 ROOT = Path(__file__).parent
 LAYER = "https://services.gis.nc.gov/secure/rest/services/AddressNC/NC1Map_Addresses/FeatureServer/0"
 
 
-def fetch(ids):
+def fetch_once(ids):
     query = urlencode(dict(objectIds=",".join(ids), outFields="objectid,st_address,inc_muni",
                            returnGeometry="true", outSR=4326, f="json"))
     with urlopen(LAYER+"/query?"+query, timeout=35) as response:
@@ -18,6 +20,21 @@ def fetch(ids):
         raise ValueError("Unavailable or incomplete AddressNC response")
     return data["features"]
 
+
+def fetch(ids, request=None, pause=sleep):
+    """Retry bounded transient failures; never bypass access restrictions."""
+    request = request or fetch_once
+    ids = tuple(ids)
+    for attempt in range(3):
+        try:
+            return request(ids)
+        except HTTPError as exc:
+            if exc.code not in (408, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (OSError, ValueError):
+            if attempt == 2:
+                raise
+        pause(2 ** attempt)
 
 def review(points, features):
     remote = {str(row["attributes"]["objectid"]): row for row in features}

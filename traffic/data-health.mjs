@@ -4,13 +4,13 @@ export function dataHealth({source,town,registry,projects},asOf){
  const age=d=>{if(typeof d!=="string")return null;const n=Date.parse(d);return Number.isFinite(n)&&n<=Date.parse(asOf)?Math.floor((Date.parse(asOf)-n)/86400000):null};
  const counts={available:0,source_error:0,not_connected:0,empty_source:0,review:0,unknown:0};
  const map=new Map();
- const area=name=>{if(!map.has(name))map.set(name,{name,records:0,businesses:0,homes:0,missingSources:0,dateConflicts:0,reviewDue:0,sourceErrors:0,unconnected:0});return map.get(name)};
- for(const s of source.sources){const k=Object.hasOwn(counts,s.status)?s.status:"unknown";counts[k]++;const a=area(String(s.area));if(k==="source_error")a.sourceErrors++;if(k==="not_connected")a.unconnected++;}
+ const area=name=>{if(!map.has(name))map.set(name,{name,records:0,businesses:0,homes:0,missingSources:0,dateConflicts:0,reviewDue:0,sourceErrors:0,unconnected:0,countyBacked:0,withoutAlternative:0});return map.get(name)};
+ for(const s of source.sources){const k=Object.hasOwn(counts,s.status)?s.status:"unknown";counts[k]++;const a=area(String(s.area));if(k==="source_error")a.sourceErrors++;if(k==="not_connected"){a.unconnected++;if(Array.isArray(s.alternatives)&&s.alternatives.some(x=>x.status==="available"))a.countyBacked++;else a.withoutAlternative++;}}
  for(const p of projects){const a=area(String(p.town));a.records++;if(p.group==="homes")a.homes++;if(!p.record_source)a.missingSources++;if(p.date_conflict)a.dateConflicts++;}
  for(const b of registry.businesses){const a=area(String(b.town));a.businesses++;const days=age(b.verified);if(b.review_due||days===null||days>90)a.reviewDue++;}
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
- const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
- return {asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
+ return {asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
