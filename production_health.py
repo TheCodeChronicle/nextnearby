@@ -1,0 +1,62 @@
+"""Read-only production checks. No private credentials, writes or automatic rollback."""
+import json
+import time
+from datetime import datetime, timezone, date
+from urllib.request import Request, urlopen
+from pathlib import Path
+from urllib.error import HTTPError
+import argparse
+
+BASE="https://nextnearby.onrender.com"
+CHECKS=[("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml")]
+
+def validate(kind, raw, today):
+    if kind=="html":
+        if b"<html" not in raw.lower(): raise ValueError("HTML missing")
+    elif kind=="xml":
+        if b"<urlset" not in raw and b"<sitemapindex" not in raw: raise ValueError("Sitemap missing")
+    elif kind=="projects":
+        data=json.loads(raw)
+        if not isinstance(data,list) or not data: raise ValueError("Empty or invalid search records")
+    elif kind=="source":
+        data=json.loads(raw)
+        if not isinstance(data.get("sources"),list) or not data["sources"]: raise ValueError("Source report missing")
+        age=(today-date.fromisoformat(data["generated"])).days
+        if age<0 or age>3: raise ValueError("Source report date outside freshness threshold")
+        return {"age_days":age,"source_errors":sum(r.get("status")=="source_error" for r in data["sources"]),"unconnected":sum(r.get("status")=="not_connected" for r in data["sources"])}
+    return {}
+
+def check(name,path,kind,fetch=None,sleep=time.sleep):
+    if fetch is None:
+        def fetch(url):
+            with urlopen(Request(url,headers={"User-Agent":"NextNearby-Health/1.0"}),timeout=25) as response:
+                if response.geturl().split("/")[2] != BASE.split("/")[2]: raise ValueError("Unexpected redirect")
+                raw=response.read(16_000_001)
+                if len(raw)>16_000_000: raise ValueError("Response too large")
+                return raw
+    for attempt in range(1,4):
+        try:
+            details=validate(kind,fetch(BASE+path),datetime.now(timezone.utc).date())
+            return {"check":name,"status":"healthy" if attempt==1 else "recovered","attempts":attempt,**details}
+        except HTTPError as e:
+            reason="HTTP "+str(e.code)
+            if e.code not in (408,429,500,502,503,504): break
+        except ValueError:
+            reason="Invalid or stale response"
+            break
+        except (OSError,TimeoutError):
+            reason="Network or timeout"
+        if attempt<3: sleep(5*attempt)
+    return {"check":name,"status":"failed","attempts":attempt,"reason":reason}
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument("--output",required=True)
+    args=p.parse_args()
+    rows=[check(*item) for item in CHECKS]
+    report={"checked_at":datetime.now(timezone.utc).isoformat(),"checks":rows,"automatic_writes":False}
+    Path(args.output).write_text(json.dumps(report,indent=2))
+    for row in rows: print(row["check"],row["status"],row.get("reason",""))
+    return int(any(r["status"]=="failed" for r in rows))
+
+if __name__=="__main__": raise SystemExit(main())

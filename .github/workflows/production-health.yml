@@ -1,0 +1,52 @@
+name: Production health monitor
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13,21 * * *'
+  push:
+    branches: [main]
+    paths:
+      - production_health.py
+      - test_production_health.py
+      - .github/workflows/production-health.yml
+permissions:
+  contents: read
+concurrency:
+  group: nextnearby-production-health
+  cancel-in-progress: false
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_production_health
+      - name: Check public production
+        run: python3 production_health.py --output "$RUNNER_TEMP/production-health.json"
+      - name: Incident summary
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          p=Path(os.environ["RUNNER_TEMP"])/"production-health.json"
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## NextNearby production health\n\n")
+              if not p.exists():
+                  f.write("Report unavailable; inspect job logs.\n")
+              else:
+                  d=json.loads(p.read_text())
+                  for r in d["checks"]:
+                      f.write("- **"+r["check"]+"**: "+r["status"]+" ("+str(r["attempts"])+" attempts) "+r.get("reason","")+"\n")
+                      if "source_errors" in r:
+                          f.write("  - Recorded source errors: "+str(r["source_errors"])+"; disconnected: "+str(r["unconnected"])+"\n")
+                  f.write("\nRead-only checks. For persistent failures inspect deployment and source logs; preserve cached data.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: production-health-${{ github.run_id }}
+          path: ${{ runner.temp }}/production-health.json
+          retention-days: 14
