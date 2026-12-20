@@ -8,6 +8,7 @@ import urllib.parse
 from datetime import date, datetime, timezone
 
 import devmap
+from source_retry import retry_source
 
 BASE = ("https://gis.hollyspringsnc.us/ths_arcserver/rest/services/"
         "Planning/InteractiveDevelopment/FeatureServer")
@@ -83,7 +84,7 @@ def clean(v):
 def query(layer, fetch_fn=devmap.fetch_json):
     q = urllib.parse.urlencode({"where": "1=1", "outFields": "*", "returnGeometry": "true",
                                 "outSR": "4326", "resultRecordCount": "2000", "f": "json"})
-    data = fetch_fn(f"{BASE}/{layer}/query?{q}")
+    data, _ = retry_source(fetch_fn, f"{BASE}/{layer}/query?{q}")
     if "features" not in data:
         raise RuntimeError(f"layer {layer}: unexpected response {str(data)[:160]}")
     return data["features"]

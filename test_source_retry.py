@@ -48,3 +48,15 @@ class SourceRetryTests(unittest.TestCase):
         self.assertEqual(retry_source(fetch,url,waits.append),(b"archive",2))
         self.assertEqual([call.args for call in fetch.call_args_list],[(url,),(url,)])
         self.assertEqual(waits,[2])
+
+    def test_holly_springs_repeats_only_the_failed_layer(self):
+        from unittest.mock import Mock
+        import hollymap
+        fetch=Mock(side_effect=[TimeoutError(), {"features":[{"attributes":{"Name":"Plan"}}]}])
+        self.assertEqual(hollymap.query(0,fetch)[0]["attributes"]["Name"],"Plan")
+        self.assertEqual(fetch.call_count,2)
+        self.assertEqual(fetch.call_args_list[0],fetch.call_args_list[1])
+        denied=Mock(side_effect=HTTPError("https://example.org",403,"Denied",{},None))
+        with self.assertRaises(HTTPError):
+            hollymap.query(0,denied)
+        self.assertEqual(denied.call_count,1)
