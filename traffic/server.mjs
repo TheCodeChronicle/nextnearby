@@ -1,3 +1,4 @@
+import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
@@ -99,6 +100,7 @@ async function record(body,geo){
   const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
   return true;
 }
+let tipMinute=0,tipUsed=0,tipPending=0;
 async function handle(req,res){
   res.setHeader('Cache-Control','no-store');
   res.setHeader('X-Content-Type-Options','nosniff');
@@ -115,7 +117,19 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report'].includes(req.url)){
+  if(req.method==='POST'&&req.url==='/community-tip'){
+    if(req.headers.origin!=='https://nextnearby.onrender.com'||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
+    res.setHeader('Access-Control-Allow-Origin',req.headers.origin);res.setHeader('Vary','Origin');
+    const now=Math.floor(Date.now()/60000);if(now!==tipMinute){tipMinute=now;tipUsed=0}
+    if(++tipUsed>12||tipPending>=3){res.setHeader('Retry-After','60');return end(429)}
+    if(!configured(process.env))return end(503);
+    tipPending++;try{
+      const tip=normalizeTip(await boundedJson(req),partners.towns);if(!tip)return end(400);
+      const r=await fetch(dbBase()+'nn_community_tips?on_conflict=fingerprint',{method:'POST',headers:{...dbHeaders(),Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(tip),redirect:'error',signal:AbortSignal.timeout(5000)});
+      return end(r.ok?202:503);
+    }catch{return end(503)}finally{tipPending--}
+  }
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied)){
       const window=Math.floor(Date.now()/60000);
@@ -123,6 +137,20 @@ async function handle(req,res){
       securityEvent('denied');
       if(++authFailures>30){securityEvent('throttled');res.setHeader('Retry-After','60');return end(429)}
       return end(401);
+    }
+    if(req.url==='/tips/list'||req.url==='/tips/review'){
+      if(!configured(process.env))return end(503);
+      try{
+       if(req.url==='/tips/list'){
+        const r=await fetch(dbBase()+'nn_community_tips?select=id,created_at,town,kind,subject,source,status&status=eq.pending&order=created_at.asc&limit=100',{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(5000)});
+        if(!r.ok)return end(502);const data=await r.json();if(!Array.isArray(data))return end(502);
+        res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));
+       }
+       const x=await boundedJson(req);if(!validDecision(x))return end(400);
+       const q=new URLSearchParams({id:'eq.'+x.id,status:'eq.pending'});
+       const r=await fetch(dbBase()+'nn_community_tips?'+q,{method:'PATCH',headers:{...dbHeaders(),Prefer:'return=representation'},body:JSON.stringify({status:x.status,reviewed_at:new Date().toISOString()}),redirect:'error',signal:AbortSignal.timeout(5000)});
+       if(!r.ok)return end(502);const data=await r.json();return end(Array.isArray(data)&&data.length===1?204:409);
+      }catch{return end(502)}
     }
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/security-health'){

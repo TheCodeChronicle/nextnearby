@@ -1,0 +1,18 @@
+import {createHash} from 'node:crypto';
+export const tipKinds=['announcement','opening','closure','construction','replacement','correction','event','offer'];
+export function normalizeTip(raw,towns){
+ if(!raw||typeof raw!=='object'||Array.isArray(raw)||Object.keys(raw).some(k=>!['town','kind','subject','source','website'].includes(k))||raw.website)return null;
+ if(typeof raw.town!=='string'||!Object.hasOwn(towns,raw.town)||!tipKinds.includes(raw.kind)||typeof raw.subject!=='string'||typeof raw.source!=='string')return null;
+ const subject=raw.subject.trim().replace(/\s+/g,' ');
+ if(!subject||subject.length>160||/[<>\u0000-\u001f]/.test(subject)||/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/.test(subject)||raw.source.length>1000)return null;
+ let u;try{u=new URL(raw.source);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||u.hostname==='localhost'||/^\d+(?:\.\d+){3}$/.test(u.hostname))return null}catch{return null}
+ // Keep URLs as text for manual review. Never fetch submitted URLs.
+ u.hash='';const source=u.href;
+ const fingerprint=createHash('sha256').update(JSON.stringify([raw.town,raw.kind,subject.toLowerCase(),source])).digest('hex');
+ return {town:raw.town,kind:raw.kind,subject,source,fingerprint};
+}
+export async function boundedJson(req,max=4096){
+ let size=0,chunks=[];for await(const part of req){size+=part.length;if(size<=max)chunks.push(part)}
+ if(size>max)return null;try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return null}
+}
+export function validDecision(x){return !!(x&&typeof x.id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x.id)&&['reviewed','rejected'].includes(x.status)&&Object.keys(x).length===2)}
