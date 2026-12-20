@@ -1,0 +1,22 @@
+// Aggregate only published datasets. Never interpret missing records as no development.
+export function dataHealth({source,town,registry,projects},asOf){
+ if(!Array.isArray(source.sources)||!Array.isArray(town.checks)||!Array.isArray(registry.businesses)||!Array.isArray(projects))throw Error("Invalid public health inputs");
+ const age=d=>{if(typeof d!=="string")return null;const n=Date.parse(d);return Number.isFinite(n)&&n<=Date.parse(asOf)?Math.floor((Date.parse(asOf)-n)/86400000):null};
+ const counts={available:0,source_error:0,not_connected:0,empty_source:0,review:0,unknown:0};
+ const map=new Map();
+ const area=name=>{if(!map.has(name))map.set(name,{name,records:0,businesses:0,homes:0,missingSources:0,dateConflicts:0,reviewDue:0,sourceErrors:0,unconnected:0});return map.get(name)};
+ for(const s of source.sources){const k=Object.hasOwn(counts,s.status)?s.status:"unknown";counts[k]++;const a=area(String(s.area));if(k==="source_error")a.sourceErrors++;if(k==="not_connected")a.unconnected++;}
+ for(const p of projects){const a=area(String(p.town));a.records++;if(p.group==="homes")a.homes++;if(!p.record_source)a.missingSources++;if(p.date_conflict)a.dateConflicts++;}
+ for(const b of registry.businesses){const a=area(String(b.town));a.businesses++;const days=age(b.verified);if(b.review_due||days===null||days>90)a.reviewDue++;}
+ const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
+ const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
+ return {asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+}
+const origin="https://nextnearby.onrender.com";
+let cached=null,pending=null;
+export async function loadDataHealth(fetcher=fetch){
+ if(cached&&Date.now()-cached.at<300000)return cached.data;
+ if(pending)return pending;
+ pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));const data=dataHealth(Object.fromEntries(entries),new Date().toISOString());cached={at:Date.now(),data};return data;})();
+ try{return await pending}finally{pending=null}
+}

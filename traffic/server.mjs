@@ -1,3 +1,4 @@
+import {loadDataHealth} from './data-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
@@ -114,7 +115,7 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied)){
       const window=Math.floor(Date.now()/60000);
@@ -132,6 +133,7 @@ async function handle(req,res){
     if(req.url==='/seo-health'){
       try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
     }
+    if(req.url==='/data-health'){try{const data=await loadDataHealth();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}}
     if(req.url==='/town-health'){
       fetch('https://nextnearby.onrender.com/town-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'})
         .then(async r=>{if(!r.ok)throw Error();const data=await r.json();res.setHeader('Content-Type','application/json');end(200,JSON.stringify(data))})
