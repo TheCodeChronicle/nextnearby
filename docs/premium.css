@@ -111,3 +111,16 @@
  .nn-mobile-more span{font-size:23px;line-height:1}
  .nn-mobile-more[aria-current]{color:var(--brand);font-weight:750}
 }
+
+/* Compact county explorer: search always includes the full directory. */
+#areas .area-county-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+#areas .area-county-grid .region-county{min-width:0;content-visibility:visible;contain-intrinsic-size:none;padding:0;border:1px solid var(--line);background:var(--panel);border-radius:14px;overflow:hidden}
+#areas .area-county-grid .region-county[hidden],#areas .area-show-counties[hidden]{display:none!important}
+#areas .area-county-grid details{border:0;margin:0;padding:0}
+#areas .area-county-grid summary{padding:12px;min-height:72px;gap:8px;display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+#areas .area-county-grid .county{margin:0;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+#areas .area-county-grid .county span{margin-top:4px;font-size:12px}
+#areas .area-county-grid .region-county:has(details[open]){grid-column:1/-1}
+#areas .area-county-grid .towns{padding:8px 12px 12px}
+#areas .area-show-counties{display:block;width:100%;min-height:46px;margin:12px 0;background:var(--panel);color:var(--brand);border:1px solid var(--line);border-radius:12px;font-weight:700;cursor:pointer}
+@media(min-width:900px){#areas .area-county-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
