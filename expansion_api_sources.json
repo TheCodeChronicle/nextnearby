@@ -36,6 +36,28 @@
       "purpose": "historical_development",
       "freshness": "last edit reported 2021-01-21",
       "publication_allowed": false
+    },
+    {
+      "id": "ncdot-stip-2026-2035-points",
+      "region": "statewide",
+      "jurisdiction": "North Carolina",
+      "layer": "https://gis11.services.ncdot.gov/arcgis/rest/services/NCDOT_STIP/MapServer/0",
+      "fields": [],
+      "purpose": "transportation_program",
+      "geometry": "point",
+      "freshness": "2026-2035 STIP layer identified; query schema and live response unverified",
+      "publication_allowed": false
+    },
+    {
+      "id": "ncdot-stip-2026-2035-lines",
+      "region": "statewide",
+      "jurisdiction": "North Carolina",
+      "layer": "https://gis11.services.ncdot.gov/arcgis/rest/services/NCDOT_STIP/MapServer/1",
+      "fields": [],
+      "purpose": "transportation_program",
+      "geometry": "line",
+      "freshness": "2026-2035 STIP layer identified; query schema and live response unverified",
+      "publication_allowed": false
     }
   ]
 }
