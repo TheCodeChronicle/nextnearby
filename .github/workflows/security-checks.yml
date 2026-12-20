@@ -17,5 +17,6 @@ jobs:
           node --version
           node --check traffic/server.mjs
           node --check traffic/vault.mjs
+          node --check traffic/google-oauth.mjs
       - name: Run isolated security tests
-        run: node --test traffic/security.test.mjs traffic/google-crypto.test.mjs
+        run: node --test traffic/security.test.mjs traffic/google-crypto.test.mjs traffic/google-oauth.test.mjs
