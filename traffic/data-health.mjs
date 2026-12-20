@@ -9,9 +9,23 @@ export function dataHealth({source,town,registry,projects},asOf){
  for(const s of source.sources){const k=Object.hasOwn(counts,s.status)?s.status:"unknown";counts[k]++;const a=area(String(s.area));if(k==="source_error")a.sourceErrors++;if(k==="not_connected"){a.unconnected++;if(Array.isArray(s.alternatives)&&s.alternatives.some(x=>x.status==="available"))a.countyBacked++;else a.withoutAlternative++;}}
  for(const p of projects){const a=area(String(p.town));a.records++;if(p.group==="homes")a.homes++;if(!p.record_source)a.missingSources++;if(p.date_conflict)a.dateConflicts++;}
  for(const b of registry.businesses){const a=area(String(b.town));a.businesses++;const days=age(b.verified);if(b.review_due||days===null||days>90)a.reviewDue++;}
+ const sourceQueue=source.sources.flatMap(s=>{
+  const status=Object.hasOwn(counts,s.status)?s.status:"unknown";
+  const alternative=Array.isArray(s.alternatives)&&s.alternatives.some(x=>x.status==="available");
+  const days=age(s.last_success);
+  let priority,action;
+  if(status==="source_error"){priority=1;action="Repair failing source; preserve cached records";}
+  else if(status==="not_connected"&&!alternative){priority=2;action="Find and validate a direct public source";}
+  else if(status==="empty_source"){priority=3;action="Check scope, filters and source availability";}
+  else if(status==="not_connected"){priority=4;action="Research direct source; county alternative available";}
+  else if(status==="unknown"||status==="review"){priority=5;action="Review source configuration and evidence";}
+  else if(days!==null&&days>7){priority=6;action="Recheck last successful extraction";}
+  else return [];
+  return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,lastSuccess:s.last_success||null,checked:s.checked||null}];
+ }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
- return {quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ return {sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
