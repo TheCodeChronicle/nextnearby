@@ -2516,11 +2516,11 @@
     },
     "description": "Conditional zoning district for .45 acres from DMX - Downtown Mixed Use to DMX-CU - Downtown Mixed Use Conditional Use located at 0 S. Main Street.",
     "first_seen": "2026-12-02",
-    "group": "business",
+    "group": "homes",
     "hearing_date": null,
     "id": 1830,
     "key": "pn:25-rez-14",
-    "kind": "Commercial",
+    "kind": "Homes",
     "lat": 35.646227,
     "link": "https://hollyspringsnc.gov/DocumentCenter/View/55285/25REZ14--PLRZ202500294",
     "link_label": "Project documents",
@@ -2535,7 +2535,7 @@
     "previous_status": null,
     "status": "Proposed",
     "status_changed": null,
-    "type": "Commercial"
+    "type": "Homes"
   },
   "pn:25-rez-15": {
     "baseline": true,

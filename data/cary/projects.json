@@ -3677,11 +3677,11 @@
     },
     "description": "sketch plan for 66 detached residential lots & 23 townhomes",
     "first_seen": "2026-12-03",
-    "group": "business",
+    "group": "homes",
     "hearing_date": null,
     "id": "a0jVu0000067Yj3",
     "key": "an:26-sp-5975",
-    "kind": "Commercial",
+    "kind": "Homes",
     "lat": 35.81391559807982,
     "link": "https://townofcary.geocivix.com/secure/project/?projectid=1993658",
     "link_label": "Town project file",
@@ -3695,7 +3695,7 @@
     "previous_status": null,
     "status": "Approved",
     "status_changed": null,
-    "type": "Commercial"
+    "type": "Homes"
   },
   "an:26-sp-8197": {
     "baseline": true,
