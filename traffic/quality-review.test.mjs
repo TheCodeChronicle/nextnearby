@@ -1,0 +1,5 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {qualityReview} from './quality-review.mjs';
+const base={name:'Dunkin',town:'Clayton',source:'https://example.com',verified:'2026-12-19',status:'open',location:'100 Main Street'};
+test('separate chain addresses are not duplicates',()=>{const r=qualityReview([], [{...base,id:'a'},{...base,id:'b',location:'200 Main Street'}],[],'2026-12-20');assert.equal(r.total,0)});
+test('same numbered address creates conservative duplicate and conflict signals',()=>{const r=qualityReview([], [{...base,id:'a'},{...base,id:'b',status:'proposed'}],[],'2026-12-20');assert.equal(r.counts.possible_duplicate_location,1);assert.equal(r.counts.possible_status_conflict,1)});
+test('empty coverage and missing evidence are actionable not automatic edits',()=>{const r=qualityReview([{id:'x',town:'Apex',name:'Project'}],[],[{name:'Apex',records:1,businesses:0}],'2026-12-20');assert.equal(r.counts.coverage_gap,1);assert.equal(r.counts.missing_project_source,1)});

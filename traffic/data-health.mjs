@@ -1,3 +1,4 @@
+import {qualityReview} from './quality-review.mjs';
 // Aggregate only published datasets. Never interpret missing records as no development.
 export function dataHealth({source,town,registry,projects},asOf){
  if(!Array.isArray(source.sources)||!Array.isArray(town.checks)||!Array.isArray(registry.businesses)||!Array.isArray(projects))throw Error("Invalid public health inputs");
@@ -10,7 +11,7 @@ export function dataHealth({source,town,registry,projects},asOf){
  for(const b of registry.businesses){const a=area(String(b.town));a.businesses++;const days=age(b.verified);if(b.review_due||days===null||days>90)a.reviewDue++;}
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
- return {asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ return {quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
