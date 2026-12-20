@@ -695,5 +695,8 @@
   "review_conflicts": [],
   "supplement_checked": "2026-12-20",
   "supplement_coverage": "review",
+  "supplement_pending_case_ids": [
+    "MUDEV2610-0001"
+  ],
   "supplement_pending_review": 1
 }

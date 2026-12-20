@@ -69,7 +69,10 @@
       "url": "../angier/",
       "checked": "2026-12-20",
       "last_success": null,
-      "pending_review_count": 1
+      "pending_review_count": 1,
+      "pending_case_ids": [
+        "MUDEV2610-0001"
+      ]
     },
     {
       "area": "Apex",
@@ -355,7 +358,8 @@
       "url": "../coats/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "pending_review_count": 0
+      "pending_review_count": 0,
+      "pending_case_ids": []
     },
     {
       "area": "Dunn",
@@ -396,7 +400,8 @@
       "url": "../dunn/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "pending_review_count": 0
+      "pending_review_count": 0,
+      "pending_case_ids": []
     },
     {
       "area": "Durham County",
@@ -515,7 +520,8 @@
       "url": "../erwin/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "pending_review_count": 0
+      "pending_review_count": 0,
+      "pending_case_ids": []
     },
     {
       "area": "Falcon",
@@ -732,7 +738,8 @@
       "url": "../harnett-county/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "pending_review_count": 0
+      "pending_review_count": 0,
+      "pending_case_ids": []
     },
     {
       "area": "Hillsborough",
@@ -930,7 +937,8 @@
       "url": "../lillington/",
       "checked": "2026-12-20",
       "last_success": "2026-12-20",
-      "pending_review_count": 0
+      "pending_review_count": 0,
+      "pending_case_ids": []
     },
     {
       "area": "Linden",
