@@ -498,9 +498,7 @@
    if(b.source.startsWith("https://"))node("a","Source",card).href=b.source;
   }
  }
- let queryFrame=null;
  function show(){
-  if(queryFrame!==null){cancelAnimationFrame(queryFrame);queryFrame=null;}
   const filters=currentFilters();
   showIndependent(filters);
   if(opening)byId("opening-note").hidden=!opening.checked;
@@ -575,8 +573,8 @@
    limit=40;show();
   });
   if(type){const initialType=params.get("type");if([...type.options].some(o=>o.value===initialType)){type.value=initialType;if(initialType)cat.value="business";}type.addEventListener("change",()=>{if(type.value)cat.value="business";limit=40;show();});}
-  // Coalesce typing into one render per animation frame; other controls stay immediate.
-  q.addEventListener("input",()=>{limit=40;if(queryFrame===null)queryFrame=requestAnimationFrame(()=>{queryFrame=null;show();});});
+  // Keep search and comparison results synchronous; normalize the query once per filter pass.
+  q.addEventListener("input",()=>{limit=40;show();});
   q.addEventListener("change",()=>{limit=40;show();});
   for(const control of [cat,town])control.addEventListener("change",()=>{if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
   if(opening){opening.checked=params.get("openings")==="1";opening.onchange=()=>{limit=40;show();};}
