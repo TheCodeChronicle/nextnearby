@@ -44,8 +44,8 @@
       "layer": "https://gis11.services.ncdot.gov/arcgis/rest/services/NCDOT_STIP/MapServer/0",
       "fields": [],
       "purpose": "transportation_program",
-      "geometry": "point",
-      "freshness": "2026-2035 STIP layer identified; query schema and live response unverified",
+      "geometry": "multipoint",
+      "freshness": "Live metadata identified multipoint geometry; query validation pending",
       "publication_allowed": false
     },
     {
@@ -53,10 +53,23 @@
       "region": "statewide",
       "jurisdiction": "North Carolina",
       "layer": "https://gis11.services.ncdot.gov/arcgis/rest/services/NCDOT_STIP/MapServer/1",
-      "fields": [],
+      "fields": [
+        "OBJECTID",
+        "TIP",
+        "SPOTID",
+        "Route",
+        "Description",
+        "Category",
+        "Mode",
+        "RightOfWayYear",
+        "ConstructionYear",
+        "ProjectCost",
+        "Counties",
+        "COMMENT"
+      ],
       "purpose": "transportation_program",
       "geometry": "line",
-      "freshness": "2026-2035 STIP layer identified; query schema and live response unverified",
+      "freshness": "2026-12-20 live extraction: 1943 features and distinct TIP IDs; staging only",
       "publication_allowed": false
     }
   ]

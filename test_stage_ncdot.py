@@ -1,5 +1,5 @@
 import unittest
-from stage_ncdot import extract,FIELDS
+from stage_ncdot import extract,FIELDS,county_names,county_summary
 from probe_ncdot import HOST,PREFIX
 class StageTests(unittest.TestCase):
     source={"id":"lines","layer":"https://"+HOST+PREFIX+"1","geometry":"line","publication_allowed":False}
@@ -20,3 +20,7 @@ class StageTests(unittest.TestCase):
             if "objectIds=" in url:return {"features":[{"attributes":{"OBJECTID":1}}]}
             return self.fetch(url)
         with self.assertRaises(ValueError):extract(self.source,fetch)
+
+    def test_county_labels_preserve_source_values(self):
+        self.assertEqual(county_names("Wake; Harnett, Wake"),["Harnett","Wake"])
+        self.assertEqual(county_summary([{"Counties":"Wake; Harnett"},{"Counties":"Wake"},{"Counties":None}]),{"Harnett":1,"Wake":2})

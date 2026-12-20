@@ -1,6 +1,7 @@
 """Stage verified STIP line attributes only. Never write into public project caches."""
 import json
 from collections import Counter
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlencode
@@ -8,6 +9,19 @@ from probe_ncdot import probe, ROOT
 from devmap import fetch_json
 
 FIELDS=("OBJECTID","TIP","SPOTID","Route","Description","Category","Mode","RightOfWayYear","ConstructionYear","ProjectCost","Counties","COMMENT")
+def county_names(value):
+    """Split only explicit source delimiters; preserve unknown labels for review."""
+    if not isinstance(value,str):
+        return []
+    return sorted(set(part.strip() for part in re.split(r"[,;|]",value) if part.strip()),key=str.casefold)
+
+def county_summary(rows):
+    counts=Counter()
+    for row in rows:
+        for county in county_names(row.get("Counties")):
+            counts[county]+=1
+    return dict(sorted(counts.items(),key=lambda x:x[0].casefold()))
+
 def extract(source, fetch=fetch_json):
     meta=probe(source,fetch)
     if source["geometry"]!="line" or not set(FIELDS).issubset({f["name"] for f in meta["fields"]}):
@@ -37,7 +51,7 @@ def extract(source, fetch=fetch_json):
             row["SPOTID"]=str(row["SPOTID"] or "").strip()
             row["status"]="STIP program listing; actual construction status unverified"
             rows.append(row)
-    return {"checked_at":datetime.now(timezone.utc).isoformat(),"publication_allowed":False,"source":source["layer"],"feature_count":len(rows),"distinct_tip_count":len({r["TIP"] for r in rows if r["TIP"]}),"missing_tip_count":sum(not r["TIP"] for r in rows),"rows":rows}
+    return {"checked_at":datetime.now(timezone.utc).isoformat(),"publication_allowed":False,"source":source["layer"],"feature_count":len(rows),"distinct_tip_count":len({r["TIP"] for r in rows if r["TIP"]}),"missing_tip_count":sum(not r["TIP"] for r in rows),"county_labels":county_summary(rows),"missing_county_count":sum(not county_names(r.get("Counties")) for r in rows),"rows":rows}
 
 def main():
     import argparse

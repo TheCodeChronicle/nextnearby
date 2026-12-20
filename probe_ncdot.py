@@ -19,7 +19,7 @@ def probe(source, fetch=fetch_json):
     meta = fetch(url+"?f=json")
     fields = meta.get("fields")
     geometry = meta.get("geometryType")
-    expected = {"point":"esriGeometryPoint", "line":"esriGeometryPolyline"}[source["geometry"]]
+    expected = {"point":"esriGeometryPoint", "multipoint":"esriGeometryMultipoint", "line":"esriGeometryPolyline"}[source["geometry"]]
     if meta.get("error") or not isinstance(fields,list) or not fields or geometry != expected:
         raise ValueError("Unexpected layer schema or geometry: "+str(geometry) if isinstance(geometry,str) and geometry.startswith("esriGeometry") and len(geometry)<40 else "Unexpected layer schema or geometry")
     names = [f["name"] for f in fields]

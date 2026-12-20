@@ -23,3 +23,13 @@ class ProbeTests(unittest.TestCase):
     def test_geometry_mismatch(self):
         with self.assertRaises(ValueError):
             probe({**self.source,"geometry":"line"},self.fetch)
+
+    def test_multipoint_schema(self):
+        def fetch(url):
+            data=self.fetch(url)
+            if "geometryType" in data:
+                data["geometryType"]="esriGeometryMultipoint"
+            return data
+        result=probe({**self.source,"geometry":"multipoint"},fetch)
+        self.assertEqual(result["geometry"],"esriGeometryMultipoint")
+        self.assertFalse(result["publication_allowed"])
