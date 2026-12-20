@@ -37,3 +37,30 @@
 
 /* Render long directory sections on demand without hiding links or changing their data. */
 @supports(content-visibility:auto){.region-county{content-visibility:auto;contain-intrinsic-size:auto 420px}.region-county:focus-within{content-visibility:visible}}
+
+/* Desktop workspace: retain the existing mobile navigation and reading order. */
+@media(min-width:1100px){
+ .premium-shell{max-width:1560px;padding:16px 40px 48px}
+ body:has(>.bottom-nav){padding-top:64px}
+ body>.bottom-nav{top:0;bottom:auto;height:64px;padding:6px 40px;border-top:0;border-bottom:1px solid var(--line);gap:12px}
+ body>.bottom-nav a{display:flex;justify-content:center;gap:8px;max-width:150px;font-size:14px;border-radius:10px}
+ body>.bottom-nav a:hover,body>.bottom-nav a[aria-current]{background:var(--bg)}
+ .bottom-nav .update-badge{top:4px;left:auto;right:6px}
+ .premium-header{padding:12px 0;border-bottom:1px solid var(--line)}
+ .premium-shell>main:has(>.business-preview){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px 28px;align-items:start}
+ .premium-shell>main:has(>.business-preview)>*{min-width:0;grid-column:1/-1;margin-block:0}
+ .premium-shell>main:has(>.business-preview)>.hero{padding:32px 40px}
+ .hero h1 br{display:none}
+ .hero .global-search{max-width:800px}
+ .premium-shell>main:has(>.business-preview)>.business-preview{grid-column:1}
+ .premium-shell>main:has(>.business-preview)>.business-discovery{grid-column:2}
+ .business-preview .listing-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .business-discovery .business-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .business-preview,.business-discovery{padding:22px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+ .business-discovery .section-head{margin-top:0}
+ .quick-grid{gap:14px}
+ .quick-grid a{display:flex;justify-content:center;gap:12px;padding:15px}
+ .feature-grid{gap:16px}
+ .towns{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .section-head{margin-top:16px}
+}

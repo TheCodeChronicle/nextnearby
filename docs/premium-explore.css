@@ -106,3 +106,18 @@ body:has(#project-panel[open]){overflow:hidden}
 #development-map .leaflet-popup-content{max-width:calc(100vw - 100px);overflow-wrap:anywhere}
 @media(max-width:480px){.premium-explore .hero{padding:20px 16px}.premium-explore .filter-grid{grid-template-columns:minmax(0,1fr);gap:6px}.premium-explore .map-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.premium-explore .map-controls select{width:100%}.premium-explore .map-personal{align-items:stretch}.premium-explore .map-personal label{flex:1 1 100%;overflow-wrap:anywhere}.premium-explore .saved-tools>*{flex:1 1 100%}.premium-explore #map-list{max-height:440px}.premium-explore #project-panel{padding:14px;max-height:82dvh}.premium-explore .project-actions button{flex:1 1 100%}.trends button.trend-row{grid-template-columns:4.5em minmax(0,1fr) 2.8em;padding-inline:4px;gap:4px}.trend-stats strong{font-size:20px}.premium-explore .compare select{width:100%}}
 @media(prefers-reduced-motion:reduce){.premium-explore *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+@media(min-width:1100px){
+ .premium-explore .hero{padding:26px 32px}
+ .desktop-search-workspace{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;align-items:start}
+ .desktop-search-filters{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px}
+ .desktop-search-filters .filter-grid{grid-template-columns:1fr;gap:4px}
+ .desktop-search-filters select{width:100%}
+ .desktop-search-results{min-width:0}
+ .desktop-search-results .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+ .desktop-map-workspace{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:20px;align-items:start;margin:16px 0}
+ .desktop-map-workspace #development-map{height:clamp(440px,65vh,820px);margin:0}
+ .desktop-map-results{min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+ .desktop-map-results #map-list{max-height:clamp(350px,55vh,700px)}
+ .desktop-map-results h2{margin-bottom:12px}
+}
