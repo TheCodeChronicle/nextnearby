@@ -556,3 +556,10 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  console.log('SEO build: '+records.length+' business detail pages, '+metadata+' metadata updates, '+urls.size+' sitemap URLs');
  const performance=performanceReport();writeFileSync('docs/performance-health.json',JSON.stringify(performance));console.log('Performance inventory: '+performance.assets.length+' assets; '+performance.assets.reduce((n,a)=>n+a.savedBytes,0)+' bytes removed by lossless JSON compaction');
 }
+
+// NN-UI-01: attach one appearance controller to shared-theme pages after generation.
+{
+ const report={shared:[],legacy:[]};
+ function unify(dir){for(const entry of readdirSync(dir,{withFileTypes:true})){const file=join(dir,entry.name);if(entry.isDirectory()){unify(file);continue}if(!file.endsWith('.html'))continue;let html=readFileSync(file,'utf8');if(!/<\\/head>/i.test(html))continue;if(!/href=["'][^"']*premium(?:-town)?\\.css(?:\\?[^"']*)?["']/i.test(html)){report.legacy.push(file);continue}if(!html.includes('nn-appearance.js'))html=html.replace(/<\\/head>/i,'<link rel="stylesheet" href="/nn-theme.css"><script src="/nn-appearance.js"></script></head>');writeFileSync(file,html);report.shared.push(file);}}
+ unify('docs');writeFileSync('docs/design-health.json',JSON.stringify({sharedCount:report.shared.length,legacyCount:report.legacy.length,legacy:report.legacy}));console.log('Unified appearance: '+report.shared.length+' shared-theme pages; '+report.legacy.length+' legacy pages require review');
+}

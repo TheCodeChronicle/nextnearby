@@ -1,0 +1,7 @@
+/* Shared NextNearby appearance tokens. Loaded after page styles. */
+html{color-scheme:dark;background:#0b1524}
+html[data-nn-appearance="light"]{color-scheme:light;background:#f3f6f9}
+html[data-nn-appearance="system"]{color-scheme:light dark;background:Canvas}
+html:not([data-nn-appearance]) body,html[data-nn-appearance="dark"] body{--bg:#0b1524;--panel:#17273a;--surface:#17273a;--ink:#f2f7fc;--muted:#b2c1d2;--mute:#b2c1d2;--line:#304256;--brand:#40d9b0;--brand-soft:#173e40;color-scheme:dark}
+html[data-nn-appearance="light"] body{color-scheme:light}
+html[data-nn-appearance="system"] body{color-scheme:light dark}
