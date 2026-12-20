@@ -1,3 +1,4 @@
+import {google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
 import {timingSafeEqual} from 'node:crypto';
@@ -106,12 +107,13 @@ async function handle(req,res){
   if(req.method==='GET'||req.method==='HEAD')res.setHeader('Cross-Origin-Resource-Policy','same-origin');
   res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
+  if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
   if((req.method==='GET'||req.method==='HEAD')&&['/','/dashboard.html','/dashboard'].includes(req.url.split('?')[0])){
     res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/seo-health','/vault','/security-health'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied)){
       const window=Math.floor(Date.now()/60000);
@@ -120,6 +122,7 @@ async function handle(req,res){
       if(++authFailures>30){securityEvent('throttled');res.setHeader('Retry-After','60');return end(429)}
       return end(401);
     }
+    if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/security-health'){
       res.setHeader('Content-Type','application/json');
       return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
