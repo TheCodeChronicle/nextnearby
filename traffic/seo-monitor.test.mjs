@@ -22,7 +22,7 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={version:9,checked:new Date().toISOString(),urls:[]};
+ const prior={version:10,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
 });
@@ -39,3 +39,4 @@ test('daily inspection pool accepts only production paths and separates public a
  },0);
  assert.equal(result.urls.length,11);
 });
+test('transportation sample uses only valid canonical county paths',()=>{const paths=dailyPaths({transportation:['../private','transportation/wake']},0);assert(paths.includes('transportation/'));assert(paths.includes('transportation/wake/'));assert(!paths.some(x=>x.includes('..')));});

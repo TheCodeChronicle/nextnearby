@@ -1,4 +1,4 @@
-// NN-SEO-09. Fixed property and paths only. Store no query strings, credentials or raw responses.
+// NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 const base='https://nextnearby.onrender.com/';
 const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
 const pause=6*3600000;
@@ -20,6 +20,8 @@ export function dailyPaths(inventory,now){
  }
  if(paths.size===5)paths.add(['angier/','dunn/','lillington/','sanford/'][day%4]);
  if(paths.size===10)paths.add('local/');
+ const transport=Array.isArray(inventory?.transportation)?inventory.transportation.filter(x=>typeof x==='string'&&/^transportation\/[a-z-]+$/.test(x)):[];
+ if(transport.length){paths.add('transportation/');paths.add(transport[day%transport.length]+'/');}
  return [...paths];
 }
 export async function inspect(access,request,now=Date.now()){
@@ -39,7 +41,7 @@ export async function inspect(access,request,now=Date.now()){
   if(response.ok)inventory=await response.json();
  }catch{}
  const paths=dailyPaths(inventory,now);
- summary.expanded=paths.length===11;
+ summary.expanded=paths.length>=11;
  summary.urls=await Promise.all(paths.map(async path=>{
  const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:base,languageCode:'en-US'});
  const x=r.value?.inspectionResult?.indexStatusResult||{};
@@ -56,8 +58,8 @@ export async function snapshot(request,summary){
 }
 export async function monitor(access,request,performance){
  const prior=await snapshot(request).catch(()=>null);
- if(prior?.version===9&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:9,checked:new Date().toISOString(),...await inspect(access,request),performance};
+ if(prior?.version===10&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
+ const summary={version:10,checked:new Date().toISOString(),...await inspect(access,request),performance};
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
   const prev=previous.get(x.path);

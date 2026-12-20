@@ -1,3 +1,4 @@
+import {transportationPages} from './transportation-seo.mjs';
 import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
 import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
@@ -319,6 +320,19 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  extraRoutes.add('transportation');
  for(const file of ['docs/index.html','docs/counties/index.html']){const html=readFileSync(file,'utf8');if(!html.includes('href="/transportation/"'))writeFileSync(file,html.replace('</footer>','<p><a href="/transportation/">Transportation Intelligence</a></p></footer>'));}
  for(const county of JSON.parse(readFileSync('nc-municipalities.json','utf8')).counties){const file=join('docs','counties',county.toLowerCase().replaceAll(' ','-'),'index.html');if(fs.existsSync(file)){const html=readFileSync(file,'utf8');if(!html.includes('href="/transportation/?county='))writeFileSync(file,html.replace('</main>','<p><a href="/transportation/?county='+encodeURIComponent(county)+'">Explore '+esc(county)+' County transportation projects</a></p></main>'));}}
+ const transportRoutes=[];
+ if(fs.existsSync('docs/transportation-data.json')){
+  const pages=transportationPages(JSON.parse(readFileSync('docs/transportation-data.json','utf8')),JSON.parse(readFileSync('nc-municipalities.json','utf8')).counties,esc);
+  for(const p of pages){
+   page(p.route,p.title,p.description,p.body,[['Home',base+'/'],['Transportation Intelligence',base+'/transportation/'],[p.county+' County',base+'/'+p.route+'/']]);
+   extraRoutes.add(p.route);transportRoutes.push(p.route);
+   const file=join('docs','counties',p.route.split('/')[1],'index.html');
+   const html=readFileSync(file,'utf8');
+   if(!html.includes('href="/'+p.route+'/"'))writeFileSync(file,html.replace('</main>','<p><a href="/'+p.route+'/">Browse '+p.count+' transportation program listings</a></p></main>'));
+  }
+  const file='docs/transportation/index.html';
+  writeFileSync(file,readFileSync(file,'utf8').replace('</main>','<section><h2>Browse transportation projects by county</h2><ul>'+pages.map(p=>'<li><a href="/'+p.route+'/">'+esc(p.county)+' County ('+p.count+')</a></li>').join('')+'</ul></section></main>'));
+ }
  const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
@@ -330,7 +344,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  });
  const regions=[...urls].map(u=>new URL(u).pathname.slice(1,-1)).filter(x=>/^regions\/[a-z-]+$/.test(x));
  appendNav('counties','Browse regional guides',regions.map(x=>[x,x.slice(8).replace(/^nc-/,'').replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())+' region']));
- const inventory={town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths};
+ const inventory={town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths,...(transportRoutes.length?{transportation:transportRoutes}:{})};
  writeFileSync('docs/discovery-sample.json',JSON.stringify(Object.fromEntries(Object.entries(inventory).map(([k,v])=>[k,v.filter(x=>urls.has(base+'/'+x+'/')).sort()]))));
  let metadata=0;
  for(const url of urls){
