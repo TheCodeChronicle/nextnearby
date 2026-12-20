@@ -19,7 +19,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Aberdeen",
@@ -40,7 +41,8 @@
       "count": 26,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Angier",
@@ -82,7 +84,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Apex",
@@ -102,7 +105,8 @@
       "count": 20,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Archer Lodge",
@@ -129,7 +133,8 @@
       "count": 322,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Benson",
@@ -156,7 +161,8 @@
       "count": 11,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Broadway",
@@ -176,7 +182,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Cameron",
@@ -197,7 +204,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Candor",
@@ -218,7 +226,8 @@
       "count": 5,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Carrboro",
@@ -238,7 +247,8 @@
       "count": 27,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Carthage",
@@ -259,7 +269,8 @@
       "count": 34,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Cary",
@@ -287,7 +298,8 @@
       "count": 34,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Chapel Hill",
@@ -307,7 +319,8 @@
       "count": 17,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Clayton",
@@ -327,7 +340,8 @@
       "count": 70,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Coats",
@@ -369,7 +383,8 @@
       "count": 132,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Dunn",
@@ -411,7 +426,8 @@
       "count": 12,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Durham County",
@@ -444,7 +460,10 @@
         "Planning-Commission-PC-15",
         "Agenda Center"
       ],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {
+        "www.durhamnc.gov": 403
+      }
     },
     {
       "area": "Durham",
@@ -459,7 +478,7 @@
       "source": "Meeting minutes index",
       "status": "source_error",
       "url": "../durham/",
-      "checked": null,
+      "checked": "2026-12-20",
       "last_success": "2026-12-19"
     },
     {
@@ -489,7 +508,8 @@
       "count": 21,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Erwin",
@@ -548,7 +568,8 @@
       "count": 16,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Fayetteville",
@@ -569,7 +590,8 @@
       "count": 47,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Four Oaks",
@@ -596,7 +618,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Foxfire",
@@ -617,7 +640,8 @@
       "count": 80,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Fuquay-Varina",
@@ -645,7 +669,8 @@
       "count": 21,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Garner",
@@ -665,7 +690,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Godwin",
@@ -686,7 +712,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Goldston",
@@ -707,7 +734,8 @@
       "count": 1,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Harnett County",
@@ -749,7 +777,8 @@
       "count": 50,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Hillsborough",
@@ -776,7 +805,8 @@
       "count": 21,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Holly Springs",
@@ -796,7 +826,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Hope Mills",
@@ -823,7 +854,8 @@
           "minutes": "https://townofkenly.com/wp-content/uploads/2023/06/May-08-2023-minutes-1.pdf",
           "original": "https://townofkenly.com/wp-content/uploads/2023/04/May-8-2023-Agenda-CONDENSED.pdf"
         }
-      ]
+      ],
+      "access_denials": {}
     },
     {
       "area": "Kenly",
@@ -858,7 +890,8 @@
       "count": 10,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Knightdale",
@@ -886,7 +919,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Lee County",
@@ -906,7 +940,8 @@
       "count": 18,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Lillington",
@@ -948,7 +983,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Linden",
@@ -969,7 +1005,8 @@
       "count": 13,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Mebane",
@@ -989,7 +1026,8 @@
       "count": 16,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Micro",
@@ -1024,7 +1062,8 @@
       "count": 6,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Morrisville",
@@ -1067,7 +1106,8 @@
       "count": 9,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Pinebluff",
@@ -1088,7 +1128,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Pinehurst",
@@ -1109,7 +1150,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Pittsboro",
@@ -1129,7 +1171,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Princeton",
@@ -1156,7 +1199,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Raeford",
@@ -1177,7 +1221,8 @@
       "count": 35,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Raleigh",
@@ -1205,7 +1250,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Red Springs",
@@ -1226,7 +1272,8 @@
       "count": 4,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Robbins",
@@ -1247,7 +1294,8 @@
       "count": 11,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Rolesville",
@@ -1275,7 +1323,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Sanford",
@@ -1295,7 +1344,8 @@
       "count": 21,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Selma",
@@ -1322,7 +1372,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Siler City",
@@ -1343,7 +1394,8 @@
       "count": 3,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Smithfield",
@@ -1370,7 +1422,8 @@
       "count": 20,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Southern Pines",
@@ -1391,7 +1444,8 @@
       "count": 1,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Spring Lake",
@@ -1412,7 +1466,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Stedman",
@@ -1433,7 +1488,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Taylortown",
@@ -1454,7 +1510,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Vass",
@@ -1492,7 +1549,8 @@
       "count": 10,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Wake Forest",
@@ -1512,7 +1570,8 @@
       "count": 17,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Wendell",
@@ -1540,7 +1599,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Whispering Pines",
@@ -1561,7 +1621,8 @@
       "count": 13,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Wilson's Mills",
@@ -1596,7 +1657,8 @@
       "count": 0,
       "failures": 0,
       "indexes": [],
-      "archive_gaps": []
+      "archive_gaps": [],
+      "access_denials": {}
     },
     {
       "area": "Zebulon",
