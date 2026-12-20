@@ -801,7 +801,7 @@ async function dataHealthLoad(){
  const filter=node('select','',panel);filter.setAttribute('aria-label','Review signal category');
  const all=node('option','All review signals',filter);all.value='';
  for(const kind of Object.keys(quality.counts)){const opt=node('option',kind.replaceAll('_',' '),filter);opt.value=kind}
- const result=node('div','',panel);function draw(){result.replaceChildren();for(const item of quality.findings.filter(x=>!filter.value||x.kind===filter.value).slice(0,100)){const a=node('article','',result);node('h3',item.label+' · '+item.town,a);node('p',item.detail,a);if(item.ids.length)node('p','Record IDs: '+item.ids.join(', '),a)}}
+ const result=node('div','',panel);function draw(){result.replaceChildren();for(const item of quality.findings.filter(x=>!filter.value||x.kind===filter.value).slice(0,100)){const a=node('article','',result);node('h3',item.label+' · '+item.town,a);node('p',item.detail,a);if(item.ids.length)node('p','Record IDs: '+item.ids.join(', '),a);for(const [i,source] of (item.sources||[]).entries()){try{const url=new URL(source);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)continue;const link=node('a','Review evidence '+(i+1),node('p','',a));link.href=url.href;link.target='_blank';link.rel='noopener noreferrer'}catch{}}}}
  filter.onchange=draw;draw();if(quality.truncated)node('p','Queue limited to first 500 signals; totals include all.',panel);
  }
  el('dataHealthStatus').textContent='Source report '+(d.sourceGenerated||'unknown')+' · town audit '+(d.townBuilt||'unknown')+' · retrieved '+new Date(d.asOf).toLocaleString()+'. Counts do not prove completeness.';dataHealthDraw();

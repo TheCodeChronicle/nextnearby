@@ -8,7 +8,7 @@ function group(rows,key){
 }
 export function qualityReview(projects,businesses,areas,asOf){
  const findings=[];
- function add(kind,town,label,ids,detail){findings.push({kind,town:String(town||'Unknown'),label:String(label||'Unnamed'),ids:ids.filter(x=>typeof x==='string'),detail})}
+ function add(kind,town,label,ids,detail,sources=[]){findings.push({kind,town:String(town||'Unknown'),label:String(label||'Unnamed'),ids:ids.filter(x=>typeof x==='string'),detail,sources:[...new Set(sources.filter(validSource))]})}
  for(const g of group(projects,r=>r.id||null))add('duplicate_project_id',g[0].town,g[0].name,g.map(r=>r.id),'Repeated project identifier; inspect source records.');
  for(const g of group(businesses,r=>r.id||null))add('duplicate_business_id',g[0].town,g[0].name,g.map(r=>r.id),'Repeated business identifier.');
  for(const g of group(businesses,r=>{const a=norm(r.location),n=norm(r.name),t=norm(r.town);return a&&n&&t&&/\d/.test(a)?[t,n,a].join('|'):null})){
@@ -19,13 +19,13 @@ export function qualityReview(projects,businesses,areas,asOf){
  for(const p of projects){
   if(p.id)pmap.set(p.id,p);
   for(const tenant of p.businesses||[]){if(!tenant.id)continue;if(!linked.has(tenant.id))linked.set(tenant.id,[]);linked.get(tenant.id).push(p);}
-  if(p.date_conflict===true)add('project_date_conflict',p.town,p.name,[p.id],'Reported milestone dates conflict; verify original records before correcting.');
+  if(p.date_conflict===true)add('project_date_conflict',p.town,p.name,[p.id],'Reported milestone dates conflict; verify original records before correcting.',[p.record_source]);
  }
  for(const b of businesses){
  const candidates=linked.get(b.id)||[pmap.get(b.project_key)].filter(Boolean);
- for(const p of candidates)if(norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],'Individual business and development stages differ; phased construction or separate opening dates may explain this. Verify before changing either.');
+ for(const p of candidates)if(norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],'Individual business and development stages differ; phased construction or separate opening dates may explain this. Verify before changing either.',[b.source,p.record_source]);
  if(!validSource(b.source))add('missing_business_source',b.town,b.name,[b.id],'Primary evidence URL missing or invalid.');
- const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.');}
+ const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.',[b.source]);}
  for(const p of projects){if(!validSource(p.record_source))add('missing_project_source',p.town,p.name,[p.id],'Record source missing or invalid.');}
  for(const a of areas){if(a.records===0||a.businesses===0)add('coverage_gap',a.name,a.name,[],'No published '+(a.records===0&&a.businesses===0?'project or business records':a.records===0?'project records':'business registry records')+' in this snapshot; not proof of no development.');}
  const counts={};for(const f of findings)counts[f.kind]=(counts[f.kind]||0)+1;
