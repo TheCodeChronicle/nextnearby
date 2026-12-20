@@ -1,0 +1,29 @@
+name: Recovery readiness drill
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 14 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/recovery-drill.yml'
+      - 'commercial_backup.py'
+      - 'protected_backup.py'
+      - 'test_commercial_backup.py'
+      - 'test_protected_backup.py'
+      - 'recovery_drill.py'
+      - 'test_recovery_drill.py'
+permissions:
+  contents: read
+jobs:
+  drill:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'cryptography>=46,<51'
+      - run: python3 -m unittest -v test_commercial_backup test_protected_backup test_recovery_drill
+      - name: Verify public snapshot restoration
+        run: python3 recovery_drill.py
