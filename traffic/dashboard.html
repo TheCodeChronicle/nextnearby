@@ -38,7 +38,7 @@
 <label>Original key if rotated (optional)<input id="priorKey" type="password" autocomplete="off"></label><label>Verify an encrypted backup without changing records<input id="verify" type="file" accept=".json"></label><p role="status" id="verifyResult"></p><label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
 </details>
 </section>
-<section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><details><summary>Google search performance · manual CSV import</summary><p>Export the Dates, Queries and Pages tables separately from the verified property in Google Search Console. Choose the same Search type and date range when comparing exports. Data stays in this tab; no Google credentials are requested. Indexing counts remain available in Search Console.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label><div id="seoPerformance"></div><div id="seoTables"></div><button id="seoClear">Clear imported reports</button></details></article></section><div id="filters" hidden>
+<section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console · read-only connection</h3><p id="googleStatus" role="status">Checking connection…</p><button id="googleConnect" disabled>Connect Google</button> <button id="googleRefresh" disabled>Refresh Google report</button> <button id="googleDisconnect" disabled>Disconnect Google</button></div><details id="googlePerformanceDetails"><summary>Google search performance · automatic report or manual CSV import</summary><p>Export the Dates, Queries and Pages tables separately from the verified property in Google Search Console. Choose the same Search type and date range when comparing exports. Data stays in this tab; no Google credentials are requested. Indexing counts remain available in Search Console.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label><div id="seoPerformance"></div><div id="seoTables"></div><button id="seoClear">Clear imported reports</button></details></article></section><div id="filters" hidden>
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
@@ -554,7 +554,7 @@ function seoDraw(){
  if(n>0&&n<=366&&rows.length===n&&previous.length===n){const pc=previous.reduce((a,r)=>a+r.clicks,0);node('p','Previous equal period: '+pc.toLocaleString()+' clicks · change '+(clicks-pc),tables)}
  else node('p','Previous-period comparison needs complete daily rows for both periods.',tables);
  }
- for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire imported period'],['pages','Top pages · entire imported period']]){
+ for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
  const t=node('table','',tables),head=node('tr','',node('thead','',t));for(const k of ['Date / query / page','Clicks','Impressions','CTR','Position'])node('th',k,head);
@@ -575,6 +575,34 @@ for(const [id,key] of [['seoDates','dates'],['seoQueries','queries'],['seoPages'
 };
 el('seoFrom').onchange=seoDraw;el('seoTo').onchange=seoDraw;
 el('seoClear').onclick=()=>{for(const k of Object.keys(seoData))seoData[k]=[];el('seoImportStatus').textContent='Imported reports cleared.';seoDraw()};
+async function googleCall(path){
+ const r=await fetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const d=await r.json().catch(()=>({}));
+ if(!r.ok)throw Error(r.status===503?'Google integration is not configured on the server.': 'Google request unavailable. Check the connection and try again.');
+ return d;
+}
+function googleControls(configured,connected){
+ el('googleConnect').disabled=!configured||connected;
+ el('googleRefresh').disabled=!configured||!connected;
+ el('googleDisconnect').disabled=!configured||!connected;
+}
+async function googleLoad(report=true){
+ if(!token)return;
+ googleControls(false,false);
+ try{const d=await googleCall('status');googleControls(d.configured,d.connected);
+ el('googleStatus').textContent=d.connected?'Google connected · '+d.property:'Google is not connected.';
+ if(d.connected&&report){const data=(await googleCall('report')).report;if(!data)return;
+ for(const k of Object.keys(seoData))seoData[k]=data[k];
+ el('seoFrom').value=data.start;el('seoTo').value=data.end;
+ el('seoImportStatus').textContent='Google Search Console · '+data.start+' through '+data.end+' · fetched '+new Date(data.updated).toLocaleString()+' · top query/page rows limited.';
+ el('googlePerformanceDetails').open=true;seoDraw();
+ }
+ }catch(e){el('googleStatus').textContent=e.message}
+}
+el('googleConnect').onclick=async()=>{try{const d=await googleCall('connect');const u=new URL(d.url);if(u.origin!=='https://accounts.google.com')throw Error('Invalid authorization URL');location.assign(u.href)}catch(e){el('googleStatus').textContent=e.message}};
+el('googleRefresh').onclick=()=>googleLoad();
+el('googleDisconnect').onclick=async()=>{if(!confirm('Disconnect Google Search Console and revoke access?'))return;try{await googleCall('disconnect');for(const k of Object.keys(seoData))seoData[k]=[];seoDraw();await googleLoad(false)}catch(e){el('googleStatus').textContent=e.message}};
+
 async function securityLoad(){
  if(!token)return;
  el('securityPanel').hidden=false;
@@ -589,7 +617,7 @@ async function securityLoad(){
  }catch{el('securityStatus').textContent='Security telemetry unavailable.'}
 }
 el('securityRefresh').onclick=securityLoad;
-async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud);seoLoad();securityLoad()}catch(e){el('notice').textContent=e.message}}
+async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud);seoLoad();securityLoad();googleLoad()}catch(e){el('notice').textContent=e.message}}
 el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
 el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
 el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing','country'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
