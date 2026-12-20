@@ -1,0 +1,57 @@
+"""Repeatable synthetic browser measurements against a local public build."""
+import functools
+import json
+import statistics
+import threading
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args):
+        pass
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT/"docs")))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    base = "http://127.0.0.1:"+str(server.server_port)
+    samples=[]
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch()
+            for width in (390,1440):
+                for route,selector in (("/","h1"),("/search/","#results article")):
+                    runs=[]
+                    for _ in range(3):
+                        context=browser.new_context(viewport={"width":width,"height":820})
+                        try:
+                            page=context.new_page()
+                            page.goto(base+route,wait_until="domcontentloaded")
+                            page.locator(selector).first.wait_for(timeout=15000)
+                            timing=page.evaluate("""()=>({readyMs:performance.now(),domContentLoadedMs:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,resourceBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0),projectsRequested:performance.getEntriesByType('resource').some(r=>r.name.endsWith('/search/projects.json'))})""")
+                            if route=="/" and timing["projectsRequested"]:
+                                raise AssertionError("Homepage eagerly loaded search dataset")
+                            if route=="/search/":
+                                query=page.locator("#project-query")
+                                query.fill("")
+                                elapsed=page.evaluate("""()=>{const q=document.querySelector('#project-query');const start=performance.now();q.value='zebulon';q.dispatchEvent(new Event('input',{bubbles:true}));return performance.now()-start;}""")
+                                timing["queryHandlerMs"]=elapsed
+                                page.locator("#results article").first.wait_for()
+                            runs.append(timing)
+                        finally:
+                            context.close()
+                    samples.append({"width":width,"route":route,"runs":runs,"medianReadyMs":round(statistics.median(r["readyMs"] for r in runs),2),"medianQueryHandlerMs":round(statistics.median(r["queryHandlerMs"] for r in runs),2) if route=="/search/" else None})
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+    report={"scope":"Local Chromium synthetic measurements; not production network speeds or real-user Core Web Vitals","samples":samples}
+    print(json.dumps(report,indent=2))
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output",required=True)
+    args=parser.parse_args()
+    Path(args.output).write_text(json.dumps(report,indent=2))
+if __name__=="__main__":
+    main()

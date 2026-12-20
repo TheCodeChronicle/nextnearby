@@ -1,0 +1,32 @@
+name: Browser performance baseline
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '23 15 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'qa_performance.py'
+      - '.github/workflows/performance-baseline.yml'
+permissions:
+  contents: read
+jobs:
+  measure:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright==1.56.0
+      - run: python -m playwright install --with-deps chromium
+      - run: node build-static.mjs
+      - run: python qa_performance.py --output "$RUNNER_TEMP/performance-baseline.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: browser-performance-baseline
+          path: ${{ runner.temp }}/performance-baseline.json
+          retention-days: 30
