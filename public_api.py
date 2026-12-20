@@ -253,7 +253,23 @@ def fetch_wake_county(today, fetch_fn=fetch_json):
 
 
 def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
-    return _wake_district(WAKE_DISTRICTS[slug],today,fetch_fn)
+    # Resolve only exact normalized official district labels, never postal cities.
+    expected = WAKE_DISTRICTS[slug]
+    norm = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
+    q = urlencode({"where":"DISTRICT IS NOT NULL","outFields":"DISTRICT",
+                   "returnDistinctValues":"true","returnGeometry":"false","f":"json"})
+    data = fetch_fn(WAKE+"/query?"+q)
+    if "error" in data or data.get("exceededTransferLimit") or not isinstance(data.get("features"),list):
+        raise RuntimeError("Could not verify municipal permit district")
+    matches = sorted({d for f in data["features"] if isinstance(d := f.get("attributes",{}).get("DISTRICT"),str)
+                      and norm(d)==norm(expected)})
+    if not matches:
+        raise RuntimeError("Configured municipal permit district not present in county inventory")
+    rows = {}
+    for district in matches:
+        for row in _wake_district(district,today,fetch_fn):
+            rows[row["key"]] = row
+    return list(rows.values())
 
 
 def _wake_district(district, today, fetch_fn):
@@ -262,8 +278,9 @@ def _wake_district(district, today, fetch_fn):
     meta = fetch_fn(WAKE + "?f=json")
     if not set(WAKE_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
         raise RuntimeError("Wake permit schema changed")
-    since = (today - timedelta(days=180)).isoformat()
-    where = f"DISTRICT = '{district}' AND PERMIT_TYPE = 'Commercial Building' AND APPLICATION_DATE >= TIMESTAMP '{since} 00:00:00'"
+    since = (today - timedelta(days=365)).isoformat()
+    district_sql = district.replace("'", "''")
+    where = f"DISTRICT = '{district_sql}' AND PERMIT_TYPE = 'Commercial Building' AND APPLICATION_DATE >= TIMESTAMP '{since} 00:00:00'"
     rows, seen = {}, set()
     for offset in range(0,20000,250):
         q = urlencode({"where":where,"outFields":WAKE_FIELDS,"returnGeometry":"true","outSR":4326,"orderByFields":"OBJECTID ASC","resultOffset":offset,"resultRecordCount":250,"f":"json"})

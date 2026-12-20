@@ -36,6 +36,11 @@ def main():
             if key=="supplement_coverage" and town.get("county")=="Harnett":
                 kind="County application status and boundaries"
             row={"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"}
+            prefix=key.removesuffix("_coverage")
+            row["checked"]=state.get(prefix+"_checked")
+            row["last_success"]=state.get(prefix+"_success")
+            if key=="supplement_coverage" and town.get("county")=="Harnett":
+                row["pending_review_count"]=state.get("supplement_pending_review",0)
             if kind=="Development map" and row["status"]=="not_connected":
                 supplements={
                     "Durham":[("durham-region","Combined city/county planning")],
@@ -72,6 +77,8 @@ def main():
         manual = f'<p class="sub"><a href="{render.esc(r["manual_url"])}">Manual source review</a></p>' if r.get("manual_url") else ""
         if r.get("checked"):
             manual += '<p class="sub">Checked '+render.esc(r["checked"])+' · Last success '+render.esc(r.get("last_success") or "unknown")+'</p>'
+        if r.get("pending_review_count"):
+            manual += '<p class="sub">'+str(int(r["pending_review_count"]))+' county application candidates need review before municipal publication.</p>'
         if r.get("failures"):
             manual += f'<p class="sub">{r["failures"]} retrieval errors. Check the meeting archive.</p>'
         if r.get("indexes"):

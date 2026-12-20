@@ -144,11 +144,33 @@ def normalize(data,boundaries,cities,approved,today):
     return out,pending
 
 
+def pending_municipal_counts(data,boundaries,cities,approved):
+    """Count unreviewed cases by consistent official municipal polygon, not postal address."""
+    grouped=defaultdict(list)
+    for f in data:
+        ref=f.get("attributes",{}).get("PROJECT_NO")
+        if ref and ref not in approved:
+            grouped[ref].append(f)
+    counts=defaultdict(int)
+    for parts in grouped.values():
+        points=[representative(f) for f in parts]
+        if not all(points):
+            continue
+        matches={locate(point,cities,"CITY") for point in points}
+        if len(matches)==1:
+            city=next(iter(matches))
+            if city in MUNICIPALITIES:
+                counts[city.lower()]+=1
+    return dict(counts)
+
+
 def refresh(root=ROOT,fetch=fetch_json):
     today=datetime.now(ZoneInfo("America/New_York")).date()
     rules=json.loads((root/"harnett-cases.json").read_text())
     try:
-        rows,pending=normalize(*download(fetch),rules,today)
+        inventory=download(fetch)
+        rows,pending=normalize(*inventory,rules,today)
+        candidate_counts=pending_municipal_counts(*inventory,rules)
         if not any(rows.values()):
             raise ValueError("No verified matches")
         print("Harnett application checks:",sum(map(len,rows.values())),"matched.",pending)
@@ -162,7 +184,9 @@ def refresh(root=ROOT,fetch=fetch_json):
         state_path=folder/"state.json"
         state=json.loads(state_path.read_text())
         state["supplement_checked"]=today.isoformat()
-        state["supplement_coverage"]="source_error" if rows is None else "empty_source"
+        if rows is not None:
+            state["supplement_pending_review"]=candidate_counts.get(slug,0)
+        state["supplement_coverage"]="source_error" if rows is None else "review" if candidate_counts.get(slug,0) else "empty_source"
         if rows is not None and rows.get(slug):
             current=[r for r in rows[slug] if not previous.get(r["key"],{}).get("manual_review")]
             merged,_=merge_preserving(previous,current,today)

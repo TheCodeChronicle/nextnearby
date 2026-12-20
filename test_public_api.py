@@ -49,6 +49,23 @@ class PublicApiTests(unittest.TestCase):
         self.assertEqual(rows[0]["group"],"other")
         self.assertEqual(rows[0]["status"],"proposed")
 
+    def test_wake_district_spelling_and_missing_inventory(self):
+        from urllib.parse import parse_qs, urlsplit
+        seen = []
+        def fetch(url):
+            if "/query?" not in url:
+                return {"fields":[{"name":n} for n in public_api.WAKE_FIELDS.split(",")]}
+            q = parse_qs(urlsplit(url).query)
+            if q.get("returnDistinctValues") == ["true"]:
+                return {"features":[{"attributes":{"DISTRICT":"Fuquay-Varina"}},{"attributes":{"DISTRICT":"Fuquay Varina ETJ"}}]}
+            seen.append(q["where"][0])
+            return {"features":[{"attributes":{"OBJECTID":1,"DISTRICT":"Fuquay-Varina","PERMIT_NUMBER":"TEST-FV","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building","PROPOSED_USE":"Retail"}},{"attributes":{"OBJECTID":2,"DISTRICT":"Fuquay Varina ETJ","PERMIT_NUMBER":"TEST-ETJ","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building","PROPOSED_USE":"Retail"}}]}
+        rows=public_api.fetch_wake_permits("fuquay-varina",date(2026,12,20),fetch)
+        self.assertEqual([r["number"] for r in rows],["TEST-FV"])
+        self.assertIn("2025-12-20",seen[0])
+        with self.assertRaises(RuntimeError):
+            public_api.fetch_wake_permits("wendell",date(2026,12,20),fetch)
+
     def test_cary_plan_area_and_key(self):
         def fetch(url):
             if "/query?" not in url:

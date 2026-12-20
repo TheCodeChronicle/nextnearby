@@ -43,6 +43,14 @@ class HarnettTests(unittest.TestCase):
         rows,_=h.normalize([self.part],self.township,self.city,self.rules,DAY)
         self.assertIn("unconfirmed",rows["erwin"][0]["status"])
 
+    def test_pending_candidates_are_not_published(self):
+        self.city[0]["attributes"]["CITY"]="Angier"
+        self.assertEqual(h.pending_municipal_counts([self.part,self.part],self.township,self.city,{}),{"angier":1})
+        self.assertEqual(h.pending_municipal_counts([self.part],self.township,self.city,self.rules),{})
+        self.assertEqual(h.pending_municipal_counts([dict(self.part,geometry=None)],self.township,self.city,{}),{})
+        rows,_=h.normalize([self.part],self.township,self.city,{},DAY)
+        self.assertFalse(rows)
+
     def test_incomplete_download(self):
         with self.assertRaises(ValueError):
             h.download(lambda u:dict(objectIds=[1,2],features=[self.part],spatialReference=dict(wkid=4326)))

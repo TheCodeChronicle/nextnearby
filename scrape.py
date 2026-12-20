@@ -874,6 +874,7 @@ def run_town(slug, today):
             state["permit_coverage"] = "source_error"
             print(f"! Raleigh permits failed: {e}", file=sys.stderr)
     if slug in public_api.WAKE_DISTRICTS:
+        state["permit_checked"] = today.isoformat()
         old_permits = {k:v for k,v in prev.items() if v.get("source_adapter") == "wake_permits"}
         merged = {**old_permits, **merged}
         try:
