@@ -7,6 +7,11 @@ on:
     branches: [main]
     paths:
       - 'qa_performance.py'
+      - 'build-static.mjs'
+      - 'performance-assets.mjs'
+      - 'docs/search/search.js'
+      - 'docs/home-updates.js'
+      - 'docs/premium.js'
       - '.github/workflows/performance-baseline.yml'
 permissions:
   contents: read

@@ -46,7 +46,18 @@ def main():
     finally:
         server.shutdown()
         server.server_close()
-    report={"scope":"Local Chromium synthetic measurements; not production network speeds or real-user Core Web Vitals","samples":samples}
+    # Advisory thresholds, deliberately above the initial measured baseline.
+    # Data growth and shared CI variability need investigation, not automatic rollback.
+    budgets={"/":{"resourceBytes":350000,"readyMs":500},"/search/":{"resourceBytes":2300000,"readyMs":750,"queryHandlerMs":25}}
+    warnings=[]
+    for sample in samples:
+        for metric,limit in budgets[sample["route"]].items():
+            actual=statistics.median(r[metric] for r in sample["runs"])
+            if actual>limit:
+                warnings.append({"route":sample["route"],"width":sample["width"],"metric":metric,"median":round(actual,2),"budget":limit})
+    report={"scope":"Local Chromium synthetic measurements; not production network speeds or real-user Core Web Vitals","samples":samples,"advisoryBudgets":budgets,"warnings":warnings}
+    for warning in warnings:
+        print("::warning::Performance budget exceeded: "+json.dumps(warning))
     print(json.dumps(report,indent=2))
     import argparse
     parser=argparse.ArgumentParser()
