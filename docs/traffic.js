@@ -6,11 +6,19 @@
   function permitted(){
     try{return !blocked()&&Number(localStorage.getItem(choice))>Date.now()}catch{return false}
   }
-  const base='https://thecodechronicle.github.io/wake-watch/';
+  let base='https://nextnearby.onrender.com/';
+  /* legacy-start */
+  const sourceURL=new URL(location.href);
+  if(sourceURL.origin==='https://thecodechronicle.github.io'){
+    const prefix=['/nextnearby/','/wake-watch/'].find(p=>sourceURL.pathname.startsWith(p));
+    if(!prefix)return;
+    base=sourceURL.origin+prefix;
+  }
+  /* legacy-end */
   const allowed=new Set(["home","aberdeen","angier","apex","archer-lodge","benson","broadway","business-verification","cameron","candor","carrboro","carthage","cary","chapel-hill","clayton","coats","counties","counties/alamance","counties/alexander","counties/alleghany","counties/anson","counties/ashe","counties/avery","counties/beaufort","counties/bertie","counties/bladen","counties/brunswick","counties/buncombe","counties/burke","counties/cabarrus","counties/caldwell","counties/camden","counties/carteret","counties/caswell","counties/catawba","counties/chatham","counties/cherokee","counties/chowan","counties/clay","counties/cleveland","counties/columbus","counties/craven","counties/cumberland","counties/currituck","counties/dare","counties/davidson","counties/davie","counties/duplin","counties/durham","counties/edgecombe","counties/forsyth","counties/franklin","counties/gaston","counties/gates","counties/graham","counties/granville","counties/greene","counties/guilford","counties/halifax","counties/harnett","counties/haywood","counties/henderson","counties/hertford","counties/hoke","counties/hyde","counties/iredell","counties/jackson","counties/johnston","counties/jones","counties/lee","counties/lenoir","counties/lincoln","counties/macon","counties/madison","counties/martin","counties/mcdowell","counties/mecklenburg","counties/mitchell","counties/montgomery","counties/moore","counties/nash","counties/new-hanover","counties/northampton","counties/onslow","counties/orange","counties/pamlico","counties/pasquotank","counties/pender","counties/perquimans","counties/person","counties/pitt","counties/polk","counties/randolph","counties/richmond","counties/robeson","counties/rockingham","counties/rowan","counties/rutherford","counties/sampson","counties/scotland","counties/stanly","counties/stokes","counties/surry","counties/swain","counties/transylvania","counties/tyrrell","counties/union","counties/vance","counties/wake","counties/warren","counties/washington","counties/watauga","counties/wayne","counties/wilkes","counties/wilson","counties/yadkin","counties/yancey","dunn","durham","durham-county","eastover","erwin","falcon","fayetteville","four-oaks","foxfire","fuquay-varina","garner","godwin","goldston","harnett-county","hillsborough","holly-springs","hope-mills","kenly","knightdale","lee-county","lillington","linden","map","mebane","micro","morrisville","pine-level","pinebluff","pinehurst","pittsboro","princeton","raeford","raleigh","red-springs","regions","regions/nc-fayetteville","regions/nc-triangle","robbins","rolesville","sanford","search","selma","siler-city","smithfield","southern-pines","spring-lake","stedman","taylortown","updates","vass","wade","wake-forest","wendell","whispering-pines","wilsons-mills","zebulon"]);
   function route(url){
     if(!url.href.startsWith(base))return null;
-    const slug=url.pathname.slice('/wake-watch/'.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
+    const slug=url.pathname.slice(new URL(base).pathname.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
     return allowed.has(slug)?slug:null;
   }
   const page=route(new URL(location.href));

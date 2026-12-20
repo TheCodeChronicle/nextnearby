@@ -11,7 +11,7 @@ function build(dir){
   const before=readFileSync(path,'utf8');
   const source=path==='docs/fuquay-varina/index.html'
     ?before.replaceAll('href="/common/modules/iCalendar/iCalendar.aspx?feed=calendar&amp;catID=14"','href="https://www.fuquay-varina.org/calendar.aspx"'):before;
-  const after=source.replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
+  const after=source.replace("let base='https://nextnearby.onrender.com/';",()=>"let base='"+base+"/';").replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
     .replaceAll('/wake-watch/','/')
     .replaceAll("'https://thecodechronicle.github.io'","'"+base+"'")
     .replace(/\/\* legacy-start \*\/[\s\S]*?\/\* legacy-end \*\//g,'');
