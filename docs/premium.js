@@ -28,7 +28,7 @@ const script=document.createElement('script');
 script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-referrer';document.head.append(script);
 })();
 "use strict";
-(()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
+(()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");if(!input||!sections.length)return;for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
 const areaGrid=document.createElement("div");areaGrid.className="area-county-grid";
 sections[0]?.before(areaGrid);for(const section of sections)areaGrid.append(section);
 const showCounties=document.createElement("button");showCounties.type="button";showCounties.className="area-show-counties";showCounties.setAttribute("aria-expanded","false");areaGrid.after(showCounties);
