@@ -27,7 +27,14 @@ try:
             assert page.locator('#office').is_hidden()
             assert page.locator('#dataHealthPanel').is_hidden()
             # Use an isolated synthetic UI state to exercise view switching.
-            page.evaluate("ownerWorkspaceReady=true; el('workspaceNav').hidden=false; chooseWorkspace('overview')")
+            page.evaluate("""()=>{
+                ownerWorkspaceReady=true;
+                el('workspaceNav').hidden=false;
+                // Model successful panel loaders, which independently reveal their
+                // own content after authorization. The workspace wrapper is separate.
+                for(const id of ['office','tipsPanel','dataHealthPanel','securityPanel','seoPanel','filters','visitorGeography'])el(id).hidden=false;
+                chooseWorkspace('overview');
+            }""")
             for name in ('business','moderation','quality','security','seo','traffic','geography','recovery','overview'):
                 page.locator('#workspaceSelect').select_option(name)
                 visible=page.locator('[data-workspace]:visible').count()
