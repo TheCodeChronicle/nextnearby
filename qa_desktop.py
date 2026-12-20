@@ -33,6 +33,8 @@ try:
                     assert page.locator(selector).count()==1,(path,"missing generated workspace")
                     nav=page.locator(".bottom-nav").bounding_box()
                     assert nav and (nav["y"]<2 if width>=1100 else nav["y"]+nav["height"]>=899),(path,width,nav)
+                    if path=="/" and width<700:
+                        page.locator(".mobile-home-panel:has(.business-discovery)>summary").click()
                     a,b=[page.locator(s).bounding_box() for s in (left,right)]
                     assert a and b,(path,width)
                     if width>=1100:
@@ -66,6 +68,13 @@ try:
                     assert page.locator("#metrics").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==4
                 assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.goto(base+"/saved/")
+                if width<700:
+                    assert page.locator(".bottom-nav>a:visible").count()==3
+                    page.locator(".nn-mobile-more").click()
+                    assert page.locator(".nn-more-dialog").is_visible()
+                    assert page.locator(".nn-more-dialog a").filter(has_text="Development map").is_visible()
+                    page.locator(".nn-more-close").click()
+                    assert page.locator(".nn-more-dialog").is_hidden()
                 a,b=[page.locator(s).bounding_box() for s in ("#watchboard","#followed-towns")]
                 assert a and b
                 if width>=1100:
