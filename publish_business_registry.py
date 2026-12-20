@@ -133,6 +133,42 @@ FILTERS = """
  const inScope=card=>!town.value || (town.value==="wake-all" ? card.dataset.wake==="1" : card.dataset.town===town.value);
  const cards=[...document.querySelectorAll("#directory article")];
  const quick=[...document.querySelectorAll("#business-quick button")];
+ const calendar=get("opening-calendar"),openingResults=get("opening-results");
+ function renderOpeningCalendar(scoped){
+  const months=["january","february","march","april","may","june","july","august","september","october","november","december"];
+  const seasons={spring:[3,5],summer:[6,8],fall:[9,11],autumn:[9,11],winter:[12,12]};
+  const targets=[];
+  for(const card of scoped.filter(c=>c.dataset.status==="coming_soon")){
+   const location=card.querySelector("p")?.textContent||"";
+   const target=location.match(/(?:targeting|projected)\\s+((?:January|February|March|April|May|June|July|August|September|October|November|December|spring|summer|fall|autumn|winter)\\s+)?(20[0-9]{2})\\b/i);
+   let label="Opening window not published",order=999999,last=null;
+   if(target){
+    const year=Number(target[2]),word=(target[1]||"").trim().toLowerCase(),month=months.indexOf(word)+1;
+    label=(target[1]||"")+target[2];
+    order=year*100+(month||seasons[word]?.[0]||1);
+    if(word!=="winter"){const end=month||seasons[word]?.[1]||12;last=new Date(Date.UTC(year,end,0)).toISOString().slice(0,10);}
+   }
+   targets.push({card,label,order,last});
+  }
+  const dateParts=new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+  const part=k=>dateParts.find(p=>p.type===k).value,today=part("year")+"-"+part("month")+"-"+part("day");
+  openingResults.replaceChildren();
+  const add=(root,tag,value)=>{const node=document.createElement(tag);node.textContent=value;root.append(node);return node};
+  targets.sort((a,b)=>a.order-b.order||a.card.querySelector("h2").textContent.localeCompare(b.card.querySelector("h2").textContent));
+  get("opening-count").textContent=targets.filter(t=>t.order!==999999).length+" reported windows · "+targets.filter(t=>t.order===999999).length+" without a published window";
+  if(!targets.length)add(openingResults,"p","No current coming-soon records match your location and search.");
+  for(const item of targets){
+   const article=add(openingResults,"article",""),card=item.card;
+   add(article,"strong",item.last&&item.last<today?"Past target · recheck needed":item.label);
+   if(item.last&&item.last<today)add(article,"p","Previous target: "+item.label);
+   add(article,"h3",card.querySelector("h2").textContent);
+   add(article,"p",card.dataset.town);
+   const evidence=card.querySelector("a");
+   if(evidence&&evidence.protocol==="https:"){const source=add(article,"a","View source");source.href=evidence.href;source.rel="noopener";}
+   const link=add(article,"a","View business record");link.href="#"+encodeURIComponent(card.id);link.style.display="block";
+   link.addEventListener("click",()=>{status.value="coming_soon";filter(true);});
+  }
+ }
  const matchStatus=(actual,selected)=>!selected||(selected==="planning"?["proposed","under_review","approved"].includes(actual):actual===selected);
  for(const button of quick)button.addEventListener("click",()=>{status.value=button.dataset.filter;filter(true);});
  const params=new URLSearchParams(location.search);
@@ -151,6 +187,7 @@ FILTERS = """
    button.querySelector("span").textContent=scoped.filter(card=>matchStatus(card.dataset.status,value)).length.toLocaleString();
    button.setAttribute("aria-pressed",String(status.value===value));
   }
+  renderOpeningCalendar(scoped);
   get("business-scope").textContent=(town.options[town.selectedIndex]?.textContent||"All locations")+" · "+scoped.length+" matching records before status filter";
   let n=0;
   for(const card of cards){
@@ -198,6 +235,7 @@ def generate(root=ROOT):
 <div id="business-controls"><label>Location<select id="business-town" name="town"><option value="">All locations</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
 <button id="business-clear">Clear filters</button></div>
+<details id="opening-calendar"><summary>Upcoming opening calendar</summary><p>Source-reported targets only. A month, season or year is not a confirmed opening day. Past targets require a new source check, and undated listings remain separate.</p><p id="opening-count" role="status"></p><div class="grid" id="opening-results"></div></details>
 <p id="business-count" role="status">{len(rows)} businesses</p><div class="grid" id="directory">"""
     # Link to a project only when that project actually has a map marker.
     mapped = {}
