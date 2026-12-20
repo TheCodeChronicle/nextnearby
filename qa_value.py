@@ -73,9 +73,20 @@ def main():
             page.locator("#locate").click()
             page.wait_for_selector("#list article", timeout=5000)
             assert "mi" in page.locator("#list article").first.inner_text()
+            page.locator("#kind").select_option("type:restaurants")
+            assert page.locator("#clear").is_visible()
+            assert not page.locator("#radius").is_disabled()
+            page.locator("#kind").select_option("")
+            assert page.locator("#list article").count()>0
             page.locator("#clear").click()
             assert page.locator("#list article").count()==0
             page.locator("#place").select_option("clayton")
+            page.locator("#kind").select_option("type:restaurants")
+            matches=page.locator("#list article").all_inner_texts()
+            assert matches and all("Restaurants" in text for text in matches), matches
+            assert any("Case " in text for text in matches)
+            assert page.locator("#radius").is_disabled()
+            page.locator("#kind").select_option("")
             assert page.locator("#list article").count()>0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
             assert not errors,errors

@@ -40,6 +40,37 @@ TERMS = {
     "industrial":r"\b(?:warehouse|industrial park|manufacturing|office building)\b",
 }
 
+# Only match these names on individual directory listings. A business name
+# in a road or development title is insufficient to identify its tenants.
+LISTING_NAMES = {
+    "restaurants": ("Potbelly Sandwich Shop", "The Toasted Yolk", "Chicken Salad Chick",
+                    "Kiichi Ramen", "Alpaca Chicken", "Mezeh Mediterranean Grill",
+                    "Firebirds Wood Fired Grill", "Super Chix", "Little Caesars",
+                    "Flying Biscuit Cafe", "LongHorn Steakhouse", "Pineapple Sol"),
+    "coffee": ("Paris Baguette", "Nothing Bundt Cakes"),
+    "grocery": ("Lowes Foods", "Spices Hut Indian Grocery", "Sprouts Farmers Market"),
+    "retail": ("Target", "Burlington", "Five Below", "Academy Sports + Outdoors",
+               "BJ's Wholesale Club", "Ulta Beauty", "7-Eleven", "Circle K"),
+    "health": ("Wells Family Dentistry", "Fresenius Kidney Center", "Aspen Dental",
+               "Wake Radiology", "New View EyeCare", "WakeMed Fuquay-Varina Healthplex",
+               "Duke Health — phase-two facility", "New Beginning Healthcare"),
+    "auto": ("Chapel Hill Tire", "Paradise Towing"),
+    "services": ("Kiddie Academy", "Avalon Nails", "Chase Bank", "PNC Bank",
+                 "Fifth Third Bank", "First Horizon Bank", "Atlantic Union Bank"),
+    "fitness": ("Club Pilates",),
+    "hotels": ("Tru by Hilton",),
+}
+LISTING_TAG = {normalize(name): key for key, names in LISTING_NAMES.items() for name in names}
+
+
+def listing_tags(listing):
+    inferred = tags(listing, "business")
+    category = LISTING_TAG.get(normalize(listing.get("name")).strip())
+    if category:
+        return list(dict.fromkeys([category] + [key for key in inferred if key != "unclassified"]))
+    return inferred
+
+
 def tags(project, group):
     if group != "business":
         return []

@@ -4,6 +4,7 @@ import source_records
 from verified_tenants import tenants
 import publish_business_registry as directory
 import math
+import re
 import hashlib
 from datetime import datetime
 from zoneinfo import ZoneInfo
@@ -11,6 +12,7 @@ from opening_reviews import load_reviews, load_reports, publication
 from pathlib import Path
 import render
 from business_evidence import opening_label
+from business_categories import CATEGORIES, tags, listing_tags
 from publish_regions import page
 
 ROOT = Path(__file__).resolve().parent
@@ -70,6 +72,13 @@ def collect(root):
                              stage=render.effective_status(p) or "unknown",
                              opening=opening_label(p) if group == "business" else "",
                              coordinates=point))
+            if group == "business":
+                rows[-1]["business_categories"] = tags(p, group)
+            # Separate applications can share a site and title. Show their
+            # public case references without combining records or statuses.
+            number = p.get("number")
+            if isinstance(number, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]{1,47}", number):
+                rows[-1]["case_number"] = number
             if p.get("township"):
                 rows[-1]["township"]=p["township"]
             identity=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
@@ -100,7 +109,10 @@ def collect(root):
                 stage="Shared site" if b.get("site") else b["label"],
                 coordinates=point,businesses=[],directory_only=True))
             site["businesses"].append(b)
-    return {"places":places,"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
+    for site in [*rows, *sites.values()]:
+        for listing in site.get("businesses", []):
+            listing["business_categories"] = listing_tags(listing)
+    return {"categories":CATEGORIES,"places":places,"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
 
 def generate(root=ROOT):
     folder = root / "docs" / "map"

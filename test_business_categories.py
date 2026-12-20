@@ -1,6 +1,14 @@
 import unittest
 from business_categories import tags
 class CategoryTests(unittest.TestCase):
+    def test_individual_directory_categories(self):
+        from business_categories import listing_tags
+        self.assertEqual(listing_tags({"name":"Target"}),["retail"])
+        self.assertEqual(listing_tags({"name":"Target Road"}),["unclassified"])
+        self.assertEqual(listing_tags({"name":"Little Caesars","site":"Shopping Center"}),["restaurants"])
+        self.assertEqual(listing_tags({"name":"Flying Biscuit Cafe"}),["restaurants","coffee"])
+        self.assertEqual(listing_tags({"name":"Lowes Foods"}),["grocery"])
+        self.assertEqual(listing_tags({"name":"BJ’s Wholesale Club"}),["retail"])
     def test_named_brands(self):
         self.assertEqual(tags({"name":"7 Brew Coffee"},"business"),["coffee"])
         self.assertEqual(tags({"name":"Publix site plan"},"business"),["grocery"])
