@@ -1,4 +1,5 @@
 import {localGuides} from './local-guides.mjs';
+import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
@@ -90,6 +91,10 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const dir='docs/business-verification/index.html';
  let source=readFileSync(dir,'utf8');
  const records=[],extraRoutes=new Set(),developments=[];
+ const evidenceRegistry=new Map(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')).businesses.map(r=>[r.id,r]));
+ const evidenceDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const datePart=k=>evidenceDate.find(p=>p.type===k).value;
+ const evidenceAsOf=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
  const seen=new Set();
  function page(route,title,description,body,crumbs){
   const folder=join('docs',route);
@@ -131,7 +136,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   // Reuse only known text and HTTPS source links, not arbitrary embedded HTML.
   const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
   const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
-  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
+  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+businessEvidence(evidenceRegistry.get(id),evidenceAsOf,esc)+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
   records.push({id,label,place,state,status});
   return whole.replace('</article>','<p><a data-nn-detail href="/'+route+'/">Full business record &rarr;</a></p></article>');
  });
@@ -192,7 +197,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
   const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
-  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
  console.log('SEO project details: '+detailRoutes.size+' eligible individual records; '+(projectRows.length-detailRoutes.size)+' retained in existing search only');

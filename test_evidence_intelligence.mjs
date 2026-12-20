@@ -1,0 +1,6 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {evidenceRecord,businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const row={verified:'2026-12-19',source:'https://example.org/source',status:'approved',match:'Municipal application'};
+test('recent evidence never equates approval with opening',()=>{const e=evidenceRecord(row,'2026-12-20');assert.equal(e.age,1);assert.equal(e.review,false);assert.equal(e.host,'example.org');assert.match(e.claim,/opening are not established/);});
+test('stale, future, invalid and explicitly flagged checks require review',()=>{assert.equal(evidenceRecord(row,'2027-04-01').review,true);for(const verified of ['2026-12-21','2026-02-31','bad'])assert.equal(evidenceRecord({...row,verified},'2026-12-20').review,true);assert.equal(evidenceRecord({...row,review_due:true},'2026-12-20').review,true);});
+test('missing evidence and source classification are handled without inventing dates',()=>{assert.match(businessEvidence(null,'2026-12-20',esc),/No matching structured evidence/);assert.match(projectEvidence({record_source:'https://example.org'},esc),/Source check date is not provided/);assert.match(businessEvidence({...row,match:'<img>'},'2026-12-20',esc),/&lt;img&gt;/);});
