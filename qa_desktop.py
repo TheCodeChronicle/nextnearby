@@ -50,6 +50,22 @@ try:
                         cols=page.locator(grid_selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                         assert cols==3,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                for path,selector,expected in [
+                    ("/counties/","main>.grid",4),
+                    ("/regions/","main>.grid",3)]:
+                    page.goto(base+path)
+                    if width>=1100:
+                        cols=page.locator(selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+                        assert cols==expected,(path,width,cols)
+                    assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                page.goto(base+"/saved/")
+                a,b=[page.locator(s).bounding_box() for s in ("#watchboard","#followed-towns")]
+                assert a and b
+                if width>=1100:
+                    assert a["x"]+a["width"]<=b["x"]+1,(width,a,b)
+                else:
+                    assert a["y"]+a["height"]<=b["y"]+1,(width,a,b)
+                assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.close()
             print(f"PASS desktop/mobile geometry at {width}px (light and dark)")
         browser.close()

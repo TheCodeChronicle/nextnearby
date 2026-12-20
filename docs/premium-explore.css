@@ -135,3 +135,23 @@ body:has(#project-panel[open]){overflow:hidden}
  .premium-explore #directory article h2{font-size:20px;line-height:1.25}
  .premium-explore #opening-calendar{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
 }
+
+/* Desktop community directories and personal workspace. */
+@media(min-width:1100px){
+ .premium-explore main:has(>#query)>.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+ .premium-explore main:has(>#query)>#query{max-width:680px}
+ .premium-explore main:has(>#query)>.grid>article{min-width:0;padding:18px}
+ .premium-explore main:has(>#query)>.grid>article h2{font-size:17px}
+ .premium-explore main:has(>p>a[href="../counties/"])>.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .premium-explore main:has(>#watchboard){display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:16px 24px;align-items:start}
+ .premium-explore main:has(>#watchboard)>*{grid-column:1/-1;min-width:0}
+ .premium-explore main:has(>#watchboard)>#watchboard{grid-column:1}
+ .premium-explore main:has(>#watchboard)>#followed-towns{grid-column:2}
+ .premium-explore #watchboard,.premium-explore #followed-towns{border:1px solid var(--line);border-radius:16px;background:var(--panel);padding:20px}
+ .premium-explore #saved-results{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .premium-explore #followed-list{grid-template-columns:1fr}
+ .premium-explore #saved-results article,.premium-explore #followed-list article{background:var(--bg)}
+ .premium-explore .saved-links{gap:12px}
+ .premium-explore .saved-links a{padding:10px 18px}
+ .premium-shell>footer{border-top:1px solid var(--line);padding:20px 0;margin-top:36px;line-height:1.6}
+}
