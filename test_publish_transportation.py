@@ -12,3 +12,7 @@ class PublicationTests(unittest.TestCase):
     def test_incomplete_rejected(self):
         r=self.sample();r["feature_count"]=2
         with self.assertRaises(ValueError):public_snapshot(r,{"Wake"})
+
+    def test_statewide_is_not_a_county(self):
+        r=self.sample();r["projects"][0]["counties"]=["Statewide"]
+        self.assertEqual(public_snapshot(r,{"Wake"})["projects"][0]["counties"],["Statewide"])

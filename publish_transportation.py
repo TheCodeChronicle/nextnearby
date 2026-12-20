@@ -20,7 +20,7 @@ def public_snapshot(report, counties):
         seen.add(tip)
         def values(key):
             return sorted({str(r[key]).strip() for r in p["source_records"] if r.get(key) is not None and str(r[key]).strip()})
-        if any(c not in counties for c in p["counties"]):
+        if any(c not in counties and c!="Statewide" for c in p["counties"]):
             raise ValueError("Unrecognized county label")
         out.append({"tip":tip,"counties":p["counties"],"routes":values("Route"),"descriptions":values("Description"),"categories":values("Category"),"years":values("ConstructionYear"),"conflicts":p["conflict_fields"]})
     return {"schema_version":1,"checked_at":report["checked_at"],"projects":out}

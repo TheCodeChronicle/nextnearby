@@ -1,6 +1,8 @@
 name: NCDOT staged API validation
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '30 10 * * 1'
   push:
     paths:
       - probe_ncdot.py
@@ -13,6 +15,9 @@ on:
       - .github/workflows/ncdot-validation.yml
 permissions:
   contents: read
+concurrency:
+  group: nextnearby-data-main
+  cancel-in-progress: false
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -26,5 +31,29 @@ jobs:
         run: python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
       - name: Validate both feeds
         run: python3 probe_ncdot.py
-      - name: Validate public snapshot format without publishing
+      - name: Validate public snapshot format
         run: python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
+  publish:
+    needs: validate
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Validate and generate complete snapshot
+        run: |
+          python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation
+          python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
+          python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
+      - name: Publish only the validated data file
+        run: |
+          git config user.name "nextnearby"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs/transportation-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Refresh validated NCDOT transportation snapshot"
+          git push origin HEAD:main
