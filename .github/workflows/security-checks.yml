@@ -1,0 +1,21 @@
+name: Security regression checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  private-api:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check runtime and syntax
+        run: |
+          node --version
+          node --check traffic/server.mjs
+          node --check traffic/vault.mjs
+      - name: Run isolated security tests
+        run: node --test traffic/security.test.mjs
