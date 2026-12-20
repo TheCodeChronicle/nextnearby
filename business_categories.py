@@ -27,17 +27,17 @@ BRANDS = {
     "fitness":("Planet Fitness","Crunch Fitness"),
 }
 TERMS = {
-    "restaurants":r"\b(?:restaurant|pizzeria|fast food|taco shop)\b",
-    "coffee":r"\b(?:coffee shop|coffeehouse|coffee bar|bakery|cafe|café)\b",
-    "grocery":r"\b(?:grocery store|supermarket|food market)\b",
-    "retail":r"\b(?:retail|shopping cent(?:er|re)|shopping plaza)\b",
-    "health":r"\b(?:medical office|medical cent(?:er|re)|clinic|hospital|dental office|pharmacy)\b",
+    "restaurants":r"\b(?:restaurant|pizzeria|fast food|taco shop|food hall|burger king|primos pizza|alpaca chicken|slim chickens|guthrie's chicken|wendy's|jim n' nick's bbq)\b",
+    "coffee":r"\b(?:scooter's coffee|7brew|coffee shop|coffeehouse|coffee bar|bakery|cafe|café)\b",
+    "grocery":r"\b(?:grocery (?:store|renovations)|supermarket|food market)\b",
+    "retail":r"\b(?:retail|convenience store|shopping cent(?:er|re)|shopping plaza)\b",
+    "health":r"\b(?:urgent care|primary care|family medicine|long term care|medical campus|medical office|medical cent(?:er|re)|clinic|hospital|dental office|pharmacy)\b",
     "fitness":r"\b(?:gym|fitness cent(?:er|re)|fitness studio)\b",
-    "entertainment":r"\b(?:movie theater|cinema|bowling alley|amusement park|family entertainment)\b",
-    "auto":r"\b(?:car wash|auto repair|automotive repair|car dealership|auto dealership)\b",
+    "entertainment":r"\b(?:sports & entertainment district|movie theater|cinema|bowling alley|amusement park|family entertainment)\b",
+    "auto":r"\b(?:chapel hill tire|car wash|auto repair|automotive repair|car dealership|auto dealership)\b",
     "hotels":r"\b(?:hotel|motel)\b",
-    "services":r"\b(?:daycare|day care|child care|childcare|barbershop|hair salon|dry clean(?:er|ing))\b",
-    "industrial":r"\b(?:warehouse|industrial park|manufacturing|office building)\b",
+    "services":r"\b(?:daycare|day care|child care|childcare|barbershop|hair salon|salon suites|bank of america|(?:chase|pnc|fifth third|atlantic union|first horizon|huntington|southern first) bank|dry clean(?:er|ing))\b",
+    "industrial":r"\b(?:warehouse|industrial (?:park|flex)|light industrial|self[- ]storage|manufacturing|office (?:building|tower|bldg))\b",
 }
 
 # Only match these names on individual directory listings. A business name

@@ -85,6 +85,9 @@ def main():
             matches=page.locator("#list article").all_inner_texts()
             assert matches and all("Restaurants" in text for text in matches), matches
             assert any("Case " in text for text in matches)
+            page.locator("#place").select_option("fuquay-varina")
+            listings=page.locator("#list article").all_inner_texts()
+            assert listings and all("Fuquay-Varina" in text for text in listings)
             assert page.locator("#radius").is_disabled()
             page.locator("#kind").select_option("")
             assert page.locator("#list article").count()>0

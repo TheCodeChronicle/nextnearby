@@ -78,9 +78,9 @@
    const coordinates=b.coordinates||site.coordinates;
    if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))continue;
    seen.add(b.id);
-   records.push({listing:true,id:b.id,name:b.name,town:b.town,slug:site.slug,group:"business",business_categories:b.business_categories,stage:stages[b.status],coordinates});
+   records.push({listing:true,id:b.id,name:b.name,town:b.town||site.town,slug:site.slug,group:"business",business_categories:data.listing_categories?.[b.id],stage:stages[b.status],coordinates});
   }
-  const places=new Map(records.map(x=>[x.slug,x.town]));
+  const places=new Map(data.records.map(x=>[x.slug,x.town]));
   for(const [id,name] of [...places].sort((a,b)=>a[1].localeCompare(b[1])))place.add(new Option(name,id));
   $("locate").disabled=false;
   draw();

@@ -109,10 +109,11 @@ def collect(root):
                 stage="Shared site" if b.get("site") else b["label"],
                 coordinates=point,businesses=[],directory_only=True))
             site["businesses"].append(b)
+    by_listing = {}
     for site in [*rows, *sites.values()]:
         for listing in site.get("businesses", []):
-            listing["business_categories"] = listing_tags(listing)
-    return {"categories":CATEGORIES,"places":places,"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
+            by_listing[listing["id"]] = listing_tags(listing)
+    return {"categories":CATEGORIES,"listing_categories":by_listing,"places":places,"records":rows,"missing_or_invalid_coordinates":skipped,"business_locations":list(sites.values())}
 
 def generate(root=ROOT):
     folder = root / "docs" / "map"
