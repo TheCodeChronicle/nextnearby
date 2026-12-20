@@ -26,12 +26,12 @@ function prune(){for(const [k,v] of states)if(v.expires<Date.now())states.delete
 function cookie(value,age){return 'nn_google_state='+value+'; Path=/google/callback; Secure; HttpOnly; SameSite=Lax; Max-Age='+age}
 export async function callback(req,res){
  const finish=(ok)=>{res.setHeader('Set-Cookie',cookie('',0));res.writeHead(303,{Location:'/dashboard.html?google='+(ok?'connected':'failed')});res.end()};
- if(!ready()||busy)return finish(false);
+ if(!ready()||busy||inflight)return finish(false);
  prune();const q=new URL(req.url,'https://nextnearby-traffic.onrender.com').searchParams;
  const state=q.get('state'),v=states.get(state);
- const supplied=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('nn_google_state='))?.slice(16);
+ const supplied=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('nn_google_state='))?.slice('nn_google_state='.length);
  if(!v||supplied!==state||!q.get('code')||q.has('error'))return finish(false);
- states.delete(state);busy=true;
+ states.clear();busy=true;
  try{const d=await exchange({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:v.verifier});
  if(typeof d.refresh_token!=='string'||!d.scope?.split(' ').includes(scope))throw Error('scope');
  await db('POST',seal(d.refresh_token));cached=null;finish(true);
@@ -43,11 +43,11 @@ async function report(){
  const end=new Date(Date.now()-3*86400000),start=new Date(end.getTime()-55*86400000);
  const date=x=>x.toISOString().slice(0,10);
  const result={start:date(start),end:date(end),property,updated:new Date().toISOString()};
- for(const [key,dim] of [['dates','date'],['queries','query'],['pages','page']]){
+ await Promise.all([['dates','date'],['queries','query'],['pages','page']].map(async ([key,dim])=>{
  const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions:[dim],rowLimit:dim==='date'?100:250,dataState:'final'})});
  if(!r.ok)throw Error('report');
  const data=await r.json();result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
- }
+ }));
  return result;
 }
 export async function google(req,res){
@@ -56,6 +56,8 @@ export async function google(req,res){
  try{
  if(req.url==='/google/status')return reply(200,{configured:true,connected:!!await db(),property});
  if(req.url==='/google/connect'){
+ if(busy||inflight)return reply(409,{});
+ if(await db())return reply(409,{});
  prune();if(states.size>=32)return reply(429,{});
  const state=randomBytes(32).toString('base64url'),verifier=randomBytes(48).toString('base64url');
  states.set(state,{verifier,expires:Date.now()+600000});
