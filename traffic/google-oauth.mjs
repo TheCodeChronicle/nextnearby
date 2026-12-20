@@ -6,9 +6,17 @@ const redirect='https://nextnearby-traffic.onrender.com/google/callback';
 const property='https://nextnearby.onrender.com/';
 const states=new Map();
 let cached=null,inflight=null,busy=false;
-export function ready(env=process.env){
- return configured(env)&&/^[\w.-]+\.apps\.googleusercontent\.com$/.test(env.NN_GOOGLE_CLIENT_ID||'')&&!!env.NN_GOOGLE_CLIENT_SECRET&&/^[a-fA-F0-9]{64}$/.test(env.NN_GOOGLE_TOKEN_KEY||'');
+const clientId=env=>(env.NN_GOOGLE_CLIENT_ID||'').trim();
+const clientSecret=env=>(env.NN_GOOGLE_CLIENT_SECRET||'').trim();
+export function configurationIssues(env=process.env){
+ const issues=[];
+ if(!configured(env))issues.push('Supabase server configuration');
+ if(!/^[\w.-]+\.apps\.googleusercontent\.com$/.test(clientId(env)))issues.push('NN_GOOGLE_CLIENT_ID');
+ if(!clientSecret(env)||/\s/.test(clientSecret(env)))issues.push('NN_GOOGLE_CLIENT_SECRET');
+ if(!/^[a-fA-F0-9]{64}$/.test(env.NN_GOOGLE_TOKEN_KEY||''))issues.push('NN_GOOGLE_TOKEN_KEY');
+ return issues;
 }
+export function ready(env=process.env){return configurationIssues(env).length===0}
 const request=(url,opts={})=>fetch(url,{...opts,redirect:'error',signal:AbortSignal.timeout(12000)});
 async function db(method='GET',payload){
  const url=process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_google_token';
@@ -18,7 +26,7 @@ async function db(method='GET',payload){
  if(method==='GET'){const rows=await r.json();if(!Array.isArray(rows)||rows.length>1)throw Error('storage');return rows[0]?.payload||null}
 }
 async function exchange(fields){
- const r=await request('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...fields,client_id:process.env.NN_GOOGLE_CLIENT_ID,client_secret:process.env.NN_GOOGLE_CLIENT_SECRET})});
+ const r=await request('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...fields,client_id:clientId(process.env),client_secret:clientSecret(process.env)})});
  if(!r.ok)throw Error('authorization');
  const d=await r.json();if(typeof d.access_token!=='string')throw Error('authorization');return d;
 }
@@ -52,7 +60,7 @@ async function report(){
 }
 export async function google(req,res){
  const reply=(s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d))};
- if(!ready())return reply(503,{configured:false});
+ if(!ready())return reply(503,{configured:false,issues:configurationIssues()});
  try{
  if(req.url==='/google/status')return reply(200,{configured:true,connected:!!await db(),property});
  if(req.url==='/google/connect'){
@@ -62,7 +70,7 @@ export async function google(req,res){
  const state=randomBytes(32).toString('base64url'),verifier=randomBytes(48).toString('base64url');
  states.set(state,{verifier,expires:Date.now()+600000});
  res.setHeader('Set-Cookie',cookie(state,600));
- const q=new URLSearchParams({client_id:process.env.NN_GOOGLE_CLIENT_ID,redirect_uri:redirect,response_type:'code',scope,access_type:'offline',prompt:'consent',state,code_challenge:challenge(verifier),code_challenge_method:'S256'});
+ const q=new URLSearchParams({client_id:clientId(process.env),redirect_uri:redirect,response_type:'code',scope,access_type:'offline',prompt:'consent',state,code_challenge:challenge(verifier),code_challenge_method:'S256'});
  return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+q});
  }
  if(req.url==='/google/disconnect'){
