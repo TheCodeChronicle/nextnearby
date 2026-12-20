@@ -1,3 +1,4 @@
+import {calendarRows,calendarBody} from './opening-calendar.mjs';
 import {discoveryRows,discoveryBody} from './business-discovery.mjs';
 import {transportationPages} from './transportation-seo.mjs';
 import {sharedProjects,sharedCard} from './regional-projects.mjs';
@@ -165,9 +166,17 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const file='docs/saved/index.html',html=readFileSync(file,'utf8');
   if(!html.includes('id="business-watchlist"'))writeFileSync(file,html.replace('</main>','<section id="business-watchlist"><h2>My business watchlist</h2><p>Follow individual businesses. Your list stays in this browser and is separate from saved projects and their backups.</p><p id="business-watchlist-status" role="status">Loading business records…</p><div class="grid" id="business-watchlist-results"></div><p><a href="/business-discovery/">Discover businesses to watch</a></p></section><script src="/business-watchlist.js" defer></script></main>'));
  }
+ const calendar=calendarRows([...evidenceRegistry.values()],records,evidenceAsOf);
+ page('opening-calendar','Upcoming Business Openings Calendar | NextNearby','Follow announced and coming-soon businesses in North Carolina, with documented target dates when available.',calendarBody(calendar,esc),[['Home',base+'/'],['Opening calendar',publicUrl('opening-calendar/')]]);
+ extraRoutes.add('opening-calendar');
+ for(const file of ['docs/index.html','docs/businesses/index.html','docs/saved/index.html']){
+  const html=readFileSync(file,'utf8');
+  if(!html.includes('href="/opening-calendar/"'))writeFileSync(file,html.replace('</main>','<p><a href="/opening-calendar/">Upcoming business openings calendar</a></p></main>'));
+ }
  const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
  page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery,esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
  extraRoutes.add('business-discovery');
+ {const file='docs/business-discovery/index.html',html=readFileSync(file,'utf8');writeFileSync(file,html.replace('</main>','<p><a href="/opening-calendar/">Upcoming business openings calendar</a></p></main>'));}
  for(const file of ['docs/index.html','docs/businesses/index.html','docs/business-verification/index.html']){
   const html=readFileSync(file,'utf8');
   if(!html.includes('href="/business-discovery/"'))writeFileSync(file,html.replace('</main>','<p><a href="/business-discovery/">Discover new businesses by community and opening evidence</a></p></main>'));
