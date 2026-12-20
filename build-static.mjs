@@ -1,3 +1,4 @@
+import {discoveryRows,discoveryBody} from './business-discovery.mjs';
 import {transportationPages} from './transportation-seo.mjs';
 import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
@@ -155,6 +156,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  writeFileSync(dir,source);
  const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('');
  page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><ul>'+listing+'</ul><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
+ const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
+ page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery,esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
+ extraRoutes.add('business-discovery');
+ for(const file of ['docs/index.html','docs/businesses/index.html','docs/business-verification/index.html']){
+  const html=readFileSync(file,'utf8');
+  if(!html.includes('href="/business-discovery/"'))writeFileSync(file,html.replace('</main>','<p><a href="/business-discovery/">Discover new businesses by community and opening evidence</a></p></main>'));
+ }
  const indexList=items=>'<ul>'+items.map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('')+'</ul>';
  if(developments.length){
   page('developments','North Carolina Development Updates | NextNearby','Explore source-linked updates on housing, commercial and public development projects in North Carolina.','<section class="hero"><h1>Development updates</h1><p>Browse recorded updates and review the original sources.</p></section><ul>'+developments.map(r=>'<li><a href="/'+r.route+'/">'+esc(r.label)+'</a> — '+esc(r.place)+'</li>').join('')+'</ul>',[['Home',base+'/'],['Developments',publicUrl('developments/')]]);
