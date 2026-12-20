@@ -80,5 +80,45 @@
     "status": "Hearing noticed",
     "type": "Zoning amendment",
     "verified_on": "2026-12-18"
+  },
+  "cz-26-02": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Aberdeen noticed a November 23, 2026 hearing on conditional zoning case CZ-26-02, seeking revised setbacks for the existing apartment development. No decision or new units confirmed.",
+    "first_seen": "2026-12-20",
+    "group": "homes",
+    "kind": "Zoning amendment",
+    "link": "https://www.townofaberdeen.net/newsview.aspx?nid=6315",
+    "link_label": "Source checked Dec 20, 2026",
+    "manual_review": true,
+    "name": "Riverbirch Apartments setback amendment",
+    "status": "Hearing noticed",
+    "type": "Zoning amendment",
+    "verified_on": "2026-12-20"
+  },
+  "iron-horse-access-road": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town sought engineering qualifications due November 2, 2026 for industrial roadway design, permitting and utility coordination. Award and construction not confirmed.",
+    "first_seen": "2026-12-20",
+    "group": "other",
+    "kind": "Road infrastructure",
+    "link": "https://www.townofaberdeen.net/newsview.aspx?nid=6313",
+    "link_label": "Source checked Dec 20, 2026",
+    "manual_review": true,
+    "name": "Iron Horse Industrial Access Roadway",
+    "status": "Design proposed",
+    "type": "Road infrastructure",
+    "verified_on": "2026-12-20"
   }
 }
