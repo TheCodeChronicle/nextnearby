@@ -30,3 +30,21 @@ class SourceRetryTests(unittest.TestCase):
         with self.assertRaises(TimeoutError):
             retry_source(fetch,date.today(),waits.append)
         self.assertEqual(waits,[2,4])
+
+    def test_municipal_denials_never_change_identity(self):
+        from unittest.mock import patch
+        import scrape
+        for url in ("https://www.durhamnc.gov/AgendaCenter", "https://wadenc.com/meetings.pl"):
+            with patch("urllib.request.urlopen",side_effect=HTTPError(url,403,"Denied",{},None)) as get:
+                with self.assertRaises(HTTPError):
+                    retry_source(scrape.fetch,url,lambda _:self.fail("unexpected retry"))
+                self.assertEqual(get.call_count,1)
+
+    def test_minutes_timeout_retries_same_url(self):
+        from unittest.mock import Mock
+        url="https://wadenc.com/meetings.pl"
+        fetch=Mock(side_effect=[TimeoutError(), b"archive"])
+        waits=[]
+        self.assertEqual(retry_source(fetch,url,waits.append),(b"archive",2))
+        self.assertEqual([call.args for call in fetch.call_args_list],[(url,),(url,)])
+        self.assertEqual(waits,[2])

@@ -23,7 +23,8 @@ import urllib.request
 from datetime import date, datetime, timedelta
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
+from source_retry import retry_source
 from zoneinfo import ZoneInfo
 
 import apexmap
@@ -382,6 +383,11 @@ def _session(root):
 def fetch(url):
     """GET a URL. eSCRIBE's file server refuses bots (403), so it gets a browser-style request
     with a session cookie, a Referer and a short pause between files."""
+    # Let the Durham host-denial guard and Wade retry policy see the first
+    # HTTP response. Never retry these municipal denials with another identity.
+    if urlsplit(url).hostname in {"wadenc.com", "www.wadenc.com", "www.durhamnc.gov", "durhamnc.gov"}:
+        with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as response:
+            return response.read()
     if "granicus.com/AgendaViewer" in url:
         # the viewer redirects to an S3 host whose certificate doesn't match; ask S3 by path instead
         class _Stop(urllib.request.HTTPRedirectHandler):
@@ -666,7 +672,11 @@ def run_town(slug, today):
             page_url = ag["page"]
             if slug == "eastover":
                 page_url = page_url.replace("/2026-", f"/{today.year}-")
-            page = fetch(page_url).decode("utf-8", "replace")
+            if slug == "wade":
+                raw, _ = retry_source(fetch, page_url)
+            else:
+                raw = fetch(page_url)
+            page = raw.decode("utf-8", "replace")
             if slug == "pine-level":
                 import municipal_packets
                 _, documents = municipal_packets.dated_links(page, town["base"], slug, today)
