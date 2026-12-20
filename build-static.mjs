@@ -1,3 +1,4 @@
+import {localGuides} from './local-guides.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
@@ -98,7 +99,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const graph={'@context':'https://schema.org','@graph':[
    {'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'NextNearby'},
    {...schema,'@id':url+'#breadcrumbs'},
-   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
+   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')||route==='local'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
   ]};
   writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta name="twitter:card" content="summary"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="NextNearby"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(graph)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
  }
@@ -284,9 +285,10 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const directoryFile='docs/businesses/index.html',directoryHtml=readFileSync(directoryFile,'utf8');
  const hubs=[...extraRoutes].filter(x=>x.startsWith('businesses/')||x==='developments'||x==='projects');
  writeFileSync(directoryFile,directoryHtml.replace('</main>','<h2>Explore by location or status</h2><ul>'+hubs.map(x=>'<li><a href="/'+x+'/">'+esc(x==='developments'?'Development updates':towns[x.split('/').at(-1)]||x.split('/').at(-1).replaceAll('-',' '))+'</a></li>').join('')+'</ul></main>'));
+ const guides=localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base});
  const home='docs/index.html';
- const h=readFileSync(home,'utf8');
- if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a> · <a href="/developments/">Development updates</a> · <a href="/businesses/coming-soon/">Coming soon</a></p></footer>'));
+ const h=readFileSync(home,'utf8').replace('<a href="counties/">Browse all 100','<a href="/local/">Compare projects by town &rsaquo;</a> &middot; <a href="counties/">Browse all 100');
+ if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/local/">North Carolina town guides</a> · <a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a> · <a href="/developments/">Development updates</a> · <a href="/businesses/coming-soon/">Coming soon</a></p></footer>'));
  const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
@@ -328,7 +330,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  for(const r of records){const route='businesses/'+r.id+'/';const html=readFileSync(join('docs',route,'index.html'),'utf8');if(!html.includes('rel="canonical" href="'+publicUrl(route)+'"'))throw Error('SEO detail canonical mismatch '+route)}
 
  // Public SEO audit contains only route-level technical information, never visitor data.
- const audit={built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
+ const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
  const inbound=new Set(),edges=new Map(),parents=new Map();
  const known=new Set([...urls].map(x=>new URL(x).pathname));

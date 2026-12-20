@@ -45,6 +45,20 @@ def verify(root):
     pools = json.loads((root / "discovery-sample.json").read_text())
     for kind, pool in pools.items():
         assert pool and all(site + p + "/" in pages for p in pool), kind
+    directory = (root/'local/index.html').read_text()
+    guides = re.findall(r'data-guide="([a-z-]+)"', directory)
+    assert len(guides) == len(set(guides)) and set(guides) == set(pools['town'])
+    titles, summaries = set(), set()
+    for slug in guides:
+        html = (root / slug / 'index.html').read_text()
+        title = re.search(r'<title>(.*?)</title>', html).group(1)
+        description = re.search(r'<meta name="description" content="([^"]+)"',html).group(1)
+        assert title not in titles and description not in summaries, slug
+        titles.add(title)
+        summaries.add(description)
+        section = re.search(r'<section class="nn-local".*?</section>',html,re.S).group()
+        for link in re.findall(r'href="(/[^"]*)"',section):
+            assert urljoin(site,link) in pages, (slug,link)
     print(len(pages), "reachable pages,", len(single), "single-source pages,", max(depth.values()), "clicks maximum")
 
 if __name__ == "__main__":
