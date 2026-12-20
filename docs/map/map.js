@@ -111,6 +111,6 @@
    });
    window.addEventListener("storage",e=>{if(!e.key||e.key.startsWith("nextnearby-"))filter();});
    window.addEventListener("pageshow",e=>{if(e.persisted)filter();});
-   el("map-fit").addEventListener("click",fit);more.addEventListener("click",()=>{limit+=40;showList();});filter();
+   el("map-fit").addEventListener("click",fit);more.addEventListener("click",()=>{limit+=40;showList();});filter();if(map)document.dispatchEvent(new CustomEvent("nextnearby-map-ready",{detail:{map}}));
  }catch(e){count.textContent="Development map data could not load. Please use universal search.";}
 })();
