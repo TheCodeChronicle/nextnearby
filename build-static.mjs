@@ -154,9 +154,34 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const projectRows=JSON.parse(readFileSync('docs/search/projects.json','utf8'));
  const categories=[['housing','Housing developments','homes'],['commercial','Business and commercial developments','business'],['municipal','Other municipal developments','other'],['restaurants','Restaurant development records','restaurants'],['coffee','Coffee shops and bakeries','coffee'],['grocery','Grocery store development records','grocery'],['retail','Retail and shopping developments','retail'],['health','Healthcare developments','health'],['fitness','Fitness developments','fitness'],['hotels','Hotel developments','hotels'],['auto','Automotive developments','auto'],['services','Local service developments','services'],['industrial','Industrial and office developments','industrial'],['entertainment','Entertainment developments','entertainment']];
  const projectHubs=[];
+
+ // Detail-page quality gate: only sourced, nontrivial public municipal records.
+ const projectDetails=new Map(),projectNames=new Map(),detailRoutes=new Set();
+ const normalizeName=v=>v.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+ for(const r of projectRows){
+  if(typeof r.name!=='string'||typeof r.town!=='string')continue;
+  const k=normalizeName(r.town)+'|'+normalizeName(r.name);
+  projectNames.set(k,(projectNames.get(k)||0)+1);
+ }
+ for(const r of projectRows){
+  if(typeof r.name!=='string'||typeof r.town!=='string'||typeof r.description!=='string'||!r.stage||!r.name.trim()||!r.town.trim()||r.description.trim().length<100||!validSource(r.record_source)||!/^[a-f0-9]{32}$/.test(r.id))continue;
+  if(projectNames.get(normalizeName(r.town)+'|'+normalizeName(r.name))!==1)continue;
+  if(r.date_conflict)continue;
+  if(records.some(b=>normalizeName(b.place)===normalizeName(r.town)&&normalizeName(b.label)===normalizeName(r.name)))continue;
+  const route='project/'+r.id;
+  const groupLabel={homes:'Housing',business:'Commercial',other:'Other municipal development'}[r.group]||'Municipal development';
+  const opening=r.opening?'<p><strong>Business opening information:</strong> '+esc(r.opening)+'</p>':'';
+  const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
+  const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
+  const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
+  projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
+ }
+ console.log('SEO project details: '+detailRoutes.size+' eligible individual records; '+(projectRows.length-detailRoutes.size)+' retained in existing search only');
+
  function validSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
  function projectCards(rows){
-  return '<div class="grid">'+rows.map(r=>'<article><h2>'+esc(r.name)+'</h2><p>'+esc(r.town)+' · '+esc(r.stage||'Status unknown')+'</p><p>'+esc(r.description||'See the source for details.')+'</p>'+(r.opening?'<p>'+esc(r.opening)+'</p>':'')+'<p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+r.slug+'/">Town records</a>':'')+'</p></article>').join('')+'</div>';
+  return '<div class="grid">'+rows.map(r=>'<article><h2>'+(projectDetails.has(r.id)?'<a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a>':esc(r.name))+'</h2><p>'+esc(r.town)+' · '+esc(r.stage||'Status unknown')+'</p><p>'+esc(r.description||'See the source for details.')+'</p>'+(r.opening?'<p>'+esc(r.opening)+'</p>':'')+'<p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+r.slug+'/">Town records</a>':'')+'</p></article>').join('')+'</div>';
  }
  for(const [slug,label,key] of categories){
   const matched=projectRows.filter(r=>r.name&&r.town&&r.description&&validSource(r.record_source)&&(['homes','business','other'].includes(key)?r.group===key:Array.isArray(r.business_categories)&&r.business_categories.includes(key)));
@@ -179,6 +204,19 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  page('projects','North Carolina Development Project Categories | NextNearby','Explore municipal development records by housing, commercial, restaurant, retail, healthcare and other project categories.','<section class="hero"><h1>Explore development project categories</h1><p>Browse reported development activity by project type. Categories can overlap; records do not establish confirmed openings.</p></section><ul>'+projectHubs.map(([n,l,c])=>'<li><a href="/'+l+'/">'+esc(n)+'</a> — '+c+' records</li>').join('')+'</ul><p><a href="/search/">Search all municipal records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')]]);
  extraRoutes.add('projects');
+ // Dedicated per-location indexes ensure detail pages remain reachable even in large statewide groups.
+ const byLocation=new Map();
+ for(const r of projectRows){if(!projectDetails.has(r.id))continue;const key=r.slug;if(typeof key!=='string'||!/^[a-z0-9-]+$/.test(key))continue;if(!byLocation.has(key))byLocation.set(key,[]);byLocation.get(key).push(r)}
+ const projectIndexes=[];
+ for(const [id,rows] of byLocation){
+  const label=towns[id]||rows[0].town;
+  const route='project-index/'+id;
+  page(route,'Development records in '+label+', NC | NextNearby','Browse '+rows.length+' individual source-linked municipal development records for '+label+', North Carolina.','<section class="hero"><h1>Development records in '+esc(label)+'</h1><p>'+rows.length+' records with individual project pages.</p></section><ul>'+rows.map(r=>'<li><a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a> — '+esc(r.stage)+'</li>').join('')+'</ul><p><a href="/search/">Search all records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[label,publicUrl(route+'/')]]);
+  extraRoutes.add(route);projectIndexes.push([label,route,rows.length]);
+ }
+ const pi='docs/projects/index.html',piHtml=readFileSync(pi,'utf8');
+ writeFileSync(pi,piHtml.replace('</main>','<h2>Individual development records by location</h2><ul>'+projectIndexes.sort((a,b)=>a[0].localeCompare(b[0])).map(([n,l,c])=>'<li><a href="/'+l+'/">'+esc(n)+'</a> — '+c+' records</li>').join('')+'</ul></main>'));
+
  console.log('SEO categories: '+projectHubs.length+' statewide categories; '+[...extraRoutes].filter(x=>x.startsWith('projects/')&&x.split('/').length===3).length+' local category hubs');
  const directoryFile='docs/businesses/index.html',directoryHtml=readFileSync(directoryFile,'utf8');
  const hubs=[...extraRoutes].filter(x=>x.startsWith('businesses/')||x==='developments'||x==='projects');
