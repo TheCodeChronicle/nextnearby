@@ -1,4 +1,5 @@
 import {localGuides} from './local-guides.mjs';
+import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
 const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
@@ -166,6 +167,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
  // Static category landing pages from the same public index used by Search.
  const projectRows=JSON.parse(readFileSync('docs/search/projects.json','utf8'));
+ const timelineData=JSON.parse(readFileSync('docs/search/milestones.json','utf8'));
+ const observedHistory=JSON.parse(readFileSync('docs/updates/history.json','utf8'));
  const categories=[['housing','Housing developments','homes'],['commercial','Business and commercial developments','business'],['municipal','Other municipal developments','other'],['restaurants','Restaurant development records','restaurants'],['coffee','Coffee shops and bakeries','coffee'],['grocery','Grocery store development records','grocery'],['retail','Retail and shopping developments','retail'],['health','Healthcare developments','health'],['fitness','Fitness developments','fitness'],['hotels','Hotel developments','hotels'],['auto','Automotive developments','auto'],['services','Local service developments','services'],['industrial','Industrial and office developments','industrial'],['entertainment','Entertainment developments','entertainment']];
  const projectHubs=[];
 
@@ -188,7 +191,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
   const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
-  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><article><h2>Reported stage</h2><p><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+'<h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p></article><p>'+location+' · <a href="/search/#project='+r.id+'">View in development search</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
  console.log('SEO project details: '+detailRoutes.size+' eligible individual records; '+(projectRows.length-detailRoutes.size)+' retained in existing search only');
