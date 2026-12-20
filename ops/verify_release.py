@@ -22,6 +22,9 @@ def check_rows():
     rows = read("/search/projects.json")
     expected = json.loads((ROOT / "docs/search/projects.json").read_text())
     assert rows == expected, "Production search and checked-out publication differ"
+    health = read("/source-health/status.json")
+    assert health == json.loads((ROOT / "docs/source-health/status.json").read_text()), "Source report mismatch"
+    print("Verified deployed source counts", health["counts"])
     months = read("/search/milestones.json")["months"]
     disputed = [r for r in rows if r.get("date_conflict")]
     for row in disputed:

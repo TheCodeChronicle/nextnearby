@@ -58,3 +58,10 @@ Before any production recovery obtain a separate approval and check schema versi
 ## Publication check
 
 Run 50671857061 published 692c9a7f after f87b5a27. The generated search index contains 2,860 projects, 247 registry businesses and seven disputed timelines. Ashburn now has June 2024 and October 2025 milestones. The Nest Townhomes, Yates Store Road and Miami Blvd Multifamily are classified as housing. Of 157 source checks, 84 available, 8 empty, 62 unconnected and 3 source errors. Investigate Durham (Meeting agendas), Durham (Meeting minutes index), Wade (Meeting minutes index). Preserve cached history during failures.
+
+## Final source refresh and outstanding work
+
+- 38bf351a stops alternate-identity retries on Durham and Wade denials and applies bounded transient retries for Wade minutes. All 390 local Python tests passed. Run 50672757045 passed 211 regression tests plus two SEO tests and published ec870fe8. Security run 50672757059 passed.
+- The refreshed report supersedes the source totals above. Wade minutes recovered. Of 157 checks, 89 were available, 4 empty, 62 unconnected and 2 in error. Durham's HTTP 403 affects the agendas and minutes index. Preserve the archived records and wait for permitted access or an official alternative.
+- be4a6220 added a deployed release check. Its first run failed during Playwright installation on Ubuntu 26.04. d3483aa4 pins the working 24.04 image. Run 50672664216 verified all 2,860 production search records against the published index and excluded seven disputed timelines. At 390 and 1440 px Chromium verified every disputed pair and displayed the deployed dashboard with an isolated authenticated report server and public review inputs. This does not validate live owner sign-in. The refreshed index at ec870fe8 is unchanged.
+- Keep 06 open for unconfirmed original dates, follow-up business evidence and real owner-session verification. Keep 07 open for independent key custody, off-project disaster recovery testing and first scheduled execution. No paid services added.
