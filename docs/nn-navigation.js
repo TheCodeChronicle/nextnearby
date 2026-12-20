@@ -24,7 +24,7 @@
  const menu=document.createElement("div");menu.className="nn-more-links";
  for(const [title,path] of [
   ["Coming Around Me","nearby/"],["Development map","map/"],["My Towns","saved/#followed-towns"],["Browse categories","projects/"],["Opening calendar","opening-calendar/"],["Find a town","#areas"],
-  ["Latest updates","updates/"],["NextNearby Intelligence","search/#intel"],
+  ["Latest updates","updates/"],["NextNearby Intelligence","search/#intel"],["Real Estate Intelligence","real-estate/"],
   ["Regions","regions/"],["All counties","counties/"],["Business directory","business-verification/"],
   ["About NextNearby","about/"],["Contact","contact/"],["FAQ","faq/"],["Privacy Policy","privacy/"],["Cookie Preferences","privacy/#preferences"],["All discovery tools","#areas"]
  ]){

@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {summarize} from '../docs/real-estate/brief.mjs';
+test('community brief counts records only in selected town, preserving stages',()=>{const d=summarize([{town:'A',group:'homes',stage:'Approved'},{town:'A',group:'business',stage:'Unknown'},{town:'B',group:'homes',stage:'Approved'}],'A');assert.equal(d.selected.length,2);assert.deepEqual(d.groups,{homes:1,business:1,other:0});assert.equal(d.stages.length,2);});
+test('unknown categories count as other; missing community does not imply no development',()=>{assert.equal(summarize([{town:'A',group:'unexpected'}],'A').groups.other,1);assert.equal(summarize([],'A').selected.length,0);});
