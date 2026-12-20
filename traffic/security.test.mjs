@@ -23,11 +23,13 @@ test('private API authorization and response security',async t=>{
  assert.equal(root.headers.get('x-content-type-options'),'nosniff');
  assert.match(root.headers.get('content-security-policy'),/frame-ancestors 'none'/);
  assert.match(root.headers.get('strict-transport-security'),/max-age=/);
- for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health']){
+ for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report']){
  const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
  }
  const r=await fetch(base+'/security-health',{method:'POST',headers:{Authorization:'Bearer '+key}});
- assert.equal(r.status,200);const data=await r.json();assert.ok(data.counts.denied>=6);
+ assert.equal(r.status,200);const data=await r.json();assert.ok(data.counts.denied>=10);
+ const disabled=await fetch(base+'/google/status',{method:'POST',headers:{Authorization:'Bearer '+key}});assert.equal(disabled.status,503);
+ const cb=await fetch(base+'/google/callback?code=fake&state=fake',{redirect:'manual'});assert.equal(cb.status,303);assert.match(cb.headers.get('location'),/google=failed$/);
  const invalid=await fetch(base+'/event',{method:'POST',headers:{Origin:'https://invalid.example','Content-Type':'text/plain'},body:'{}'});
  assert.equal(invalid.status,403);
  assert.equal((await fetch(base+'/security-health')).status,404);
