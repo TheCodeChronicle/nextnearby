@@ -6,6 +6,7 @@ from zoneinfo import ZoneInfo
 import public_api
 from johnston_permits import fetch_johnston
 import render
+from source_retry import retry_source
 
 ROOT = Path(__file__).resolve().parent
 SOURCES = {"wake": ("Wake County", public_api.fetch_wake_county), "harnett-projects": ("Harnett County planning projects", public_api.fetch_harnett_projects), "johnston": ("Johnston County", fetch_johnston), "durham-region": ("Durham City and County", public_api.fetch_durham_region), "harnett": ("Harnett County", public_api.fetch_harnett_permits), "orange": ("Orange County", lambda today: public_api.fetch_orange_projects())}
@@ -17,12 +18,14 @@ def main():
         path.parent.mkdir(parents=True,exist_ok=True)
         old = json.loads(path.read_text()) if path.exists() else {"projects":{}}
         try:
-            rows = fetch(today)
+            rows, attempts = retry_source(fetch, today)
+            if not isinstance(rows, list):
+                raise ValueError("Invalid county source response")
             projects, _ = public_api.merge_preserving(old.get("projects",{}),rows,today)
-            result = {"projects":projects,"coverage":"available" if rows else "empty_source","last_success":today.isoformat()}
+            result = {"projects":projects,"coverage":"available" if rows else "empty_source","last_success":today.isoformat(),"checked":today.isoformat(),"attempts":attempts}
         except Exception as e:
             print(f"{name}: source error: {e}")
-            result = {**old,"coverage":"source_error"}
+            result = {**old,"coverage":"source_error","checked":today.isoformat(),"cached_records":len(old.get("projects",{}))}
         path.write_text(json.dumps(result,indent=2,sort_keys=True))
         output = ROOT / "docs" / "county-leads" / slug / "index.html"
         output.parent.mkdir(parents=True,exist_ok=True)
