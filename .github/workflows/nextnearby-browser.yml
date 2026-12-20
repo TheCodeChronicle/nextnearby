@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'qa_*.py'
+      - 'traffic/dashboard.html'
       - 'qa_favorites.cjs'
       - 'command_admin.py'
       - 'owner_history.py'
@@ -73,6 +74,7 @@ jobs:
       - run: node --check docs/home-updates.js
       - run: node --check docs/update-summary.js
       - run: node --check docs/map/map.js
+      - run: python qa_seo.py chromium
       - run: python qa_search.py
       - run: python qa_portal.py
 
@@ -90,4 +92,5 @@ jobs:
       - run: python -m playwright install --with-deps webkit
       - run: python rebuild_cached.py
       - run: python publish_map.py
+      - run: python qa_seo.py webkit
       - run: python qa_map_webkit.py
