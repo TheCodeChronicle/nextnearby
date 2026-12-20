@@ -54,7 +54,7 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
   ["Development map","map/"],["My towns","saved/#followed-towns"],["Find a town","#areas"],
   ["Latest updates","updates/"],["NextNearby Intelligence","search/#intel"],
   ["Regions","regions/"],["All counties","counties/"],["Business directory","business-verification/"],
-  ["All discovery tools","#explore-directory"]
+  ["All discovery tools","#areas"]
  ]){
    const a=document.createElement("a");a.href=new URL(path,root).href;a.textContent=title;
    a.addEventListener("click",()=>dialog.close());menu.append(a);

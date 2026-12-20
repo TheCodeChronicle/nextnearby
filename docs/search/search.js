@@ -526,6 +526,7 @@
   if(town.value)mapParams.set("town",town.value);
   if(stage?.value)mapParams.set("stage",stage.value);
   if(following?.checked)mapParams.set("following","1");
+  if(opening?.checked)mapParams.set("openings","1");
   byId("search-map-link").href="../map/"+(mapParams.size?"?"+mapParams:"");
   count.textContent=matches.length+" matching records · showing "+Math.min(limit,matches.length);
   more.hidden=limit>=matches.length;

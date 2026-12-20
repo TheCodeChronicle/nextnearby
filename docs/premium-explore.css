@@ -231,3 +231,23 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
  #map-list{max-height:340px}
  #map-feedback,#map-count{font-size:13px;margin:6px 0}
 }
+
+/* Phone project details: show reported status and evidence before long narrative. */
+@media(max-width:699px){
+ .premium-explore main:has(.nn-project-workspace)>.hero{padding:16px;border-radius:14px;margin:10px 0}
+ .premium-explore main:has(.nn-project-workspace)>.hero h1{font-size:27px;line-height:1.15;overflow-wrap:anywhere}
+ .nn-project-workspace{display:flex;flex-direction:column;gap:10px}
+ .nn-project-sidebar{order:-1}
+ .nn-project-workspace article{padding:14px;border-radius:12px}
+ .nn-project-sidebar h2,.nn-project-main h2{font-size:18px;margin:12px 0 6px}
+ .nn-project-sidebar h2:first-child,.nn-project-main h2:first-child{margin-top:0}
+ .nn-project-stage{padding:10px;margin:8px 0;text-transform:capitalize}
+ .nn-project-main p,.nn-project-sidebar p{font-size:14px;line-height:1.55}
+ .nn-project-actions{gap:6px}
+ .nn-project-actions a{min-height:44px;display:flex!important;align-items:center}
+ .premium-explore #project-panel{box-sizing:border-box;width:calc(100% - 24px);max-height:88dvh;padding:16px;border-radius:18px}
+ .premium-explore #project-panel h2{font-size:23px;line-height:1.2}
+ .premium-explore #project-panel .project-close{min-height:44px}
+ .premium-explore #project-panel .project-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ body[data-nn-seo-generated] nav[data-nn-discovery]{padding:14px;margin:16px 0}
+}
