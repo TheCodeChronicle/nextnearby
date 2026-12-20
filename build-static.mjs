@@ -1,3 +1,4 @@
+import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
 import {progressRows,progressBody} from './progress-tracker.mjs';
 import {digestRows,digestBody} from './community-digest.mjs';
@@ -173,6 +174,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const calendar=calendarRows([...evidenceRegistry.values()],records,evidenceAsOf);
  page('opening-calendar','Upcoming Business Openings Calendar | NextNearby','Follow announced and coming-soon businesses in North Carolina, with documented target dates when available.',calendarBody(calendar,esc),[['Home',base+'/'],['Opening calendar',publicUrl('opening-calendar/')]]);
  extraRoutes.add('opening-calendar');
+ const localItems=activeLocal(JSON.parse(readFileSync('local-events-reviewed.json','utf8')),evidenceAsOf,towns);
+ page('local-events','Local Events and Deals | NextNearby','Browse reviewed community events, merchant promotions and municipal meeting links in North Carolina.',localEventsBody(localItems,towns,esc),[['Home',base+'/'],['Local events and deals',publicUrl('local-events/')]]);
+ extraRoutes.add('local-events');
+ for(const file of ['docs/index.html','docs/opening-calendar/index.html','docs/saved/index.html']){
+ const html=readFileSync(file,'utf8');if(!html.includes('href="/local-events/"'))writeFileSync(file,html.replace('</main>','<p><a href="/local-events/">Local events and deals</a></p></main>'));
+ }
+
  for(const file of ['docs/index.html','docs/businesses/index.html','docs/saved/index.html']){
   const html=readFileSync(file,'utf8');
   if(!html.includes('href="/opening-calendar/"'))writeFileSync(file,html.replace('</main>','<p><a href="/opening-calendar/">Upcoming business openings calendar</a></p></main>'));
