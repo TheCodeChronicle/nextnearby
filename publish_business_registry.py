@@ -132,6 +132,9 @@ FILTERS = """
  const query=get("business-query"),town=get("business-town"),status=get("business-status");
  const inScope=card=>!town.value || (town.value==="wake-all" ? card.dataset.wake==="1" : card.dataset.town===town.value);
  const cards=[...document.querySelectorAll("#directory article")];
+ const quick=[...document.querySelectorAll("#business-quick button")];
+ const matchStatus=(actual,selected)=>!selected||(selected==="planning"?["proposed","under_review","approved"].includes(actual):actual===selected);
+ for(const button of quick)button.addEventListener("click",()=>{status.value=button.dataset.filter;filter(true);});
  const params=new URLSearchParams(location.search);
  for(const c of [query,town,status]){
   c.value=params.get(c.name)||"";
@@ -141,10 +144,17 @@ FILTERS = """
  function filter(update){
   get("wake-context").hidden=town.value!=="wake-all";
   const terms=query.value.trim().toLowerCase().split(/\\s+/).filter(Boolean);
+  const scoped=cards.filter(card=>inScope(card)&&terms.every(t=>card.dataset.key.toLowerCase().includes(t)));
+  const scopeSet=new Set(scoped);
+  for(const button of quick){
+   const value=button.dataset.filter;
+   button.querySelector("span").textContent=scoped.filter(card=>matchStatus(card.dataset.status,value)).length.toLocaleString();
+   button.setAttribute("aria-pressed",String(status.value===value));
+  }
+  get("business-scope").textContent=(town.options[town.selectedIndex]?.textContent||"All locations")+" · "+scoped.length+" matching records before status filter";
   let n=0;
   for(const card of cards){
-   card.hidden=!!(!inScope(card)||(status.value&&card.dataset.status!==status.value)
-     ||!terms.every(t=>card.dataset.key.toLowerCase().includes(t)));
+   card.hidden=!scopeSet.has(card)||!matchStatus(card.dataset.status,status.value);
    if(!card.hidden)n++;
   }
   const updates=[...document.querySelectorAll("#development-updates article")];
@@ -175,15 +185,15 @@ def generate(root=ROOT):
     wake_towns = wake_scope(root)
     places = '<option value="wake-all">Wake area · primary municipalities</option>' + "".join(f'<option>{e(t)}</option>' for t in sorted({r["town"] for r in rows}))
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in STATUS.items())
-    if any(b["review_due"] for b in rows):
-        options += '<option value="review_due">Review due</option>'
+    options += '<option value="planning">Planning &amp; review</option><option value="review_due">Review due</option>'
     body = f"""<style>#directory article[hidden],#development-updates[hidden],#development-updates article[hidden]{{display:none!important}}#directory article{{scroll-margin-top:90px}}#directory article:target{{outline:3px solid var(--brand)}}
 #directory strong{{color:var(--brand);font-size:14px}}#directory h2{{margin-top:6px}}
 #business-query{{width:100%;min-width:0}}#business-controls{{display:flex;align-items:end;gap:10px;flex-wrap:wrap}}
-#business-controls select{{display:block;max-width:100%}}</style>
+#business-controls select{{display:block;max-width:100%}}#business-quick{{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr));gap:8px}}#business-quick button{{border:1px solid var(--line,#9ba9a7);border-radius:12px;padding:12px;text-align:left;background:var(--panel,transparent);color:inherit;font:inherit;cursor:pointer}}#business-quick button[aria-pressed=true]{{outline:2px solid var(--brand,#008578);outline-offset:-2px;font-weight:700}}#business-quick span{{display:block;font-size:1.35rem;font-weight:750}}#business-overview{{margin:20px 0}}</style>
 <p>Search proposals, site plans, tenant announcements and reported openings. Each status reflects the source on the date shown. An announcement does not confirm an opening.</p>
 <p><a href="../search/?openings=1">Town-reported openings</a> · <a href="?town=wake-all">Wake County area</a> · <a href="https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/SUBDIV_APP/FeatureServer">Wake subdivision GIS</a> · <a href="../announcement-leads/">Announcement leads</a></p>
 <p id="wake-context" hidden>Includes the 12 municipalities with Wake as their primary county. Some locations cross county lines. <a href="../counties/wake/">See all 15 municipalities</a> · <a href="../county-leads/wake/">County commercial permits</a></p>
+<section id="business-overview" aria-labelledby="business-overview-title"><h2 id="business-overview-title">What's coming to your community?</h2><p>Choose a category to explore source-linked business records. Counts reflect the selected location and search, not a forecast of openings.</p><div id="business-quick" class="grid"><button type="button" data-filter="" aria-pressed="true">All records <span></span></button><button type="button" data-filter="coming_soon" aria-pressed="false">Coming soon <span></span></button><button type="button" data-filter="announced" aria-pressed="false">Announced <span></span></button><button type="button" data-filter="open" aria-pressed="false">Verified open <span></span></button><button type="button" data-filter="planning" aria-pressed="false">Planning &amp; review <span></span></button><button type="button" data-filter="review_due" aria-pressed="false">Review due <span></span></button></div><p id="business-scope" role="status"></p></section>
 <label for="business-query">Business, development, address or shopping center</label><input id="business-query" name="q" type="search" placeholder="Try Gold Leaf Crossing">
 <div id="business-controls"><label>Location<select id="business-town" name="town"><option value="">All locations</option>{places}</select></label>
 <label>Status<select id="business-status" name="status"><option value="">All statuses</option>{options}</select></label>
