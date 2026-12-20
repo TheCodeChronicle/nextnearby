@@ -144,15 +144,15 @@ def normalize(data,boundaries,cities,approved,today):
     return out,pending
 
 
-def pending_municipal_counts(data,boundaries,cities,approved):
-    """Count unreviewed cases by consistent official municipal polygon, not postal address."""
+def pending_municipal_cases(data,boundaries,cities,approved):
+    """List unreviewed public application identifiers by consistent municipal polygon."""
     grouped=defaultdict(list)
     for f in data:
         ref=f.get("attributes",{}).get("PROJECT_NO")
-        if ref and ref not in approved:
+        if isinstance(ref,str) and re.fullmatch(r"[A-Z0-9-]{3,40}",ref) and ref not in approved:
             grouped[ref].append(f)
-    counts=defaultdict(int)
-    for parts in grouped.values():
+    cases=defaultdict(list)
+    for ref,parts in grouped.items():
         points=[representative(f) for f in parts]
         if not all(points):
             continue
@@ -160,8 +160,12 @@ def pending_municipal_counts(data,boundaries,cities,approved):
         if len(matches)==1:
             city=next(iter(matches))
             if city in MUNICIPALITIES:
-                counts[city.lower()]+=1
-    return dict(counts)
+                cases[city.lower()].append(ref)
+    return {slug:sorted(refs) for slug,refs in cases.items()}
+
+
+def pending_municipal_counts(data,boundaries,cities,approved):
+    return {slug:len(refs) for slug,refs in pending_municipal_cases(data,boundaries,cities,approved).items()}
 
 
 def refresh(root=ROOT,fetch=fetch_json):
@@ -170,7 +174,9 @@ def refresh(root=ROOT,fetch=fetch_json):
     try:
         inventory=download(fetch)
         rows,pending=normalize(*inventory,rules,today)
-        candidate_counts=pending_municipal_counts(*inventory,rules)
+        candidate_cases=pending_municipal_cases(*inventory,rules)
+        candidate_counts={slug:len(refs) for slug,refs in candidate_cases.items()}
+        print("Municipal candidates requiring review:",candidate_cases)
         if not any(rows.values()):
             raise ValueError("No verified matches")
         print("Harnett application checks:",sum(map(len,rows.values())),"matched.",pending)
@@ -186,6 +192,7 @@ def refresh(root=ROOT,fetch=fetch_json):
         state["supplement_checked"]=today.isoformat()
         if rows is not None:
             state["supplement_pending_review"]=candidate_counts.get(slug,0)
+            state["supplement_pending_case_ids"]=candidate_cases.get(slug,[])
         state["supplement_coverage"]="source_error" if rows is None else "review" if candidate_counts.get(slug,0) else "empty_source"
         if rows is not None and rows.get(slug):
             current=[r for r in rows[slug] if not previous.get(r["key"],{}).get("manual_review")]

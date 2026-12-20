@@ -21,7 +21,7 @@ export function dataHealth({source,town,registry,projects},asOf){
   else if(status==="unknown"||status==="review"){priority=5;action="Review source configuration and evidence";}
   else if(days!==null&&days>7){priority=6;action="Recheck last successful extraction";}
   else return [];
-  return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,lastSuccess:s.last_success||null,checked:s.checked||null}];
+  return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,pendingCaseIds:Array.isArray(s.pending_case_ids)?s.pending_case_ids.filter(v=>typeof v==="string"&&/^[A-Z0-9-]{3,40}$/.test(v)):[],lastSuccess:s.last_success||null,checked:s.checked||null}];
  }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));

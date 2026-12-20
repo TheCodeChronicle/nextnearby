@@ -41,6 +41,7 @@ def main():
             row["last_success"]=state.get(prefix+"_success")
             if key=="supplement_coverage" and town.get("county")=="Harnett":
                 row["pending_review_count"]=state.get("supplement_pending_review",0)
+                row["pending_case_ids"]=state.get("supplement_pending_case_ids",[])
             if kind=="Development map" and row["status"]=="not_connected":
                 supplements={
                     "Durham":[("durham-region","Combined city/county planning")],

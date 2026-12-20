@@ -777,7 +777,7 @@ function dataHealthDraw(){
  node('h3','Source repair queue',repair);
  node('p',matches.length+' matching source review tasks · no automatic status changes.',repair);
  const list=node('div','',repair);list.style.maxHeight='420px';list.style.overflow='auto';
- for(const x of matches){const card=node('article','',list);node('h3',x.area+' · '+x.source,card);node('p','Priority '+x.priority+' · '+x.status.replaceAll('_',' ')+' · '+x.action,card);node('p','Last success: '+(x.lastSuccess||'unknown')+' · Last check: '+(x.checked||'unknown'),card);}
+ for(const x of matches){const card=node('article','',list);node('h3',x.area+' · '+x.source,card);node('p','Priority '+x.priority+' · '+x.status.replaceAll('_',' ')+' · '+x.action,card);node('p','Last success: '+(x.lastSuccess||'unknown')+' · Last check: '+(x.checked||'unknown'),card);if(x.pendingCaseIds?.length)node('p','Public case references awaiting review: '+x.pendingCaseIds.join(', '),card);}
  const root=el('dataHealthAreas');root.replaceChildren();
  const q=el('dataHealthQuery').value.trim().toLowerCase();
  for(const a of d.areas.filter(x=>x.name.toLowerCase().includes(q))){

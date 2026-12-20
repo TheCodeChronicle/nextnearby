@@ -46,6 +46,7 @@ class HarnettTests(unittest.TestCase):
     def test_pending_candidates_are_not_published(self):
         self.city[0]["attributes"]["CITY"]="Angier"
         self.assertEqual(h.pending_municipal_counts([self.part,self.part],self.township,self.city,{}),{"angier":1})
+        self.assertEqual(h.pending_municipal_cases([self.part,self.part],self.township,self.city,{}),{"angier":["SITE2601-0001"]})
         self.assertEqual(h.pending_municipal_counts([self.part],self.township,self.city,self.rules),{})
         self.assertEqual(h.pending_municipal_counts([dict(self.part,geometry=None)],self.township,self.city,{}),{})
         rows,_=h.normalize([self.part],self.township,self.city,{},DAY)
