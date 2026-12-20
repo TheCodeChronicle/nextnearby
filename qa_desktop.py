@@ -40,6 +40,16 @@ try:
                     else:
                         assert a["y"]+a["height"]<=b["y"]+1,(path,width,a,b)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                for path,nav_selector,grid_selector in [
+                    ("/fuquay-varina/",".town-bottom","#businesses .grid"),
+                    ("/business-verification/",".bottom-nav","#directory")]:
+                    page.goto(base+path)
+                    nav=page.locator(nav_selector).bounding_box()
+                    assert nav and (nav["y"]<2 if width>=1100 else nav["y"]+nav["height"]>=899),(path,width,nav)
+                    if width>=1100:
+                        cols=page.locator(grid_selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
+                        assert cols==3,(path,width,cols)
+                    assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
                 page.close()
             print(f"PASS desktop/mobile geometry at {width}px (light and dark)")
         browser.close()

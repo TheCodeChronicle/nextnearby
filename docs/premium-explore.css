@@ -121,3 +121,17 @@ body:has(#project-panel[open]){overflow:hidden}
  .desktop-map-results #map-list{max-height:clamp(350px,55vh,700px)}
  .desktop-map-results h2{margin-bottom:12px}
 }
+
+/* Desktop business directory: clearer hierarchy and consistently sized cards. */
+@media(min-width:1100px){
+ .premium-explore main:has(>#directory) #business-overview{padding:20px;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+ .premium-explore main:has(>#directory) #business-quick{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .premium-explore main:has(>#directory) #business-quick button{min-width:0;background:var(--bg)}
+ .premium-explore #business-controls{padding:12px 0 16px;gap:14px}
+ .premium-explore #business-controls label{flex:1 1 180px;min-width:0;margin:0}
+ .premium-explore #business-controls select{width:100%;margin-top:6px}
+ .premium-explore #directory{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .premium-explore #directory article{padding:20px;min-width:0}
+ .premium-explore #directory article h2{font-size:20px;line-height:1.25}
+ .premium-explore #opening-calendar{padding:16px 20px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+}
