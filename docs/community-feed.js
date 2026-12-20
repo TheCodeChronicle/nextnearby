@@ -13,14 +13,29 @@ function communityFilter(rows,{scope,kind,towns}){
  return rows.filter(r=>(scope!=="following"||towns.has(r.slug))&&(!kind||r.group===kind));
 }
 function communityChanges(rows,reviewed){return reviewed===null?[]:rows.filter(r=>!reviewed.has(communityKey(r)));}
+function previewRows(matches,unseen,limit=3){
+ const score=r=>(unseen.has(communityKey(r))?4:0)+(r.event==="Recorded status changed"?2:0)+(r.group==="business"?1:0);
+ const ranked=[...matches].sort((a,b)=>score(b)-score(a)||b.date.localeCompare(a.date));
+ const seen=new Set(),places=new Set(),first=[],rest=[];
+ for(const r of ranked){
+  const id=r.id||communityKey(r);
+  if(seen.has(id))continue;
+  seen.add(id);
+  (places.has(r.slug)?rest:first).push(r);
+  places.add(r.slug);
+ }
+ return first.concat(rest).slice(0,limit);
+}
 if(typeof document!=="undefined")(()=>{
  const el=id=>document.getElementById(id),scope=el("community-scope"),kind=el("community-kind"),status=el("community-status"),out=el("community-results"),button=el("community-reviewed"),more=el("community-more");
  if(!scope)return;
  const key="nextnearby-community-reviewed-v1";
- let rows=[],reviewed=null,loaded=false;
+ let rows=[],reviewed=null,loaded=false,visible=[],openings=[],manual=false;
+ const spotlight=document.createElement("div");
+ spotlight.className="community-spotlight";out.before(spotlight);
  const visitKey="nextnearby-community-visit-v1";let previous=null;try{const v=JSON.parse(localStorage.getItem(visitKey)||"null");if(Array.isArray(v)&&v.every(x=>typeof x==="string"))previous=new Set(v)}catch{}
  function read(){try{const raw=JSON.parse(localStorage.getItem(key)||"null");return Array.isArray(raw)&&raw.every(x=>typeof x==="string")?new Set(raw):null}catch{return null}}
- function write(){try{const matches=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:towns()});const next=new Set([...(reviewed||[]),...matches.map(communityKey)]);const retained=rows.map(communityKey).filter(k=>next.has(k));localStorage.setItem(key,JSON.stringify(retained));reviewed=new Set(retained);return true}catch{return false}}
+ function write(){try{const next=new Set([...(read()||[]),...visible.map(communityKey)]);const retained=rows.map(communityKey).filter(k=>next.has(k));localStorage.setItem(key,JSON.stringify(retained));reviewed=new Set(retained);return true}catch{return false}}
  const towns=()=>new Set(window.NextNearbyTowns?.read().map(t=>t.slug)||[]);
  const add=(p,t,v)=>{const n=document.createElement(t);n.textContent=v;p.append(n);return n};
  function show(){
@@ -30,22 +45,43 @@ if(typeof document!=="undefined")(()=>{
   out.replaceChildren();
   status.textContent=scope.value==="following"&&!followed.size?"Follow towns to personalize this feed.":matches.length.toLocaleString()+" recorded updates in the last 30 days"+(reviewed!==null?" · "+changes.length+" unreviewed":" · First visit: recent activity");
   if(since!==null)status.textContent+=" · "+since+" new since previous homepage visit";
-  const ordered=[...changes,...matches.filter(r=>!unseen.has(communityKey(r)))];
-  for(const r of ordered.slice(0,6)){
+  visible=previewRows(matches,unseen);
+  spotlight.replaceChildren();spotlight.hidden=true;
+  if(scope.value==="following"&&(!kind.value||kind.value==="business")){
+   const item=openings.find(x=>followed.has(x.slug)&&/^[a-z0-9-]+$/.test(x.id));
+   if(item){
+    spotlight.hidden=false;
+    add(spotlight,"small","BUSINESS WATCH · "+item.town);
+    add(spotlight,"a",item.name+" ↗").href="businesses/"+item.id+"/";
+    add(spotlight,"span",item.status==="coming_soon"?"Listed as coming soon":"Announced · opening date not confirmed");
+   }
+  }
+  for(const r of visible){
    const a=add(out,"article","");a.className="community-item";
    const meta=add(a,"small",r.date+" · "+r.event+(unseen.has(communityKey(r))?" · New to you":""));if(unseen.has(communityKey(r)))meta.className="community-new";
    add(a,"h3",r.name);add(a,"p",r.town+" · "+({business:"Commercial",homes:"Housing",other:"Other development"}[r.group]));
    if(r.stage)add(a,"p",(r.previous_stage?r.previous_stage+" → ":"Recorded status: ")+r.stage);
    if(r.group==="business")add(a,"p","A recorded development update does not confirm a business opening.");
-   add(a,"a","Find project and source records").href="search/?"+new URLSearchParams({q:r.name,town:r.town});
+   const target=/^[a-f0-9]{32}$/.test(r.id)?(r.detail?"project/"+r.id+"/":"search/#project="+r.id):r.slug+"/";
+   add(a,"a","View record →").href=target;
   }
   if(!matches.length)add(out,"p","No matching published observations. Try all communities or another development type; records may be incomplete.");
-  more.href="updates/?"+new URLSearchParams({days:"30",...(scope.value==="following"?{following:"1"}:{})});
-  button.hidden=!rows.length||!matches.length||(reviewed!==null&&!changes.length);
+  more.href="updates/?"+new URLSearchParams({days:"30",...(kind.value?{group:kind.value}:{}),...(scope.value==="following"?{following:"1"}:{})});
+  button.textContent="Mark shown updates reviewed";
+  button.hidden=!visible.some(r=>!reviewed?.has(communityKey(r)));
  }
  scope.value=towns().size?"following":"all";reviewed=read();
- scope.addEventListener("change",show);kind.addEventListener("change",show);
- window.addEventListener("nextnearby-town",show);window.addEventListener("storage",()=>{reviewed=read();show()});
+ scope.addEventListener("change",()=>{manual=true;show()});kind.addEventListener("change",show);
+ function reconcile(){
+  if(!manual)scope.value=towns().size?"following":"all";
+  reviewed=read();show();
+ }
+ window.addEventListener("nextnearby-town",reconcile);
+ window.addEventListener("storage",e=>{if(!e.key||e.key===key||e.key==="nextnearby-followed-towns-v1")reconcile()});
+ window.addEventListener("pageshow",e=>{if(e.persisted)reconcile()});
+ fetch("updates/opening-cards.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(data=>{
+  if(Array.isArray(data)){openings=data;show()}
+ }).catch(()=>{});
  button.addEventListener("click",()=>{if(write())show();else status.textContent="Unable to save reviewed updates on this device."});
  fetch("updates/events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();rows=communityEvents(data,communityToday());loaded=true;show();try{localStorage.setItem(visitKey,JSON.stringify(rows.map(communityKey)))}catch{}}).catch(()=>{status.textContent="The feed could not load. You can still browse all updates and business records.";});
 })();

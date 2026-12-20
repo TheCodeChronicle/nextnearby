@@ -5,3 +5,11 @@ test('deduplicates observations and excludes future, stale and invalid records',
 test('followed communities and category combine without guessing location',()=>{const rows=[row,{...row,slug:'cary',town:'Cary',group:'homes'}];assert.equal(ctx.communityFilter(rows,{scope:'following',kind:'business',towns:new Set(['apex'])}).length,1);assert.equal(ctx.communityFilter(rows,{scope:'following',kind:'',towns:new Set()}).length,0);});
 test('first visit is not labeled new and changed status creates a new observation',()=>{assert.equal(ctx.communityChanges([row],null).length,0);const seen=new Set([ctx.communityKey(row)]);assert.equal(ctx.communityChanges([row,{...row,event:'Recorded status changed',stage:'approved'}],seen).length,1);});
 test('Eastern calendar handles UTC rollover',()=>assert.equal(ctx.communityToday(new Date('2026-12-20T02:00:00Z')),'2026-12-19'));
+
+test('preview prioritizes unread changes, shares space and keeps projects distinct',()=>{
+ const status={...row,event:'Recorded status changed',id:'a'};
+ const rows=[{...row,id:'a'},status,{...row,id:'b'},{...row,id:'c',slug:'dunn'},{...row,id:'d'}];
+ const result=ctx.previewRows(rows,new Set([ctx.communityKey(status)]));
+ assert.equal(result.length,3);assert.equal(result[0],status);
+ assert.equal(result[1].slug,'dunn');assert.equal(new Set(result.map(r=>r.id)).size,3);
+});

@@ -52,6 +52,21 @@ def main():
             visit("/report-update/")
             assert page.locator("#tip-send").is_enabled()
             assert page.locator("#tip-source").get_attribute("required") is not None
+            # Controlled local observations keep this independent of municipal refreshes.
+            from datetime import datetime
+            from zoneinfo import ZoneInfo
+            today=datetime.now(ZoneInfo("America/New_York")).date().isoformat()
+            sample=[dict(id=f"{i:032x}", town="Clayton", slug="clayton", name=f"Sample {i}", date=today, event="Record added", group="business") for i in range(6)]
+            page.route("**/updates/events.json",lambda route:route.fulfill(json=sample))
+            page.route("**/updates/opening-cards.json",lambda route:route.fulfill(json=[dict(slug="clayton",town="Clayton",name="Sample shop",status="announced",id="sample")]))
+            page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'}]))""")
+            visit("/")
+            page.wait_for_selector("#community-results article",state="attached")
+            assert page.locator("#community-scope").input_value()=="following"
+            assert page.locator("#community-results article").count()==3
+            page.wait_for_selector(".community-spotlight a",state="attached")
+            page.locator("#community-reviewed").evaluate("e=>e.click()")
+            assert page.evaluate("JSON.parse(localStorage.getItem('nextnearby-community-reviewed-v1')).length")==3
             assert not errors,errors
             browser.close()
     finally:
