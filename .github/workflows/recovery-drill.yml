@@ -12,6 +12,8 @@ on:
       - 'test_commercial_backup.py'
       - 'test_protected_backup.py'
       - 'recovery_drill.py'
+      - 'ops/nn_recovery_v1.sql'
+      - 'RECOVERY.md'
       - 'test_recovery_drill.py'
 permissions:
   contents: read

@@ -199,6 +199,22 @@ http.createServer({requestTimeout:30000,headersTimeout:15000,maxHeaderSize:16384
  });
 }).listen(Number(process.env.PORT||10000),'0.0.0.0');
 
+// Exercise the deployed read-only owner handler without sending a bearer key
+// over the network, exposing a test route or logging response content.
+async function checkOwnerRead(){
+ let passed=false;
+ try{
+  let status;
+  const req={method:'POST',url:'/security-health',headers:{authorization:'Bearer '+key.toString()}};
+  await handle(req,{
+   setHeader(){},writeHead(code){status=code},
+   end(body){passed=status===200 && JSON.parse(body).controls?.ownerKey===true}
+  });
+ }catch{passed=false}
+ console.log('NN_OWNER_READ '+(passed?'ok':'failed'));
+}
+if(process.env.RENDER==='true')void checkOwnerRead();
+
 // Free instances may sleep. Also check on owner report load.
 setTimeout(checkSEO,8000).unref();
 setInterval(checkSEO,21600000).unref();

@@ -427,8 +427,16 @@
    showBusinesses(r,dialog);
    if(r.opening_source?.startsWith("https://"))node("a","Opening source",dialog).href=r.opening_source;
    const milestones=node("section","Loading milestones…",dialog);
-   if(r.date_conflict)milestones.textContent="Timeline unavailable because source dates are out of sequence.";
+   if(r.date_conflict){
+    milestones.textContent="Timeline unavailable because source dates are out of sequence.";
+    const labels=new Map([["proposed","Proposal"],["approved","Approval"],["construction_start","Construction start"],["completed","Completion"]]);
+    for(const pair of Array.isArray(r.date_conflict_pairs)?r.date_conflict_pairs:[]){
+     if(!labels.has(pair?.earlier_field)||!labels.has(pair?.later_field))continue;
+     node("p",labels.get(pair.earlier_field)+" "+pair.earlier_date+" follows "+labels.get(pair.later_field)+" "+pair.later_date+".",milestones);
+    }
+   }
    else dates(r,milestones);
+   if(r.date_evidence?.startsWith("https://www.apexnc.org/"))node("a","Town submission report",dialog).href=r.date_evidence;
    if(r.record_source?.startsWith("https://"))node("a","Project source",dialog).href=r.record_source;
    if(/^[a-z0-9-]+$/.test(r.slug))node("a","View town records",dialog).href="../"+r.slug+"/";
    const actions=node("div","",dialog);actions.className="project-actions";

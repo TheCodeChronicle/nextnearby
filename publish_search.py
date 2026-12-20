@@ -57,6 +57,8 @@ def collect(root, timeline=None, today=None):
                 rows[-1]["township"]=p["township"]
             if slug=="harnett-county":
                 rows[-1]["kind"]="County development record"
+            if evidence := source_records.date_evidence(town["name"], p):
+                rows[-1]["date_evidence"] = evidence
             record_url = source_records.public_url(town["name"],p)
             if isinstance(record_url,str) and record_url.startswith("https://"):
                 rows[-1]["record_source"] = record_url

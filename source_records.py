@@ -6,7 +6,7 @@ import wakeforest, wendellmap, zebulonmap
 
 LAYERS = {
     ("Apex","fid"): (apexmap.LAYER,"FID,Name,Status"),
-    ("Clayton","oid"): (claytonmap.LAYER,"OBJECTID,Development_Name,Permit_ID,Status"),
+    ("Clayton","oid"): (claytonmap.LAYER,"OBJECTID,Development_Name,Permit_ID,Status,Submittal_Date,Approved_Date"),
     ("Durham","case"): (durhammap.LAYER,"OBJECTID,A_NUMBER,A_PROJECT_NAME,AppType,A_STATUS_DATE"),
     ("Garner","oid"): (garnermap.LAYER,"OBJECTID,Proj_Name,CaseNumber,Phase"),
     ("Rolesville","oid"): (rolesvillemap.LAYER,"OBJECTID,DevName,Case_,Zoning"),
@@ -35,6 +35,14 @@ def link(town, record):
     if town=="Durham" and re.fullmatch("[A-Za-z0-9-]+",number):
         query["where"]=f"A_NUMBER='{number}'"
     return layer+"/query?"+urlencode(query)
+
+
+def date_evidence(town, record):
+    """Keep the plan link alongside the evidence used for dates."""
+    if (town == "Apex" and record.get("id") == 574 and record.get("name") == "Ashburn"
+            and (record.get("dates") or {}).get("proposed") == "2024-06-03"):
+        return "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=7"
+    return None
 
 
 def conflict_pairs(record, placeholder=None):

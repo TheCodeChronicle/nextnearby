@@ -452,6 +452,17 @@ with sync_playwright() as p:
   assert a.locator("#project-panel").evaluate("e=>e.scrollWidth<=e.clientWidth")
   a.keyboard.press("Escape")
   a.wait_for_selector("#project-panel[open]",state="hidden")
+  for record in projects:
+   if not record.get("date_conflict"): continue
+   assert not history["months"].get(record["id"])
+   a.goto(f'http://127.0.0.1:{srv.server_port}/search/#project='+record["id"])
+   panel=a.locator("#project-panel[open]")
+   panel.get_by_text(record["name"],exact=True).first.wait_for(timeout=5000)
+   detail=panel.inner_text()
+   assert "out of sequence" in detail
+   for pair in record["date_conflict_pairs"]:
+    assert pair["earlier_date"] in detail and pair["later_date"] in detail
+   assert panel.evaluate("e=>e.scrollWidth<=e.clientWidth")
   a.close()
  b.close()
 srv.shutdown()

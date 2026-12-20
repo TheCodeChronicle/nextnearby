@@ -51,6 +51,20 @@ def validate(kind, raw, today):
             data = data.get(key)
         if not isinstance(data,list) or not data or any(not isinstance(r,dict) or not isinstance(r.get("id"),str) or not r["id"] for r in data): raise ValueError("Empty or invalid dataset records")
         if len({r["id"] for r in data})!=len(data): raise ValueError("Duplicate dataset record IDs")
+        if kind == "projects":
+            order = ["proposed", "approved", "construction_start", "completed"]
+            for row in data:
+                if not row.get("date_conflict"):
+                    continue
+                pairs = row.get("date_conflict_pairs")
+                if not isinstance(pairs, list) or not pairs:
+                    raise ValueError("Missing disputed dates")
+                for pair in pairs:
+                    if (not isinstance(pair, dict) or pair.get("earlier_field") not in order
+                            or pair.get("later_field") not in order
+                            or order.index(pair["earlier_field"]) >= order.index(pair["later_field"])
+                            or date.fromisoformat(str(pair.get("earlier_date"))) <= date.fromisoformat(str(pair.get("later_date")))):
+                        raise ValueError("Invalid disputed dates")
         return {"records":len(data)}
     elif kind=="source":
         data=json.loads(raw)

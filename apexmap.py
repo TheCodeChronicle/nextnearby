@@ -32,6 +32,13 @@ def record(f):
     if status in ("Approved", "Under Construction"):
         dates["approved"] = acted
     bits = []
+    # Apex Development Report, residential projects, p. 7, Mt. Zion Church Rd.
+    # Keep the GIS submission visible and stop applying this if the source changes.
+    if (a.get("FID"), c(a.get("Name")), dates["proposed"], dates["approved"]) == (
+            574, "Ashburn", "2026-07-23", "2025-10-29"):
+        dates["proposed"] = "2024-06-03"
+        bits.append("Original submittal June 3, 2024 per Apex Development Report, p. 7. "
+                    "The GIS layer lists July 23, 2026 after approval.")
     if c(a.get("Action_Taken")):
         bits.append(f"Latest action: {c(a['Action_Taken'])}" + (f" ({acted})." if acted else "."))
     if status == "Proposed" and raw and raw.lower() == "under study":

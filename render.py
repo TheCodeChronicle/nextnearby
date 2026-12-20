@@ -298,7 +298,7 @@ def dev_card(p, today):
     names = title_mentions(p)
     references = [n for n in mentions(p) if n not in names]
     st = effective_status(p)
-    from source_records import public_url, reversed_dates
+    from source_records import public_url, reversed_dates, conflict_pairs, date_evidence
     conflict = reversed_dates(p, PLACEHOLDER_DATE)
     stage = STATUS_STAGE.get(st, -1)
     label = STATUS_LABEL.get(st, p["status"] or "Status unknown")
@@ -334,6 +334,12 @@ def dev_card(p, today):
     facts = []
     if conflict:
         facts.append("The source dates are out of sequence. Check the municipal record for the timeline.")
+        labels = dict((key, label) for label, key in STAGES)
+        for pair in conflict_pairs(p, PLACEHOLDER_DATE):
+            facts.append(esc(f"{labels[pair['earlier_field']]} {pair['earlier_date']} follows "
+                             f"{labels[pair['later_field']]} {pair['later_date']}"))
+    if evidence := date_evidence(T.get("name"), p):
+        facts.append(f'<a href="{esc(evidence)}">Town submission report</a>')
     if grp == 'business' and not businesses:
         facts.append(esc(opening_label(p)))
     if names:

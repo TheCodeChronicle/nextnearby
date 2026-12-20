@@ -2,6 +2,19 @@ import unittest
 from datetime import date
 from production_health import check,validate
 class ProductionHealthTest(unittest.TestCase):
+    def test_disputed_dates(self):
+        import json
+        row = dict(id="case", date_conflict=True)
+        with self.assertRaises(ValueError):
+            validate("projects",json.dumps([row]).encode(),date.today())
+        pair = dict(earlier_field="proposed", earlier_date="2025-10-01",
+                    later_field="approved", later_date="2024-10-01")
+        row["date_conflict_pairs"] = [pair]
+        self.assertEqual(validate("projects",json.dumps([row]).encode(),date.today()), {"records":1})
+        pair["earlier_date"] = "2023-10-01"
+        with self.assertRaises(ValueError):
+            validate("projects",json.dumps([row]).encode(),date.today())
+
     def test_retry(self):
         calls=[]
         def fetch(url):
