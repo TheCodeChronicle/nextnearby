@@ -7,6 +7,8 @@ on:
       - test_probe_ncdot.py
       - stage_ncdot.py
       - test_stage_ncdot.py
+      - publish_transportation.py
+      - test_publish_transportation.py
       - expansion_api_sources.json
       - .github/workflows/ncdot-validation.yml
 permissions:
@@ -19,8 +21,10 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest test_probe_ncdot test_stage_ncdot
+      - run: python3 -m unittest test_probe_ncdot test_stage_ncdot test_publish_transportation
       - name: Stage combined transportation dataset
         run: python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
       - name: Validate both feeds
         run: python3 probe_ncdot.py
+      - name: Validate public snapshot format without publishing
+        run: python3 publish_transportation.py "$RUNNER_TEMP/ncdot-staged.json"
