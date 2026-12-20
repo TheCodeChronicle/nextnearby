@@ -103,7 +103,10 @@ def check_browser(browser, width, disputed, health, local, key):
     # The deployed HTML and CSP run with a fresh profile and isolated backend.
     page.locator("#secret").fill(key)
     page.locator("#login button").click()
+    page.locator("#workspaceNav").wait_for()
+    page.locator("#workspaceSelect").select_option("business")
     page.locator("#office").wait_for()
+    page.locator("#workspaceSelect").select_option("quality")
     page.locator("#qualityReview select").wait_for()
     assert not page.locator("#secret").input_value()
     if disputed:

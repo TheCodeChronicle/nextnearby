@@ -19,6 +19,21 @@ try:
             page=browser.new_page(viewport={"width":width,"height":844},has_touch=width<900,is_mobile=width<900)
             page.route("**/*",lambda route:route.continue_() if route.request.url==base+"/dashboard.html" else route.abort())
             page.goto(base+"/dashboard.html")
+            assert page.locator('#workspaceNav').is_hidden()
+            assert page.locator('#office').is_hidden()
+            page.locator('#lockedImport summary').click()
+            page.locator('#openOffline').click()
+            assert page.locator('#reportImport').is_visible()
+            assert page.locator('#office').is_hidden()
+            assert page.locator('#dataHealthPanel').is_hidden()
+            # Use an isolated synthetic UI state to exercise view switching.
+            page.evaluate("ownerWorkspaceReady=true; el('workspaceNav').hidden=false; chooseWorkspace('overview')")
+            for name in ('business','moderation','quality','security','seo','traffic','geography','recovery','overview'):
+                page.locator('#workspaceSelect').select_option(name)
+                visible=page.locator('[data-workspace]:visible').count()
+                assert visible==(0 if name=='overview' else 1),(width,name,visible)
+            page.locator('#workspaceHome').click()
+            assert page.locator('#commandDirectory').is_visible()
             # Render tall fixtures into actual CSS containers, without logging in
             # or requesting owner APIs. Never change authentication in the app.
             page.evaluate("""()=>{
