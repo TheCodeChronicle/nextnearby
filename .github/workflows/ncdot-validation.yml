@@ -20,7 +20,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest test_probe_ncdot test_stage_ncdot
-      - name: Stage corridor dataset
+      - name: Stage combined transportation dataset
         run: python3 stage_ncdot.py --output "$RUNNER_TEMP/ncdot-staged.json"
       - name: Validate both feeds
         run: python3 probe_ncdot.py

@@ -1,4 +1,4 @@
-"""Stage verified STIP line attributes only. Never write into public project caches."""
+"""Stage verified STIP line and multipoint attributes. Never write into public project caches."""
 import json
 from collections import Counter
 import re
@@ -24,8 +24,8 @@ def county_summary(rows):
 
 def extract(source, fetch=fetch_json):
     meta=probe(source,fetch)
-    if source["geometry"]!="line" or not set(FIELDS).issubset({f["name"] for f in meta["fields"]}):
-        raise ValueError("Required corridor schema missing")
+    if source["geometry"] not in ("line","multipoint") or not set(FIELDS).issubset({f["name"] for f in meta["fields"]}):
+        raise ValueError("Required transportation schema missing")
     url=source["layer"]+"/query?"
     def query(**kw):
         response=fetch(url+urlencode({"f":"json",**kw}))
@@ -49,9 +49,29 @@ def extract(source, fetch=fetch_json):
             row={k:a.get(k) for k in FIELDS}
             row["TIP"]=str(row["TIP"] or "").strip().upper()
             row["SPOTID"]=str(row["SPOTID"] or "").strip()
+            row["source_layer"]=source["layer"]
             row["status"]="STIP program listing; actual construction status unverified"
             rows.append(row)
     return {"checked_at":datetime.now(timezone.utc).isoformat(),"publication_allowed":False,"source":source["layer"],"feature_count":len(rows),"distinct_tip_count":len({r["TIP"] for r in rows if r["TIP"]}),"missing_tip_count":sum(not r["TIP"] for r in rows),"county_labels":county_summary(rows),"missing_county_count":sum(not county_names(r.get("Counties")) for r in rows),"rows":rows}
+
+def combine(reports):
+    groups={}
+    unidentified=[]
+    for report in reports:
+        if report.get("publication_allowed") is not False:
+            raise ValueError("Expected staged data")
+        for row in report["rows"]:
+            if not row["TIP"]:
+                unidentified.append(row)
+                continue
+            groups.setdefault(row["TIP"],[]).append(row)
+    projects=[]
+    comparable=("Route","Description","Category","Mode","RightOfWayYear","ConstructionYear","ProjectCost","SPOTID")
+    for tip,rows in sorted(groups.items()):
+        counties=sorted({c for row in rows for c in county_names(row.get("Counties"))})
+        conflicts=[key for key in comparable if len({json.dumps(row.get(key),sort_keys=True) for row in rows if row.get(key) not in (None,"")})>1]
+        projects.append({"tip":tip,"counties":counties,"source_records":rows,"conflict_fields":conflicts,"status":"STIP program listing; actual construction status unverified"})
+    return {"checked_at":datetime.now(timezone.utc).isoformat(),"publication_allowed":False,"feature_count":sum(len(r["rows"]) for r in reports),"distinct_tip_count":len(projects),"missing_tip_count":len(unidentified),"cross_feed_tip_count":sum(len({r["source_layer"] for r in p["source_records"]})>1 for p in projects),"conflicting_tip_count":sum(bool(p["conflict_fields"]) for p in projects),"county_labels":county_summary([{"Counties":",".join(p["counties"])} for p in projects]),"projects":projects,"unidentified":unidentified}
 
 def main():
     import argparse
@@ -61,9 +81,11 @@ def main():
     path=args.output.resolve()
     if path==ROOT or ROOT in path.parents:
         raise SystemExit("Staging output must be outside repository")
-    source=next(s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"]=="ncdot-stip-2026-2035-lines")
-    report=extract(source)
+    sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in ("ncdot-stip-2026-2035-lines","ncdot-stip-2026-2035-points")]
+    if len(sources)!=2 or {s["geometry"] for s in sources}!={"line","multipoint"}:
+        raise ValueError("Both distinct source layers required")
+    report=combine([extract(s) for s in sources])
     path.write_text(json.dumps(report,ensure_ascii=False,allow_nan=False),encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k!="rows"},indent=2))
+    print(json.dumps({k:v for k,v in report.items() if k not in ("rows","projects","unidentified")},indent=2))
 if __name__=="__main__":
     main()

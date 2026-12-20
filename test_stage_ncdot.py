@@ -1,5 +1,5 @@
 import unittest
-from stage_ncdot import extract,FIELDS,county_names,county_summary
+from stage_ncdot import extract,FIELDS,county_names,county_summary,combine
 from probe_ncdot import HOST,PREFIX
 class StageTests(unittest.TestCase):
     source={"id":"lines","layer":"https://"+HOST+PREFIX+"1","geometry":"line","publication_allowed":False}
@@ -24,3 +24,15 @@ class StageTests(unittest.TestCase):
     def test_county_labels_preserve_source_values(self):
         self.assertEqual(county_names("Wake; Harnett, Wake"),["Harnett","Wake"])
         self.assertEqual(county_summary([{"Counties":"Wake; Harnett"},{"Counties":"Wake"},{"Counties":None}]),{"Harnett":1,"Wake":2})
+
+    def test_cross_feed_dedup_and_conflicts(self):
+        a={"TIP":"R-1","source_layer":"line","Counties":"Wake","ConstructionYear":"2027"}
+        b={"TIP":"R-1","source_layer":"point","Counties":"Harnett","ConstructionYear":"2029"}
+        c={"TIP":"","source_layer":"point"}
+        report=combine([{"publication_allowed":False,"rows":[a]},{"publication_allowed":False,"rows":[b,c]}])
+        self.assertEqual(report["distinct_tip_count"],1)
+        self.assertEqual(report["cross_feed_tip_count"],1)
+        self.assertEqual(report["missing_tip_count"],1)
+        self.assertEqual(report["projects"][0]["counties"],["Harnett","Wake"])
+        self.assertEqual(report["projects"][0]["conflict_fields"],["ConstructionYear"])
+        self.assertFalse(report["publication_allowed"])
