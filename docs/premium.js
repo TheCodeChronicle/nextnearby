@@ -29,6 +29,10 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
 })();
 "use strict";
 (()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");let theme="system";try{theme=localStorage.getItem("nextnearby-theme")||"system"}catch(e){}if(!["system","light","dark"].includes(theme))theme="system";function apply(){if(theme==="system")delete document.body.dataset.theme;else document.body.dataset.theme=theme;appearance.textContent=theme[0].toUpperCase()+theme.slice(1);appearance.setAttribute("aria-label","Appearance: "+theme+". Change appearance");}appearance.addEventListener("click",()=>{theme=["system","light","dark"][(["system","light","dark"].indexOf(theme)+1)%3];try{localStorage.setItem("nextnearby-theme",theme)}catch(e){}apply()});apply();for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
+const areaGrid=document.createElement("div");areaGrid.className="area-county-grid";
+sections[0]?.before(areaGrid);for(const section of sections)areaGrid.append(section);
+const showCounties=document.createElement("button");showCounties.type="button";showCounties.className="area-show-counties";showCounties.setAttribute("aria-expanded","false");areaGrid.after(showCounties);
+let allCounties=false;showCounties.addEventListener("click",()=>{allCounties=!allCounties;filter();});
 const normalize = text => text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
 function filter(){
   const q=normalize(input.value);
@@ -43,10 +47,13 @@ function filter(){
     if(card.parentElement.classList.contains("follow-wrapper"))card.parentElement.hidden=!match;
     if(match)seen.add(name);
   }
-  for(const section of sections){
-    section.hidden=!section.querySelector(".town:not([hidden])");
+  for(const [index,section] of sections.entries()){
+    section.hidden=!section.querySelector(".town:not([hidden])")||(!q&&!allCounties&&index>=6);
     if(q&&!section.hidden)section.querySelector("details").open=true;
   }
+  showCounties.hidden=!!q||sections.length<=6;
+  showCounties.textContent=allCounties?"Show fewer counties":"Show all "+sections.length+" listed counties";
+  showCounties.setAttribute("aria-expanded",String(allCounties));
   document.getElementById("town-results").textContent=seen.size+
     (q?" matching locations":" distinct locations in regional directories");
 }
