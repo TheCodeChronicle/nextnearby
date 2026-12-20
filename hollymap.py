@@ -34,6 +34,11 @@ HOMES = re.compile(
 
 def classify(description, name=""):
     text = f"{description or ''} {name or ''}"
+    # Infrastructure and road names are not commercial uses. DMX describes
+    # the district, not whether a residential rezoning includes a storefront.
+    if HOMES.search(text):
+        text = re.sub(r"\b(?:water distribution|store (?:road|rd)|DMX(?:-CU)? - Downtown Mixed Use)\b",
+                      " ", text, flags=re.I)
     if BUSINESS.search(text):
         return "business", "Commercial"
     if HOMES.search(text):

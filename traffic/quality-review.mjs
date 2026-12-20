@@ -23,7 +23,7 @@ export function qualityReview(projects,businesses,areas,asOf){
    const labels={proposed:'Proposal',approved:'Approval',construction_start:'Construction start',completed:'Completion'};
    const pairs=Array.isArray(p.date_conflict_pairs)?p.date_conflict_pairs.filter(x=>x&&Object.hasOwn(labels,x.earlier_field)&&Object.hasOwn(labels,x.later_field)&&typeof x.earlier_date==='string'&&typeof x.later_date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(x.earlier_date)&&/^\d{4}-\d{2}-\d{2}$/.test(x.later_date)):[];
    const evidence=pairs.map(x=>labels[x.earlier_field]+' '+x.earlier_date+' follows '+labels[x.later_field]+' '+x.later_date+'.').join(' ');
-   add('project_date_conflict',p.town,p.name,[p.id],(evidence?evidence+' ':'')+'Reported milestone dates conflict; verify original records before correcting.',[p.record_source]);
+   add('project_date_conflict',p.town,p.name,[p.id],(evidence?evidence+' ':'')+(p.date_context||'Reported milestone dates conflict; verify original records before correcting.'),[p.record_source,p.action_source]);
   }
  }
  for(const b of businesses){

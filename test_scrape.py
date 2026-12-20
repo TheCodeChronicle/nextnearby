@@ -375,6 +375,17 @@ class HollyMap(unittest.TestCase):
         layer = url.split("FeatureServer/")[1][0]
         return {"features": {"0": L0, "4": L4, "5": L5}[layer]}
 
+    def test_housing_with_noncommercial_keywords(self):
+        for description, name in [
+                ("Revision to water distribution layout", "Miami Blvd Multifamily-Amendment"),
+                ("66 detached residential lots & 23 townhomes", "Yates Store Road Subdivision Sketch Plan"),
+                ("DMX - Downtown Mixed Use to DMX-CU - Downtown Mixed Use Conditional Use", "The Nest Townhomes")]:
+            with self.subTest(name=name):
+                self.assertEqual(hollymap.classify(description, name)[0], "homes")
+                self.assertEqual(hollymap.classify(description + " and retail", name)[0], "business")
+        self.assertEqual(hollymap.classify("Mixed use with townhomes and shops")[0], "business")
+        self.assertEqual(hollymap.classify("Distribution center with lots")[0], "business")
+
     def test_classify_and_status(self):
         self.assertEqual(hollymap.classify("Commercial Subdivision.")[0], "business")
         self.assertEqual(hollymap.classify("Single Family subdivisions 221 lots.")[0], "homes")

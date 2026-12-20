@@ -3,7 +3,7 @@ from datetime import date
 from verified_tenants import tenants
 class TenantTests(unittest.TestCase):
     def test_split(self):
-        rows=tenants("Holly Springs",{"number":"18-DP-15"},date(2026,12,16))
+        rows=tenants("Holly Springs",{"number":"18-DP-15"},date(2026,12,20))
         self.assertEqual([r["status"] for r in rows],["open","coming_soon"])
     def test_scope(self):
         self.assertEqual(tenants("Other",{"number":"18-DP-15"},date(2026,12,16)),[])
@@ -13,7 +13,7 @@ class TenantTests(unittest.TestCase):
     def test_future(self):
         self.assertEqual(tenants("Holly Springs",{"number":"18-DP-15"},date(2026,12,15)),[])
     def test_oid_scoped(self):
-        rows=tenants("Wendell",{"id":142},date(2026,12,16))
+        rows=tenants("Wendell",{"id":142},date(2026,12,20))
         self.assertEqual(rows[0]["status"],"open")
         self.assertEqual(tenants("Other",{"id":142},date(2026,12,16)),[])
     def test_announced_not_open(self):
@@ -29,7 +29,7 @@ class TenantTests(unittest.TestCase):
         rows=tenants("Knightdale",{"id":42},date(2026,12,16))
         self.assertEqual([r["status"] for r in rows],["open","announced"])
     def test_gold_leaf_individual_tenants(self):
-        rows=tenants("Fuquay-Varina",{"id":159},date(2026,12,16))
+        rows=tenants("Fuquay-Varina",{"id":159},date(2026,12,20))
         self.assertGreaterEqual(len(rows),10)
         self.assertGreaterEqual(sum(r["status"]=="open" for r in rows),3)
     def test_academy_leases_not_open(self):
@@ -42,7 +42,7 @@ class TenantTests(unittest.TestCase):
         self.assertTrue(all(r["status"]=="open" for r in rows))
         self.assertEqual(len({r["location"] for r in rows}),4)
     def test_mavis_exact_application(self):
-        rows=tenants("Clayton",{"number":"2024-05-SP_CD"},date(2026,12,16))
+        rows=tenants("Clayton",{"number":"2024-05-SP_CD"},date(2026,12,20))
         self.assertEqual(rows[0]["status"],"open")
         self.assertIn("12821",rows[0]["location"])
     def test_garner_phase_two_not_open(self):

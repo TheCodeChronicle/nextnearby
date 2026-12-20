@@ -436,6 +436,10 @@
     }
    }
    else dates(r,milestones);
+   if(r.date_context && r.action_source?.startsWith("https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/")){
+    node("p",r.date_context,dialog);
+    node("a","City decision",dialog).href=r.action_source;
+   }
    if(r.date_evidence?.startsWith("https://www.apexnc.org/"))node("a","Town submission report",dialog).href=r.date_evidence;
    if(r.record_source?.startsWith("https://"))node("a","Project source",dialog).href=r.record_source;
    if(/^[a-z0-9-]+$/.test(r.slug))node("a","View town records",dialog).href="../"+r.slug+"/";

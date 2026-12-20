@@ -37,6 +37,22 @@ def link(town, record):
     return layer+"/query?"+urlencode(query)
 
 
+def action_context(town, record):
+    """Only annotate the exact GIS versions checked against signed city actions."""
+    if town != "Raleigh":
+        return None
+    dates = record.get("dates") or {}
+    key = (record.get("number"), dates.get("proposed"), dates.get("approved"))
+    actions = {
+        ("ASR-0026-2022", "2025-08-06", "2022-10-26"):
+            "Raleigh approved a revision on January 2, 2026. The original approval and later filing are separate events. The initial filing date remains unconfirmed.",
+        ("ASR-0059-2021", "2025-08-01", "2022-04-14"):
+            "Raleigh signed the approval on April 14, 2022. The 2025 GIS date cannot establish the original submission date.",
+    }
+    if key in actions:
+        return (actions[key], "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/" + key[0] + "_AA.pdf")
+
+
 def date_evidence(town, record):
     """Keep the plan link alongside the evidence used for dates."""
     if (town == "Apex" and record.get("id") == 574 and record.get("name") == "Ashburn"

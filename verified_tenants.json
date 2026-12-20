@@ -7,7 +7,7 @@
         "status": "open",
         "location": "2240 Ralph Stephens Road",
         "source": "https://www.lowes.com/store/NC-Holly-Springs/3316",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       },
       {
         "id": "wegmans",
@@ -15,7 +15,7 @@
         "status": "coming_soon",
         "location": "NC 55 and Ralph Stephens Road",
         "source": "https://www.wegmans.com/about-us/future-store-locations?embedded_webview=true",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       }
     ],
     "24-DP-04": [
@@ -25,7 +25,7 @@
         "status": "open",
         "location": "7004 GB Alford Highway",
         "source": "https://locations.53.com/nc/holly-springs/7004-gb-alford-highway.html",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       }
     ],
     "21-DP-08": [
@@ -101,7 +101,7 @@
         "status": "open",
         "location": "2060 Wendell Valley Boulevard",
         "source": "https://businessbranch.chase.com/nc/wendell/business/cbcb-Branch-21616",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       }
     ]
   },
@@ -113,7 +113,7 @@
         "status": "open",
         "location": "3200 Gold Ring Road",
         "source": "https://www.target.com/sl/fuquay-varina/2936",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       },
       {
         "id": "alpaca-chicken-gold-leaf",
@@ -311,7 +311,7 @@
         "status": "open",
         "location": "12821 US-70 Business Highway West",
         "source": "https://www.mavis.com/locations/clayton-nc/",
-        "verified": "2026-12-16"
+        "verified": "2026-12-20"
       }
     ]
   },

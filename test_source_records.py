@@ -23,3 +23,13 @@ class DateConflictTests(unittest.TestCase):
         self.assertTrue(date_evidence("Apex", row).endswith("#page=7"))
         for change in [dict(FID=575),dict(Name="Another plan"),dict(Action_Date=epoch("2025-11-01"))]:
             self.assertTrue(conflict_pairs(apexmap.record({"attributes":dict(attrs,**change)})))
+
+    def test_revision_context_stops_on_changed_dates(self):
+        from source_records import action_context
+        row = {"number":"ASR-0026-2022","dates":{"proposed":"2025-08-06","approved":"2022-10-26"}}
+        note, url = action_context("Raleigh",row)
+        self.assertIn("revision",note)
+        self.assertTrue(url.endswith("ASR-0026-2022_AA.pdf"))
+        self.assertIsNone(action_context("Cary",row))
+        row["dates"]["approved"]="2026-01-02"
+        self.assertIsNone(action_context("Raleigh",row))
