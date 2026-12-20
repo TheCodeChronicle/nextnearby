@@ -108,6 +108,28 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(len(minutes),1)
         self.assertEqual(durham.board_archive([agenda+link.replace("www.durhamnc.gov","example.org")],scrape.parse_listing,DAY)[1],[])
 
+    def test_durham_access_denial_stops_same_host_requests_and_keeps_other_sources(self):
+        from urllib.error import HTTPError
+        calls=[]
+        def fetch(url):
+            calls.append(url)
+            if url.startswith(durham.CENTER):
+                raise HTTPError(url,403,"Forbidden",{},None)
+            if url==durham.ONBASE:
+                row=dict(ID=774,Time="2026-12-21T19:00:00-05:00",Name="City Council Meeting",IsAgendaAvailable=True)
+                return ('showSearchResults(new SearchResults('+json.dumps({"Meetings":[row]})+'));').encode()
+            return b"feed"
+        town=dict(agendas=dict(feed="rss",keywords=[]),base="")
+        state=dict(agendas={},minutes=[dict(url="old",date="2025-01-01")])
+        rows,errors=durham.read(town,state,DAY,fetch,scrape.parse_listing,lambda *args: [])
+        self.assertEqual(sum(url.startswith(durham.CENTER) for url in calls),1)
+        self.assertEqual([r["id"] for r in rows],["onbase774"])
+        self.assertEqual(state["agenda_access_denials"],{"www.durhamnc.gov":403})
+        self.assertEqual(state["minutes_coverage"],"source_error")
+        self.assertEqual(state["minutes_checked"],DAY.isoformat())
+        self.assertEqual(state["minutes"],[dict(url="old",date="2025-01-01")])
+        self.assertTrue(set(durham.BOARDS)<=set(errors))
+
     def test_addressnc_transient_retry_and_access_denial(self):
         import addressnc
         from urllib.error import HTTPError

@@ -29,7 +29,8 @@ def main():
                              status=outcome,url="../"+slug+"/#agendas",checked=state.get("agenda_checked"),
                              last_success=state.get("agenda_success"),count=state.get("agenda_result_count"),
                              failures=state.get("agenda_errors",0),indexes=state.get("agenda_index_failures",[]),
-                             archive_gaps=state.get("agenda_archive_gaps",[])))
+                             archive_gaps=state.get("agenda_archive_gaps",[]),
+                             access_denials=state.get("agenda_access_denials",{})))
         for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue
@@ -82,6 +83,8 @@ def main():
             manual += '<p class="sub">'+str(int(r["pending_review_count"]))+' county application candidates need review before municipal publication.</p>'
         if r.get("failures"):
             manual += f'<p class="sub">{r["failures"]} retrieval errors. Check the meeting archive.</p>'
+        if r.get("access_denials"):
+            manual += '<p class="sub">Source access limited · '+render.esc(", ".join(host+" HTTP "+str(code) for host,code in r["access_denials"].items()))+'. Cached records retained; automated requests stopped for the affected host.</p>'
         if r.get("indexes"):
             manual += '<p class="sub">Unavailable indexes · '+render.esc(", ".join(r["indexes"]))+'</p>'
         for gap in r.get("archive_gaps",[]):

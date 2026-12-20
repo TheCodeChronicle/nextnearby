@@ -3,6 +3,7 @@ import json
 import re
 from datetime import date, timedelta
 from urllib.parse import urlsplit
+from urllib.error import HTTPError
 from html.parser import HTMLParser
 
 ONBASE = "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/"
@@ -98,12 +99,23 @@ def board_archive(pages, parse_center, today):
 def read(town, state, today, fetch, parse_center, parse_rss):
     ag = town["agendas"]
     errors = []
+    denied = {}
     def source(name, url, parse):
+        host = urlsplit(url).netloc
+        if host and host in denied:
+            errors.append(name)
+            return []
         try:
             rows = parse(fetch(url).decode("utf-8","replace"))
             if not rows:
                 raise ValueError("empty index")
             return rows
+        except HTTPError as exc:
+            if exc.code in (401,403,429) and host:
+                denied[host] = exc.code
+            print(f"Durham {name} unavailable: HTTP {exc.code}")
+            errors.append(name)
+            return []
         except (ValueError, KeyError, IndexError, TypeError, OSError) as exc:
             print(f"Durham {name} unavailable: {exc}")
             errors.append(name)
@@ -142,9 +154,11 @@ def read(town, state, today, fetch, parse_center, parse_rss):
         archive={x["url"]:x for x in state.get("minutes",[])+minutes}
         state["minutes"]=sorted(archive.values(),key=lambda x:x["date"],reverse=True)
         state["minutes_success"]=today.isoformat()
+    state["minutes_checked"]=today.isoformat()
     state["minutes_coverage"]=("source_error" if any(name in errors for name in BOARDS)
                                else "available" if minutes else "empty_source")
     meetings = source("OnBase",ONBASE,lambda s:council(s,today))
+    state["agenda_access_denials"] = dict(sorted(denied.items()))
     return merge(rss,center,meetings,state["agendas"],today), errors
 
 
