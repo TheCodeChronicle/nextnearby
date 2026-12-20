@@ -2,6 +2,7 @@
 from collections import Counter, defaultdict, deque
 from pathlib import Path
 import json
+from html import unescape
 import re
 from urllib.parse import urljoin, urlsplit
 from xml.etree import ElementTree
@@ -58,7 +59,8 @@ def verify(root):
         summaries.add(description)
         section = re.search(r'<section class="nn-local".*?</section>',html,re.S).group()
         for link in re.findall(r'href="(/[^"]*)"',section):
-            assert urljoin(site,link) in pages, (slug,link)
+            target = urlsplit(urljoin(site,unescape(link)))._replace(query='',fragment='').geturl()
+            assert target in pages, (slug,link)
     print(len(pages), "reachable pages,", len(single), "single-source pages,", max(depth.values()), "clicks maximum")
 
 if __name__ == "__main__":
