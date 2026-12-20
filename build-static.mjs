@@ -249,6 +249,43 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  for(const route of extraRoutes){const file=join('docs',route,'index.html'),html=readFileSync(file,'utf8');if(!html.includes('rel="canonical" href="'+publicUrl(route+'/')+'"'))throw Error('SEO canonical mismatch '+route)}
  for(const r of records){const route='businesses/'+r.id+'/';const html=readFileSync(join('docs',route,'index.html'),'utf8');if(!html.includes('rel="canonical" href="'+publicUrl(route)+'"'))throw Error('SEO detail canonical mismatch '+route)}
+
+ // Public SEO audit contains only route-level technical information, never visitor data.
+ const audit={built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
+ const titleRoutes=new Map();
+ const root=path.resolve('docs');
+ function fileFor(url){
+  const target=path.resolve(root,'.'+decodeURIComponent(url.pathname));
+  if(target!==root&&!target.startsWith(root+path.sep))return null;
+  if(!fs.existsSync(target))return null;
+  return fs.statSync(target).isDirectory()?join(target,'index.html'):target;
+ }
+ for(const href of urls){
+  const u=new URL(href),file=fileFor(u);
+  if(!file||!fs.existsSync(file)){audit.issues.push({route:u.pathname,issue:'Missing sitemap target'});continue}
+  const html=readFileSync(file,'utf8');
+  const generated=html.includes('data-nn-seo-generated');
+  if(generated)audit.generated++;
+  const canon=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
+  if(canon.length!==1||canon[0][0].match(/\bhref=["']([^"']+)["']/i)?.[1]!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});
+  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
+  if(!title)audit.issues.push({route:u.pathname,issue:'Missing title'});
+  else{if(!titleRoutes.has(title))titleRoutes.set(title,[]);titleRoutes.get(title).push(u.pathname)}
+  if(!/<meta\b[^>]*name=["']description["']/i.test(html))audit.issues.push({route:u.pathname,issue:'Missing description'});
+  if(generated){
+   for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
+    try{const dest=new URL(link.replaceAll('&amp;','&'),href);if(dest.origin!==base)continue;const target=fileFor(dest);if(!target||!fs.existsSync(target))audit.issues.push({route:u.pathname,issue:'Missing internal link',target:dest.pathname})}
+    catch{audit.issues.push({route:u.pathname,issue:'Malformed link'})}
+   }
+   for(const [,raw] of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/gi)){try{JSON.parse(raw)}catch{audit.issues.push({route:u.pathname,issue:'Invalid structured JSON'})}}
+  }
+ }
+ for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
+ writeFileSync('docs/seo-health.json',JSON.stringify(audit));
+ console.log('SEO audit: '+audit.total+' sitemap targets; '+audit.generated+' generated pages; '+audit.issues.length+' issues; '+audit.duplicateTitles.length+' duplicate title groups');
+ // Generated page regressions should fail deployment; pre-existing issues are reported for review.
+ const generatedIssues=audit.issues.filter(x=>/^\/(?:businesses|developments|projects|project|project-index)\//.test(x.route));
+ if(generatedIssues.length)throw Error('Generated SEO validation failed: '+JSON.stringify(generatedIssues.slice(0,8)));
  console.log('SEO expansion: '+developments.length+' development records, '+(extraRoutes.size-developments.length)+' hubs; generated route canonical checks passed');
  console.log('SEO build: '+records.length+' business detail pages, '+metadata+' metadata updates, '+urls.size+' sitemap URLs');
 }
