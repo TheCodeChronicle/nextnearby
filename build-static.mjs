@@ -25,6 +25,16 @@ function build(dir){
  }
 }
 build('docs');
+// Install community feed after the municipal homepage has been regenerated.
+{
+ const file='docs/index.html',html=readFileSync(file,'utf8');
+ if(!html.includes('id="community-feed"')){
+ const marker='<section class="business-preview">';
+ if(!html.includes(marker))throw Error('Community feed homepage anchor missing');
+ writeFileSync(file,html.replace(marker,"<section id=\"community-feed\" class=\"discovery\" aria-labelledby=\"community-heading\"><div class=\"section-head\"><h2 id=\"community-heading\">My Community Feed</h2><a href=\"#my-towns\">Choose towns &rsaquo;</a></div><p class=\"muted\">See recent recorded development changes. Personalization stays on this device; no account required.</p><div class=\"community-controls\"><label for=\"community-scope\">Communities</label><select id=\"community-scope\"><option value=\"all\">All communities</option><option value=\"following\">My towns</option></select><label for=\"community-kind\">Development type</label><select id=\"community-kind\"><option value=\"\">All types</option><option value=\"business\">Business</option><option value=\"homes\">Housing</option><option value=\"other\">Other</option></select></div><p id=\"community-status\" role=\"status\">Loading recorded updates…</p><div id=\"community-results\" class=\"community-results\"></div><p><button type=\"button\" id=\"community-reviewed\" hidden>Mark updates reviewed</button> <a id=\"community-more\" href=\"updates/?days=30\">View all recorded updates &rsaquo;</a></p><div class=\"business-tiles\"><a href=\"businesses/coming-soon/\">Coming soon</a><a href=\"business-verification/\">Business opening records</a><a href=\"saved/#update-inbox\">Watchlist updates</a><a href=\"transportation/\">Transportation program</a></div><noscript><p><a href=\"updates/\">Browse development updates</a> or <a href=\"business-verification/\">business opening records</a>.</p></noscript></section><link rel=\"stylesheet\" href=\"community-feed.css\"><script src=\"community-feed.js\" defer></script>"+marker));
+ }
+}
+
 writeFileSync('docs/robots.txt','User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
 console.log('NextNearby published at',base);
 

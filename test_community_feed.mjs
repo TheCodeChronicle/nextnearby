@@ -1,0 +1,7 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import vm from 'node:vm';import {readFileSync} from 'node:fs';
+const ctx=vm.createContext({});vm.runInContext(readFileSync(new URL('./docs/community-feed.js',import.meta.url),'utf8'),ctx);
+const row={date:'2026-12-20',name:'Oak shops',slug:'apex',town:'Apex',event:'Record added',group:'business',stage:'proposed'};
+test('deduplicates observations and excludes future, stale and invalid records',()=>{const r=ctx.communityEvents([row,row,{...row,date:'2026-12-21'},{...row,date:'2026-11-20'},{...row,slug:'../private'}],'2026-12-20');assert.equal(r.length,1);});
+test('followed communities and category combine without guessing location',()=>{const rows=[row,{...row,slug:'cary',town:'Cary',group:'homes'}];assert.equal(ctx.communityFilter(rows,{scope:'following',kind:'business',towns:new Set(['apex'])}).length,1);assert.equal(ctx.communityFilter(rows,{scope:'following',kind:'',towns:new Set()}).length,0);});
+test('first visit is not labeled new and changed status creates a new observation',()=>{assert.equal(ctx.communityChanges([row],null).length,0);const seen=new Set([ctx.communityKey(row)]);assert.equal(ctx.communityChanges([row,{...row,event:'Recorded status changed',stage:'approved'}],seen).length,1);});
+test('Eastern calendar handles UTC rollover',()=>assert.equal(ctx.communityToday(new Date('2026-12-20T02:00:00Z')),'2026-12-19'));
