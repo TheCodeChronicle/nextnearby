@@ -19,7 +19,22 @@
 .searchBars span{width:100%;background:#007568;border-radius:3px 3px 0 0;min-height:0}
 .searchBars button:is(:focus,:hover) span{background:#c45b22}
 @media(max-width:580px){#seoPanel .googleDates{grid-template-columns:minmax(0,1fr)}#seoPanel>article{padding:12px}#filters{grid-template-columns:minmax(0,1fr)}}
-#dataHealthPanel{margin:18px 0}#dataHealthAreas{max-height:480px;overflow:auto}#dataHealthAreas article{margin:8px 0}#dataHealthQuery{display:block;width:100%;margin:8px 0}#dataHealthCards{margin:12px 0}#dataHealthCards strong{font-size:24px}</style>
+#dataHealthPanel{margin:18px 0}#dataHealthAreas{max-height:480px;overflow:auto}#dataHealthAreas article{margin:8px 0}#dataHealthQuery{display:block;width:100%;margin:8px 0}#dataHealthCards{margin:12px 0}#dataHealthCards strong{font-size:24px}
+/* NN-STABILITY-04: owner controls remain readable at compact widths. */
+:where(button,input,select,textarea,summary,a):focus-visible{outline:3px solid #00665d;outline-offset:3px}
+button:not(.heat button):not(.searchBars button){min-height:44px}
+input,select,textarea{font-size:16px;min-width:0;max-width:100%}input[type=date]{min-width:0;max-width:100%;appearance:auto}
+#qualityReview,#tipsRows{min-width:0;max-width:100%;overflow-wrap:anywhere}
+#qualityReview>div,#tipsRows{max-height:540px;overflow:auto;overscroll-behavior:contain}
+#qualityReview article,#tipsRows article{margin:8px 0;padding:12px}
+#tipsRows button{margin:4px 6px 4px 0}
+#qualityReview select{width:100%;margin:6px 0}
+#office :is(section,article,details,div),#seoPanel :is(section,article,details,div){min-width:0}
+#flow .scroll,#seoTables .googleTable{max-width:100%;overscroll-behavior-inline:contain}
+@media(max-width:480px){#cards,#totals,#seoCards,#seoPerformance,.indexCards,#audience .audience-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#cards strong,#seoCards strong,#dataHealthCards strong{font-size:clamp(18px,6vw,26px);overflow-wrap:anywhere}#filters>*{width:100%}.googleActions>*{flex:1 1 100%;white-space:normal}.googleDates label{min-width:0}#office .ribbon{flex-wrap:wrap}.row>*{min-width:0}#intel b,#audience .row b{white-space:normal}#qualityReview>div,#tipsRows{max-height:440px}}
+@media(max-width:350px){#cards,#totals,#seoCards,#seoPerformance,.indexCards,#audience .audience-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
 <header>NextNearby / Private access</header><h1>Owner Command Center</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
 <p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>

@@ -95,3 +95,14 @@ body:has(#project-panel[open]){overflow:hidden}
 
 .premium-explore article[id^="nc-"]{scroll-margin-top:95px}
 .premium-explore article[id^="nc-"]:target{outline:3px solid var(--brand);outline-offset:2px}
+
+/* NN-STABILITY-04: compact screens and keyboard navigation. */
+.premium-explore :is(.filter-grid,.map-controls,.map-personal,.map-actions)>*{min-width:0;max-width:100%}
+.premium-explore select{min-width:0;max-width:100%}
+.premium-explore :is(select,button,input,summary,a):focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.premium-explore :is(.saved-links,.saved-tools,.map-actions) a{min-height:44px;display:inline-flex;align-items:center}
+.premium-explore .map-personal input[type=checkbox]{flex:none;width:20px;height:20px;min-height:20px}
+#development-map .leaflet-control-zoom a{width:36px;height:36px;line-height:36px}
+#development-map .leaflet-popup-content{max-width:calc(100vw - 100px);overflow-wrap:anywhere}
+@media(max-width:480px){.premium-explore .hero{padding:20px 16px}.premium-explore .filter-grid{grid-template-columns:minmax(0,1fr);gap:6px}.premium-explore .map-controls{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}.premium-explore .map-controls select{width:100%}.premium-explore .map-personal{align-items:stretch}.premium-explore .map-personal label{flex:1 1 100%;overflow-wrap:anywhere}.premium-explore .saved-tools>*{flex:1 1 100%}.premium-explore #map-list{max-height:440px}.premium-explore #project-panel{padding:14px;max-height:82dvh}.premium-explore .project-actions button{flex:1 1 100%}.trends button.trend-row{grid-template-columns:4.5em minmax(0,1fr) 2.8em;padding-inline:4px;gap:4px}.trend-stats strong{font-size:20px}.premium-explore .compare select{width:100%}}
+@media(prefers-reduced-motion:reduce){.premium-explore *{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}

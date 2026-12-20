@@ -29,6 +29,13 @@ def main():
                 assert page.locator("h1").count()>=1,path
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("horizontal overflow",path)
                 assert page.locator('a[href="/"],a[href="./"],a[href="../"]').count()>0,("no home link",path)
+            for width in (320, 430):
+                page.set_viewport_size({"width":width,"height":844})
+                for path in ("/","/search/","/report-update/","/commercial-properties/","/local-events/"):
+                    response=page.goto(base+path,wait_until="domcontentloaded")
+                    assert response and response.ok,path
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("compact overflow",width,path)
+            page.set_viewport_size({"width":390,"height":844})
             page.goto(base+"/business-discovery/")
             town=page.locator("#business-discovery-town")
             assert town.count()==1
