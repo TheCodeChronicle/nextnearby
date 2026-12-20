@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 BASE="https://nextnearby.onrender.com"
-CHECKS=[("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml")]
+CHECKS=[("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml"),("nearby","/nearby/","html"),("real estate","/real-estate/","html"),("business data","/business-verification/registry.json","registry"),("map data","/map/projects.json","map")]
 
 def validate(kind, raw, today):
     if kind=="html":
@@ -42,10 +42,15 @@ def validate(kind, raw, today):
             raise ValueError("Empty, oversized or duplicate sitemap")
         if BASE+"/" not in urls: raise ValueError("Homepage missing from sitemap")
         return {"sitemap_urls":len(urls)}
-    elif kind=="projects":
+    elif kind in ("projects","registry","map"):
         data=json.loads(raw)
-        if not isinstance(data,list) or not data or any(not isinstance(r,dict) or not isinstance(r.get("id"),str) or not r["id"] for r in data): raise ValueError("Empty or invalid search records")
-        if len({r["id"] for r in data})!=len(data): raise ValueError("Duplicate search record IDs")
+        if kind != "projects":
+            key = "businesses" if kind == "registry" else "records"
+            if not isinstance(data,dict):
+                raise ValueError("Invalid dataset envelope")
+            data = data.get(key)
+        if not isinstance(data,list) or not data or any(not isinstance(r,dict) or not isinstance(r.get("id"),str) or not r["id"] for r in data): raise ValueError("Empty or invalid dataset records")
+        if len({r["id"] for r in data})!=len(data): raise ValueError("Duplicate dataset record IDs")
         return {"records":len(data)}
     elif kind=="source":
         data=json.loads(raw)

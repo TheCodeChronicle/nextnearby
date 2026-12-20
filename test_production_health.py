@@ -38,3 +38,10 @@ class ProductionHealthTest(unittest.TestCase):
             with self.subTest(body=body),self.assertRaises(ValueError):
                 validate("xml",xml(body),date.today())
         self.assertEqual(check("sitemap","/sitemap.xml","xml",lambda _:b"<urlset>",lambda _:None)["status"],"failed")
+
+    def test_registry_and_map_payloads(self):
+        for kind,key in (("registry","businesses"),("map","records")):
+            self.assertEqual(validate(kind,('{"'+key+'":[{"id":"a"}]}').encode(),date.today()),{"records":1})
+            for raw in (b"[]",b"{}",('{"'+key+'":[]}').encode(),('{"'+key+'":[{"id":"a"},{"id":"a"}]}').encode()):
+                with self.subTest(kind=kind,raw=raw),self.assertRaises(ValueError):
+                    validate(kind,raw,date.today())
