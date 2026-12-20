@@ -58,6 +58,13 @@ try:
                         cols=page.locator(selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                         assert cols==expected,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                page.goto(base+"/search/")
+                page.locator("#intel summary").click()
+                page.locator("#metrics .nn-metric").first.wait_for()
+                assert page.locator("#metrics .nn-metric").count()==4
+                if width>=1100:
+                    assert page.locator("#metrics").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==4
+                assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.goto(base+"/saved/")
                 a,b=[page.locator(s).bounding_box() for s in ("#watchboard","#followed-towns")]
                 assert a and b

@@ -173,3 +173,21 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
  .nn-project-sidebar h2:first-child{margin-top:0}
  body[data-nn-seo-generated] nav[data-nn-discovery] ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px 24px}
 }
+
+/* Intelligence: accessible metrics and responsive analytical panels. */
+#metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.nn-metric{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.nn-metric span{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.nn-metric strong{display:block;color:var(--ink);font-size:clamp(22px,3vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.nn-metric:first-child strong{color:var(--brand)}
+#intel .rankings section{min-width:0}
+@media(min-width:1100px){
+ #intel[open]{padding:0 20px 20px}
+ #intel>summary{font-size:17px}
+ #metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #intel .trends,#intel .compare,#intel .rankings{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:18px;margin:16px 0}
+ #intel .trends h2,#intel .compare h2{font-size:19px}
+ #intel .trend-stats>div{background:var(--panel);border:1px solid var(--line)}
+ #intel .rankings{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+ #intel #comparison th,#intel #comparison td{padding:12px 8px}
+}

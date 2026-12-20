@@ -179,7 +179,18 @@
  }
  function insights(){
   if(!byId("intel")?.open)return;
-  byId("metrics").textContent=filtered.length.toLocaleString()+" records · "+filtered.filter(r=>r.group==="business").length.toLocaleString()+" business · "+filtered.filter(r=>r.group==="homes").length.toLocaleString()+" housing";
+  const metrics=byId("metrics");
+  metrics.replaceChildren();
+  for(const [label,count] of [
+   ["Total records",filtered.length],
+   ["Business",filtered.filter(r=>r.group==="business").length],
+   ["Housing",filtered.filter(r=>r.group==="homes").length],
+   ["Other records",filtered.filter(r=>r.group!=="business"&&r.group!=="homes").length]
+  ]){
+   const card=node("div","",metrics);card.className="nn-metric";
+   node("span",label,card);
+   node("strong",count.toLocaleString(),card);
+  }
   compare();drawHistory();
   rank("town",byId("locations"));rank("stage",byId("stages"));
  }
