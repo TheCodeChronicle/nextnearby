@@ -126,7 +126,10 @@ async function handle(req,res){
     tipPending++;try{
       const tip=normalizeTip(await boundedJson(req),partners.towns);if(!tip)return end(400);
       const r=await fetch(dbBase()+'nn_community_tips?on_conflict=fingerprint',{method:'POST',headers:{...dbHeaders(),Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(tip),redirect:'error',signal:AbortSignal.timeout(5000)});
-      return end(r.ok?202:503);
+      if(r.ok)return end(202);
+      const failure=await r.json().catch(()=>null);
+      if(failure?.code==='P0001'){securityEvent('throttled');res.setHeader('Retry-After','3600');return end(429)}
+      return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
   if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review'].includes(req.url)){

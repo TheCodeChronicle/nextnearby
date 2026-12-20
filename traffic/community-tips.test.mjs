@@ -4,3 +4,5 @@ test('valid submission has deterministic fingerprint and no personal fields',()=
 test('reject unsafe or unknown fields',()=>{for(const change of [{source:'http://example.com'},{source:'https://user:secret@example.com'},{town:'unknown'},{website:'bot'},{subject:'<script>'},{kind:'other'}])assert.equal(normalizeTip({...row,...change},towns),null)});
 test('review is limited to explicit nonpublishing decisions',()=>{const id='12345678-1234-1234-1234-123456789abc';assert.equal(validDecision({id,status:'reviewed'}),true);assert.equal(validDecision({id,status:'published'}),false)});
 test('body limits',async()=>{assert.equal(await boundedJson(Readable.from([Buffer.from('12345')]),4),null);assert.deepEqual(await boundedJson(Readable.from([Buffer.from('{"a":1}')])),{a:1})});
+
+test('reject private and credential-bearing source links',()=>{for(const source of ['https://example.com/?access_token=placeholder','https://example.com:8443/news','https://example.internal/news'])assert.equal(normalizeTip({...row,source},towns),null)});

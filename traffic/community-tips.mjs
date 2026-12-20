@@ -7,6 +7,10 @@ export function normalizeTip(raw,towns){
  if(!subject||subject.length>160||/[<>\u0000-\u001f]/.test(subject)||/@|\b\d{3}[-. ]\d{3}[-. ]\d{4}\b/.test(subject)||raw.source.length>1000)return null;
  let u;try{u=new URL(raw.source);if(u.protocol!=='https:'||u.username||u.password||!u.hostname.includes('.')||u.hostname==='localhost'||/^\d+(?:\.\d+){3}$/.test(u.hostname))return null}catch{return null}
  // Keep URLs as text for manual review. Never fetch submitted URLs.
+ if(u.port&&u.port!=='443')return null;
+ if(/(?:^|\.)(?:localhost|local|internal|invalid|test)$/.test(u.hostname.toLowerCase()))return null;
+ // Reject links with obvious credential parameters; never access submitted URLs.
+ for(const name of u.searchParams.keys())if(/^(?:access_token|refresh_token|token|password|secret|api_key|apikey|signature|authorization)$/i.test(name))return null;
  u.hash='';const source=u.href;
  const fingerprint=createHash('sha256').update(JSON.stringify([raw.town,raw.kind,subject.toLowerCase(),source])).digest('hex');
  return {town:raw.town,kind:raw.kind,subject,source,fingerprint};
