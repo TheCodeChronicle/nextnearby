@@ -152,6 +152,18 @@ class MonitorTests(unittest.TestCase):
             self.assertFalse(report["publication_allowed"])
             self.assertTrue(all(not row["claim_verified"] for row in report["sources"]))
 
+    def test_recovery_recommendations(self):
+        from research_source_monitor import recommendation
+        for status,code,priority in [
+            ("not_found",404,"high"),("redirect_review",302,"high"),
+            ("restricted_or_rate_limited",429,"deferred"),
+            ("restricted_or_rate_limited",403,"review"),
+            ("server_error",503,"deferred"),("reachable",200,"none"),
+            ("not_checked_budget",None,"deferred")]:
+            with self.subTest(status=status,code=code):
+                p, action=recommendation({"availability":status,"http_status":code})
+                self.assertEqual(p,priority)
+                self.assertTrue(action)
     def test_http_classification(self):
         from research_source_monitor import classify
         for code, expected in [(200, "reachable"), (302, "redirect_review"),

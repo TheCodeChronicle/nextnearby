@@ -79,6 +79,23 @@ def check(url, opener):
     return {"availability": "method_unsupported" if code in (405, 501) else classify(code),
             "http_status": code}
 
+def recommendation(result):
+    status=result["availability"]
+    if result.get("http_status")==429:
+        return ("deferred","Respect rate limits; postpone until the next scheduled check or later.")
+    return {
+        "reachable":("none","Source responded; factual claims still require independent verification."),
+        "not_found":("high","Check the official site for a replacement document or archived copy."),
+        "redirect_review":("high","Review the replacement destination manually before changing any published link."),
+        "restricted_or_rate_limited":("review","Review access requirements; do not bypass restrictions."),
+        "server_error":("deferred","Preserve cached evidence and retry in a later scheduled batch."),
+        "network_error":("deferred","Preserve cached evidence and check availability later."),
+        "method_unsupported":("review","Check the source manually; HEAD support is not guaranteed."),
+        "http_error":("review","Review the HTTP response and official source manually."),
+        "outside_approved_hosts":("review","Confirm the public source and domain before expanding the approved inventory."),
+        "not_checked_budget":("deferred","Await the next assigned batch; availability is unknown.")
+    }.get(status,("review","Inspect source manually."))
+
 def audit(report, limit=20, opener=None, pause=time.sleep, slot=0):
     if opener is None:
         opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
@@ -100,11 +117,13 @@ def audit(report, limit=20, opener=None, pause=time.sleep, slot=0):
             result = check(url, opener)
             cache[key] = result
             pause(1)
-        outcomes.append({**item, **result, "claim_verified": False})
+        priority, action = recommendation(result)
+        outcomes.append({**item, **result, "review_priority": priority, "recommended_action": action, "claim_verified": False})
     return {"checked_at": datetime.now(timezone.utc).isoformat(),
             "publication_allowed": False, "requests_attempted": len(cache),
             "batch": batch, "batch_count": batches, "eligible_unique_urls": len(keys),
-            "counts": dict(Counter(r["availability"] for r in outcomes)), "sources": outcomes}
+            "counts": dict(Counter(r["availability"] for r in outcomes)),
+            "review_priorities": dict(Counter(r["review_priority"] for r in outcomes)), "sources": outcomes}
 
 def inventory_with_reviews(root, queue):
     rows = list(queue["records"])

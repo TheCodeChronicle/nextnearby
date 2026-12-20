@@ -40,7 +40,10 @@ jobs:
               f.write("| Result | Source references |\n|---|---:|\n")
               for key, value in sorted(q["counts"].items()):
                   f.write(f"| {key} | {value} |\n")
-              f.write("\nNo factual claims verified; no public listings modified.\n")
+              f.write("\n### Review priorities\n\n")
+              for key, value in sorted(q["review_priorities"].items()):
+                  f.write(f"- {key}: {value}\n")
+              f.write("\nDetailed recommendations are included in the artifact. No factual claims verified; no public listings modified.\n")
           PY
       - uses: actions/upload-artifact@v4
         with:
