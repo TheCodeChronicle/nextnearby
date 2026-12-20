@@ -1,0 +1,47 @@
+"""Verify desktop layout after rebuilding generated public pages."""
+from functools import partial
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from pathlib import Path
+import threading
+import sys
+from playwright.sync_api import sync_playwright
+
+class Quiet(SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+root=Path(__file__).resolve().parent/"docs"
+server=ThreadingHTTPServer(("127.0.0.1",0),partial(Quiet,directory=str(root)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f"http://127.0.0.1:{server.server_port}"
+try:
+    with sync_playwright() as p:
+        browser=getattr(p,sys.argv[1]).launch()
+        for width in (390,1099,1100,1440,1920):
+            for theme in ("light","dark"):
+                page=browser.new_page(viewport={"width":width,"height":900},color_scheme=theme)
+                # Exercise layout without relying on third-party tile/CDN availability.
+                page.route("**/*",lambda route: route.continue_() if route.request.url.startswith(base+"/") else route.abort())
+                for path,selector,left,right in [
+                    ("/","main:has(>.business-preview)",".business-preview",".business-discovery"),
+                    ("/search/",".desktop-search-workspace",".desktop-search-filters",".desktop-search-results"),
+                    ("/map/",".desktop-map-workspace","#development-map",".desktop-map-results")]:
+                    page.goto(base+path)
+                    if path=="/map/":
+                        # The no-CDN fallback hides the map; expose its layout box
+                        # solely for geometry checks, without initiating network calls.
+                        page.locator("#development-map").evaluate("e=>{e.hidden=false;e.style.display='block'}")
+                    assert page.locator(selector).count()==1,(path,"missing generated workspace")
+                    nav=page.locator(".bottom-nav").bounding_box()
+                    assert nav and (nav["y"]<2 if width>=1100 else nav["y"]+nav["height"]>=899),(path,width,nav)
+                    a,b=[page.locator(s).bounding_box() for s in (left,right)]
+                    assert a and b,(path,width)
+                    if width>=1100:
+                        assert a["x"]+a["width"]<=b["x"]+1,(path,width,a,b)
+                    else:
+                        assert a["y"]+a["height"]<=b["y"]+1,(path,width,a,b)
+                    assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                page.close()
+            print(f"PASS desktop/mobile geometry at {width}px (light and dark)")
+        browser.close()
+finally:
+    server.shutdown()

@@ -50,6 +50,7 @@
  .premium-shell>main:has(>.business-preview){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:20px 28px;align-items:start}
  .premium-shell>main:has(>.business-preview)>*{min-width:0;grid-column:1/-1;margin-block:0}
  .premium-shell>main:has(>.business-preview)>.hero{padding:32px 40px}
+ html{scroll-padding-top:76px}
  .hero h1 br{display:none}
  .hero .global-search{max-width:800px}
  .premium-shell>main:has(>.business-preview)>.business-preview{grid-column:1}
