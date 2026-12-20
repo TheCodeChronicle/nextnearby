@@ -250,12 +250,12 @@
    type:type?.value||"",stage:stage?.value||"",following:!!following?.checked,opening:!!opening?.checked};
  }
  function selectRecords(f,ignoreTown=false){
-  const terms=f.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const query=f.query.toLowerCase(),terms=query.split(/\s+/).filter(Boolean),township=/ township$/.test(query);
   const followed=new Set(f.following&&window.NextNearbyTowns?NextNearbyTowns.read().map(t=>t.slug):[]);
   return rows.filter((r,i)=>(ignoreTown||!f.location||r.town===f.location)
    &&(!f.opening||!!r.opening_source)&&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
    &&(!f.category||r.group===f.category)&&(!f.type||(r.business_categories||[]).includes(f.type))
-   &&(/ township$/.test(f.query.toLowerCase()) ? (r.township||"").toLowerCase()+" township"===f.query.toLowerCase()
+   &&(township ? (r.township||"").toLowerCase()+" township"===query
        : terms.every(t=>index[i].includes(t))));
  }
  function savedSearches(){
@@ -498,10 +498,13 @@
    if(b.source.startsWith("https://"))node("a","Source",card).href=b.source;
   }
  }
+ let queryFrame=null;
  function show(){
-  showIndependent(currentFilters());
+  if(queryFrame!==null){cancelAnimationFrame(queryFrame);queryFrame=null;}
+  const filters=currentFilters();
+  showIndependent(filters);
   if(opening)byId("opening-note").hidden=!opening.checked;
-  cohort=selectRecords(currentFilters(),true);
+  cohort=selectRecords(filters,true);
   const matches=town.value?cohort.filter(r=>r.town===town.value):cohort;
   filtered=matches;insights();
   out.replaceChildren();
@@ -572,11 +575,10 @@
    limit=40;show();
   });
   if(type){const initialType=params.get("type");if([...type.options].some(o=>o.value===initialType)){type.value=initialType;if(initialType)cat.value="business";}type.addEventListener("change",()=>{if(type.value)cat.value="business";limit=40;show();});}
-  // Avoid rebuilding results and charts for every keystroke; select controls stay immediate.
-  let queryTimer;
-  q.addEventListener("input",()=>{clearTimeout(queryTimer);limit=40;show();});
-  q.addEventListener("change",()=>{clearTimeout(queryTimer);limit=40;show();});
-  for(const control of [cat,town])control.addEventListener("change",()=>{clearTimeout(queryTimer);if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
+  // Coalesce typing into one render per animation frame; other controls stay immediate.
+  q.addEventListener("input",()=>{limit=40;if(queryFrame===null)queryFrame=requestAnimationFrame(()=>{queryFrame=null;show();});});
+  q.addEventListener("change",()=>{limit=40;show();});
+  for(const control of [cat,town])control.addEventListener("change",()=>{if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
   if(opening){opening.checked=params.get("openings")==="1";opening.onchange=()=>{limit=40;show();};}
   if(following){following.checked=params.get("following")==="1";following.addEventListener("change",()=>{limit=40;show();});}
   more.addEventListener("click",()=>{limit+=40;show();});

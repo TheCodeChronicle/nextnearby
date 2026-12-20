@@ -220,6 +220,7 @@ with sync_playwright() as p:
   a.locator("#reset-filters").click()
   assert f"{total} matching" in a.locator("#result-count").inner_text()
   a.locator('#project-query').fill('zebulon')
+  a.wait_for_function("document.querySelector('#result-count').textContent.includes('matching') && [...document.querySelectorAll('#results article')].every(card=>card.textContent.toLowerCase().includes('zebulon'))")
   a.locator("#watches > summary").click()
   a.locator("#save-watch").click()
   assert a.locator("#watch-list article").count()==1
