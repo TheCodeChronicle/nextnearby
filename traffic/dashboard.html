@@ -40,11 +40,13 @@ input,select,textarea{font-size:16px;min-width:0;max-width:100%}input[type=date]
 
 /* NN-UI-01: owner workspace uses the public midnight palette. */
 html{color-scheme:dark;background:#0b1524}body{color:#f2f7fc;background:#0b1524}a{color:#40d9b0}input,select,textarea{background:#17273a;color:#f2f7fc;border-color:#304256}button{background:#08745f;color:#fff}#googleStatus[data-connected=true],.command-grid span{color:#40d9b0}td button{color:#9cf3dc}#cards article,#totals article,#seoCards article,#seoPerformance article{background:#17273a;border:1px solid #304256;border-top:3px solid #40d9b0}#googleTrend svg text{fill:#b2c1d2}#googleTrend svg line{stroke:#304256}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline-color:#40d9b0}
+
+#visitorGeography{margin:18px 0;scroll-margin-top:16px}#visitorGeography progress{width:100%;height:10px;accent-color:#40d9b0;margin:4px 0 12px}#visitorGeography button{margin-top:12px}
 </style>
 <header>NextNearby / Private access</header><h1>Owner Command Center</h1>
 <form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
 <p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>
-<nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Lock &amp; clear</button><a href="#filters">Traffic analytics ↓</a><a href="https://nextnearby.onrender.com/" target="_blank" rel="noreferrer">Public site ↗</a></nav><section id="commandDirectory" hidden aria-labelledby="commandHeading"><h2 id="commandHeading">Management workspace</h2><p>Choose a section to jump directly to its tools. Private data remains behind the existing owner access check.</p><nav class="command-grid" aria-label="Command Center sections"><a href="#office"><strong>Business management</strong><small>Memberships, sponsorships and encrypted records</small><span aria-hidden="true">›</span></a><a href="#tipsPanel"><strong>Moderation</strong><small>Community submissions awaiting review</small><span aria-hidden="true">›</span></a><a href="#dataHealthPanel"><strong>Data quality</strong><small>Source coverage and record review</small><span aria-hidden="true">›</span></a><a href="#securityPanel"><strong>Security</strong><small>Private security telemetry</small><span aria-hidden="true">›</span></a><a href="#seoPanel"><strong>SEO intelligence</strong><small>Technical and Google search reports</small><span aria-hidden="true">›</span></a><a href="#filters"><strong>Traffic analytics</strong><small>Traffic, audience and page performance</small><span aria-hidden="true">›</span></a><a href="#storage"><strong>Backup &amp; recovery</strong><small>Encrypted backup and verification</small><span aria-hidden="true">›</span></a></nav><p id="commandHealth" role="status">Select Refresh to retrieve current reports.</p></section><section id="office" hidden><section id="tipsPanel" hidden><h2>Community submissions</h2><p>Private review queue. Mark reviewed or rejected; this does not publish a record. Verify submitted links independently. Treat submitted content as untrusted.</p><button id="tipsRefresh" type="button">Load pending tips</button><p id="tipsStatus" role="status"></p><div id="tipsRows"></div></section>
+<nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Lock &amp; clear</button><a href="#filters">Traffic analytics ↓</a><a href="https://nextnearby.onrender.com/" target="_blank" rel="noreferrer">Public site ↗</a></nav><section id="commandDirectory" hidden aria-labelledby="commandHeading"><h2 id="commandHeading">Management workspace</h2><p>Choose a section to jump directly to its tools. Private data remains behind the existing owner access check.</p><nav class="command-grid" aria-label="Command Center sections"><a href="#office"><strong>Business management</strong><small>Memberships, sponsorships and encrypted records</small><span aria-hidden="true">›</span></a><a href="#tipsPanel"><strong>Moderation</strong><small>Community submissions awaiting review</small><span aria-hidden="true">›</span></a><a href="#dataHealthPanel"><strong>Data quality</strong><small>Source coverage and record review</small><span aria-hidden="true">›</span></a><a href="#securityPanel"><strong>Security</strong><small>Private security telemetry</small><span aria-hidden="true">›</span></a><a href="#seoPanel"><strong>SEO intelligence</strong><small>Technical and Google search reports</small><span aria-hidden="true">›</span></a><a href="#filters"><strong>Traffic analytics</strong><small>Traffic, audience and page performance</small><span aria-hidden="true">›</span></a><a href="#visitorGeography"><strong>Visitor geography</strong><small>Aggregate geographic markets</small><span aria-hidden="true">›</span></a><a href="#storage"><strong>Backup &amp; recovery</strong><small>Encrypted backup and verification</small><span aria-hidden="true">›</span></a></nav><p id="commandHealth" role="status">Select Refresh to retrieve current reports.</p></section><section id="office" hidden><section id="tipsPanel" hidden><h2>Community submissions</h2><p>Private review queue. Mark reviewed or rejected; this does not publish a record. Verify submitted links independently. Treat submitted content as untrusted.</p><button id="tipsRefresh" type="button">Load pending tips</button><p id="tipsStatus" role="status"></p><div id="tipsRows"></div></section>
 <div class="ribbon"><span>PRIVATE WORKSPACE</span><span>Payments off</span></div>
 <h2>Business overview</h2>
 <div id="totals"></div>
@@ -75,7 +77,7 @@ html{color-scheme:dark;background:#0b1524}body{color:#f2f7fc;background:#0b1524}
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
 <label>Country code<select id="geo"></select></label><label>Compare through latest data<select id="range"><option value="">Custom / all</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button id="reset">Clear filters</button></div><p id="period"></p>
-<section id="audience" hidden aria-label="Audience analytics"></section><div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
+<section id="audience" hidden aria-label="Audience analytics"></section><article id="visitorGeography" hidden aria-label="Visitor geography"></article><div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
 <label>Rank by <select id="rank"><option value="view">Views</option><option value="entry">Entries</option><option value="outbound">Outbound clicks</option><option value="internal">Internal clicks</option><option value="engaged">60+ seconds visible</option></select></label>
 <p>Select a page to filter the entire report. Swipe across for more columns. Clicks per 100 views can exceed 100 when a page gets multiple clicks. The 60+ second share uses recorded departures only.</p>
 <div class="scroll"><table aria-label="Page performance"><thead><tr><th>Page</th><th>Views</th><th>Entries</th><th>Internal clicks</th><th>Outbound clicks</th><th>Outbound / 100 views</th><th>60+ sec / departures</th></tr></thead><tbody id="pages"></tbody></table></div></article><article hidden id="campaigns"><h2>Town sponsors</h2><p>Each download contains only the selected campaign’s aggregate counts. Clear country and screen filters first. Check coverage before sharing.</p><div id="sponsors"></div><button id="sandbox" hidden>Open $79 test checkout</button><p id="payment" role="status"></p></article><div id="charts"></div>
@@ -239,6 +241,25 @@ function audience(data){
  for(const [d,[a,b]] of [...days].sort((x,y)=>y[0].localeCompare(x[0]))){const row=node('div','',trend);row.className='row';node('span',d+' · '+(a+b)+' total',row);node('b',a+' new / '+b+' returning',row)}
  }
 }
+// Aggregate market reporting only; never display individual visitor locations.
+function drawGeography(data){
+ const root=el('visitorGeography');root.replaceChildren();root.hidden=false;
+ node('h2','Visitor Geography Intelligence',root);
+ node('p','Approximate network country, where available. Counts are consenting page views, not unique people. City and state are not collected. Groups below 10 views are combined.',root);
+ const counts=new Map();
+ for(const r of data){if(r[1]!=='view')continue;const k=country(r);counts.set(k,(counts.get(k)||0)+Number(r[4]));}
+ const total=[...counts.values()].reduce((a,b)=>a+b,0);
+ const known=total-(counts.get('unknown')||0);
+ node('p',total?('Geography available for '+(100*known/total).toFixed(1)+'% of recorded views'):'No page views in this selection.',root);
+ const groups=[...counts].filter(([k,n])=>k!=='unknown'&&n>=10).sort((a,b)=>b[1]-a[1]);
+ const other=total-groups.reduce((sum,x)=>sum+x[1],0);
+ if(other)groups.push(['Other / unavailable',other]);
+ const labels=new Intl.DisplayNames(['en'],{type:'region'});
+ const label=k=>/^[A-Z]{2}$/.test(k)?labels.of(k):k;
+ for(const [k,n] of groups){const row=node('div','',root);row.className='row';node('span',label(k),row);node('b',n.toLocaleString()+' views',row);const meter=node('progress','',root);meter.max=Math.max(total,1);meter.value=n;meter.setAttribute('aria-label',label(k)+' share of views');}
+ const button=node('button','Export aggregate geography CSV',root);button.type='button';button.disabled=!total;
+ button.onclick=()=>{const csv=['Market,Page views',...groups.map(([k,n])=>'"'+label(k).replaceAll('"','""')+'",'+n)].join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='nextnearby-geography.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+}
 function draw(){
  const geo=el('geo').value;
  const from=el('from').value,to=el('to').value,page=el('scope').value,size=el('size').value;
@@ -246,7 +267,7 @@ function draw(){
   const day=local(r[0]).slice(0,10);
   return (!geo||country(r)===geo)&&(!from||day>=from)&&(!to||day<=to)&&(!page||r[2]===page)&&(!size||size===(r[5]||'unknown'))
  });
- audience(data);sponsorReports(data);performanceRows(data);interest(data,geo,page,size);
+ audience(data);drawGeography(data);sponsorReports(data);performanceRows(data);interest(data,geo,page,size);
  const dates=data.map(r=>local(r[0]).slice(0,10)).sort();
  el('period').textContent=dates.length?'Recorded events · '+dates[0]+' to '+dates.at(-1)+' · Eastern time':'No events in this selection.';
  const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();
