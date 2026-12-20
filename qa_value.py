@@ -23,8 +23,14 @@ def main():
             page.on("pageerror",lambda error: errors.append(str(error)))
             # Block real external traffic: this suite does not submit tips or analytics.
             page.route("**/*",lambda route: route.continue_() if urlparse(route.request.url).hostname=="127.0.0.1" else route.abort())
+            # Let local data requests finish before leaving a document. Aborting an in-flight
+            # local fetch during navigation can surface a WebKit access-control error.
+            def visit(path):
+                response=page.goto(base+path,wait_until="networkidle")
+                assert response and response.ok,path
+                return response
             for path in ROUTES:
-                response=page.goto(base+path,wait_until="domcontentloaded")
+                response=visit(path)
                 assert response and response.ok,path
                 assert page.locator("h1").count()>=1,path
                 assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("horizontal overflow",path)
@@ -32,18 +38,18 @@ def main():
             for width in (320, 430):
                 page.set_viewport_size({"width":width,"height":844})
                 for path in ("/","/search/","/report-update/","/commercial-properties/","/local-events/"):
-                    response=page.goto(base+path,wait_until="domcontentloaded")
+                    response=visit(path)
                     assert response and response.ok,path
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("compact overflow",width,path)
             page.set_viewport_size({"width":390,"height":844})
-            page.goto(base+"/business-discovery/")
+            visit("/business-discovery/")
             town=page.locator("#business-discovery-town")
             assert town.count()==1
             if town.locator("option").count()>1:
                 town.select_option(index=1)
                 selected=town.input_value()
                 assert all(x==selected for x in page.locator("[data-discovery-town]:visible").evaluate_all("(els)=>els.map(e=>e.dataset.discoveryTown)"))
-            page.goto(base+"/report-update/")
+            visit("/report-update/")
             assert page.locator("#tip-send").is_enabled()
             assert page.locator("#tip-source").get_attribute("required") is not None
             assert not errors,errors
