@@ -518,6 +518,15 @@
    const a=node("a","View town records",card);
    if(/^[a-z0-9-]+$/.test(r.slug))a.href="../"+r.slug+"/";
   }
+  const advancedCount=[type?.value,stage?.value,opening?.checked,following?.checked].filter(Boolean).length;
+  byId("active-filter-count").textContent=advancedCount?"("+advancedCount+" active)":"";
+  const mapParams=new URLSearchParams();
+  if(q.value.trim())mapParams.set("q",q.value.trim());
+  if(cat.value)mapParams.set("category",cat.value);
+  if(town.value)mapParams.set("town",town.value);
+  if(stage?.value)mapParams.set("stage",stage.value);
+  if(following?.checked)mapParams.set("following","1");
+  byId("search-map-link").href="../map/"+(mapParams.size?"?"+mapParams:"");
   count.textContent=matches.length+" matching records · showing "+Math.min(limit,matches.length);
   more.hidden=limit>=matches.length;
  }
@@ -572,6 +581,10 @@
   more.addEventListener("click",()=>{limit+=40;show();});
   show();
   savedSearches();
+  const advanced=byId("advanced-filters"), compact=matchMedia("(max-width:699px)");
+  function syncAdvanced(){advanced.open=!compact.matches;}
+  syncAdvanced();compact.addEventListener("change",syncAdvanced);
+  if(location.hash==="#intel"){byId("intel").open=true;byId("intel").scrollIntoView();}
   projectPanel();
   if(location.hash==="#town-updates"&&byId("town-updates")){byId("town-updates").open=true;byId("town-updates").scrollIntoView();}
   if(location.hash==="#watches"&&byId("watches")){byId("watches").open=true;byId("watches").scrollIntoView();}

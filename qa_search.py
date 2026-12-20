@@ -200,8 +200,10 @@ with sync_playwright() as p:
   assert ["Stage","Zebulon","Cary"] in exported
   a.locator("#project-query").fill("")
   assert a.evaluate("document.body.scrollWidth")<=width
+  if not a.locator("#advanced-filters").evaluate("e=>e.open"): a.locator("#advanced-filters summary").click()
   a.locator("#stage-filter").select_option(index=1)
   assert a.locator("#results article").count()>0
+  if not a.locator("#advanced-filters").evaluate("e=>e.open"): a.locator("#advanced-filters summary").click()
   a.locator("#reset-filters").click()
   assert f"{total} matching" in a.locator("#result-count").inner_text()
   a.locator('#project-query').fill('zebulon')
@@ -255,6 +257,7 @@ with sync_playwright() as p:
   if reports:
    assert a.locator('#results a:text("Opening source")').first.get_attribute("href")==reports[0]["opening_source"]
    a.locator("#results .save-project").first.click()
+  if not a.locator("#advanced-filters").evaluate("e=>e.open"): a.locator("#advanced-filters summary").click()
   a.locator("#reset-filters").click()
   a.evaluate("""ids=>localStorage.setItem('nextnearby-saved-v1',JSON.stringify(ids))""",
              [r['id'] for r in (reports[:1]+[x for x in projects if not x.get('opening_source')][:26])])

@@ -61,6 +61,13 @@ try:
                         assert cols==expected,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
                 page.goto(base+"/search/")
+                page.locator("#metrics .nn-metric").first.wait_for(state="attached")
+                if width<700:
+                    assert not page.locator("#advanced-filters").evaluate("e=>e.open")
+                    page.locator("#advanced-filters summary").click()
+                    assert page.locator("#stage-filter").is_visible()
+                    page.locator("#advanced-filters summary").click()
+                    assert page.locator("#search-map-link").is_visible()
                 page.locator("#intel summary").click()
                 page.locator("#metrics .nn-metric").first.wait_for()
                 assert page.locator("#metrics .nn-metric").count()==4

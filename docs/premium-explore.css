@@ -191,3 +191,22 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
  #intel .rankings{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
  #intel #comparison th,#intel #comparison td{padding:12px 8px}
 }
+
+.nn-search-toolbar{display:none}
+#advanced-filters>summary{cursor:pointer;color:var(--brand);font-weight:700;padding:12px 0}
+#active-filter-count{font-size:12px}
+@media(max-width:699px){
+ .desktop-search-filters{padding:14px;border:1px solid var(--line);background:var(--panel);border-radius:14px;margin:12px 0}
+ .desktop-search-filters>.filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .desktop-search-filters select{font-size:16px}
+ .nn-search-toolbar{display:flex;justify-content:flex-end;margin-top:10px}
+ .nn-search-toolbar a{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:10px;font-weight:650}
+ #advanced-filters{border-top:1px solid var(--line);margin-top:8px}
+ #advanced-filters>summary{min-height:44px}
+ #results article{padding:14px;border-radius:12px}
+ #results article h2{font-size:18px}
+ #results article p{margin:6px 0}
+ #results article .save-project{display:inline-block;margin:6px 10px 0 0}
+ .desktop-search-results .intel{margin:6px 0;border-radius:12px}
+}
+@media(min-width:700px){#advanced-filters>summary{display:none}}
