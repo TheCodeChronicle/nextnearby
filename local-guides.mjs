@@ -1,3 +1,4 @@
+import {townPulse,pulseBody} from './town-pulse.mjs';
 // Local search pages derive only from this build's published records.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -21,6 +22,9 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
   let html=readFileSync(file,'utf8');
   const local=projectRows.filter(r=>r.slug===id);
   const intelligence=communityReport(communityMetrics(local,milestoneData.months,events,id,milestoneData.as_of),esc);
+  const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+  const today=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
+  const pulse=pulseBody(townPulse({slug:id,town,records,events,today}),esc);
   const detail=local.filter(r=>projectDetails.has(r.id)).sort((a,b)=>(updates.get(b.id)||'').localeCompare(updates.get(a.id)||'')||a.name.localeCompare(b.name));
   const businesses=records.filter(r=>r.place===town);
   const upcoming=businesses.filter(r=>stages.includes(r.status)).sort((a,b)=>stages.indexOf(a.status)-stages.indexOf(b.status));
@@ -59,7 +63,7 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
     .replace(/<meta name="description"[^>]*>/i,()=>'<meta name="description" content="'+esc(desc)+'">')
     .replace(/<p class="lede">.*?<\/p>/i,()=>'<p class="lede">'+lead+'</p>')
     .replace('</head>',()=>styles+'<meta property="og:description" content="'+esc(desc)+'"><script type="application/ld+json">'+json(graph)+'</script></head>')
-    .replace('</header>',()=>'</header>'+block+intelligence);
+    .replace('</header>',()=>'</header>'+block+pulse+intelligence);
    if(!html.includes('class="nn-local"')||!html.includes(esc(title)))throw Error('Missing local template '+id);
    writeFileSync(file,html);
   }
