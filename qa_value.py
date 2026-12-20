@@ -1,0 +1,50 @@
+"""Exercise generated value-expansion pages in Chromium and WebKit without live writes."""
+from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
+from functools import partial
+from threading import Thread
+from pathlib import Path
+from urllib.parse import urlparse
+from playwright.sync_api import sync_playwright
+import sys
+
+ROUTES = ["/", "/business-discovery/", "/opening-calendar/", "/replacements/",
+          "/community-digest/", "/progress/", "/commercial-properties/",
+          "/local-events/", "/report-update/", "/saved/", "/fuquay-varina/"]
+
+def main():
+    server = ThreadingHTTPServer(("127.0.0.1", 0), partial(SimpleHTTPRequestHandler, directory=str(Path("docs").resolve())))
+    Thread(target=server.serve_forever, daemon=True).start()
+    base = "http://127.0.0.1:" + str(server.server_port)
+    try:
+        with sync_playwright() as p:
+            browser = getattr(p, sys.argv[1] if len(sys.argv)>1 else "chromium").launch()
+            page = browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+            errors=[]
+            page.on("pageerror",lambda error: errors.append(str(error)))
+            # Block real external traffic: this suite does not submit tips or analytics.
+            page.route("**/*",lambda route: route.continue_() if urlparse(route.request.url).hostname=="127.0.0.1" else route.abort())
+            for path in ROUTES:
+                response=page.goto(base+path,wait_until="domcontentloaded")
+                assert response and response.ok,path
+                assert page.locator("h1").count()>=1,path
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("horizontal overflow",path)
+                assert page.locator('a[href="/"],a[href="./"],a[href="../"]').count()>0,("no home link",path)
+            page.goto(base+"/business-discovery/")
+            town=page.locator("#business-discovery-town")
+            assert town.count()==1
+            if town.locator("option").count()>1:
+                town.select_option(index=1)
+                selected=town.input_value()
+                assert all(x==selected for x in page.locator("[data-discovery-town]:visible").evaluate_all("(els)=>els.map(e=>e.dataset.discoveryTown)"))
+            page.goto(base+"/report-update/")
+            assert page.locator("#tip-send").is_enabled()
+            assert page.locator("#tip-source").get_attribute("required") is not None
+            assert not errors,errors
+            browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+    print("Value-expansion mobile browser checks passed")
+
+if __name__=="__main__":
+    main()

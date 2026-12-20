@@ -28,3 +28,6 @@
   .quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
   .business-tiles {grid-template-columns:1fr}
 }
+
+/* Shared generated-page safeguards for narrow mobile viewports. */
+[hidden]{display:none!important}main,article,section,nav{min-width:0}main a,main li,main p{overflow-wrap:anywhere}select,textarea,input{max-width:100%;min-width:0;font:inherit}select:focus-visible,textarea:focus-visible{outline:3px solid var(--brand);outline-offset:3px}main button{min-height:44px}#community-tip-form{display:grid;gap:10px;max-width:650px}#community-tip-form input,#community-tip-form select{min-height:44px;width:100%;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}#community-tip-form button{justify-self:start;padding:10px 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--brand)}
