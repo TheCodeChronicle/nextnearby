@@ -1,3 +1,4 @@
+import {performanceReport} from './performance-assets.mjs';
 import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
 import {progressRows,progressBody} from './progress-tracker.mjs';
@@ -525,4 +526,5 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  if(generatedIssues.length)throw Error('Generated SEO validation failed: '+JSON.stringify(generatedIssues.slice(0,8)));
  console.log('SEO expansion: '+developments.length+' development records, '+(extraRoutes.size-developments.length)+' hubs; generated route canonical checks passed');
  console.log('SEO build: '+records.length+' business detail pages, '+metadata+' metadata updates, '+urls.size+' sitemap URLs');
+ const performance=performanceReport();writeFileSync('docs/performance-health.json',JSON.stringify(performance));console.log('Performance inventory: '+performance.assets.length+' assets; '+performance.assets.reduce((n,a)=>n+a.savedBytes,0)+' bytes removed by lossless JSON compaction');
 }

@@ -30,6 +30,7 @@
  const colors={business:"#087d65",homes:"#245ba2",other:"#8054aa"};
  let places={};
  let map=null, layer=null, rows=[], matching=[], markers=[], limit=40, omitted=0;
+ const searchText=new WeakMap(),markerCache=new WeakMap();
  function add(parent,tag,value){const n=document.createElement(tag);n.textContent=value;parent.append(n);return n;}
  function link(parent,r){
   if(r.record_source?.startsWith("https://")){
@@ -69,9 +70,9 @@
    try{savedIds=new Set(window.NextNearbyFavorites?.read()||[]);}
    catch{savedIds=new Set();feedback.textContent="Saved items unavailable on this device.";}
    const slugs=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.slug));
-   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>[r.name,r.town,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase().includes(t)));
+   matching=rows.filter(r=>(!saved?.checked||savedIds.has(r.id))&&(!followed?.checked||slugs.has(r.slug))&&(!reports?.checked||r.opening_source)&&(!town.value||r.town===town.value)&&(!category.value||r.group===category.value)&&(!stage.value||r.stage===stage.value)&&terms.every(t=>searchText.get(r).includes(t)));
    if(layer)layer.clearLayers();markers=[];
-   if(map){for(const r of matching){const m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));m.addTo(layer);markers.push(m);}}
+   if(map){for(const r of matching){let m=markerCache.get(r);if(!m){m=L.circleMarker(r.coordinates,{radius:6,color:colors[r.group]||"#555",weight:2,fillOpacity:.75}).bindPopup(()=>detail(r));markerCache.set(r,m);}m.addTo(layer);markers.push(m);}}
    const standalone=matching.filter(r=>r.directory_only).length;
    const place=places[town.value];
    const missing=place?place.unmapped:omitted;
@@ -88,7 +89,7 @@
    if(!matching.length)add(list,"p",noPins?"No verified map positions yet. Use the town page for local records.":"No matching locations. Clear filters or try another town.");
  }
  try{
-   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();places=data.places||{};rows=[...data.records,...(data.business_locations||[])];omitted=data.missing_or_invalid_coordinates;
+   const res=await fetch("projects.json");if(!res.ok)throw Error("Map data unavailable");const data=await res.json();places=data.places||{};rows=[...data.records,...(data.business_locations||[])];for(const r of rows)searchText.set(r,[r.name,r.town,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase());omitted=data.missing_or_invalid_coordinates;
    for(const r of rows)if(r.stage==="propsoed")r.stage="proposed";
    if(typeof L!=="undefined"){map=L.map("development-map",{preferCanvas:true}).setView([35.78,-78.8],9);L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'}).addTo(map);layer=L.layerGroup().addTo(map);const pane=map.getPane("tilePane");if(getComputedStyle(pane).position!=="absolute"){map.remove();map=null;layer=null;}else if(typeof ResizeObserver!=="undefined"){new ResizeObserver(()=>map?.invalidateSize({pan:false})).observe(el("development-map"));}}
    for(const [select,key] of [[town,"town"],[stage,"stage"]])for(const value of [...new Set([...rows.map(r=>r[key]),...(key==="town"?Object.keys(places):[])])].sort()){const o=add(select,"option",value);o.value=value;}

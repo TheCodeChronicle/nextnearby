@@ -34,3 +34,6 @@
 
 /* Consolidated discovery directory: no JS required, no horizontal scrolling. */
 #explore-directory{margin:24px 0;scroll-margin-top:16px}.nn-directory{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}.nn-directory-group{border:1px solid var(--line);background:var(--panel);border-radius:18px;padding:14px;min-width:0}.nn-directory-group h3{margin:0 0 8px;font-size:15px;color:var(--muted)}.nn-directory-links{display:grid;gap:4px}.nn-directory-links a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:10px;padding:10px 8px;min-height:52px;border-radius:10px;color:var(--ink)}.nn-directory-links a:hover{background:var(--bg)}.nn-directory-links strong{font-size:15px;grid-column:1}.nn-directory-links small{grid-column:1;color:var(--muted);font-size:12px}.nn-directory-links span{grid-column:2;grid-row:1/3;color:var(--brand);font-size:22px}
+
+/* Render long directory sections on demand without hiding links or changing their data. */
+@supports(content-visibility:auto){.region-county{content-visibility:auto;contain-intrinsic-size:auto 420px}.region-county:focus-within{content-visibility:visible}}

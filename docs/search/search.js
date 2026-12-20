@@ -551,7 +551,11 @@
    limit=40;show();
   });
   if(type){const initialType=params.get("type");if([...type.options].some(o=>o.value===initialType)){type.value=initialType;if(initialType)cat.value="business";}type.addEventListener("change",()=>{if(type.value)cat.value="business";limit=40;show();});}
-  for(const control of [q,cat,town])control.addEventListener(control===q?"input":"change",()=>{if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
+  // Avoid rebuilding results and charts for every keystroke; select controls stay immediate.
+  let queryTimer;
+  q.addEventListener("input",()=>{clearTimeout(queryTimer);queryTimer=setTimeout(()=>{limit=40;show();},120);});
+  q.addEventListener("change",()=>{clearTimeout(queryTimer);limit=40;show();});
+  for(const control of [cat,town])control.addEventListener("change",()=>{clearTimeout(queryTimer);if(control===cat&&type&&cat.value!=="business")type.value="";limit=40;show();});
   if(opening){opening.checked=params.get("openings")==="1";opening.onchange=()=>{limit=40;show();};}
   if(following){following.checked=params.get("following")==="1";following.addEventListener("change",()=>{limit=40;show();});}
   more.addEventListener("click",()=>{limit+=40;show();});
