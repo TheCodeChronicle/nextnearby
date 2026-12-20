@@ -1,4 +1,5 @@
 import {localGuides} from './local-guides.mjs';
+import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
 import {join} from 'node:path';
@@ -289,9 +290,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const hubs=[...extraRoutes].filter(x=>x.startsWith('businesses/')||x==='developments'||x==='projects');
  writeFileSync(directoryFile,directoryHtml.replace('</main>','<h2>Explore by location or status</h2><ul>'+hubs.map(x=>'<li><a href="/'+x+'/">'+esc(x==='developments'?'Development updates':towns[x.split('/').at(-1)]||x.split('/').at(-1).replaceAll('-',' '))+'</a></li>').join('')+'</ul></main>'));
  const guides=localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base});
+ const market=marketRows(towns,projectRows,records);
+ page('market','North Carolina Commercial Development Market Explorer | NextNearby','Compare sourced commercial and housing development records by town and business category.',marketPage(market,esc),[['Home',base+'/'],['Market Explorer',base+'/market/']]);
+ extraRoutes.add('market');
+ const localFile='docs/local/index.html';writeFileSync(localFile,readFileSync(localFile,'utf8').replace('</main>','<p><a href="/market/">Explore commercial development by industry</a></p></main>'));
  const home='docs/index.html';
  const h=readFileSync(home,'utf8').replace('<a href="counties/">Browse all 100','<a href="/local/">Compare projects by town &rsaquo;</a> &middot; <a href="counties/">Browse all 100');
- if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/local/">North Carolina town guides</a> · <a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a> · <a href="/developments/">Development updates</a> · <a href="/businesses/coming-soon/">Coming soon</a></p></footer>'));
+ if(!h.includes('data-nn-seo-directory'))writeFileSync(home,h.replace('</footer>','<p data-nn-seo-directory><a href="/market/">Market Explorer</a> · <a href="/local/">North Carolina town guides</a> · <a href="/businesses/">Business opening and development records</a> · <a href="/projects/">Development project categories</a> · <a href="/developments/">Development updates</a> · <a href="/businesses/coming-soon/">Coming soon</a></p></footer>'));
  const urls=new Set([...readFileSync('docs/sitemap.xml','utf8').matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]).filter(u=>u.startsWith(base+'/')));
  urls.add(publicUrl('businesses/'));
  for(const route of extraRoutes)urls.add(publicUrl(route+'/'));
