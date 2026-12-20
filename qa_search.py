@@ -75,6 +75,7 @@ with sync_playwright() as p:
   probe.goto(base+"/durham/")
   assert probe.locator("#agendas article:has-text('902 Slater Road')").count()==1
   assert probe.locator("#agendas article:has-text('Alexan Farrington') a[href*='OnBaseAgendaOnline']").count()>=2
+  if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
   probe.locator("summary:text('Published agendas')").click()
   assert probe.locator("details[open] a[href*='ViewMeeting']").count()>0
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
@@ -99,6 +100,7 @@ with sync_playwright() as p:
   probe.locator('.town[href="wilsons-mills/"]:visible').click()
   assert "Merus industrial warehouse" in probe.locator("body").inner_text()
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
   probe.locator("summary:text('Published agendas')").click()
   assert probe.locator('details[open] a[href*="other-agenda-files"]').count()>0
   probe.locator(".town-bottom a").first.click()
@@ -115,6 +117,7 @@ with sync_playwright() as p:
   probe.locator("a[href='../counties/moore/']").first.click()
   assert probe.locator('article a:text("View town records")').count()==12
   probe.locator("#nc-pinebluff a:text('View town records')").click()
+  if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
   probe.locator("summary:text('Published agendas')").click()
   assert probe.locator('details[open] a[href*="img1.wsimg.com"]').count()>=9
   probe.locator(".town-bottom a").first.click()
@@ -295,6 +298,7 @@ with sync_playwright() as p:
   a.locator("#map-fit").click()
   a.locator("#map-list button").first.click()
   a.wait_for_selector("#development-map .leaflet-popup")
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
   a.route("https://unpkg.com/**",lambda route:route.abort())
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
@@ -305,18 +309,26 @@ with sync_playwright() as p:
   a.wait_for_timeout(250)
   if any(r["name"]=="Culver's" and r["slug"]=="wendell" for r in reports):
    assert a.locator('#map-list a:text("Opening source")').count()==1
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reports").check()
   assert a.locator("#map-list .map-actions a").count()==min(40,len([r for r in reports if r["id"] in mapped]))
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-followed").check()
   assert "Cary" in a.locator("#map-list").inner_text()
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-saved").check()
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
   a.evaluate("localStorage.removeItem('nextnearby-saved-v1')")
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
   a.locator("#map-list .map-actions button").first.click()
   assert a.evaluate("""()=>{const id=JSON.parse(localStorage['nextnearby-saved-v1'])[0];return !!JSON.parse(localStorage['nextnearby-reviewed-v1'])[id]}""")
+  if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-saved").check()
   assert a.locator("#map-list .map-actions a").count()==1
   a.locator("#map-list .map-actions button").first.click()

@@ -48,6 +48,12 @@ try:
                     page.goto(base+path)
                     nav=page.locator(nav_selector).bounding_box()
                     assert nav and (nav["y"]<2 if width>=1100 else nav["y"]+nav["height"]>=899),(path,width,nav)
+                    if path=="/fuquay-varina/" and width<700:
+                        assert page.locator(".nn-town-section:has(#businesses)").evaluate("e=>e.open")
+                        agenda=page.locator(".nn-town-section:has(#agendas)")
+                        assert not agenda.evaluate("e=>e.open")
+                        page.locator('header .nav a[href="#agendas"]').click()
+                        assert agenda.evaluate("e=>e.open")
                     if width>=1100:
                         cols=page.locator(grid_selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                         assert cols==3,(path,width,cols)
