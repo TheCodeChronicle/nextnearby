@@ -771,6 +771,8 @@ let dataHealthSnapshot=null;
 function dataHealthDraw(){
  const d=dataHealthSnapshot;if(!d)return;
  const repair=el('sourceRepairQueue');repair.replaceChildren();
+ if(d.freshness){const f=d.freshness;const p=node('p','Report freshness: source '+(f.sourceReportStale?'stale or unknown':'current')+' · town audit '+(f.townReportStale?'stale or unknown':'current')+' · '+f.availableWithoutCheck+' available sources lack a valid check date · '+f.availableStaleCheck+' checked more than 7 days ago.',repair);p.setAttribute('role','status');}
+
  const queue=Array.isArray(d.sourceQueue)?d.sourceQueue:[];
  const term=el('dataHealthQuery').value.trim().toLowerCase();
  const matches=queue.filter(x=>(x.area+' '+x.source+' '+x.status).toLowerCase().includes(term));
