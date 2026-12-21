@@ -451,14 +451,15 @@
       "url": "../durham/#agendas",
       "checked": "2026-12-21",
       "last_success": "2026-12-21",
-      "count": 18,
-      "failures": 5,
+      "count": 7,
+      "failures": 6,
       "indexes": [
         "Board-of-Adjustment-BOA-10",
         "Historic-Preservation-Commission-HPC-5",
         "Joint-CityCounty-Planning-Committee-13",
         "Planning-Commission-PC-15",
-        "Agenda Center"
+        "Agenda Center",
+        "OnBase"
       ],
       "archive_gaps": [],
       "access_denials": {
