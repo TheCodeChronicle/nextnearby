@@ -107,7 +107,8 @@ def collector_check(request=urlopen):
                      and response.headers.get("Access-Control-Allow-Origin")==BASE)
     except (OSError,TimeoutError,ValueError):
         healthy=False
-    return {"check":"collector origin check","status":"healthy" if healthy else "failed"}
+    return {"check":"collector origin check","attempts":1,"status":"healthy" if healthy else "failed",
+            "reason":"" if healthy else "Origin or collector unavailable"}
 
 def main():
     p=argparse.ArgumentParser()

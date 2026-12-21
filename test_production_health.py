@@ -73,4 +73,6 @@ class CollectorCheck(unittest.TestCase):
             res.headers={'Access-Control-Allow-Origin':origin}
             return context
         for origin,expected in [(BASE,'healthy'),('*','failed'),('', 'failed')]:
-            self.assertEqual(collector_check(request)['status'],expected)
+            result=collector_check(request)
+            self.assertEqual(result['status'],expected)
+            self.assertEqual(result['attempts'],1)
