@@ -45,3 +45,23 @@ class RegistryTests(unittest.TestCase):
             self.assertIn("/projects/", listings[ident]["supporting_source"])
         self.assertEqual(listings["cold-stone-creamery-holly-springs"]["status"], "open")
         self.assertNotEqual(listings["little-caesars-fuquay-varina"]["status"], "open")
+
+    def test_card_categories_follow_the_published_registry(self):
+        import json
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        import publish_business_registry as registry
+        from business_categories import CATEGORIES, listing_tags
+        records = collect(today=date(2026, 12, 19))
+        with TemporaryDirectory() as temp, patch.object(registry, "collect", return_value=records), \
+             patch.object(registry, "developments", return_value=[]), \
+             patch.object(registry, "wake_scope", return_value=set()):
+            registry.generate(Path(temp))
+            output = Path(temp) / "docs" / "business-verification"
+            types = json.loads((output / "categories.json").read_text())
+            rows = json.loads((output / "registry.json").read_text())["businesses"]
+            self.assertEqual(types, {r["id"]: listing_tags(r) for r in rows})
+            self.assertTrue(all(tags and set(tags) <= CATEGORIES.keys() for tags in types.values()))
+            self.assertEqual({r["id"]: r["status"] for r in records},
+                             {r["id"]: r["status"] for r in rows})

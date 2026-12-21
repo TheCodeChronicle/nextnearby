@@ -3,7 +3,7 @@ import {townPulse,pulseBody} from './town-pulse.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 import {join} from 'node:path';
 import {communityMetrics,communityReport} from './community-intelligence.mjs';
-export function localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base}){
+export function localGuides({towns,records,renderCard,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base}){
  const guides=[],groups=new Map(),titles=new Set(),descriptions=new Set();
  const stages=['coming_soon','announced','approved','under_review','proposed'];
  const label={coming_soon:'Coming soon',announced:'Announced',approved:'Approved',under_review:'Under review',proposed:'Proposed'};
@@ -24,7 +24,7 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
   const intelligence=communityReport(communityMetrics(local,milestoneData.months,events,id,milestoneData.as_of),esc);
   const parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
   const today=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
-  const pulse=pulseBody(townPulse({slug:id,town,records,events,today}),esc);
+  const pulse=pulseBody(townPulse({slug:id,town,records,events,today}),esc,renderCard);
   const detail=local.filter(r=>projectDetails.has(r.id)).sort((a,b)=>(updates.get(b.id)||'').localeCompare(updates.get(a.id)||'')||a.name.localeCompare(b.name));
   const businesses=records.filter(r=>r.place===town);
   const upcoming=businesses.filter(r=>stages.includes(r.status)).sort((a,b)=>stages.indexOf(a.status)-stages.indexOf(b.status));
@@ -49,12 +49,13 @@ export function localGuides({towns,records,projectDetails,projectRows,developmen
    chosen.add(r.group);
    add(projectDetails.get(r.id),r.name,r.stage+(updates.has(r.id)?' · Record updated '+updates.get(r.id):''));
   }
-  if(!highlights.length&&upcoming.length)for(const r of upcoming.slice(0,2))add('businesses/'+r.id,r.label,label[r.status]);
+  const businessOnly=!highlights.length&&upcoming.length>0;
+  if(businessOnly)for(const r of upcoming.slice(0,2))add('businesses/'+r.id,r.label,label[r.status]);
   const browse=[link('local','Compare towns'),'<a href="/updates/?days=30&amp;town='+esc(id)+'">Recent local updates</a>'];
   if(detail.length)browse.unshift(link('project-index/'+id,'Browse '+count(detail.length,'project page')));
   if(extraRoutes.has('businesses/locations/'+id))browse.unshift(link('businesses/locations/'+id,'Business directory'));
   const block='<section class="nn-local" aria-labelledby="local-highlights"><h2 id="local-highlights">'+esc(highlights.length?'Local records to explore':'Explore '+town)+'</h2>'+
-    (highlights.length?'<ul>'+highlights.map(x=>'<li>'+link(x.slug,x.name)+'<small>'+esc(x.stage)+'</small></li>').join('')+'</ul>':'')+
+    (businessOnly&&renderCard?'<div class="nn-cards">'+upcoming.slice(0,2).map(renderCard).join('')+'</div>':highlights.length?'<ul>'+highlights.map(x=>'<li>'+link(x.slug,x.name)+'<small>'+esc(x.stage)+'</small></li>').join('')+'</ul>':'')+
     '<p>'+browse.join(' · ')+'</p><small>Record dates reflect tracker updates. A proposal or approval does not confirm an opening.</small></section>';
   const graph={'@context':'https://schema.org','@type':'CollectionPage',url:base+'/'+id+'/',name:title,description:desc,inLanguage:'en-US',isPartOf:{'@type':'WebSite',name:'NextNearby',url:base+'/'},about:{'@type':'Place',name:town+', North Carolina'}};
   if(highlights.length)graph.mainEntity={'@type':'ItemList',itemListElement:highlights.map((x,i)=>({'@type':'ListItem',position:i+1,name:x.name,url:base+'/'+x.slug+'/'}))};

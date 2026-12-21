@@ -432,7 +432,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const directoryFile='docs/businesses/index.html',directoryHtml=readFileSync(directoryFile,'utf8');
  const hubs=[...extraRoutes].filter(x=>x.startsWith('businesses/')||x==='developments'||x==='projects');
  writeFileSync(directoryFile,directoryHtml.replace('</main>','<h2>Explore by location or status</h2><ul>'+hubs.map(x=>'<li><a href="/'+x+'/">'+esc(x==='developments'?'Development updates':towns[x.split('/').at(-1)]||x.split('/').at(-1).replaceAll('-',' '))+'</a></li>').join('')+'</ul></main>'));
- const guides=localGuides({towns,records,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base});
+ const guides=localGuides({towns,records,renderCard,projectDetails,projectRows,developments,extraRoutes,esc,json,page,base});
  const shared=sharedProjects(JSON.parse(readFileSync('regional-reviews.json','utf8')),towns);
  if(shared.length){
  page('regional-projects','Shared regional development projects | NextNearby','Source-linked infrastructure and other developments serving multiple North Carolina communities. Separate from municipal totals.','<section class="hero"><h1>Shared regional projects</h1><p>'+shared.length+' distinct shared projects. Each is counted once here and excluded from municipal totals.</p></section>'+shared.map(r=>sharedCard(r,towns,esc)).join(''),[['Home',base+'/'],['Shared regional projects',base+'/regional-projects/']]);
@@ -543,6 +543,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   h=h.replace(/<div class="listing-grid">([\s\S]*?)<\/div>/g,(_,body)=>
    '<div class="nn-cards">'+body.replace(/<a href="[^"]*business-verification\/#([a-z0-9-]+)">[\s\S]*?<\/a>/g,(original,id)=>
     views.has(id)?cards.card(views.get(id)):original)+'</div>');
+  if(/<li><a href="\/businesses\/[a-z0-9-]+\/">/.test(h)&&towns[route])throw Error('Unconverted town business list: '+route);
   if(route==='nearby')continue; // Static page loads the same renderer directly.
   if(!h.includes('nn-cards')&&!h.includes('data-watch-business'))continue;
   h=h.replaceAll('<script src="/business-watchlist.js" defer></script>','');

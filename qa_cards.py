@@ -31,6 +31,10 @@ def verify_cards(browser,base):
                  "/businesses/proposed/","/businesses/announced/","/opening-calendar/",
                  "/businesses/locations/clayton/","/clayton/","/","/nearby/","/business-verification/","/business-discovery/"):
         visit(path)
+        if path=="/clayton/":
+            assert page.locator("#town-pulse .nn-card").count()>0
+            assert not page.locator("#town-pulse li a[href^='/businesses/']").count()
+            assert page.locator(".business-preview .nn-card").count()>0
         if path=="/nearby/":
             page.locator("#place option[value=clayton]").wait_for(state="attached")
             page.locator("#place").select_option("clayton")
