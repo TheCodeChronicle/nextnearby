@@ -95,7 +95,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
     for _ in range(12):
-        if page.locator("#workspaceNav").count():break
+        if page.locator("#ownerPassword").count():break
         page.wait_for_timeout(5000)
         response=page.reload() 
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
@@ -146,10 +146,22 @@ if __name__ == "__main__":
             api = p.request.new_context()
             assert proc.poll() is None
             assert api.post(local+"/report").status == 401
+            # Production boundary checks run outside the intercepted browser.
+            # Do not submit a login, send a recovery message or use owner data.
+            for path in ("/auth/login","/auth/verify","/auth/recover","/auth/reset","/auth/legacy"):
+                response=api.get(OWNER+path,max_redirects=0)
+                assert response.status==403 and "no-store" in response.headers.get("cache-control",""),path
+                assert "__Host-nn-owner=" not in response.headers.get("set-cookie",""),path
+            for path in ("/auth/touch","/auth/logout","/report","/vault","/google/status"):
+                response=api.post(OWNER+path,headers={"Origin":OWNER},data={},max_redirects=0)
+                assert response.status==401 and "no-store" in response.headers.get("cache-control",""),path
+                assert "__Host-nn-owner=" not in response.headers.get("set-cookie",""),path
+            print("Verified public authentication boundaries and anonymous rejection on Render")
             for width in (390, 1440):
                 check_browser(browser, width, disputed, health, local, key)
             browser.close()
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+
 
