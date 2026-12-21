@@ -40,3 +40,10 @@ This is a dated release review. Live counts below the ledger can change.
 
 - 63a12fe · Production run 50885166668 passed at 390 and 1440 pixels. Verified 19 evidence panels and the three additional operator links, with four linked reviews remaining. Dashboard tests used intercepted report data. Security run 50885166529 passed.
 - Raleigh SUB-0007-2022 · The city's Buffaloe Reserve plan contains sheets dated September 20, 2022. That predates the August 2025 GIS proposal field but does not establish the original filing date. Keep the conflict visible and exclude it from trends. Plan available at https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/SUB-0007-2022.pdf
+
+## Reliability and visitor updates · December 21
+
+- NN-RELIABILITY-01/02 · 00f8da7 · Publication 50917999768 passed 216 tests. Snapshot 728a3fb showed 88 available and three failed checks. Harnett matched 74 cases. Durham access restrictions remain. A second Morrisville fix separates multiple named sites under one permit. Workflow and dashboard warnings cover source errors.
+- NN-ANALYTICS-03 · Owner report distinguishes confirmed, unconfirmed and memory-only event writes since process start. Counts cannot establish full historical coverage.
+- NN-GROWTH-05/06 · Homepage activity filters, pagination and local type preferences use existing followed towns. NN-INTEL-01 includes newly recorded projects and stage changes only. Early leads still require research.
+- NN-SECURITY-02 · Five-table hosted drill passed. Independent export and offline verification tested with synthetic data only. Owner-controlled key storage and off-project application recovery remain outstanding.

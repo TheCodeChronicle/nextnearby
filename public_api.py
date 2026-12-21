@@ -87,20 +87,24 @@ def merge_preserving(prev, current, today):
     distinct = {}
     def identity(row):
         return row.get("source_adapter"), str(row.get("source_id") or "").strip().casefold()
-    prior = {identity(p):k for k,p in prev.items() if p.get("source_id")}
+    def permit_identity(row):
+        adapter, number = identity(row)
+        # One municipal permit can cover multiple named sites (e.g. bus stops).
+        return (adapter,number," ".join(row["name"].lower().split())) if adapter=="morrisville_api" else (adapter,number)
+    prior = {permit_identity(p):k for k,p in prev.items() if p.get("source_id")}
     for record in eligible:
         key = key_of(record)
         adapter, number = identity(record)
         # Same-name permits must keep separate histories. Reuse the original
         # published key even if the service returns the records in reverse order.
         if adapter in ("lee_api", "morrisville_api") and number:
-            key = prior.get((adapter,number), key)
+            key = prior.get(permit_identity(record), key)
             existing = distinct.get(key) or prev.get(key)
             if existing and identity(existing) != (adapter,number):
-                key = f"{adapter}:{number}"
+                key = f"{adapter}:{number}" if adapter=="lee_api" else f"{adapter}:{number}:{key}"
             if key != key_of(record):
                 record = dict(record, key=key)
-            prior[(adapter,number)] = key
+            prior[permit_identity(record)] = key
         if key in distinct and distinct[key] != record:
             ignore = {"lat", "lon", "coordinate_source", "coordinate_conflict"}
             before = {k:v for k,v in distinct[key].items() if k not in ignore}

@@ -73,6 +73,9 @@ try{
  assert.equal(JSON.parse(raw).via,'returning');assert(!raw.includes(day));
  assert.equal((await fetch(base+'/event',{method:'POST',headers:{origin,'cf-ipcountry':'US'},body:raw})).status,204);
  const report=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
+ assert.equal(report.writes.stored,0);
+ assert.equal(report.writes.unconfirmed,0);
+ assert.equal(report.writes.temporary,report.rows.reduce((n,r)=>n+r[4],0));
  assert(report.rows.some(r=>r[1]==='browser'&&r[7]==='US'));
  console.log('PASS: traffic, privacy, history, validation and authenticated report');
 }finally{child.kill()}

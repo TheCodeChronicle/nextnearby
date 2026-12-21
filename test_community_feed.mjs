@@ -13,3 +13,13 @@ test('preview prioritizes unread changes, shares space and keeps projects distin
  assert.equal(result.length,3);assert.equal(result[0],status);
  assert.equal(result[1].slug,'dunn');assert.equal(new Set(result.map(r=>r.id)).size,3);
 });
+test('visit, review and radar filters use independent baselines',()=>{
+ const change={...row,event:'Recorded status changed',stage:'approved'};
+ const rows=[change,row],previous=new Set([ctx.communityKey(row)]),reviewed=new Set([ctx.communityKey(change)]);
+ assert.equal(ctx.activityRows(rows,'visit',null,null).length,0);
+ for(const [mode,expected] of [['visit',change],['review',row],['added',row],['stage',change]]){
+  const result=ctx.activityRows(rows,mode,previous,reviewed);
+  assert.equal(result.length,1);assert.equal(result[0],expected);
+ }
+ assert.equal(rows.length,2);
+});

@@ -79,6 +79,19 @@ def main():
             page.wait_for_selector(".community-spotlight a",state="attached")
             page.locator("#community-reviewed").evaluate("e=>e.click()")
             assert page.evaluate("JSON.parse(localStorage.getItem('nextnearby-community-reviewed-v1')).length")==3
+            page.locator("#community-activity").select_option("review")
+            assert page.locator("#community-results article").count()==3
+            page.locator("#community-activity").select_option("added")
+            page.locator("#community-expand").evaluate("e=>e.click()")
+            assert page.locator("#community-results article").count()==6
+            page.locator("#community-kind").select_option("business")
+            sample.append(dict(sample[0],event="Recorded status changed",stage="approved"))
+            visit("/")
+            assert page.locator("#community-kind").input_value()=="business"
+            page.locator("#community-activity").select_option("visit")
+            assert page.locator("#community-results article").count()==1
+            assert "approved" in page.locator("#community-results").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
             page.add_init_script("""Object.defineProperty(navigator, 'geolocation', {value:{getCurrentPosition(success){success({coords:{latitude:35.1549039,longitude:-79.4156422,accuracy:20}})}}})""")
             visit("/nearby/")
             assert page.locator("#list article").count()==0

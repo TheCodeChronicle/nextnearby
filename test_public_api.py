@@ -259,9 +259,19 @@ class PermitHistoryTests(unittest.TestCase):
         day=date(2026,12,21)
         rows,_=public_api.merge_preserving(prev,[second,first],day)
         self.assertEqual(rows["quantum park north"]["first_seen"],"2025-01-01")
-        self.assertEqual(rows["morrisville_api:b"]["source_id"],"B")
+        self.assertEqual(rows["morrisville_api:b:quantum park north"]["source_id"],"B")
         again,events=public_api.merge_preserving(rows,[first,second],day)
         self.assertEqual(again,rows)
         self.assertFalse(events)
         with self.assertRaises(ValueError):
             public_api.merge_preserving(prev,[first,dict(first,status="completed")],day)
+
+    def test_multiple_sites_under_one_permit(self):
+        stops=[dict(name=f"GoTriangle stop {n}",source_id="CD-25-0038 ",
+                    source_adapter="morrisville_api",status="under review")
+               for n in (2302,2303,2304)]
+        prev={r["name"].lower():dict(r,first_seen="2026-12-17") for r in stops}
+        rows,events=public_api.merge_preserving(prev,list(reversed(stops)),date(2026,12,21))
+        self.assertEqual(set(rows),set(prev))
+        self.assertFalse(events)
+        self.assertTrue(all(v["first_seen"]=="2026-12-17" for v in rows.values()))

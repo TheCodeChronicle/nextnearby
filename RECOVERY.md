@@ -21,3 +21,17 @@ Run this as postgres in a private SQL session to check the newest copy. Use an e
     from nn_recovery.snapshots order by captured desc limit 1;
 
 This protects against application row loss while the database and Vault survive. It does not cover project loss, schema replacement, Auth, Storage or Render configuration. Keep separate owner-controlled recovery material for application encryption keys and a separate encrypted export for disaster recovery. Never replace production rows as part of a drill.
+
+## Independent application archive
+
+Use offline_recovery.py on an owner-controlled Unix workstation outside CI. Install the cryptography dependency used by the recovery tests and PostgreSQL psql. Configure a private libpq service named nextnearby_backup for the intended project with trusted CA, direct database hostname and owner-controlled authentication. The tool requires certificate verification and read-only access to the snapshot and its Vault secret. Never expose Vault to web roles or paste secrets into chat.
+
+Use existing private directories outside the checkout. Keep the key on a separate encrypted volume. Generate once and safeguard a second offline key copy before relying on this archive.
+
+    python3 offline_recovery.py keygen /media/key/nn.key
+    python3 offline_recovery.py export /media/key/nn.key /media/backup/nn-YYYY-MM-DD.bin
+    python3 offline_recovery.py verify /media/key/nn.key /media/backup/nn-YYYY-MM-DD.bin
+
+Use a unique date for each export. Verification works disconnected and prints only table counts and capture time. The tool decrypts in process memory, refuses stale exports and never overwrites an existing destination. Retain 14 verified daily archives before pruning any earlier copies. This is a manual local export. No automatic off-project copies are implied.
+
+The five-table payload keeps application-level encryption intact. Independent custody of application keys, infrastructure settings, Auth and schema backups and a full isolated application restore are still required. Never import into production for a drill.

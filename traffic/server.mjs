@@ -43,7 +43,16 @@ const rows=new Map();
 let pending=0;
 const dbHeaders=()=>({apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json'});
 const dbBase=()=>process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
+// Process counters only. Only accepted events reach this point.
+const writes={stored:0,unconfirmed:0,temporary:0,lastStored:null,lastUnconfirmed:null};
 async function persist(slot){
+ if(!configured(process.env)){writes.temporary++;return false}
+ const ok=await storeSlot(slot);
+ if(ok){writes.stored++;writes.lastStored=new Date().toISOString()}
+ else{writes.unconfirmed++;writes.lastUnconfirmed=new Date().toISOString()}
+ return ok;
+}
+async function storeSlot(slot){
  if(!configured(process.env)||pending>=20)return false;
  pending++;
  try{
@@ -196,7 +205,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     let data,persistence;
     try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
-    return end(200,JSON.stringify({started,basicMode:basicCountry?'US-only':'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,rows:data}));
+    return end(200,JSON.stringify({started,basicMode:basicCountry?'US-only':'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,writes,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);

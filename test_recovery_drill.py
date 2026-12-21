@@ -28,3 +28,32 @@ class RecoveryDrill(unittest.TestCase):
             with TemporaryDirectory() as tmp:
                 with self.assertRaises(ValueError):
                     verify_snapshot(lambda name:json.dumps(data[name]).encode(),Path(tmp))
+
+class OfflineRecovery(unittest.TestCase):
+    def test_independent_envelope(self):
+        from offline_recovery import export, verify, TABLES, generate_key
+        from datetime import datetime,timezone
+        from cryptography.exceptions import InvalidTag
+        with TemporaryDirectory() as tmp:
+            key=Path(tmp)/"key"
+            folder=Path(tmp)/"copies"
+            folder.mkdir()
+            out=folder/"sealed"
+            generate_key(key)
+            tables={k:[] for k in TABLES}
+            tables["nn_owner_vault"]=[{"example":"synthetic-marker"}]
+            def sample():
+                return json.dumps(dict(captured=datetime.now(timezone.utc).isoformat(),tables=tables)).encode()
+            result=export(out,key,sample)
+            self.assertEqual(result,verify(out,key))
+            self.assertNotIn(b"synthetic-marker",out.read_bytes())
+            with self.assertRaises(FileExistsError):
+                export(out,key,sample)
+            data=out.read_bytes()
+            out.write_bytes(data[:-1]+bytes([data[-1]^1]))
+            with self.assertRaises(InvalidTag):
+                verify(out,key)
+            tables.pop("nn_google_token")
+            with self.assertRaises(ValueError):
+                export(folder/"bad",key,sample)
+            self.assertFalse((folder/"bad").exists())

@@ -13,6 +13,13 @@ function communityFilter(rows,{scope,kind,towns}){
  return rows.filter(r=>(scope!=="following"||towns.has(r.slug))&&(!kind||r.group===kind));
 }
 function communityChanges(rows,reviewed){return reviewed===null?[]:rows.filter(r=>!reviewed.has(communityKey(r)));}
+function activityRows(rows,mode,previous,reviewed){
+ if(mode==="visit")return communityChanges(rows,previous);
+ if(mode==="review")return communityChanges(rows,reviewed);
+ if(mode==="added")return rows.filter(r=>r.event==="Record added");
+ if(mode==="stage")return rows.filter(r=>r.event==="Recorded status changed");
+ return rows;
+}
 function previewRows(matches,unseen,limit=3){
  const score=r=>(unseen.has(communityKey(r))?4:0)+(r.event==="Recorded status changed"?2:0)+(r.group==="business"?1:0);
  const ranked=[...matches].sort((a,b)=>score(b)-score(a)||b.date.localeCompare(a.date));
@@ -30,6 +37,17 @@ if(typeof document!=="undefined")(()=>{
  const el=id=>document.getElementById(id),scope=el("community-scope"),kind=el("community-kind"),status=el("community-status"),out=el("community-results"),button=el("community-reviewed"),more=el("community-more");
  if(!scope)return;
  const key="nextnearby-community-reviewed-v1";
+ const activity=document.createElement("select"),label=document.createElement("label");
+ label.htmlFor=activity.id="community-activity";label.textContent="Activity";
+ for(const [value,text] of [["all","All updates"],["visit","Since last visit"],["review","Unreviewed"],["added","New records"],["stage","Status changes"]]){
+  const option=document.createElement("option");option.value=value;option.textContent=text;activity.append(option);
+ }
+ kind.after(label,activity);
+ const expand=document.createElement("button");
+ expand.type="button";expand.id="community-expand";expand.hidden=true;out.after(expand);
+ let limit=3;
+ const preference="nextnearby-community-type-v1";
+ try{const saved=localStorage.getItem(preference);if(["business","homes","other"].includes(saved))kind.value=saved}catch{}
  let rows=[],reviewed=null,loaded=false,visible=[],openings=[],manual=false;
  const spotlight=document.createElement("div");
  spotlight.className="community-spotlight";out.before(spotlight);
@@ -40,14 +58,22 @@ if(typeof document!=="undefined")(()=>{
  const add=(p,t,v)=>{const n=document.createElement(t);n.textContent=v;p.append(n);return n};
  function show(){
   if(!loaded)return;
-  const followed=towns(),matches=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:followed}),changes=communityChanges(matches,reviewed),unseen=new Set(changes.map(communityKey));
-  const since=previous===null?null:matches.filter(r=>!previous.has(communityKey(r))).length;
+  const followed=towns(),base=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:followed});
+  const matches=activityRows(base,activity.value,previous,reviewed),changes=communityChanges(matches,reviewed),unseen=new Set(changes.map(communityKey));
+  const since=previous===null?null:base.filter(r=>!previous.has(communityKey(r))).length;
   out.replaceChildren();
-  status.textContent=scope.value==="following"&&!followed.size?"Follow towns to personalize this feed.":matches.length.toLocaleString()+" recorded updates in the last 30 days"+(reviewed!==null?" · "+changes.length+" unreviewed":" · First visit: recent activity");
+  status.textContent=scope.value==="following"&&!followed.size?"Follow towns to personalize this feed.":matches.length.toLocaleString()+" recorded updates in the last 30 days"+(reviewed!==null?" · "+changes.length+" unreviewed":" · Recent activity");
   if(since!==null)status.textContent+=" · "+since+" new since previous homepage visit";
-  visible=previewRows(matches,unseen);
+  const filtered=activity.value!=="all";
+  visible=filtered?matches.slice(0,limit):previewRows(matches,unseen,limit);
+  const count=filtered?matches.length:new Set(matches.map(r=>r.id||communityKey(r))).size;
+  expand.hidden=visible.length>=count;
+  expand.textContent="Show more ("+Math.max(0,count-visible.length)+" remaining)";
+  if(activity.value==="visit"&&previous===null)status.textContent="No earlier visit saved on this device. Return after new records are published to compare.";
+  if(activity.value==="review"&&reviewed===null)status.textContent="Mark some updates reviewed first to start this list.";
+  if(filtered&&matches.length)status.textContent="Showing "+visible.length+" of "+matches.length+" matching updates · Last 30 days";
   spotlight.replaceChildren();spotlight.hidden=true;
-  if(scope.value==="following"&&(!kind.value||kind.value==="business")){
+  if(!filtered&&scope.value==="following"&&(!kind.value||kind.value==="business")){
    const item=openings.find(x=>followed.has(x.slug)&&/^[a-z0-9-]+$/.test(x.id));
    if(item){
     spotlight.hidden=false;
@@ -65,13 +91,17 @@ if(typeof document!=="undefined")(()=>{
    const target=/^[a-f0-9]{32}$/.test(r.id)?(r.detail?"project/"+r.id+"/":"search/#project="+r.id):r.slug+"/";
    add(a,"a","View record →").href=target;
   }
-  if(!matches.length)add(out,"p","No matching published observations. Try all communities or another development type; records may be incomplete.");
+  if(!matches.length&&!(activity.value==="visit"&&previous===null)&&!(activity.value==="review"&&reviewed===null))add(out,"p","No matching published observations. Try all communities or another development type; records may be incomplete.");
   more.href="updates/?"+new URLSearchParams({days:"30",...(kind.value?{group:kind.value}:{}),...(scope.value==="following"?{following:"1"}:{})});
   button.textContent="Mark shown updates reviewed";
   button.hidden=!visible.some(r=>!reviewed?.has(communityKey(r)));
  }
  scope.value=towns().size?"following":"all";reviewed=read();
- scope.addEventListener("change",()=>{manual=true;show()});kind.addEventListener("change",show);
+ function reset(){limit=3;show()}
+ scope.addEventListener("change",()=>{manual=true;reset()});
+ kind.addEventListener("change",()=>{try{localStorage.setItem(preference,kind.value)}catch{}reset()});
+ activity.addEventListener("change",reset);
+ expand.addEventListener("click",()=>{limit+=6;show()});
  function reconcile(){
   if(!manual)scope.value=towns().size?"following":"all";
   reviewed=read();show();

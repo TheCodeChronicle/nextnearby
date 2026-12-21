@@ -70,6 +70,11 @@ def check_browser(browser, width, disputed, health, local, key):
             return route.fulfill(json=health)
         return route.abort()
     page.route("**/*",allow_reads)
+    assert page.goto(PUBLIC+"/",wait_until="domcontentloaded").ok
+    page.locator("#community-activity").wait_for(state="attached")
+    page.wait_for_function("document.querySelector('#community-status').textContent.includes('recorded updates')")
+    page.locator("#community-activity").select_option("stage")
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.goto(PUBLIC+"/centers/",wait_until="domcontentloaded").ok
     links = page.locator("main li a[href^='/centers/']").evaluate_all("nodes=>nodes.map(n=>n.href)")
     assert links and len(set(links))==len(links)
@@ -131,7 +136,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
     for _ in range(12):
-        if page.locator("#releaseLedger").count():break
+        if page.locator("#trafficWrites").count():break
         page.wait_for_timeout(5000)
         response=page.reload() 
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
@@ -152,6 +157,9 @@ def check_browser(browser, width, disputed, health, local, key):
     page.locator("#workspaceSelect").select_option("quality")
     page.locator("#qualityReview select").wait_for()
     assert not page.locator("#secret").input_value()
+    assert "confirmed writes" in page.locator("#trafficWrites").text_content()
+    if health["counts"]["source_error"]:
+        assert str(health["counts"]["source_error"])+" failed" in page.locator("#sourceWarning").text_content()
     page.locator("#releaseLedger summary").click()
     assert "NN-STABILITY-07" in page.locator("#releaseLedger").inner_text()
     page.locator("#releaseLedger summary").click()
