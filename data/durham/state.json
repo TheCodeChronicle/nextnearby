@@ -3,16 +3,15 @@
     "www.durhamnc.gov": 403
   },
   "agenda_checked": "2026-12-21",
-  "agenda_errors": 6,
+  "agenda_errors": 5,
   "agenda_index_failures": [
     "Board-of-Adjustment-BOA-10",
     "Historic-Preservation-Commission-HPC-5",
     "Joint-CityCounty-Planning-Committee-13",
     "Planning-Commission-PC-15",
-    "Agenda Center",
-    "OnBase"
+    "Agenda Center"
   ],
-  "agenda_result_count": 7,
+  "agenda_result_count": 18,
   "agenda_success": "2026-12-21",
   "agendas": {
     "onbase762": {
@@ -892,17 +891,17 @@
       "board": "Durham City Council Meeting",
       "canceled": false,
       "date": "2026-12-21",
-      "time": null,
+      "time": "19:00",
       "title": "Durham City Council Meeting",
-      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_12212026-3664"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=774"
     },
     {
       "board": "Durham City Council Work Session",
       "canceled": false,
       "date": "2027-01-04",
-      "time": null,
+      "time": "10:00",
       "title": "Durham City Council Work Session",
-      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_01042027-3666"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=775"
     }
   ],
   "minutes": [
