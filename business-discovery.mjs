@@ -10,7 +10,7 @@ export function discoveryRows(registry,records,today){
  const opened=r.status==='open'&&date(r.opening_date)&&r.opening_date<=today&&https(r.opening_date_source)?r.opening_date:null;
  const recent=opened&&Date.parse(today)-Date.parse(opened)<90*86400000;
  const group=recent?'recent':r.status==='open'?'open':r.status==='coming_soon'?'soon':r.status==='announced'?'announced':'planning';
- return {id:r.id,status:r.status,name:r.name,town:r.town,group,checked,opened,review:!checked||r.review_due===true||Date.parse(today)-Date.parse(checked)>90*86400000,source:r.source,openingSource:opened?r.opening_date_source:null};
+ return {id:r.id,status:r.status,recent:!!recent,name:r.name,town:r.town,group,checked,opened,review:!checked||r.review_due===true||Date.parse(today)-Date.parse(checked)>90*86400000,source:r.source,openingSource:opened?r.opening_date_source:null};
  }).sort((a,b)=>(b.opened||'').localeCompare(a.opened||'')||(b.checked||'').localeCompare(a.checked||'')||a.name.localeCompare(b.name));
 }
 export const discoveryGroups=[['recent','Recently opened — dated evidence'],['open','Reported open — recent opening date not established'],['soon','Coming soon — timing may change'],['announced','Announced — opening not established'],['planning','Planning records — not confirmed openings']];

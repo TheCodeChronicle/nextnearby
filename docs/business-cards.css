@@ -36,3 +36,13 @@ details[open] .nn-more:after{transform:rotate(225deg)}
 body .nn-card .nn-facts a{color:var(--brand);font-weight:650;text-decoration:underline;text-underline-offset:3px}
 .nn-card :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media(max-width:360px){body .nn-cards article.nn-card{padding:12px 11px 4px}.nn-card .nn-head{gap:7px;grid-template-columns:34px minmax(0,1fr) 38px}.nn-card .nn-symbol{width:34px;height:36px}}
+
+/* Give the preview its full row so names and status labels stay legible. */
+@media(min-width:900px){
+ body .premium-shell>main:has(>.business-preview)>.business-preview,
+ body .premium-shell>main:has(>.business-preview)>.business-discovery{grid-column:1/-1}
+}
+body .business-preview:has(.nn-cards){background:transparent;border:none;padding-inline:0}
+body .nn-card .nn-head h2{font-size:18px;line-height:1.22;margin:0}
+body .nn-card .nn-head .nn-mark{min-width:0;margin-right:0}
+.nn-cards .nn-card:target{outline:2px solid var(--brand);outline-offset:2px}

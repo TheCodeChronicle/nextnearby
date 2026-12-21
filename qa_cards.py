@@ -1,5 +1,4 @@
 """Shared local and live, read-only business card acceptance suite."""
-from urllib.parse import urlparse
 from pathlib import Path
 import json
 import os
@@ -23,6 +22,7 @@ def verify_cards(browser,base):
     ids={r["id"] for r in registry}
     assert set(page.locator(".nn-card").evaluate_all("els=>els.map(e=>e.dataset.nnId)"))==ids
     assert page.locator(".nn-card .nn-facts a[href^='https://']").count()>=len(ids)
+    assert not any("&#" in t for t in page.locator(".nn-head a").all_text_contents())
     mark=page.locator(".nn-card .nn-mark").first
     saved=mark.get_attribute("data-watch-business")
     mark.click()
@@ -38,9 +38,6 @@ def verify_cards(browser,base):
         card.wait_for()
         if path=="/saved/":
             assert card.get_attribute("data-nn-id")==saved
-            card.locator(".nn-mark").click()
-            assert page.locator("#business-watchlist-results article").count()==0
-            continue
         if path=="/business-verification/":
             assert page.locator("#directory .nn-card").count()==len(ids)
             page.locator("#opening-calendar > summary").click()
@@ -61,6 +58,9 @@ def verify_cards(browser,base):
                 el.scrollWidth-el.clientWidth, b.left-h.right, b.width,getComputedStyle(el).backgroundColor]
             }""")
             assert info[0]==n and info[1]<=width+2 and info[2]<=2 and info[3]>=-1 and 36<=info[4]<=46,(path,width,info)
+        if path=="/saved/":
+            card.locator(".nn-mark").click()
+            assert page.locator("#business-watchlist-results article").count()==0
         if path=="/business-discovery/":
             for theme,color in (("light","rgb(255, 255, 255)"),("dark","rgb(23, 39, 58)")):
                 page.evaluate("value=>document.documentElement.dataset.nnAppearance=value",theme)

@@ -106,7 +106,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const fs=await import('node:fs');
  const path=await import('node:path');
  const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
- const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&apos;/g,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
+ const plain=s=>s.replace(/<[^>]*>/g,'').replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&#39;|&#x27;|&apos;/gi,"'").replace(/&nbsp;/g,' ').replace(/\s+/g,' ').trim();
  const json=x=>JSON.stringify(x).replaceAll('<','\\u003c');
  const publicUrl=p=>base+'/'+p;
  const dir='docs/business-verification/index.html';
@@ -543,12 +543,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   h=h.replace(/<div class="listing-grid">([\s\S]*?)<\/div>/g,(_,body)=>
    '<div class="nn-cards">'+body.replace(/<a href="[^"]*business-verification\/#([a-z0-9-]+)">[\s\S]*?<\/a>/g,(original,id)=>
     views.has(id)?cards.card(views.get(id)):original)+'</div>');
-  if(route==='nearby')h=h.replace('<div id="list">','<div class="nn-cards" id="list">')
-   .replace('<script src="nearby.js">','<script src="/favorites.js"></script><script src="nearby.js">');
+  if(route==='nearby')continue; // Static page loads the same renderer directly.
   if(!h.includes('nn-cards')&&!h.includes('data-watch-business'))continue;
   h=h.replaceAll('<script src="/business-watchlist.js" defer></script>','');
   const assets='<link rel="stylesheet" href="/business-cards.css">'+
-   (['nearby','saved'].includes(route)?'<script src="/business-cards.js"></script>':'')+
+   (route==='saved'?'<script src="/business-cards.js"></script>':'')+
    '<script src="/business-watchlist.js" defer></script>';
   writeFileSync(path,h.replace('</head>',assets+'</head>'));
  }
