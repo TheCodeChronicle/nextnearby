@@ -180,5 +180,13 @@
   "businesses/reported-open",
   "business-detail",
   "business-town",
-  "opening-calendar"
+  "opening-calendar",
+  "centers",
+  "center-detail",
+  "radar",
+  "progress",
+  "local-events",
+  "replacements",
+  "community-digest",
+  "project-detail"
 ]

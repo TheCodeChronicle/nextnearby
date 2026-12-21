@@ -48,8 +48,12 @@ def check_browser(browser, width, disputed, health, local, key):
     # Playwright routing disables the browser HTTP cache. Reuse static resources
     # within this viewport only. Always fetch documents and JSON from production.
     assets = {}
+    blocked_events = []
     def allow_reads(route):
         r = route.request
+        if r.method=="POST" and r.url==OWNER+"/event":
+            blocked_events.append(r.post_data_json)
+            return route.abort()
         if r.method == "GET" and r.url.startswith(PUBLIC+"/"):
             if r.resource_type in ("script", "stylesheet", "font", "image"):
                 if r.url not in assets:
@@ -76,7 +80,17 @@ def check_browser(browser, width, disputed, health, local, key):
     if not page.locator("#community-activity").is_visible():
         page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
     page.locator("#community-activity").select_option("stage")
-    assert page.goto(PUBLIC+"/radar/",wait_until="domcontentloaded").ok
+    page.evaluate("localStorage.setItem('nn-analytics-v1','0')")
+    blocked_events.clear()
+    assert page.goto(PUBLIC+"/radar/",wait_until="load").ok
+    assert page.evaluate("window.nnTrafficActive === true")
+    assert not blocked_events, "Opted-out radar visit attempted to send data"
+    page.evaluate("localStorage.removeItem('nn-analytics-v1')")
+    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST") as attempted:
+        assert page.reload(wait_until="load").ok
+    assert attempted.value.post_data_json=={"event":"view","page":"radar","aggregate":1}
+    assert page.locator("article[data-group]").count()==len(set(page.locator("article[data-group] h2 a").evaluate_all("nodes=>nodes.map(n=>n.href)")))
+    print("Verified deployed radar opt-out and intercepted minimal request at",width)
     page.locator("#radar-type").select_option("business")
     assert page.locator("article[data-place]:visible:not([data-group='business'])").count()==0
     assert page.locator("link[rel=canonical]").get_attribute("href")==PUBLIC+"/radar/"

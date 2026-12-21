@@ -77,5 +77,45 @@ try{
  assert.equal(report.writes.unconfirmed,0);
  assert.equal(report.writes.temporary,report.rows.reduce((n,r)=>n+r[4],0));
  assert(report.rows.some(r=>r[1]==='browser'&&r[7]==='US'));
+ for(const [path,page] of [['radar','radar'],['centers/hidden-center','center-detail'],['project/'+'a'.repeat(32),'project-detail'],['community-digest','community-digest'],['nearby',null],['project/private',null]]){
+  const sent=[];
+  const run=storage=>vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:storage,location:{href:'https://nextnearby.onrender.com/'+path+'/?private=query#secret'},fetch:async(u,o)=>sent.push(JSON.parse(o.body))});
+  run({getItem:()=> '0'});
+  assert.equal(sent.length,0);
+  run(fresh);
+  assert.deepEqual(sent,page?[{event:'view',page,aggregate:1}]:[]);
+  if(page)assert(JSON.parse(readFileSync('traffic/pages.json')).includes(page));
+ }
  console.log('PASS: traffic, privacy, history, validation and authenticated report');
 }finally{child.kill()}
+
+// Exercise mixed storage outcomes with all outbound server requests intercepted.
+const fixture=`
+let writes=0;
+globalThis.fetch=async url=>{
+ const u=new URL(url);
+ if(u.pathname.endsWith('/rpc/nn_increment_traffic'))return new Response(null,{status:++writes===1?204:503});
+ if(u.pathname.endsWith('/nn_traffic_hourly'))return Response.json([]);
+ throw Error('Unexpected request in isolated test');
+};
+await import('./traffic/server.mjs');
+`;
+const mock=spawn(process.execPath,['--input-type=module','-e',fixture],{
+ env:{PATH:process.env.PATH,PORT:19326,REPORT_KEY:token,NN_BASIC_ANALYTICS_COUNTRY:'US',
+ NN_SUPABASE_URL:'https://isolatedtest01.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(20).toString('hex')}});
+try{
+ const host='http://127.0.0.1:19326';
+ for(let i=0;i<50;i++){try{if((await fetch(host+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ for(const page of ['radar','center-detail']){
+  const res=await fetch(host+'/event',{method:'POST',headers:{origin:'https://nextnearby.onrender.com','cf-ipcountry':'US'},body:JSON.stringify({event:'view',page,aggregate:1})});
+  assert.equal(res.status,204);
+ }
+ const snapshot=await (await fetch(host+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
+ assert.equal(snapshot.persistence,'durable');
+ assert.equal(snapshot.writes.stored,1);
+ assert.equal(snapshot.writes.unconfirmed,1);
+ assert.equal(snapshot.writes.temporary,0);
+ assert(snapshot.writes.lastUnconfirmed);
+ assert.deepEqual(snapshot.rows,[]);
+ console.log('PASS: unconfirmed writes remain visible after a successful report read');
+}finally{mock.kill()}

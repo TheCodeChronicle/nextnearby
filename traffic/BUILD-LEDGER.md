@@ -47,3 +47,10 @@ This is a dated release review. Live counts below the ledger can change.
 - NN-ANALYTICS-03 · Owner report distinguishes confirmed, unconfirmed and memory-only event writes since process start. Counts cannot establish full historical coverage.
 - NN-GROWTH-05/06 · Homepage activity filters, pagination and local type preferences use existing followed towns. NN-INTEL-01 includes newly recorded projects and stage changes only. Early leads still require research.
 - NN-SECURITY-02 · Five-table hosted drill passed. Independent export and offline verification tested with synthetic data only. Owner-controlled key storage and off-project application recovery remain outstanding.
+
+## December 21 acceptance evidence
+
+- 40e3e3d · Offline archive checks passed in run 50918770591. The initial browser checks missed the mobile accordion. cbe0f80 fixed the interaction and passed Chromium and WebKit run 50919414240, performance 50919414086, security 50919414094 and link audit 50919413936.
+- cbe0f80 · Production check 50919413943 passed at 390 and 1440 pixels, including radar filters, canonical URL, activity controls, nearby results, center cards and isolated owner rendering. Radar shows sourced early-stage records observed in the last 30 days. Leasing and announcement coverage remains incomplete. Past opening targets trigger owner review only.
+- 20d144f · Publication 50919414049 passed 218 tests and matched 74 Harnett applications. Of 14 prior failures, 11 returned to available. Morrisville updates unaffected records and retains the prior Quantum Park North record for review. Two Durham checks remain inaccessible and 62 feeds remain disconnected. No access controls were bypassed.
+- Analytics allowlist extension · Generic labels for project and center records. Local tests passed for opt-outs, query exclusion and simulated storage failures. GPS pages excluded. Regional basic collection eligibility remains unverified.

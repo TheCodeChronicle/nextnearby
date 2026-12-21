@@ -22,7 +22,7 @@ import {join} from 'node:path';
     report.converted.push(file);
    }else{report.legacy.push(file);continue}
    // Generated public business pages do not load premium.js or premium-town.js.
-   if(/^docs\/(?:business-discovery|opening-calendar|businesses)\//.test(file)&&!html.includes('src="/traffic.js"')){
+   if(/^docs\/(?:business-discovery|opening-calendar|businesses|radar|centers|progress|community-digest|project|local-events|replacements)\//.test(file)&&!html.includes('src="/traffic.js"')){
     html=html.replace(/<\/head>/i,'<script defer src="/traffic.js" referrerpolicy="no-referrer"></script></head>');
    }
    if(!html.includes('nn-trust-footer')){

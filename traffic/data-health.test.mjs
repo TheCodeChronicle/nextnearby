@@ -7,3 +7,10 @@ test('available county supplements do not count as direct municipal feeds',()=>{
 test('source queue prioritizes failures, missing direct feeds and empty sources without treating alternatives as repairs',()=>{const d=dataHealth({source:{sources:[{area:'A',source:'Agendas',status:'not_connected',alternatives:[{status:'available'}]},{area:'B',source:'Map',status:'empty_source'},{area:'C',source:'Agendas',status:'source_error'},{area:'D',source:'Map',status:'not_connected'},{area:'E',source:'Map',status:'available',last_success:'2026-12-01'},{area:'F',source:'Map',status:'available',last_success:'2026-12-20'}]},town:{checks:[]},registry:{businesses:[]},projects:[]},'2026-12-20T12:00:00Z');assert.deepEqual(d.sourceQueue.map(r=>r.area),['C','D','B','A','E']);assert.equal(d.sourceQueue[3].alternative,true);assert.equal(d.counts.not_connected,2);});
 
 test('freshness flags missing, future and stale report dates without inventing source availability',()=>{const d=dataHealth({source:{generated:'2026-12-16',sources:[{status:'available',area:'A',checked:'2026-12-01'},{status:'available',area:'B',checked:'2026-12-21'},{status:'source_error',area:'C',access_denials:{'example.org':403}}]},town:{built:'2026-12-19',checks:[]},registry:{businesses:[]},projects:[]},'2026-12-20T12:00:00Z');assert.equal(d.freshness.sourceReportStale,true);assert.equal(d.freshness.townReportStale,false);assert.equal(d.freshness.availableWithoutCheck,1);assert.equal(d.freshness.availableStaleCheck,1);assert.match(d.sourceQueue[0].action,/Access limited/);assert.equal(d.counts.available,2);});
+
+test('retained disputed records reach the owner repair queue',()=>{
+ const d=dataHealth({source:{sources:[{area:'Morrisville',source:'Development map',status:'review',issues:['quantum park north',null]}]},projects:[],registry:{businesses:[]},town:{checks:[]}},'2026-12-21');
+ assert.deepEqual(d.sourceQueue[0].issues,['quantum park north']);
+ assert.equal(d.counts.review,1);
+ assert.equal(d.counts.available,0);
+});
