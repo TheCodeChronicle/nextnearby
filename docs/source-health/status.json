@@ -2,9 +2,9 @@
   "generated": "2026-12-21",
   "counts": {
     "review": 0,
-    "available": 77,
+    "available": 88,
     "empty_source": 4,
-    "source_error": 14,
+    "source_error": 3,
     "not_connected": 62,
     "unknown": 0
   },
@@ -55,22 +55,22 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Angier",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../angier/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -354,34 +354,34 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Coats",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../coats/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
     {
       "area": "Dunn",
       "source": "Meeting agendas",
-      "status": "source_error",
+      "status": "available",
       "url": "../dunn/#agendas",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
-      "count": 0,
-      "failures": 1,
+      "last_success": "2026-12-21",
+      "count": 132,
+      "failures": 0,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -397,22 +397,22 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Dunn",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../dunn/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -522,22 +522,22 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Erwin",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../erwin/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -727,12 +727,12 @@
     {
       "area": "Harnett County",
       "source": "Meeting agendas",
-      "status": "source_error",
+      "status": "available",
       "url": "../harnett-county/#agendas",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
-      "count": 0,
-      "failures": 1,
+      "last_success": "2026-12-21",
+      "count": 1,
+      "failures": 0,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -748,22 +748,22 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Harnett County",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../harnett-county/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -933,12 +933,12 @@
     {
       "area": "Lillington",
       "source": "Meeting agendas",
-      "status": "source_error",
+      "status": "available",
       "url": "../lillington/#agendas",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
-      "count": 0,
-      "failures": 2,
+      "last_success": "2026-12-21",
+      "count": 18,
+      "failures": 0,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
@@ -954,22 +954,22 @@
         {
           "label": "County permits",
           "url": "../county-leads/harnett/",
-          "status": "source_error"
+          "status": "available"
         },
         {
           "label": "County planning projects",
           "url": "../county-leads/harnett-projects/",
-          "status": "source_error"
+          "status": "available"
         }
       ]
     },
     {
       "area": "Lillington",
       "source": "County application status and boundaries",
-      "status": "source_error",
+      "status": "available",
       "url": "../lillington/",
       "checked": "2026-12-21",
-      "last_success": "2026-12-20",
+      "last_success": "2026-12-21",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -1685,13 +1685,13 @@
     {
       "area": "Harnett County permits",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
-      "status": "source_error",
+      "status": "available",
       "url": "../county-leads/harnett-projects/"
     },
     {
