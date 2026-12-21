@@ -90,7 +90,10 @@ def check_browser(browser, width, disputed, health, local, key):
         if item["kind"] != "tenant_evidence_checked":
             continue
         assert page.goto(PUBLIC+"/businesses/"+item["ids"][0]+"/",wait_until="domcontentloaded").ok
-        assert "Business confirmed" in page.locator(".nn-evidence").first.inner_text()
+        panel = page.locator(".nn-evidence").first
+        assert "Business confirmed" in panel.inner_text()
+        if len(item["sources"]) == 3:
+            assert panel.locator("a").get_attribute("href") == item["sources"][1]
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for r in disputed:
         page.goto(PUBLIC+"/search/#project="+r["id"])

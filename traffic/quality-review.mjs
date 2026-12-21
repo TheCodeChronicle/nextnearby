@@ -34,9 +34,9 @@ export function qualityReview(projects,businesses,areas,asOf){
   add(check?.confirmed?'tenant_evidence_checked':'linked_status_review',b.town,b.name,[b.id,p.id],[
   'Business: '+b.name+' — '+b.status+' (source checked '+(b.verified||'unknown')+').',
   'Project: '+p.name+' — '+p.stage+'.',
-  p.businesses?.length>1?'Shared project with '+p.businesses.length+' linked businesses. Check the tenant separately from the overall site.':'Check for a later permit, replacement or separate phase.',
+  check?.confirmed?'Business evidence reviewed independently.':p.businesses?.length>1?'Shared project with '+p.businesses.length+' linked businesses. Check the tenant separately from the overall site.':'Check for a later permit, replacement or separate phase.',
   check?check.checked+' · '+check.note:'Verify before changing either.'
- ].join(' '),[b.source,p.record_source]);
+ ].join(' '),[b.source,check?.operator,p.record_source]);
  }
  if(!validSource(b.source))add('missing_business_source',b.town,b.name,[b.id],'Primary evidence URL missing or invalid.');
  const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.',[b.source]);}

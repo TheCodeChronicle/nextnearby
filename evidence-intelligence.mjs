@@ -16,7 +16,7 @@ export function businessEvidence(row,asOf,esc){
  const pairs=[["Evidence classification",e.match],["Source host",e.host],["Last recorded source check",e.checked||"Unavailable"],["Review status",e.review?"Review needed":"Within 90-day review window"],["Supporting source",e.supporting?"Additional source listed":"No additional source listed"]];
  const check=tenantCheck(row,asOf);
  if(check)pairs.push(['Tenant evidence · '+check.checked,check.note]);
- return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><dl>'+pairs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl><p>'+esc(e.claim)+'</p><p>A review date is not a guarantee of accuracy or current status. No probability of opening is calculated.</p></section>';
+ return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><dl>'+pairs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl>'+(check?.operator?'<p><a href="'+esc(check.operator)+'" rel="noopener noreferrer">Business location and hours</a></p>':'')+'<p>'+esc(e.claim)+'</p><p>A review date is not a guarantee of accuracy or current status. No probability of opening is calculated.</p></section>';
 }
 export function projectEvidence(r,esc){
  let host="Source unavailable";try{const u=new URL(r.record_source);if(u.protocol==="https:"&&!u.username&&!u.password)host=u.hostname;}catch{}
