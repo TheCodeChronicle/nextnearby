@@ -59,6 +59,22 @@ def check_browser(browser, width, disputed, health, local, key):
             return route.fulfill(json=health)
         return route.abort()
     page.route("**/*",allow_reads)
+    assert page.goto(PUBLIC+"/centers/").ok
+    links = page.locator("main li a[href^='/centers/']").evaluate_all("nodes=>nodes.map(n=>n.href)")
+    assert links and len(set(links))==len(links)
+    registry = read("/business-verification/registry.json")["businesses"]
+    expected = sorted(r["id"] for r in registry if r.get("center"))
+    seen = []
+    for url in links:
+        assert url.startswith(PUBLIC+"/centers/") and page.goto(url).ok
+        assert page.locator('link[rel="canonical"]').get_attribute('href') == url
+        cards = page.locator(".nn-card[data-nn-id]")
+        seen.extend(cards.evaluate_all("nodes=>nodes.map(n=>n.dataset.nnId)"))
+        cards.first.locator("summary").click()
+        assert cards.first.locator(".nn-facts").is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), url
+    assert sorted(seen)==expected, "Center memberships differ from public evidence"
+    print("Verified center layouts and details", len(links), len(seen), width)
     for r in disputed:
         page.goto(PUBLIC+"/search/#project="+r["id"])
         panel = page.locator("#project-panel[open]")
