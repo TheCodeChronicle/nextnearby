@@ -1,3 +1,6 @@
+import {readFileSync} from 'node:fs';
+let releaseLedger='';
+try{releaseLedger=readFileSync(new URL('./BUILD-LEDGER.md',import.meta.url),'utf8')}catch{console.warn('Build ledger unavailable')}
 import {qualityReview} from './quality-review.mjs';
 // Aggregate only published datasets. Never interpret missing records as no development.
 export function dataHealth({source,town,registry,projects},asOf){
@@ -44,7 +47,7 @@ export function dataHealth({source,town,registry,projects},asOf){
   gaps.get(label).push(String(s.area));
  }
  const audit=[...gaps].map(([label,names])=>({label,names:names.sort()}));
- return {audit,freshness,sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ return {releaseLedger,audit,freshness,sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;

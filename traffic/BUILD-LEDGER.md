@@ -1,0 +1,28 @@
+# NextNearby release ledger · 2026-12-21 ET
+
+This is a dated release review. Live counts below the ledger can change.
+
+## P0 · Operational checks
+
+- Verified · NN-STABILITY-07 scheduled capture succeeded at 08:37 UTC. The temporary restore covered five tables. Blocked on independent recovery material and an off-project restore. The drill does not establish project-loss recovery.
+- Verified · Search Console property and sitemap returned 200 at 15:40 UTC. December 20 remains incomplete.
+- Partial · NN-PRIVACY-02 · 017d1629 and 55bf09e. Owner reports now show the configured policy. Keep basic collection gated pending regional review and trusted edge verification. No consent overrides.
+- Partial · NN-AUTH-01 · Anonymous rejection and lock tested in run 50862235400. Keep recovery access pending owner vault, reset and independent recovery acceptance.
+- Partial · NN-STABILITY-06 · b974eed and 55bf09e. Run 50862235400 matched 2,860 deployed records. Seven disputed timelines remain excluded from milestone charts. Six proposal/approval reversals and one permit completion/approval reversal need original records. Of 23 status reviews, 16 concern shared projects. Preserve tenant history.
+- Outstanding · 18 agenda feeds, 25 maps and one RSS feed lack alternatives. Another 18 maps have alternatives to validate. Durham city agendas and minutes need authorized access. County data cannot substitute.
+
+## P1 · Development intelligence
+
+- Partial · NN-INTEL-02 and NN-GROWTH-04 · 7393b7d with ef95851 tests. Center directory, 16 pages and 90 associations deployed. Internal links, performance baseline and security passed. Verify vacancies and leasing milestones separately.
+- Outstanding · NN-INTEL-01, 03, 05 and 06. Extend existing source monitoring, opening calendar, replacement records and evidence labels. Separate opening events from target dates.
+- Proposed · NN-INTEL-04. Establish historical coverage by town before comparing growth.
+
+## P2 · Engagement
+
+- Outstanding · NN-GROWTH-01 through 03. Audit saved preferences, digest consent, unsubscribe, moderation, photo privacy, offline access and push delivery.
+- Outstanding · NN-GROWTH-04. Check indexing and compare complete Search Console periods.
+
+## P3 · Professional services
+
+- Proposed · NN-PRO-01 and 02. Validate print reports against public project evidence and coverage limitations.
+- Outstanding · NN-MONETIZE-01 and 02. Verify claim moderation, aggregate sponsor reports, membership permissions and pricing protections in test mode only. Live billing remains out of scope.

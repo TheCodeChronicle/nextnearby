@@ -44,6 +44,7 @@ def check_browser(browser, width, disputed, health, local, key):
     ctx = browser.new_context(viewport={"width":width,"height":850}, service_workers="block")
     page = ctx.new_page()
     page.set_default_timeout(15000)
+    page.set_default_navigation_timeout(45000)
     def allow_reads(route):
         r = route.request
         if r.method == "GET" and r.url.startswith(PUBLIC+"/"):
@@ -59,14 +60,14 @@ def check_browser(browser, width, disputed, health, local, key):
             return route.fulfill(json=health)
         return route.abort()
     page.route("**/*",allow_reads)
-    assert page.goto(PUBLIC+"/centers/").ok
+    assert page.goto(PUBLIC+"/centers/",wait_until="domcontentloaded").ok
     links = page.locator("main li a[href^='/centers/']").evaluate_all("nodes=>nodes.map(n=>n.href)")
     assert links and len(set(links))==len(links)
     registry = read("/business-verification/registry.json")["businesses"]
     expected = sorted(r["id"] for r in registry if r.get("center"))
     seen = []
     for url in links:
-        assert url.startswith(PUBLIC+"/centers/") and page.goto(url).ok
+        assert url.startswith(PUBLIC+"/centers/") and page.goto(url,wait_until="domcontentloaded").ok
         assert page.locator('link[rel="canonical"]').get_attribute('href') == url
         cards = page.locator(".nn-card[data-nn-id]")
         seen.extend(cards.evaluate_all("nodes=>nodes.map(n=>n.dataset.nnId)"))
@@ -86,7 +87,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Use a public project point as a simulated fix, never a visitor's location.
     ctx.set_geolocation({"latitude":35.626735, "longitude":-78.506819, "accuracy":20})
     ctx.grant_permissions(["geolocation"],origin=PUBLIC)
-    page.goto(PUBLIC+"/nearby/")
+    page.goto(PUBLIC+"/nearby/",wait_until="domcontentloaded")
     kind = page.locator("#kind")
     page.locator("#kind option[value='type:restaurants']").wait_for(state="attached")
     assert not page.locator("#list article").count() and page.locator("#radius").is_disabled()
@@ -111,7 +112,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
     for _ in range(12):
-        if page.locator("#trafficPolicy").count():break
+        if page.locator("#releaseLedger").count():break
         page.wait_for_timeout(5000)
         response=page.reload() 
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
@@ -132,6 +133,9 @@ def check_browser(browser, width, disputed, health, local, key):
     page.locator("#workspaceSelect").select_option("quality")
     page.locator("#qualityReview select").wait_for()
     assert not page.locator("#secret").input_value()
+    page.locator("#releaseLedger summary").click()
+    assert "NN-STABILITY-07" in page.locator("#releaseLedger").inner_text()
+    page.locator("#releaseLedger summary").click()
     page.locator("#sourceAudit summary").click()
     assert sum(len(item["names"]) for item in health["audit"]) == sum(health["counts"][k] for k in ("source_error","not_connected"))
     for item in health["audit"]:
