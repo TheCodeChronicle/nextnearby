@@ -45,9 +45,19 @@ def check_browser(browser, width, disputed, health, local, key):
     page = ctx.new_page()
     page.set_default_timeout(15000)
     page.set_default_navigation_timeout(45000)
+    # Playwright routing disables the browser HTTP cache. Reuse static resources
+    # within this viewport only. Always fetch documents and JSON from production.
+    assets = {}
     def allow_reads(route):
         r = route.request
         if r.method == "GET" and r.url.startswith(PUBLIC+"/"):
+            if r.resource_type in ("script", "stylesheet", "font", "image"):
+                if r.url not in assets:
+                    response = route.fetch(max_redirects=0, timeout=30000)
+                    if response.status != 200:
+                        return route.fulfill(response=response)
+                    assets[r.url] = response
+                return route.fulfill(response=assets[r.url])
             return route.continue_()
         if r.method == "GET" and r.url == OWNER+"/dashboard.html":
             return route.continue_()
