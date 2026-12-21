@@ -20,7 +20,18 @@ def verify_cards(browser,base):
     visit("/business-discovery/")
     registry=page.request.get(base+"/business-verification/registry.json").json()["businesses"]
     ids={r["id"] for r in registry}
-    assert set(page.locator(".nn-card").evaluate_all("els=>els.map(e=>e.dataset.nnId)"))==ids
+    assert len(ids)==len(registry)
+    expected={r["id"]:r for r in registry}
+    def check_inventory(selector,selected):
+        actual=page.locator(selector).evaluate_all("""els=>els.map(e=>[
+            e.dataset.nnId,e.dataset.phase,e.querySelector(".nn-mark").dataset.watchBusiness,
+            e.querySelector(".nn-head a").getAttribute("href")])""")
+        assert len(actual)==len(selected) and {item[0] for item in actual}==selected,selector
+        for key,phase,bookmark,link in actual:
+            row=expected[key]
+            assert phase==row["status"] or (phase=="review_due" and row.get("review_due")),key
+            assert bookmark==key and link=="/businesses/"+key+"/",key
+    check_inventory(".nn-card",ids)
     assert page.locator(".nn-card .nn-facts a[href^='https://']").count()>=len(ids)
     assert not any("&#" in t for t in page.locator(".nn-head a").all_text_contents())
     mark=page.locator(".nn-card .nn-mark").first
@@ -31,6 +42,16 @@ def verify_cards(browser,base):
                  "/businesses/proposed/","/businesses/announced/","/opening-calendar/",
                  "/businesses/locations/clayton/","/clayton/","/","/nearby/","/business-verification/","/business-discovery/"):
         visit(path)
+        groups={"/businesses/coming-soon/":{"coming_soon"},"/businesses/reported-open/":{"open"},
+                "/businesses/proposed/":{"proposed"},"/businesses/announced/":{"announced"},
+                "/opening-calendar/":{"coming_soon","announced"}}
+        if path in groups:
+            check_inventory(".nn-card",{r["id"] for r in registry if not r.get("review_due") and r["status"] in groups[path]}
+                            if path!="/opening-calendar/" else {r["id"] for r in registry if r["status"] in groups[path]})
+        if path=="/businesses/":
+            check_inventory(".nn-card",ids)
+        if path=="/businesses/locations/clayton/":
+            check_inventory(".nn-card",{r["id"] for r in registry if r["town"]=="Clayton"})
         if path=="/clayton/":
             assert page.locator("#town-pulse .nn-card").count()>0
             assert not page.locator("#town-pulse li a[href^='/businesses/']").count()
@@ -43,7 +64,7 @@ def verify_cards(browser,base):
         if path=="/saved/":
             assert card.get_attribute("data-nn-id")==saved
         if path=="/business-verification/":
-            assert page.locator("#directory .nn-card").count()==len(ids)
+            check_inventory("#directory .nn-card",ids)
             page.locator("#opening-calendar > summary").click()
             page.locator("#opening-results .nn-card").first.wait_for()
             page.locator("#opening-calendar > summary").click()
