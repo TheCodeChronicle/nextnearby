@@ -1,5 +1,9 @@
 """Check the shipped owner UI at phone widths with synthetic data only."""
 import os
+import shutil
+import ssl
+import tempfile
+from pathlib import Path
 import secrets
 import socket
 import subprocess
@@ -12,35 +16,66 @@ with socket.socket() as sock:
     sock.bind(("127.0.0.1", 0))
     port = sock.getsockname()[1]
 key = secrets.token_hex(32)
-base = f"http://127.0.0.1:{port}"
-server = subprocess.Popen(["node", "traffic/server.mjs"], env={
-    "PATH": os.environ["PATH"], "PORT": str(port), "REPORT_KEY": key})
+host = f"https://127.0.0.1:{port}"
+fixture_password = secrets.token_hex(20)
+# Exercise secure cookies on the browser network stack. Only the temporary
+# copy knows the synthetic identity, local TLS certificate and fake upstream.
+tmp = tempfile.TemporaryDirectory()
+root = Path(tmp.name)
+subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1",
+    "-subj","/CN=localhost","-addext","subjectAltName=IP:127.0.0.1",
+    "-keyout","key.pem","-out","cert.pem"],cwd=root,check=True,stderr=subprocess.DEVNULL)
+shutil.copytree("traffic",root/"traffic",ignore=shutil.ignore_patterns(".*","*.pem"))
+module = root/"traffic"/"owner-auth.mjs"
+module.write_text(module.read_text().replace("https://nextnearby-traffic.onrender.com",host))
+app = root/"traffic"/"server.mjs"
+fixture = """
+const hash=x=>createHash('sha256').update(x).digest('hex');
+const email='example@example.invalid';
+let enrolled=false;
+const user=()=>({id:'fixture', email, email_confirmed_at:'confirmed', factors:enrolled?
+ [{id:'factor',factor_type:'totp',status:'verified'}]:[]});
+const owner=ownerAuth({
+ pin:hash('fixture:'+email),emailHash:hash(email),
+ env:{...process.env,NN_SUPABASE_URL:'https://examplefixture.supabase.co',
+      NN_SUPABASE_SECRET:'sb_secret_'+process.env.REPORT_KEY},
+ async request(url,init){
+  const path=url.split('/auth/v1/')[1],body=JSON.parse(init.body||'{}');
+  const ok=x=>({ok:true,json:async()=>x});
+  if(path==='admin/generate_link')return ok({...user(),hashed_token:'sample'});
+  if((path==='verify'&&body.token_hash==='sample')||
+     (path==='token?grant_type=password'&&body.password===process.env.FIXTURE))
+    return ok({access_token:'first',user:user()});
+  if(path==='user')return ok(user());
+  if(path==='factors')return ok({id:'factor',totp:{secret:'sample'}});
+  if(path==='factors/factor/challenge')return ok({id:'challenge'});
+  if(path==='factors/factor/verify'&&body.code==='123456'&&body.challenge_id==='challenge'){
+   enrolled=true;
+   const claims={sub:'fixture',aal:'aal2',exp:Math.floor(Date.now()/1000)+3600};
+   return ok({access_token:'a.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.b'});
+  }
+  if(path.startsWith('logout'))return {ok:true,status:204};
+  return {ok:false};
+ }
+});
+"""
+app.write_text(app.read_text().replace("const owner=ownerAuth();",fixture)
+    .replace("node:http'","node:https'").replace("0.0.0.0","127.0.0.1")
+    .replace("http.createServer({","http.createServer({key:readFileSync('key.pem'),cert:readFileSync('cert.pem'),"))
+server = subprocess.Popen(["node", "traffic/server.mjs"], cwd=root, env={
+    "PATH": os.environ["PATH"], "PORT": str(port), "REPORT_KEY": key,"FIXTURE":fixture_password})
 try:
     for _ in range(100):
         try:
-            with urlopen(base + "/health", timeout=1):
+            with urlopen(host + "/health", timeout=1,context=ssl.create_default_context(cafile=str(root/"cert.pem"))):
                 break
         except OSError:
             time.sleep(.05)
     with sync_playwright() as pw:
         browser = getattr(pw, sys.argv[1]).launch()
-        page = browser.new_page()
+        page = browser.new_page(ignore_https_errors=True)
         errors = []
-        # Browser sees a secure origin. All traffic stays on loopback.
-        host="https://nextnearby-traffic.onrender.com"
-        def local_route(route):
-            req=route.request
-            if not req.url.startswith(host+"/"):
-                return route.abort()
-            path=req.url[len(host):]
-            if path not in ["/dashboard.html","/auth/legacy","/auth/logout","/auth/touch","/report","/security-health"]:
-                return route.fulfill(status=503)
-            incoming=req.all_headers()
-            headers={k:v for k,v in incoming.items() if k in ("content-type","authorization","cookie")}
-            headers["origin"]=host
-            resp=page.request.fetch(base+path,method=req.method,headers=headers,data=req.post_data_buffer,max_redirects=0)
-            route.fulfill(response=resp)
-        page.route("**/*",local_route)
+        page.on("response",lambda r: print(r.url.split("?")[0].split("/")[-1],r.status) if "/auth/" in r.url or r.url.endswith("/report") else None)
         page.on("pageerror", lambda err: errors.append(str(err)))
         page.route("**/seo-health", lambda route: route.fulfill(json={
             "built":"2026-12-19T00:00:00Z","total":0,"generated":0,
@@ -51,29 +86,6 @@ try:
             "start":"2026-06-23","end":"2026-12-19","updated":"2026-12-20T00:00:00Z",
             "dates":[{"name":"2026-12-18","clicks":0,"impressions":3,"position":2}],
             "pages":[],"queries":[],"failures":{}}}))
-        # Mock only the Supabase interaction screens. The session is created
-        # through the real local recovery endpoint using a random fixture.
-        fixture_password=secrets.token_hex(20)
-        def screen(route):
-            req=route.request
-            path=req.url.split("/")[-1]
-            body=req.post_data_json
-            if path=="login":
-                if body.get("password")!=fixture_password:
-                    return route.fulfill(status=401,json={})
-                return route.fulfill(json={"csrf":"sample","stage":"challenge","setup":{"secret":"EXAMPLE"}})
-            if path=="recover":
-                return route.fulfill(json={"csrf":"recovery","stage":"challenge"})
-            if path=="reset":
-                return route.fulfill(json={"stage":"changed"})
-            if body.get("code")!="123456":
-                return route.fulfill(status=401,json={})
-            if req.headers.get("authorization")=="Bearer recovery":
-                return route.fulfill(json={"stage":"reset","csrf":"reset"})
-            resp=page.request.post(base+"/auth/legacy",headers={"Origin":host},data={"key":key})
-            return route.fulfill(response=resp)
-        for mode in ("login","recover","verify","reset"):
-            page.route(host+"/auth/"+mode,screen)
         page.goto(host + "/dashboard.html")
         for width in (320,390,1440):
             page.set_viewport_size({"width":width,"height":844})
@@ -135,4 +147,6 @@ try:
 finally:
     server.terminate()
     server.wait(timeout=5)
+    tmp.cleanup()
+
 
