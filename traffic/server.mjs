@@ -112,6 +112,9 @@ async function record(body,geo,privacyBlocked=false){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
   }else if(event==='view'){
     if(!['internal','entry','restored','reload'].includes(via))return false;
+    // Match the basic eligibility guard independently of request arrival order.
+    // No ID or geography is returned to the browser.
+    if(payload.afterBasic===1&&basicCountry&&geo===basicCountry)return true;
   }else if(event==='internal'){
     if(!pages.has(via))return false;
   }else if(event==='browser'){
@@ -163,7 +166,7 @@ async function handle(req,res){
   }
   if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
-    const recovery=key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
+    const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
       const window=Math.floor(Date.now()/60000);
       if(window!==authWindow){authWindow=window;authFailures=0}
@@ -188,7 +191,7 @@ async function handle(req,res){
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/security-health'){
       res.setHeader('Content-Type','application/json');
-      return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
+      return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{legacyLogin:owner.legacyEnabled,ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
     }
     if(req.url==='/vault')return vault(req,res);
     if(req.url==='/seo-health'){
@@ -244,7 +247,7 @@ async function checkOwnerRead(){
  console.log('NN_OWNER_READ '+(passed?'ok':'failed'));
 }
 if(process.env.RENDER==='true'){
- void checkOwnerRead();
+ if(owner.legacyEnabled)void checkOwnerRead();
  void owner.readiness().then(ok=>console.log('NN_AUTH_ACCOUNT '+(ok?'ready':'unavailable')))
   .catch(()=>console.log('NN_AUTH_ACCOUNT unavailable'));
 }

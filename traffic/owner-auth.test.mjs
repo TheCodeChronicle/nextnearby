@@ -13,7 +13,7 @@ function harness(opts={}){
  const calls=[];
  const user=()=>({id:opts.wrong?'different':'expected',email,email_confirmed_at:opts.unconfirmed?null:'confirmed',
   factors:enrolled?[{id:'factor',factor_type:'totp',status:'verified'}]:[]});
- const env={NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
+ const env={NN_LEGACY_LOGIN:opts.mode,NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
  async function request(url,init){
   const path=url.split('/auth/v1/')[1];
   const body=JSON.parse(init.body||'{}');
@@ -103,5 +103,20 @@ test('legacy ciphertext decrypts identically after MFA. Password is never used t
  for(const r of [old,active]){
   const value=await webcrypto.subtle.decrypt(params,await aes(Buffer.from(r.material,'base64')),encrypted);
   assert.equal(Buffer.from(value).toString(),'private fixture')
+ }
+});
+
+test('retiring key login keeps MFA recovery and vault material available',async()=>{
+ for(const mode of ['disabled','invalid']){
+  const h=harness({enrolled:true,mode});
+  assert.equal((await h.send('legacy',{key})).status,401);
+  assert.equal(await h.valid(),false);
+  assert.equal((await h.send('recover',{email,key})).stage,'challenge');
+  assert.equal(await h.valid(),false);
+  const normal=harness({enrolled:true,mode});
+  await normal.login();
+  const active=await normal.verify();
+  assert.equal(active.stage,'active');
+  assert.equal(Buffer.from(active.material,'base64').length,32);
  }
 });

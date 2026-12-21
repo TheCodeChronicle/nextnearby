@@ -58,3 +58,19 @@ class ProductionHealthTest(unittest.TestCase):
             for raw in (b"[]",b"{}",('{"'+key+'":[]}').encode(),('{"'+key+'":[{"id":"a"},{"id":"a"}]}').encode()):
                 with self.subTest(kind=kind,raw=raw),self.assertRaises(ValueError):
                     validate(kind,raw,date.today())
+
+class CollectorCheck(unittest.TestCase):
+    def test_no_write_origin_check(self):
+        from production_health import collector_check, BASE
+        from unittest.mock import MagicMock
+        def request(probe,timeout):
+            self.assertTrue(probe.full_url.endswith('/check'))
+            self.assertEqual(probe.data,b'check')
+            context=MagicMock()
+            res=context.__enter__.return_value
+            res.geturl.return_value=probe.full_url
+            res.status=204
+            res.headers={'Access-Control-Allow-Origin':origin}
+            return context
+        for origin,expected in [(BASE,'healthy'),('*','failed'),('', 'failed')]:
+            self.assertEqual(collector_check(request)['status'],expected)

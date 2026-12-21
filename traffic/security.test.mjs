@@ -39,3 +39,18 @@ test('private API authorization and response security',async t=>{
  assert.equal(invalid.status,403);
  assert.equal((await fetch(base+'/security-health')).status,404);
 });
+
+test('recovery key cannot authorize private routes in retired mode',async t=>{
+ const port=await new Promise((resolve,reject)=>{
+  const s=net.createServer();s.on('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p))});
+ });
+ const key=randomBytes(32).toString('hex');
+ const child=spawn(process.execPath,[new URL('./server.mjs',import.meta.url).pathname],{env:{PATH:process.env.PATH,PORT:String(port),REPORT_KEY:key,NN_LEGACY_LOGIN:'disabled'},stdio:'ignore'});
+ t.after(()=>child.kill());
+ const base='http://127.0.0.1:'+port;
+ for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ for(const path of ['/report','/vault','/security-health','/google/status','/tips/list']){
+  const response=await fetch(base+path,{method:'POST',headers:{Authorization:'Bearer '+key}});
+  assert.equal(response.status,401,path);
+ }
+});

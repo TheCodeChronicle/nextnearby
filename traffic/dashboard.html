@@ -1000,7 +1000,7 @@ async function securityLoad(){
  const d=await r.json();
  const root=el('securityMetrics');root.replaceChildren();
  for(const [label,key] of [['Rejected authentication requests','denied'],['Throttled requests','throttled'],['Oversized event requests','oversized'],['Unhandled request errors','errors']])seoMetric(root,label,Number(d.counts[key]).toLocaleString());
- el('securityStatus').textContent='Current server process since '+new Date(d.started).toLocaleString()+' · not a vulnerability scan.';
+ el('securityStatus').textContent='Current server process since '+new Date(d.started).toLocaleString()+'. '+(d.controls?.legacyLogin===true?'Temporary key login is enabled.':d.controls?.legacyLogin===false?'Temporary key login is disabled.':'Login mode unavailable.');
  }catch{el('securityStatus').textContent='Security telemetry unavailable.'}
 }
 el('securityRefresh').onclick=securityLoad;

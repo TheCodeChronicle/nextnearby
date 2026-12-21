@@ -22,6 +22,10 @@ export function dailyPaths(inventory,now){
  if(paths.size===10)paths.add('local/');
  const transport=Array.isArray(inventory?.transportation)?inventory.transportation.filter(x=>typeof x==='string'&&/^transportation\/[a-z-]+$/.test(x)):[];
  if(transport.length){paths.add('transportation/');paths.add(transport[day%transport.length]+'/');}
+ const centers=Array.isArray(inventory?.center)?inventory.center.filter(x=>typeof x==='string'&&/^centers\/[a-z0-9-]{1,140}$/.test(x)):[];
+ if(centers.length)paths.add(centers[day%centers.length]+'/');
+ const hubs=Array.isArray(inventory?.hubs)?inventory.hubs.filter(x=>['centers','radar','business-discovery','opening-calendar'].includes(x)):[];
+ if(hubs.length)paths.add(hubs[day%hubs.length]+'/');
  return [...paths];
 }
 export async function inspect(access,request,now=Date.now()){

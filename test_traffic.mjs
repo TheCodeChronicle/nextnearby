@@ -53,9 +53,21 @@ try{
  assert.equal((await post(minimal[0],{...headers,'sec-gpc':'1'})).status,400);
  assert.equal((await post(minimal[0],{...headers,dnt:'1'})).status,400);
  assert.equal((await post(minimal[0])).status,204);
+ const followUp={event:'view',page:'radar',via:'entry',screen:'small',consent:1,afterBasic:1};
+ for(const geo of ['US','GB']){
+  const h={origin,'cf-ipcountry':geo};
+  const minimalView={event:'view',page:'radar',aggregate:1};
+  for(const event of geo==='US'?[followUp,minimalView]:[minimalView,followUp])
+    assert.equal((await post(event,h)).status,204);
+ }
+ assert.equal((await post({...followUp,consent:0})).status,400);
  const basicReport=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(basicReport.basicMode,'US-only');
- const basicRows=basicReport.rows.filter(r=>r[3]==='aggregate');
+ const radar=basicReport.rows.filter(r=>r[2]==='radar');
+ assert.equal(radar.reduce((n,r)=>n+r[4],0),2);
+ assert.equal(radar.filter(r=>r[3]==='aggregate').length,1);
+ assert.equal(radar.filter(r=>r[3]==='entry'&&r[7]==='GB').length,1);
+ const basicRows=basicReport.rows.filter(r=>r[3]==='aggregate'&&r[2]==='clayton');
  assert.equal(basicRows.length,1);
  assert.deepEqual(basicRows[0].slice(1),['view','clayton','aggregate',1,'unknown','','unknown']);
  for(const optout of ['0','1'])vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:{getItem:()=>optout}});

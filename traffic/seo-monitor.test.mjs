@@ -40,3 +40,11 @@ test('daily inspection pool accepts only production paths and separates public a
  assert.equal(result.urls.length,11);
 });
 test('transportation sample uses only valid canonical county paths',()=>{const paths=dailyPaths({transportation:['../private','transportation/wake']},0);assert(paths.includes('transportation/'));assert(paths.includes('transportation/wake/'));assert(!paths.some(x=>x.includes('..')));});
+
+test('center and discovery inspection rotates through approved public routes only',()=>{
+ const inventory={center:['centers/one','centers/../private','centers/two'],hubs:['centers','/dashboard','radar']};
+ assert(dailyPaths(inventory,0).includes('centers/one/'));
+ assert(dailyPaths(inventory,86400000).includes('centers/two/'));
+ assert(dailyPaths(inventory,86400000).includes('radar/'));
+ assert(!dailyPaths(inventory,86400000).some(x=>x.includes('private')||x.includes('dashboard')));
+});

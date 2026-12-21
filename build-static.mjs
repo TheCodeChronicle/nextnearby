@@ -508,7 +508,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  });
  const regions=[...urls].map(u=>new URL(u).pathname.slice(1,-1)).filter(x=>/^regions\/[a-z-]+$/.test(x));
  appendNav('counties','Browse regional guides',regions.map(x=>[x,x.slice(8).replace(/^nc-/,'').replaceAll('-',' ').replace(/\b\w/g,c=>c.toUpperCase())+' region']));
- const inventory={town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths,...(transportRoutes.length?{transportation:transportRoutes}:{})};
+ const inventory={center:[...extraRoutes].filter(x=>x.startsWith("centers/")),hubs:["centers","radar","business-discovery","opening-calendar"],town:Object.keys(towns),business:records.map(x=>'businesses/'+x.id),development:developments.map(x=>x.route),project:[...detailRoutes],county:countyPaths,...(transportRoutes.length?{transportation:transportRoutes}:{})};
  writeFileSync('docs/discovery-sample.json',JSON.stringify(Object.fromEntries(Object.entries(inventory).map(([k,v])=>[k,v.filter(x=>urls.has(base+'/'+x+'/')).sort()]))));
  urls.add(base+'/nearby/');
  let metadata=0;

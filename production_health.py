@@ -11,7 +11,7 @@ from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
 BASE="https://nextnearby.onrender.com"
-CHECKS=[("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml"),("nearby","/nearby/","html"),("real estate","/real-estate/","html"),("business data","/business-verification/registry.json","registry"),("map data","/map/projects.json","map")]
+CHECKS=[("radar","/radar/","html"),("centers","/centers/","html"),("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml"),("nearby","/nearby/","html"),("real estate","/real-estate/","html"),("business data","/business-verification/registry.json","registry"),("map data","/map/projects.json","map")]
 
 def validate(kind, raw, today):
     if kind=="html":
@@ -97,11 +97,27 @@ def check(name,path,kind,fetch=None,sleep=time.sleep):
         if attempt<3: sleep(5*attempt)
     return {"check":name,"status":"failed","attempts":attempt,"reason":reason}
 
+def collector_check(request=urlopen):
+    # Only the existing no-write CORS check. Never generate traffic to test health.
+    url="https://nextnearby-traffic.onrender.com/check"
+    probe=Request(url,data=b"check",headers={"Origin":BASE,"Content-Type":"text/plain"})
+    try:
+        with request(probe,timeout=45) as response:
+            healthy=(response.geturl()==url and response.status==204
+                     and response.headers.get("Access-Control-Allow-Origin")==BASE)
+    except (OSError,TimeoutError,ValueError):
+        healthy=False
+    return {"check":"collector origin check","status":"healthy" if healthy else "failed"}
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",required=True)
     args=p.parse_args()
     rows=[check(*item) for item in CHECKS]
+    rows.append(collector_check())
+    for row in rows:
+        if row.get("source_errors"):
+            print(f"::warning title=Municipal source errors::{row['source_errors']} failed source checks. Review the owner queue.")
     report={"checked_at":datetime.now(timezone.utc).isoformat(),"checks":rows,"automatic_writes":False}
     Path(args.output).write_text(json.dumps(report,indent=2))
     for row in rows: print(row["check"],row["status"],row.get("reason",""))

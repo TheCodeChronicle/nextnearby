@@ -104,7 +104,7 @@
     if(!permitted())return;
     try{
       fetch('https://nextnearby-traffic.onrender.com/event',{
-        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
+        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,...(event==='view'&&basicAttempted?{afterBasic:1}:{}),...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
     }catch{}
@@ -124,7 +124,8 @@
     const type=performance.getEntriesByType('navigation')[0]?.type;
     const via=restored||type==='back_forward'?'restored':type==='reload'?'reload':
       ref?.href.startsWith(base)?'internal':'entry';
-    if(!basicAttempted)send('view',via);watchSponsor();
+    // The server knows whether this page qualified for the earlier minimal count.
+    send('view',via);watchSponsor();
     // Only the date stays in the browser. No token links today's counts to yesterday's.
     try{
       const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());

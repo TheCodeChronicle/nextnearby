@@ -90,6 +90,14 @@ def check_browser(browser, width, disputed, health, local, key):
         assert page.reload(wait_until="load").ok
     assert attempted.value.post_data_json=={"event":"view","page":"radar","aggregate":1}
     assert page.locator("article[data-group]").count()==len(set(page.locator("article[data-group] h2 a").evaluate_all("nodes=>nodes.map(n=>n.href)")))
+    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST" and req.post_data_json.get("event")=="view" and req.post_data_json.get("consent")==1) as accepted:
+        page.locator(".nn-analytics-choice button").last.click()
+    assert accepted.value.post_data_json.get("afterBasic")==1
+    page.evaluate("localStorage.setItem('nn-analytics-v1','0')")
+    sample=read("/discovery-sample.json")
+    assert "radar" in sample["hubs"] and "centers" in sample["hubs"]
+    assert sample["center"] and all(s.startswith("centers/") for s in sample["center"])
+    print("Verified first opt-in view and public inspection rotation inputs",width)
     print("Verified deployed radar opt-out and intercepted minimal request at",width)
     page.locator("#radar-type").select_option("business")
     assert page.locator("article[data-place]:visible:not([data-group='business'])").count()==0

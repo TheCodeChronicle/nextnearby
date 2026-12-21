@@ -19,6 +19,7 @@ export function vaultBytes(secret){
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
  const sessions=new Map(), limits=new Map();
+ const legacyEnabled=env.NN_LEGACY_LOGIN===undefined||env.NN_LEGACY_LOGIN==="enabled";
  const legacy=value=>env.REPORT_KEY?.length>=32 && equal(value,env.REPORT_KEY);
  function owner(user){
   return !!(user?.email_confirmed_at && !user.is_anonymous && user.id &&
@@ -99,7 +100,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    requireTrue(data && env.REPORT_KEY?.length>=32);
    if(start){
     if(path==='legacy'){
-     requireTrue(legacy(data.key));forget(id);
+     requireTrue(legacyEnabled&&legacy(data.key));forget(id);
      return reply(200,issue(res,'active',null));
     }
     const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
@@ -174,6 +175,6 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const data=await api('admin/users?page=1&per_page=100');
   return data.users?.some(owner)===true;
  }
- return {route,valid,legacy,readiness};
+ return {route,valid,legacyEnabled,readiness};
 }
 
