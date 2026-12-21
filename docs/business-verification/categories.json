@@ -1,0 +1,745 @@
+{
+  "7-brew-aberdeen": [
+    "coffee"
+  ],
+  "7-brew-coffee-sanford": [
+    "coffee"
+  ],
+  "7-eleven-rolesville": [
+    "retail"
+  ],
+  "7brew-garner": [
+    "coffee"
+  ],
+  "abbey-road-tavern-grill-morrisville": [
+    "unclassified"
+  ],
+  "academy-of-music-and-vocal-arts-clayton-34": [
+    "unclassified"
+  ],
+  "academy-sports-outdoors-adams": [
+    "retail"
+  ],
+  "access-fitness-recovery-holly-springs": [
+    "unclassified"
+  ],
+  "advancetec-cleanroom-innovation-center-clayton-3926": [
+    "unclassified"
+  ],
+  "afc-urgent-care-wendell": [
+    "health"
+  ],
+  "ala-rahi-cary": [
+    "unclassified"
+  ],
+  "all-time-performance-physical-therapy-fuquay-varina": [
+    "unclassified"
+  ],
+  "alpaca-chicken-gold-leaf": [
+    "restaurants"
+  ],
+  "alpaca-collins": [
+    "restaurants"
+  ],
+  "amgen-flexbatch": [
+    "unclassified"
+  ],
+  "anthony-s-corner-on-42-clayton-50": [
+    "unclassified"
+  ],
+  "arita-ramen-and-sushi-holly-springs": [
+    "unclassified"
+  ],
+  "aroma-indian-cuisine-clayton": [
+    "unclassified"
+  ],
+  "arts-pizzeria": [
+    "restaurants"
+  ],
+  "aspen-dental-adams": [
+    "health"
+  ],
+  "astoria-nail-bar-holly-springs": [
+    "unclassified"
+  ],
+  "at-t-clayton": [
+    "unclassified"
+  ],
+  "atlantic-union-bank-academy": [
+    "services"
+  ],
+  "aura-peterson": [
+    "unclassified"
+  ],
+  "autozone-clayton": [
+    "unclassified"
+  ],
+  "autozone-wendell": [
+    "unclassified"
+  ],
+  "avalon-nails-academy": [
+    "services"
+  ],
+  "betty-jane-peterson": [
+    "unclassified"
+  ],
+  "bibibop-asian-grill-holly-springs": [
+    "unclassified"
+  ],
+  "bibibop-asian-grill-wake-forest": [
+    "unclassified"
+  ],
+  "biscuit-belly-wake-forest": [
+    "unclassified"
+  ],
+  "biscuitville-clayton-2621": [
+    "restaurants"
+  ],
+  "biscuitville-sanford": [
+    "restaurants"
+  ],
+  "bj-s-wholesale-club-adams": [
+    "retail"
+  ],
+  "bolt-drinks-coffee-angier": [
+    "unclassified"
+  ],
+  "bounce-blow-dry-salon-clayton-34": [
+    "unclassified"
+  ],
+  "brick-basil-apex": [
+    "unclassified"
+  ],
+  "brushes-brows-clayton": [
+    "unclassified"
+  ],
+  "bundt-wendell": [
+    "coffee"
+  ],
+  "burlington-adams": [
+    "retail"
+  ],
+  "cape-fear-valley-cancer-center-lillington": [
+    "unclassified"
+  ],
+  "cape-fear-valley-ent-lillington": [
+    "unclassified"
+  ],
+  "caribou-coffee-hope-mills": [
+    "unclassified"
+  ],
+  "carolina-elite-physical-therapy-holly-springs": [
+    "unclassified"
+  ],
+  "carthage-street-trading": [
+    "unclassified"
+  ],
+  "chapel-hill-tire-rolesville": [
+    "auto"
+  ],
+  "char-grill-clayton": [
+    "unclassified"
+  ],
+  "chase-bank-rolesville": [
+    "services"
+  ],
+  "chase-gold-leaf": [
+    "services"
+  ],
+  "chase-wendell": [
+    "services"
+  ],
+  "chick-fil-a-clayton": [
+    "restaurants"
+  ],
+  "chick-fil-a-garner-existing": [
+    "restaurants"
+  ],
+  "chick-fil-a-wendell": [
+    "restaurants"
+  ],
+  "chicken-salad-chick-academy": [
+    "restaurants"
+  ],
+  "chipotle-clayton": [
+    "restaurants"
+  ],
+  "chipotle-rolesville": [
+    "restaurants"
+  ],
+  "chipotle-wendell": [
+    "restaurants"
+  ],
+  "circle-k-erwin": [
+    "retail"
+  ],
+  "circle-k-fuquay-varina": [
+    "retail"
+  ],
+  "city-barbeque-wendell": [
+    "unclassified"
+  ],
+  "club-pilates-academy": [
+    "fitness"
+  ],
+  "cold-stone-creamery-holly-springs": [
+    "unclassified"
+  ],
+  "cold-stone-creamery-knightdale": [
+    "unclassified"
+  ],
+  "corner-cut-raeford": [
+    "unclassified"
+  ],
+  "costco-clayton": [
+    "retail"
+  ],
+  "crescendo-restaurant-and-music-hall-clayton": [
+    "restaurants"
+  ],
+  "culver-s-wendell": [
+    "restaurants"
+  ],
+  "cvs-target-fuquay": [
+    "health"
+  ],
+  "dash-in-sanford": [
+    "unclassified"
+  ],
+  "degree-wellness-holly-springs": [
+    "unclassified"
+  ],
+  "dental-care-of-wendell-falls-wendell": [
+    "unclassified"
+  ],
+  "direction-volleyball-club-clayton-3335": [
+    "unclassified"
+  ],
+  "duck-donuts-wendell": [
+    "unclassified"
+  ],
+  "duke-garner-phase-two": [
+    "health"
+  ],
+  "dunkin--clayton": [
+    "coffee"
+  ],
+  "dunkin--clayton-2627": [
+    "coffee"
+  ],
+  "dutch-bros-coffee-sanford": [
+    "coffee"
+  ],
+  "el-jefe-modern-mex-rolesville": [
+    "unclassified"
+  ],
+  "empowered-wellness-clayton": [
+    "unclassified"
+  ],
+  "envy-nails-wendell": [
+    "unclassified"
+  ],
+  "falls-local-wendell": [
+    "unclassified"
+  ],
+  "fifth-third": [
+    "services"
+  ],
+  "fifth-third-bank-clayton": [
+    "services"
+  ],
+  "fifth-third-bank-rolesville": [
+    "services"
+  ],
+  "firebirds-wood-fired-grill-gold-leaf": [
+    "restaurants"
+  ],
+  "firebirds-wood-fired-grill-wake-forest": [
+    "restaurants"
+  ],
+  "first-horizon-bank-gold-leaf": [
+    "services"
+  ],
+  "first-horizon-bank-mosaic": [
+    "services"
+  ],
+  "fitness-collab-wendell": [
+    "unclassified"
+  ],
+  "five-below-adams": [
+    "retail"
+  ],
+  "five-below-dunn": [
+    "retail"
+  ],
+  "five-guys-rolesville": [
+    "restaurants"
+  ],
+  "flowers-crossroads-dental-clayton": [
+    "unclassified"
+  ],
+  "flying-biscuit-cafe-holly-springs": [
+    "restaurants",
+    "coffee"
+  ],
+  "flying-biscuit-cafe-mosaic": [
+    "restaurants",
+    "coffee"
+  ],
+  "fogo-de-ch-o-raleigh": [
+    "unclassified"
+  ],
+  "food-lion-angier": [
+    "grocery"
+  ],
+  "food-lion-at-myrtle-village-angier": [
+    "grocery"
+  ],
+  "food-lion-clayton-50": [
+    "grocery"
+  ],
+  "fresenius-knightdale": [
+    "health"
+  ],
+  "front-porch-caf-fuquay-varina": [
+    "coffee"
+  ],
+  "fujifilm-initial": [
+    "unclassified"
+  ],
+  "golf-hour-holly-springs": [
+    "unclassified"
+  ],
+  "grain-and-berry-holly-springs": [
+    "unclassified"
+  ],
+  "granite-grill-glenlake-raleigh": [
+    "unclassified"
+  ],
+  "great-clips-clayton": [
+    "unclassified"
+  ],
+  "great-clips-treelight": [
+    "unclassified"
+  ],
+  "gregory-s-jewelers-lillington": [
+    "unclassified"
+  ],
+  "habitat-restore-clayton-3329": [
+    "unclassified"
+  ],
+  "happy-vibes-nutrition-clayton": [
+    "unclassified"
+  ],
+  "hc-site2603-0001": [
+    "services"
+  ],
+  "hc-site2604-0001": [
+    "retail"
+  ],
+  "hc-site2606-0004": [
+    "health"
+  ],
+  "hc-site2609-0001": [
+    "unclassified"
+  ],
+  "hotworx-knightdale": [
+    "unclassified"
+  ],
+  "hwy-55-burgers-shakes-fries-clayton-2451": [
+    "unclassified"
+  ],
+  "image-studios-holly-springs": [
+    "unclassified"
+  ],
+  "inspire-nutrition-clayton-50": [
+    "unclassified"
+  ],
+  "international-kids-club-fuquay-varina": [
+    "unclassified"
+  ],
+  "jack-the-dipper-holly-springs": [
+    "unclassified"
+  ],
+  "jeff-s-bagel-run-rolesville": [
+    "unclassified"
+  ],
+  "jeremiah-s-italian-ice-wendell": [
+    "unclassified"
+  ],
+  "jersey-mike-s-wendell": [
+    "restaurants"
+  ],
+  "jetset-pilates-holly-springs": [
+    "unclassified"
+  ],
+  "jim-n-nick-s-community-bar-b-q-holly-springs": [
+    "unclassified"
+  ],
+  "jump-sphere-fuquay-varina": [
+    "unclassified"
+  ],
+  "kiddie-academy-knightdale": [
+    "services"
+  ],
+  "kiddie-academy-rolesville": [
+    "services"
+  ],
+  "kidstrong-fuquay-varina": [
+    "unclassified"
+  ],
+  "kiichi-ramen-academy": [
+    "restaurants"
+  ],
+  "knapheide-truck-equipment-center-clayton-8277": [
+    "unclassified"
+  ],
+  "ks-bank-lillington": [
+    "unclassified"
+  ],
+  "la-isla-raeford": [
+    "coffee"
+  ],
+  "lane-associates-family-dentistry-fuquay-varina": [
+    "unclassified"
+  ],
+  "level-6-training-fuquay-varina": [
+    "unclassified"
+  ],
+  "lil-ricci-s-ny-pizza-pasta-holly-springs": [
+    "unclassified"
+  ],
+  "limra-peterson": [
+    "restaurants"
+  ],
+  "little-caesars-fuquay-varina": [
+    "restaurants"
+  ],
+  "little-caesars-garner": [
+    "restaurants"
+  ],
+  "lloyd-s-full-service-cary": [
+    "unclassified"
+  ],
+  "longhorn-steakhouse-adams": [
+    "restaurants"
+  ],
+  "lowes-foods-academy": [
+    "grocery"
+  ],
+  "lowes-home-improvement": [
+    "retail"
+  ],
+  "mako-express-sanford": [
+    "unclassified"
+  ],
+  "marchand-s-angier": [
+    "unclassified"
+  ],
+  "mavis-clayton": [
+    "unclassified"
+  ],
+  "mcdonald-s-clayton": [
+    "restaurants"
+  ],
+  "mcwallys-fuquay": [
+    "unclassified"
+  ],
+  "mellow-mushroom-clayton": [
+    "unclassified"
+  ],
+  "menagerie-style-house-wendell": [
+    "unclassified"
+  ],
+  "mezeh-mediterranean-grill-gold-leaf": [
+    "restaurants"
+  ],
+  "michaels-dunn": [
+    "unclassified"
+  ],
+  "momo-station-fuquay-varina": [
+    "unclassified"
+  ],
+  "new-view-eyecare-mosaic": [
+    "health"
+  ],
+  "nothing-bundt-cakes-gold-leaf": [
+    "coffee"
+  ],
+  "nova-vita-aberdeen": [
+    "unclassified"
+  ],
+  "og-prime-restaurant-holly-springs": [
+    "restaurants"
+  ],
+  "olive-garden-adams": [
+    "restaurants"
+  ],
+  "ollie-s-bargain-outlet-dunn": [
+    "unclassified"
+  ],
+  "orthonc-wendell": [
+    "unclassified"
+  ],
+  "outback-steakhouse-clayton": [
+    "unclassified"
+  ],
+  "panda-express-fuquay-varina": [
+    "restaurants"
+  ],
+  "panera-bread-clayton": [
+    "coffee"
+  ],
+  "paradise-towing-sanford": [
+    "auto"
+  ],
+  "paris-baguette-gold-leaf": [
+    "coffee"
+  ],
+  "parkside-restaurant-wendell": [
+    "restaurants"
+  ],
+  "pecan-jacks-ice-cream-candy-kitchen-mosaic": [
+    "unclassified"
+  ],
+  "perch-peterson": [
+    "unclassified"
+  ],
+  "petco-clayton": [
+    "retail"
+  ],
+  "pineapple-sol-rolesville": [
+    "restaurants"
+  ],
+  "pivot-physical-therapy-wendell": [
+    "unclassified"
+  ],
+  "planet-fitness-dunn": [
+    "fitness"
+  ],
+  "planet-fitness-hope-mills": [
+    "fitness"
+  ],
+  "plantation-park-animal-hospital-clayton-18": [
+    "health"
+  ],
+  "pnc-bank-rolesville": [
+    "services"
+  ],
+  "popovers-cafe-apex": [
+    "coffee"
+  ],
+  "potbelly-sandwich-shop-academy": [
+    "restaurants"
+  ],
+  "publix-angier": [
+    "grocery"
+  ],
+  "publix-clayton": [
+    "grocery"
+  ],
+  "publix-lillington": [
+    "grocery"
+  ],
+  "publix-rockfish": [
+    "grocery"
+  ],
+  "publix-rolesville": [
+    "grocery"
+  ],
+  "publix-wendell": [
+    "grocery"
+  ],
+  "riccobene-associates-family-dentistry-clayton-31": [
+    "unclassified"
+  ],
+  "roast-roll-cafe-clayton": [
+    "coffee"
+  ],
+  "rocket-car-wash-sanford": [
+    "auto"
+  ],
+  "rumble-pizza-dunn": [
+    "unclassified"
+  ],
+  "seagroves-insurance-wendell": [
+    "unclassified"
+  ],
+  "shake-shack-holly-springs": [
+    "restaurants"
+  ],
+  "sherwin-williams-wendell": [
+    "unclassified"
+  ],
+  "smiling-turtle-pediatric-dentistry-wendell": [
+    "unclassified"
+  ],
+  "smithfield-s-chicken-n-bar-b-q-clayton": [
+    "unclassified"
+  ],
+  "something-art-related-clayton": [
+    "unclassified"
+  ],
+  "sonder-coffee-wendell": [
+    "unclassified"
+  ],
+  "spices-hut-indian-grocery-fuquay-varina": [
+    "grocery"
+  ],
+  "sprinkles-homemade-ice-cream-dunn": [
+    "unclassified"
+  ],
+  "sprouts-farmers-market-fuquay-varina": [
+    "grocery"
+  ],
+  "starbucks-morganton-park": [
+    "coffee"
+  ],
+  "starbucks-target-fuquay": [
+    "coffee"
+  ],
+  "starbucks-wendell": [
+    "coffee"
+  ],
+  "steris-sanford": [
+    "unclassified"
+  ],
+  "strickland-brothers-10-minute-oil-change-clayton-70": [
+    "unclassified"
+  ],
+  "stuf-d-donuts-fuquay-varina": [
+    "unclassified"
+  ],
+  "super-chix-gold-leaf": [
+    "restaurants"
+  ],
+  "sushi-nami-rolesville": [
+    "unclassified"
+  ],
+  "sweet-paris-cr-perie-caf-cary": [
+    "coffee"
+  ],
+  "taco-bell-angier": [
+    "restaurants"
+  ],
+  "taco-bell-clayton": [
+    "restaurants"
+  ],
+  "target-camden-commons": [
+    "retail"
+  ],
+  "target-clayton": [
+    "retail"
+  ],
+  "target-gold-leaf": [
+    "retail"
+  ],
+  "target-riverbirch": [
+    "retail"
+  ],
+  "thanks-a-latte-holly-springs": [
+    "unclassified"
+  ],
+  "the-artists-coalition-angier": [
+    "unclassified"
+  ],
+  "the-creative-cup-zebulon": [
+    "unclassified"
+  ],
+  "the-little-gym-academy": [
+    "fitness"
+  ],
+  "the-magnolia-inn-clayton-507": [
+    "unclassified"
+  ],
+  "the-pagemore-hotel-cary": [
+    "hotels"
+  ],
+  "the-station-market-clayton": [
+    "unclassified"
+  ],
+  "the-toasted-yolk-academy": [
+    "restaurants"
+  ],
+  "the-ups-store-clayton": [
+    "unclassified"
+  ],
+  "tractor-supply-2935": [
+    "unclassified"
+  ],
+  "tractor-supply-dunn": [
+    "unclassified"
+  ],
+  "trattoria-franko-rolesville": [
+    "unclassified"
+  ],
+  "triangle-coffee-shop-clayton": [
+    "coffee"
+  ],
+  "triumvirate-smithfield": [
+    "unclassified"
+  ],
+  "tropical-smoothie-treelight": [
+    "coffee"
+  ],
+  "tru-by-hilton-fuquay-varina": [
+    "hotels"
+  ],
+  "tru-hotel-sanford": [
+    "hotels"
+  ],
+  "tryseafood-grill-fuquay-varina": [
+    "unclassified"
+  ],
+  "ulta-beauty-adams": [
+    "retail"
+  ],
+  "umi-hotpot-sushi-seafood-buffet-cary": [
+    "unclassified"
+  ],
+  "unc-health-family-medicine-wendell": [
+    "health"
+  ],
+  "unc-health-primary-care-clayton": [
+    "health"
+  ],
+  "victory-power-yoga-clayton-34": [
+    "unclassified"
+  ],
+  "virge-yoga-holly-springs": [
+    "unclassified"
+  ],
+  "wagyu-factory-cary": [
+    "unclassified"
+  ],
+  "wake-radiology-wendell": [
+    "health"
+  ],
+  "wakemed-fuquay-varina-healthplex-fuquay-varina": [
+    "health"
+  ],
+  "waterfront-dental-care-clayton": [
+    "unclassified"
+  ],
+  "wegmans": [
+    "grocery"
+  ],
+  "wells-family-dentistry-academy": [
+    "health"
+  ],
+  "whataburger-southern-pines": [
+    "restaurants"
+  ],
+  "wingstop-wendell": [
+    "unclassified"
+  ],
+  "wisp-candle-studio-clayton": [
+    "unclassified"
+  ],
+  "woof-gang-bakery-grooming-clayton": [
+    "coffee"
+  ],
+  "woof-gang-bakery-grooming-wendell": [
+    "coffee"
+  ]
+}

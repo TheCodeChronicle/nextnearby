@@ -216,6 +216,8 @@ def generate(root=ROOT):
     rows, dev = collect(root, today), developments(root, today)
     out = root/"docs"/"business-verification"
     out.mkdir(parents=True, exist_ok=True)
+    from business_categories import listing_tags
+    (out/"categories.json").write_text(json.dumps({r["id"]:listing_tags(r) for r in rows},sort_keys=True,indent=2)+"\n",encoding="utf-8")
     (out/"registry.json").write_text(json.dumps({"businesses": rows, "developments": dev},
                                                 ensure_ascii=False, indent=2), encoding="utf-8")
     e = escape

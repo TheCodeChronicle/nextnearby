@@ -1,3 +1,4 @@
+import cards from './docs/business-cards.js';
 import {performanceReport} from './performance-assets.mjs';
 import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
@@ -126,7 +127,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const graph={'@context':'https://schema.org','@graph':[
    {'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'NextNearby'},
    {...schema,'@id':url+'#breadcrumbs'},
-   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')||route==='local'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
+   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')||body.includes('class="nn-cards"')||route==='local'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
   ]};
   writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta name="twitter:card" content="summary"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="NextNearby"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(graph)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
  }
@@ -160,20 +161,55 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   records.push({id,label,place,state,status});
   return whole.replace('</article>','<p><a data-nn-detail href="/'+route+'/">Full business record &rarr;</a></p></article>');
  });
+ // Prepare one evidence-checked model for static and interactive cards.
+ const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
+ const calendar=calendarRows([...evidenceRegistry.values()],records,evidenceAsOf);
+ const dates=new Map(calendar.map(r=>[r.id,r]));
+ const entries=new Map(discovery.map(r=>[r.id,r]));
+ const types=JSON.parse(readFileSync('docs/business-verification/categories.json','utf8'));
+ const views=new Map(records.map(r=>{
+  const d=entries.get(r.id),c=dates.get(r.id),original=evidenceRegistry.get(r.id);
+  return [r.id,{...d,name:r.label,id:r.id,town:r.place,state:r.state,status:r.status,
+   location:original?.location,category:types[r.id]?.[0],recent:d?.group==='recent',
+   target:c?.target,targetSource:c?.targetSource}];
+ }));
+ writeFileSync('docs/business-cards.json',JSON.stringify([...views.values()]));
+ const renderCard=r=>cards.card(views.get(r.id));
+ source=source.replace('class="grid" id="directory"','class="grid nn-cards" id="directory"')
+ .replace(/<article\b([^>]*?)>([\s\S]*?)<\/article>/gi,(whole,attrs,body)=>{
+  const row=views.get(attrs.match(/\bid="([a-z0-9-]+)"/)?.[1]);
+  if(!row)return whole;
+  // Keep existing local map links, secondary sources and field notes.
+  const extra=body.replace(/<strong>[\s\S]*?<\/b>/,'').replace(/<p><a data-nn-detail[^]*?<\/p>/,'');
+  return cards.card({...row,location:null,state:null},{extra}).replace('<article ',()=>'<article'+attrs+' ').replace('<h3>','<h2>').replace('</h3>','</h2>');
+ });
+ source=source.replace('const article=add(openingResults,"article",""),card=item.card;',`
+   if(item.card.classList.contains("nn-card")){
+    const copy=item.card.cloneNode(true);
+    copy.removeAttribute("id");copy.hidden=false;
+    openingResults.classList.add("nn-cards");
+    const facts=copy.querySelector(".nn-facts");
+    add(facts,"p",item.last&&item.last<today?"Past target · recheck needed: "+item.label:item.order===999999?item.label:"Unconfirmed target: "+item.label);
+    const jump=add(facts,"a","View directory entry");
+    jump.href="#"+item.card.id;
+    jump.onclick=()=>{status.value="coming_soon";filter(true)};
+    openingResults.append(copy);
+    continue;
+   }
+   const article=add(openingResults,"article",""),card=item.card;`);
  writeFileSync(dir,source);
- const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('');
- page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><ul>'+listing+'</ul><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
+ const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(renderCard).join('');
+ page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><div class="nn-cards">'+listing+'</div><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
  // Install business watch buttons on generated detail pages and a separate saved-business panel.
  for(const r of records){
   const file='docs/businesses/'+r.id+'/index.html',html=readFileSync(file,'utf8');
-  writeFileSync(file,html.replace('</main>','<p><button type="button" data-watch-business="'+esc(r.id)+'" aria-pressed="false">Watch business</button> · <a href="/saved/#business-watchlist">My business watchlist</a></p><script src="/business-watchlist.js" defer></script></main>'));
+  writeFileSync(file,html.replace('</main>','<p>'+cards.bookmark(views.get(r.id))+' · <a href="/saved/#business-watchlist">My business watchlist</a></p><script src="/business-watchlist.js" defer></script></main>'));
  }
  {
   const file='docs/saved/index.html',html=readFileSync(file,'utf8');
-  if(!html.includes('id="business-watchlist"'))writeFileSync(file,html.replace('</main>','<section id="business-watchlist"><h2>My business watchlist</h2><p>Follow individual businesses. Your list stays in this browser and is separate from saved projects and their backups.</p><p id="business-watchlist-status" role="status">Loading business records…</p><div class="grid" id="business-watchlist-results"></div><p><a href="/business-discovery/">Discover businesses to watch</a></p></section><script src="/business-watchlist.js" defer></script></main>'));
+  if(!html.includes('id="business-watchlist"'))writeFileSync(file,html.replace('</main>','<section id="business-watchlist"><h2>My business watchlist</h2><p>Follow individual businesses. Your list stays in this browser and is separate from saved projects and their backups.</p><p id="business-watchlist-status" role="status">Loading business records…</p><div class="nn-cards" id="business-watchlist-results"></div><p><a href="/business-discovery/">Discover businesses to watch</a></p></section><script src="/business-watchlist.js" defer></script></main>'));
  }
- const calendar=calendarRows([...evidenceRegistry.values()],records,evidenceAsOf);
- page('opening-calendar','Upcoming Business Openings Calendar | NextNearby','Follow announced and coming-soon businesses in North Carolina, with documented target dates when available.',calendarBody(calendar,esc),[['Home',base+'/'],['Opening calendar',publicUrl('opening-calendar/')]]);
+ page('opening-calendar','Upcoming Business Openings Calendar | NextNearby','Follow announced and coming-soon businesses in North Carolina, with documented target dates when available.',calendarBody(calendar.map(r=>({...views.get(r.id),...r})),esc),[['Home',base+'/'],['Opening calendar',publicUrl('opening-calendar/')]]);
  extraRoutes.add('opening-calendar');
  const localItems=activeLocal(JSON.parse(readFileSync('local-events-reviewed.json','utf8')),evidenceAsOf,towns);
  page('local-events','Local Events and Deals | NextNearby','Browse reviewed community events, merchant promotions and municipal meeting links in North Carolina.',localEventsBody(localItems,towns,esc),[['Home',base+'/'],['Local events and deals',publicUrl('local-events/')]]);
@@ -195,8 +231,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const html=readFileSync(file,'utf8');
   if(!html.includes('href="/opening-calendar/"'))writeFileSync(file,html.replace('</main>','<p><a href="/opening-calendar/">Upcoming business openings calendar</a></p></main>'));
  }
- const discovery=discoveryRows([...evidenceRegistry.values()],records,evidenceAsOf);
- page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery,esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
+ page('business-discovery','Discover New Businesses in North Carolina | NextNearby','Browse reported open, upcoming and announced businesses with source verification dates and community filters.',discoveryBody(discovery.map(r=>views.get(r.id)),esc),[['Home',base+'/'],['Business discovery',publicUrl('business-discovery/')]]);
  extraRoutes.add('business-discovery');
  {const file='docs/business-discovery/index.html',html=readFileSync(file,'utf8');if(!html.includes('href="/report-update/"'))writeFileSync(file,html.replace('</main>','<p><a href="/report-update/">Report a local update</a></p></main>'));}
  const replacements=replacementRows(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')),records,developments);
@@ -218,7 +253,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const html=readFileSync(file,'utf8');
   if(!html.includes('href="/business-discovery/"'))writeFileSync(file,html.replace('</main>','<p><a href="/business-discovery/">Discover new businesses by community and opening evidence</a></p></main>'));
  }
- const indexList=items=>'<ul>'+items.map(r=>'<li><a href="/businesses/'+r.id+'/">'+esc(r.label)+'</a> — '+esc(r.place)+' · '+esc(r.state)+'</li>').join('')+'</ul>';
+ const indexList=items=>'<div class="nn-cards">'+items.map(renderCard).join('')+'</div>';
  if(developments.length){
   page('developments','North Carolina Development Updates | NextNearby','Explore source-linked updates on housing, commercial and public development projects in North Carolina.','<section class="hero"><h1>Development updates</h1><p>Browse recorded updates and review the original sources.</p></section><ul>'+developments.map(r=>'<li><a href="/'+r.route+'/">'+esc(r.label)+'</a> — '+esc(r.place)+'</li>').join('')+'</ul>',[['Home',base+'/'],['Developments',publicUrl('developments/')]]);
   extraRoutes.add('developments');
@@ -499,6 +534,24 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
  // Install shared navigation and footer before measuring the final crawl graph.
  await import('./install-design.mjs');
+ // Run after municipal regeneration and appearance installation on every publish.
+ for(const route of new Set(['','nearby','saved','business-verification','businesses','opening-calendar','business-discovery',
+   ...Object.keys(towns),'harnett-county',...records.map(r=>'businesses/'+r.id),...extraRoutes].filter(x=>!x.includes('/')||x.startsWith('businesses/')))){
+  const path=join('docs',route,'index.html');
+  if(!fs.existsSync(path))continue;
+  let h=readFileSync(path,'utf8');
+  h=h.replace(/<div class="listing-grid">([\s\S]*?)<\/div>/g,(_,body)=>
+   '<div class="nn-cards">'+body.replace(/<a href="[^"]*business-verification\/#([a-z0-9-]+)">[\s\S]*?<\/a>/g,(original,id)=>
+    views.has(id)?cards.card(views.get(id)):original)+'</div>');
+  if(route==='nearby')h=h.replace('<div id="list">','<div class="nn-cards" id="list">')
+   .replace('<script src="nearby.js">','<script src="/favorites.js"></script><script src="nearby.js">');
+  if(!h.includes('nn-cards')&&!h.includes('data-watch-business'))continue;
+  h=h.replaceAll('<script src="/business-watchlist.js" defer></script>','');
+  const assets='<link rel="stylesheet" href="/business-cards.css">'+
+   (['nearby','saved'].includes(route)?'<script src="/business-cards.js"></script>':'')+
+   '<script src="/business-watchlist.js" defer></script>';
+  writeFileSync(path,h.replace('</head>',assets+'</head>'));
+ }
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();

@@ -3,7 +3,7 @@
  const $=id=>document.getElementById(id);
  const place=$("place"),status=$("status"),list=$("list"),radius=$("radius"),kind=$("kind");
  $("locate").disabled=true;
- const categories=new Map();
+ const categories=new Map(),businesses=new Map();
  let fixes=null,records=null,version=0,limit=12;
  function miles([a,b],[x,y]){
   const rad=Math.PI/180;
@@ -30,14 +30,14 @@
    (fixes?" within "+radius.value+" · location accuracy about "+Math.ceil(fixes.accuracy)+" m":" in "+place.selectedOptions[0].textContent)+
    (!rows.length?" · Try another filter or area.":"");
   for(const {item,distance} of rows.slice(0,limit)){
-   const card=add(list,"article","");
-   add(card,"strong",(distance===null?"":(distance<0.1?"<0.1":distance.toFixed(1))+" mi · ")+item.town);
-   add(card,"h2",item.name);
    const labels=(item.business_categories||[]).filter(k=>k!=="unclassified").map(k=>categories.get(k)).filter(Boolean);
-   add(card,"p",[item.stage,...labels].join(" · "));
-   if(item.case_number)add(card,"p","Case "+item.case_number);
-   add(card,"a",item.listing?"View business →":"View project →").href=item.listing?"../businesses/"+item.id+"/":"../search/#project="+item.id;
+   const model=businesses.get(item.id)||{...item,category:item.business_categories?.[0],source:item.record_source};
+   const context=[...labels,item.case_number?"Case "+item.case_number:""].filter(Boolean).join(" · ");
+   const range=distance===null?"":(distance<0.1?"<0.1":distance.toFixed(1))+" mi";
+   list.insertAdjacentHTML('beforeend',NNCards.card(model,{project:!item.listing,distance:range,context}));
+   if(!item.listing)list.lastElementChild.querySelector("[data-watch-project]").projectRecord=item;
   }
+  document.dispatchEvent(new Event("nn-cards-ready"));
   $("more").hidden=limit>=rows.length;
  }
  function clear(){
@@ -59,7 +59,9 @@
   },fail,{timeout:15000,maximumAge:0,enableHighAccuracy:false})}catch{fail()}
  };
  window.addEventListener("pagehide",clear);
- fetch("../map/projects.json",{credentials:"omit"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+ const load=path=>fetch(path,{credentials:"omit"}).then(r=>{if(!r.ok)throw Error();return r.json()});
+ Promise.all([load("../map/projects.json"),load("../business-cards.json").catch(()=>[])]).then(([data,rows])=>{
+  for(const r of rows)businesses.set(r.id,r);
   for(const [key,label] of Object.entries(data.categories||{})){
    if(/^[a-z]+$/.test(key)&&typeof label==="string")categories.set(key,label);
   }
@@ -78,7 +80,7 @@
    const coordinates=b.coordinates||site.coordinates;
    if(!Array.isArray(coordinates)||coordinates.length!==2||!coordinates.every(Number.isFinite))continue;
    seen.add(b.id);
-   records.push({listing:true,id:b.id,name:b.name,town:b.town||site.town,slug:site.slug,group:"business",business_categories:data.listing_categories?.[b.id],stage:stages[b.status],coordinates});
+   records.push({listing:true,status:b.status,source:b.source,id:b.id,name:b.name,town:b.town||site.town,slug:site.slug,group:"business",business_categories:data.listing_categories?.[b.id],stage:stages[b.status],coordinates});
   }
   const places=new Map(data.records.map(x=>[x.slug,x.town]));
   for(const [id,name] of [...places].sort((a,b)=>a[1].localeCompare(b[1])))place.add(new Option(name,id));

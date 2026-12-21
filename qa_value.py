@@ -93,6 +93,10 @@ def main():
             assert page.locator("#list article").count()>0
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2")
             assert not errors,errors
+            from qa_cards import verify_cards,verify_release_requested
+            verify_cards(browser,base)
+            if verify_release_requested():
+                verify_cards(browser,"https://nextnearby.onrender.com")
             browser.close()
     finally:
         server.shutdown()
