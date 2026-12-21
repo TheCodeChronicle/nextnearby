@@ -1,8 +1,8 @@
 {
   "attempts": 1,
-  "checked": "2026-12-20",
+  "checked": "2026-12-21",
   "coverage": "available",
-  "last_success": "2026-12-20",
+  "last_success": "2026-12-21",
   "projects": {
     "durham-region:a2600001": {
       "baseline": true,

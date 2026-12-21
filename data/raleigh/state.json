@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-20",
+  "agenda_checked": "2026-12-21",
   "agenda_errors": 0,
-  "agenda_result_count": 35,
-  "agenda_success": "2026-12-20",
+  "agenda_result_count": 36,
+  "agenda_success": "2026-12-21",
   "agendas": {
     "es0367982d-ebe0-4cb1-b782-8f000ccbaa09": {
       "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=0367982d-ebe0-4cb1-b782-8f000ccbaa09&Agenda=Agenda&lang=English",
@@ -3201,6 +3201,19 @@
       "ti": true,
       "title": "Design Review Commission 2026-10-01",
       "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=17722",
+      "web_checked": true
+    },
+    "es848bbf70-1758-43a9-9707-d69e25b856e5": {
+      "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=848bbf70-1758-43a9-9707-d69e25b856e5&Agenda=Agenda&lang=English",
+      "baseline": false,
+      "board": "Design Review Commission",
+      "first_seen": "2026-12-21",
+      "id": "es848bbf70-1758-43a9-9707-d69e25b856e5",
+      "items": [],
+      "meeting_date": "2027-01-07",
+      "ti": true,
+      "title": "Design Review Commission 2027-01-07",
+      "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=21054",
       "web_checked": true
     },
     "es86e13702-e783-4052-95c5-9292d6062c47": {
@@ -9914,6 +9927,15 @@
   "baseline": false,
   "meetings": [
     {
+      "board": "Design Review Commission",
+      "canceled": false,
+      "category": "Design Review Commission",
+      "date": "2027-01-07",
+      "time": "16:30",
+      "title": "Design Review Commission",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=848bbf70-1758-43a9-9707-d69e25b856e5&lang=English"
+    },
+    {
       "board": "City Council",
       "canceled": false,
       "category": "City Council Meeting - Second Tuesday - Work Session",
@@ -10041,9 +10063,9 @@
     }
   ],
   "permit_coverage": "available",
-  "permit_success": "2026-12-20",
-  "project_checked": "2026-12-20",
+  "permit_success": "2026-12-21",
+  "project_checked": "2026-12-21",
   "project_coverage": "available",
-  "project_success": "2026-12-20",
+  "project_success": "2026-12-21",
   "review_conflicts": []
 }

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-20",
+  "agenda_checked": "2026-12-21",
   "agenda_errors": 0,
   "agenda_result_count": 20,
-  "agenda_success": "2026-12-20",
+  "agenda_success": "2026-12-21",
   "agendas": {
     "cc484": {
       "baseline": true,
@@ -574,7 +574,7 @@
       "url": "https://southernpinesnc.portal.civicclerk.com/event/760/files"
     }
   ],
-  "project_checked": "2026-12-20",
+  "project_checked": "2026-12-21",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }
