@@ -86,6 +86,12 @@ def check_browser(browser, width, disputed, health, local, key):
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), url
     assert sorted(seen)==expected, "Center memberships differ from public evidence"
     print("Verified center layouts and details", len(links), len(seen), width)
+    for item in health["quality"]["findings"]:
+        if item["kind"] != "tenant_evidence_checked":
+            continue
+        assert page.goto(PUBLIC+"/businesses/"+item["ids"][0]+"/",wait_until="domcontentloaded").ok
+        assert "Business confirmed" in page.locator(".nn-evidence").first.inner_text()
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     for r in disputed:
         page.goto(PUBLIC+"/search/#project="+r["id"])
         panel = page.locator("#project-panel[open]")
@@ -151,6 +157,11 @@ def check_browser(browser, width, disputed, health, local, key):
     for item in health["audit"]:
         assert ", ".join(item["names"]) in page.locator("#sourceAudit").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if health["quality"]["counts"].get("tenant_evidence_checked"):
+        page.locator("#qualityReview select").select_option("tenant_evidence_checked")
+        for entry in health["quality"]["findings"]:
+            if entry["kind"]=="tenant_evidence_checked":
+                assert entry["detail"] in page.locator("#qualityReview").text_content()
     if health["quality"]["counts"].get("linked_status_review"):
         page.locator("#qualityReview select").select_option("linked_status_review")
     for entry in health["quality"]["findings"]:

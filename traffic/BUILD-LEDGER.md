@@ -31,3 +31,8 @@ This is a dated release review. Live counts below the ledger can change.
 
 - 3b550e8 · Command Center ledger deployed. Chromium and WebKit regression run 50863158790 passed.
 - 5ee9c02 · Release test corrected repeated asset downloads after navigation timeouts. Production check 50863561021 passed in Chromium at 390 and 1440 pixels. Verified 16 center pages, 90 registry links, canonicals, card details, disputed dates and nearby filters. Dashboard rendering used an isolated session and intercepted data. Anonymous rejection tested live. Security run 50863561157 passed.
+
+## Tenant evidence review · December 21
+
+- NN-STABILITY-06 and NN-INTEL-06 · All 23 linked status flags reviewed. Operator hours or initial facility announcements support 16 business records independently of site completion. Seven remain in the queue, including three local news reports, two mailing address questions, one directory entry and one medical building approval. No dates or project stages changed.
+- Local checks cover changed evidence, stale reviews and independent project stages. All 23 return to review after the evidence window expires. Production acceptance pending.
