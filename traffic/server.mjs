@@ -71,7 +71,7 @@ async function record(body,geo){
   const {event,page,via,screen='unknown',item='',consent}=JSON.parse(body);
   if(consent!==1)return false;
   if(!['small','medium','large','unknown'].includes(screen)||typeof item!=='string')return false;
-  const listing=event==='outbound'&&page==='business-verification'&&Object.hasOwn(listings,item)?item:'';
+  const listing=event==='outbound'&&Object.hasOwn(listings,item)?item:'';
   if(!pages.has(page)||typeof via!=='string'||via.length>100)return false;
   const domain=/^(?:[a-z0-9-]{1,63}\.)+[a-z]{2,24}$/;
   if(event==='sponsor_display'||event==='sponsor_click'){
@@ -91,7 +91,7 @@ async function record(body,geo){
   }else if(event==='browser'){
     if(!['first','returning'].includes(via))return false;
   }else if(event==='town'){
-    if(!['business-verification','map','search'].includes(page)||!pages.has(via))return false;
+    if(!['business-verification','business-discovery','opening-calendar','map','search'].includes(page)||!pages.has(via))return false;
   }else if(event==='leave'){
     if(!['0-9s','10-59s','1-4m','5m+'].includes(via))return false;
   }else return false;
@@ -179,7 +179,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     let data,persistence;
     try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
-    return end(200,JSON.stringify({started,listings,partners,cloud:configured(process.env),persistence,rows:data}));
+    return end(200,JSON.stringify({started,checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);

@@ -15,11 +15,14 @@
     base=sourceURL.origin+prefix;
   }
   /* legacy-end */
-  const allowed=new Set(["home","aberdeen","angier","apex","archer-lodge","benson","broadway","business-verification","cameron","candor","carrboro","carthage","cary","chapel-hill","clayton","coats","counties","counties/alamance","counties/alexander","counties/alleghany","counties/anson","counties/ashe","counties/avery","counties/beaufort","counties/bertie","counties/bladen","counties/brunswick","counties/buncombe","counties/burke","counties/cabarrus","counties/caldwell","counties/camden","counties/carteret","counties/caswell","counties/catawba","counties/chatham","counties/cherokee","counties/chowan","counties/clay","counties/cleveland","counties/columbus","counties/craven","counties/cumberland","counties/currituck","counties/dare","counties/davidson","counties/davie","counties/duplin","counties/durham","counties/edgecombe","counties/forsyth","counties/franklin","counties/gaston","counties/gates","counties/graham","counties/granville","counties/greene","counties/guilford","counties/halifax","counties/harnett","counties/haywood","counties/henderson","counties/hertford","counties/hoke","counties/hyde","counties/iredell","counties/jackson","counties/johnston","counties/jones","counties/lee","counties/lenoir","counties/lincoln","counties/macon","counties/madison","counties/martin","counties/mcdowell","counties/mecklenburg","counties/mitchell","counties/montgomery","counties/moore","counties/nash","counties/new-hanover","counties/northampton","counties/onslow","counties/orange","counties/pamlico","counties/pasquotank","counties/pender","counties/perquimans","counties/person","counties/pitt","counties/polk","counties/randolph","counties/richmond","counties/robeson","counties/rockingham","counties/rowan","counties/rutherford","counties/sampson","counties/scotland","counties/stanly","counties/stokes","counties/surry","counties/swain","counties/transylvania","counties/tyrrell","counties/union","counties/vance","counties/wake","counties/warren","counties/washington","counties/watauga","counties/wayne","counties/wilkes","counties/wilson","counties/yadkin","counties/yancey","dunn","durham","durham-county","eastover","erwin","falcon","fayetteville","four-oaks","foxfire","fuquay-varina","garner","godwin","goldston","harnett-county","hillsborough","holly-springs","hope-mills","kenly","knightdale","lee-county","lillington","linden","map","mebane","micro","morrisville","pine-level","pinebluff","pinehurst","pittsboro","princeton","raeford","raleigh","red-springs","regions","regions/nc-fayetteville","regions/nc-triangle","robbins","rolesville","sanford","search","selma","siler-city","smithfield","southern-pines","spring-lake","stedman","taylortown","updates","vass","wade","wake-forest","wendell","whispering-pines","wilsons-mills","zebulon"]);
+  const allowed=new Set(["home","aberdeen","angier","apex","archer-lodge","benson","broadway","business-verification","cameron","candor","carrboro","carthage","cary","chapel-hill","clayton","coats","counties","counties/alamance","counties/alexander","counties/alleghany","counties/anson","counties/ashe","counties/avery","counties/beaufort","counties/bertie","counties/bladen","counties/brunswick","counties/buncombe","counties/burke","counties/cabarrus","counties/caldwell","counties/camden","counties/carteret","counties/caswell","counties/catawba","counties/chatham","counties/cherokee","counties/chowan","counties/clay","counties/cleveland","counties/columbus","counties/craven","counties/cumberland","counties/currituck","counties/dare","counties/davidson","counties/davie","counties/duplin","counties/durham","counties/edgecombe","counties/forsyth","counties/franklin","counties/gaston","counties/gates","counties/graham","counties/granville","counties/greene","counties/guilford","counties/halifax","counties/harnett","counties/haywood","counties/henderson","counties/hertford","counties/hoke","counties/hyde","counties/iredell","counties/jackson","counties/johnston","counties/jones","counties/lee","counties/lenoir","counties/lincoln","counties/macon","counties/madison","counties/martin","counties/mcdowell","counties/mecklenburg","counties/mitchell","counties/montgomery","counties/moore","counties/nash","counties/new-hanover","counties/northampton","counties/onslow","counties/orange","counties/pamlico","counties/pasquotank","counties/pender","counties/perquimans","counties/person","counties/pitt","counties/polk","counties/randolph","counties/richmond","counties/robeson","counties/rockingham","counties/rowan","counties/rutherford","counties/sampson","counties/scotland","counties/stanly","counties/stokes","counties/surry","counties/swain","counties/transylvania","counties/tyrrell","counties/union","counties/vance","counties/wake","counties/warren","counties/washington","counties/watauga","counties/wayne","counties/wilkes","counties/wilson","counties/yadkin","counties/yancey","dunn","durham","durham-county","eastover","erwin","falcon","fayetteville","four-oaks","foxfire","fuquay-varina","garner","godwin","goldston","harnett-county","hillsborough","holly-springs","hope-mills","kenly","knightdale","lee-county","lillington","linden","map","mebane","micro","morrisville","pine-level","pinebluff","pinehurst","pittsboro","princeton","raeford","raleigh","red-springs","regions","regions/nc-fayetteville","regions/nc-triangle","robbins","rolesville","sanford","search","selma","siler-city","smithfield","southern-pines","spring-lake","stedman","taylortown","updates","vass","wade","wake-forest","wendell","whispering-pines","wilsons-mills","zebulon","business-discovery","businesses","businesses/coming-soon","businesses/announced","businesses/proposed","businesses/reported-open","business-detail","business-town","opening-calendar"]);
   function route(url){
     if(!url.href.startsWith(base))return null;
     const slug=url.pathname.slice(new URL(base).pathname.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
-    return allowed.has(slug)?slug:null;
+    if(allowed.has(slug))return slug;
+    // Never send arbitrary URL components, business names or search parameters.
+    if(/^businesses\/locations\/[a-z0-9-]+$/.test(slug))return 'business-town';
+    return /^businesses\/[a-z0-9-]+$/.test(slug)?'business-detail':null;
   }
   const page=route(new URL(location.href));
   if(!page)return;
@@ -47,6 +50,33 @@
       sponsorChoice=document.createElement('input');sponsorChoice.type='checkbox';sponsorChoice.autocomplete='off';
       label.append(sponsorChoice,' Also count sponsor displays and clicks on this page for aggregate sponsor reports. Requires analytics. Applies only to this visit.');
       sponsorChoice.onchange=watchSponsor;panel.append(label);
+    }
+    // Non-blocking, equal choices. Leave analytics off unless explicitly accepted.
+    let undecided=false;
+    try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
+    if(undecided){
+      const box=document.createElement('section');
+      box.className='nn-analytics-choice';
+      const note=document.createElement('p');
+      note.textContent='Optional analytics are off. Allow anonymous page and click counts to help improve NextNearby? ';
+      note.append(link);box.append(note);
+      for(const accept of [false,true]){
+        const button=document.createElement('button');
+        button.type='button';button.textContent=accept?'Allow analytics':'Keep off';
+        button.onclick=()=>{
+          try{
+            if(accept&&blocked())return box.remove();
+            localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
+            box.remove();
+            if(accept)start(false);else update();
+          }catch{note.textContent='Unable to save preferences. Analytics remain off.'}
+        };
+        box.append(button);
+      }
+      const hero=document.querySelector('main > .hero');
+      if(hero)hero.after(box);
+      else (document.querySelector('main')||document.body).prepend(box);
+      window.addEventListener('storage',e=>{if(e.key===choice)box.remove()});
     }
     if(panel.childNodes.length)document.body.append(panel);
     window.addEventListener('storage',()=>{update();if(permitted())start(false);});
@@ -103,12 +133,12 @@
       const dest=route(url);
       if(dest&&dest!==page)send('internal',dest);
     }else{
-      const card=page==='business-verification'?link.closest?.('#directory article[id]'):null;
-      send('outbound',url.hostname,card?.id||'');
+      const card=link.closest?.('[data-nn-id],#directory article[id]');
+      send('outbound',url.hostname,card?.dataset?.nnId||card?.id||'');
     }
   }
   document.addEventListener('change',e=>{
-    if(!active||!e.isTrusted||!['town','map-town','business-town'].includes(e.target.id))return;
+    if(!active||!e.isTrusted||!['town','map-town','business-town','business-discovery-town','calendar-town'].includes(e.target.id))return;
     const town=e.target.value.toLowerCase().trim().replace(/ +/g,'-');
     if(allowed.has(town))send('town',town);
   });

@@ -21,6 +21,10 @@ import {join} from 'node:path';
     }
     report.converted.push(file);
    }else{report.legacy.push(file);continue}
+   // Generated public business pages do not load premium.js or premium-town.js.
+   if(/^docs\/(?:business-discovery|opening-calendar|businesses)\//.test(file)&&!html.includes('src="/traffic.js"')){
+    html=html.replace(/<\/head>/i,'<script defer src="/traffic.js" referrerpolicy="no-referrer"></script></head>');
+   }
    if(!html.includes('nn-trust-footer')){
     html=html.replace(/<nav class="nn-privacy-links"[^>]*>[\s\S]*?<\/nav>/i,'');
     const footer="<nav class=\"nn-privacy-links nn-trust-footer\" aria-label=\"Website information\"><div><strong>Company</strong><a href=\"/about/\">About Us</a><a href=\"/contact/\">Contact Us</a><a href=\"/faq/\">FAQ</a><a href=\"/advertise/\">Advertise With Us</a></div><div><strong>Resources</strong><a href=\"/real-estate/\">Real Estate Intelligence</a><a href=\"/data-sources/\">Data Sources</a><a href=\"/editorial-standards/\">Editorial Standards</a><a href=\"/report-update/\">Submit a Development</a><a href=\"/report-update/\">Report a Correction</a></div><div><strong>Legal &amp; privacy</strong><a href=\"/privacy/\">Privacy Policy</a><a href=\"/privacy/#preferences\">Cookie Preferences</a><a href=\"/terms/\">Terms of Use</a><a href=\"/disclaimer/\">Disclaimer</a><a href=\"/accessibility/\">Accessibility</a></div></nav>";

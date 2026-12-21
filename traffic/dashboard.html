@@ -86,6 +86,17 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 #manualSetup{user-select:all;word-break:break-all}
 #ownerCode{letter-spacing:.25em}
 #lockedImport{max-width:430px;margin:18px auto;text-align:center}
+#trafficFreshness{margin:14px 0;padding:16px;border-radius:14px;border:1px solid #304256;background:#17273a}
+#trafficFreshness h2{margin:0 0 6px;font-size:19px;color:#40d9b0}
+#trafficFreshness p{margin:6px 0;color:#d6e2ee}
+#trafficFreshness button{margin:8px 6px 0 0}
+#charts .row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:7px 10px;padding:12px 0;border:0;color:#f2f7fc}
+#charts .row b{font-variant-numeric:tabular-nums}
+#charts .row i{grid-column:1/-1;height:6px;border-radius:6px;overflow:hidden;background:#304256}
+#charts .row i:before{display:block;content:"";width:var(--share);height:100%;background:#40d9b0;border-radius:inherit}
+#charts .row span{min-width:0;overflow-wrap:anywhere}
+#charts h2{z-index:1}
+#period{color:#d7e7f6}
 </style>
 <section id="authCard" aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
@@ -145,11 +156,11 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 <label>Original key if rotated (optional)<input id="priorKey" type="password" autocomplete="off"></label><label>Verify an encrypted backup without changing records<input id="verify" type="file" accept=".json"></label><p role="status" id="verifyResult"></p><label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
 </details>
 </section>
-<section class="owner-workspace" data-workspace="quality" hidden><section id="dataHealthPanel" hidden><article><h2>NextNearby Data Health Center</h2><p>Research priorities from published source outcomes and record coverage. Not a live source uptime check.</p><button id="dataHealthRefresh">Refresh data health</button><p id="dataHealthStatus" role="status"></p><div id="dataHealthCards" class="indexCards"></div><label>Find a community<input id="dataHealthQuery" type="search" placeholder="Town or source area"></label><section id="sourceRepairQueue" aria-label="Source repair priorities"></section><section id="qualityReview" aria-label="Record quality review"></section><div id="dataHealthAreas"></div></article></section></section><section class="owner-workspace" data-workspace="security" hidden><section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section></section><section class="owner-workspace" data-workspace="seo" hidden><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><small>NN-SEO-09 · Local search</small><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console</h3><p id="googleStatus" role="status">Checking connection…</p><div class="googleActions"><button id="googleConnect" disabled>Connect Google</button><button id="googleRefresh" disabled>Refresh Google report</button><button id="googleCheck" class="secondary">Check connection</button></div></div><section id="googlePerformanceDetails" aria-label="Google search performance"><h3>Google search performance</h3><p id="googleReportStatus" role="status">Checking for an automatic report…</p><div id="indexReport"></div><div class="googleDates"><label>Period ending on latest report date<select id="searchRange"><option value="">Custom</option><option value="7">7 days</option><option value="28">28 days</option><option value="90">90 days</option><option value="180" selected>180 days</option></select></label><label>Daily metric<select id="searchMetric"><option value="clicks">Clicks</option><option value="impressions">Impressions</option><option value="ctr">Click-through rate</option><option value="position">Average position</option></select></label><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label></div><div id="seoPerformance"></div><div id="googleTrend"></div><div id="seoTables"></div></section><details id="googleAdvanced"><summary>Advanced settings · manual CSV import &amp; disconnect</summary><p>Weekly reconnection? Check Google Auth Platform → Audience. External apps in Testing can receive seven-day refresh tokens. Review production publishing and verification requirements before changing the consent configuration. Keep the current connection until reauthorization is necessary.</p><p>Optional fallback. Export matching Dates, Queries and Pages CSVs from Search Console. Imported data is held only in this tab.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><div class="googleActions"><button id="seoClear" class="secondary">Clear displayed reports</button><button id="googleDisconnect" class="secondary" disabled>Disconnect Google</button></div></details></article></section></section><section class="owner-workspace" data-workspace="traffic" hidden><div id="filters" hidden>
+<section class="owner-workspace" data-workspace="quality" hidden><section id="dataHealthPanel" hidden><article><h2>NextNearby Data Health Center</h2><p>Research priorities from published source outcomes and record coverage. Not a live source uptime check.</p><button id="dataHealthRefresh">Refresh data health</button><p id="dataHealthStatus" role="status"></p><div id="dataHealthCards" class="indexCards"></div><label>Find a community<input id="dataHealthQuery" type="search" placeholder="Town or source area"></label><section id="sourceRepairQueue" aria-label="Source repair priorities"></section><section id="qualityReview" aria-label="Record quality review"></section><div id="dataHealthAreas"></div></article></section></section><section class="owner-workspace" data-workspace="security" hidden><section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section></section><section class="owner-workspace" data-workspace="seo" hidden><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><small>NN-SEO-09 · Local search</small><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console</h3><p id="googleStatus" role="status">Checking connection…</p><div class="googleActions"><button id="googleConnect" disabled>Connect Google</button><button id="googleRefresh" disabled>Refresh Google report</button><button id="googleCheck" class="secondary">Check connection</button></div></div><section id="googlePerformanceDetails" aria-label="Google search performance"><h3>Google search performance</h3><p id="googleReportStatus" role="status">Checking for an automatic report…</p><div id="indexReport"></div><div class="googleDates"><label>Period ending on latest report date<select id="searchRange"><option value="">Custom</option><option value="7">7 days</option><option value="28">28 days</option><option value="90">90 days</option><option value="180" selected>180 days</option></select></label><label>Daily metric<select id="searchMetric"><option value="clicks">Clicks</option><option value="impressions">Impressions</option><option value="ctr">Click-through rate</option><option value="position">Average position</option></select></label><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label></div><div id="seoPerformance"></div><div id="googleTrend"></div><div id="seoTables"></div></section><details id="googleAdvanced"><summary>Advanced settings · manual CSV import &amp; disconnect</summary><p>Weekly reconnection? Check Google Auth Platform → Audience. External apps in Testing can receive seven-day refresh tokens. Review production publishing and verification requirements before changing the consent configuration. Keep the current connection until reauthorization is necessary.</p><p>Optional fallback. Export matching Dates, Queries and Pages CSVs from Search Console. Imported data is held only in this tab.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><div class="googleActions"><button id="seoClear" class="secondary">Clear displayed reports</button><button id="googleDisconnect" class="secondary" disabled>Disconnect Google</button></div></details></article></section></section><section class="owner-workspace" data-workspace="traffic" hidden><article id="trafficFreshness" hidden><h2 id="trafficDay"></h2><p id="trafficLatest"></p><p id="trafficNote"></p><button type="button" id="viewToday">Today</button><button type="button" id="viewYesterday">Yesterday</button><button type="button" id="viewLast">Latest recorded day</button></article><div id="filters" hidden>
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
-<label>Country code<select id="geo"></select></label><label>Compare through latest data<select id="range"><option value="">Custom / all</option><option value="1">Last day</option><option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button id="reset">Clear filters</button></div><p id="period"></p>
+<label>Country code<select id="geo"></select></label><label>Date range · Eastern<select id="range"><option value="">Custom / all</option><option value="1">Today</option><option value="yesterday">Yesterday</option><option value="latest">Latest recorded day</option><option value="7">Last 7 days</option><option value="28">Last 28 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option></select></label><button id="reset">Clear filters</button></div><p id="period"></p>
 <section id="audience" hidden aria-label="Audience analytics"></section><div id="cards"></div><section id="intel" hidden></section><article id="flow" hidden><h2>Page performance</h2>
 <label>Rank by <select id="rank"><option value="view">Views</option><option value="entry">Entries</option><option value="outbound">Outbound clicks</option><option value="internal">Internal clicks</option><option value="engaged">60+ seconds visible</option></select></label>
 <p>Select a page to filter the entire report. Swipe across for more columns. Clicks per 100 views can exceed 100 when a page gets multiple clicks. The 60+ second share uses recorded departures only.</p>
@@ -194,7 +205,43 @@ function channel(d){
  return 'Other referrals';
 }
 const screens={small:'Under 768 px',medium:'768–1023 px',large:'1024 px or wider',unknown:'Unknown'};
-function show(data,label,labels={}){
+let liveTraffic=false,checkedAt=null;
+function easternDate(instant){
+ const fields=Object.fromEntries(zone.formatToParts(new Date(instant)).map(({type,value})=>[type,value]));
+ return fields.year+'-'+fields.month+'-'+fields.day;
+}
+function applyRange(){
+ const range=el('range').value;
+ const latest=all.map(dayOf).sort().at(-1);
+ const today=easternDate(checkedAt||Date.now());
+ const end=range==='latest'?latest:range==='yesterday'?shift(today,-1):today;
+ el('to').value=range&&end?end:'';
+ el('from').value=range&&end?shift(end,1-(Number(range)||1)):'';
+}
+function selectDay(range){
+ for(const key of ['scope','size','geo'])el(key).value='';
+ el('range').value=range;applyRange();draw();
+}
+el('viewToday').onclick=()=>selectDay('1');
+el('viewYesterday').onclick=()=>selectDay('yesterday');
+el('viewLast').onclick=()=>selectDay('latest');
+function show(data,label,labels={},liveInfo=null){
+ const firstLive=!liveTraffic&&!!liveInfo;
+ liveTraffic=!!liveInfo;checkedAt=liveInfo?.checkedAt||Date.now();
+ el('trafficFreshness').hidden=!liveTraffic;
+ if(liveTraffic){
+  const today=easternDate(checkedAt),latest=data.map(dayOf).sort().at(-1);
+  const views=data.filter(r=>r[1]==='view'&&dayOf(r)===today).reduce((n,r)=>n+r[4],0);
+  el('trafficDay').textContent='Today · '+today+' ET · '+(views?views.toLocaleString()+' recorded views':'No views recorded yet');
+  el('trafficLatest').textContent=(latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+new Date(checkedAt).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';
+  el('trafficNote').textContent=(liveInfo.persistence==='durable'?'':'Temporary data only. Stored totals could not be loaded. ')+'Only opted-in activity is counted. Missing events do not mean zero visits.';
+  el('viewLast').disabled=!latest;
+ }
+ if(firstLive||!liveTraffic){
+  for(const k of ['from','to','scope','size','geo','range'])el(k).value='';
+  if(firstLive)el('range').value='1';
+ }
+
  if(!ownerWorkspaceReady&&!token){offlineWorkspace=true;chooseWorkspace('traffic');}all=data;names=labels;el('notice').textContent=label;el('actions').hidden=false;el('filters').hidden=false;el('refresh').hidden=!token;el('login').hidden=!!token;
  const scope=el('scope'),old=scope.value;scope.replaceChildren(new Option('All pages',''));
  for(const page of [...new Set(data.map(r=>r[2]))].sort())scope.add(new Option(page,page));
@@ -202,7 +249,7 @@ function show(data,label,labels={}){
  const geo=el('geo'),prior=geo.value;
  geo.replaceChildren(new Option('All countries',''));
  for(const c of [...new Set(data.map(country))].sort())geo.add(new Option(c,c));
- geo.value=prior;draw()
+ geo.value=prior;if(liveTraffic&&el('range').value)applyRange();draw()
 }
 function week(day){
  const d=new Date(day+'T12:00:00Z');d.setUTCDate(d.getUTCDate()-(d.getUTCDay()+6)%7);return d.toISOString().slice(0,10)
@@ -367,6 +414,10 @@ function draw(){
  const dates=data.map(r=>local(r[0]).slice(0,10)).sort();
  el('period').textContent=dates.length?'Recorded events · '+dates[0]+' to '+dates.at(-1)+' · Eastern time':'No events in this selection.';
  const cards=el('cards'),charts=el('charts');cards.replaceChildren();charts.replaceChildren();
+ if(!data.length){
+  el('period').textContent=from&&to&&from>to?'Choose an end date on or after the start.':(from&&from===to?from+' ET · ':'')+'No recorded events match this selection. Try another date or clear filters.';
+  return;
+ }
  for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',town:'Town selections',leave:'Departures'})){
  const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0).toLocaleString(),box)}
  for(const [name,event,field,chrono] of [
@@ -399,14 +450,13 @@ function draw(){
  const box=node('article','',charts);node('h2',name,box);if(!counts.size)node('small','No matching events',box);
  for(const [key,n] of [...counts].sort((a,b)=>chrono?a[0].localeCompare(b[0]):b[1]-a[1])){
  const row=node('div','',box);row.className='row';const pct=100*n/total;
- row.style.background='linear-gradient(to right,#ddf4ef '+pct+'%,transparent '+pct+'%)';
- node('span',key,row);node('b',n+' · '+pct.toFixed(1)+'%',row).style.whiteSpace='nowrap'}
+
+ node('span',key,row);node('b',n+' · '+pct.toFixed(1)+'%',row).style.whiteSpace='nowrap';
+ const rail=node('i','',row);rail.style.cssText='--share:'+pct+'%'}
  }}
 el('filters').onchange=e=>{
  if(e?.target===el('range')){
- const days=Number(el('range').value),last=all.map(dayOf).sort().at(-1);
- el('to').value=days&&last?last:'';
- el('from').value=days&&last?shift(last,1-days):'';
+ applyRange();
  }else if(['from','to'].includes(e?.target?.id))el('range').value='';
  draw()
 };
@@ -920,7 +970,7 @@ el('securityRefresh').onclick=securityLoad;
 
 async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).'}catch{if(token===owner)el('tipsStatus').textContent='Queue unavailable.'}}
 el('tipsRefresh').onclick=tipsLoad;
-async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;chooseWorkspace(workspace);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad()}catch(e){el('notice').textContent=e.message}}
+async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;chooseWorkspace(workspace);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad()}catch(e){el('notice').textContent=e.message}}
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer;
 const idle=15*60*1000;
 function authScreen(mode,heading,hint){

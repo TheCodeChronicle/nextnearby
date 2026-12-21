@@ -107,6 +107,29 @@ try:
         page.locator("#ownerCode").fill("123456")
         page.locator("#challenge button").click()
         page.locator("#workspaceNav").wait_for(timeout=10000)
+        page.locator("#workspaceSelect").select_option("traffic")
+        assert page.locator("#range").input_value()=="1"
+        assert "No views recorded" in page.locator("#trafficDay").inner_text()
+        # Simulated report only, including UTC midnight before the Eastern day ends.
+        page.evaluate("""()=>show([['2026-12-20T04','view','home','entry',28,'unknown','','unknown']],
+            'Example',{}, {checkedAt:'2026-12-21T00:38:00Z',persistence:'durable'})""")
+        assert page.locator("#from").input_value()=="2026-12-20"
+        assert page.locator("#cards article").count()==0
+        assert "2026-12-19" in page.locator("#trafficLatest").inner_text()
+        page.locator("#viewYesterday").click()
+        assert page.locator("#cards strong").first.inner_text()=="28"
+        for width in (320,390,1440):
+            page.set_viewport_size({"width":width,"height":844})
+            assert page.evaluate("""()=>Array.from(document.querySelectorAll('#charts .row')).every(r=>
+                r.querySelector('i').getBoundingClientRect().top>=r.querySelector('span').getBoundingClientRect().bottom
+                && r.scrollWidth<=r.clientWidth+1)""")
+        page.locator("#viewToday").click()
+        page.evaluate("""()=>show([['2026-12-20T05','view','home','entry',2,'small','','unknown'],
+            ['2026-12-21T00','view','home','entry',1,'small','','unknown']],
+            'Example',{}, {checkedAt:'2026-12-21T00:38:00Z',persistence:'durable'})""")
+        assert page.locator("#cards strong").first.inner_text()=="3"
+        page.set_viewport_size({"width":390,"height":844})
+        print("PASS Eastern today, yesterday, missing data and chart contrast layout")
         assert not page.locator("#manualSetup").text_content()
         assert page.evaluate("!Object.keys(localStorage).some(k=>localStorage[k].includes(token))")
         page.locator("#lock").click()

@@ -90,6 +90,30 @@ def verify_cards(browser,base):
             for theme,color in (("light","rgb(255, 255, 255)"),("dark","rgb(23, 39, 58)")):
                 page.evaluate("value=>document.documentElement.dataset.nnAppearance=value",theme)
                 page.wait_for_function("c=>getComputedStyle(document.querySelector('.nn-card')).backgroundColor===c",arg=color)
+    if base=="https://nextnearby.onrender.com":
+        # Intercept every event in this isolated context before exercising opt-in.
+        # No fabricated traffic may reach the production dataset.
+        events=[]
+        def capture(route):
+            events.append(route.request.post_data_json)
+            route.fulfill(status=204,headers={"access-control-allow-origin":base})
+        page.route("https://nextnearby-traffic.onrender.com/event",capture)
+        assert not events
+        page.get_by_role("button",name="Keep off",exact=True).click()
+        visit("/opening-calendar/")
+        assert not events and not page.locator(".nn-analytics-choice").count()
+        visit("/privacy/#preferences")
+        page.locator("#on").click()
+        for path,slug in [("/business-discovery/","business-discovery"),("/opening-calendar/","opening-calendar"),("/","home")]:
+            with page.expect_request("https://nextnearby-traffic.onrender.com/event",timeout=12000):
+                visit(path)
+            assert any(e["event"]=="view" and e["page"]==slug and e["consent"]==1 for e in events),slug
+        visit("/privacy/#preferences")
+        page.locator("#off").click()
+        before=len(events)
+        visit("/business-discovery/")
+        assert len(events)==before
+        print("PASS production opt-in, rejection, withdrawal and intercepted traffic")
     assert not errors,errors
     print("NN-UI-02 PASS",base,len(ids),"businesses, 13 routes, 320/390/768/1440, saved toggle, themes, disclosure and navigation")
     page.close()
