@@ -111,7 +111,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
     for _ in range(12):
-        if page.locator("#sourceAudit").count():break
+        if page.locator("#trafficPolicy").count():break
         page.wait_for_timeout(5000)
         response=page.reload() 
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
@@ -126,6 +126,7 @@ def check_browser(browser, width, disputed, health, local, key):
     page.locator("#secret").fill(key)
     page.locator("#legacyForm button").click()
     page.locator("#workspaceNav").wait_for()
+    assert "Basic page counts are off" in page.locator("#trafficPolicy").text_content()
     page.locator("#workspaceSelect").select_option("business")
     page.locator("#office").wait_for()
     page.locator("#workspaceSelect").select_option("quality")
@@ -136,6 +137,11 @@ def check_browser(browser, width, disputed, health, local, key):
     for item in health["audit"]:
         assert ", ".join(item["names"]) in page.locator("#sourceAudit").inner_text()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    if health["quality"]["counts"].get("linked_status_review"):
+        page.locator("#qualityReview select").select_option("linked_status_review")
+    for entry in health["quality"]["findings"]:
+        if entry["kind"]=="linked_status_review":
+            assert entry["detail"] in page.locator("#qualityReview").text_content()
     if disputed:
         page.locator("#qualityReview select").select_option("project_date_conflict")
         cards = page.locator("#qualityReview article")

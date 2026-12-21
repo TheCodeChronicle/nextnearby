@@ -54,6 +54,7 @@ try{
  assert.equal((await post(minimal[0],{...headers,dnt:'1'})).status,400);
  assert.equal((await post(minimal[0])).status,204);
  const basicReport=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
+ assert.equal(basicReport.basicMode,'US-only');
  const basicRows=basicReport.rows.filter(r=>r[3]==='aggregate');
  assert.equal(basicRows.length,1);
  assert.deepEqual(basicRows[0].slice(1),['view','clayton','aggregate',1,'unknown','','unknown']);

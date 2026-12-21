@@ -196,7 +196,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     let data,persistence;
     try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
-    return end(200,JSON.stringify({started,checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,rows:data}));
+    return end(200,JSON.stringify({started,basicMode:basicCountry?'US-only':'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);

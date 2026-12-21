@@ -28,7 +28,12 @@ export function qualityReview(projects,businesses,areas,asOf){
  }
  for(const b of businesses){
  const candidates=linked.get(b.id)||[pmap.get(b.project_key)].filter(Boolean);
- for(const p of candidates)if(norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],'Individual business and development stages differ; phased construction or separate opening dates may explain this. Verify before changing either.',[b.source,p.record_source]);
+ for(const p of candidates)if(norm(p.town)===norm(b.town)&&((terminal(b.status)&&early(p.stage))||(early(b.status)&&terminal(p.stage))))add('linked_status_review',b.town,b.name,[b.id,p.id],[
+  'Business: '+b.name+' — '+b.status+' (source checked '+(b.verified||'unknown')+').',
+  'Project: '+p.name+' — '+p.stage+'.',
+  p.businesses?.length>1?'Shared project with '+p.businesses.length+' linked businesses. Check the tenant separately from the overall site.':'Check for a later permit, replacement or separate phase.',
+  'Verify before changing either.'
+ ].join(' '),[b.source,p.record_source]);
  if(!validSource(b.source))add('missing_business_source',b.town,b.name,[b.id],'Primary evidence URL missing or invalid.');
  const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.',[b.source]);}
  for(const p of projects){if(!validSource(p.record_source))add('missing_project_source',p.town,p.name,[p.id],'Record source missing or invalid.');}
