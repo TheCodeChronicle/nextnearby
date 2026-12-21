@@ -4,11 +4,13 @@ Render deployed 4a16f580 on the traffic service. The startup check matched the c
 
 | Build | Implemented and checked | Acceptance still open |
 | --- | --- | --- |
-| 01A | Server-side password grant, pinned owner, secure cookie with memory-only proof, attempt limits, temporary recovery access. | Owner sign-in on the live service and a second sign-in after logout. |
+| 01A | Server-side password grant, pinned owner, secure cookie with memory-only proof, attempt limits, temporary recovery access. | Second sign-in after logout. |
 | 01B | Legacy AES-GCM derivation retained independently of the password. Synthetic old ciphertext decrypted after both login methods. Local tests passed encrypted restore, wrong-key protection, sync and conflict preservation. Read-only production checks found the vault, Google token and two encrypted snapshots. | Confirm expected records on a trusted device and connected Search Console status in the new session. Counts alone cannot verify decryption. |
-| 01C | Authenticator enrollment and AAL2 verification, reset restricted to recovery key plus enrolled factor, 15-minute idle lock, 55-minute session ceiling, logout and autofill fields. | First private authenticator enrollment and physical iPhone autofill. Production password was intentionally left unchanged. |
+| 01C | Authenticator enrollment and AAL2 verification, reset restricted to recovery key plus enrolled factor, 15-minute idle lock, 55-minute session ceiling, logout and autofill fields. | Physical iPhone autofill. Production password was intentionally left unchanged. |
 
 ## Verification
+
+The owner confirmed successful production sign-in. Independent read-only checks confirmed verified TOTP enrollment and a post-deployment AAL2 session.
 
 - Local Node suite passed 96 tests. The owner intelligence script passed offline and manual sync checks.
 - Deployment run 50699730884 checked live HTML and security headers with isolated dashboard data at 390 and 1440 pixels.
