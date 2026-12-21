@@ -73,7 +73,13 @@ def check_browser(browser, width, disputed, health, local, key):
     assert page.goto(PUBLIC+"/",wait_until="domcontentloaded").ok
     page.locator("#community-activity").wait_for(state="attached")
     page.wait_for_function("document.querySelector('#community-status').textContent.includes('recorded updates')")
+    if not page.locator("#community-activity").is_visible():
+        page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
     page.locator("#community-activity").select_option("stage")
+    assert page.goto(PUBLIC+"/radar/",wait_until="domcontentloaded").ok
+    page.locator("#radar-type").select_option("business")
+    assert page.locator("article[data-place]:visible:not([data-group='business'])").count()==0
+    assert page.locator("link[rel=canonical]").get_attribute("href")==PUBLIC+"/radar/"
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.goto(PUBLIC+"/centers/",wait_until="domcontentloaded").ok
     links = page.locator("main li a[href^='/centers/']").evaluate_all("nodes=>nodes.map(n=>n.href)")

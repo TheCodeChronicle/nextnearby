@@ -857,6 +857,12 @@ def run_town(slug, today):
                    "carrboro_arcgis": lambda: carrboromap.fetch_projects(),
                    "durham_arcgis": lambda: durhammap.fetch_projects(today=today)}.get(pj, lambda: hollymap.fetch_projects(today))()
         state["project_coverage"] = "available" if current else "empty_source"
+        if pj == "morrisville_api":
+            current, issues = public_api.review_morrisville(current)
+            state["project_conflicts"] = issues
+            if issues:
+                state["project_coverage"] = "review"
+                print(f"::warning::{len(issues)} Morrisville project names need source reconciliation. Retaining existing records.")
         merged, changes = (public_api.merge_preserving(prev, current, today) if pj in ('morrisville_api', 'lee_api', 'pittsboro_api') else devmap.merge(prev, current, today))
         from collections import Counter
         print(f"development map: {len(current)} projects; groups={dict(Counter(p.get('group') for p in current))}; "

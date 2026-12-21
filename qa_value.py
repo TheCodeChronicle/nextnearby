@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 import sys
 
 ROUTES = ["/", "/business-discovery/", "/opening-calendar/", "/replacements/",
-          "/community-digest/", "/progress/", "/commercial-properties/",
+          "/radar/", "/community-digest/", "/progress/", "/commercial-properties/",
           "/local-events/", "/report-update/", "/saved/", "/fuquay-varina/"]
 
 def main():
@@ -79,6 +79,8 @@ def main():
             page.wait_for_selector(".community-spotlight a",state="attached")
             page.locator("#community-reviewed").evaluate("e=>e.click()")
             assert page.evaluate("JSON.parse(localStorage.getItem('nextnearby-community-reviewed-v1')).length")==3
+            if not page.locator("#community-activity").is_visible():
+                page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
             page.locator("#community-activity").select_option("review")
             assert page.locator("#community-results article").count()==3
             page.locator("#community-activity").select_option("added")
@@ -88,6 +90,8 @@ def main():
             sample.append(dict(sample[0],event="Recorded status changed",stage="approved"))
             visit("/")
             assert page.locator("#community-kind").input_value()=="business"
+            if not page.locator("#community-activity").is_visible():
+                page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
             page.locator("#community-activity").select_option("visit")
             assert page.locator("#community-results article").count()==1
             assert "approved" in page.locator("#community-results").inner_text()

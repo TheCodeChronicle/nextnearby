@@ -38,6 +38,13 @@ export function qualityReview(projects,businesses,areas,asOf){
   check?check.checked+' · '+check.note:'Verify before changing either.'
  ].join(' '),[b.source,check?.operator,p.record_source]);
  }
+ if(b.expected_opening_date&&['announced','coming_soon','proposed'].includes(b.status)){
+  const target=b.expected_opening_date;
+  const day=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date(asOf.length===10?asOf+'T12:00:00Z':asOf));
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(target)||!Number.isFinite(Date.parse(target))||new Date(target).toISOString().slice(0,10)!==target||!validSource(b.expected_opening_source))
+   add('unsupported_target',b.town,b.name,[b.id],'Check the target date and supporting source before publication.',[b.source]);
+  else if(target<day)add('past_opening_target',b.town,b.name,[b.id],'Target '+target+' passed. Check for an opening, delay or cancellation before changing status.',[b.source,b.expected_opening_source]);
+ }
  if(!validSource(b.source))add('missing_business_source',b.town,b.name,[b.id],'Primary evidence URL missing or invalid.');
  const d=Date.parse(b.verified);if(!Number.isFinite(d)||d>Date.parse(asOf)||Date.parse(asOf)-d>90*86400000||b.review_due===true)add('business_recheck',b.town,b.name,[b.id],'Verification date missing, overdue or flagged for review.',[b.source]);}
  for(const p of projects){if(!validSource(p.record_source))add('missing_project_source',p.town,p.name,[p.id],'Record source missing or invalid.');}

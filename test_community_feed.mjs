@@ -23,3 +23,13 @@ test('visit, review and radar filters use independent baselines',()=>{
  }
  assert.equal(rows.length,2);
 });
+
+import {radarRows} from './radar.mjs';
+test('radar requires current stage, matching town and recent sourced evidence',()=>{
+ const p={...row,id:'a'.repeat(32),record_source:'https://example.org/plan'};
+ const run=(project,events)=>radarRows([project],events,'2026-12-21');
+ assert.equal(run(p,[p,{...p,date:'2026-12-21'}])[0].date,'2026-12-21');
+ for(const change of [{stage:'completed'},{slug:'dunn'},{record_source:'javascript:alert()'}])
+  assert.equal(run({...p,...change},[p]).length,0);
+ assert.equal(run(p,[{...p,date:'2026-10-01'}]).length,0);
+});

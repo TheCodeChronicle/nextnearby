@@ -80,6 +80,29 @@ def fetch_projects(fetch_fn=fetch_json, *, checked=None):
             raise RuntimeError("Incomplete API pagination")
     raise RuntimeError("API pagination safety limit")
 
+def review_morrisville(records):
+    """Withhold all versions of a disputed identity from the update batch."""
+    accepted, disputed = {}, set()
+    ignore = {"lat", "lon", "coordinate_source", "coordinate_conflict"}
+    for row in records:
+        number = str(row["source_id"]).strip()
+        item = dict(row, source_id=number)
+        identity = (key_of(item), number.casefold())
+        if identity in disputed:
+            continue
+        old = accepted.get(identity)
+        if old and old != item:
+            before = {k:v for k,v in old.items() if k not in ignore}
+            after = {k:v for k,v in item.items() if k not in ignore}
+            if before != after:
+                disputed.add(identity)
+                del accepted[identity]
+                continue
+            item = dict(after, coordinate_conflict=True)
+        accepted[identity] = item
+    return list(accepted.values()), sorted({name for name, _ in disputed})
+
+
 def merge_preserving(prev, current, today):
     # Preserve curated evidence and old records when a feed omits them.
     eligible = [p for p in current if not (key_of(p) in prev and

@@ -275,3 +275,15 @@ class PermitHistoryTests(unittest.TestCase):
         self.assertEqual(set(rows),set(prev))
         self.assertFalse(events)
         self.assertTrue(all(v["first_seen"]=="2026-12-17" for v in rows.values()))
+
+    def test_dispute_never_promotes_one_version(self):
+        a=dict(name="Quantum Park North",source_id="A",source_adapter="morrisville_api",status="approved")
+        b=dict(a,status="completed")
+        c=dict(a,name="Other",source_id="B")
+        for batch in ([a,b,c,a],[b,c,a]):
+            clean,issues=public_api.review_morrisville(batch)
+            self.assertEqual(clean,[c])
+            self.assertEqual(issues,["quantum park north"])
+            rows,_=public_api.merge_preserving({"quantum park north":a},clean,date(2026,12,21))
+            self.assertEqual(rows["quantum park north"],a)
+            self.assertIn("other",rows)

@@ -9,3 +9,13 @@ test('finds actual linked tenants even when registry project key differs from pu
 test('date conflict carries original evidence without unsafe URLs',()=>{const good='https://example.com/case';const r=qualityReview([{id:'a',town:'A',name:'One',date_conflict:true,record_source:good},{id:'b',town:'B',name:'Two',date_conflict:true,record_source:'javascript:alert(1)'}],[],[],'2026-12-20');const findings=r.findings.filter(f=>f.kind==='project_date_conflict');assert.deepEqual(findings.find(f=>f.ids[0]==='a').sources,[good]);assert.deepEqual(findings.find(f=>f.ids[0]==='b').sources,[])});
 
 test('date conflict identifies the actual reported milestone pair',()=>{const r=qualityReview([{id:'a',town:'A',name:'One',date_conflict:true,date_conflict_pairs:[{earlier_field:'proposed',earlier_date:'2026-07-23',later_field:'approved',later_date:'2025-10-29'}],record_source:'https://example.com'}],[],[],'2026-12-20');assert.match(r.findings.find(f=>f.kind==='project_date_conflict').detail,/Proposal 2026-07-23 follows Approval 2025-10-29/)});
+
+test('a passed target prompts review only after midnight Eastern',()=>{
+ const business={...base,id:'a',status:'announced',expected_opening_date:'2026-12-20',expected_opening_source:base.source};
+ const check=asOf=>qualityReview([],[business],[],asOf).counts;
+ assert.equal(check('2026-12-21T04:59:59Z').past_opening_target,undefined);
+ assert.equal(check('2026-12-21T05:00:00Z').past_opening_target,1);
+ assert.equal(business.status,'announced');
+ business.expected_opening_date='2026-02-30';
+ assert.equal(check('2026-12-21').unsupported_target,1);
+});
