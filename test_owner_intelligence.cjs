@@ -25,7 +25,11 @@ console.log('PASS');
 ;(async()=>{
  const roster={towns:{clayton:'Clayton'},placements:[],founders:[]};
  ctx.roster=roster;
- const unlock=()=>vm.runInNewContext("token='a'.repeat(48);office(roster)",ctx);
+ for(const id of ['a','b']){
+  const raw=require('node:crypto').createHash('sha256').update('NextNearby private office v1/'+id.repeat(48)).digest();
+  ctx['testKey'+id]=await ctx.crypto.subtle.importKey('raw',raw,'AES-GCM',false,['encrypt','decrypt']);
+ }
+ const unlock=()=>vm.runInNewContext("token='session';officeKey=testKeya;office(roster)",ctx);
  await unlock();
  assert.equal(els.office.hidden,false);
  const form=async name=>{
@@ -44,11 +48,11 @@ console.log('PASS');
  await verify(copy);assert.match(els.verifyResult.textContent,/Verified locally/);
  await verify(copy.slice(0,-4)+'0000');assert.match(els.verifyResult.textContent,/could not/);assert.equal(cipher,copy);
  const fresh={...ctx};vm.runInNewContext(code,fresh);
- await vm.runInNewContext("token='b'.repeat(48);office(roster)",fresh);
+ await vm.runInNewContext("token='session';officeKey=testKeyb;office(roster)",fresh);
  assert.match(els.notice.textContent,/another report key/);assert.equal(copy,cipher);
  const next={...ctx};vm.runInNewContext(code,next);
  cipher=null;
- await vm.runInNewContext("token='b'.repeat(48);office(roster)",next);
+ await vm.runInNewContext("token='session';officeKey=testKeyb;office(roster)",next);
  getElementById('priorKey').value='a'.repeat(48);
  await els.restore.onchange({target:{files:[{size:copy.length,text:async()=>copy}]}});
  assert.match(JSON.stringify(els.entries),/Example company/);
@@ -64,7 +68,7 @@ console.log('PASS');
  };
  const client=async()=>{
  const context={...ctx};vm.runInNewContext(code,context);
- await vm.runInNewContext("token='b'.repeat(48);office(roster,true)",context);
+ await vm.runInNewContext("token='session';officeKey=testKeyb;office(roster,true)",context);
  return els.syncNow.onclick;
  };
  const sync1=await client();await sync1();assert.equal(cloud.payload,cipher);
@@ -78,3 +82,4 @@ console.log('PASS');
  console.log('PASS manual sync, empty device recovery and conflict preservation');
  console.log('PASS encrypted storage, conflict check, wrong key preservation and restore');
 })().catch(e=>{console.error(e);process.exitCode=1})
+

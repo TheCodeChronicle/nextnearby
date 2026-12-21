@@ -63,10 +63,63 @@ html{color-scheme:dark;background:#0b1524}body{color:#f2f7fc;background:#0b1524}
 .command-grid a[aria-current="page"]{border-color:#40d9b0}
 .owner-workspace{min-width:0;margin:16px 0}
 @media(max-width:600px){#workspaceNav label{min-width:0}#workspaceNav button{flex:0 0 auto}#workspaceTitle{font-size:21px}}
+body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;background:radial-gradient(ellipse at 50% 0,#10343f 0,transparent 64%)}
+#authCard{margin:auto;width:min(100%,430px);padding:clamp(20px,5vw,36px);border:1px solid #324957;background:#101f30;border-radius:24px;box-shadow:0 18px 60px #02091355;overflow-wrap:anywhere}
+#authCard .signature{display:flex;align-items:center;gap:11px;font-size:20px;font-weight:800;letter-spacing:-.7px}
+#authCard h1{font-size:clamp(27px,6vw,34px);line-height:1.16;margin:30px 0 8px}
+#authHint{margin:0 0 24px;font-size:15px}
+#authCard form{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+#authCard input,#authCard button{width:100%;display:block;font-size:16px;min-height:48px}
+#authCard label{font-size:14px}
+#authCard input{background:#091626;margin-top:6px;border:1px solid #415467}
+#authCard :focus-visible{outline:3px solid #5de8c2;outline-offset:2px}
+#authCard button{font-weight:750;background:#48dfb6;color:#09242c}
+#authCard button:disabled{opacity:.55}
+#authCard .textButton{padding:4px;color:#67e4c4;background:none;min-height:40px;font-size:14px}
+#authCard summary,#lockedImport summary{cursor:pointer;font-size:14px;color:#c1d4e5}
+#authCard details{border-top:1px solid #304559;padding-top:16px}
+#legacyForm{margin-top:14px}
+#authCard .authFoot{margin:18px 0 0;font-size:12px;color:#a3b6c8}
+#authMessage{color:#ffcd91;font-size:14px}
+#authMessage:empty{margin:8px 0}
+#authQR{display:block;background:white;border-radius:14px;margin:0 auto 18px;padding:8px;max-width:100%;height:auto}
+#manualSetup{user-select:all;word-break:break-all}
+#ownerCode{letter-spacing:.25em}
+#lockedImport{max-width:430px;margin:18px auto;text-align:center}
 </style>
-<header>NextNearby / Private access</header><h1>Owner Command Center</h1>
-<details id="lockedImport"><summary>Analyze an exported traffic report offline</summary><button type="button" id="openOffline">Open offline report tools</button><p>Only imported reports are displayed without an owner session.</p></details><form id="login"><input type="password" id="secret" aria-label="Render report key" placeholder="Render REPORT_KEY" required autocomplete="off"><button>Unlock dashboard</button></form>
-<p id="notice" role="status">Open <a href="https://dashboard.render.com/web/srv-dcjdfnq9lscs73ahppc0/env" rel="noreferrer" target="_blank">Render Environment</a> and copy REPORT_KEY. Use your owner key. The dashboard locks after 15 minutes of inactivity.</p>
+<section id="authCard" aria-labelledby="authTitle">
+<div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
+<h1 id="authTitle">Owner sign in</h1>
+<p id="authHint">Sign in to your private Command Center.</p>
+<form id="login" method="post">
+<label>Email address<input type="email" name="username" id="ownerEmail" autocomplete="username" inputmode="email" autocapitalize="none" spellcheck="false" required maxlength="254"></label>
+<label>Password<input type="password" name="password" id="ownerPassword" autocomplete="current-password" required maxlength="1024"></label>
+<button type="submit">Continue</button>
+<button type="button" class="textButton" id="forgot">Forgot password?</button>
+</form>
+<form id="recover" method="post" hidden>
+<label>Owner email<input type="email" id="recoverEmail" autocomplete="username" autocapitalize="none" required></label>
+<label>Render recovery key<input type="password" id="recoverKey" autocomplete="off" required maxlength="2048"></label>
+<button>Verify recovery key</button></form>
+<form id="challenge" method="post" hidden>
+<div id="enroll" hidden>
+<img width="200" height="200" id="authQR" alt="Scan with your authenticator">
+<details><summary>Set up on this phone</summary><p>Enter this setup key in your authenticator. Keep it private.</p><code id="manualSetup"></code></details>
+</div>
+<label>Authenticator code<input id="ownerCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
+<button>Verify code</button></form>
+<form id="resetPassword" method="post" hidden>
+<label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<button>Save new password</button></form>
+<button type="button" id="backLogin" class="textButton" hidden>Back to sign in</button>
+<p role="status" id="authMessage"></p>
+<details id="legacyLogin"><summary>Use a Render recovery key</summary>
+<form id="legacyForm" method="post"><label>Render REPORT_KEY<input type="password" id="secret" required maxlength="2048" autocomplete="off"></label><button>Unlock with recovery key</button></form></details>
+<p class="authFoot">Private access · Locks after 15 minutes of inactivity</p>
+</section>
+<details id="lockedImport"><summary>Analyze an exported traffic report offline</summary><button type="button" id="openOffline">Open offline report tools</button><p>Only imported reports are displayed without an owner session.</p></details>
+<div hidden id="ownerHeading"><header>NextNearby / Private access</header><h1>Owner Command Center</h1></div><p id="notice" role="status"></p>
 <nav hidden id="actions"><button id="refresh">Refresh</button><button id="download">Export JSON</button><button id="lock">Lock &amp; clear</button><a href="#filters">Traffic analytics ↓</a><a href="https://nextnearby.onrender.com/" target="_blank" rel="noreferrer">Public site ↗</a></nav><nav id="workspaceNav" hidden aria-label="Workspace navigation"><label>Workspace<select id="workspaceSelect"><option value="overview">Overview</option><option value="business">Business management</option><option value="moderation">Moderation</option><option value="quality">Data quality</option><option value="security">Security</option><option value="seo">SEO intelligence</option><option value="traffic">Traffic analytics</option><option value="geography">Visitor geography</option><option value="recovery">Backup &amp; recovery</option></select></label><button type="button" id="workspaceHome">Overview</button></nav><h2 id="workspaceTitle" tabindex="-1" hidden></h2><section id="commandDirectory" hidden aria-labelledby="commandHeading"><h2 id="commandHeading">Management workspace</h2><p>Choose a workspace to view its tools without scrolling through unrelated reports. Private data remains behind the existing owner access check.</p><nav class="command-grid" aria-label="Command Center sections"><a href="#office"><strong>Business management</strong><small>Memberships, sponsorships and encrypted records</small><span aria-hidden="true">›</span></a><a href="#tipsPanel"><strong>Moderation</strong><small>Community submissions awaiting review</small><span aria-hidden="true">›</span></a><a href="#dataHealthPanel"><strong>Data quality</strong><small>Source coverage and record review</small><span aria-hidden="true">›</span></a><a href="#securityPanel"><strong>Security</strong><small>Private security telemetry</small><span aria-hidden="true">›</span></a><a href="#seoPanel"><strong>SEO intelligence</strong><small>Technical and Google search reports</small><span aria-hidden="true">›</span></a><a href="#filters"><strong>Traffic analytics</strong><small>Traffic, audience and page performance</small><span aria-hidden="true">›</span></a><a href="#visitorGeography"><strong>Visitor geography</strong><small>Aggregate geographic markets</small><span aria-hidden="true">›</span></a><a href="#storage"><strong>Backup &amp; recovery</strong><small>Encrypted backup and verification</small><span aria-hidden="true">›</span></a></nav><p id="commandHealth" role="status">Select Refresh to retrieve current reports.</p></section><section class="owner-workspace" data-workspace="moderation" hidden><section id="tipsPanel" hidden><h2>Community submissions</h2><p>Private review queue. Mark reviewed or rejected; this does not publish a record. Verify submitted links independently. Treat submitted content as untrusted.</p><button id="tipsRefresh" type="button">Load pending tips</button><p id="tipsStatus" role="status"></p><div id="tipsRows"></div></section></section><section class="owner-workspace" data-workspace="business" hidden><section id="office" hidden><div class="ribbon"><span>PRIVATE WORKSPACE</span><span>Payments off</span></div>
 <h2>Business overview</h2>
 <div id="totals"></div>
@@ -260,7 +313,7 @@ function sponsorReports(data){
 el('sandbox').onclick=async()=>{
  const button=el('sandbox');button.disabled=true;
  try{
- const r=await fetch('/sandbox',{method:'POST',headers:{Authorization:'Bearer '+token}});
+ const r=await ownerFetch('/sandbox',{method:'POST',headers:{Authorization:'Bearer '+token}});
  if(!r.ok)throw Error(r.status===503?'Set STRIPE_TEST_SECRET in Render to use sandbox checkout.':'Test checkout unavailable.');
  const {url}=await r.json();if(new URL(url).origin==='https://checkout.stripe.com')location.assign(url);
  }catch(e){el('payment').textContent=e.message}finally{button.disabled=false}
@@ -435,7 +488,7 @@ const office=(()=>{
  }else if(tab==='Health'){
  node('p','Collector responded at last sign-in or refresh. Check the latest build for missing internal links and town pages last checked over 7 days ago.',rows);
  button(rows,'Check town pages',async()=>{
- try{const r=await fetch('/town-health',{method:'POST',headers:{Authorization:'Bearer '+token}});
+ try{const r=await ownerFetch('/town-health',{method:'POST',headers:{Authorization:'Bearer '+token}});
  if(!r.ok)throw Error();
  const data=await r.json();if(tab!=='Health')return;
  rows.replaceChildren();const problems=data.checks.filter(x=>x.broken.length||!x.checked||Date.parse(x.checked+' UTC')<Date.parse(shift(day(),-7)));
@@ -527,7 +580,7 @@ const office=(()=>{
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));a.download=prefix+new Date().toISOString().replaceAll(':','-')+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
  }
  async function exchange(input){
- const response=await fetch('/vault',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'omit'});
+ const response=await ownerFetch('/vault',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(input),cache:'no-store',credentials:'omit'});
  if(!response.ok)throw Error(({409:'Cloud changed during sync. Sync again to compare versions.',401:'Lock and sign in again.',503:'Cloud storage is not connected.'})[response.status]||'Cloud request failed. Check your connection and try syncing again.');
  return response.json();
  }
@@ -592,16 +645,14 @@ const office=(()=>{
  return 'Restored encrypted backup';
  });
  };
- function touch(){if(token){clearTimeout(timer);timer=setTimeout(()=>location.reload(),15*60*1000)}}
- for(const event of ['pointerdown','keydown','scroll'])window.addEventListener(event,touch,{passive:true});
- window.addEventListener('pageshow',e=>{if(e.persisted&&token)location.reload()});
  return async (data,enabled=false)=>{
- touch();inventory=data;
+ inventory=data;
  $('syncNow').hidden=!enabled;
  if(enabled&&!key)syncState.textContent='Ready to compare copies. Sync now to check for changes.';
  if(key){drawOffice();return}
  try{
- key=await derive(token);
+ key=officeKey;
+ if(!key)throw Error("Vault locked");
  saved=localStorage.getItem(storage);
  if(saved)state=await open(saved);
  for(const [id,name] of Object.entries(inventory.towns).sort((a,b)=>a[1].localeCompare(b[1])))$('area').add(new Option(name,id));
@@ -617,7 +668,7 @@ async function seoLoad(){
  if(!token)return;
  el('seoPanel').hidden=false;el('seoStatus').textContent='Loading technical report…';
  try{
- const res=await fetch('/seo-health',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const res=await ownerFetch('/seo-health',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
  if(!res.ok)throw Error();
  const d=await res.json();seoAudit=d;el('seoExport').disabled=false;
  const cards=el('seoCards');cards.replaceChildren();
@@ -769,7 +820,7 @@ for(const [id,key] of [['seoDates','dates'],['seoQueries','queries'],['seoPages'
 el('seoFrom').onchange=el('seoTo').onchange=()=>{el('searchRange').value='';seoDraw()};
 el('seoClear').onclick=()=>{for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();searchWindow=null;searchFailure=false;el('googleReportStatus').textContent='Displayed data cleared. Refresh Google report to reload.';el('seoImportStatus').textContent='Displayed reports cleared.';seoDraw()};
 async function googleCall(path){
- const r=await fetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const r=await ownerFetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
  const d=await r.json().catch(()=>({}));
  if(!r.ok)throw Error(r.status===503?'Google configuration needs attention: '+(Array.isArray(d.issues)?d.issues.join(', '):'check server settings')+'.': 'Google request unavailable. Check the connection and try again.');
  return d;
@@ -834,7 +885,7 @@ function dataHealthDraw(){
 async function dataHealthLoad(){
  if(!token)return;
  const owner=token;el('dataHealthPanel').hidden=false;el('dataHealthStatus').textContent='Loading published data health…';
- try{const r=await fetch('/data-health',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(token!==owner)return;
+ try{const r=await ownerFetch('/data-health',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const d=await r.json();if(token!==owner)return;
  dataHealthSnapshot=d;const root=el('dataHealthCards');root.replaceChildren();
  for(const [k,v] of [['Source errors',d.counts.source_error],['Unconnected sources',d.counts.not_connected],['County alternative available',d.summary.countyBacked],['No available alternative listed',d.summary.withoutAlternative],['Missing project sources',d.summary.missingSources],['Date conflicts',d.summary.dateConflicts],['Business reviews due',d.summary.reviewDue],['Town checks over 7 days / unknown',d.summary.staleTowns],['Broken town links',d.summary.brokenLinks]])seoMetric(root,k,v.toLocaleString());
  const quality=d.quality;if(quality){
@@ -857,7 +908,7 @@ async function securityLoad(){
  el('securityPanel').hidden=false;
  el('securityStatus').textContent='Loading security telemetry…';
  try{
- const r=await fetch('/security-health',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
+ const r=await ownerFetch('/security-health',{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
  if(!r.ok)throw Error();
  const d=await r.json();
  const root=el('securityMetrics');root.replaceChildren();
@@ -867,11 +918,130 @@ async function securityLoad(){
 }
 el('securityRefresh').onclick=securityLoad;
 
-async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await fetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await fetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).'}catch{if(token===owner)el('tipsStatus').textContent='Queue unavailable.'}}
+async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).'}catch{if(token===owner)el('tipsStatus').textContent='Queue unavailable.'}}
 el('tipsRefresh').onclick=tipsLoad;
-async function live(){try{const r=await fetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok){if(el('office').hidden)token='';throw Error('Unable to load. Check your report key.')}const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;chooseWorkspace(workspace);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad()}catch(e){el('notice').textContent=e.message}}
-el('login').onsubmit=e=>{e.preventDefault();token=el('secret').value.trim();el('secret').value='';live()};
-el('refresh').onclick=live;el('lock').onclick=()=>{el('logs').value='';location.reload()};
+async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;chooseWorkspace(workspace);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad()}catch(e){el('notice').textContent=e.message}}
+let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer;
+const idle=15*60*1000;
+function authScreen(mode,heading,hint){
+ for(const name of ['login','recover','challenge','resetPassword'])el(name).hidden=name!==mode;
+ el('authTitle').textContent=heading;el('authHint').textContent=hint;
+ el('legacyLogin').hidden=mode!=='login';el('backLogin').hidden=mode==='login';
+ el('lockedImport').hidden=mode!=='login';
+ el('authMessage').textContent='';
+}
+function clearSetup(){
+ el('authQR').removeAttribute('src');el('manualSetup').textContent='';el('enroll').hidden=true;
+ el('ownerCode').value='';
+}
+async function sendAuth(path,body={},proof=attempt||token){
+ const r=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',
+ headers:{'Content-Type':'application/json',...(proof?{Authorization:'Bearer '+proof}:{})},body:JSON.stringify(body),keepalive:path==='logout'});
+ if(!r.ok)throw Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Check your six-digit code. If it expired, start over.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.');
+ return r.json();
+}
+function lockOwner(){
+ if(locking)return;
+ locking=true;
+ const proof=token||attempt;
+ token='';attempt='';officeKey=null;
+ document.documentElement.hidden=true;
+ if(proof)sendAuth('logout',{},proof).catch(()=>{});
+ location.replace(location.pathname);
+}
+async function ownerFetch(path,options){
+ const result=await fetch(path,options);
+ if(result.status===401&&token)lockOwner();
+ return result;
+}
+function noteActivity(){
+ if(!token||locking)return;
+ const t=Date.now();
+ if(t>=expiresAt||t-lastInput>=idle)return lockOwner();
+ lastInput=t;
+ clearTimeout(authTimer);
+ authTimer=setTimeout(lockOwner,Math.min(idle,expiresAt-t));
+ if(t-lastPing>30000){
+  lastPing=t;
+  sendAuth('touch').catch(lockOwner);
+ }
+}
+for(const event of ['pointerdown','keydown','scroll','input'])window.addEventListener(event,noteActivity,{passive:true});
+window.addEventListener('pageshow',e=>{if(e.persisted&&(token||attempt))lockOwner()});
+window.addEventListener('visibilitychange',()=>{
+ if(token&&(Date.now()-lastInput>=idle||Date.now()>=expiresAt))lockOwner();
+});
+async function submitAuth(path,form,data){
+ const button=form.querySelector('button');
+ if(button.disabled)return;
+ button.disabled=true;el('authMessage').textContent='Checking…';
+ try{
+  const reply=await sendAuth(path,data);
+  if(reply.stage==='changed'){
+   attempt='';clearTimeout(authTimer);
+   authScreen('login','Owner sign in','Password changed. Sign in again with your new password.');
+   return;
+  }
+  attempt=reply.csrf;
+  clearTimeout(authTimer);
+  authTimer=setTimeout(lockOwner,300000);
+  if(reply.stage==='challenge'){
+   clearSetup();
+   authScreen('challenge',reply.setup?'Set up two-factor login':'Verify your identity',reply.setup?'Scan this code with your authenticator, then enter the six-digit code.':'Enter the six-digit code from your authenticator.');
+   if(reply.setup){
+    el('enroll').hidden=false;
+    el('manualSetup').textContent=reply.setup.secret;
+    const qr=reply.setup.qr||'';
+    el('authQR').hidden=!qr;
+    if(qr)el('authQR').src=qr.startsWith('data:image/')?qr:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr);
+   }else el('ownerCode').focus();
+   return;
+  }
+  clearSetup();
+  if(reply.stage==='reset'){
+   authScreen('resetPassword','Choose a password','Use at least 12 characters. Your encrypted records will keep their existing key.');
+   return;
+  }
+  if(reply.stage!=='active'||!reply.csrf||!reply.material)throw Error('Sign in again.');
+  const bytes=Uint8Array.from(atob(reply.material),c=>c.charCodeAt(0));
+  delete reply.material;
+  officeKey=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
+  bytes.fill(0);
+  expiresAt=reply.expires;lastInput=lastPing=Date.now();token=attempt;attempt='';
+  noteActivity();
+  await live();
+  if(!ownerWorkspaceReady)throw Error('Unable to open the dashboard. Sign in again.');
+  el('authCard').hidden=true;el('ownerHeading').hidden=false;
+ }catch(e){
+  el('authMessage').textContent=e.message;
+ }finally{button.disabled=false}
+}
+function bindAuth(id,path,fields){
+ el(id).onsubmit=e=>{
+  e.preventDefault();
+  const data={};
+  for(const [name,input] of Object.entries(fields)){
+   data[name]=el(input).value;
+   if(name!=='email')el(input).value='';
+  }
+  if(path==='reset'&&data.password!==data.repeat){
+   el('authMessage').textContent='Passwords must match.';return;
+  }
+  delete data.repeat;
+  void submitAuth(path,el(id),data);
+ };
+}
+bindAuth('login','login',{email:'ownerEmail',password:'ownerPassword'});
+bindAuth('recover','recover',{email:'recoverEmail',key:'recoverKey'});
+bindAuth('legacyForm','legacy',{key:'secret'});
+bindAuth('challenge','verify',{code:'ownerCode'});
+bindAuth('resetPassword','reset',{password:'newPassword',repeat:'repeatPassword'});
+el('forgot').onclick=()=>{
+ el('recoverEmail').value=el('ownerEmail').value;el('ownerPassword').value='';
+ authScreen('recover','Recover your account','Use your Render recovery key and enrolled authenticator. If you haven’t enrolled, use the recovery key from the sign-in screen for temporary access.');
+};
+el('backLogin').onclick=lockOwner;
+el('refresh').onclick=live;el('lock').onclick=lockOwner;
 el('download').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({fields:['utc_hour','event','page','via','count','screen','listing','country'],rows:report,listings:names})],{type:'application/json'}));a.download='nextnearby-traffic.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 el('archives').onchange=async e=>{
  const files=[...e.target.files],seen=new Set(),rows=[],labels={...names};

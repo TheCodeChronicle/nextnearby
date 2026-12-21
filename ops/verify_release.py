@@ -50,15 +50,11 @@ def check_browser(browser, width, disputed, health, local, key):
             return route.continue_()
         if r.method == "GET" and r.url == OWNER+"/dashboard.html":
             return route.continue_()
-        if r.method == "POST" and r.url == OWNER+"/report":
-            # Forward only the generated test key to the isolated server.
-            assert r.headers.get("authorization") == "Bearer " + key
-            report = ctx.request.post(local+"/report",headers={"Authorization":"Bearer "+key})
-            assert report.ok
-            return route.fulfill(json=report.json())
-        if r.method == "POST" and r.url == OWNER+"/security-health":
-            result = ctx.request.post(local+"/security-health",headers={"Authorization":"Bearer "+key})
-            return route.fulfill(json=result.json())
+        if r.method=="POST" and r.url in [OWNER+p for p in ("/auth/legacy","/auth/logout","/auth/touch","/report","/security-health")]:
+            headers={k:v for k,v in r.all_headers().items() if k in ("content-type","authorization","cookie")}
+            headers["origin"]=OWNER
+            result=ctx.request.post(local+r.url[len(OWNER):],headers=headers,data=r.post_data_buffer,max_redirects=0)
+            return route.fulfill(response=result)
         if r.method == "POST" and r.url == OWNER+"/data-health":
             return route.fulfill(json=health)
         return route.abort()
@@ -105,10 +101,14 @@ def check_browser(browser, width, disputed, health, local, key):
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
     assert response.ok and response.headers.get("x-frame-options") == "DENY"
     assert "no-store" in response.headers.get("cache-control","")
-    assert page.locator("#secret").is_visible() and not page.locator("#dataHealthPanel").is_visible()
+    assert page.locator("#ownerEmail").is_visible() and not page.locator("#dataHealthPanel").is_visible()
     # The deployed HTML and CSP run with a fresh profile and isolated backend.
+    assert page.locator("#ownerPassword").get_attribute("autocomplete")=="current-password"
+    assert page.locator("#ownerEmail").get_attribute("autocomplete")=="username"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.locator("#legacyLogin summary").click()
     page.locator("#secret").fill(key)
-    page.locator("#login button").click()
+    page.locator("#legacyForm button").click()
     page.locator("#workspaceNav").wait_for()
     page.locator("#workspaceSelect").select_option("business")
     page.locator("#office").wait_for()
@@ -126,7 +126,7 @@ def check_browser(browser, width, disputed, health, local, key):
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     print("Verified public dialogs and intercepted dashboard rendering at", width)
     page.locator("#lock").click()
-    page.locator("#secret").wait_for()
+    page.locator("#ownerEmail").wait_for()
     assert not page.locator("#office").is_visible()
     ctx.close()
 
@@ -152,3 +152,4 @@ if __name__ == "__main__":
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+

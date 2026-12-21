@@ -1,0 +1,107 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {randomBytes,createHash,webcrypto} from 'node:crypto';
+import {Readable} from 'node:stream';
+import {ownerAuth,vaultBytes} from './owner-auth.mjs';
+
+const origin='https://nextnearby-traffic.onrender.com';
+const sha=x=>createHash('sha256').update(x).digest('hex');
+const email='example@example.invalid',password=randomBytes(24).toString('hex');
+const key=randomBytes(40).toString('hex');
+function harness(opts={}){
+ let t=Date.now(),cookie='',proof='',enrolled=!!opts.enrolled;
+ const calls=[];
+ const user=()=>({id:opts.wrong?'different':'expected',email,email_confirmed_at:opts.unconfirmed?null:'confirmed',
+  factors:enrolled?[{id:'factor',factor_type:'totp',status:'verified'}]:[]});
+ const env={NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
+ async function request(url,init){
+  const path=url.split('/auth/v1/')[1];
+  const body=JSON.parse(init.body||'{}');
+  calls.push(path);
+  const ok=x=>({ok:true,json:async()=>x});
+  if(path==='token?grant_type=password'&&body.password===password)return ok({access_token:'first',user:user()});
+  if(path==='admin/generate_link')return ok({...user(),hashed_token:'recovery'});
+  if(path==='verify'&&body.token_hash==='recovery')return ok({access_token:'first',user:user()});
+  if(path==='user')return opts.revoked?{ok:false}:ok(user());
+  if(path==='factors')return ok({id:'factor',totp:{secret:'setup',qr_code:'qr'}});
+  if(path==='factors/factor/challenge')return ok({id:'challenge'});
+  if(path==='factors/factor/verify'&&body.challenge_id==='challenge'&&body.code==='123456'){
+   enrolled=true;
+   const claims={aal:opts.low?'aal1':'aal2',sub:'expected',exp:Math.floor(t/1000)+3600};
+   return ok({access_token:'a.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.b'});
+  }
+  if(path.startsWith('logout'))return {ok:true,status:204};
+  return {ok:false};
+ }
+ const service=ownerAuth({env,pin:sha('expected:'+email),emailHash:sha(email),now:()=>t,request});
+ const headers=()=>({cookie,origin,authorization:'Bearer '+proof,'content-type':'application/json'});
+ async function send(path,body={},custom={}){
+  const req=Readable.from([Buffer.from(JSON.stringify(body))]);
+  Object.assign(req,{url:'/auth/'+path,method:'POST',headers:{...headers(),...custom}});
+  let status,data;
+  const res={setHeader(k,v){if(k==='Set-Cookie'){
+   assert.match(v,/; Path=\/; Secure; HttpOnly; SameSite=Strict;/);cookie=v.split(';')[0]
+  }}};
+  await service.route(req,res,(code,json)=>{status=code;data=JSON.parse(json)});
+  if(data.csrf)proof=data.csrf;
+  assert.ok(!JSON.stringify(data).includes(key)&&!JSON.stringify(data).includes(password));
+  return {status,...data};
+ }
+ return {send,calls,headers,valid:(h=headers())=>service.valid({headers:h}),tick:x=>{t+=x},
+  login:()=>send('login',{email,password}),verify:()=>send('verify',{code:'123456'})};
+}
+test('password and enrollment alone do not authorize. AAL2 rotates the challenge and enforces cookie, proof and origin',async()=>{
+ const h=harness();const start=await h.login();
+ assert.equal(start.setup.secret,'setup');assert.equal(start.material,undefined);
+ const prior=h.headers();assert.equal(await h.valid(),false);
+ assert.equal((await h.send('verify',{code:'999999'})).status,401);
+ const response=await h.verify();assert.equal(response.stage,'active');assert.equal(response.material,vaultBytes(key));
+ assert.equal(await h.valid(prior),false);assert.equal(await h.valid(),true);
+ for(const change of [{cookie:''},{authorization:''},{origin:'https://example.org'}])assert.equal(await h.valid({...h.headers(),...change}),false);
+ const old=h.headers();await h.send('logout');assert.equal(await h.valid(old),false);
+ assert.ok(h.calls.includes('logout?scope=local'));
+});
+test('rejects unconfirmed, wrong identity, bad assurance and cross-site login',async()=>{
+ for(const config of [{wrong:true},{unconfirmed:true}]){
+  const h=harness(config);assert.equal((await h.login()).status,401);assert.equal(await h.valid(),false)
+ }
+ const h=harness({low:true,enrolled:true});assert.equal((await h.login()).setup,undefined);
+ assert.equal((await h.verify()).status,401);assert.equal(await h.valid(),false);
+ assert.equal((await h.send('login',{email,password},{origin:'https://example.org'})).status,403);
+});
+test('bounded login, recovery and OTP attempts',async()=>{
+ const h=harness();
+ for(let n=0;n<8;n++)assert.equal((await h.send('login',{email,password:'no'})).status,401);
+ assert.equal((await h.login()).status,429);h.tick(301000);await h.login();
+ for(let n=0;n<5;n++)await h.send('verify',{code:'999999'});
+ assert.equal((await h.verify()).status,429);assert.equal(await h.valid(),false);
+});
+test('session timeout is enforced by server. Upstream revocation ends the local session',async()=>{
+ const h=harness();await h.login();await h.verify();h.tick(899999);assert.equal(await h.valid(),true);
+ h.tick(1);assert.equal(await h.valid(),false);
+ const config={};const k=harness(config);await k.login();await k.verify();config.revoked=true;k.tick(31000);
+ assert.equal(await k.valid(),false);
+});
+test('recovery requires legacy credential and existing factor, never grants report access',async()=>{
+ const h=harness({enrolled:true});
+ assert.equal((await h.send('recover',{email,key:'bad'})).status,401);assert.equal(h.calls.length,0);
+ assert.equal((await h.send('recover',{email,key})).stage,'challenge');
+ assert.equal((await h.send('reset',{password})).status,401);
+ assert.equal((await h.verify()).stage,'reset');assert.equal(await h.valid(),false);
+ assert.equal((await h.send('reset',{password:'short'})).status,400);
+ assert.equal((await h.send('reset',{password})).stage,'changed');assert.ok(h.calls.includes('logout?scope=global'));
+ assert.equal((await h.send('reset',{password})).status,401);
+ const k=harness();assert.equal((await k.send('recover',{email,key})).status,401);assert.ok(!k.calls.includes('factors'));
+});
+test('legacy ciphertext decrypts identically after MFA. Password is never used to derive vault key',async()=>{
+ const h=harness();const old=await h.send('legacy',{key});
+ await h.login();const active=await h.verify();
+ const raw=await webcrypto.subtle.digest('SHA-256',Buffer.from('NextNearby private office v1/'+key));
+ const aes=bytes=>webcrypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
+ const params={name:'AES-GCM',iv:randomBytes(12)};
+ const encrypted=await webcrypto.subtle.encrypt(params,await aes(raw),Buffer.from('private fixture'));
+ for(const r of [old,active]){
+  const value=await webcrypto.subtle.decrypt(params,await aes(Buffer.from(r.material,'base64')),encrypted);
+  assert.equal(Buffer.from(value).toString(),'private fixture')
+ }
+});

@@ -1,3 +1,4 @@
+import {ownerAuth} from './owner-auth.mjs';
 import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
@@ -6,6 +7,7 @@ import http from 'node:http';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
+const owner=ownerAuth();
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const scriptHash=createHash('sha256').update(dashboard.toString().split('<script>')[1].split('</script>')[0].replace(/\r\n?/g,'\n')).digest('base64');
@@ -109,8 +111,9 @@ async function handle(req,res){
   res.setHeader('Strict-Transport-Security','max-age=31536000');
   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
   if(req.method==='GET'||req.method==='HEAD')res.setHeader('Cross-Origin-Resource-Policy','same-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; img-src data:; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
+  if(req.url.startsWith('/auth/'))return owner.route(req,res,end);
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
   if((req.method==='GET'||req.method==='HEAD')&&['/','/dashboard.html','/dashboard'].includes(req.url.split('?')[0])){
@@ -134,7 +137,8 @@ async function handle(req,res){
   }
   if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
-    if(key.length<32||supplied.length!==key.length||!timingSafeEqual(key,supplied)){
+    const recovery=key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
+    if(!recovery&&!await owner.valid(req)){
       const window=Math.floor(Date.now()/60000);
       if(window!==authWindow){authWindow=window;authFailures=0}
       securityEvent('denied');
@@ -213,8 +217,13 @@ async function checkOwnerRead(){
  }catch{passed=false}
  console.log('NN_OWNER_READ '+(passed?'ok':'failed'));
 }
-if(process.env.RENDER==='true')void checkOwnerRead();
+if(process.env.RENDER==='true'){
+ void checkOwnerRead();
+ void owner.readiness().then(ok=>console.log('NN_AUTH_ACCOUNT '+(ok?'ready':'unavailable')))
+  .catch(()=>console.log('NN_AUTH_ACCOUNT unavailable'));
+}
 
 // Free instances may sleep. Also check on owner report load.
 setTimeout(checkSEO,8000).unref();
 setInterval(checkSEO,21600000).unref();
+
