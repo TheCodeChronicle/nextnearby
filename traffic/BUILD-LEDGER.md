@@ -26,3 +26,8 @@ This is a dated release review. Live counts below the ledger can change.
 
 - Proposed · NN-PRO-01 and 02. Validate print reports against public project evidence and coverage limitations.
 - Outstanding · NN-MONETIZE-01 and 02. Verify claim moderation, aggregate sponsor reports, membership permissions and pricing protections in test mode only. Live billing remains out of scope.
+
+## Release verification
+
+- 3b550e8 · Command Center ledger deployed. Chromium and WebKit regression run 50863158790 passed.
+- 5ee9c02 · Release test corrected repeated asset downloads after navigation timeouts. Production check 50863561021 passed in Chromium at 390 and 1440 pixels. Verified 16 center pages, 90 registry links, canonicals, card details, disputed dates and nearby filters. Dashboard rendering used an isolated session and intercepted data. Anonymous rejection tested live. Security run 50863561157 passed.
