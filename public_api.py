@@ -91,7 +91,9 @@ def merge_preserving(prev, current, today):
     for record in eligible:
         key = key_of(record)
         adapter, number = identity(record)
-        if adapter == "lee_api" and number:
+        # Same-name permits must keep separate histories. Reuse the original
+        # published key even if the service returns the records in reverse order.
+        if adapter in ("lee_api", "morrisville_api") and number:
             key = prior.get((adapter,number), key)
             existing = distinct.get(key) or prev.get(key)
             if existing and identity(existing) != (adapter,number):

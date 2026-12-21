@@ -6,6 +6,7 @@ from urllib.parse import urlencode
 from zoneinfo import ZoneInfo
 import json
 import re
+from source_retry import retry_source
 from devmap import _day, fetch_json
 from public_api import HARNETT_PROJECTS, merge_preserving
 
@@ -195,7 +196,7 @@ def refresh(root=ROOT,fetch=fetch_json):
     today=datetime.now(ZoneInfo("America/New_York")).date()
     rules=json.loads((root/"harnett-cases.json").read_text())
     try:
-        inventory=download(fetch)
+        inventory=download(lambda url: retry_source(fetch,url)[0])
         rows,pending=normalize(*inventory,rules,today)
         candidate_cases=pending_municipal_cases(*inventory,rules)
         candidate_counts={slug:len(refs) for slug,refs in candidate_cases.items()}

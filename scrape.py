@@ -704,7 +704,8 @@ def run_town(slug, today):
                     url = source["page"]
                     if source.get("format") == "erwin_archive":
                         url = url.replace("-2026/",f"-{today.year}/")
-                    page = fetch(url).decode("utf-8", "replace")
+                    raw, attempts = retry_source(fetch, url)
+                    page = raw.decode("utf-8", "replace")
                     if source.get("format") == "pinebluff_agendas":
                         found, failures = pdflist.pinebluff_agendas(page, state["agendas"], fetch)
                         state["agenda_errors"] += failures

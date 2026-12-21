@@ -94,6 +94,8 @@ def main():
         return manual+"".join(f'<p class="sub"><a href="{render.esc(a["url"])}">{render.esc(a["label"])}</a> · {render.esc(LABELS.get(a["status"],a["status"]))} (regional supplement, not municipal coverage)</p>' for a in r.get("alternatives",[]))
     body = "".join(f'<tr><td><a href="{render.esc(r["url"])}">{render.esc(r["area"])}</a></td><td>{render.esc(r["source"])}</td><td>{render.esc(LABELS.get(r["status"],r["status"]))}{alternatives(r)}</td></tr>' for r in rows)
     (target/"index.html").write_text(f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Source coverage</title><style>{render.CSS} table{{width:100%;border-collapse:collapse;font-size:.9rem}} td,th{{padding:12px 6px;text-align:left;border-bottom:1px solid var(--line)}} </style></head><body><div class="wrap"><header><p><a href="../">Home</a></p><h1>Source coverage</h1><p class="lede">Latest recorded scraper outcomes. Available means a source returned qualifying records, not complete coverage. Cached records may remain visible after a source error. This report is generated from recorded outcomes, not a real-time uptime check.</p><p>Report generated {today.isoformat()}.</p><div class="stats">{cards}</div></header><table><thead><tr><th>Area</th><th>Source</th><th>Last recorded outcome</th></tr></thead><tbody>{body}</tbody></table></div></body></html>""")
+    if counts.get("source_error"):
+        print(f"::warning title=NextNearby source coverage::{counts['source_error']} source checks failed. Review the source coverage report before interpreting missing records.")
     print("Source coverage:",counts)
 if __name__ == "__main__":
     main()

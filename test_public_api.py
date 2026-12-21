@@ -249,3 +249,19 @@ class PublicApiTests(unittest.TestCase):
         for data in ({"features":[]},{"error":{}},{"features":[],"exceededTransferLimit":True}):
             with self.assertRaises(RuntimeError):
                 public_api.fetch_wake_county(date(2026,12,19),lambda url:data)
+
+class PermitHistoryTests(unittest.TestCase):
+    def test_same_name_distinct_permits_and_reordered_feed(self):
+        first=dict(name="Quantum Park North",source_adapter="morrisville_api",
+                   source_id="A",status="approved")
+        second=dict(first,source_id="B",status="under construction")
+        prev={"quantum park north":dict(first,first_seen="2025-01-01")}
+        day=date(2026,12,21)
+        rows,_=public_api.merge_preserving(prev,[second,first],day)
+        self.assertEqual(rows["quantum park north"]["first_seen"],"2025-01-01")
+        self.assertEqual(rows["morrisville_api:b"]["source_id"],"B")
+        again,events=public_api.merge_preserving(rows,[first,second],day)
+        self.assertEqual(again,rows)
+        self.assertFalse(events)
+        with self.assertRaises(ValueError):
+            public_api.merge_preserving(prev,[first,dict(first,status="completed")],day)
