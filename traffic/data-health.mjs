@@ -34,7 +34,17 @@ export function dataHealth({source,town,registry,projects},asOf){
  }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
- return {freshness,sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ const gaps=new Map();
+ for(const s of source.sources){
+  if(!['not_connected','source_error'].includes(s.status))continue;
+  const alternative=Array.isArray(s.alternatives)&&s.alternatives.some(x=>x.status==='available');
+  const action=s.status==='source_error'?'Repair published feed':alternative?'Verify alternative coverage':'Find official source';
+  const label=action+' · '+s.source;
+  if(!gaps.has(label))gaps.set(label,[]);
+  gaps.get(label).push(String(s.area));
+ }
+ const audit=[...gaps].map(([label,names])=>({label,names:names.sort()}));
+ return {audit,freshness,sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;

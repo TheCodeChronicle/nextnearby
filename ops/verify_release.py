@@ -95,7 +95,7 @@ def check_browser(browser, width, disputed, health, local, key):
     # Deployment may still be switching revisions when CI starts. Require the new HTML.
     response = page.goto(OWNER+"/dashboard.html")
     for _ in range(12):
-        if page.locator("#ownerPassword").count():break
+        if page.locator("#sourceAudit").count():break
         page.wait_for_timeout(5000)
         response=page.reload() 
     assert page.locator("#workspaceNav").count()==1,"Expected workspace release is not yet deployed"
@@ -115,6 +115,11 @@ def check_browser(browser, width, disputed, health, local, key):
     page.locator("#workspaceSelect").select_option("quality")
     page.locator("#qualityReview select").wait_for()
     assert not page.locator("#secret").input_value()
+    page.locator("#sourceAudit summary").click()
+    assert sum(len(item["names"]) for item in health["audit"]) == sum(health["counts"][k] for k in ("source_error","not_connected"))
+    for item in health["audit"]:
+        assert ", ".join(item["names"]) in page.locator("#sourceAudit").inner_text()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     if disputed:
         page.locator("#qualityReview select").select_option("project_date_conflict")
         cards = page.locator("#qualityReview article")
