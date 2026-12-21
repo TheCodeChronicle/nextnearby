@@ -66,7 +66,24 @@ async function reportRows(){
  throw Error('report exceeds bounded row limit');
 }
 function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via,screen,item,country]=JSON.parse(s);return [hour,event,page,via,n,screen,item,country]})}
-async function record(body,geo){
+// Basic collection is disabled unless a deployment policy explicitly enables
+// it and the existing hosting-edge country signal matches its reviewed scope.
+// Unknown jurisdiction fails closed; no country or visitor data is retained.
+const basicCountry=process.env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US':'';
+async function record(body,geo,privacyBlocked=false){
+  if(privacyBlocked)return false;
+  const payload=JSON.parse(body);
+  if(payload?.aggregate===1){
+    if(Object.keys(payload).sort().join(',')!=='aggregate,event,page'||payload.event!=='view'||!pages.has(payload.page))return false;
+    if(!basicCountry||geo!==basicCountry)return true; // no recording
+    const at=new Date().toISOString().slice(0,13)+':00:00.000Z';
+    const slot=JSON.stringify([at.slice(0,13),'view',payload.page,'aggregate','unknown','','unknown']);
+    if(!rows.has(slot)&&rows.size>=20000)return false;
+    rows.set(slot,(rows.get(slot)||0)+1);
+    const durable=await persist(slot);
+    console.log('NN_TRAFFIC '+JSON.stringify({at,event:'view',page:payload.page,via:'aggregate',durable}));
+    return true;
+  }
   const country=/^[A-Z]{2}$/.test(geo||'')&&geo!=='XX'?geo:'unknown';
   const {event,page,via,screen='unknown',item='',consent}=JSON.parse(body);
   if(consent!==1)return false;
@@ -192,7 +209,7 @@ async function handle(req,res){
   req.on('data',part=>{size+=part.length;if(size<=512)raw+=part});
   req.on('end',async()=>{
     if(size>512){securityEvent('oversized');return end(413)}
-    try{end(await record(raw,req.headers["cf-ipcountry"])?204:400)}catch{end(400)}
+    try{end(await record(raw,req.headers["cf-ipcountry"],req.headers["sec-gpc"]==="1"||req.headers.dnt==="1")?204:400)}catch{end(400)}
   });
 }
 http.createServer({requestTimeout:30000,headersTimeout:15000,maxHeaderSize:16384},(req,res)=>{

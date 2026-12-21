@@ -388,7 +388,7 @@ function audience(data){
 function drawGeography(data){
  const root=el('visitorGeography');root.replaceChildren();root.hidden=false;
  node('h2','Visitor Geography Intelligence',root);
- node('p','Approximate network country, where available. Counts are consenting page views, not unique people. City and state are not collected. Groups below 10 views are combined.',root);
+ node('p','Approximate network country, where available. Country counts use only optional analytics; basic counts have no recorded country. Page views are not unique people. City and state are not collected. Groups below 10 views are combined.',root);
  const counts=new Map();
  for(const r of data){if(r[1]!=='view')continue;const k=country(r);counts.set(k,(counts.get(k)||0)+Number(r[4]));}
  const total=[...counts.values()].reduce((a,b)=>a+b,0);

@@ -1,10 +1,24 @@
 // NextNearby public page traffic. No cookies, user identifiers or query strings.
 (()=>{
   if(window.nnTrafficActive)return;
-  const blocked=()=>navigator.globalPrivacyControl||navigator.doNotTrack==='1';
+  const blocked=()=>navigator.globalPrivacyControl||navigator.doNotTrack==='1'||navigator.doNotTrack==='yes'||window.doNotTrack==='1';
   const choice='nn-analytics-v1',dayKey='nn-last-traffic-day';
   function permitted(){
     try{return !blocked()&&Number(localStorage.getItem(choice))>Date.now()}catch{return false}
+  }
+  // Only an undecided browser can use the minimal counter. A previous refusal
+  // or expired opt-in is never silently converted to permission.
+  function basicEligible(){
+    try{return !blocked()&&localStorage.getItem(choice)===null}catch{return false}
+  }
+  let basicAttempted=false;
+  function basicView(){
+    if(basicAttempted||!basicEligible()||document.prerendering)return;
+    basicAttempted=true;
+    try{fetch('https://nextnearby-traffic.onrender.com/event',{
+      method:'POST',body:JSON.stringify({event:'view',page,aggregate:1}),
+      credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true
+    }).catch(()=>{})}catch{}
   }
   let base='https://nextnearby.onrender.com/';
   /* legacy-start */
@@ -51,24 +65,24 @@
       label.append(sponsorChoice,' Also count sponsor displays and clicks on this page for aggregate sponsor reports. Requires analytics. Applies only to this visit.');
       sponsorChoice.onchange=watchSponsor;panel.append(label);
     }
-    // Non-blocking, equal choices. Leave analytics off unless explicitly accepted.
+    // Basic page totals only in eligible regions; additional analytics require consent.
     let undecided=false;
     try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
     if(undecided){
       const box=document.createElement('section');
       box.className='nn-analytics-choice';
       const note=document.createElement('p');
-      note.textContent='Optional analytics are off. Allow anonymous page and click counts to help improve NextNearby? ';
+      note.textContent='Basic page counts may be on where permitted. Optional click and engagement analytics are off. Choose your preferences: ';
       note.append(link);box.append(note);
       for(const accept of [false,true]){
         const button=document.createElement('button');
-        button.type='button';button.textContent=accept?'Allow analytics':'Keep off';
+        button.type='button';button.textContent=accept?'Allow optional analytics':'Turn all analytics off';
         button.onclick=()=>{
           try{
             if(accept&&blocked())return box.remove();
             localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
             box.remove();
-            if(accept)start(false);else update();
+            if(accept)start(false);else {localStorage.removeItem(dayKey);update();}
           }catch{note.textContent='Unable to save preferences. Analytics remain off.'}
         };
         box.append(button);
@@ -100,14 +114,15 @@
     since=document.visibilityState==='visible'?performance.now():null;
   }
   function start(restored){
-    if(!permitted()||active||document.prerendering)return;
+    if(active||document.prerendering)return;
+    if(!permitted()){basicView();return;}
     active=true;visible=0;since=null;visibility();
     let ref;
     try{ref=new URL(document.referrer)}catch{}
     const type=performance.getEntriesByType('navigation')[0]?.type;
     const via=restored||type==='back_forward'?'restored':type==='reload'?'reload':
       ref?.href.startsWith(base)?'internal':'entry';
-    send('view',via);watchSponsor();
+    if(!basicAttempted)send('view',via);watchSponsor();
     // Only the date stays in the browser. No token links today's counts to yesterday's.
     try{
       const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
@@ -147,6 +162,7 @@
   window.addEventListener('click',click);
   window.addEventListener('auxclick',click);
   window.addEventListener('pagehide',()=>{
+    basicAttempted=false;
     if(!active)return;
     visibility();active=false;
     send('leave',visible<10000?'0-9s':visible<60000?'10-59s':visible<300000?'1-4m':'5m+');
