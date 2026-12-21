@@ -136,3 +136,15 @@
 .nn-category-hint{margin:8px 0 0;font-size:12px}
 /* Retain the legacy town-follow controls without displaying the list on Home. */
 #my-towns[hidden]{display:none!important}
+
+/* Home: one visual standard for shortcut tiles and swipeable categories. */
+.quick-grid,.nn-category-rail{--home-tile-gap:8px;--home-tile-height:78px;--home-tile-icon:23px;--home-tile-label:12px;gap:var(--home-tile-gap)}
+.quick-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.quick-grid a,.nn-category-rail a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-width:0;height:var(--home-tile-height);min-height:var(--home-tile-height);padding:8px 4px;background:var(--panel);border:1px solid var(--line);border-radius:14px;color:var(--ink);text-align:center;text-decoration:none;font-size:var(--home-tile-label);font-weight:650;white-space:normal;line-height:1.15}
+.quick-grid a svg,.nn-category-rail a svg{width:var(--home-tile-icon);height:var(--home-tile-icon);flex:none;color:var(--brand)}
+.quick-grid a span,.nn-category-rail a span{font:inherit;color:inherit;max-width:100%;overflow-wrap:anywhere}
+.nn-category-rail a{flex:0 0 calc((100% + 34px - 3 * var(--home-tile-gap))/4);scroll-snap-align:start}
+.quick-grid a:hover,.nn-category-rail a:hover{border-color:var(--brand)}
+@media(max-width:699px){.quick-grid,.nn-category-rail{--home-tile-gap:6px;--home-tile-height:74px;--home-tile-icon:21px;--home-tile-label:11px}}
+@media(min-width:800px){.quick-grid,.nn-category-rail{--home-tile-height:88px;--home-tile-icon:24px;--home-tile-label:14px}}
+@media(min-width:1100px){.quick-grid,.nn-category-rail{--home-tile-gap:14px}}

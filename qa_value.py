@@ -41,6 +41,18 @@ def main():
                     response=visit(path)
                     assert response and response.ok,path
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("compact overflow",width,path)
+            for width in (320, 390, 430, 1440):
+                page.set_viewport_size({"width":width,"height":844})
+                visit("/")
+                for theme in ("light","dark"):
+                    page.evaluate("(theme)=>document.body.dataset.theme=theme",theme)
+                    measurements=page.evaluate("""()=>{
+                      const top=document.querySelector('.quick-grid a'), rail=document.querySelector('.nn-category-rail'), lower=rail.querySelector('a');
+                      const measure=n=>{const s=getComputedStyle(n), icon=n.querySelector('svg'), i=getComputedStyle(icon);return [s.height,s.borderRadius,s.fontSize,s.fontWeight,s.backgroundColor,s.color,i.width,i.height,i.color,icon.getAttribute('stroke-width')]};
+                      return {top:measure(top),lower:measure(lower),icons:document.querySelectorAll('.quick-grid svg').length,scroll:rail.scrollWidth>rail.clientWidth,overflow:document.documentElement.scrollWidth>innerWidth+2}
+                    }""")
+                    assert measurements["top"]==measurements["lower"],(width,theme,measurements)
+                    assert measurements["icons"]==4 and measurements["scroll"] and not measurements["overflow"],(width,theme,measurements)
             page.set_viewport_size({"width":390,"height":844})
             visit("/business-discovery/")
             town=page.locator("#business-discovery-town")
