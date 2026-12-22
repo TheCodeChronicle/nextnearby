@@ -38,3 +38,9 @@ body .nn-analytics-choice{display:flex;flex-wrap:wrap;align-items:center;gap:8px
 body .nn-analytics-choice p{flex:1 1 310px;font:14px/1.5 system-ui;margin:0;color:inherit}
 body .nn-analytics-choice a{color:var(--brand);text-decoration:underline}
 body .nn-analytics-choice button{flex:1 1 112px;max-width:170px;min-height:44px;font:600 14px/1.25 system-ui;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);padding:8px;cursor:pointer;margin:0}
+
+/* Advertising: legacy page sections use the same accessible palette as articles. */
+.nn-legacy-theme :is(#partner-options,#claim,#draft,#reports){background:var(--panel);color:var(--ink);border-color:var(--line)}
+.nn-legacy-theme :is(#partner-options,#claim,#draft,#reports,#apply) small,.nn-legacy-theme .partner-plans small{color:var(--brand)}
+.nn-legacy-theme :is(#inquiry,#correction) button,.nn-legacy-theme #draft .cta{background:var(--brand);color:var(--bg);border-color:var(--brand)}
+.nn-legacy-theme .partner-plans article{background:var(--bg);color:var(--ink);border-color:var(--line)}

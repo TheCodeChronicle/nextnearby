@@ -67,6 +67,14 @@ try:
                         cols=page.locator(selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                         assert cols==expected,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
+                page.goto(base+"/advertise/")
+                assert page.locator("#partner-options .partner-plans article").count()==5
+                for selector in ("#claim","#reports","#partner-options","#apply"):
+                    panel=page.locator(selector)
+                    assert panel.is_visible(),selector
+                    assert panel.evaluate("e=>getComputedStyle(e).backgroundColor") == page.locator("#apply").evaluate("e=>getComputedStyle(e).backgroundColor"),(selector,width,theme)
+                    assert panel.evaluate("e=>getComputedStyle(e).color") == page.locator("#apply").evaluate("e=>getComputedStyle(e).color"),(selector,width,theme)
+                assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.goto(base+"/search/")
                 # Metrics are built on demand after the insights panel opens.
                 page.locator("[data-project]").first.wait_for(state="attached")
