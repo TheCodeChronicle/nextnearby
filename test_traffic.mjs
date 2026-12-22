@@ -38,6 +38,21 @@ try{
  assert(next.rows.some(r=>r[1]==='town'&&r[3]==='clayton'));
  for(const ctx of [{localStorage:{getItem:()=> '0'}},{localStorage:{getItem:()=> '1'}},{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
  assert.equal(events.length,6);
+ // Fresh visitors see no inline analytics prompt, but older pages retain a preferences link.
+ for(const hasFooter of [false,true]){
+  const created=[], appended=[];
+  function element(tag){return {tag,childNodes:[],append(...items){this.childNodes.push(...items)}}}
+  const dom={...context.document,createElement(tag){created.push(tag);return element(tag)},
+    querySelector(sel){return sel==='.nn-privacy-links'&&hasFooter?{}:null},
+    body:{append(node){appended.push(node)}}};
+  const payloads=[];
+  vm.runInNewContext(script,{...context,document:dom,window:{addEventListener:on},
+    localStorage:{getItem:()=>null,removeItem(){}},fetch:async(u,o)=>payloads.push(JSON.parse(o.body))});
+  assert(!created.includes('section')&&!created.includes('button'));
+  assert.equal(appended.length,hasFooter?0:1);
+  if(!hasFooter)assert(appended[0].childNodes[0].href.endsWith('privacy/#preferences'));
+  assert.deepEqual(payloads,[{event:'view',page:'clayton',aggregate:1}]);
+ }
  const minimal=[];
  const fresh={getItem:()=>null,setItem:()=>{throw Error('basic analytics must not write storage')}};
  const basicContext={...context,localStorage:fresh,window:{addEventListener:on},fetch:async(url,options)=>{assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');minimal.push(JSON.parse(options.body))}};

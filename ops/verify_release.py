@@ -90,10 +90,21 @@ def check_browser(browser, width, disputed, health, local, key):
         assert page.reload(wait_until="load").ok
     assert attempted.value.post_data_json=={"event":"view","page":"radar","aggregate":1}
     assert page.locator("article[data-group]").count()==len(set(page.locator("article[data-group] h2 a").evaluate_all("nodes=>nodes.map(n=>n.href)")))
-    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST" and req.post_data_json.get("event")=="view" and req.post_data_json.get("consent")==1) as accepted:
-        page.locator(".nn-analytics-choice button").last.click()
-    assert accepted.value.post_data_json.get("afterBasic")==1
-    page.evaluate("localStorage.setItem('nn-analytics-v1','0')")
+    assert page.locator(".nn-analytics-choice").count()==0
+    preferences = page.locator('a[href$="/privacy/#preferences"],a[href$="privacy/#preferences"]').first
+    assert preferences.count(), "Persistent privacy preferences link missing"
+    assert page.goto(PUBLIC+"/privacy/#preferences",wait_until="load").ok
+    page.locator("#on").click()
+    assert page.locator("#result").inner_text()=="Optional analytics are on."
+    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST" and req.post_data_json.get("event")=="view" and req.post_data_json.get("consent")==1):
+        assert page.goto(PUBLIC+"/radar/",wait_until="load").ok
+    assert page.locator(".nn-analytics-choice").count()==0
+    assert page.goto(PUBLIC+"/privacy/#preferences",wait_until="load").ok
+    page.locator("#off").click()
+    assert page.locator("#result").inner_text()=="All analytics are off."
+    blocked_events.clear()
+    assert page.goto(PUBLIC+"/radar/",wait_until="load").ok
+    assert not blocked_events, "Privacy page opt-out failed"
     sample=read("/discovery-sample.json")
     assert "radar" in sample["hubs"] and "centers" in sample["hubs"]
     assert sample["center"] and all(s.startswith("centers/") for s in sample["center"])

@@ -68,3 +68,7 @@ This is a dated release review. Live counts below the ledger can change.
 ## NN-DATA-03 · Pinehurst agenda integration
 
 - The village document center (https://www.vopnc.org/our-government/document-center) identifies CivicClerk as its current agenda and minutes platform. Configured the existing metadata-only adapter using the publicly identified pinehurstnc tenant and retained the official village link. Added Pinehurst to the push refresh list. Direct API retrieval was unavailable in the research environment; the first authorized publication run must establish actual retrieval and board coverage. Do not count as available until recorded outcomes confirm it. No development statuses inferred and no historical records removed.
+
+## NN-PRIVACY-UI · Remove persistent analytics prompt
+
+- Removed the inline choice panel from the shared public traffic script. Existing privacy links (and fallback link on older pages), privacy page opt-in/opt-out, browser signals, regional eligibility checks and sponsor-specific consent remain unchanged. Updated regression tests and production checks to use the actual preferences page. Optional analytics remain off by default. No analytics collection expansion. Deployment and acceptance pending.

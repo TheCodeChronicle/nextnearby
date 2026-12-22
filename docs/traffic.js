@@ -67,33 +67,6 @@
       label.append(sponsorChoice,' Also count sponsor displays and clicks on this page for aggregate sponsor reports. Requires analytics. Applies only to this visit.');
       sponsorChoice.onchange=watchSponsor;panel.append(label);
     }
-    // Basic page totals only in eligible regions; additional analytics require consent.
-    let undecided=false;
-    try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
-    if(undecided){
-      const box=document.createElement('section');
-      box.className='nn-analytics-choice';
-      const note=document.createElement('p');
-      note.textContent='Basic page counts may be on where permitted. Optional click and engagement analytics are off. Choose your preferences: ';
-      note.append(link);box.append(note);
-      for(const accept of [false,true]){
-        const button=document.createElement('button');
-        button.type='button';button.textContent=accept?'Allow optional analytics':'Turn all analytics off';
-        button.onclick=()=>{
-          try{
-            if(accept&&blocked())return box.remove();
-            localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
-            box.remove();
-            if(accept)start(false);else {localStorage.removeItem(dayKey);update();}
-          }catch{note.textContent='Unable to save preferences. Analytics remain off.'}
-        };
-        box.append(button);
-      }
-      const hero=document.querySelector('main > .hero');
-      if(hero)hero.after(box);
-      else (document.querySelector('main')||document.body).prepend(box);
-      window.addEventListener('storage',e=>{if(e.key===choice)box.remove()});
-    }
     if(panel.childNodes.length)document.body.append(panel);
     window.addEventListener('storage',()=>{update();if(permitted())start(false);});
     if(!permitted())try{localStorage.removeItem(dayKey)}catch{}
