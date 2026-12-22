@@ -386,7 +386,7 @@ function audience(data){
  const repeat=observed.filter(r=>r[3]==='returning').reduce((s,r)=>s+r[4],0);
  const total=first+repeat, selectedSingle=el('from').value&&el('from').value===el('to').value;
  const grid=node('div','',root);grid.className='audience-grid';
- for(const [label,value] of [[selectedSingle?'Estimated unique browsers':'Recorded browser-days',total?total.toLocaleString():'—'],['First-seen browser-days',total?first.toLocaleString():'—'],['Returning browser-days',total?repeat.toLocaleString():'—'],['Returning share',total?(100*repeat/total).toFixed(1)+'%':'—'],['Days with audience data',days.size.toLocaleString()]]){
+ for(const [label,value] of [[selectedSingle?'Estimated Unique Visitors (browsers)':'Recorded browser-days',total?total.toLocaleString():'—'],['First-seen browser-days',total?first.toLocaleString():'—'],['Returning browser-days',total?repeat.toLocaleString():'—'],['Returning share',total?(100*repeat/total).toFixed(1)+'%':'—'],['Days with audience data',days.size.toLocaleString()]]){
  const card=node('article','',grid);node('small',label,card);node('strong',value,card)
  }
  node('p',total?'Daily estimates count consenting browsers once per Eastern day when local storage works. Across multiple days, the same browser can count again. Returning means previously observed by this browser, not necessarily during this reporting period. This is not cohort retention.':'No audience measurements recorded in this selection. Historical page views cannot establish unique visitors. A dash means unavailable, not zero.',root);
@@ -429,6 +429,12 @@ function draw(){
   el('period').textContent=from&&to&&from>to?'Choose an end date on or after the start.':(from&&from===to?from+' ET · ':'')+'No recorded events match this selection. Try another date or clear filters.';
   return;
  }
+ const browserDays=data.filter(r=>r[1]==='browser'&&['first','returning'].includes(r[3])).reduce((sum,r)=>sum+Number(r[4]),0);
+ const singleDay=el('from').value&&el('from').value===el('to').value;
+ const uniqueCard=node('article','',cards);
+ node('small',singleDay?'Estimated Unique Visitors (browsers)':'Recorded browser-days',uniqueCard);
+ node('strong',browserDays?browserDays.toLocaleString():'—',uniqueCard);
+ node('small',singleDay?'Consenting browsers; not distinct people':'Repeat browsers may count on different days',uniqueCard);
  for(const [code,name] of Object.entries({view:'Page views',entry:'Entries',outbound:'Outbound clicks',internal:'Internal clicks',town:'Town selections',leave:'Departures'})){
  const box=node('article','',cards);node('small',name,box);node('strong',data.filter(x=>x[1]===code).reduce((s,r)=>s+r[4],0).toLocaleString(),box)}
  for(const [name,event,field,chrono] of [
