@@ -1,10 +1,323 @@
 {
   "agenda_checked": "2026-12-21",
   "agenda_errors": 0,
-  "agenda_result_count": 0,
-  "agendas": {},
+  "agenda_result_count": 13,
+  "agenda_success": "2026-12-21",
+  "agendas": {
+    "cc1029": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3795,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3795,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1029",
+      "items": [],
+      "meeting_date": "2026-09-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1029/files/agenda/3795"
+    },
+    "cc1030": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3833,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3833,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1030",
+      "items": [],
+      "meeting_date": "2026-10-13",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1030/files/agenda/3833"
+    },
+    "cc1031": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3886,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3886,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1031",
+      "items": [],
+      "meeting_date": "2026-11-17",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1031/files/agenda/3886"
+    },
+    "cc1032": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3931,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3931,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1032",
+      "items": [],
+      "meeting_date": "2026-12-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1032/files/agenda/3931"
+    },
+    "cc1042": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3816,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3816,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1042",
+      "items": [],
+      "meeting_date": "2026-09-22",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1042/files/agenda/3816"
+    },
+    "cc1043": {
+      "baseline": true,
+      "board": "Village Council Regular Meeting",
+      "file_id": 3863,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3863,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1043",
+      "items": [],
+      "meeting_date": "2026-10-27",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1043/files/agenda/3863"
+    },
+    "cc1055": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3797,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3797,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1055",
+      "items": [],
+      "meeting_date": "2026-09-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1055/files/agenda/3797"
+    },
+    "cc1056": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3831,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3831,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1056",
+      "items": [],
+      "meeting_date": "2026-10-13",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1056/files/agenda/3831"
+    },
+    "cc1057": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3887,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3887,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1057",
+      "items": [],
+      "meeting_date": "2026-11-17",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1057/files/agenda/3887"
+    },
+    "cc1058": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3927,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3927,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1058",
+      "items": [],
+      "meeting_date": "2026-12-08",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1058/files/agenda/3927"
+    },
+    "cc1068": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3815,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3815,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1068",
+      "items": [],
+      "meeting_date": "2026-09-22",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1068/files/agenda/3815"
+    },
+    "cc1069": {
+      "baseline": true,
+      "board": "Village Council Work Session",
+      "file_id": 3865,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3865,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1069",
+      "items": [],
+      "meeting_date": "2026-10-27",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1069/files/agenda/3865"
+    },
+    "cc1235": {
+      "baseline": true,
+      "board": "Board of Adjustment",
+      "file_id": 3908,
+      "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3908,plainText=false)",
+      "first_seen": "2026-12-21",
+      "id": "cc1235",
+      "items": [],
+      "meeting_date": "2026-12-03",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Board of Adjustment",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1235/files/agenda/3908"
+    }
+  },
   "baseline": false,
-  "meetings": [],
+  "meetings": [
+    {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "date": "2027-01-07",
+      "time": "16:00",
+      "title": "Board of Adjustment Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1342/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-01-12",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1236/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-01-12",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1253/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-01-14",
+      "time": "09:00",
+      "title": "Village Council FY28 Strategic Planning Retreat",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1289/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-01-26",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1265/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-01-26",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1277/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-02-09",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1237/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-02-09",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1254/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-02-23",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1266/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-02-23",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1278/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-03-09",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1238/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-03-09",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1255/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-03-23",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1267/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-03-23",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1279/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-04-13",
+      "time": "16:30",
+      "title": "Village Council Regular Meeting",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1239/files"
+    },
+    {
+      "board": "Village Council",
+      "canceled": false,
+      "date": "2027-04-13",
+      "time": "16:30",
+      "title": "Village Council Work Session",
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1256/files"
+    }
+  ],
   "project_checked": "2026-12-21",
   "project_coverage": "not_connected",
   "review_conflicts": []
