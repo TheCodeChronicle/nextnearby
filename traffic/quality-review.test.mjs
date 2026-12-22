@@ -19,3 +19,15 @@ test('a passed target prompts review only after midnight Eastern',()=>{
  business.expected_opening_date='2026-02-30';
  assert.equal(check('2026-12-21').unsupported_target,1);
 });
+
+
+test('operator service and walk-in evidence confirms Mavis independently of site completion',()=>{
+ const b={id:'mavis-clayton',name:'Mavis Tires & Brakes',location:'12821 US-70 Business Highway West',town:'Clayton',source:'https://www.mavis.com/locations/clayton-nc/',status:'open',verified:'2026-12-20'};
+ const p={id:'8c4ea8b7e0829de469df4602c7331901',town:'Clayton',name:'Mavis site',stage:'approved',record_source:'https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=45&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html',businesses:[{id:b.id}]};
+ const result=qualityReview([p],[b],[],'2026-12-21');
+ assert.equal(result.counts.tenant_evidence_checked,1);
+ assert.match(result.findings.find(f=>f.kind==='tenant_evidence_checked').detail,/Numerical hours remain unconfirmed/);
+ assert.equal(qualityReview([p],[{...b,location:'Other address'}],[],'2026-12-21').counts.linked_status_review,1);
+ assert.equal(qualityReview([p],[b],[],'2027-04-01').counts.linked_status_review,1);
+ assert.equal(p.stage,'approved');
+});

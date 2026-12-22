@@ -3,12 +3,13 @@ const checked='2026-12-21';
 const evidence={
  hours:'Business confirmed · The operator lists hours at this location.',
  facility:'Business confirmed · The company announced the opening of an initial facility. Later phases are separate.',
+ service:'Business confirmed · The operator offers appointments and walk-in services at this exact location. Numerical hours remain unconfirmed.',
  directory:'Review needed · The operator lists this address. Confirm operating hours separately.',
  boundary:'Review needed · The business uses an Apex mailing address. Check municipal boundaries before changing the project town.',
  permit:'Review needed · The town documents approval of a medical building. That does not establish a tenant opening.'
 };
 const reviews=new Map([
- {"id":"mavis-clayton","name":"Mavis Tires & Brakes","location":"12821 US-70 Business Highway West","town":"Clayton","source":"https://www.mavis.com/locations/clayton-nc/","status":"open","project":"8c4ea8b7e0829de469df4602c7331901","stage":"approved","projectSource":"https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=45&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html","verified":"2026-12-20","type":"directory"},
+ {"id":"mavis-clayton","name":"Mavis Tires & Brakes","location":"12821 US-70 Business Highway West","town":"Clayton","source":"https://www.mavis.com/locations/clayton-nc/","status":"open","project":"8c4ea8b7e0829de469df4602c7331901","stage":"approved","projectSource":"https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=45&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html","verified":"2026-12-20","type":"service","operator":"https://www.mavis.com/locations/clayton-nc/?stnum=2196"},
  {"id":"cvs-target-fuquay","name":"CVS Pharmacy inside Target","location":"Inside Target, 3200 Gold Ring Road","town":"Fuquay-Varina","source":"https://www.target.com/sl/fuquay-varina/2936","status":"open","project":"4bda6906563f843d69e0632154cba403","stage":"under construction","projectSource":"https://www.fuquay-varina.org/1397","verified":"2026-12-16","type":"hours"},
  {"id":"starbucks-target-fuquay","name":"Starbucks Café inside Target","location":"Inside Target, 3200 Gold Ring Road","town":"Fuquay-Varina","source":"https://www.target.com/sl/fuquay-varina/2936/starbucks","status":"open","project":"4bda6906563f843d69e0632154cba403","stage":"under construction","projectSource":"https://www.fuquay-varina.org/1397","verified":"2026-12-16","type":"hours"},
  {"id":"target-gold-leaf","name":"Target","location":"3200 Gold Ring Road","town":"Fuquay-Varina","source":"https://www.target.com/sl/fuquay-varina/2936","status":"open","project":"4bda6906563f843d69e0632154cba403","stage":"under construction","projectSource":"https://www.fuquay-varina.org/1397","verified":"2026-12-20","type":"hours"},
@@ -39,6 +40,6 @@ export function tenantCheck(b,asOf,project){
  if(!row||!Number.isFinite(age)||age<0||age>=91*86400000||b.review_due)return null;
  if(['name','town','location','source','status','verified'].some(k=>row[k]!==b[k]))return null;
  if(project&&(project.id!==row.project||project.stage!==row.stage||project.record_source!==row.projectSource))return null;
- const confirmed=['hours','facility'].includes(row.type);
+ const confirmed=['hours','facility','service'].includes(row.type);
  return {checked,confirmed,operator:row.operator||null,note:evidence[row.type]+' This check covers the business only. It does not establish completion of the entire project.'};
 }
