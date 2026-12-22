@@ -15,28 +15,32 @@ def roster(root=ROOT):
 
 
 def counties_with_results(root=ROOT, towns=()):
-    """Coverage is a navigation signal, never a geographical or SEO restriction."""
+    """Show counties with active development or upcoming business records only."""
+    from render import effective_status, project_group
     counties = set(roster(root)["counties"])
     active = set()
     configs = {}
+    stages = {"proposed", "under review", "approved", "under construction", "announced", "planned", "coming soon", "pending", "in review"}
+    def qualifies(p):
+        return bool(p.get("name") and project_group(p) in {"business","homes","other"}
+                    and effective_status(p) in stages)
     for path in (root / "towns").glob("*.json"):
         row = json.loads(path.read_text())
-        configs[row["name"].casefold()] = row.get("county")
-    for row in towns:
-        if any(row.get(k, 0) for k in ("project_total", "business", "commercial_leads")):
-            active.add(row.get("county"))
-    # Keep county-level cached leads eligible even during temporary source outages.
+        county = row.get("county")
+        configs[row["name"].casefold()] = county
+        source = root / "data" / row["slug"] / "projects.json"
+        if source.exists() and any(qualifies(p) for p in json.loads(source.read_text()).values()):
+            active.add(county)
     for slug, county in (("wake","Wake"),("harnett","Harnett"),("harnett-projects","Harnett"),
                          ("johnston","Johnston"),("orange","Orange"),("durham-region","Durham")):
         path = root / "data" / "county-leads" / (slug + ".json")
-        if path.exists() and json.loads(path.read_text()).get("projects"):
+        if path.exists() and any(qualifies(p) for p in json.loads(path.read_text()).get("projects", {}).values()):
             active.add(county)
     registry = root / "docs" / "business-verification" / "registry.json"
     if registry.exists():
         for row in json.loads(registry.read_text()).get("businesses", []):
-            name = row.get("town", "").casefold()
-            # Do not attribute a shared town's record to every county it overlaps.
-            active.add(configs.get(name))
+            if row.get("status") in {"proposed","approved","announced","coming_soon","under_construction","under_review","planned"}:
+                active.add(configs.get(row.get("town", "").casefold()))
     return active & counties
 
 def county_path(county):

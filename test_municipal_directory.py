@@ -58,16 +58,26 @@ class MunicipalDirectory(unittest.TestCase):
                 if not members:
                     self.assertIn('no incorporated municipalities',html)
 
-    def test_county_visibility_uses_results_not_roster(self):
+    def test_county_visibility_uses_active_records_not_roster(self):
         with TemporaryDirectory() as tmp:
             root = Path(tmp)
             (root/"nc-municipalities.json").write_bytes((ROOT/"nc-municipalities.json").read_bytes())
+            (root/"towns").mkdir()
+            def project(status, name):
+                return {"name":name,"status":status,"group":"other","dates":{}}
+            def town(slug, name, county, status):
+                (root/"towns"/(slug+".json")).write_text(json.dumps({"slug":slug,"name":name,"county":county}))
+                folder=root/"data"/slug
+                folder.mkdir(parents=True,exist_ok=True)
+                (folder/"projects.json").write_text(json.dumps({"a":project(status,name+" project")}))
             self.assertEqual(counties_with_results(root), set())
-            rows = [{"county":"Wake","project_total":1},{"county":"Madison","project_total":0}]
-            self.assertEqual(counties_with_results(root, rows), {"Wake"})
-            folder = root/"data"/"county-leads"
+            town("raleigh","Raleigh","Wake","proposed")
+            town("red-springs","Red Springs","Robeson","Open")
+            town("madison-test","Madison test","Madison","completed")
+            self.assertEqual(counties_with_results(root), {"Wake"})
+            folder=root/"data"/"county-leads"
             folder.mkdir(parents=True)
-            (folder/"harnett.json").write_text(json.dumps({"coverage":"source_error","projects":{"a":{"name":"Cached permit"}}}))
-            self.assertEqual(counties_with_results(root, rows), {"Wake","Harnett"})
-            rows[1]["project_total"] = 1
-            self.assertEqual(counties_with_results(root, rows), {"Wake","Harnett","Madison"})
+            (folder/"harnett.json").write_text(json.dumps({"coverage":"source_error","projects":{"a":project("approved","Cached permit")}}))
+            self.assertEqual(counties_with_results(root), {"Wake","Harnett"})
+            town("red-springs","Red Springs","Robeson","approved")
+            self.assertEqual(counties_with_results(root), {"Wake","Harnett","Robeson"})

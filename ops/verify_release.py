@@ -82,7 +82,7 @@ def check_browser(browser, width, disputed, health, local, key):
     active=page.locator('.region-county[data-has-results="1"]')
     assert active.count()>0 and hidden.count()>0
     assert page.locator('.region-county[data-has-results="0"]:visible').count()==0
-    page.locator("#town-search").fill("Madison County")
+    page.locator("#town-search").fill("Robeson County")
     assert page.locator(".region-county:visible").count()==0
     page.locator("#town-search").fill("")
     expand=page.locator(".area-show-counties")
