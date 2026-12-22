@@ -13,6 +13,32 @@ def roster(root=ROOT):
     return json.loads((root / "nc-municipalities.json").read_text(), object_pairs_hook=unique_object)
 
 
+
+def counties_with_results(root=ROOT, towns=()):
+    """Coverage is a navigation signal, never a geographical or SEO restriction."""
+    counties = set(roster(root)["counties"])
+    active = set()
+    configs = {}
+    for path in (root / "towns").glob("*.json"):
+        row = json.loads(path.read_text())
+        configs[row["name"].casefold()] = row.get("county")
+    for row in towns:
+        if any(row.get(k, 0) for k in ("project_total", "business", "commercial_leads")):
+            active.add(row.get("county"))
+    # Keep county-level cached leads eligible even during temporary source outages.
+    for slug, county in (("wake","Wake"),("harnett","Harnett"),("harnett-projects","Harnett"),
+                         ("johnston","Johnston"),("orange","Orange"),("durham-region","Durham")):
+        path = root / "data" / "county-leads" / (slug + ".json")
+        if path.exists() and json.loads(path.read_text()).get("projects"):
+            active.add(county)
+    registry = root / "docs" / "business-verification" / "registry.json"
+    if registry.exists():
+        for row in json.loads(registry.read_text()).get("businesses", []):
+            name = row.get("town", "").casefold()
+            # Do not attribute a shared town's record to every county it overlaps.
+            active.add(configs.get(name))
+    return active & counties
+
 def county_path(county):
     return "counties/" + county.lower().replace(" ", "-") + "/"
 

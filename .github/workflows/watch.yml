@@ -42,6 +42,8 @@ jobs:
       - run: python3 publish_search.py
       - run: python3 publish_map.py
       - run: python3 publish_business_registry.py
+      - name: Refresh homepage eligibility after county and business publication
+        run: python3 rebuild_cached.py
       - run: python3 publish_saved.py
       - run: python3 publish_discovery.py
       - run: python3 publish_history.py

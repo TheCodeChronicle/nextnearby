@@ -76,3 +76,7 @@ This is a dated release review. Live counts below the ledger can change.
 - NN-PRIVACY-UI follow-up: replaced the removed inline notice with a non-modal floating consent banner using approved copy, equal Accept all and Reject all buttons and a preferences link. Existing storage, consent expiry, privacy signals and regional gating unchanged. Mobile banner positioned above bottom navigation. Added acceptance/rejection persistence and fixed positioning tests. Deployment verification pending.
 
 - Cookie banner revision: Essential only replaces Reject all; Manage preferences expands in place with an optional analytics checkbox, save and back. Footer preference links reopen the floating settings on supported pages. Existing consent keys, regional gating and browser privacy signals retained. Tests cover no navigation, no optional requests before a choice, saved choices and reopening. Deployment acceptance pending.
+
+## Homepage county visibility
+
+- Added automatic eligibility based on tracked municipal development totals, commercial agenda leads, published business registry and cached county permit/project records. Homepage filtering excludes empty county cards from default, expanded and search views. Full statewide directory, original county links in generated HTML, sitemap and SEO metadata are retained; no URLs deleted. Shared municipality records use configured primary county rather than assuming exact jurisdiction. Daily publication rebuilds homepage after fresh county and business data. Regression and deployment checks pending.

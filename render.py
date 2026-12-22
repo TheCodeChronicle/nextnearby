@@ -4,7 +4,7 @@ One card per *project* (a case number), not per meeting, with plain-English
 labels so anyone can follow it.
 """
 import html
-from municipal_directory import nearby_links, regional_groups
+from municipal_directory import nearby_links, regional_groups, counties_with_results
 import re
 from datetime import date, timedelta
 from urllib.parse import quote
@@ -778,6 +778,7 @@ def render_index(towns, today):
                 + (f'<p class="sub">{t["agenda_items"]} agenda item{"s" if t["agenda_items"] != 1 else ""} tracked</p>' if t["agenda_items"] else '')
                 + f'<span class="go">{"Explore county records" if county else "See what&rsquo;s coming"} &rarr;</span></a>')
     counties = regional_groups(towns)
+    active_counties = counties_with_results(towns=towns)
     sections = []
     for c, ts in sorted(counties.items()):
         municipal = [t for t in ts if "directory" in t or not is_county(t)]
@@ -788,7 +789,7 @@ def render_index(towns, today):
             label += ' + county records' if n else ''
             if not n:
                 label = 'County records'
-        sections.append(f'<section class="region-county"><h2 class="county">{esc(c)} County <span>{label}</span></h2>'
+        sections.append(f'<section class="region-county" data-has-results="{int(c in active_counties)}"><h2 class="county">{esc(c)} County <span>{label}</span></h2>'
                         f'<div class="towns">{"".join(card(t) for t in (county + municipal if c=="Harnett" else municipal + county))}</div></section>')
     cards = "".join(sections)
     from business_categories import CATEGORIES

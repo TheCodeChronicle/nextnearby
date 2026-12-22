@@ -29,6 +29,8 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
 })();
 "use strict";
 (()=>{const input=document.getElementById("town-search"),cards=[...document.querySelectorAll(".town[data-town]")],sections=[...document.querySelectorAll(".region-county")],appearance=document.getElementById("appearance");if(!input||!sections.length)return;for(const section of sections){const heading=section.querySelector("h2"),grid=section.querySelector(".towns");const details=document.createElement("details"),summary=document.createElement("summary");summary.append(heading);details.append(summary,grid);section.append(details);}
+const eligible=sections.filter(section=>section.dataset.hasResults!=="0");
+const eligibleSet=new Set(eligible);
 const areaGrid=document.createElement("div");areaGrid.className="area-county-grid";
 sections[0]?.before(areaGrid);for(const section of sections)areaGrid.append(section);
 const showCounties=document.createElement("button");showCounties.type="button";showCounties.className="area-show-counties";showCounties.setAttribute("aria-expanded","false");areaGrid.after(showCounties);
@@ -41,21 +43,21 @@ function filter(){
   const seen=new Set();
   for(const card of cards){
     const name=normalize(card.dataset.town), area=normalize(card.dataset.county);
-    const match=exactCounty ? area===county :
-      !q || area.includes(q) || (name.includes(q) && !seen.has(name));
+    const match=eligibleSet.has(card.closest(".region-county"))&&(exactCounty ? area===county :
+      !q || area.includes(q) || (name.includes(q) && !seen.has(name)));
     card.hidden=!match;
     if(card.parentElement.classList.contains("follow-wrapper"))card.parentElement.hidden=!match;
     if(match)seen.add(name);
   }
-  for(const [index,section] of sections.entries()){
-    section.hidden=!section.querySelector(".town:not([hidden])")||(!q&&!allCounties&&index>=6);
+  for(const section of sections){
+    section.hidden=!eligibleSet.has(section)||!section.querySelector(".town:not([hidden])")||(!q&&!allCounties&&eligible.indexOf(section)>=6);
     if(q&&!section.hidden)section.querySelector("details").open=true;
   }
-  showCounties.hidden=!!q||sections.length<=6;
-  showCounties.textContent=allCounties?"Show fewer counties":"Show all "+sections.length+" listed counties";
+  showCounties.hidden=!!q||eligible.length<=6;
+  showCounties.textContent=allCounties?"Show fewer counties":"Show all "+eligible.length+" counties with results";
   showCounties.setAttribute("aria-expanded",String(allCounties));
   document.getElementById("town-results").textContent=seen.size+
-    (q?" matching locations":" distinct locations in regional directories");
+    (q?" matching locations":" distinct locations in counties with results");
 }
 input.addEventListener("input",filter);
 filter();

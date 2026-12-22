@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
-from municipal_directory import ROOT, roster, publish, county_path
+from municipal_directory import ROOT, roster, publish, county_path, counties_with_results
 from publish_regions import page
 from render import render_index
 
@@ -57,3 +57,17 @@ class MunicipalDirectory(unittest.TestCase):
                     self.assertIn('href="../../mebane/"',html)
                 if not members:
                     self.assertIn('no incorporated municipalities',html)
+
+    def test_county_visibility_uses_results_not_roster(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root/"nc-municipalities.json").write_bytes((ROOT/"nc-municipalities.json").read_bytes())
+            self.assertEqual(counties_with_results(root), set())
+            rows = [{"county":"Wake","project_total":1},{"county":"Madison","project_total":0}]
+            self.assertEqual(counties_with_results(root, rows), {"Wake"})
+            folder = root/"data"/"county-leads"
+            folder.mkdir(parents=True)
+            (folder/"harnett.json").write_text(json.dumps({"coverage":"source_error","projects":{"a":{"name":"Cached permit"}}}))
+            self.assertEqual(counties_with_results(root, rows), {"Wake","Harnett"})
+            rows[1]["project_total"] = 1
+            self.assertEqual(counties_with_results(root, rows), {"Wake","Harnett","Madison"})
