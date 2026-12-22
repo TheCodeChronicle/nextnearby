@@ -31,3 +31,16 @@ test('operator service and walk-in evidence confirms Mavis independently of site
  assert.equal(qualityReview([p],[b],[],'2027-04-01').counts.linked_status_review,1);
  assert.equal(p.stage,'approved');
 });
+
+
+test('Peterson Station operator evidence does not resolve postal versus incorporated city',()=>{
+ const p={id:'44a7dccb043c90278e5f9bbe0506e850',town:'Holly Springs',name:'Peterson Station',stage:'under construction',record_source:'https://www.hollyspringsnc.us/DocumentCenter/View/16379/16DP17_A02_1st',businesses:[{id:'aura-peterson'},{id:'betty-jane-peterson'}]};
+ const common={town:'Holly Springs',status:'open',verified:'2026-12-16'};
+ const rows=[{...common,id:'aura-peterson',name:'Aura Nail House',location:'3129 McChesney Hill Loop',source:'https://auranailhouseapex.com/'},{...common,id:'betty-jane-peterson',name:'Betty & Jane Boutique',location:'3117 McChesney Hill Loop',source:'https://shopbettyandjane.com/'}];
+ const r=qualityReview([p],rows,[],'2026-12-21');
+ assert.equal(r.counts.linked_status_review,2);
+ assert.ok(r.findings.filter(f=>f.kind==='linked_status_review').every(f=>/municipal/i.test(f.detail)));
+ assert.ok(r.findings.some(f=>f.sources.includes('https://auranailhouseapex.com/policy')));
+ assert.ok(r.findings.some(f=>f.sources.includes('https://shopbettyandjane.com/pages/faqs')));
+ assert.equal(p.stage,'under construction');
+});
