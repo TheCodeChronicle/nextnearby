@@ -27,7 +27,14 @@ class TenantTests(unittest.TestCase):
             self.assertIn("initial facility",rows[0]["name"])
     def test_knightdale_separate_evidence(self):
         rows=tenants("Knightdale",{"id":42},date(2026,12,16))
-        self.assertEqual([r["status"] for r in rows],["open","announced"])
+        self.assertEqual([r["status"] for r in rows],["open"])
+        current=tenants("Knightdale",{"id":42},date(2026,12,21))
+        clinic=next(r for r in current if r["id"]=="fresenius-knightdale")
+        self.assertEqual(clinic["status"],"open")
+        self.assertEqual(clinic["location"],"505 McKnight Drive")
+        self.assertNotIn("opening_date",clinic)
+        self.assertIn("freseniuskidneycare.com",clinic["source"])
+        self.assertIn("knightdalenc.gov",clinic["supporting_source"])
     def test_gold_leaf_individual_tenants(self):
         rows=tenants("Fuquay-Varina",{"id":159},date(2026,12,20))
         self.assertGreaterEqual(len(rows),10)

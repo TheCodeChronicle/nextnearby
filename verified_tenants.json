@@ -296,10 +296,11 @@
       {
         "id": "fresenius-knightdale",
         "name": "Fresenius Kidney Center",
-        "status": "announced",
-        "location": "McKnight Drive and N Smithfield Road",
-        "source": "https://www.knightdalenc.gov/project/kiddie-academy-fresenius-kidney-center-zcp-1-23",
-        "verified": "2026-12-16"
+        "status": "open",
+        "location": "505 McKnight Drive",
+        "source": "https://www.freseniuskidneycare.com/dialysis-centers/north-carolina/101477",
+        "verified": "2026-12-21",
+        "supporting_source": "https://www.knightdalenc.gov/project/kiddie-academy-fresenius-kidney-center-zcp-1-23"
       }
     ]
   },

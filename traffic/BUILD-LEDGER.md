@@ -56,3 +56,7 @@ This is a dated release review. Live counts below the ledger can change.
 - Analytics allowlist extension · Generic labels for project and center records. Local tests passed for opt-outs, query exclusion and simulated storage failures. GPS pages excluded. Regional basic collection eligibility remains unverified.
 
 - e34f593 · Render public and owner services live. Production run 50919975503 matched 2,865 records and checked radar opt-out and anonymous request format at 390 and 1440 pixels without submitting analytics. Confirmed 88 available checks, four empty, 62 disconnected, two Durham errors and one Morrisville review. Chromium and WebKit run 50919975569 and security run 50919975484 passed. Authenticated owner rendering used intercepted responses, not a live owner session. No historical traffic gaps backfilled.
+
+## Fresenius evidence correction · December 21
+
+- NN-STABILITY-06: The operator lists Fresenius Kidney Care Knightdale at 505 McKnight Drive (https://www.freseniuskidneycare.com/dialysis-centers/north-carolina/101477). The town identifies the named clinic in ZCP-1-23 (https://www.knightdalenc.gov/project/kiddie-academy-fresenius-kidney-center-zcp-1-23). Changed the existing tenant ID from announced to reported open; retained the town application association and municipal source as supporting evidence. Opening date remains unknown. No project milestone changed. Three other linked cases remain subject to evidence review. Publication and deployment acceptance pending.
