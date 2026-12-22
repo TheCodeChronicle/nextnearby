@@ -75,6 +75,26 @@ def check_browser(browser, width, disputed, health, local, key):
         return route.abort()
     page.route("**/*",allow_reads)
     assert page.goto(PUBLIC+"/",wait_until="domcontentloaded").ok
+    # The homepage has a complete crawlable directory, but only populated counties appear in its browsing grid.
+    sections=page.locator(".region-county[data-has-results]")
+    assert sections.count()>0
+    hidden=page.locator('.region-county[data-has-results="0"]')
+    active=page.locator('.region-county[data-has-results="1"]')
+    assert active.count()>0 and hidden.count()>0
+    assert page.locator('.region-county[data-has-results="0"]:visible').count()==0
+    page.locator("#town-search").fill("Madison County")
+    assert page.locator(".region-county:visible").count()==0
+    page.locator("#town-search").fill("")
+    expand=page.locator(".area-show-counties")
+    if expand.is_visible():
+        expand.click()
+    assert page.locator(".region-county:visible").count()==active.count()
+    assert page.locator('.region-county[data-has-results="0"]:visible').count()==0
+    page.locator("#town-search").fill("Wake County")
+    assert page.locator(".region-county:visible").count()==1
+    assert "Wake County" in page.locator(".region-county:visible h2").inner_text()
+    page.locator("#town-search").fill("")
+    print("Verified county navigation",active.count(),"eligible;",hidden.count(),"hidden at",width)
     page.locator("#community-activity").wait_for(state="attached")
     page.wait_for_function("document.querySelector('#community-status').textContent.includes('recorded updates')")
     if not page.locator("#community-activity").is_visible():

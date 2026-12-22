@@ -41,7 +41,7 @@ try{
  // Fresh visitors receive a floating choice; saved choices never show it.
  for(const hasFooter of [false,true])for(const saved of [null,'0','9999999999999']){
   const appended=[],created=[];
-  function element(tag){const el={tag,childNodes:[],append(...items){this.childNodes.push(...items)},setAttribute(){},remove(){this.removed=true}};created.push(el);return el}
+  function element(tag){const el={tag,style:{},childNodes:[],append(...items){this.childNodes.push(...items)},setAttribute(){},remove(){this.removed=true}};created.push(el);return el}
   const dom={...context.document,createElement:element,
     querySelector(sel){return sel==='.nn-privacy-links'&&hasFooter?{}:null},
     body:{append(node){appended.push(node)}}};

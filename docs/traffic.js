@@ -73,7 +73,7 @@
     try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
     let openBanner=null;
     function showBanner(expanded=false){
-      if(openBanner)return;
+      if(openBanner){if(expanded)openBanner.nnExpand?.();return;}
       const box=document.createElement('aside');
       box.className='nn-cookie-banner';
       box.setAttribute('aria-label','Your privacy choices');
@@ -116,7 +116,8 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
       const saveButton=document.createElement('button');saveButton.type='button';saveButton.textContent='Save preferences';saveButton.style.width='100%';saveButton.onclick=()=>save(optional.checked);
       const back=document.createElement('button');back.type='button';back.textContent='Back';back.style.cssText='width:100%;margin-top:8px;background:transparent;color:inherit;border:1px solid currentColor;';
       function changeView(show){settings.hidden=!show;actions.hidden=show;actions.style.display=show?'none':'grid';manage.hidden=show;manage.style.display=show?'none':'block';note.hidden=show;title.textContent=show?'Privacy preferences':'Your privacy choices';}
-      manage.onclick=()=>{optional.checked=permitted();changeView(true);};
+      box.nnExpand=()=>{optional.checked=permitted();changeView(true);};
+      manage.onclick=box.nnExpand;
       back.onclick=()=>changeView(false);
       settings.append(detail,label,saveButton,back);
       box.append(style,title,note,actions,manage,settings);document.body.append(box);
