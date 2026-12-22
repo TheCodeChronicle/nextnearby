@@ -68,6 +68,42 @@
       sponsorChoice.onchange=watchSponsor;panel.append(label);
     }
     if(panel.childNodes.length)document.body.append(panel);
+    // Non-modal, fixed-position notice; no layout shift or forced choice.
+    let undecided=false;
+    try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
+    if(undecided){
+      const box=document.createElement('aside');
+      box.className='nn-cookie-banner';
+      box.setAttribute('aria-label','Your privacy choices');
+      const style=document.createElement('style');
+      style.textContent=`
+.nn-cookie-banner{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:10000;width:min(390px,calc(100vw - 32px));box-sizing:border-box;padding:20px;border:1px solid var(--line,#dce4eb);border-radius:18px;background:var(--panel,#fff);color:var(--ink,#12243a);box-shadow:0 12px 40px #0004;font:14px/1.5 system-ui,-apple-system,sans-serif;max-height:calc(100dvh - 32px);overflow:auto;text-align:left}
+.nn-cookie-banner h2{font-size:18px;line-height:1.3;margin:0 0 8px;color:inherit}.nn-cookie-banner p{margin:0 0 14px;color:inherit}.nn-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nn-cookie-banner button{font:inherit;font-weight:700;border:1px solid #40d9b0;background:#40d9b0;color:#0b1524;border-radius:10px;min-height:44px;padding:9px 8px;cursor:pointer}.nn-cookie-banner a{color:var(--brand,#08745f);text-decoration:underline}.nn-cookie-banner .nn-cookie-manage{display:block;text-align:center;margin-top:12px;padding:8px;min-height:44px;box-sizing:border-box}.nn-cookie-banner button:focus-visible,.nn-cookie-banner a:focus-visible{outline:3px solid var(--brand,#08745f);outline-offset:3px}
+body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body[data-theme=dark] .nn-cookie-banner a{color:#40d9b0}
+@media(prefers-color-scheme:dark){body:not([data-theme=light]) .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body:not([data-theme=light]) .nn-cookie-banner a{color:#40d9b0}}
+@media(max-width:767px){.nn-cookie-banner{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;padding:16px;max-height:calc(100dvh - 100px)}}`;
+      const title=document.createElement('h2');title.textContent='Your privacy choices';
+      const note=document.createElement('p');
+      note.append('We use cookies and similar technologies to improve your browsing experience and understand how our website is used. You can accept, reject, or manage your preferences at any time. Learn more in our ');
+      const policy=document.createElement('a');policy.href=base+'privacy/';policy.textContent='Privacy Policy';note.append(policy,'.');
+      const actions=document.createElement('div');actions.className='nn-cookie-actions';
+      for(const accept of [true,false]){
+        const button=document.createElement('button');button.type='button';button.textContent=accept?'Accept all':'Reject all';
+        button.onclick=()=>{
+          try{
+            if(blocked()&&accept){box.remove();return;}
+            localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
+            box.remove();
+            if(accept)start(false);else{localStorage.removeItem(dayKey);update();}
+          }catch{note.textContent='Unable to save preferences. Optional analytics remain off.'}
+        };
+        actions.append(button);
+      }
+      const manage=document.createElement('a');manage.className='nn-cookie-manage';manage.href=base+'privacy/#preferences';manage.textContent='Manage preferences';
+      box.append(style,title,note,actions,manage);document.body.append(box);
+      window.addEventListener('storage',e=>{if(e.key===choice)box.remove()});
+    }
+
     window.addEventListener('storage',()=>{update();if(permitted())start(false);});
     if(!permitted())try{localStorage.removeItem(dayKey)}catch{}
   }

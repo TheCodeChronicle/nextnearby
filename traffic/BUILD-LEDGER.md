@@ -72,3 +72,5 @@ This is a dated release review. Live counts below the ledger can change.
 ## NN-PRIVACY-UI · Remove persistent analytics prompt
 
 - Removed the inline choice panel from the shared public traffic script. Existing privacy links (and fallback link on older pages), privacy page opt-in/opt-out, browser signals, regional eligibility checks and sponsor-specific consent remain unchanged. Updated regression tests and production checks to use the actual preferences page. Optional analytics remain off by default. No analytics collection expansion. Deployment and acceptance pending.
+
+- NN-PRIVACY-UI follow-up: replaced the removed inline notice with a non-modal floating consent banner using approved copy, equal Accept all and Reject all buttons and a preferences link. Existing storage, consent expiry, privacy signals and regional gating unchanged. Mobile banner positioned above bottom navigation. Added acceptance/rejection persistence and fixed positioning tests. Deployment verification pending.

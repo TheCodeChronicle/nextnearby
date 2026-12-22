@@ -38,20 +38,29 @@ try{
  assert(next.rows.some(r=>r[1]==='town'&&r[3]==='clayton'));
  for(const ctx of [{localStorage:{getItem:()=> '0'}},{localStorage:{getItem:()=> '1'}},{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
  assert.equal(events.length,6);
- // Fresh visitors see no inline analytics prompt, but older pages retain a preferences link.
- for(const hasFooter of [false,true]){
-  const created=[], appended=[];
-  function element(tag){return {tag,childNodes:[],append(...items){this.childNodes.push(...items)}}}
-  const dom={...context.document,createElement(tag){created.push(tag);return element(tag)},
+ // Fresh visitors receive a floating choice; saved choices never show it.
+ for(const hasFooter of [false,true])for(const saved of [null,'0','9999999999999']){
+  const appended=[],created=[];
+  function element(tag){const el={tag,childNodes:[],append(...items){this.childNodes.push(...items)},setAttribute(){},remove(){this.removed=true}};created.push(el);return el}
+  const dom={...context.document,createElement:element,
     querySelector(sel){return sel==='.nn-privacy-links'&&hasFooter?{}:null},
     body:{append(node){appended.push(node)}}};
-  const payloads=[];
+  const payloads=[];let preference=saved;
   vm.runInNewContext(script,{...context,document:dom,window:{addEventListener:on},
-    localStorage:{getItem:()=>null,removeItem(){}},fetch:async(u,o)=>payloads.push(JSON.parse(o.body))});
-  assert(!created.includes('section')&&!created.includes('button'));
-  assert.equal(appended.length,hasFooter?0:1);
+    localStorage:{getItem:k=>k==='nn-analytics-v1'?preference:null,setItem(k,val){if(k==='nn-analytics-v1')preference=val},removeItem(){}},fetch:async(u,o)=>payloads.push(JSON.parse(o.body))});
+  const banner=appended.find(n=>n.className==='nn-cookie-banner');
+  assert.equal(!!banner,saved===null);
   if(!hasFooter)assert(appended[0].childNodes[0].href.endsWith('privacy/#preferences'));
-  assert.deepEqual(payloads,[{event:'view',page:'clayton',aggregate:1}]);
+  if(banner){
+   assert.deepEqual(payloads,[{event:'view',page:'clayton',aggregate:1}]);
+   const buttons=created.filter(n=>n.tag==='button');
+   assert.equal(buttons.length,2);
+   assert.equal(buttons[0].textContent,'Accept all');assert.equal(buttons[1].textContent,'Reject all');
+   buttons[hasFooter?0:1].onclick();
+   assert(banner.removed);
+   if(hasFooter){assert(Number(preference)>Date.now());assert(payloads.some(p=>p.consent===1&&p.afterBasic===1));}
+   else{assert.equal(preference,'0');assert.equal(payloads.length,1);}
+  }
  }
  const minimal=[];
  const fresh={getItem:()=>null,setItem:()=>{throw Error('basic analytics must not write storage')}};

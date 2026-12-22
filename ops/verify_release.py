@@ -90,21 +90,27 @@ def check_browser(browser, width, disputed, health, local, key):
         assert page.reload(wait_until="load").ok
     assert attempted.value.post_data_json=={"event":"view","page":"radar","aggregate":1}
     assert page.locator("article[data-group]").count()==len(set(page.locator("article[data-group] h2 a").evaluate_all("nodes=>nodes.map(n=>n.href)")))
+    banner=page.locator(".nn-cookie-banner")
+    assert banner.is_visible()
+    assert banner.evaluate("el=>getComputedStyle(el).position")== "fixed"
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert page.locator(".nn-analytics-choice").count()==0
+    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST" and req.post_data_json.get("event")=="view" and req.post_data_json.get("consent")==1) as accepted:
+        banner.get_by_role("button",name="Accept all").click()
+    assert accepted.value.post_data_json.get("afterBasic")==1
+    assert banner.count()==0
+    assert page.reload(wait_until="load").ok
+    assert banner.count()==0
+    page.evaluate("localStorage.removeItem('nn-analytics-v1')")
+    assert page.reload(wait_until="load").ok
+    banner.get_by_role("button",name="Reject all").click()
+    assert banner.count()==0
+    blocked_events.clear()
+    assert page.reload(wait_until="load").ok
+    assert not blocked_events
+    assert banner.count()==0
     preferences = page.locator('a[href$="/privacy/#preferences"],a[href$="privacy/#preferences"]').first
     assert preferences.count(), "Persistent privacy preferences link missing"
-    assert page.goto(PUBLIC+"/privacy/#preferences",wait_until="load").ok
-    page.locator("#on").click()
-    assert page.locator("#result").inner_text()=="Optional analytics are on."
-    with page.expect_request(lambda req: req.url==OWNER+"/event" and req.method=="POST" and req.post_data_json.get("event")=="view" and req.post_data_json.get("consent")==1):
-        assert page.goto(PUBLIC+"/radar/",wait_until="load").ok
-    assert page.locator(".nn-analytics-choice").count()==0
-    assert page.goto(PUBLIC+"/privacy/#preferences",wait_until="load").ok
-    page.locator("#off").click()
-    assert page.locator("#result").inner_text()=="All analytics are off."
-    blocked_events.clear()
-    assert page.goto(PUBLIC+"/radar/",wait_until="load").ok
-    assert not blocked_events, "Privacy page opt-out failed"
     sample=read("/discovery-sample.json")
     assert "radar" in sample["hubs"] and "centers" in sample["hubs"]
     assert sample["center"] and all(s.startswith("centers/") for s in sample["center"])
