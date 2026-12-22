@@ -71,7 +71,9 @@
     // Non-modal, fixed-position notice; no layout shift or forced choice.
     let undecided=false;
     try{undecided=!blocked()&&localStorage.getItem(choice)===null}catch{}
-    if(undecided){
+    let openBanner=null;
+    function showBanner(expanded=false){
+      if(openBanner)return;
       const box=document.createElement('aside');
       box.className='nn-cookie-banner';
       box.setAttribute('aria-label','Your privacy choices');
@@ -82,27 +84,53 @@
 body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body[data-theme=dark] .nn-cookie-banner a{color:#40d9b0}
 @media(prefers-color-scheme:dark){body:not([data-theme=light]) .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body:not([data-theme=light]) .nn-cookie-banner a{color:#40d9b0}}
 @media(max-width:767px){.nn-cookie-banner{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;padding:16px;max-height:calc(100dvh - 100px)}}`;
+      openBanner=box;
+      function close(){box.remove();openBanner=null;}
       const title=document.createElement('h2');title.textContent='Your privacy choices';
       const note=document.createElement('p');
       note.append('We use cookies and similar technologies to improve your browsing experience and understand how our website is used. You can accept, reject, or manage your preferences at any time. Learn more in our ');
       const policy=document.createElement('a');policy.href=base+'privacy/';policy.textContent='Privacy Policy';note.append(policy,'.');
       const actions=document.createElement('div');actions.className='nn-cookie-actions';
+      function save(accept){
+        try{
+          if(blocked())accept=false;
+          localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
+          if(!accept){localStorage.removeItem(dayKey);update();}
+          close();
+          if(accept)start(false);
+        }catch{note.textContent='Unable to save preferences. Check your browser storage settings.'}
+      }
       for(const accept of [true,false]){
-        const button=document.createElement('button');button.type='button';button.textContent=accept?'Accept all':'Reject all';
-        button.onclick=()=>{
-          try{
-            if(blocked()&&accept){box.remove();return;}
-            localStorage.setItem(choice,accept?String(Date.now()+90*86400000):'0');
-            box.remove();
-            if(accept)start(false);else{localStorage.removeItem(dayKey);update();}
-          }catch{note.textContent='Unable to save preferences. Optional analytics remain off.'}
-        };
+        const button=document.createElement('button');button.type='button';button.textContent=accept?'Accept all':'Essential only';
+        button.disabled=accept&&!!blocked();
+        button.onclick=()=>save(accept);
         actions.append(button);
       }
-      const manage=document.createElement('a');manage.className='nn-cookie-manage';manage.href=base+'privacy/#preferences';manage.textContent='Manage preferences';
-      box.append(style,title,note,actions,manage);document.body.append(box);
-      window.addEventListener('storage',e=>{if(e.key===choice)box.remove()});
+      const manage=document.createElement('button');manage.type='button';manage.className='nn-cookie-manage';manage.textContent='Manage preferences';
+      manage.style.cssText='width:100%;background:transparent;color:inherit;border:1px solid currentColor;';
+      const settings=document.createElement('div');settings.hidden=true;
+      const detail=document.createElement('p');detail.textContent='Essential storage is always active for necessary website functions. You can choose whether to allow optional analytics.';
+      const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 0;';
+      const optional=document.createElement('input');optional.type='checkbox';optional.checked=permitted();optional.disabled=!!blocked();
+      label.append(optional,'Performance and analytics');
+      const saveButton=document.createElement('button');saveButton.type='button';saveButton.textContent='Save preferences';saveButton.style.width='100%';saveButton.onclick=()=>save(optional.checked);
+      const back=document.createElement('button');back.type='button';back.textContent='Back';back.style.cssText='width:100%;margin-top:8px;background:transparent;color:inherit;border:1px solid currentColor;';
+      function changeView(show){settings.hidden=!show;actions.hidden=show;actions.style.display=show?'none':'grid';manage.hidden=show;manage.style.display=show?'none':'block';note.hidden=show;title.textContent=show?'Privacy preferences':'Your privacy choices';}
+      manage.onclick=()=>{optional.checked=permitted();changeView(true);};
+      back.onclick=()=>changeView(false);
+      settings.append(detail,label,saveButton,back);
+      box.append(style,title,note,actions,manage,settings);document.body.append(box);
+      if(expanded)changeView(true);
     }
+    if(undecided)showBanner();
+    // The footer link opens settings on the current page; the privacy page remains the fallback.
+    document.addEventListener('click',e=>{
+      const link=e.target?.closest?.('a[href]');
+      if(!link||e.defaultPrevented||e.button>0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      try{const u=new URL(link.href,location.href);if(u.href!==base+'privacy/#preferences')return;}catch{return}
+      e.preventDefault();showBanner(true);
+    });
+    window.addEventListener('storage',e=>{if(e.key===choice&&openBanner){openBanner.remove();openBanner=null;}});
 
     window.addEventListener('storage',()=>{update();if(permitted())start(false);});
     if(!permitted())try{localStorage.removeItem(dayKey)}catch{}

@@ -103,7 +103,11 @@ def check_browser(browser, width, disputed, health, local, key):
     assert banner.count()==0
     page.evaluate("localStorage.removeItem('nn-analytics-v1')")
     assert page.reload(wait_until="load").ok
-    banner.get_by_role("button",name="Reject all").click()
+    banner.get_by_role("button",name="Manage preferences").click()
+    assert banner.get_by_role("heading",name="Privacy preferences").is_visible()
+    assert page.url==PUBLIC+"/radar/"
+    assert not banner.get_by_role("checkbox").is_checked()
+    banner.get_by_role("button",name="Save preferences").click()
     assert banner.count()==0
     blocked_events.clear()
     assert page.reload(wait_until="load").ok
@@ -111,6 +115,12 @@ def check_browser(browser, width, disputed, health, local, key):
     assert banner.count()==0
     preferences = page.locator('a[href$="/privacy/#preferences"],a[href$="privacy/#preferences"]').first
     assert preferences.count(), "Persistent privacy preferences link missing"
+    preferences.click()
+    assert page.url==PUBLIC+"/radar/"
+    assert banner.get_by_role("heading",name="Privacy preferences").is_visible()
+    banner.get_by_role("button",name="Back").click()
+    banner.get_by_role("button",name="Essential only").click()
+    assert banner.count()==0
     sample=read("/discovery-sample.json")
     assert "radar" in sample["hubs"] and "centers" in sample["hubs"]
     assert sample["center"] and all(s.startswith("centers/") for s in sample["center"])

@@ -54,9 +54,16 @@ try{
   if(banner){
    assert.deepEqual(payloads,[{event:'view',page:'clayton',aggregate:1}]);
    const buttons=created.filter(n=>n.tag==='button');
-   assert.equal(buttons.length,2);
-   assert.equal(buttons[0].textContent,'Accept all');assert.equal(buttons[1].textContent,'Reject all');
-   buttons[hasFooter?0:1].onclick();
+   assert.equal(buttons.length,5);
+   assert.equal(buttons[0].textContent,'Accept all');assert.equal(buttons[1].textContent,'Essential only');
+   const before=payloads.length;
+   buttons[2].onclick();
+   assert(!banner.removed);
+   assert.equal(created.find(n=>n.textContent==='Privacy preferences')?.tag,'h2');
+   assert.equal(payloads.length,before);
+   const toggle=created.find(n=>n.tag==='input');
+   toggle.checked=hasFooter;
+   buttons[3].onclick();
    assert(banner.removed);
    if(hasFooter){assert(Number(preference)>Date.now());assert(payloads.some(p=>p.consent===1&&p.afterBasic===1));}
    else{assert.equal(preference,'0');assert.equal(payloads.length,1);}
