@@ -27,7 +27,7 @@ jobs:
         if: github.event_name == 'push'
       - run: python3 probe_public_apis.py
         if: github.event_name == 'push'
-      - run: python3 scrape.py micro pine-level wilsons-mills siler-city robbins pinebluff southern-pines carthage erwin harnett-county hope-mills eastover spring-lake falcon wade godwin linden stedman durham carrboro mebane fayetteville coats dunn lillington kenly morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks holly-springs fuquay-varina
+      - run: python3 scrape.py micro pine-level wilsons-mills siler-city robbins pinebluff southern-pines pinehurst carthage erwin harnett-county hope-mills eastover spring-lake falcon wade godwin linden stedman durham carrboro mebane fayetteville coats dunn lillington kenly morrisville sanford broadway lee-county raleigh knightdale wendell rolesville zebulon cary pittsboro four-oaks holly-springs fuquay-varina
         if: github.event_name == 'push'
       - run: python3 scrape.py
         if: github.event_name != 'push'

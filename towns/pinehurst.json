@@ -4,10 +4,18 @@
   "county": "Moore",
   "base": "https://www.vopnc.org",
   "agendas": {
-    "type": "none"
+    "type": "civicclerk",
+    "tenant": "pinehurstnc",
+    "categories": [
+      "Village Council",
+      "Planning Board",
+      "Board of Adjustment",
+      "Historic District Commission"
+    ],
+    "metadata_only": true
   },
   "meetings": {
-    "type": "none"
+    "type": "civicclerk"
   },
   "projects": {
     "type": "none"
@@ -51,7 +59,7 @@
         "Historic District Commission"
       ]
     ],
-    "agenda_note": null,
+    "agenda_note": "Agenda links only; verify meeting details with the official village portal.",
     "research_links": [
       [
         "Local planning and project information",
@@ -64,6 +72,6 @@
     ],
     "meeting_label": "Meetings and agendas",
     "moore": true,
-    "agenda_links_only": false
+    "agenda_links_only": true
   }
 }
