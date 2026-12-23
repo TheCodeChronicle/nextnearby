@@ -117,7 +117,7 @@ try:
         assert page.locator("#cards article").count()==0
         assert "2026-12-19" in page.locator("#trafficLatest").inner_text()
         page.locator("#viewYesterday").click()
-        assert page.locator("#cards strong").first.inner_text()=="28"
+        assert page.locator("#cards article").filter(has=page.get_by_text("Page views",exact=True)).locator("strong").inner_text()=="28"
         for width in (320,390,1440):
             page.set_viewport_size({"width":width,"height":844})
             assert page.evaluate("""()=>Array.from(document.querySelectorAll('#charts .row')).every(r=>
@@ -127,7 +127,7 @@ try:
         page.evaluate("""()=>show([['2026-12-20T05','view','home','entry',2,'small','','unknown'],
             ['2026-12-21T00','view','home','entry',1,'small','','unknown']],
             'Example',{}, {checkedAt:'2026-12-21T00:38:00Z',persistence:'durable'})""")
-        assert page.locator("#cards strong").first.inner_text()=="3"
+        assert page.locator("#cards article").filter(has=page.get_by_text("Page views",exact=True)).locator("strong").inner_text()=="3"
         page.set_viewport_size({"width":390,"height":844})
         print("PASS Eastern today, yesterday, missing data and chart contrast layout")
         assert not page.locator("#manualSetup").text_content()
