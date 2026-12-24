@@ -1,5 +1,5 @@
 import unittest
-from expansion_classification import classify, normalize_jurisdiction
+from expansion_classification import classify, normalize_jurisdiction, classify_energov, stage_energov
 
 class ClassificationTests(unittest.TestCase):
     def test_aliases(self):
@@ -19,5 +19,46 @@ class ClassificationTests(unittest.TestCase):
             self.assertFalse(r["opening_verified"])
             self.assertFalse(r["publication_allowed"])
             self.assertEqual(r["stage"],"unverified")
+
+    def permit(self, **changes):
+        a = {"TYPE":"Building (Commercial)", "WORK_CLASS":"New Construction",
+             "STATUS":"Issued", "JURISDICTION":"Hope Mills", "PERMITNUMBER":"P-123"}
+        a.update(changes)
+        return a
+
+    def test_commercial_candidate(self):
+        r = classify_energov(self.permit(), "cumberland-energov-permits")
+        self.assertTrue(r["review_candidate"])
+        self.assertEqual(r["stage"], "permit_issued")
+        self.assertFalse(r["opening_verified"])
+        self.assertFalse(r["publication_allowed"])
+
+    def test_maintenance_and_rejection(self):
+        for a in (self.permit(WORK_CLASS="Change Out"), self.permit(STATUS="Rejected - City of Fayetteville")):
+            self.assertFalse(classify_energov(a, "cumberland-energov-permits")["review_candidate"])
+
+    def test_duplicate_and_conflict(self):
+        source = "cumberland-energov-permits"
+        r = stage_energov([self.permit(), self.permit(PERMITNUMBER=" p-123 ")], source)
+        self.assertEqual(len(r["candidates"]), 1)
+        self.assertEqual(r["duplicate_count"], 1)
+        r = stage_energov([self.permit(), self.permit(STATUS="Complete")], source)
+        self.assertEqual(r["candidates"], [])
+        self.assertEqual(len(r["conflicts"]), 1)
+        self.assertFalse(r["publication_allowed"])
+
+    def test_missing_id(self):
+        r = stage_energov([self.permit(PERMITNUMBER=None)], "cumberland-energov-permits")
+        self.assertEqual(r["rejected_count"], 1)
+        self.assertEqual(r["candidates"], [])
+
+    def test_planning_case_not_opening(self):
+        r = classify_energov({"TYPE":"Subdivision Plat","WORKCLASS":"Final Plat","STATUS":"Approved",
+                              "PLAN_NUM":"P-123","JURISDICTION":"Cumberland County"},
+                             "cumberland-energov-plans")
+        self.assertTrue(r["review_candidate"])
+        self.assertEqual(r["category"],"subdivision")
+        self.assertFalse(r["opening_verified"])
+        self.assertNotEqual(r["source_key"],classify_energov(self.permit(),"cumberland-energov-permits")["source_key"])
 if __name__=="__main__":
     unittest.main()
