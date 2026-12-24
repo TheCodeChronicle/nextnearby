@@ -156,13 +156,13 @@ try:
         assert page.locator("#seoFrom").input_value() == "2026-12-13"
         page.locator("#searchMetric").select_option("impressions")
         assert "Peak 3" in page.locator("#googleTrend").inner_text()
-        for width in [320,375,390,430,768,1280]:
+        for width in [320,375,390,430,768,874,900,901,1280]:
             page.set_viewport_size({"width":width,"height":800})
             page.locator("#workspaceSelect").select_option("seo")
             daily=page.locator('#seoTables .googleTable[data-kind="dates"]')
             assert daily.locator("th").first.inner_text()=="Date"
             assert daily.locator("td").first.evaluate("e=>getComputedStyle(e).whiteSpace==='nowrap'")
-            if width<=700:
+            if width<=900:
                 assert daily.is_hidden()
                 mobile=page.locator("#seoTables .seoMobileCards").first
                 assert mobile.is_visible()
