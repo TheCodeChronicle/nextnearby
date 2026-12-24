@@ -2,6 +2,7 @@
 import re
 
 ALIASES = {
+    "cumberland county": "Cumberland County (county jurisdiction)",
     "county": "Cumberland County (county jurisdiction)",
     "unincorporated": "Cumberland County (unincorporated)",
     "city of fayetteville": "Fayetteville",
@@ -35,3 +36,47 @@ def classify(attributes):
             "opening_verified":False,"publication_allowed":False,
             "review_flags":["source_status_definition_required","source_type_definition_required"]+
                 ([] if jurisdiction else ["unknown_jurisdiction"])}
+
+
+def classify_energov(attributes, source_id):
+    """Stage review candidates using observed source labels, never infer opening."""
+    def norm(value):
+        return " ".join(value.casefold().split()) if isinstance(value, str) else ""
+    kind = norm(attributes.get("TYPE"))
+    status = norm(attributes.get("STATUS"))
+    work = norm(attributes.get("WORK_CLASS") or attributes.get("WORKCLASS"))
+    jurisdiction = normalize_jurisdiction(attributes.get("JURISDICTION"))
+    flags = []
+    category = None
+    stage = "unverified"
+    excluded = status.startswith(("rejected", "denied", "refund", "withdrawn", "void")) or status in {"admin closed", "permit denied", "review expired", "transfer case", "transfer case to municipality", "stop work order"}
+    if source_id == "cumberland-energov-plans":
+        if kind in {"development review", "rezoning", "subdivision plat"} and work not in {"exempt plats", "lot line adjustment", "text amendment"}:
+            category = {"development review":"development_review", "rezoning":"rezoning", "subdivision plat":"subdivision"}[kind]
+        stage = {"approved":"planning_approved", "in review":"planning_review", "submitted":"planning_submitted", "submitted - online":"planning_submitted"}.get(status,"unverified")
+        identifier = attributes.get("PLAN_NUM")
+    elif source_id == "cumberland-energov-permits":
+        if kind == "building (commercial)" and work in {"new construction","expansion","change of use/occupancy","change of use","commercial","multi-family (renovation/alteration/upfit)"}:
+            category = "commercial_building"
+        elif kind == "zoning permit (commercial)" and work in {"new construction","expansion","change of use/occupancy","change of use","commercial"}:
+            category = "commercial_zoning"
+        stage = {"issued":"permit_issued", "complete":"permit_complete", "release co":"occupancy_release_reported", "in review":"permit_review", "submitted":"permit_submitted", "submitted - online":"permit_submitted", "approved":"permit_approved"}.get(status,"unverified")
+        identifier = attributes.get("PERMITNUMBER")
+    else:
+        raise ValueError("Unsupported EnerGov source")
+    if not isinstance(identifier,str) or not identifier.strip():
+        flags.append("missing_source_identifier")
+        key = None
+    else:
+        key = source_id + ":" + identifier.strip().casefold()
+    if not jurisdiction:
+        flags.append("unknown_jurisdiction")
+    if excluded:
+        flags.append("excluded_source_status")
+    if stage == "unverified":
+        flags.append("unmapped_source_status")
+    if not category:
+        flags.append("outside_priority_categories")
+    return {"source_key":key,"jurisdiction":jurisdiction,"category":category,
+            "stage":stage,"review_candidate":bool(key and category and not excluded and stage != "unverified"),
+            "opening_verified":False,"publication_allowed":False,"review_flags":flags}
