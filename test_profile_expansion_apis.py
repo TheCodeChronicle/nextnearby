@@ -62,5 +62,23 @@ class ProfileTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             profile({"id":"test","layer":"https://example.invalid"},fetch)
 
+    def test_live_staging_integration(self):
+        fields = ("OID","TYPE","STATUS","JURISDICTION","WORKCLASS","PLAN_NUM")
+        def fetch(u,p):
+            if not u.endswith("/query"):
+                return {"objectIdField":"OID","fields":[{"name":f} for f in fields]}
+            if p.get("returnIdsOnly"):
+                return {"objectIds":[1,2,3]}
+            self.assertIn("PLAN_NUM",p["outFields"].split(","))
+            common = {"TYPE":"Subdivision Plat","STATUS":"Approved",
+                      "JURISDICTION":"Hope Mills","WORKCLASS":"Final Plat","PLAN_NUM":"PLAN-001"}
+            return {"features":[{"attributes":dict(common,OID=1)},
+                                {"attributes":dict(common,OID=2)},
+                                {"attributes":dict(common,OID=3,PLAN_NUM="PLAN-002",STATUS="Denied")}]}
+        r=profile({"id":"cumberland-energov-plans","layer":"https://example.invalid"},fetch)
+        self.assertEqual(r["staging_summary"],{"candidates":1,"conflicts":0,"duplicates":1,"rejected_groups_or_missing_ids":1})
+        self.assertFalse(r["staging"]["publication_allowed"])
+        self.assertFalse(r["staging"]["candidates"][0]["opening_verified"])
+
 if __name__=="__main__":
     unittest.main()
