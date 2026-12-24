@@ -1,0 +1,44 @@
+name: Municipal endpoint probe
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/municipal-endpoint-probe.yml'
+permissions:
+  contents: read
+jobs:
+  fayetteville:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Validate public permit layer
+        shell: python
+        run: |
+          import json, urllib.request, urllib.parse
+          base = "https://gismaps.ci.fayetteville.nc.us/opendata/rest/services/DevelopmentServices/SPA_Dashboard_Permits/MapServer/0"
+          def get(path, params):
+              url = base + path + "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={"User-Agent": "NextNearby public source validation", "Accept": "application/json"})
+              with urllib.request.urlopen(req, timeout=30) as response:
+                  status = response.status
+                  data = json.load(response)
+              if "error" in data:
+                  raise RuntimeError(str(data["error"]))
+              print("HTTP", status, path or "metadata")
+              return data
+          meta = get("", {"f":"json"})
+          fields = {f["name"]:f.get("type") for f in meta.get("fields", [])}
+          print("Layer:", meta.get("name"), "fields:", json.dumps(fields))
+          required = {"CASE_NUMBER","CASE_TYPE_DESC","STATUS_CODE","LOCATION","DATE_INITIATED"}
+          missing = required - fields.keys()
+          if missing:
+              raise RuntimeError("Missing required fields: " + str(sorted(missing)))
+          count = get("/query", {"where":"1=1","returnCountOnly":"true","f":"json"})["count"]
+          print("Record count:", count)
+          sample = get("/query", {"where":"1=1","outFields":"CASE_TYPE_DESC,STATUS_CODE,DATE_INITIATED","orderByFields":"DATE_INITIATED DESC","resultRecordCount":5,"returnGeometry":"false","f":"json"})
+          rows = sample.get("features", [])
+          print("Sample classification and dates:", json.dumps([r["attributes"] for r in rows]))
+          print("Pagination:", meta.get("advancedQueryCapabilities", {}).get("supportsPagination"), "Max records:", meta.get("maxRecordCount"))
+          if not count or not rows:
+              raise RuntimeError("No qualifying sample returned")
+          print("Endpoint responds; project relevance and publication terms still require review.")
