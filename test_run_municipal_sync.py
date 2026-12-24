@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import Mock, patch
-from run_municipal_sync import run
+from run_municipal_sync import run, monitored_run
 from test_sync_development_candidates import fixture
 
 class MunicipalRunnerTests(unittest.TestCase):
@@ -48,6 +48,55 @@ class MunicipalRunnerTests(unittest.TestCase):
         self.writer.side_effect=None
         with self.assertRaises(RuntimeError):
             run(write=True,fetch_profile=self.fetch,writer=self.writer)
+
+class MonitoringTests(unittest.TestCase):
+    def setUp(self):
+        self.result={"mode":"write","candidates":2,"confirmed":2,
+                     "conflicts":1,"duplicate_groups":3,"publication_allowed":False}
+        self.runner=Mock(return_value=self.result)
+        self.history=Mock()
+
+    def test_success_history(self):
+        self.assertEqual(monitored_run(True,self.runner,self.history),self.result)
+        self.runner.assert_called_once_with(True)
+        self.history.assert_called_once()
+        row=self.history.call_args.args[0]
+        self.assertEqual(row["status"],"success")
+        self.assertEqual(row["confirmed"],2)
+        self.assertEqual(row["conflicts"],1)
+        self.assertEqual(row["duplicate_groups"],3)
+        self.assertLessEqual(row["started_at"],row["finished_at"])
+
+    def test_dry_run_history(self):
+        self.result.pop("confirmed")
+        monitored_run(False,self.runner,self.history)
+        row=self.history.call_args.args[0]
+        self.assertIsNone(row["confirmed"])
+        self.assertEqual(row["mode"],"dry-run")
+
+    def test_failure_history_no_sensitive_message(self):
+        self.runner.side_effect=ValueError("private error text")
+        with self.assertRaises(ValueError):
+            monitored_run(True,self.runner,self.history)
+        row=self.history.call_args.args[0]
+        self.assertEqual(row["status"],"failed")
+        self.assertEqual(row["error_type"],"ValueError")
+        self.assertNotIn("private error text",str(row))
+
+    def test_history_failure_after_success(self):
+        self.history.side_effect=OSError("unavailable")
+        with self.assertRaisesRegex(RuntimeError,"history write unconfirmed"):
+            monitored_run(True,self.runner,self.history)
+        self.runner.assert_called_once()
+
+    def test_history_failure_preserves_original_error(self):
+        self.runner.side_effect=ValueError("source error")
+        self.history.side_effect=OSError("history error")
+        with self.assertRaisesRegex(ValueError,"source error"):
+            monitored_run(True,self.runner,self.history)
+
+    def test_no_history_writer(self):
+        self.assertEqual(monitored_run(False,self.runner),self.result)
 
 if __name__=="__main__":
     unittest.main()
