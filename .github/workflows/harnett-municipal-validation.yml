@@ -5,6 +5,8 @@ on:
       - 'expansion_api_sources.json'
       - 'probe_expansion_apis.py'
       - 'harnett_recent_extraction.py'
+      - 'harnett_classification.py'
+      - 'test_harnett_classification.py'
       - '.github/workflows/harnett-municipal-validation.yml'
   workflow_dispatch:
 permissions:
@@ -15,4 +17,5 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+      - run: python3 -m unittest test_harnett_classification
       - run: python3 harnett_recent_extraction.py
