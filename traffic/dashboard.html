@@ -1129,7 +1129,7 @@ async function developmentReviewLoad(){
  try{
   const r=await ownerFetch('/development-review/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});
   if(!r.ok)throw Error();const d=await r.json();
-  if(token!==owner||!Array.isArray(d.records)||d.publication_allowed!==false)return;
+  if(locking||token!==owner||!Array.isArray(d.records)||d.publication_allowed!==false)return;
   const labels={development_review:'Development review',rezoning:'Rezoning',subdivision:'Subdivision',commercial_building:'Commercial building',commercial_zoning:'Commercial zoning'};
   for(const item of d.records){
    const a=node('article','',root);
@@ -1171,6 +1171,9 @@ function lockOwner(){
  locking=true;
  const proof=token||attempt;
  token='';attempt='';officeKey=null;
+ el('developmentReviewRows').replaceChildren();
+ el('developmentReviewStatus').textContent='';
+ el('developmentReviewPanel').hidden=true;
  document.documentElement.hidden=true;
  if(proof)sendAuth('logout',{},proof).catch(()=>{});
  location.replace(location.pathname);
