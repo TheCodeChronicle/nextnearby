@@ -129,6 +129,14 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(state["minutes_checked"],DAY.isoformat())
         self.assertEqual(state["minutes"],[dict(url="old",date="2025-01-01")])
         self.assertTrue(set(durham.BOARDS)<=set(errors))
+        coverage = state["durham_source_coverage"]
+        self.assertEqual(coverage["checked"], DAY.isoformat())
+        self.assertEqual(coverage["council"], "available")
+        self.assertEqual(len(coverage["boards"]), 4)
+        self.assertEqual(set(coverage["boards"].values()), {"unavailable"})
+        self.assertEqual(coverage["minutes"], "source_error")
+        self.assertEqual(coverage["cached_minutes"], 1)
+
 
     def test_addressnc_transient_retry_and_access_denial(self):
         import addressnc
