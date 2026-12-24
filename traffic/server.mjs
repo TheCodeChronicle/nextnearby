@@ -10,6 +10,7 @@ import {readFileSync} from 'node:fs';
 const owner=ownerAuth();
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
 const scriptHash=createHash('sha256').update(dashboard.toString().split('<script>')[1].split('</script>')[0].replace(/\r\n?/g,'\n')).digest('base64');
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
@@ -140,8 +141,13 @@ async function handle(req,res){
   res.setHeader('Strict-Transport-Security','max-age=31536000');
   res.setHeader('Permissions-Policy','camera=(), microphone=(), geolocation=()');
   if(req.method==='GET'||req.method==='HEAD')res.setHeader('Cross-Origin-Resource-Policy','same-origin');
-  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; img-src data:; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+  res.setHeader('Content-Security-Policy',"default-src 'none'; connect-src 'self'; img-src 'self' data:; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
   const end=(s,b='')=>{res.writeHead(s);res.end(b)};
+  if((req.method==='GET'||req.method==='HEAD')&&['/owner-icon-v1.png','/apple-touch-icon.png','/apple-touch-icon-precomposed.png'].includes(req.url.split('?')[0])){
+    res.setHeader('Cache-Control','public, max-age=3600');
+    res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
+    return res.end(req.method==='HEAD'?undefined:ownerIcon);
+  }
   if(req.url.startsWith('/auth/'))return owner.route(req,res,end);
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
