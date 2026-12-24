@@ -170,7 +170,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -195,6 +195,18 @@ async function handle(req,res){
       }catch{return end(502)}
     }
     if(req.url.startsWith('/google/'))return google(req,res);
+    if(req.url==='/development-review/list'){
+      if(!configured(process.env))return end(503);
+      try{
+        const q=new URLSearchParams({select:'source_key,source_id,jurisdiction,provisional_city,category,stage,evidence_url,review_status,first_seen_at,last_seen_at,review_flags',order:'last_seen_at.desc,source_key.asc',limit:'100'});
+        const r=await fetch(dbBase()+'nn_development_candidates?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)return end(502);
+        const data=await r.json();
+        if(!Array.isArray(data)||data.length>100)return end(502);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({records:data,limit:100,publication_allowed:false}));
+      }catch{return end(502)}
+    }
     if(req.url==='/security-health'){
       res.setHeader('Content-Type','application/json');
       return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{legacyLogin:owner.legacyEnabled,ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
