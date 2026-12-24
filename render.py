@@ -693,7 +693,7 @@ def render_page(state, today):
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style><link rel="stylesheet" href="../premium-town.css"></head><body class="premium-town"><div class="wrap">
-<div class="town-top"><a class="town-brand" aria-label="NextNearby home" href="../">Next<span>Nearby</span>.</a><a class="nn-header-advertise" href="advertise/">Advertise</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
+<div class="town-top"><a class="town-brand" aria-label="NextNearby home" href="../">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></div><header>
 <p class="kicker">{esc(T['name'])}, North Carolina &middot; Development records</p>
 <h1>What&rsquo;s coming to {T['name']}</h1>
 <p class="sub">NextNearby &middot; Discover what&rsquo;s next, nearby.</p>
@@ -809,7 +809,7 @@ def render_index(towns, today):
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"NextNearby","url":"https://nextnearby.onrender.com/","inLanguage":"en-US"}}</script>
 <link rel="stylesheet" href="premium.css"></head><body>
 <div class="premium-shell">
-<header class="premium-header"><a class="wordmark" aria-label="NextNearby home" href="./">Next<span>Nearby</span>.</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
+<header class="premium-header"><a class="wordmark" aria-label="NextNearby home" href="./">Next<span>Nearby</span>.</a><a class="nn-header-advertise" href="advertise/">Advertise</a><button id="appearance" type="button" aria-label="Change appearance">System</button></header>
 <main>
 <div class="location-line">North Carolina <a href="regions/">Change region &rsaquo;</a></div>
 <section class="hero"><p class="eyebrow">LOCAL DISCOVERY</p><h1>Discover what&rsquo;s next,<br> nearby.</h1><p>Find new businesses and developments in your community.</p>

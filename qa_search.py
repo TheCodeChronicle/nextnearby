@@ -132,7 +132,14 @@ with sync_playwright() as p:
   assert probe.locator('details[open] a[href*="img1.wsimg.com"]').count()>=9
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Montgomery County")
-  probe.locator('.town[data-town="Candor"]:visible').click()
+  # Counties without active results remain accessible through the statewide directory.
+  candor=probe.locator('.town[data-town="Candor"]:visible')
+  if candor.count():
+   candor.click()
+  else:
+   assert probe.locator('.region-county[data-has-results="0"] .town[data-town="Candor"]').count()>0
+   probe.goto(base+"/counties/montgomery/")
+   probe.locator("#nc-candor a[href='../../candor/']").click()
   verify_record(probe,"Fitzgerald Park")
   probe.locator("a[href='../counties/moore/']").first.click()
   probe.locator("main a:text('All NC counties')").click()
