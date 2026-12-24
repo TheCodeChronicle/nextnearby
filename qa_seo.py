@@ -162,7 +162,15 @@ try:
             daily=page.locator('#seoTables .googleTable[data-kind="dates"]')
             assert daily.locator("th").first.inner_text()=="Date"
             assert daily.locator("td").first.evaluate("e=>getComputedStyle(e).whiteSpace==='nowrap'")
-            assert daily.locator("td").first.evaluate("e=>e.clientWidth>=e.scrollWidth")
+            if width<=700:
+                assert daily.is_hidden()
+                mobile=page.locator("#seoTables .seoMobileCards").first
+                assert mobile.is_visible()
+                assert mobile.locator(".seoMobileMetrics").first.locator("b").count()==4
+                assert mobile.evaluate("e=>e.scrollWidth<=e.clientWidth+1")
+            else:
+                assert daily.is_visible()
+                assert daily.locator("td").first.evaluate("e=>e.clientWidth>=e.scrollWidth")
             assert daily.evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             for workspace,left,right in [("seo","seoFrom","seoTo"),("traffic","from","to"),("business","begins","until")]:

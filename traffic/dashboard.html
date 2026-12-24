@@ -105,6 +105,23 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 #seoTables .googleTable:not([data-kind="dates"]) th:first-child,#seoTables .googleTable:not([data-kind="dates"]) td:first-child{width:38%;min-width:160px;max-width:320px;white-space:normal;overflow-wrap:anywhere}
 #seoTables .googleTable th:first-child{background:#203449}
 @media(max-width:600px){#seoTables .googleTable table{font-size:13px}#seoTables .googleTable th,#seoTables .googleTable td{padding:8px 9px}}
+/* NN-UI-03: readable reports without sideways scrolling. */
+.seoMobileCards{display:none}
+#seoPanel[data-mode="advanced"] .seo-explanation{display:none}
+#seoMeaning{line-height:1.6}
+.seoChartAxis{display:flex;justify-content:space-between;gap:8px}
+.searchBars.reportedBars{gap:4px}
+#seoPanel .reportedBars span{background:#40d9b0}
+#seoPanel .reportedBars button:is(:focus,:hover) span{background:#f6b763}
+@media(max-width:700px){
+ #seoTables .googleTable{display:none}
+ #seoTables .seoMobileCards{display:grid;gap:10px;margin-bottom:20px}
+ #seoTables .seoMobileCards article{padding:12px}
+ .seoMobileCards h3{font-size:15px;overflow-wrap:anywhere;margin:0 0 10px}
+ .seoMobileMetrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .seoMobileMetrics small,.seoMobileMetrics b{display:block;white-space:normal;overflow-wrap:anywhere}
+ .seoMobileMetrics b{font-size:18px;color:#f2f7fc}
+}
 </style>
 <section id="authCard" aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
@@ -164,7 +181,7 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 <label>Original key if rotated (optional)<input id="priorKey" type="password" autocomplete="off"></label><label>Verify an encrypted backup without changing records<input id="verify" type="file" accept=".json"></label><p role="status" id="verifyResult"></p><label>Restore encrypted backup<input id="restore" type="file" accept=".json"></label>
 </details>
 </section>
-<section class="owner-workspace" data-workspace="quality" hidden><section id="dataHealthPanel" hidden><article><h2>NextNearby Data Health Center</h2><details id="releaseLedger"><summary>Build ledger and pending checks</summary><div></div></details><details id="sourceAudit"><summary>Municipal connection audit</summary><div></div></details><p>Research priorities from published source outcomes and record coverage. Not a live source uptime check.</p><button id="dataHealthRefresh">Refresh data health</button><p id="dataHealthStatus" role="status"></p><div id="dataHealthCards" class="indexCards"></div><label>Find a community<input id="dataHealthQuery" type="search" placeholder="Town or source area"></label><section id="sourceRepairQueue" aria-label="Source repair priorities"></section><section id="qualityReview" aria-label="Record quality review"></section><div id="dataHealthAreas"></div></article></section></section><section class="owner-workspace" data-workspace="security" hidden><section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section></section><section class="owner-workspace" data-workspace="seo" hidden><section id="seoPanel" hidden><article><h2>NextNearby SEO Intelligence</h2><small>NN-SEO-09 · Local search</small><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console</h3><p id="googleStatus" role="status">Checking connection…</p><div class="googleActions"><button id="googleConnect" disabled>Connect Google</button><button id="googleRefresh" disabled>Refresh Google report</button><button id="googleCheck" class="secondary">Check connection</button></div></div><section id="googlePerformanceDetails" aria-label="Google search performance"><h3>Google search performance</h3><p id="googleReportStatus" role="status">Checking for an automatic report…</p><div id="indexReport"></div><div class="googleDates"><label>Period ending on latest report date<select id="searchRange"><option value="">Custom</option><option value="7">7 days</option><option value="28">28 days</option><option value="90">90 days</option><option value="180" selected>180 days</option></select></label><label>Daily metric<select id="searchMetric"><option value="clicks">Clicks</option><option value="impressions">Impressions</option><option value="ctr">Click-through rate</option><option value="position">Average position</option></select></label><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label></div><div id="seoPerformance"></div><div id="googleTrend"></div><div id="seoTables"></div></section><details id="googleAdvanced"><summary>Advanced settings · manual CSV import &amp; disconnect</summary><p>Weekly reconnection? Check Google Auth Platform → Audience. External apps in Testing can receive seven-day refresh tokens. Review production publishing and verification requirements before changing the consent configuration. Keep the current connection until reauthorization is necessary.</p><p>Optional fallback. Export matching Dates, Queries and Pages CSVs from Search Console. Imported data is held only in this tab.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><div class="googleActions"><button id="seoClear" class="secondary">Clear displayed reports</button><button id="googleDisconnect" class="secondary" disabled>Disconnect Google</button></div></details></article></section></section><section class="owner-workspace" data-workspace="traffic" hidden><article id="trafficFreshness" hidden><h2 id="trafficDay"></h2><p id="trafficLatest"></p><p id="trafficNote"></p><p id="trafficPolicy"></p><p id="trafficWrites" role="status"></p><button type="button" id="viewToday">Today</button><button type="button" id="viewYesterday">Yesterday</button><button type="button" id="viewLast">Latest recorded day</button></article><div id="filters" hidden>
+<section class="owner-workspace" data-workspace="quality" hidden><section id="dataHealthPanel" hidden><article><h2>NextNearby Data Health Center</h2><details id="releaseLedger"><summary>Build ledger and pending checks</summary><div></div></details><details id="sourceAudit"><summary>Municipal connection audit</summary><div></div></details><p>Research priorities from published source outcomes and record coverage. Not a live source uptime check.</p><button id="dataHealthRefresh">Refresh data health</button><p id="dataHealthStatus" role="status"></p><div id="dataHealthCards" class="indexCards"></div><label>Find a community<input id="dataHealthQuery" type="search" placeholder="Town or source area"></label><section id="sourceRepairQueue" aria-label="Source repair priorities"></section><section id="qualityReview" aria-label="Record quality review"></section><div id="dataHealthAreas"></div></article></section></section><section class="owner-workspace" data-workspace="security" hidden><section id="securityPanel" hidden><article><h2>NextNearby Security Shield</h2><p>Private server security telemetry. Counters reset on restart and do not represent a comprehensive security audit.</p><button id="securityRefresh">Refresh security health</button><p id="securityStatus" role="status"></p><div id="securityMetrics"></div></article></section></section><section class="owner-workspace" data-workspace="seo" hidden><section id="seoPanel" hidden><article><h2>Google Growth Dashboard</h2><small>NN-UI-03 · Search visibility</small><label>Report style<select id="seoMode"><option value="simple" selected>Beginner — plain English</option><option value="advanced">Advanced — technical reports</option></select></label><p>See how people find NextNearby through Google, what is working and what to improve. All figures come from the existing reports.</p><p>Technical publishing health and Google search performance are separate. <a href="https://search.google.com/search-console" target="_blank" rel="noreferrer">Open Search Console</a></p><button id="seoRefresh">Refresh technical audit</button> <button id="seoExport" disabled>Export technical report</button><p id="seoStatus" role="status"></p><div id="seoCards"></div><div id="seoIssues"></div><div id="googleControls"><h3>Google Search Console</h3><p id="googleStatus" role="status">Checking connection…</p><div class="googleActions"><button id="googleConnect" disabled>Connect Google</button><button id="googleRefresh" disabled>Refresh Google report</button><button id="googleCheck" class="secondary">Check connection</button></div></div><section id="googlePerformanceDetails" aria-label="Google search performance"><h3>Google search performance</h3><p id="googleReportStatus" role="status">Checking for an automatic report…</p><div id="indexReport"></div><div class="googleDates"><label>Period ending on latest report date<select id="searchRange"><option value="">Custom</option><option value="7">7 days</option><option value="28">28 days</option><option value="90">90 days</option><option value="180" selected>180 days</option></select></label><label>Daily metric<select id="searchMetric"><option value="clicks">Clicks</option><option value="impressions">Impressions</option><option value="ctr">Click-through rate</option><option value="position">Average position</option></select></label><label>From<input type="date" id="seoFrom"></label><label>Through<input type="date" id="seoTo"></label></div><div id="seoPerformance"></div><p id="seoMeaning" role="status"></p><div id="googleTrend"></div><div id="seoTables"></div></section><details id="googleAdvanced"><summary>Advanced settings · manual CSV import &amp; disconnect</summary><p>Weekly reconnection? Check Google Auth Platform → Audience. External apps in Testing can receive seven-day refresh tokens. Review production publishing and verification requirements before changing the consent configuration. Keep the current connection until reauthorization is necessary.</p><p>Optional fallback. Export matching Dates, Queries and Pages CSVs from Search Console. Imported data is held only in this tab.</p><label>Daily performance CSV<input type="file" id="seoDates" accept=".csv"></label><label>Queries CSV<input type="file" id="seoQueries" accept=".csv"></label><label>Pages CSV<input type="file" id="seoPages" accept=".csv"></label><p id="seoImportStatus" role="status"></p><div class="googleActions"><button id="seoClear" class="secondary">Clear displayed reports</button><button id="googleDisconnect" class="secondary" disabled>Disconnect Google</button></div></details></article></section></section><section class="owner-workspace" data-workspace="traffic" hidden><article id="trafficFreshness" hidden><h2 id="trafficDay"></h2><p id="trafficLatest"></p><p id="trafficNote"></p><p id="trafficPolicy"></p><p id="trafficWrites" role="status"></p><button type="button" id="viewToday">Today</button><button type="button" id="viewYesterday">Yesterday</button><button type="button" id="viewLast">Latest recorded day</button></article><div id="filters" hidden>
 <label>From<input id="from" type="date"></label><label>Through<input id="to" type="date"></label>
 <label>Page<select id="scope"><option value="">All pages</option></select></label>
 <label>Screen width<select id="size"><option value="">All screens</option><option value="small">Under 768 px</option><option value="medium">768–1023 px</option><option value="large">1024 px or wider</option><option value="unknown">Unknown</option></select></label>
@@ -759,7 +776,10 @@ const office=(()=>{
 let seoAudit=null;
 const seoData={dates:[],queries:[],pages:[]};
 let googleReportReady=false,googleLoading=false;
-function seoMetric(root,label,value){const a=node('article','',root);node('small',label,a);node('strong',value,a)}
+let seoMode='simple';try{if(localStorage.getItem('nn-seo-mode')==='advanced')seoMode='advanced'}catch{}
+el('seoMode').value=seoMode;el('seoPanel').dataset.mode=seoMode;
+el('seoMode').onchange=()=>{seoMode=el('seoMode').value;el('seoPanel').dataset.mode=seoMode;try{localStorage.setItem('nn-seo-mode',seoMode)}catch{}seoDraw()};
+function seoMetric(root,label,value){const a=node('article','',root);const glossary={'Google clicks':['Clicks from Google','Times someone clicked a Google result for your site.'],'Impressions':['Search appearances','Times your site appeared in Google results.'],'CTR':['Click-through rate','Clicks divided by appearances.'],'Average position':['Average Google ranking','Lower numbers are better; position varies by search.'],'Indexed':['In Google’s index','Google reported this sampled page is indexed.'],'Unknown to Google':['Not discovered yet','Google does not recognize this sampled URL.'],'Other verdicts':['Needs review','Other indexing results; open the inspection details.'],'Unavailable':['Could not check','No inspection result; not an indexing failure.']};const help=glossary[label];node('small',help&&seoMode==='simple'?help[0]:label,a);node('strong',value,a);if(help){const tip=node('small',help[1],a);tip.className='seo-explanation'}}
 async function seoLoad(){
  if(!token)return;
  el('seoPanel').hidden=false;el('seoStatus').textContent='Loading technical report…';
@@ -810,10 +830,11 @@ function presentMonitor(data){
  if(!monitor){node('p','Index checks unavailable. Performance retrieval is separate.',box);return}
  const m=monitor.sitemap,urls=monitor.urls||[],ok=urls.filter(x=>x.verdict==='PASS'),unknown=urls.filter(x=>x.coverage?.includes('unknown to Google')),failed=urls.filter(x=>x.status!==200||!x.verdict);
  const when=s=>s?new Date(s).toLocaleString():'not reported';
- node('h3','Index coverage · sampled URLs',box);
+ node('h3','Can people find your pages on Google?',box);
  node('p','Checked '+when(monitor.checked)+' · '+(monitor.permission||'property check unavailable')+(monitor.unsaved?' · snapshot could not be saved':'')+' · up to 6 hours between checks while running. Sleep may delay updates.',box);
  const cards=node('div','',box);cards.className='indexCards';
  for(const [k,v] of [['Indexed',ok.length],['Unknown to Google',unknown.length],['Other verdicts',urls.length-ok.length-unknown.length-failed.length],['Unavailable',failed.length]])seoMetric(cards,k,v);
+ node('p',ok.length+' of '+urls.length+' sampled pages are indexed. This is not the total for your entire website.',box);
  node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Priority pages plus a daily rotation of one town, county, business, development and project.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
  if(monitor.history?.length){
  const log=node('details','',box);node('summary','Daily inspection history · up to 14 days',log);
@@ -832,7 +853,7 @@ function presentMonitor(data){
  node('p',[x.coverage||'Inspection unavailable',x.verdict||'HTTP '+x.status,x.fetch,x.robots,x.indexing].filter(Boolean).join(' · '),row);
  node('small','Last crawl '+when(x.crawl)+' · Declared '+(x.declared||'—')+' · Google '+(x.google||'—'),row);
  }
- node('h3','Recommended next steps',box);const list=node('ul','',box);
+ node('h3','What should I work on next?',box);const list=node('ul','',box);
  const add=t=>node('li',t,list);
  if(monitor.propertyStatus!==200||failed.length)add('Check Search Console access, API quota and property permissions. An unavailable inspection is not an indexing verdict.');
  if(monitor.sitemapStatus===200&&!m)add('Verify the URL-prefix property and submit https://nextnearby.onrender.com/sitemap.xml in Search Console.');
@@ -845,7 +866,7 @@ function presentMonitor(data){
 }
 function drawSearchTrend(series,start,end,trend){
  const metric=el('searchMetric').value||'clicks';
- const label={clicks:'Clicks',impressions:'Impressions',ctr:'CTR',position:'Position'}[metric];
+ const label=(seoMode==='simple'?{clicks:'Clicks from Google',impressions:'Search appearances',ctr:'Click-through rate',position:'Average ranking'}:{clicks:'Clicks',impressions:'Impressions',ctr:'CTR',position:'Position'})[metric];
  const value=r=>metric==='ctr'?(r.impressions?100*r.clicks/r.impressions:null):metric==='position'&&!r.impressions?null:r[metric];
  const values=series.map(value).filter(Number.isFinite);
  if(!values.length){node('p','No reported values for this metric.',trend);return}
@@ -855,18 +876,19 @@ function drawSearchTrend(series,start,end,trend){
  const read=node('p',start+' – '+end+' · '+(metric==='position'?'Best position '+fmt(lo):'Peak '+fmt(hi)),trend);
  read.setAttribute('role','status');
  const bars=node('div','',trend);bars.className='searchBars';
- const span=Math.round((Date.parse(end)-Date.parse(start))/86400000)+1;
+ const compact=seoMode==='simple';const span=compact?series.length:Math.round((Date.parse(end)-Date.parse(start))/86400000)+1;
  if(span>1000){node('p','Select a shorter date range to draw the chart.',trend);return}
  bars.style.gridTemplateColumns='repeat('+span+',minmax(0,1fr))';
- for(const r of series){
+ for(const [i,r] of series.entries()){
  const n=value(r);if(!Number.isFinite(n))continue;
- const b=node('button','',bars);b.style.gridColumn=String(1+(Date.parse(r.name)-Date.parse(start))/86400000);
+ const b=node('button','',bars);b.style.gridColumn=String(compact?i+1:1+(Date.parse(r.name)-Date.parse(start))/86400000);
  const detail=r.name+' · '+label+' '+fmt(n);
  b.title=detail;b.setAttribute('aria-label',detail);
  b.onfocus=b.onclick=b.onmouseenter=()=>{read.textContent=detail};
  const fill=node('span','',b);fill.style.height=(n===0?0:100*n/(hi||1))+'%';
  }
- node('small','Select a bar for its value. Gaps indicate missing days. A baseline mark means zero.'+(metric==='position'?' Lower position numbers rank higher.':''),trend);
+ if(compact){bars.classList.add('reportedBars');const axis=node('div','',trend);axis.className='seoChartAxis';node('small',series[0].name,axis);node('small',series.at(-1).name,axis)}
+ node('small', (compact?'Only reported days are displayed, in date order. Missing days are omitted, not treated as zero. Select a bar for its date and value.':'Select a bar for its value. Gaps indicate missing days. A baseline mark means zero.')+(metric==='position'?' Lower position numbers rank higher.':''),trend);
 }
 el('searchMetric').onchange=seoDraw;
 el('searchRange').onchange=()=>{
@@ -878,6 +900,7 @@ el('searchRange').onchange=()=>{
 
 function seoDraw(){
  const root=el('seoPerformance'),tables=el('seoTables'),trend=el('googleTrend');root.replaceChildren();tables.replaceChildren();trend.replaceChildren();
+ const meaning=el('seoMeaning');meaning.textContent='';
  const from=el('seoFrom').value,to=el('seoTo').value;
  if(from&&to&&from>to){node('p','Choose an end date on or after the start date.',trend);return}
  const rows=seoData.dates.filter(r=>(!from||r.name>=from)&&(!to||r.name<=to));
@@ -885,6 +908,7 @@ function seoDraw(){
  if(rows.length){
  const clicks=rows.reduce((a,r)=>a+r.clicks,0),impressions=rows.reduce((a,r)=>a+r.impressions,0),weighted=rows.reduce((a,r)=>a+r.position*r.impressions,0);
  for(const [k,v] of [['Google clicks',clicks.toLocaleString()],['Impressions',impressions.toLocaleString()],['CTR',impressions?(100*clicks/impressions).toFixed(2)+'%':'—'],['Average position',impressions?(weighted/impressions).toFixed(2):'—']])seoMetric(root,k,v);
+ meaning.textContent=impressions?'Your site appeared '+impressions.toLocaleString()+' times in Google results and received '+clicks.toLocaleString()+' clicks during the reported days. '+(clicks?'Focus on improving useful pages that already receive search appearances.':'Improve relevant page titles and descriptions to encourage clicks.'):'No search appearances were reported on these dates. Missing dates are not counted as zero.';
  const series=[...rows].sort((a,b)=>a.name.localeCompare(b.name));
  const days=rows.map(r=>r.name).sort();const start=from||days[0],end=to||days.at(-1);
  const n=1+(Date.parse(end)-Date.parse(start))/86400000;
@@ -897,8 +921,12 @@ function seoDraw(){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
  const wrap=node('div','',tables);wrap.className='googleTable';wrap.dataset.kind=key;wrap.tabIndex=0;wrap.setAttribute('role','region');wrap.setAttribute('aria-label',title+' — scroll horizontally when needed');const t=node('table','',wrap),head=node('tr','',node('thead','',t));for(const k of [key==='dates'?'Date':key==='queries'?'Query':'Page','Clicks','Impressions','CTR','Position']){const th=node('th',k,head);th.scope='col';}
+ const mobile=node('div','',tables);mobile.className='seoMobileCards';
  const body=node('tbody','',t);
- for(const r of [...items].sort((a,b)=>key==='dates'?b.name.localeCompare(a.name):b.clicks-a.clicks).slice(0,key==='dates'?366:100)){const tr=node('tr','',body);for(const v of [r.name,r.clicks,r.impressions,r.impressions?(100*r.clicks/r.impressions).toFixed(2)+'%':'—',r.impressions?r.position.toFixed(2):'—'])node('td',String(v),tr)}
+ for(const r of [...items].sort((a,b)=>key==='dates'?b.name.localeCompare(a.name):b.clicks-a.clicks).slice(0,key==='dates'?366:100)){const tr=node('tr','',body);for(const v of [r.name,r.clicks,r.impressions,r.impressions?(100*r.clicks/r.impressions).toFixed(2)+'%':'—',r.impressions?r.position.toFixed(2):'—'])node('td',String(v),tr);
+ const card=node('article','',mobile);node('h3',r.name,card);const grid=node('div','',card);grid.className='seoMobileMetrics';
+ for(const [label,value] of [['Google clicks',r.clicks],['Search appearances',r.impressions],['Click-through rate',r.impressions?(100*r.clicks/r.impressions).toFixed(2)+'%':'—'],['Average ranking',r.impressions?r.position.toFixed(2):'—']]){const cell=node('div','',grid);node('small',label,cell);node('b',String(value),cell)}
+ }
  }
 }
 for(const [id,key] of [['seoDates','dates'],['seoQueries','queries'],['seoPages','pages']])el(id).onchange=async e=>{
