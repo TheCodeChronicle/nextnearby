@@ -1,0 +1,19 @@
+name: Wake recent development extraction
+on:
+  push:
+    paths:
+      - 'wake_recent_extraction.py'
+      - 'test_wake_recent_extraction.py'
+      - 'expansion_api_sources.json'
+      - '.github/workflows/wake-recent-extraction.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_wake_recent_extraction
+      - run: python3 wake_recent_extraction.py
