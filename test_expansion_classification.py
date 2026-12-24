@@ -60,5 +60,29 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(r["category"],"subdivision")
         self.assertFalse(r["opening_verified"])
         self.assertNotEqual(r["source_key"],classify_energov(self.permit(),"cumberland-energov-permits")["source_key"])
+    def test_city_only_is_provisional(self):
+        r=classify_energov(self.permit(JURISDICTION=None,CITY="Hope Mills"),"cumberland-energov-permits")
+        self.assertIsNone(r["jurisdiction"])
+        self.assertEqual(r["provisional_city"],"Hope Mills")
+        self.assertIn("city_only_boundary_unverified",r["review_flags"])
+        self.assertFalse(r["publication_allowed"])
+
+    def test_county_preserved_despite_postal_city(self):
+        r=classify_energov(self.permit(JURISDICTION="Unincorporated",CITY="Fayetteville"),"cumberland-energov-permits")
+        self.assertEqual(r["jurisdiction"],"Cumberland County (unincorporated)")
+        self.assertEqual(r["provisional_city"],"Fayetteville")
+        self.assertIn("city_jurisdiction_difference",r["review_flags"])
+
+    def test_matching_city_and_jurisdiction(self):
+        r=classify_energov(self.permit(CITY="Town of Hope Mills"),"cumberland-energov-permits")
+        self.assertEqual(r["jurisdiction"],"Hope Mills")
+        self.assertNotIn("city_jurisdiction_difference",r["review_flags"])
+
+    def test_unknown_jurisdiction_flag(self):
+        r=classify_energov(self.permit(JURISDICTION="Other",CITY="Unknown"),"cumberland-energov-permits")
+        self.assertIsNone(r["jurisdiction"])
+        self.assertIsNone(r["provisional_city"])
+        self.assertIn("unrecognized_source_jurisdiction",r["review_flags"])
+
 if __name__=="__main__":
     unittest.main()
