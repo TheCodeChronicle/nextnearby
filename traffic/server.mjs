@@ -5,6 +5,7 @@ import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
 import {executeMunicipalCheck,municipalExecutionStatus,municipalImportsEnabled} from './municipal-execution.mjs';
+import {scheduledImport} from './municipal-schedule.mjs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
@@ -148,6 +149,32 @@ async function handle(req,res){
     res.setHeader('Cache-Control','public, max-age=3600');
     res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
     return res.end(req.method==='HEAD'?undefined:ownerIcon);
+  }
+  if(req.url==='/municipal-sync/scheduled'){
+    if(req.method!=='POST')return end(404);
+    const secret=process.env.NN_MUNICIPAL_SCHEDULER_KEY||'';
+    const supplied=req.headers.authorization||'';
+    const expected='Bearer '+secret;
+    if(secret.length<32||typeof supplied!=='string'||supplied.length>512||
+       !timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update(expected).digest())){
+      securityEvent('denied');return end(401);
+    }
+    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!municipalImportsEnabled()||!configured(process.env))return end(503);
+    if(municipalExecutionStatus().active)return end(409);
+    try{
+      const rpc=async(name,body)=>{
+        const r=await fetch(dbBase()+'rpc/'+name,{method:'POST',headers:dbHeaders(),body:JSON.stringify(body),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)throw Error('Scheduler database request failed');
+        const value=await r.json();if(typeof value!=='boolean')throw Error('Invalid scheduler database response');return value;
+      };
+      const result=await scheduledImport({enabled:true,ready:true,
+        claim:day=>rpc('nn_claim_municipal_schedule',{p_day:day}),
+        execute:()=>executeMunicipalCheck({write:true}),
+        finish:async(day,status)=>{if(!await rpc('nn_finish_municipal_schedule',{p_day:day,p_status:status}))throw Error('Schedule completion unconfirmed')}
+      });
+      res.setHeader('Content-Type','application/json');
+      return end(result.status==='failed'?502:200,JSON.stringify(result));
+    }catch{return end(502)}
   }
   if(req.url.startsWith('/auth/'))return owner.route(req,res,end);
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);

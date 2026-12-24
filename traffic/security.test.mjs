@@ -66,3 +66,21 @@ test('recovery key cannot authorize private routes in retired mode',async t=>{
   assert.equal(response.status,401,path);
  }
 });
+
+test('scheduled municipal route fails closed without dedicated scheduler credential',async t=>{
+ const port=await new Promise((resolve,reject)=>{
+  const s=net.createServer();s.on('error',reject);s.listen(0,'127.0.0.1',()=>{const p=s.address().port;s.close(()=>resolve(p))});
+ });
+ const schedulerKey=randomBytes(32).toString('hex'),ownerKey=randomBytes(32).toString('hex');
+ const child=spawn(process.execPath,[new URL('./server.mjs',import.meta.url).pathname],{env:{PATH:process.env.PATH,PORT:String(port),REPORT_KEY:ownerKey,NN_LEGACY_LOGIN:'enabled',NN_MUNICIPAL_SCHEDULER_KEY:schedulerKey},stdio:'ignore'});
+ t.after(()=>child.kill());
+ const base='http://127.0.0.1:'+port;
+ for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ const route=base+'/municipal-sync/scheduled';
+ for(const auth of ['', 'Bearer '+ownerKey,'Bearer incorrect']){
+  const r=await fetch(route,{method:'POST',headers:{Authorization:auth}});assert.equal(r.status,401);assert.equal(r.headers.get('cache-control'),'no-store');
+ }
+ assert.equal((await fetch(route)).status,404);
+ assert.equal((await fetch(route,{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}})).status,503);
+ const report=await fetch(base+'/report',{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}});assert.equal(report.status,401);
+});
