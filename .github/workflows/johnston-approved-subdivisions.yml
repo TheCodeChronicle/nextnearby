@@ -1,0 +1,18 @@
+name: Johnston approved subdivision extraction
+on:
+  push:
+    paths:
+      - 'johnston_approved_subdivisions.py'
+      - 'test_johnston_approved_subdivisions.py'
+      - '.github/workflows/johnston-approved-subdivisions.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_johnston_approved_subdivisions
+      - run: python3 johnston_approved_subdivisions.py
