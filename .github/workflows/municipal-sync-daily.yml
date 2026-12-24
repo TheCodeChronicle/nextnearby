@@ -1,0 +1,30 @@
+name: Daily municipal source validation
+on:
+  schedule:
+    - cron: '17 12 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/municipal-sync-daily.yml'
+permissions:
+  contents: read
+concurrency:
+  group: municipal-source-validation
+  cancel-in-progress: false
+jobs:
+  dry-run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Validate municipal synchronization safeguards
+        run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates test_run_municipal_sync
+      - name: Retrieve and validate current official source records without database writes
+        run: |
+          set -eu
+          python3 run_municipal_sync.py > "$RUNNER_TEMP/municipal-daily-result.json"
+          cat "$RUNNER_TEMP/municipal-daily-result.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); assert d["mode"]=="dry-run" and d["publication_allowed"] is False and d["candidates"]>0 and "confirmed" not in d' "$RUNNER_TEMP/municipal-daily-result.json"
