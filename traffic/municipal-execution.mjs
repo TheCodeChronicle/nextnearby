@@ -29,7 +29,7 @@ export async function executeMunicipalCheck({write=false}={}){
    try{
     child=spawn('python3',[script,...(write?['--write']:['--record-history'])],{
      shell:false,stdio:['ignore','pipe','ignore'],
-     env:{PATH:process.env.PATH||'/usr/bin:/bin',PYTHONUNBUFFERED:'1',NN_SUPABASE_SECRET:process.env.NN_SUPABASE_SECRET||''}
+     env:{PATH:process.env.PATH||'/usr/bin:/bin',PYTHONUNBUFFERED:'1',NN_SUPABASE_SECRET:process.env.NN_SUPABASE_SECRET||'',NN_MUNICIPAL_WAKE_IMPORTS:process.env.NN_MUNICIPAL_WAKE_IMPORTS||''}
     });
     child.on('error',()=>finish({status:503}));
     child.stdout.on('data',chunk=>{

@@ -9,15 +9,16 @@ from datetime import datetime, timezone
 from collections import Counter
 from profile_expansion_apis import ROOT, profile
 from sync_development_candidates import SOURCES, prepare, sync, submit, NoRedirect, ENDPOINT
+from wake_sync_adapter import WAKE_SOURCES, prepare_wake, submit_wake
 
-def stored_snapshot(secret):
+def stored_snapshot(secret, include_wake=False):
     if not secret.startswith("sb_secret_"):
         raise ValueError("Server-side credential required")
     base=ENDPOINT.rsplit("/rpc/",1)[0]+"/nn_development_candidates"
     rows=[]
     for offset in range(0,20500,500):
         query=urlencode({"select":",".join(("source_key",*FIELDS)),
-            "source_id":"in.("+",".join(sorted(SOURCES))+")",
+            "source_id":"in.("+",".join(sorted(SOURCES | WAKE_SOURCES if include_wake else SOURCES))+")",
             "order":"source_key.asc","limit":"500","offset":str(offset)})
         req=urllib.request.Request(base+"?"+query,headers={"apikey":secret})
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as response:
@@ -34,12 +35,18 @@ def stored_snapshot(secret):
             return rows
     raise ValueError("Snapshot completeness unconfirmed")
 
-def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None):
+def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None, include_wake=False, wake_loader=prepare_wake, wake_writer=None):
     sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in SOURCES]
     if len(sources)!=len(SOURCES) or {s["id"] for s in sources}!=SOURCES:
         raise ValueError("Source registry incomplete")
     profiles=[fetch_profile(s) for s in sources]
     rows=prepare(profiles)
+    wake_rows=wake_loader(json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]) if include_wake else []
+    if include_wake and not wake_rows:
+        raise ValueError("Empty Wake candidate set")
+    rows=rows+wake_rows
+    if len(rows)>20000:
+        raise ValueError("Combined candidate limit exceeded")
     if not rows:
         raise ValueError("Empty candidate set requires manual investigation")
     result={"mode":"write" if write else "dry-run","candidates":len(rows),
@@ -65,7 +72,15 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
             if not secret.startswith("sb_secret_"):
                 raise ValueError("Server-side credential required")
             writer=lambda batch:submit(batch,secret)
-        result["confirmed"]=sync(rows,writer)
+        cumberland_rows=[r for r in rows if r["source_id"] in SOURCES]
+        if include_wake and wake_writer is None:
+            secret=os.environ.get("NN_SUPABASE_SECRET","")
+            if not secret.startswith("sb_secret_"):
+                raise ValueError("Server-side credential required")
+            wake_writer=lambda batch:submit_wake(batch,secret)
+        result["confirmed"]=sync(cumberland_rows,writer)
+        if include_wake:
+            result["confirmed"]+=sync(wake_rows,wake_writer)
     return result
 
 def record_alerts(rows,secret):
@@ -135,9 +150,10 @@ def main():
             if not secret.startswith("sb_secret_"):
                 raise ValueError("Server-side credential required")
             history_writer=lambda row:record_history(row,secret)
+        include_wake=os.environ.get("NN_MUNICIPAL_WAKE_IMPORTS")=="enabled"
         runner=run
         if history_writer is not None:
-            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret),alert_writer=lambda rows:record_alerts(rows,secret))
+            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret,include_wake),alert_writer=lambda rows:record_alerts(rows,secret),include_wake=include_wake)
         print(json.dumps(monitored_run(args.write,runner=runner,history_writer=history_writer)))
         return 0
     except Exception as exc:

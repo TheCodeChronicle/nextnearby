@@ -5,6 +5,9 @@ on:
       - 'wake_recent_extraction.py'
       - 'test_wake_recent_extraction.py'
       - 'wake_classification.py'
+      - 'wake_sync_adapter.py'
+      - 'run_municipal_sync.py'
+      - 'test_wake_sync_integration.py'
       - 'wake_review_manifest.py'
       - 'test_wake_review_manifest.py'
       - 'test_wake_classification.py'
@@ -19,6 +22,6 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_wake_recent_extraction test_wake_classification test_wake_review_manifest
+      - run: python3 -m unittest test_wake_recent_extraction test_wake_classification test_wake_review_manifest test_wake_sync_integration test_run_municipal_sync
       - run: python3 wake_recent_extraction.py
       - run: python3 wake_review_manifest.py --output "$RUNNER_TEMP/wake-review-manifest.json"
