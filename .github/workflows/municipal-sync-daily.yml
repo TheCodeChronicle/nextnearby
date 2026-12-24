@@ -14,6 +14,8 @@ on:
       - 'probe_expansion_apis.py'
       - 'expansion_classification.py'
       - 'expansion_api_sources.json'
+      - 'municipal_change_detection.py'
+      - 'test_municipal_change_detection.py'
 permissions:
   contents: read
 concurrency:
@@ -35,7 +37,7 @@ jobs:
           done
           python3 -m compileall -q traffic/municipal_sync
       - name: Validate municipal synchronization safeguards
-        run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates test_run_municipal_sync
+        run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates test_run_municipal_sync test_municipal_change_detection
       - name: Retrieve and validate current official source records without database writes
         run: |
           set -eu
