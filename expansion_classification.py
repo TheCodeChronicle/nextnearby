@@ -46,7 +46,16 @@ def classify_energov(attributes, source_id):
     status = norm(attributes.get("STATUS"))
     work = norm(attributes.get("WORK_CLASS") or attributes.get("WORKCLASS"))
     jurisdiction = normalize_jurisdiction(attributes.get("JURISDICTION"))
+    city = normalize_jurisdiction(attributes.get("CITY"))
     flags = []
+    if jurisdiction:
+        if city and city != jurisdiction:
+            flags.append("city_jurisdiction_difference")
+    elif city:
+        # Postal city is useful for investigation, not proof of municipal limits.
+        flags.append("city_only_boundary_unverified")
+    if norm(attributes.get("JURISDICTION")) and not jurisdiction:
+        flags.append("unrecognized_source_jurisdiction")
     category = None
     stage = "unverified"
     excluded = status.startswith(("rejected", "denied", "refund", "withdrawn", "void")) or status in {"admin closed", "permit denied", "review expired", "transfer case", "transfer case to municipality", "stop work order"}
@@ -77,7 +86,7 @@ def classify_energov(attributes, source_id):
         flags.append("unmapped_source_status")
     if not category:
         flags.append("outside_priority_categories")
-    return {"source_key":key,"jurisdiction":jurisdiction,"category":category,
+    return {"source_key":key,"jurisdiction":jurisdiction,"provisional_city":city,"category":category,
             "stage":stage,"review_candidate":bool(key and category and not excluded and stage != "unverified"),
             "opening_verified":False,"publication_allowed":False,"review_flags":flags}
 
