@@ -17,5 +17,50 @@ class ProfileTests(unittest.TestCase):
             if p.get("returnIdsOnly"): return {"objectIds":[1]}
             return {"features":[]}
         with self.assertRaises(ValueError): profile({"id":"test","layer":"https://example.invalid"},fetch)
+    def test_recent_permit_scope_and_fields(self):
+        from datetime import datetime, timezone, timedelta
+        calls = []
+        def fetch(u,p):
+            calls.append(p)
+            if not u.endswith("/query"):
+                return {"objectIdField":"OID","fields":[{"name":f} for f in ("OID","APPLYDATE","ISSUEDATE","FINALIZEDATE","TYPE","CITY","WORK_CLASS")]}
+            if p.get("returnIdsOnly"):
+                return {"objectIds":[1]}
+            return {"features":[{"attributes":{"OID":1,"APPLYDATE":1767225600000,"ISSUEDATE":None,"FINALIZEDATE":None,"TYPE":"Commercial","CITY":"Hope Mills","WORK_CLASS":"New"}}]}
+        before = datetime.now(timezone.utc).date() - timedelta(days=180)
+        r=profile({"id":"cumberland-energov-permits","layer":"https://example.invalid"},fetch)
+        after = datetime.now(timezone.utc).date() - timedelta(days=180)
+        self.assertIn(calls[1]["where"], [f"APPLYDATE >= DATE '{d.isoformat()}'" for d in (before,after)])
+        self.assertEqual(r["query_scope"],calls[1]["where"])
+        self.assertEqual(r["distribution"]["CITY"],{"Hope Mills":1})
+        self.assertEqual(r["distribution"]["WORK_CLASS"],{"New":1})
+        self.assertEqual(r["distribution"]["APPLYDATE"],{"2026-01":1})
+        self.assertFalse(r["publication_allowed"])
+
+    def test_permit_missing_application_date_rejected(self):
+        def fetch(u,p):
+            self.assertFalse(u.endswith("/query"))
+            return {"objectIdField":"OID","fields":[{"name":"OID"}]}
+        with self.assertRaisesRegex(ValueError,"application date"):
+            profile({"id":"cumberland-energov-permits","layer":"https://example.invalid"},fetch)
+
+    def test_duplicate_ids_rejected(self):
+        def fetch(u,p):
+            if not u.endswith("/query"):
+                return {"objectIdField":"OID","fields":[{"name":"OID"}]}
+            return {"objectIds":[1,1]}
+        with self.assertRaises(ValueError):
+            profile({"id":"test","layer":"https://example.invalid"},fetch)
+
+    def test_truncated_batch_rejected(self):
+        def fetch(u,p):
+            if not u.endswith("/query"):
+                return {"objectIdField":"OID","fields":[{"name":"OID"}]}
+            if p.get("returnIdsOnly"):
+                return {"objectIds":[1]}
+            return {"exceededTransferLimit":True,"features":[]}
+        with self.assertRaises(ValueError):
+            profile({"id":"test","layer":"https://example.invalid"},fetch)
+
 if __name__=="__main__":
     unittest.main()
