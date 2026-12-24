@@ -1,14 +1,21 @@
-import {spawn} from 'node:child_process';
+import {spawn,spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 
 const script=fileURLToPath(new URL('./municipal_sync/run_municipal_sync.py',import.meta.url));
 let active=false;
-export function municipalExecutionStatus(){return {active,enabled:process.env.NN_MUNICIPAL_EXECUTION==='enabled'}}
+const runtimeProbe=spawnSync('python3',[script,'--help'],{
+ shell:false,timeout:3000,maxBuffer:8192,encoding:'utf8',
+ env:{PATH:process.env.PATH||'/usr/bin:/bin',PYTHONDONTWRITEBYTECODE:'1'},
+ stdio:['ignore','pipe','ignore']
+});
+const runtimeReady=runtimeProbe.status===0&&typeof runtimeProbe.stdout==='string'&&runtimeProbe.stdout.includes('--record-history')&&runtimeProbe.stdout.includes('--write');
+console.log('NN_MUNICIPAL_RUNTIME '+JSON.stringify({ready:runtimeReady}));
+export function municipalExecutionStatus(){return {active,runtimeReady,enabled:runtimeReady&&process.env.NN_MUNICIPAL_EXECUTION==='enabled'}}
 
 // Fixed executable, fixed script and fixed argument list. Never use a shell.
 // Only the child receives the database credential when it needs to record results.
 export async function executeMunicipalCheck({write=false}={}){
- if(process.env.NN_MUNICIPAL_EXECUTION!=='enabled')return {status:503};
+ if(!municipalExecutionStatus().enabled)return {status:503};
  if(active)return {status:409};
  active=true;
  try{
