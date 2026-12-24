@@ -1,0 +1,18 @@
+name: Johnston subdivision evidence profile
+on:
+  push:
+    paths:
+      - 'johnston_subdivision_profile.py'
+      - 'test_johnston_subdivision_profile.py'
+      - '.github/workflows/johnston-subdivision-profile.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_johnston_subdivision_profile
+      - run: python3 johnston_subdivision_profile.py
