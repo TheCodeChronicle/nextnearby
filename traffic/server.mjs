@@ -170,7 +170,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -195,6 +195,29 @@ async function handle(req,res){
       }catch{return end(502)}
     }
     if(req.url.startsWith('/google/'))return google(req,res);
+    if(req.url==='/development-review/decision'||req.url==='/development-review/history'){
+      // Review mutations and audit history require a current owner session, not the legacy recovery key.
+      if(recovery||!await owner.valid(req))return end(401);
+      if(!configured(process.env))return end(503);
+      try{
+        const x=await boundedJson(req,12000);
+        if(!x||typeof x!=='object'||Array.isArray(x)||typeof x.source_key!=='string'||!/^[a-zA-Z0-9:_-]{1,240}$/.test(x.source_key))return end(400);
+        if(req.url==='/development-review/history'){
+          if(Object.keys(x).length!==1)return end(400);
+          const q=new URLSearchParams({source_key:'eq.'+x.source_key,select:'id,decision,note,created_at',order:'created_at.desc,id.desc',limit:'100'});
+          const r=await fetch(dbBase()+'nn_development_review_events?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
+          if(!r.ok)return end(502);
+          const rows=await r.json();if(!Array.isArray(rows)||rows.length>100)return end(502);
+          res.setHeader('Content-Type','application/json');return end(200,JSON.stringify({events:rows,limit:100}));
+        }
+        const states=['pending','needs_evidence','verified','rejected'];
+        if(Object.keys(x).length!==4||!states.includes(x.expected_status)||!states.includes(x.decision)||x.decision===x.expected_status||typeof x.note!=='string'||!x.note.trim()||x.note.length>2000)return end(400);
+        const r=await fetch(dbBase()+'rpc/nn_record_development_review',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_source_key:x.source_key,p_expected_status:x.expected_status,p_decision:x.decision,p_note:x.note.trim()}),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)return end(502);
+        const changed=await r.json();
+        return end(changed===true?204:changed===false?409:502);
+      }catch{return end(502)}
+    }
     if(req.url==='/development-review/list'){
       if(!configured(process.env))return end(503);
       try{
