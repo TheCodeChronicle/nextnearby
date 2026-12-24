@@ -1026,6 +1026,18 @@
     }
   },
   "baseline": false,
+  "durham_source_coverage": {
+    "boards": {
+      "board of adjustment": "unavailable",
+      "historic preservation commission": "unavailable",
+      "joint city-county planning committee": "unavailable",
+      "planning commission": "unavailable"
+    },
+    "cached_minutes": 41,
+    "checked": "2026-12-24",
+    "council": "available",
+    "minutes": "source_error"
+  },
   "meetings": [
     {
       "board": "Durham City Council Work Session",

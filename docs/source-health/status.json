@@ -2,10 +2,10 @@
   "generated": "2026-12-24",
   "counts": {
     "review": 1,
-    "available": 89,
-    "empty_source": 4,
-    "source_error": 2,
-    "not_connected": 61,
+    "available": 88,
+    "empty_source": 5,
+    "source_error": 3,
+    "not_connected": 60,
     "unknown": 0
   },
   "sources": [
@@ -76,8 +76,8 @@
     },
     {
       "area": "Apex",
-      "source": "Meeting agendas",
-      "status": "not_connected",
+      "source": "Agenda links",
+      "status": "empty_source",
       "url": "../apex/#agendas",
       "checked": "2026-12-21",
       "last_success": null,
@@ -463,6 +463,18 @@
       "archive_gaps": [],
       "access_denials": {
         "www.durhamnc.gov": 403
+      },
+      "durham_coverage": {
+        "boards": {
+          "board of adjustment": "unavailable",
+          "historic preservation commission": "unavailable",
+          "joint city-county planning committee": "unavailable",
+          "planning commission": "unavailable"
+        },
+        "cached_minutes": 41,
+        "checked": "2026-12-24",
+        "council": "available",
+        "minutes": "source_error"
       }
     },
     {
@@ -1763,7 +1775,7 @@
       "count": 14,
       "issues": [],
       "last_success": "2026-12-24",
-      "status": "available"
+      "status": "source_error"
     }
   ]
 }
