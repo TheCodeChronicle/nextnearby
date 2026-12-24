@@ -28,7 +28,7 @@ test('private API authorization and response security',async t=>{
  const hash=createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64');
  assert.ok(root.headers.get('content-security-policy').includes("script-src 'sha256-"+hash+"'"));
  new Function(script);
- for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check']){
+ for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts']){
  const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
  }
  const r=await fetch(base+'/security-health',{method:'POST',headers:{Authorization:'Bearer '+key}});
@@ -43,7 +43,7 @@ test('private API authorization and response security',async t=>{
  assert.equal(queue.status,503); // no database configured in test process
  assert.equal(queue.headers.get('cache-control'),'no-store');
  // Even an enabled legacy report key cannot access review decisions or notes.
- for(const path of ['/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check']){
+ for(const path of ['/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts']){
   const response=await fetch(base+path,{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({source_key:'test:fixture',expected_status:'pending',decision:'verified',note:'Synthetic test'})});
   assert.equal(response.status,401,path);
   assert.equal(response.headers.get('cache-control'),'no-store');
@@ -61,7 +61,7 @@ test('recovery key cannot authorize private routes in retired mode',async t=>{
  t.after(()=>child.kill());
  const base='http://127.0.0.1:'+port;
  for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
- for(const path of ['/report','/vault','/security-health','/google/status','/tips/list','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check']){
+ for(const path of ['/report','/vault','/security-health','/google/status','/tips/list','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts']){
   const response=await fetch(base+path,{method:'POST',headers:{Authorization:'Bearer '+key}});
   assert.equal(response.status,401,path);
  }

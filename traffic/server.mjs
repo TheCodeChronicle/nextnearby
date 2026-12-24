@@ -171,7 +171,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -233,6 +233,24 @@ async function handle(req,res){
         if(outcome.status!==200)return end(outcome.status);
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify(outcome.result));
+      }catch{return end(502)}
+    }
+    if(req.url==='/municipal-sync/alerts'){
+      if(recovery)return end(401);
+      if(!configured(process.env))return end(503);
+      try{
+        const input=await boundedJson(req,1024);
+        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>k!=='page'))return end(400);
+        const page=input.page??1;
+        if(!Number.isSafeInteger(page)||page<1||page>400)return end(400);
+        const size=25;
+        const q=new URLSearchParams({select:'fingerprint,source_key,changed_fields,previous_values,observed_values,detected_at',order:'detected_at.desc,fingerprint.asc',limit:String(size+1),offset:String((page-1)*size)});
+        const r=await fetch(dbBase()+'nn_municipal_change_alerts?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)return end(502);
+        const rows=await r.json();
+        if(!Array.isArray(rows)||rows.length>size+1)return end(502);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({alerts:rows.slice(0,size),page,has_more:rows.length>size,publication_allowed:false}));
       }catch{return end(502)}
     }
     if(req.url==='/municipal-sync/history'){
