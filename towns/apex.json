@@ -4,7 +4,9 @@
   "county": "Wake",
   "base": "https://www.apexnc.org",
   "agendas": {
-    "type": "none"
+    "type": "board_index",
+    "page": "https://www.apexnc.org/182/Planning-Board",
+    "metadata_only": true
   },
   "meetings": {
     "type": "ics",
@@ -44,6 +46,7 @@
         "technical review",
         "Technical Review Committee"
       ]
-    ]
+    ],
+    "agenda_links_only": true
   }
 }
