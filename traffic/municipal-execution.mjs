@@ -1,0 +1,44 @@
+import {spawn} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+
+const script=fileURLToPath(new URL('./municipal_sync/run_municipal_sync.py',import.meta.url));
+let active=false;
+export function municipalExecutionStatus(){return {active,enabled:process.env.NN_MUNICIPAL_EXECUTION==='enabled'}}
+
+// Fixed executable, fixed script and fixed argument list. Never use a shell.
+// Only the child receives the database credential when it needs to record results.
+export async function executeMunicipalCheck({write=false}={}){
+ if(process.env.NN_MUNICIPAL_EXECUTION!=='enabled')return {status:503};
+ if(active)return {status:409};
+ active=true;
+ try{
+  const result=await new Promise(resolve=>{
+   let child;
+   let settled=false,output='',oversized=false;
+   const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(value)};
+   const timer=setTimeout(()=>{if(child)child.kill('SIGKILL');finish({status:504})},240000);
+   try{
+    child=spawn('python3',[script,...(write?['--write']:['--record-history'])],{
+     shell:false,stdio:['ignore','pipe','ignore'],
+     env:{PATH:process.env.PATH||'/usr/bin:/bin',PYTHONUNBUFFERED:'1',NN_SUPABASE_SECRET:process.env.NN_SUPABASE_SECRET||''}
+    });
+    child.on('error',()=>finish({status:503}));
+    child.stdout.on('data',chunk=>{
+     if(output.length+chunk.length>16384){oversized=true;child.kill('SIGKILL');return}
+     output+=chunk.toString('utf8');
+    });
+    child.on('close',code=>{
+     if(code!==0||oversized)return finish({status:502});
+     try{
+      const d=JSON.parse(output.trim());
+      if(d.mode!==(write?'write':'dry-run')||d.publication_allowed!==false||
+       !Number.isSafeInteger(d.candidates)||d.candidates<1||d.candidates>20000||
+       (write&&d.confirmed!==d.candidates))return finish({status:502});
+      finish({status:200,result:{mode:d.mode,candidates:d.candidates,confirmed:write?d.confirmed:null,publication_allowed:false}});
+     }catch{finish({status:502})}
+    });
+   }catch{finish({status:503})}
+  });
+  return result;
+ }finally{active=false}
+}
