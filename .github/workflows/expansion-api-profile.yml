@@ -11,6 +11,8 @@ on:
       - 'test_expansion_classification.py'
       - 'test_profile_expansion_apis.py'
       - 'expansion_api_sources.json'
+      - 'sync_development_candidates.py'
+      - 'test_sync_development_candidates.py'
       - '.github/workflows/expansion-api-profile.yml'
 permissions:
   contents: read
@@ -22,8 +24,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification
+      - run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates
       - run: python3 profile_expansion_apis.py --output "$RUNNER_TEMP/expansion-profile.json"
+      - run: python3 sync_development_candidates.py "$RUNNER_TEMP/expansion-profile.json"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
