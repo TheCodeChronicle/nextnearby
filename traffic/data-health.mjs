@@ -37,6 +37,9 @@ export function dataHealth({source,town,registry,projects},asOf){
    issues:Array.isArray(s.issues)?s.issues.filter(x=>typeof x==="string"&&x.length<=200).slice(0,100):[],
    pendingCaseIds:Array.isArray(s.pending_case_ids)?s.pending_case_ids.filter(v=>typeof v==="string"&&/^[A-Z0-9-]{3,40}$/.test(v)):[],lastSuccess:s.last_success||null,checked:s.checked||null}];
  }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
+ const rawDurham=source.sources.find(s=>s.area==="Durham"&&s.durham_coverage)?.durham_coverage;
+ const validStatus=v=>["available","unavailable","source_error","empty_source"].includes(v)?v:"unknown";
+ const durhamCoverage=rawDurham?{checked:typeof rawDurham.checked==="string"?rawDurham.checked:null,council:validStatus(rawDurham.council),boards:Object.fromEntries(["board of adjustment","historic preservation commission","joint city-county planning committee","planning commission"].map(name=>[name,validStatus(rawDurham.boards?.[name])])),minutes:validStatus(rawDurham.minutes),cachedMinutes:Number.isSafeInteger(rawDurham.cached_minutes)&&rawDurham.cached_minutes>=0?rawDurham.cached_minutes:0}:null;
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
  const gaps=new Map();
@@ -49,7 +52,7 @@ export function dataHealth({source,town,registry,projects},asOf){
   gaps.get(label).push(String(s.area));
  }
  const audit=[...gaps].map(([label,names])=>({label,names:names.sort()}));
- return {releaseLedger,audit,freshness,sourceQueue,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ return {releaseLedger,audit,freshness,sourceQueue,durhamCoverage,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
