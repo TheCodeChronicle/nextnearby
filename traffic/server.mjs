@@ -198,13 +198,26 @@ async function handle(req,res){
     if(req.url==='/development-review/list'){
       if(!configured(process.env))return end(503);
       try{
-        const q=new URLSearchParams({select:'source_key,source_id,jurisdiction,provisional_city,category,stage,evidence_url,review_status,first_seen_at,last_seen_at,review_flags',order:'last_seen_at.desc,source_key.asc',limit:'100'});
+        const input=await boundedJson(req);
+        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).some(k=>!['page','category','status','search'].includes(k)))return end(400);
+        const page=input.page??1,category=input.category??'',status=input.status??'',search=input.search??'';
+        const categories=['','development_review','rezoning','subdivision','commercial_building','commercial_zoning'];
+        const statuses=['','pending','needs_evidence','rejected','verified'];
+        if(!Number.isSafeInteger(page)||page<1||page>400||!categories.includes(category)||!statuses.includes(status)||typeof search!=='string'||search.length>80||!/^[a-zA-Z0-9 :_-]*$/.test(search))return end(400);
+        const pageSize=25,offset=(page-1)*pageSize;
+        const q=new URLSearchParams({select:'source_key,source_id,jurisdiction,provisional_city,category,stage,evidence_url,review_status,first_seen_at,last_seen_at,review_flags',order:'source_key.asc',limit:String(pageSize+1),offset:String(offset)});
+        if(category)q.set('category','eq.'+category);
+        if(status)q.set('review_status','eq.'+status);
+        if(search.trim()){
+          const term=search.trim().replaceAll('_','\\_');
+          q.set('or','(source_key.ilike.*'+term+'*,jurisdiction.ilike.*'+term+'*,provisional_city.ilike.*'+term+'*)');
+        }
         const r=await fetch(dbBase()+'nn_development_candidates?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
         if(!r.ok)return end(502);
         const data=await r.json();
-        if(!Array.isArray(data)||data.length>100)return end(502);
+        if(!Array.isArray(data)||data.length>pageSize+1)return end(502);
         res.setHeader('Content-Type','application/json');
-        return end(200,JSON.stringify({records:data,limit:100,publication_allowed:false}));
+        return end(200,JSON.stringify({records:data.slice(0,pageSize),page,limit:pageSize,has_more:data.length>pageSize&&page<400,publication_allowed:false}));
       }catch{return end(502)}
     }
     if(req.url==='/security-health'){
