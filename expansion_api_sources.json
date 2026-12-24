@@ -71,6 +71,25 @@
       "geometry": "line",
       "freshness": "2026-12-20 live extraction: 1943 features and distinct TIP IDs; staging only",
       "publication_allowed": false
+    },
+    {
+      "id": "cumberland-energov-plans",
+      "region": "nc-fayetteville",
+      "jurisdiction": "Cumberland County",
+      "layer": "https://gis.co.cumberland.nc.us/server/rest/services/Planning/Permits/MapServer/0",
+      "fields": [
+        "OBJECTID",
+        "PLAN_NUM",
+        "TYPE",
+        "WORKCLASS",
+        "STATUS",
+        "APP_DATE",
+        "COMP_DATE",
+        "CITY"
+      ],
+      "purpose": "planning_cases",
+      "freshness": "Official layer metadata verified; record retrieval pending",
+      "publication_allowed": false
     }
   ]
 }
