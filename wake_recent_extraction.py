@@ -13,7 +13,7 @@ CONFIG = {
     "cary-development-plans": ("ApplicationDate", "ApplicationNumber", "Status", "UseCategory"),
 }
 
-def extract(source, fetch=request, now=None):
+def extract(source, fetch=request, now=None, include_candidates=False):
     date, identifier, status, category = CONFIG[source["id"]]
     cutoff = ((now or datetime.now(timezone.utc)) - timedelta(days=365)).strftime("%Y-%m-%d")
     url = source["layer"]
@@ -57,9 +57,13 @@ def extract(source, fetch=request, now=None):
     summary={k:v for k,v in staged.items() if k!="candidates"}
     summary["candidate_count"]=len(staged["candidates"])
     summary["candidate_categories"]=dict(Counter(r["category"] for r in staged["candidates"]))
-    return {"staging_summary":summary,"source":source["id"],"cutoff":cutoff,"rows":len(seen),"unique_case_ids":len(keys),
+    result = {"staging_summary":summary,"source":source["id"],"cutoff":cutoff,"rows":len(seen),"unique_case_ids":len(keys),
             "repeated_case_rows":sum(n-1 for n in keys.values()),"missing_case_ids":missing,
             "status_counts":dict(labels),"category_counts":dict(categories),"publication_allowed":False}
+
+    if include_candidates:
+        result["candidates"] = staged["candidates"]
+    return result
 
 if __name__=="__main__":
     sources=json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]
