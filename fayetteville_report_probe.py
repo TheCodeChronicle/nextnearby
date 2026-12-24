@@ -60,10 +60,36 @@ def inspect(raw):
     return {"headers": rows[0], "data_rows": sum(bool(any(c.strip() for c in row)) for row in rows[1:]),
             "inconsistent_width_rows": sum(len(row) != len(rows[0]) for row in rows[1:] if any(c.strip() for c in row))}
 
-SAMPLES = [
-    "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/weekly-building-report-12-06-2026-thru-12-12-2026.csv",
-    "https://www.fayettevillenc.gov/files/sharedassets/main/v/1/monthly-building-report-november-2026.csv",
-]
+def select_reports(urls, today=None):
+    """Choose the newest dated report of each frequency, never a future report."""
+    today = today or datetime.now(timezone.utc).date()
+    choices = {}
+    months = {name.lower(): i for i, name in enumerate(
+        ("January", "February", "March", "April", "May", "June",
+         "July", "August", "September", "October", "November", "December"), 1)}
+    for url in urls:
+        if not approved(url):
+            continue
+        name = urlsplit(url).path.rsplit("/", 1)[-1].lower()
+        weekly = re.fullmatch(r"weekly-building-(?:permit-)?report-(\d{1,2}-\d{1,2}-\d{4})-thru-(\d{1,2}-\d{1,2}-\d{4})\.csv", name)
+        monthly = re.fullmatch(r"monthly-building-(?:permit-)?report-([a-z]+)-(\d{4})\.csv", name)
+        try:
+            if weekly:
+                first, last = (datetime.strptime(v, "%m-%d-%Y").date() for v in weekly.groups())
+                if first > last or (last-first).days > 7:
+                    continue
+                kind, stamp = "weekly", last
+            elif monthly and monthly[1] in months:
+                kind = "monthly"
+                stamp = datetime(int(monthly[2]), months[monthly[1]], 1).date()
+            else:
+                continue
+        except ValueError:
+            continue
+        if stamp <= today and (kind not in choices or (stamp, url) > choices[kind]):
+            choices[kind] = (stamp, url)
+    return [choices[kind][1] for kind in ("weekly", "monthly") if kind in choices]
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -81,9 +107,15 @@ def main():
             result["errors"].append("No report links detected")
     except (OSError, ValueError) as exc:
         result["errors"].append(str(exc))
-    for url in SAMPLES:
+    selected = select_reports(result["reports"])
+    if len(selected) != 2:
+        result["errors"].append("Current weekly and monthly report links not both identified")
+    for url in selected:
         try:
-            result["samples"].append({"url":url, **inspect(fetch(url))})
+            summary = inspect(fetch(url))
+            if summary["data_rows"] == 0 or summary["inconsistent_width_rows"]:
+                raise ValueError("Empty or inconsistent CSV report")
+            result["samples"].append({"url":url, **summary})
         except (OSError, ValueError, csv.Error) as exc:
             result["samples"].append({"url":url,"error":str(exc)})
     output.write_text(json.dumps(result, indent=2)+"\n", encoding="utf-8")
