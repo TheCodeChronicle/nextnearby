@@ -7,6 +7,8 @@ on:
       - 'harnett_recent_extraction.py'
       - 'harnett_classification.py'
       - 'test_harnett_classification.py'
+      - 'harnett_sync_adapter.py'
+      - 'test_harnett_sync_adapter.py'
       - '.github/workflows/harnett-municipal-validation.yml'
   workflow_dispatch:
 permissions:
@@ -17,5 +19,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_harnett_classification
+      - run: python3 -m unittest test_harnett_classification test_harnett_sync_adapter
       - run: python3 harnett_recent_extraction.py
+      - name: Validate live review manifest without database writes
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from harnett_sync_adapter import prepare_harnett
+          rows=prepare_harnett(json.loads(Path('expansion_api_sources.json').read_text())['sources'])
+          print(json.dumps({'validated_candidates':len(rows),'publication_allowed':False}))
+          PY
