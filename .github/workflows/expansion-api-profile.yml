@@ -13,6 +13,8 @@ on:
       - 'expansion_api_sources.json'
       - 'sync_development_candidates.py'
       - 'test_sync_development_candidates.py'
+      - 'run_municipal_sync.py'
+      - 'test_run_municipal_sync.py'
       - '.github/workflows/expansion-api-profile.yml'
 permissions:
   contents: read
@@ -24,7 +26,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates
+      - run: python3 -m unittest -v test_profile_expansion_apis test_expansion_classification test_sync_development_candidates test_run_municipal_sync
       - run: python3 profile_expansion_apis.py --output "$RUNNER_TEMP/expansion-profile.json"
       - run: python3 sync_development_candidates.py "$RUNNER_TEMP/expansion-profile.json"
       - uses: actions/upload-artifact@v4
