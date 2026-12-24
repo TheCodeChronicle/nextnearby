@@ -3,12 +3,38 @@ import argparse
 import json
 import os
 import urllib.request
+from urllib.parse import urlencode
+from municipal_change_detection import compare, FIELDS
 from datetime import datetime, timezone
 from collections import Counter
 from profile_expansion_apis import ROOT, profile
 from sync_development_candidates import SOURCES, prepare, sync, submit, NoRedirect, ENDPOINT
 
-def run(write=False, fetch_profile=profile, writer=None):
+def stored_snapshot(secret):
+    if not secret.startswith("sb_secret_"):
+        raise ValueError("Server-side credential required")
+    base=ENDPOINT.rsplit("/rpc/",1)[0]+"/nn_development_candidates"
+    rows=[]
+    for offset in range(0,20500,500):
+        query=urlencode({"select":",".join(("source_key",*FIELDS)),
+            "source_id":"in.("+",".join(sorted(SOURCES))+")",
+            "order":"source_key.asc","limit":"500","offset":str(offset)})
+        req=urllib.request.Request(base+"?"+query,headers={"apikey":secret})
+        with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as response:
+            raw=response.read(2_000_001)
+        if len(raw)>2_000_000:
+            raise ValueError("Snapshot response too large")
+        page=json.loads(raw)
+        if not isinstance(page,list) or len(page)>500:
+            raise ValueError("Invalid snapshot response")
+        rows.extend(page)
+        if len(rows)>20000:
+            raise ValueError("Snapshot record limit exceeded")
+        if len(page)<500:
+            return rows
+    raise ValueError("Snapshot completeness unconfirmed")
+
+def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None):
     sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in SOURCES]
     if len(sources)!=len(SOURCES) or {s["id"] for s in sources}!=SOURCES:
         raise ValueError("Source registry incomplete")
@@ -21,6 +47,10 @@ def run(write=False, fetch_profile=profile, writer=None):
         "publication_allowed":False,
         "conflicts":sum(p["staging_summary"].get("conflicts",0) for p in profiles),
         "duplicate_groups":sum(p["staging_summary"].get("duplicates",0) for p in profiles)}
+    if snapshot_reader is not None:
+        delta=compare(rows,snapshot_reader())
+        result["changes"]={k:len(delta[k]) for k in ("new","changed","unchanged","not_observed")}
+        result["changed_field_counts"]=delta["changed_field_counts"]
     if write:
         if writer is None:
             secret=os.environ.get("NN_SUPABASE_SECRET","")
@@ -76,7 +106,10 @@ def main():
             if not secret.startswith("sb_secret_"):
                 raise ValueError("Server-side credential required")
             history_writer=lambda row:record_history(row,secret)
-        print(json.dumps(monitored_run(args.write,history_writer=history_writer)))
+        runner=run
+        if history_writer is not None:
+            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret))
+        print(json.dumps(monitored_run(args.write,runner=runner,history_writer=history_writer)))
         return 0
     except Exception as exc:
         print(json.dumps({"status":"failed","error_type":type(exc).__name__}))

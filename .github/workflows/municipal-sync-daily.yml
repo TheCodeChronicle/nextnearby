@@ -32,7 +32,7 @@ jobs:
       - name: Verify Render deployment package matches tested source
         run: |
           set -eu
-          for f in run_municipal_sync.py sync_development_candidates.py profile_expansion_apis.py probe_expansion_apis.py expansion_classification.py expansion_api_sources.json; do
+          for f in run_municipal_sync.py sync_development_candidates.py profile_expansion_apis.py probe_expansion_apis.py expansion_classification.py expansion_api_sources.json municipal_change_detection.py; do
             cmp "$f" "traffic/municipal_sync/$f"
           done
           python3 -m compileall -q traffic/municipal_sync
