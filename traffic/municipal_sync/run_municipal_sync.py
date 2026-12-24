@@ -4,7 +4,7 @@ import json
 import os
 import urllib.request
 from urllib.parse import urlencode
-from municipal_change_detection import compare, FIELDS
+from municipal_change_detection import compare, build_alerts, FIELDS
 from datetime import datetime, timezone
 from collections import Counter
 from profile_expansion_apis import ROOT, profile
@@ -34,7 +34,7 @@ def stored_snapshot(secret):
             return rows
     raise ValueError("Snapshot completeness unconfirmed")
 
-def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None):
+def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None):
     sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in SOURCES]
     if len(sources)!=len(SOURCES) or {s["id"] for s in sources}!=SOURCES:
         raise ValueError("Source registry incomplete")
@@ -48,9 +48,15 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None):
         "conflicts":sum(p["staging_summary"].get("conflicts",0) for p in profiles),
         "duplicate_groups":sum(p["staging_summary"].get("duplicates",0) for p in profiles)}
     if snapshot_reader is not None:
-        delta=compare(rows,snapshot_reader())
+        previous=snapshot_reader()
+        delta=compare(rows,previous)
+        if alert_writer is not None:
+            alerts=build_alerts(rows,previous)
+            alert_writer(alerts)
         result["changes"]={k:len(delta[k]) for k in ("new","changed","unchanged","not_observed")}
         result["changed_field_counts"]=delta["changed_field_counts"]
+    elif alert_writer is not None:
+        raise ValueError("Alert writer requires comparison snapshot")
     if write:
         if writer is None:
             secret=os.environ.get("NN_SUPABASE_SECRET","")
@@ -59,6 +65,20 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None):
             writer=lambda batch:submit(batch,secret)
         result["confirmed"]=sync(rows,writer)
     return result
+
+def record_alerts(rows,secret):
+    if not secret.startswith("sb_secret_"):
+        raise ValueError("Server-side credential required for alerts")
+    if len(rows)>20000:
+        raise ValueError("Alert limit exceeded")
+    url=ENDPOINT.rsplit("/rpc/",1)[0]+"/nn_municipal_change_alerts?on_conflict=fingerprint"
+    for offset in range(0,len(rows),100):
+        batch=rows[offset:offset+100]
+        request=urllib.request.Request(url,data=json.dumps(batch).encode("utf-8"),
+            headers={"apikey":secret,"Content-Type":"application/json","Prefer":"resolution=ignore-duplicates,return=minimal"},method="POST")
+        with urllib.request.build_opener(NoRedirect()).open(request,timeout=15) as response:
+            if response.status not in (200,201,204):
+                raise RuntimeError("Alert batch write unconfirmed")
 
 def record_history(row, secret):
     if not secret.startswith("sb_secret_"):
@@ -115,7 +135,7 @@ def main():
             history_writer=lambda row:record_history(row,secret)
         runner=run
         if history_writer is not None:
-            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret))
+            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret),alert_writer=lambda rows:record_alerts(rows,secret))
         print(json.dumps(monitored_run(args.write,runner=runner,history_writer=history_writer)))
         return 0
     except Exception as exc:

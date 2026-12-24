@@ -1,6 +1,6 @@
 import unittest
 from copy import deepcopy
-from municipal_change_detection import compare
+from municipal_change_detection import compare, build_alerts
 
 def candidate(key="plans:1"):
     return {"source_key":key,"source_id":"plans","jurisdiction":"Town A",
@@ -51,5 +51,24 @@ class ChangeDetectionTests(unittest.TestCase):
         del a["stage"]
         with self.assertRaises(ValueError):
             compare([a],[])
+    def test_alert_fingerprint_and_values(self):
+        old=candidate()
+        new=deepcopy(old)
+        new["stage"]="planning_approved"
+        alert=build_alerts([new],[old])[0]
+        self.assertEqual(alert["previous_values"],{"stage":"planning_review"})
+        self.assertEqual(alert["observed_values"],{"stage":"planning_approved"})
+        self.assertEqual(len(alert["fingerprint"]),64)
+        self.assertEqual(build_alerts([new],[old]),[alert])
+        self.assertNotEqual(build_alerts([old],[new])[0]["fingerprint"],alert["fingerprint"])
+    def test_alert_excludes_new_and_missing(self):
+        self.assertEqual(build_alerts([candidate("plans:2")],[candidate()]),[])
+    def test_alert_flags_canonical(self):
+        old=candidate()
+        new=deepcopy(old)
+        new["review_flags"]=["b","a"]
+        first=build_alerts([new],[old])
+        new["review_flags"]=["a","b","a"]
+        self.assertEqual(first,build_alerts([new],[old]))
 if __name__=="__main__":
     unittest.main()

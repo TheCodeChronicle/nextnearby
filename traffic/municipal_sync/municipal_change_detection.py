@@ -1,5 +1,7 @@
 """Compare current review candidates with a prior snapshot without modifying either."""
 from collections import Counter
+import hashlib
+import json
 
 FIELDS=("source_id","jurisdiction","provisional_city","category","stage","review_flags")
 
@@ -46,3 +48,19 @@ def compare(current, previous):
     return {"new":added,"changed":changed,"unchanged":unchanged,
         "not_observed":not_observed,"changed_field_counts":dict(counts),
         "publication_allowed":False}
+
+def build_alerts(current,previous):
+    delta=compare(current,previous)
+    incoming,stored=index(current),index(previous)
+    alerts=[]
+    for change in delta["changed"]:
+        key=change["source_key"]
+        fields=sorted(change["changed_fields"])
+        def values(row):
+            return {f:sorted(set(row[f])) if f=="review_flags" else row[f] for f in fields}
+        item={"source_key":key,"changed_fields":fields,
+              "previous_values":values(stored[key]),"observed_values":values(incoming[key])}
+        encoded=json.dumps(item,sort_keys=True,separators=(",",":"),ensure_ascii=False).encode("utf-8")
+        item["fingerprint"]=hashlib.sha256(encoded).hexdigest()
+        alerts.append(item)
+    return alerts

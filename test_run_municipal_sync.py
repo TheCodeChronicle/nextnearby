@@ -46,6 +46,22 @@ class MunicipalRunnerTests(unittest.TestCase):
         self.assertEqual(result["changes"],{"new":0,"changed":1,"unchanged":1,"not_observed":0})
         self.writer.assert_not_called()
 
+    def test_alert_writer_only_receives_changed_records(self):
+        previous=prepare(list(self.profiles.values()))
+        previous[0]["stage"]="planning_review"
+        alerts=Mock()
+        result=run(fetch_profile=self.fetch,writer=self.writer,snapshot_reader=lambda:previous,alert_writer=alerts)
+        self.assertEqual(result["changes"]["changed"],1)
+        self.assertEqual(len(alerts.call_args.args[0]),1)
+        self.writer.assert_not_called()
+
+    def test_alert_failure_blocks_candidate_write(self):
+        previous=prepare(list(self.profiles.values()))
+        previous[0]["stage"]="planning_review"
+        with self.assertRaises(OSError):
+            run(write=True,fetch_profile=self.fetch,writer=self.writer,snapshot_reader=lambda:previous,alert_writer=Mock(side_effect=OSError("unavailable")))
+        self.writer.assert_not_called()
+
     def test_snapshot_failure_blocks_write(self):
         reader=Mock(side_effect=OSError("unavailable"))
         with self.assertRaises(OSError):
