@@ -138,6 +138,19 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(coverage["cached_minutes"], 1)
 
 
+    def test_apex_date_from_document_filename(self):
+        import municipal_packets
+        base = "https://www.apexnc.org"
+        good = '<a href="/DocumentCenter/View/12345/12142026-Planning-Board-Agenda">Planning Board Agenda (PDF)</a>'
+        bad = good.replace("12142026", "02312026")
+        external = good.replace('href="/', 'href="https://example.org/')
+        rows, docs = municipal_packets.apex_planning(good + bad + external, base, DAY)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["meeting_date"], "2026-12-14")
+        self.assertEqual(docs, [])
+        with self.assertRaises(ValueError):
+            municipal_packets.apex_planning(bad, base, DAY)
+
     def test_apex_planning_agendas_and_minutes(self):
         import municipal_packets
         base = "https://www.apexnc.org"
