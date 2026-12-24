@@ -87,3 +87,25 @@ def dated_links(page, base, slug, today):
         elif day <= today.isoformat() and today.year-1 <= int(day[:4]):
             minutes[url] = dict(date=day,label=board+" minutes",url=url)
     return list(rows.values()), list(minutes.values())
+
+
+def apex_planning(page, base, today):
+    """Collect explicitly dated Planning Board agenda links, not inferred minutes."""
+    rows = {}
+    for raw, markup in re.findall(r"""<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>""", page, re.I|re.S):
+        label = text(markup)
+        if not re.search(r"\bplanning board agenda\b", label, re.I) or re.search(r"cancel|schedule",label,re.I):
+            continue
+        stamp = re.search(r"([A-Za-z]+ \d{1,2},? 20\d\d)",label)
+        day = name_date(stamp[1]) if stamp else None
+        link = urljoin(base, html.unescape(raw))
+        u = urlsplit(link)
+        if not day or u.scheme != "https" or u.netloc not in ("apexnc.org","www.apexnc.org") or not re.fullmatch(r"/DocumentCenter/View/\d+(?:/[^?#]*)?",u.path,re.I):
+            continue
+        if abs((date.fromisoformat(day)-today).days)>180:
+            continue
+        item = agenda("Planning Board",day,link)
+        rows[item["id"]] = item
+    if not rows:
+        raise ValueError("No verified Apex planning agenda links")
+    return list(rows.values()), []
