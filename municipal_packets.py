@@ -125,3 +125,36 @@ def apex_planning(page, base, today):
     if not rows:
         raise ValueError("No verified Apex planning agenda links")
     return list(rows.values()), list(minutes.values())
+
+
+def zebulon_agendas(page, base, today):
+    """Index dated official agenda PDFs only; do not infer meetings from notices."""
+    rows = {}
+    for raw in HREF_RE.findall(page):
+        link = document(base, raw, "/sites/default/files/uploads/")
+        if not link:
+            continue
+        filename = urlsplit(link).path.rsplit("/",1)[-1]
+        if not re.search(r"agenda",filename,re.I) or re.search(r"cancel|minutes",filename,re.I):
+            continue
+        stamp = re.match(r"(\d{1,2})[.-](\d{1,2})[.-](20\d{2})",filename)
+        if not stamp:
+            continue
+        try:
+            day = date(int(stamp[3]),int(stamp[1]),int(stamp[2]))
+        except ValueError:
+            continue
+        if abs((today-day).days)>365:
+            continue
+        # Do not assign an unnamed packet to a particular board.
+        if re.search(r"planning[-_ ]board",filename,re.I):
+            board = "Planning Board"
+        elif re.search(r"(?:^|[-_])(?:boc|commissioners)(?:[-_.]|$)",filename,re.I):
+            board = "Board of Commissioners"
+        else:
+            board = "Municipal meeting (board unverified)"
+        item = agenda(board,day.isoformat(),link)
+        rows.setdefault(item["id"],item)
+    if not rows:
+        raise ValueError("No dated official Zebulon agenda PDFs in index")
+    return list(rows.values()), []
