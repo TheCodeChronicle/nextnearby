@@ -1,9 +1,9 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
-const els={};class E{constructor(t,v=''){this.value=v;this.style={};this.items=[]}append(n){this.items.push(n)}add(n){this.append(n)}replaceChildren(...items){this.items=items}focus(){}reset(){}querySelector(){return new E()}get childElementCount(){return this.items.length}setAttribute(){}}
+const els={};class E{constructor(t,v=''){this.value=v;this.style={};this.dataset={};this.classList={add(){},remove(){}};this.items=[]}append(n){this.items.push(n)}add(n){this.append(n)}replaceChildren(...items){this.items=items}focus(){}reset(){}querySelector(){return new E()}get childElementCount(){return this.items.length}setAttribute(){}}
 const getElementById=k=>els[k]??=new E();
 getElementById('rank').value='view';
 let cipher=null;
-const ctx={window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:()=>cipher,setItem:(k,v)=>cipher=v},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[]},Option:E};
+const ctx={window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:k=>k==='nn-seo-mode'?null:cipher,setItem:(k,v)=>{if(k!=='nn-seo-mode')cipher=v}},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[]},Option:E};
 const code=require('fs').readFileSync('traffic/dashboard.html','utf8').split('<script>')[1].split('</script>')[0];
 vm.runInNewContext(code,ctx);
 getElementById('searchMetric').value='impressions';

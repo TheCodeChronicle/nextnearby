@@ -51,13 +51,14 @@ try:
               const quality=add(document.querySelector('#qualityReview'),'');
               const repair=add(document.querySelector('#sourceRepairQueue'),'source-repair-list');
               const table=add(document.querySelector('#seoTables'),'googleTable');
-              for(const n of [chart,trend,quality,repair,table,...['#entries','#seoIssues','#dataHealthAreas','#tipsRows','#flow .scroll'].map(s=>document.querySelector(s))]){
+              const mobile=add(document.querySelector('#seoTables'),'seoMobileCards');
+              for(const n of [chart,trend,quality,repair,table,mobile,...['#entries','#seoIssues','#dataHealthAreas','#tipsRows','#flow .scroll'].map(s=>document.querySelector(s))]){
                 const inner=add(n,'');inner.style.height='1000px';inner.textContent='Synthetic layout fixture';
               }
             }""")
             result=page.evaluate("""()=>{
               const selectors=['#charts article','#entries','#audience .trend','#seoIssues','#dataHealthAreas','#qualityReview>div','#tipsRows','.source-repair-list','#flow .scroll','#seoTables .googleTable','.heat'];
-              return {containers:selectors.flatMap(s=>Array.from(document.querySelectorAll(s)).map(n=>({selector:s,overflow:getComputedStyle(n).overflowY,max:getComputedStyle(n).maxHeight,scroll:n.scrollHeight-n.clientHeight}))),pageHeight:document.scrollingElement.scrollHeight,windowHeight:innerHeight}
+              return {containers:selectors.flatMap(s=>Array.from(document.querySelectorAll(s)).filter(n=>n.getClientRects().length).map(n=>({selector:s,overflow:getComputedStyle(n).overflowY,max:getComputedStyle(n).maxHeight,scroll:n.scrollHeight-n.clientHeight}))),pageHeight:document.scrollingElement.scrollHeight,windowHeight:innerHeight}
             }""")
             if width<=900:
                 assert result["pageHeight"]>result["windowHeight"],(width,result)
