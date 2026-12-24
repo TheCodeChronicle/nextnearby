@@ -156,6 +156,23 @@ class SourceRecovery(unittest.TestCase):
         with self.assertRaises(ValueError):
             municipal_packets.apex_planning(external, base, DAY)
 
+    def test_zebulon_official_agenda_links(self):
+        import municipal_packets
+        base = "https://www.townofzebulon.org"
+        good = '<a href="/sites/default/files/uploads/12-17-2026-boc-agenda.pdf">Agenda</a>'
+        invalid = good.replace("12-17-2026", "02-31-2026")
+        cancelled = good.replace("boc-agenda", "boc-cancelled-agenda")
+        minutes = good.replace("boc-agenda", "boc-minutes")
+        external = good.replace('href="/', 'href="https://example.org/')
+        unknown = good.replace("boc-agenda", "agenda")
+        rows, docs = municipal_packets.zebulon_agendas(good*2 + invalid + cancelled + minutes + external + unknown, base, DAY)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual({r["board"] for r in rows}, {"Board of Commissioners", "Municipal meeting (board unverified)"})
+        self.assertTrue(all(r["meeting_date"] == "2026-12-17" and r["metadata_only"] for r in rows))
+        self.assertEqual(docs, [])
+        with self.assertRaises(ValueError):
+            municipal_packets.zebulon_agendas(external + invalid + cancelled, base, DAY)
+
     def test_addressnc_transient_retry_and_access_denial(self):
         import addressnc
         from urllib.error import HTTPError
