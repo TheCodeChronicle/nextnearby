@@ -90,6 +90,29 @@
       "purpose": "planning_cases",
       "freshness": "Official layer metadata verified; record retrieval pending",
       "publication_allowed": false
+    },
+    {
+      "id": "cumberland-energov-permits",
+      "region": "nc-fayetteville",
+      "jurisdiction": "Cumberland County",
+      "layer": "https://gis.co.cumberland.nc.us/server/rest/services/Planning/Permits/MapServer/1",
+      "fields": [
+        "OBJECTID",
+        "PERMITNUMBER",
+        "STATUS",
+        "TYPE",
+        "WORK_CLASS",
+        "JURISDICTION",
+        "CITY",
+        "APPLYDATE",
+        "ISSUEDATE",
+        "FINALIZEDATE",
+        "VALUE",
+        "SQUAREFEET"
+      ],
+      "purpose": "building_permits",
+      "freshness": "Official layer metadata checked 2026-12-24; live records and freshness unverified",
+      "publication_allowed": false
     }
   ]
 }
