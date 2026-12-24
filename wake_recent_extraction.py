@@ -4,6 +4,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from probe_expansion_apis import request
+from wake_classification import classify, stage_rows
 
 ROOT = Path(__file__).resolve().parent
 CONFIG = {
@@ -30,6 +31,7 @@ def extract(source, fetch=request, now=None):
     categories=Counter()
     keys=Counter()
     missing=0
+    classified=[]
     for start in range(0,len(ids),100):
         batch=ids[start:start+100]
         data=fetch(url+"/query", {"f":"json","objectIds":",".join(map(str,batch)),"outFields":",".join(fields),"returnGeometry":"false"})
@@ -37,6 +39,7 @@ def extract(source, fetch=request, now=None):
             raise ValueError("Truncated result")
         for feature in data["features"]:
             row=feature["attributes"]
+            classified.append(classify(source["id"],row,identifier,status,category))
             key=row[oid]
             if key not in batch or key in seen:
                 raise ValueError("Unexpected object ID")
@@ -50,7 +53,11 @@ def extract(source, fetch=request, now=None):
                 missing+=1
         if not set(batch).issubset(seen):
             raise ValueError("Incomplete batch")
-    return {"source":source["id"],"cutoff":cutoff,"rows":len(seen),"unique_case_ids":len(keys),
+    staged=stage_rows(classified)
+    summary={k:v for k,v in staged.items() if k!="candidates"}
+    summary["candidate_count"]=len(staged["candidates"])
+    summary["candidate_categories"]=dict(Counter(r["category"] for r in staged["candidates"]))
+    return {"staging_summary":summary,"source":source["id"],"cutoff":cutoff,"rows":len(seen),"unique_case_ids":len(keys),
             "repeated_case_rows":sum(n-1 for n in keys.values()),"missing_case_ids":missing,
             "status_counts":dict(labels),"category_counts":dict(categories),"publication_allowed":False}
 
