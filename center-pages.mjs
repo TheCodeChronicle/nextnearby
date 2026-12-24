@@ -32,4 +32,5 @@ export function centerPages({registry,views,page,extraRoutes,base,esc,indexList}
  page(root,'Shopping centers and business parks in NC | NextNearby','Browse source-linked tenant updates for North Carolina shopping centers and business parks.',
   '<section class="hero"><h1>Shopping centers and business parks</h1><p>Each count covers only businesses tied to this site in our records. Districts may be listed separately.</p></section><article><ul>'+links.join('')+'</ul></article>',crumbs);
  extraRoutes.add(root);
+ return [...groups].map(([slug,group])=>({route:root+'/'+slug,label:group.label,town:group.rows[0].town,ids:group.rows.map(r=>r.id)}));
 }

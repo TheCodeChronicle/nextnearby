@@ -255,7 +255,34 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  const {centerPages}=await import('./center-pages.mjs');
  const indexList=items=>'<div class="nn-cards">'+items.map(renderCard).join('')+'</div>';
- centerPages({registry:evidenceRegistry,views,page,extraRoutes,base,esc,indexList});
+ const centerGroups=centerPages({registry:evidenceRegistry,views,page,extraRoutes,base,esc,indexList});
+ // Link each center from its explicitly associated business records and local guide.
+ const centersByTown=new Map();
+ function addCenterLinks(file,links,heading){
+  let html=readFileSync(file,'utf8');
+  html=html.replace(/<nav data-nn-center-links="true"[\s\S]*?<\/nav>/g,'');
+  const block='<nav data-nn-center-links="true" aria-label="'+esc(heading)+'"><h2>'+esc(heading)+'</h2><ul>'+links.map(c=>'<li><a href="/'+esc(c.route)+'/">'+esc(c.label)+'</a></li>').join('')+'</ul></nav>';
+  const marker=html.includes('</main>')?'</main>':'<footer';
+  if(!html.includes(marker))throw Error('Missing center navigation target '+file);
+  writeFileSync(file,html.replace(marker,()=>block+marker));
+ }
+ const centersByBusiness=new Map();
+ for(const center of centerGroups){
+  if(!centersByTown.has(center.town))centersByTown.set(center.town,[]);
+  centersByTown.get(center.town).push(center);
+  for(const id of center.ids){
+   if(!centersByBusiness.has(id))centersByBusiness.set(id,[]);
+   centersByBusiness.get(id).push(center);
+  }
+ }
+ for(const [id,links] of centersByBusiness){
+  const file=join('docs','businesses',id,'index.html');
+  if(fs.existsSync(file))addCenterLinks(file,links,'Shopping center or business park');
+ }
+ for(const [id,name] of Object.entries(towns)){
+  const links=centersByTown.get(name),file=join('docs',id,'index.html');
+  if(links?.length&&fs.existsSync(file))addCenterLinks(file,links,'Shopping centers and business parks in '+name);
+ }
  if(developments.length){
   page('developments','North Carolina Development Updates | NextNearby','Explore source-linked updates on housing, commercial and public development projects in North Carolina.','<section class="hero"><h1>Development updates</h1><p>Browse recorded updates and review the original sources.</p></section><ul>'+developments.map(r=>'<li><a href="/'+r.route+'/">'+esc(r.label)+'</a> — '+esc(r.place)+'</li>').join('')+'</ul>',[['Home',base+'/'],['Developments',publicUrl('developments/')]]);
   extraRoutes.add('developments');
@@ -611,6 +638,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const depth={};
  for(const n of distance.values())depth[n]=(depth[n]||0)+1;
  audit.discovery={depth,maxDepth:Math.max(...distance.values()),unreachable:[...known].filter(p=>!distance.has(p)),singleSource:[...known].filter(p=>p!=='/'&&parents.get(p)?.size===1)};
+ const weakCenters=centerGroups.filter(c=>(parents.get('/'+c.route+'/')?.size||0)<2);
+ if(weakCenters.length)throw Error('Center internal-link regression: '+weakCenters.map(c=>c.route).join(', '));
  audit.unlinked=[...urls].map(x=>new URL(x).pathname).filter(p=>p!=='/'&&!inbound.has(p));
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
  writeFileSync('docs/seo-health.json',JSON.stringify(audit));
