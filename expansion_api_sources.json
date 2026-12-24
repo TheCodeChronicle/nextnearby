@@ -204,6 +204,16 @@
       "purpose": "planning_cases",
       "freshness": "Official layer schema verified 2026-12-24; live query validation pending",
       "publication_allowed": false
+    },
+    {
+      "id": "clayton-active-development",
+      "region": "nc-triangle",
+      "jurisdiction": "Clayton",
+      "layer": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0",
+      "fields": [],
+      "purpose": "development_review",
+      "freshness": "Discovered in official active development map 2026-12-24; field and record validation pending",
+      "publication_allowed": false
     }
   ]
 }

@@ -1,0 +1,20 @@
+name: Clayton development layer validation
+on:
+  push:
+    paths:
+      - 'clayton_layer_validation.py'
+      - 'test_clayton_layer_validation.py'
+      - 'expansion_api_sources.json'
+      - 'probe_expansion_apis.py'
+      - '.github/workflows/clayton-layer-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_clayton_layer_validation
+      - run: python3 clayton_layer_validation.py

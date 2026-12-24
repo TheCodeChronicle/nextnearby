@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parent
-HOSTS = {"gis.co.cumberland.nc.us", "services8.arcgis.com", "gis11.services.ncdot.gov", "maps.wakegov.com", "services.arcgis.com", "maps-apis.carync.gov", "gis.harnett.org"}
+HOSTS = {"gis.co.cumberland.nc.us", "services8.arcgis.com", "gis11.services.ncdot.gov", "maps.wakegov.com", "services.arcgis.com", "maps-apis.carync.gov", "gis.harnett.org", "services2.arcgis.com"}
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
