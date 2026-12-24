@@ -1,9 +1,22 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 10,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
+    "es1378859c-e80b-4f8b-9588-1fc1148f8e64": {
+      "alt_url": "https://pub-knightdalenc.escribemeetings.com/Meeting.aspx?Id=1378859c-e80b-4f8b-9588-1fc1148f8e64&Agenda=Agenda&lang=English",
+      "baseline": false,
+      "board": "Knightdale Town Council Work Session",
+      "first_seen": "2026-12-24",
+      "id": "es1378859c-e80b-4f8b-9588-1fc1148f8e64",
+      "items": [],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Knightdale Town Council Work Session 2027-01-04",
+      "url": "https://pub-knightdalenc.escribemeetings.com/FileStream.ashx?DocumentId=9605",
+      "web_checked": true
+    },
     "es22d2daa1-97b5-468f-b40c-d1593fa7659e": {
       "alt_url": "https://pub-knightdalenc.escribemeetings.com/Meeting.aspx?Id=22d2daa1-97b5-468f-b40c-d1593fa7659e&Agenda=Agenda&lang=English",
       "baseline": true,
@@ -3053,12 +3066,22 @@
     }
   },
   "baseline": false,
-  "meetings": [],
-  "permit_checked": "2026-12-21",
+  "meetings": [
+    {
+      "board": "Town Council Work Session",
+      "canceled": false,
+      "category": "Knightdale Town Council Work Session",
+      "date": "2027-01-04",
+      "time": "19:00",
+      "title": "Knightdale Town Council Work Session",
+      "url": "https://pub-knightdalenc.escribemeetings.com/Meeting.aspx?Id=1378859c-e80b-4f8b-9588-1fc1148f8e64&lang=English"
+    }
+  ],
+  "permit_checked": "2026-12-24",
   "permit_coverage": "available",
-  "permit_success": "2026-12-21",
-  "project_checked": "2026-12-21",
+  "permit_success": "2026-12-24",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": []
 }

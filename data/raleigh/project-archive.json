@@ -1,4 +1,39 @@
 {
+  "pl:sub-0072-2026": [
+    {
+      "absent_on": "2026-12-24",
+      "project": {
+        "baseline": false,
+        "dates": {
+          "approved": null,
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2026-12-08"
+        },
+        "description": "Plan to divide land into lots. Developer: Crumpler Consulting Services. Near 428 Como Dr.",
+        "first_seen": "2026-12-17",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 54401,
+        "key": "pl:sub-0072-2026",
+        "kind": "Homes",
+        "lat": 35.74351802917351,
+        "link": "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st=SUB-0072-2026",
+        "link_label": "City plan record",
+        "lon": -78.6319328513216,
+        "lots": 6,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Dslc - Como Drive Subdivision",
+        "non_res_sq_ft": null,
+        "number": "SUB-0072-2026",
+        "previous_status": null,
+        "status": "Proposed",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
   "rz:z-16-2026": [
     {
       "absent_in": "b7be27f8b3ac6db875b816788ccb5d49b8037428",

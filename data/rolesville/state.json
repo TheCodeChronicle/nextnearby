@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
-  "agenda_result_count": 11,
-  "agenda_success": "2026-12-21",
+  "agenda_result_count": 10,
+  "agenda_success": "2026-12-24",
   "agendas": {
     "cc100": {
       "baseline": true,
@@ -322,13 +322,21 @@
       "time": "12:00",
       "title": "Board of Adjustment",
       "url": "https://rolesvillenc.portal.civicclerk.com/event/611/files"
+    },
+    {
+      "board": "Board of Commissioners",
+      "canceled": false,
+      "date": "2027-04-20",
+      "time": "18:30",
+      "title": "Board of Commissioners Meeting",
+      "url": "https://rolesvillenc.portal.civicclerk.com/event/558/files"
     }
   ],
-  "permit_checked": "2026-12-21",
+  "permit_checked": "2026-12-24",
   "permit_coverage": "available",
-  "permit_success": "2026-12-21",
-  "project_checked": "2026-12-21",
+  "permit_success": "2026-12-24",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": []
 }

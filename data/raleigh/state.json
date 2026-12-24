@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 36,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
     "es0367982d-ebe0-4cb1-b782-8f000ccbaa09": {
       "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=0367982d-ebe0-4cb1-b782-8f000ccbaa09&Agenda=Agenda&lang=English",
@@ -5275,6 +5275,27 @@
       "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=19729",
       "web_checked": true
     },
+    "esab9ccd03-fd79-42e1-871a-544351154fd8": {
+      "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=ab9ccd03-fd79-42e1-871a-544351154fd8&Agenda=Agenda&lang=English",
+      "baseline": false,
+      "board": "Board of Adjustment",
+      "first_seen": "2026-12-24",
+      "id": "esab9ccd03-fd79-42e1-871a-544351154fd8",
+      "items": [
+        {
+          "acres": null,
+          "address": "6816 Jean Drive",
+          "case": "SUB Old Business B.1 BOA-0055-2026; 6816 Jean Drive Whereas, Susan and Brian Worley, property",
+          "context": "Old Business B.1 BOA-0055-2026; 6816 Jean Drive Whereas, Susan and Brian Worley, property owners, request a 3-foot variance to the 30-foot rear setback as set forth in UDO Section 2.2.1.B.4 associated with a proposed property line as part of a proposed two-lot subdivision of a 0.77-acre property wit",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-11",
+      "ti": true,
+      "title": "Board of Adjustment 2027-01-11",
+      "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=21080",
+      "web_checked": true
+    },
     "esada8b421-adef-491c-ac4e-cfc9e24f6bae": {
       "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=ada8b421-adef-491c-ac4e-cfc9e24f6bae&Agenda=Agenda&lang=English",
       "baseline": true,
@@ -9936,6 +9957,15 @@
       "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=848bbf70-1758-43a9-9707-d69e25b856e5&lang=English"
     },
     {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "category": "Board of Adjustment",
+      "date": "2027-01-11",
+      "time": "13:00",
+      "title": "Board of Adjustment",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=ab9ccd03-fd79-42e1-871a-544351154fd8&lang=English"
+    },
+    {
       "board": "City Council",
       "canceled": false,
       "category": "City Council Meeting - Second Tuesday - Work Session",
@@ -10060,12 +10090,21 @@
       "time": "19:00",
       "title": "City Council Meeting - Second Tuesday - Evening Public Comment Session",
       "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=f83336e6-f910-4589-a596-a442c912d595&lang=English"
+    },
+    {
+      "board": "City Council",
+      "canceled": false,
+      "category": "City Council Meeting - Third Tuesday  - Work Session (11:30am) & Afternoon Session (1:00pm)",
+      "date": "2027-04-20",
+      "time": "11:30",
+      "title": "City Council Meeting - Third Tuesday  - Work Session (11:30am) & Afternoon Session (1:00pm)",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=fd5d36e1-0ae3-4fad-aaa7-ab6bd24eb4b0&lang=English"
     }
   ],
   "permit_coverage": "available",
-  "permit_success": "2026-12-21",
-  "project_checked": "2026-12-21",
+  "permit_success": "2026-12-24",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": []
 }

@@ -1,8 +1,8 @@
 {
   "attempts": 1,
-  "checked": "2026-12-21",
+  "checked": "2026-12-24",
   "coverage": "available",
-  "last_success": "2026-12-21",
+  "last_success": "2026-12-24",
   "projects": {
     "permit:harnett:bcom2606-0006": {
       "baseline": true,
@@ -55,7 +55,7 @@
     "permit:harnett:bcom2612-0006": {
       "baseline": true,
       "dates": {
-        "approved": null,
+        "approved": "2026-12-22",
         "completed": null,
         "construction_start": null,
         "proposed": "2026-12-08"
@@ -69,11 +69,11 @@
       "link_label": "Official county permit data",
       "name": "Commercial permit BCOM2612-0006",
       "number": "BCOM2612-0006",
-      "previous_status": null,
+      "previous_status": "proposed",
       "source_adapter": "harnett_permits",
       "source_id": "BCOM2612-0006",
-      "status": "proposed",
-      "status_changed": null,
+      "status": "approved",
+      "status_changed": "2026-12-24",
       "type": "Commercial permit"
     }
   }

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 34,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
     "iq6048": {
       "alt_url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6048",
@@ -656,10 +656,33 @@
       "title": "Town Council 2026-11-04",
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6256",
       "web_checked": true
+    },
+    "iq6295": {
+      "alt_url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6295",
+      "baseline": false,
+      "board": "Zoning Board of Adjustment",
+      "file_url": "https://carync.iqm2.com/Citizens/FileOpen.aspx?Type=14&ID=2918",
+      "first_seen": "2026-12-24",
+      "id": "iq6295",
+      "items": [],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Zoning Board of Adjustment 2027-01-04",
+      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6295",
+      "web_checked": true
     }
   },
   "baseline": false,
   "meetings": [
+    {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "category": "Zoning Board of Adjustment",
+      "date": "2027-01-04",
+      "time": "17:30",
+      "title": "Zoning Board of Adjustment",
+      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6295"
+    },
     {
       "board": "Town Council",
       "canceled": false,
@@ -769,10 +792,10 @@
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6245"
     }
   ],
-  "project_checked": "2026-12-21",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": [],
   "supplement_coverage": "available",
-  "supplement_success": "2026-12-21"
+  "supplement_success": "2026-12-24"
 }

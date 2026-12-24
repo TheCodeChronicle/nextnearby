@@ -4444,7 +4444,7 @@
     "coordinate_source": "ArcGIS point",
     "dates": {
       "approved": "2026-06-10",
-      "completed": null,
+      "completed": "2026-12-21",
       "construction_start": null,
       "proposed": "2026-05-14"
     },
@@ -4459,11 +4459,11 @@
     "lon": -78.38685031871853,
     "name": "Commercial permit CBPR-171181-2026",
     "number": "CBPR-171181-2026",
-    "previous_status": null,
+    "previous_status": "approved",
     "source_adapter": "wake_permits",
     "source_id": "CBPR-171181-2026",
-    "status": "approved",
-    "status_changed": null,
+    "status": "completed",
+    "status_changed": "2026-12-24",
     "type": "Commercial permit"
   },
   "permit:wake:cbpr-172830-2026": {

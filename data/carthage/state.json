@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 28,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
     "carthage-030ad39085ac5c446d44": {
       "baseline": true,
@@ -342,17 +342,8 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Board of Commissioners",
-      "canceled": false,
-      "date": "2026-12-21",
-      "time": null,
-      "title": "Board of Commissioners",
-      "url": "https://www.townofcarthage.org/files/assets/public/v/1/boardscommittees/boc-files/2026-agendas/boc-agenda-packet_december-21-2026.pdf"
-    }
-  ],
-  "project_checked": "2026-12-21",
+  "meetings": [],
+  "project_checked": "2026-12-24",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

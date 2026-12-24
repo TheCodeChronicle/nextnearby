@@ -106,12 +106,12 @@
   "academy village bank": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-16",
       "completed": null,
       "construction_start": null,
       "proposed": "2026-07-20"
     },
-    "description": "A site plan is in review for Academy Village Bank, to be located at 100 Academy Green Lane. The proposed site includes a 2,439 square foot bank and 19 parking spaces (including 2 ADA accessible spaces) on a 3.6-acre parcel (Academy Village Lot 6).",
+    "description": "A site plan has been approved for Academy Village Bank, to be located at 100 Academy Green Lane. The proposed site includes a 2,439 square foot bank and 19 parking spaces (including 2 ADA accessible spaces) on a 3.6-acre parcel (Academy Village Lot 6).",
     "first_seen": "2026-12-02",
     "group": "business",
     "id": 348,
@@ -124,9 +124,9 @@
     "mf_units": null,
     "name": "Academy Village Bank",
     "non_res_sq_ft": "2439",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-24",
     "type": "Non-Residential"
   },
   "academy village commercial": {
@@ -1926,12 +1926,12 @@
   "parker station plaza- lot 4": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-11-23",
       "completed": null,
-      "construction_start": null,
+      "construction_start": "2026-12-15",
       "proposed": "2026-07-31"
     },
-    "description": "A site plan is in review for Parker Station Plaza- Lot 4, to be located at 910 N. Main Street. The proposed project includes an 11,558 square foot commercial building with 38 parking spaces (including 2 ADA accessible spaces) on .78 acres.",
+    "description": "Construction is underway for Parker Station Plaza- Lot 4, to be located at 910 N. Main Street. The proposed project includes an 11,558 square foot commercial building with 38 parking spaces (including 2 ADA accessible spaces) on .78 acres.",
     "first_seen": "2026-12-02",
     "group": "business",
     "id": 746,
@@ -1944,9 +1944,9 @@
     "mf_units": null,
     "name": "Parker Station Plaza- Lot 4",
     "non_res_sq_ft": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Under Construction",
+    "status_changed": "2026-12-24",
     "type": "Non-Residential"
   },
   "pentecostals church parking lot expansion": {
@@ -2056,12 +2056,12 @@
   "randall farms": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-15",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-06-10"
     },
-    "description": "Construction Drawings are in review for Randall Farms, to be located off of Ballentine Dairy Road, Randall Farm Road, and Sunset Lake Road. This Planned Unit Development (PUD) subdivision will consist of 60 row homes, 87 townhomes, and 11.39 acres of open space and common greens on 22.91 total acres.",
+    "description": "Construction Drawings have been approved for Randall Farms, to be located off of Ballentine Dairy Road, Randall Farm Road, and Sunset Lake Road. This Planned Unit Development (PUD) subdivision will consist of 60 row homes, 87 townhomes, and 11.39 acres of open space and common greens on 22.91 total acres.",
     "first_seen": "2026-12-02",
     "group": "homes",
     "id": 256,
@@ -2074,9 +2074,9 @@
     "mf_units": null,
     "name": "Randall Farms",
     "non_res_sq_ft": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-24",
     "type": "Residential"
   },
   "redeemer community church - parking and lobby expansion": {
@@ -2572,6 +2572,32 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Non-Residential"
+  },
+  "stuarbucks - north main street": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-14"
+    },
+    "description": "A site plan is in review for Starbucks, located at 1380 N Main Street. The project includes renovating the Starbucks drive-thru by replacing the existing asphalt and concrete, along with new curbing and road markings.",
+    "first_seen": "2026-12-24",
+    "group": "business",
+    "id": 375,
+    "lat": 35.59178475,
+    "link": "https://www.fuquay-varina.org/1950/Starbucks---North-Main-Street",
+    "link_label": "Town project page",
+    "lon": -78.77523409,
+    "lots": "1",
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Stuarbucks - North Main Street",
+    "non_res_sq_ft": null,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Business & Expansion"
   },
   "summerdale ii": {
     "baseline": true,

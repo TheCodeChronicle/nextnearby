@@ -1,0 +1,37 @@
+{
+  "an:25-dp-5261": [
+    {
+      "absent_on": "2026-12-24",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": null,
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2024-12-23"
+        },
+        "description": "Redevelopment of a portion of Ashworth Village.  Proposed mixed use with +/-6,500 sf ground level commercial with two levels of multifamily dwelling units above, associated ground level parking, utilities, landscaping and hardscape improvements.",
+        "first_seen": "2026-12-03",
+        "group": "business",
+        "hearing_date": null,
+        "id": "a0j4u00000GgKw1AAF",
+        "key": "an:25-dp-5261",
+        "kind": "Commercial",
+        "lat": 35.7868474410777,
+        "link": "https://townofcary.geocivix.com/secure/project/?projectid=1575694",
+        "link_label": "Town project file",
+        "lon": -78.78191707924431,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Ashworth Village Redevelopment",
+        "non_res_sq_ft": 6500,
+        "number": "25-DP-5261",
+        "previous_status": null,
+        "status": "Proposed",
+        "status_changed": null,
+        "type": "Commercial"
+      }
+    }
+  ]
+}
