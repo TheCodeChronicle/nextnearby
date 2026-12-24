@@ -5,6 +5,7 @@ from pathlib import Path
 from collections import Counter
 from datetime import datetime, timezone, timedelta
 from probe_expansion_apis import request
+from expansion_classification import stage_energov
 
 ROOT = Path(__file__).resolve().parent
 PAGE_SIZE = 200
@@ -17,6 +18,9 @@ def profile(source, fetch=request):
     allowed = {f["name"] for f in meta["fields"]}
     date_fields = ("DATE_ASGN", "last_edited_date", "APP_DATE", "COMP_DATE", "APPLYDATE", "ISSUEDATE", "FINALIZEDATE")
     fields = [f for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear",*date_fields) if f in allowed]
+    stage_enabled = source["id"] in {"cumberland-energov-plans", "cumberland-energov-permits"}
+    stage_fields = [f for f in ("PLAN_NUM","PERMITNUMBER") if f in allowed] if stage_enabled else []
+    stage_rows = []
     where = "1=1"
     if source.get("id") == "cumberland-energov-permits":
         if "APPLYDATE" not in allowed:
@@ -30,7 +34,7 @@ def profile(source, fetch=request):
     seen=set()
     for start in range(0,len(ids),PAGE_SIZE):
         batch=ids[start:start+PAGE_SIZE]
-        data=fetch(url+"/query", {"f":"json","objectIds":",".join(map(str,batch)),"outFields":",".join([oid]+fields),"returnGeometry":"false"})
+        data=fetch(url+"/query", {"f":"json","objectIds":",".join(map(str,batch)),"outFields":",".join(dict.fromkeys([oid]+fields+stage_fields)),"returnGeometry":"false"})
         if data.get("exceededTransferLimit"):
             raise ValueError("Incomplete batch")
         for feature in data["features"]:
@@ -39,6 +43,8 @@ def profile(source, fetch=request):
             if key not in batch or key in seen:
                 raise ValueError("Unexpected or repeated record")
             seen.add(key)
+            if stage_enabled:
+                stage_rows.append({f:a.get(f) for f in fields+stage_fields})
             for field in fields:
                 value=a.get(field)
                 if field in date_fields and value is not None:
@@ -49,7 +55,14 @@ def profile(source, fetch=request):
                 counters[field][str(value) if value is not None else "(missing)"]+=1
         if not set(batch).issubset(seen):
             raise ValueError("Missing records in batch")
-    return {"id":source["id"],"source_count":len(ids),"query_scope":where,"profiled":len(seen),"distribution":{f:dict(c.most_common()) for f,c in counters.items()},"publication_allowed":False}
+    result = {"id":source["id"],"source_count":len(ids),"query_scope":where,"profiled":len(seen),"distribution":{f:dict(c.most_common()) for f,c in counters.items()},"publication_allowed":False}
+    if stage_enabled:
+        staged = stage_energov(stage_rows, source["id"])
+        result["staging"] = staged
+        result["staging_summary"] = {"candidates":len(staged["candidates"]),
+            "conflicts":len(staged["conflicts"]), "duplicates":staged["duplicate_count"],
+            "rejected_groups_or_missing_ids":staged["rejected_count"]}
+    return result
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -67,6 +80,8 @@ def main():
     output.write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
     for r in results:
         print(json.dumps({"id":r["id"],"profiled":r.get("profiled"),"error":r.get("error")}))
+        if "staging_summary" in r:
+            print("Review-only staging:", json.dumps(r["staging_summary"]))
         for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear"):
             if f in r.get("distribution",{}):
                 print(f,json.dumps(r["distribution"][f]))
