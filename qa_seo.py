@@ -158,6 +158,13 @@ try:
         assert "Peak 3" in page.locator("#googleTrend").inner_text()
         for width in [320,375,390,430,768,1280]:
             page.set_viewport_size({"width":width,"height":800})
+            page.locator("#workspaceSelect").select_option("seo")
+            daily=page.locator('#seoTables .googleTable[data-kind="dates"]')
+            assert daily.locator("th").first.inner_text()=="Date"
+            assert daily.locator("td").first.evaluate("e=>getComputedStyle(e).whiteSpace==='nowrap'")
+            assert daily.locator("td").first.evaluate("e=>e.clientWidth>=e.scrollWidth")
+            assert daily.evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             for workspace,left,right in [("seo","seoFrom","seoTo"),("traffic","from","to"),("business","begins","until")]:
                 page.locator("#workspaceSelect").select_option(workspace)
                 a,b = [page.locator("#"+i).bounding_box() for i in [left,right]]
