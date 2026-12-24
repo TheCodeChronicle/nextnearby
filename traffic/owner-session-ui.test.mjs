@@ -35,3 +35,13 @@ test('network errors preserve session; explicit 401 locks',async()=>{
 test('absolute expiry still locks on return',()=>{
  const h=harness();h.ctx.expiresAt=100001;h.advance(2);h.events.pageshow({persisted:true});assert.equal(h.locks(),1);
 });
+
+test('paste button uses a distinct high contrast secondary style',()=>{
+ const css=html.match(/#authCard button\.auth-app-link\{([^}]+)\}/)?.[1];
+ assert.ok(css);
+ assert.match(css,/background:#101f2f/);
+ assert.match(css,/color:#67e4c4/);
+ assert.match(css,/opacity:1/);
+ const luminance=hex=>{const rgb=hex.match(/../g).map(x=>parseInt(x,16)/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4);return .2126*rgb[0]+.7152*rgb[1]+.0722*rgb[2]};
+ assert.ok((luminance('67e4c4')+.05)/(luminance('101f2f')+.05)>=4.5);
+});
