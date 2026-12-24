@@ -28,7 +28,7 @@ test('private API authorization and response security',async t=>{
  const hash=createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64');
  assert.ok(root.headers.get('content-security-policy').includes("script-src 'sha256-"+hash+"'"));
  new Function(script);
- for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report']){
+ for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/development-review/list']){
  const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
  }
  const r=await fetch(base+'/security-health',{method:'POST',headers:{Authorization:'Bearer '+key}});
@@ -38,6 +38,10 @@ test('private API authorization and response security',async t=>{
  const invalid=await fetch(base+'/event',{method:'POST',headers:{Origin:'https://invalid.example','Content-Type':'text/plain'},body:'{}'});
  assert.equal(invalid.status,403);
  assert.equal((await fetch(base+'/security-health')).status,404);
+ assert.equal((await fetch(base+'/development-review/list')).status,404);
+ const queue=await fetch(base+'/development-review/list',{method:'POST',headers:{Authorization:'Bearer '+key}});
+ assert.equal(queue.status,503); // no database configured in test process
+ assert.equal(queue.headers.get('cache-control'),'no-store');
 });
 
 test('recovery key cannot authorize private routes in retired mode',async t=>{
@@ -49,7 +53,7 @@ test('recovery key cannot authorize private routes in retired mode',async t=>{
  t.after(()=>child.kill());
  const base='http://127.0.0.1:'+port;
  for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
- for(const path of ['/report','/vault','/security-health','/google/status','/tips/list']){
+ for(const path of ['/report','/vault','/security-health','/google/status','/tips/list','/development-review/list']){
   const response=await fetch(base+path,{method:'POST',headers:{Authorization:'Bearer '+key}});
   assert.equal(response.status,401,path);
  }
