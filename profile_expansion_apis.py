@@ -3,7 +3,7 @@ import argparse
 import json
 from pathlib import Path
 from collections import Counter
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from probe_expansion_apis import request
 
 ROOT = Path(__file__).resolve().parent
@@ -15,8 +15,15 @@ def profile(source, fetch=request):
     meta = fetch(url, {"f":"json"})
     oid = meta.get("objectIdField") or next(f["name"] for f in meta["fields"] if f["type"]=="esriFieldTypeOID")
     allowed = {f["name"] for f in meta["fields"]}
-    fields = [f for f in ("TYPE","STATUS","JURISDICTION","DATE_ASGN","last_edited_date","Category","DevYear") if f in allowed]
-    ids = fetch(url+"/query", {"f":"json","where":"1=1","returnIdsOnly":"true"})["objectIds"] or []
+    date_fields = ("DATE_ASGN", "last_edited_date", "APP_DATE", "COMP_DATE", "APPLYDATE", "ISSUEDATE", "FINALIZEDATE")
+    fields = [f for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear",*date_fields) if f in allowed]
+    where = "1=1"
+    if source.get("id") == "cumberland-energov-permits":
+        if "APPLYDATE" not in allowed:
+            raise ValueError("Required application date field missing")
+        cutoff = (datetime.now(timezone.utc) - timedelta(days=180)).strftime("%Y-%m-%d")
+        where = "APPLYDATE >= DATE '" + cutoff + "'"
+    ids = fetch(url+"/query", {"f":"json","where":where,"returnIdsOnly":"true"})["objectIds"] or []
     if len(ids)>MAX_RECORDS or len(set(ids))!=len(ids):
         raise ValueError("Unexpected ID list; review source limits")
     counters = {f:Counter() for f in fields}
@@ -34,7 +41,7 @@ def profile(source, fetch=request):
             seen.add(key)
             for field in fields:
                 value=a.get(field)
-                if field in ("DATE_ASGN","last_edited_date") and value is not None:
+                if field in date_fields and value is not None:
                     try:
                         value=datetime.fromtimestamp(value/1000,timezone.utc).strftime("%Y-%m")
                     except (TypeError,ValueError,OverflowError,OSError):
@@ -42,7 +49,7 @@ def profile(source, fetch=request):
                 counters[field][str(value) if value is not None else "(missing)"]+=1
         if not set(batch).issubset(seen):
             raise ValueError("Missing records in batch")
-    return {"id":source["id"],"source_count":len(ids),"profiled":len(seen),"distribution":{f:dict(c.most_common()) for f,c in counters.items()},"publication_allowed":False}
+    return {"id":source["id"],"source_count":len(ids),"query_scope":where,"profiled":len(seen),"distribution":{f:dict(c.most_common()) for f,c in counters.items()},"publication_allowed":False}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -60,7 +67,7 @@ def main():
     output.write_text(json.dumps(results,indent=2)+"\n",encoding="utf-8")
     for r in results:
         print(json.dumps({"id":r["id"],"profiled":r.get("profiled"),"error":r.get("error")}))
-        for f in ("TYPE","STATUS","JURISDICTION","Category","DevYear"):
+        for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear"):
             if f in r.get("distribution",{}):
                 print(f,json.dumps(r["distribution"][f]))
     return int(any("error" in r for r in results))
