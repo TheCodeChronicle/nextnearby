@@ -179,6 +179,31 @@
       "purpose": "planning_cases",
       "freshness": "Official schema verified 2026-12-24; bounded live query pending",
       "publication_allowed": false
+    },
+    {
+      "id": "harnett-planning-projects",
+      "region": "nc-sandhills",
+      "jurisdiction": "Harnett County",
+      "layer": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0",
+      "fields": [
+        "OBJECTID",
+        "PROJECT_NO",
+        "PROJECT_NAME",
+        "PROJECTTYPE",
+        "PROJECTSUBTYPE",
+        "APPLIED",
+        "APPROVED",
+        "CLOSED",
+        "STATUS",
+        "STATUS_DATE",
+        "EXPIRED",
+        "LOT_NO",
+        "UNIT",
+        "ACREAGE"
+      ],
+      "purpose": "planning_cases",
+      "freshness": "Official layer schema verified 2026-12-24; live query validation pending",
+      "publication_allowed": false
     }
   ]
 }
