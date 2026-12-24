@@ -658,6 +658,8 @@ def run_town(slug, today):
                 listings, documents = municipal_packets.wilsons_mills(page,town["base"],today)
             elif slug == "apex":
                 listings, documents = municipal_packets.apex_planning(page,town["base"],today)
+            elif slug == "zebulon":
+                listings, documents = municipal_packets.zebulon_agendas(page,town["base"],today)
             else:
                 listings, documents = municipal_packets.dated_links(page,town["base"],slug,today)
             if documents:
