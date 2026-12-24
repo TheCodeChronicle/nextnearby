@@ -11,9 +11,10 @@ from profile_expansion_apis import ROOT, profile
 from sync_development_candidates import SOURCES, prepare, sync, submit, NoRedirect, ENDPOINT
 from wake_sync_adapter import WAKE_SOURCES, prepare_wake, submit_wake
 from harnett_sync_adapter import SOURCE as HARNETT_SOURCE, prepare_harnett, submit_harnett
+from clayton_sync_adapter import SOURCE as CLAYTON_SOURCE, prepare_clayton, submit_clayton
 
-def stored_snapshot(secret, include_wake=False, include_harnett=False):
-    active_sources=SOURCES | (WAKE_SOURCES if include_wake else set()) | ({HARNETT_SOURCE} if include_harnett else set())
+def stored_snapshot(secret, include_wake=False, include_harnett=False, include_clayton=False):
+    active_sources=SOURCES | (WAKE_SOURCES if include_wake else set()) | ({HARNETT_SOURCE} if include_harnett else set()) | ({CLAYTON_SOURCE} if include_clayton else set())
     if not secret.startswith("sb_secret_"):
         raise ValueError("Server-side credential required")
     base=ENDPOINT.rsplit("/rpc/",1)[0]+"/nn_development_candidates"
@@ -37,7 +38,7 @@ def stored_snapshot(secret, include_wake=False, include_harnett=False):
             return rows
     raise ValueError("Snapshot completeness unconfirmed")
 
-def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None, include_wake=False, wake_loader=prepare_wake, wake_writer=None, include_harnett=False, harnett_loader=prepare_harnett, harnett_writer=None):
+def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None, include_wake=False, wake_loader=prepare_wake, wake_writer=None, include_harnett=False, harnett_loader=prepare_harnett, harnett_writer=None, include_clayton=False, clayton_loader=prepare_clayton, clayton_writer=None):
     sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in SOURCES]
     if len(sources)!=len(SOURCES) or {s["id"] for s in sources}!=SOURCES:
         raise ValueError("Source registry incomplete")
@@ -49,7 +50,10 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
     harnett_rows=harnett_loader(json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]) if include_harnett else []
     if include_harnett and not harnett_rows:
         raise ValueError("Empty Harnett candidate set")
-    rows=rows+wake_rows+harnett_rows
+    clayton_rows=clayton_loader(json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]) if include_clayton else []
+    if include_clayton and not clayton_rows:
+        raise ValueError("Empty Clayton candidate set")
+    rows=rows+wake_rows+harnett_rows+clayton_rows
     if len(rows)>20000:
         raise ValueError("Combined candidate limit exceeded")
     if not rows:
@@ -88,11 +92,18 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
             if not secret.startswith("sb_secret_"):
                 raise ValueError("Server-side credential required")
             harnett_writer=lambda batch:submit_harnett(batch,secret)
+        if include_clayton and clayton_writer is None:
+            secret=os.environ.get("NN_SUPABASE_SECRET","")
+            if not secret.startswith("sb_secret_"):
+                raise ValueError("Server-side credential required")
+            clayton_writer=lambda batch:submit_clayton(batch,secret)
         result["confirmed"]=sync(cumberland_rows,writer)
         if include_wake:
             result["confirmed"]+=sync(wake_rows,wake_writer)
         if include_harnett:
             result["confirmed"]+=sync(harnett_rows,harnett_writer)
+        if include_clayton:
+            result["confirmed"]+=sync(clayton_rows,clayton_writer)
     return result
 
 def record_alerts(rows,secret):
@@ -164,9 +175,10 @@ def main():
             history_writer=lambda row:record_history(row,secret)
         include_wake=os.environ.get("NN_MUNICIPAL_WAKE_IMPORTS")=="enabled"
         include_harnett=os.environ.get("NN_MUNICIPAL_HARNETT_IMPORTS")=="enabled"
+        include_clayton=os.environ.get("NN_MUNICIPAL_CLAYTON_IMPORTS")=="enabled"
         runner=run
         if history_writer is not None:
-            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret,include_wake,include_harnett),alert_writer=lambda rows:record_alerts(rows,secret),include_wake=include_wake,include_harnett=include_harnett)
+            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret,include_wake,include_harnett,include_clayton),alert_writer=lambda rows:record_alerts(rows,secret),include_wake=include_wake,include_harnett=include_harnett,include_clayton=include_clayton)
         print(json.dumps(monitored_run(args.write,runner=runner,history_writer=history_writer)))
         return 0
     except Exception as exc:

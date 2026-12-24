@@ -7,6 +7,8 @@ on:
       - 'clayton_recent_extraction.py'
       - 'test_clayton_recent_extraction.py'
       - 'clayton_sync_adapter.py'
+      - 'run_municipal_sync.py'
+      - 'test_clayton_sync_integration.py'
       - 'test_clayton_sync_adapter.py'
       - 'expansion_api_sources.json'
       - 'probe_expansion_apis.py'
@@ -20,7 +22,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_clayton_layer_validation test_clayton_recent_extraction test_clayton_sync_adapter
+      - run: python3 -m unittest test_clayton_layer_validation test_clayton_recent_extraction test_clayton_sync_adapter test_clayton_sync_integration test_harnett_sync_integration test_wake_sync_integration test_run_municipal_sync
       - run: python3 clayton_layer_validation.py
       - run: python3 clayton_recent_extraction.py
       - name: Validate review manifest without database writes
