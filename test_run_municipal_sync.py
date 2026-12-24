@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import Mock, patch
 from run_municipal_sync import run, monitored_run
 from test_sync_development_candidates import fixture
+from sync_development_candidates import prepare
 
 class MunicipalRunnerTests(unittest.TestCase):
     def setUp(self):
@@ -36,6 +37,19 @@ class MunicipalRunnerTests(unittest.TestCase):
             p["staging_summary"]["candidates"]=0
         with self.assertRaises(ValueError):
             run(write=True,fetch_profile=self.fetch,writer=self.writer)
+        self.writer.assert_not_called()
+
+    def test_snapshot_comparison(self):
+        previous=prepare(list(self.profiles.values()))
+        previous[0]["stage"]="planning_review"
+        result=run(fetch_profile=self.fetch,writer=self.writer,snapshot_reader=lambda:previous)
+        self.assertEqual(result["changes"],{"new":0,"changed":1,"unchanged":1,"not_observed":0})
+        self.writer.assert_not_called()
+
+    def test_snapshot_failure_blocks_write(self):
+        reader=Mock(side_effect=OSError("unavailable"))
+        with self.assertRaises(OSError):
+            run(write=True,fetch_profile=self.fetch,writer=self.writer,snapshot_reader=reader)
         self.writer.assert_not_called()
 
     def test_missing_credential(self):
@@ -94,6 +108,18 @@ class MonitoringTests(unittest.TestCase):
         self.history.side_effect=OSError("history error")
         with self.assertRaisesRegex(ValueError,"source error"):
             monitored_run(True,self.runner,self.history)
+
+    def test_comparison_history(self):
+        self.result["changes"]={"new":1,"changed":1,"unchanged":0,"not_observed":2}
+        monitored_run(True,self.runner,self.history)
+        row=self.history.call_args.args[0]
+        self.assertEqual([row[k+"_candidates"] for k in ("new","changed","unchanged","not_observed")],[1,1,0,2])
+
+    def test_incomplete_comparison_records_failure(self):
+        self.result["changes"]={"new":1,"changed":0,"unchanged":0,"not_observed":0}
+        with self.assertRaises(ValueError):
+            monitored_run(True,self.runner,self.history)
+        self.assertEqual(self.history.call_args.args[0]["status"],"failed")
 
     def test_no_history_writer(self):
         self.assertEqual(monitored_run(False,self.runner),self.result)

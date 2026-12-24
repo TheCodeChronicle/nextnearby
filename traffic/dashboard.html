@@ -1142,7 +1142,7 @@ async function municipalSyncLoad(){
    node('p','Finished: '+new Date(run.finished_at).toLocaleString(),a);
    const seconds=(Date.parse(run.finished_at)-Date.parse(run.started_at))/1000;
    if(Number.isFinite(seconds)&&seconds>=0)node('p','Duration: '+Math.round(seconds)+' seconds',a);
-   for(const [key,label] of [['candidates','Candidates found'],['confirmed','Import confirmations (includes existing records)'],['conflicts','Conflicts isolated'],['duplicate_groups','Duplicate groups']]){
+   for(const [key,label] of [['candidates','Candidates found'],['confirmed','Import confirmations (includes existing records)'],['conflicts','Conflicts isolated'],['duplicate_groups','Duplicate groups'],['new_candidates','New candidates'],['changed_candidates','Changed candidates (review required)'],['unchanged_candidates','Unchanged candidates'],['not_observed_candidates','Not observed in current source scope (not proof of cancellation)']]){
     if(Number.isSafeInteger(run[key])&&run[key]>=0)node('p',label+': '+run[key].toLocaleString(),a);
    }
    if(run.status==='failed'&&run.error_type)node('p','Failure category: '+String(run.error_type),a);

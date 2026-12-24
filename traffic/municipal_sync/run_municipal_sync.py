@@ -75,6 +75,13 @@ def monitored_run(write=False, runner=run, history_writer=None):
     row={"started_at":started,"mode":"write" if write else "dry-run"}
     try:
         result=runner(write)
+        comparison={}
+        if "changes" in result:
+            changes=result["changes"]
+            keys=("new","changed","unchanged","not_observed")
+            if not isinstance(changes,dict) or set(changes)!=set(keys) or any(type(changes[k]) is not int or not 0<=changes[k]<=20000 for k in keys) or sum(changes[k] for k in keys[:3])!=result["candidates"]:
+                raise ValueError("Invalid comparison totals")
+            comparison={k+"_candidates":changes[k] for k in keys}
     except Exception as exc:
         row.update(status="failed",error_type=type(exc).__name__)
         if history_writer is not None:
@@ -85,7 +92,7 @@ def monitored_run(write=False, runner=run, history_writer=None):
         raise
     row.update(status="success",candidates=result["candidates"],
         confirmed=result.get("confirmed"),conflicts=result["conflicts"],
-        duplicate_groups=result["duplicate_groups"])
+        duplicate_groups=result["duplicate_groups"],**comparison)
     if history_writer is not None:
         try:
             history_writer({**row,"finished_at":datetime.now(timezone.utc).isoformat()})

@@ -239,7 +239,7 @@ async function handle(req,res){
       if(recovery)return end(401);
       if(!configured(process.env))return end(503);
       try{
-        const q=new URLSearchParams({select:'started_at,finished_at,status,mode,candidates,confirmed,conflicts,duplicate_groups,error_type',order:'finished_at.desc,id.desc',limit:'30'});
+        const q=new URLSearchParams({select:'started_at,finished_at,status,mode,candidates,confirmed,conflicts,duplicate_groups,error_type,new_candidates,changed_candidates,unchanged_candidates,not_observed_candidates',order:'finished_at.desc,id.desc',limit:'30'});
         const r=await fetch(dbBase()+'nn_municipal_sync_runs?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
         if(!r.ok)return end(502);
         const runs=await r.json();
