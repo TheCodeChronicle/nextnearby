@@ -10,15 +10,17 @@ from collections import Counter
 from profile_expansion_apis import ROOT, profile
 from sync_development_candidates import SOURCES, prepare, sync, submit, NoRedirect, ENDPOINT
 from wake_sync_adapter import WAKE_SOURCES, prepare_wake, submit_wake
+from harnett_sync_adapter import SOURCE as HARNETT_SOURCE, prepare_harnett, submit_harnett
 
-def stored_snapshot(secret, include_wake=False):
+def stored_snapshot(secret, include_wake=False, include_harnett=False):
+    active_sources=SOURCES | (WAKE_SOURCES if include_wake else set()) | ({HARNETT_SOURCE} if include_harnett else set())
     if not secret.startswith("sb_secret_"):
         raise ValueError("Server-side credential required")
     base=ENDPOINT.rsplit("/rpc/",1)[0]+"/nn_development_candidates"
     rows=[]
     for offset in range(0,20500,500):
         query=urlencode({"select":",".join(("source_key",*FIELDS)),
-            "source_id":"in.("+",".join(sorted(SOURCES | WAKE_SOURCES if include_wake else SOURCES))+")",
+            "source_id":"in.("+",".join(sorted(active_sources))+")",
             "order":"source_key.asc","limit":"500","offset":str(offset)})
         req=urllib.request.Request(base+"?"+query,headers={"apikey":secret})
         with urllib.request.build_opener(NoRedirect()).open(req,timeout=20) as response:
@@ -35,7 +37,7 @@ def stored_snapshot(secret, include_wake=False):
             return rows
     raise ValueError("Snapshot completeness unconfirmed")
 
-def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None, include_wake=False, wake_loader=prepare_wake, wake_writer=None):
+def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, alert_writer=None, include_wake=False, wake_loader=prepare_wake, wake_writer=None, include_harnett=False, harnett_loader=prepare_harnett, harnett_writer=None):
     sources=[s for s in json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"] if s["id"] in SOURCES]
     if len(sources)!=len(SOURCES) or {s["id"] for s in sources}!=SOURCES:
         raise ValueError("Source registry incomplete")
@@ -44,7 +46,10 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
     wake_rows=wake_loader(json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]) if include_wake else []
     if include_wake and not wake_rows:
         raise ValueError("Empty Wake candidate set")
-    rows=rows+wake_rows
+    harnett_rows=harnett_loader(json.loads((ROOT/"expansion_api_sources.json").read_text())["sources"]) if include_harnett else []
+    if include_harnett and not harnett_rows:
+        raise ValueError("Empty Harnett candidate set")
+    rows=rows+wake_rows+harnett_rows
     if len(rows)>20000:
         raise ValueError("Combined candidate limit exceeded")
     if not rows:
@@ -78,9 +83,16 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
             if not secret.startswith("sb_secret_"):
                 raise ValueError("Server-side credential required")
             wake_writer=lambda batch:submit_wake(batch,secret)
+        if include_harnett and harnett_writer is None:
+            secret=os.environ.get("NN_SUPABASE_SECRET","")
+            if not secret.startswith("sb_secret_"):
+                raise ValueError("Server-side credential required")
+            harnett_writer=lambda batch:submit_harnett(batch,secret)
         result["confirmed"]=sync(cumberland_rows,writer)
         if include_wake:
             result["confirmed"]+=sync(wake_rows,wake_writer)
+        if include_harnett:
+            result["confirmed"]+=sync(harnett_rows,harnett_writer)
     return result
 
 def record_alerts(rows,secret):
@@ -151,9 +163,10 @@ def main():
                 raise ValueError("Server-side credential required")
             history_writer=lambda row:record_history(row,secret)
         include_wake=os.environ.get("NN_MUNICIPAL_WAKE_IMPORTS")=="enabled"
+        include_harnett=os.environ.get("NN_MUNICIPAL_HARNETT_IMPORTS")=="enabled"
         runner=run
         if history_writer is not None:
-            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret,include_wake),alert_writer=lambda rows:record_alerts(rows,secret),include_wake=include_wake)
+            runner=lambda write:run(write,snapshot_reader=lambda:stored_snapshot(secret,include_wake,include_harnett),alert_writer=lambda rows:record_alerts(rows,secret),include_wake=include_wake,include_harnett=include_harnett)
         print(json.dumps(monitored_run(args.write,runner=runner,history_writer=history_writer)))
         return 0
     except Exception as exc:

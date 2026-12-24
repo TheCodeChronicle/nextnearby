@@ -8,6 +8,8 @@ on:
       - 'harnett_classification.py'
       - 'test_harnett_classification.py'
       - 'harnett_sync_adapter.py'
+      - 'run_municipal_sync.py'
+      - 'test_harnett_sync_integration.py'
       - 'test_harnett_sync_adapter.py'
       - '.github/workflows/harnett-municipal-validation.yml'
   workflow_dispatch:
@@ -19,7 +21,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_harnett_classification test_harnett_sync_adapter
+      - run: python3 -m unittest test_harnett_classification test_harnett_sync_adapter test_harnett_sync_integration test_wake_sync_integration test_run_municipal_sync
       - run: python3 harnett_recent_extraction.py
       - name: Validate live review manifest without database writes
         run: |
