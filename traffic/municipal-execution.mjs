@@ -15,15 +15,16 @@ export function municipalExecutionStatus(){return {active,runtimeReady,enabled:r
 // Fixed executable, fixed script and fixed argument list. Never use a shell.
 // Only the child receives the database credential when it needs to record results.
 export async function executeMunicipalCheck({write=false}={}){
+ if(write)return {status:403}; // Production imports require a separate acceptance build.
  if(!municipalExecutionStatus().enabled)return {status:503};
  if(active)return {status:409};
  active=true;
  try{
   const result=await new Promise(resolve=>{
    let child;
-   let settled=false,output='',oversized=false;
+   let settled=false,output='',oversized=false,timedOut=false;
    const finish=value=>{if(settled)return;settled=true;clearTimeout(timer);resolve(value)};
-   const timer=setTimeout(()=>{if(child)child.kill('SIGKILL');finish({status:504})},240000);
+   const timer=setTimeout(()=>{timedOut=true;if(child)child.kill('SIGKILL');},240000);
    try{
     child=spawn('python3',[script,...(write?['--write']:['--record-history'])],{
      shell:false,stdio:['ignore','pipe','ignore'],
@@ -35,6 +36,7 @@ export async function executeMunicipalCheck({write=false}={}){
      output+=chunk.toString('utf8');
     });
     child.on('close',code=>{
+     if(timedOut)return finish({status:504});
      if(code!==0||oversized)return finish({status:502});
      try{
       const d=JSON.parse(output.trim());
