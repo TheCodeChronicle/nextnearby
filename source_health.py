@@ -31,6 +31,10 @@ def main():
                              failures=state.get("agenda_errors",0),indexes=state.get("agenda_index_failures",[]),
                              archive_gaps=state.get("agenda_archive_gaps",[]),
                              access_denials=state.get("agenda_access_denials",{})))
+        if slug == "durham" and ag["type"] != "minutes_archive":
+            coverage = state.get("durham_source_coverage")
+            if isinstance(coverage, dict):
+                rows[-1]["durham_coverage"] = coverage
         for kind, key in (("Development map","project_coverage"),("Permit supplement","permit_coverage"),("Plan supplement","supplement_coverage"),("Meeting minutes index","minutes_coverage")):
             if kind != "Development map" and key not in state:
                 continue
@@ -87,6 +91,12 @@ def main():
             manual += f'<p class="sub">{r["failures"]} retrieval errors. Check the meeting archive.</p>'
         if r.get("access_denials"):
             manual += '<p class="sub">Source access limited · '+render.esc(", ".join(host+" HTTP "+str(code) for host,code in r["access_denials"].items()))+'. Cached records retained; automated requests stopped for the affected host.</p>'
+        coverage = r.get("durham_coverage")
+        if coverage:
+            parts = ["City Council: " + coverage.get("council", "unknown")]
+            parts += [name + ": " + status for name, status in coverage.get("boards", {}).items()]
+            manual += '<p class="sub">Durham index coverage · '+render.esc("; ".join(parts))+'</p>'
+            manual += '<p class="sub">Minutes: '+render.esc(LABELS.get(coverage.get("minutes"),"Not verified"))+' · Cached minutes: '+str(int(coverage.get("cached_minutes",0)))+'</p>'
         if r.get("indexes"):
             manual += '<p class="sub">Unavailable indexes · '+render.esc(", ".join(r["indexes"]))+'</p>'
         for gap in r.get("archive_gaps",[]):
