@@ -103,6 +103,13 @@ def apex_planning(page, base, today):
         if re.search(r"\bplanning board agenda\b",label,re.I):
             stamp = re.search(r"([A-Za-z]+ \d{1,2},? 20\d\d)",label)
             day = name_date(stamp[1]) if stamp else None
+            if not day:
+                slug = re.search(r"(?<!\d)(\d\d)(\d\d)(20\d\d)(?!\d)",u.path.rsplit("/",1)[-1])
+                if slug:
+                    try:
+                        day = date(int(slug[3]),int(slug[1]),int(slug[2])).isoformat()
+                    except ValueError:
+                        day = None
             if not day or abs((date.fromisoformat(day)-today).days)>180:
                 continue
             item = agenda("Planning Board",day,link)
