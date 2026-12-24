@@ -1173,7 +1173,46 @@ async function municipalAlertsLoad(){
     node('p','Previous: '+format(alert.previous_values?.[field]),item);
     node('p','Observed: '+format(alert.observed_values?.[field]),item);
    }
-   node('p','Review required — not approved for publication.',item);
+   node('p','Not approved for publication.',item);
+   const manage=node('button','Review alert',item);manage.type='button';
+   const details=node('div','',item);
+   manage.onclick=async()=>{
+    if(!token||locking||token!==owner||requestId!==municipalAlertRequest)return;
+    manage.disabled=true;details.replaceChildren();node('p','Loading review history…',details);
+    try{
+     const r=await ownerFetch('/municipal-sync/alert-history',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({fingerprint:alert.fingerprint}),cache:'no-store'});
+     if(!r.ok)throw Error();const d=await r.json();
+     if(locking||token!==owner||requestId!==municipalAlertRequest)return;
+     if(!Array.isArray(d.events)||d.events.length>25||d.publication_allowed!==false)throw Error();
+     details.replaceChildren();
+     const latest=d.events[0];const revision=latest?.revision??0;
+     if(!Number.isSafeInteger(revision)||revision<0)throw Error();
+     node('p','Review status: '+format(latest?.decision??'awaiting_review'),details);
+     const select=node('select','',details);select.setAttribute('aria-label','Review decision');
+     const choices=latest?.decision==='resolved'?['reopened']:['acknowledged','needs_evidence','resolved'].filter(v=>v!==latest?.decision);
+     for(const value of choices){const option=node('option',format(value),select);option.value=value;}
+     const note=node('textarea','',details);note.maxLength=2000;note.placeholder='Required review note';note.setAttribute('aria-label','Required review note');
+     const save=node('button','Record review decision',details);save.type='button';
+     const message=node('p','',details);message.setAttribute('role','status');
+     save.onclick=async()=>{
+      if(locking||token!==owner||requestId!==municipalAlertRequest||save.disabled)return;
+      if(!note.value.trim()){message.textContent='Enter a review note.';return;}
+      save.disabled=true;
+      try{
+       const response=await ownerFetch('/municipal-sync/alert-review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({fingerprint:alert.fingerprint,expected_revision:revision,decision:select.value,note:note.value}),cache:'no-store'});
+       if(locking||token!==owner||requestId!==municipalAlertRequest)return;
+       if(response.status===409){message.textContent='Review changed or is no longer valid. Reopen the review panel.';return;}
+       if(!response.ok)throw Error();
+       const result=await response.json();if(result.recorded!==true||result.publication_allowed!==false)throw Error();
+       if(locking||token!==owner||requestId!==municipalAlertRequest)return;
+       note.value='';manage.click();
+      }catch{if(!locking&&token===owner&&requestId===municipalAlertRequest){message.textContent='Review not confirmed. Reopen the panel before retrying.';}}
+     };
+     node('h4','Recent review history',details);
+     for(const event of d.events){node('p',format(event.decision)+' — '+new Date(event.created_at).toLocaleString(),details);node('p',String(event.note),details);}
+    }catch{if(!locking&&token===owner&&requestId===municipalAlertRequest)details.textContent='Review history unavailable.';}
+    finally{if(!locking&&token===owner&&requestId===municipalAlertRequest)manage.disabled=false;}
+   };
   }
   status.textContent=d.alerts.length?'Showing '+d.alerts.length+' recorded changes on this page.':'No recorded change alerts on this page.';
   el('municipalAlertPrev').disabled=page<=1;el('municipalAlertNext').disabled=!d.has_more||page>=400;

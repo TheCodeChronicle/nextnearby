@@ -171,7 +171,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -233,6 +233,32 @@ async function handle(req,res){
         if(outcome.status!==200)return end(outcome.status);
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify(outcome.result));
+      }catch{return end(502)}
+    }
+    if(req.url==='/municipal-sync/alert-review'||req.url==='/municipal-sync/alert-history'){
+      if(recovery)return end(401);
+      if(!configured(process.env))return end(503);
+      try{
+        const x=await boundedJson(req,12000);
+        const review=req.url==='/municipal-sync/alert-review';
+        if(!x||typeof x!=='object'||Array.isArray(x)||Object.keys(x).some(k=>!(review?['fingerprint','expected_revision','decision','note']:['fingerprint']).includes(k))||typeof x.fingerprint!=='string'||!/^[0-9a-f]{64}$/.test(x.fingerprint))return end(400);
+        if(review){
+          if(!Number.isSafeInteger(x.expected_revision)||x.expected_revision<0||x.expected_revision>=1000000||!['acknowledged','needs_evidence','resolved','reopened'].includes(x.decision)||typeof x.note!=='string'||!x.note.trim()||x.note.trim().length>2000)return end(400);
+          const r=await fetch(dbBase()+'rpc/nn_record_municipal_alert_review',{method:'POST',headers:{...dbHeaders(),'Content-Type':'application/json'},body:JSON.stringify({p_fingerprint:x.fingerprint,p_expected_revision:x.expected_revision,p_decision:x.decision,p_note:x.note.trim()}),redirect:'error',signal:AbortSignal.timeout(8000)});
+          if(!r.ok)return end(502);
+          const accepted=await r.json();
+          if(accepted===false)return end(409);
+          if(accepted!==true)return end(502);
+          res.setHeader('Content-Type','application/json');
+          return end(200,JSON.stringify({recorded:true,publication_allowed:false}));
+        }
+        const q=new URLSearchParams({select:'revision,decision,note,created_at',fingerprint:'eq.'+x.fingerprint,order:'revision.desc',limit:'25'});
+        const r=await fetch(dbBase()+'nn_municipal_alert_review_events?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)return end(502);
+        const events=await r.json();
+        if(!Array.isArray(events)||events.length>25)return end(502);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({events,publication_allowed:false}));
       }catch{return end(502)}
     }
     if(req.url==='/municipal-sync/alerts'){
