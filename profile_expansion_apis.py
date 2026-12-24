@@ -16,8 +16,8 @@ def profile(source, fetch=request):
     meta = fetch(url, {"f":"json"})
     oid = meta.get("objectIdField") or next(f["name"] for f in meta["fields"] if f["type"]=="esriFieldTypeOID")
     allowed = {f["name"] for f in meta["fields"]}
-    date_fields = ("DATE_ASGN", "last_edited_date", "APP_DATE", "COMP_DATE", "APPLYDATE", "ISSUEDATE", "FINALIZEDATE")
-    fields = [f for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear",*date_fields) if f in allowed]
+    date_fields = ("DATE_ASGN", "last_edited_date", "APP_DATE", "COMP_DATE", "APPLYDATE", "ISSUEDATE", "FINALIZEDATE", "APPLICATIONDATE", "submitted", "approved", "updated", "ApplicationDate", "ActionDate")
+    fields = [f for f in ("TYPE","STATUS","JURISDICTION","CITY","WORKCLASS","WORK_CLASS","Category","DevYear","PLAN_STATUS","plan_type","status","Status","UseGroup","UseCategory","UseType",*date_fields) if f in allowed]
     stage_enabled = source["id"] in {"cumberland-energov-plans", "cumberland-energov-permits"}
     stage_fields = [f for f in ("PLAN_NUM","PERMITNUMBER") if f in allowed] if stage_enabled else []
     stage_rows = []

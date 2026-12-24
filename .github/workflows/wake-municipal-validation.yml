@@ -1,0 +1,38 @@
+name: Wake municipal source validation
+on:
+  push:
+    paths:
+      - 'expansion_api_sources.json'
+      - 'probe_expansion_apis.py'
+      - '.github/workflows/wake-municipal-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate official Wake-area APIs without database credentials
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from probe_expansion_apis import probe
+          sources = json.loads(Path("expansion_api_sources.json").read_text())["sources"]
+          ids = {"wake-county-development", "raleigh-development-plans", "cary-development-plans"}
+          selected = [s for s in sources if s["id"] in ids]
+          assert len(selected) == len(ids)
+          failures = []
+          for s in selected:
+              assert s["publication_allowed"] is False
+              try:
+                  r = probe(s)
+                  print(json.dumps(r))
+              except Exception as e:
+                  print(s["id"], type(e).__name__, str(e))
+                  failures.append(s["id"])
+          if failures:
+              raise SystemExit("Failed sources: " + ", ".join(failures))
+          PY

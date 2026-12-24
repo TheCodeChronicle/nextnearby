@@ -113,6 +113,72 @@
       "purpose": "building_permits",
       "freshness": "Official layer metadata checked 2026-12-24; live records and freshness unverified",
       "publication_allowed": false
+    },
+    {
+      "id": "wake-county-development",
+      "region": "nc-triangle",
+      "jurisdiction": "Wake County",
+      "layer": "https://maps.wakegov.com/arcgis/rest/services/Planning/Wake_County_Development/FeatureServer/0",
+      "fields": [
+        "OBJECTID",
+        "CASENUMBER",
+        "WORK_CLASS",
+        "APPLICATIONDATE",
+        "PLAN_STATUS",
+        "SUBDIVISION_NAME",
+        "PROPOSED_NO_LOTS",
+        "NUMBER_OF_ACRES"
+      ],
+      "purpose": "subdivision_applications",
+      "freshness": "Official schema verified 2026-12-24; bounded live query pending",
+      "publication_allowed": false
+    },
+    {
+      "id": "raleigh-development-plans",
+      "region": "nc-triangle",
+      "jurisdiction": "Raleigh",
+      "layer": "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/Development_Plans/FeatureServer/0",
+      "fields": [
+        "OBJECTID",
+        "plan_number",
+        "plan_name",
+        "plan_type",
+        "status",
+        "submitted",
+        "approved",
+        "updated",
+        "lots_req",
+        "units_req",
+        "sq_ft_req"
+      ],
+      "purpose": "planning_cases",
+      "freshness": "Official schema verified 2026-12-24; bounded live query pending",
+      "publication_allowed": false
+    },
+    {
+      "id": "cary-development-plans",
+      "region": "nc-triangle",
+      "jurisdiction": "Cary",
+      "layer": "https://maps-apis.carync.gov/server/rest/services/Development/DevelopmentApplications/FeatureServer/4",
+      "fields": [
+        "OBJECTID",
+        "ApplicationNumber",
+        "ApplicationName",
+        "ApplicationDate",
+        "ActionDate",
+        "Status",
+        "UseGroup",
+        "UseCategory",
+        "UseType",
+        "TotalUnits",
+        "HotelRooms",
+        "CommercialSqFt",
+        "OfficeSqFt",
+        "IndustrialSqFt"
+      ],
+      "purpose": "planning_cases",
+      "freshness": "Official schema verified 2026-12-24; bounded live query pending",
+      "publication_allowed": false
     }
   ]
 }
