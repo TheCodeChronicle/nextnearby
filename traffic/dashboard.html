@@ -1035,6 +1035,16 @@ function dataHealthDraw(){
  const repair=el('sourceRepairQueue');repair.replaceChildren();
  if(d.freshness){const f=d.freshness;const p=node('p','Report freshness: source '+(f.sourceReportStale?'stale or unknown':'current')+' · town audit '+(f.townReportStale?'stale or unknown':'current')+' · '+f.availableWithoutCheck+' available sources lack a valid check date · '+f.availableStaleCheck+' checked more than 7 days ago.',repair);p.setAttribute('role','status');}
 
+ if(d.durhamCoverage&&(!el('dataHealthQuery').value.trim()||'durham'.includes(el('dataHealthQuery').value.trim().toLowerCase()))){
+  const c=d.durhamCoverage,card=node('article','',repair);
+  const labels={available:'Index responding',unavailable:'Index unavailable',source_error:'Collection failed',empty_source:'No qualifying records',unknown:'Not verified'};
+  node('h3','Durham · Detailed source coverage',card);
+  node('p','Last recorded check: '+(c.checked||'unknown'),card);
+  node('p','City Council: '+(labels[c.council]||labels.unknown),card);
+  for(const [name,status] of Object.entries(c.boards||{}))node('p',name.replace(/^./,v=>v.toUpperCase())+': '+(labels[status]||labels.unknown),card);
+  node('p','Meeting minutes: '+(labels[c.minutes]||labels.unknown)+' · '+c.cachedMinutes+' cached minutes retained',card);
+  node('p','A responding index does not guarantee complete records. Restricted sources remain flagged until collection is restored.',card);
+ }
  const queue=Array.isArray(d.sourceQueue)?d.sourceQueue:[];
  const term=el('dataHealthQuery').value.trim().toLowerCase();
  const matches=queue.filter(x=>(x.area+' '+x.source+' '+x.status+' '+(x.issues||[]).join(' ')+' '+(x.pendingCaseIds||[]).join(' ')).toLowerCase().includes(term));
