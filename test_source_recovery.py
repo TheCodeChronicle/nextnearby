@@ -138,6 +138,24 @@ class SourceRecovery(unittest.TestCase):
         self.assertEqual(coverage["cached_minutes"], 1)
 
 
+    def test_apex_planning_agendas_and_minutes(self):
+        import municipal_packets
+        base = "https://www.apexnc.org"
+        agenda = '<a href="/DocumentCenter/View/12345/Planning-Board-Agenda">December 14, 2026 Planning Board Agenda</a>'
+        minutes = '<a href="/DocumentCenter/View/12346/Planning-Board-Minutes">11-09-2026 (PDF)</a>'
+        future = minutes.replace("11-09-2026", "12-30-2026")
+        invalid = minutes.replace("11-09-2026", "02-31-2026")
+        external = agenda.replace('href="/', 'href="https://example.org/')
+        unrelated = minutes.replace("Planning-Board-Minutes", "Annual-Report")
+        rows, docs = municipal_packets.apex_planning(agenda*2 + minutes*2 + future + invalid + external + unrelated, base, DAY)
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0]["meeting_date"], "2026-12-14")
+        self.assertTrue(rows[0]["metadata_only"])
+        self.assertEqual(len(docs), 1)
+        self.assertEqual(docs[0]["date"], "2026-11-09")
+        with self.assertRaises(ValueError):
+            municipal_packets.apex_planning(external, base, DAY)
+
     def test_addressnc_transient_retry_and_access_denial(self):
         import addressnc
         from urllib.error import HTTPError
