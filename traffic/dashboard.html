@@ -148,7 +148,7 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 <details><summary>Set up on this phone</summary><p>Enter this setup key in your authenticator. Keep it private.</p><code id="manualSetup"></code></details>
 </div>
 <label>Authenticator code<input id="ownerCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
-<button>Verify code</button><a id="openAuthenticator" class="auth-app-link" href="googleauthenticator://">Open Google Authenticator <span aria-hidden="true">↗</span></a><p class="auth-app-hint">If the app does not open, switch to it manually. Copy your code, return here and enter it above.</p></form>
+<button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint">Open Google Authenticator from your iPhone Home Screen or App Switcher, copy the NextNearby code, then return here. You can also use the keyboard’s verification-code suggestion if your code is saved in Apple Passwords.</p></form>
 <form id="resetPassword" method="post" hidden>
 <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
 <label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
@@ -1359,7 +1359,7 @@ el('developmentReviewNext').onclick=()=>{if(developmentReviewPage<400){developme
 async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).';overviewIssue('tips',rows.length+' pending community reports (up to 100)','moderation');}catch{if(token===owner){el('tipsStatus').textContent='Queue unavailable.';overviewIssue('tips','Community review queue unavailable','moderation');}}}
 el('tipsRefresh').onclick=tipsLoad;
 async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad()}catch(e){el('notice').textContent=e.message}}
-let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer;
+let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
 const idle=15*60*1000;
 function authScreen(mode,heading,hint){
  for(const name of ['login','recover','challenge','resetPassword'])el(name).hidden=name!==mode;
@@ -1375,7 +1375,7 @@ function clearSetup(){
 async function sendAuth(path,body={},proof=attempt||token){
  const r=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',
  headers:{'Content-Type':'application/json',...(proof?{Authorization:'Bearer '+proof}:{})},body:JSON.stringify(body),keepalive:path==='logout'});
- if(!r.ok)throw Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Check your six-digit code. If it expired, start over.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.');
+ if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Check your six-digit code. If it expired, start over.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
  return r.json();
 }
 function lockOwner(){
@@ -1400,27 +1400,53 @@ function lockOwner(){
  location.replace(location.pathname);
 }
 async function ownerFetch(path,options){
+ const proof=token;
  const result=await fetch(path,options);
- if(result.status===401&&token)lockOwner();
+ if(result.status===401&&proof&&token===proof)lockOwner();
  return result;
 }
-function noteActivity(){
- if(!token||locking)return;
- const t=Date.now();
- if(t>=expiresAt||t-lastInput>=idle)return lockOwner();
- lastInput=t;
+function deadlineReached(t=Date.now()){
+ return t>=expiresAt||t-lastInput>=idle;
+}
+function scheduleOwnerLock(){
  clearTimeout(authTimer);
- authTimer=setTimeout(lockOwner,Math.min(idle,expiresAt-t));
- if(t-lastPing>30000){
-  lastPing=t;
-  sendAuth('touch').catch(lockOwner);
- }
+ if(!token||locking)return;
+ const remaining=Math.min(expiresAt-Date.now(),idle-(Date.now()-lastInput));
+ if(remaining<=0)return lockOwner();
+ authTimer=setTimeout(()=>{if(token&&!locking){if(deadlineReached())lockOwner();else scheduleOwnerLock()}},remaining);
+}
+async function checkOwnerSession(){
+ if(!token||locking||touchPending||document.visibilityState==='hidden')return;
+ if(deadlineReached())return lockOwner();
+ const proof=token;
+ touchPending=true;
+ try{
+  await sendAuth('touch',{},proof);
+  if(token===proof)lastPing=Date.now();
+ }catch(e){
+  if(token===proof&&e.status===401)lockOwner();
+  // Safari may cancel fetches during an app switch. Never interpret a
+  // transport interruption as revocation; retry on foreground activity.
+ }finally{touchPending=false}
+}
+function noteActivity(){
+ if(!token||locking||document.visibilityState==='hidden')return;
+ const t=Date.now();
+ if(deadlineReached(t))return lockOwner();
+ lastInput=t;
+ scheduleOwnerLock();
+ if(t-lastPing>30000)void checkOwnerSession();
+}
+function resumeOwner(){
+ if(!token||locking||document.visibilityState==='hidden')return;
+ if(deadlineReached())return lockOwner();
+ noteActivity();
+ void checkOwnerSession();
 }
 for(const event of ['pointerdown','keydown','scroll','input'])window.addEventListener(event,noteActivity,{passive:true});
-window.addEventListener('pageshow',e=>{if(e.persisted&&(token||attempt))lockOwner()});
-window.addEventListener('visibilitychange',()=>{
- if(token&&(Date.now()-lastInput>=idle||Date.now()>=expiresAt))lockOwner();
-});
+window.addEventListener('pageshow',resumeOwner);
+document.addEventListener('visibilitychange',resumeOwner);
+window.addEventListener('online',resumeOwner);
 async function submitAuth(path,form,data){
  const button=form.querySelector('button');
  if(button.disabled)return;
@@ -1485,6 +1511,17 @@ bindAuth('login','login',{email:'ownerEmail',password:'ownerPassword'});
 bindAuth('recover','recover',{email:'recoverEmail',key:'recoverKey'});
 bindAuth('legacyForm','legacy',{key:'secret'});
 bindAuth('challenge','verify',{code:'ownerCode'});
+el('pasteAuthenticator').onclick=async()=>{
+ try{
+  const value=(await navigator.clipboard.readText()).trim().replace(/\s+/g,'');
+  if(!/^\d{6}$/.test(value))throw Error();
+  el('ownerCode').value=value;
+  el('authMessage').textContent='Code pasted. Tap Verify code.';
+ }catch{
+  el('ownerCode').focus();
+  el('authMessage').textContent='Touch and hold the code field, then choose Paste, or type the six digits.';
+ }
+};
 bindAuth('resetPassword','reset',{password:'newPassword',repeat:'repeatPassword'});
 el('forgot').onclick=()=>{
  el('recoverEmail').value=el('ownerEmail').value;el('ownerPassword').value='';
