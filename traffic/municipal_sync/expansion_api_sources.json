@@ -210,9 +210,22 @@
       "region": "nc-triangle",
       "jurisdiction": "Clayton",
       "layer": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0",
-      "fields": [],
+      "fields": [
+        "OBJECTID",
+        "Development_Name",
+        "Permit_ID",
+        "Status",
+        "Development_Type",
+        "Location",
+        "Description",
+        "Application_Type",
+        "Submittal_Date",
+        "Approved_Date",
+        "GlobalID",
+        "Last_Revised"
+      ],
       "purpose": "development_review",
-      "freshness": "Discovered in official active development map 2026-12-24; field and record validation pending",
+      "freshness": "Official live metadata and 178 records verified 2026-12-24; review-only extraction pending",
       "publication_allowed": false
     }
   ]
