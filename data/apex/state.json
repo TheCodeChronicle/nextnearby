@@ -1,8 +1,22 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
-  "agenda_result_count": 0,
-  "agendas": {},
+  "agenda_result_count": 1,
+  "agenda_success": "2026-12-24",
+  "agendas": {
+    "board-b629737aa162b98f0d08": {
+      "baseline": true,
+      "board": "Planning Board",
+      "first_seen": "2026-12-24",
+      "id": "board-b629737aa162b98f0d08",
+      "items": [],
+      "meeting_date": "2026-12-14",
+      "metadata_only": true,
+      "ti": true,
+      "title": "Planning Board \u00b7 2026-12-14",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57510/12142026-Planning-Board-Agenda"
+    }
+  },
   "baseline": false,
   "meetings": [
     {
@@ -483,8 +497,247 @@
       "url": "/common/modules/iCalendar/iCalendar.aspx?feed=calendar&catID=14"
     }
   ],
-  "project_checked": "2026-12-21",
+  "minutes": [
+    {
+      "date": "2026-11-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57608/PB-2026---20261109---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-10-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57606/PB-2026---20261012---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-09-14",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57610/PB-2026---20260914---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-08-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57607/PB-2026---20260810---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-07-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/57609/PB-2026---20260713---Planning--Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-06-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/55599/PB-2026---20260608---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-05-11",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/55598/PB-2026---20260511---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-04-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/54780/PB-2026---20260413---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-03-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/54779/PB-2026---20260309---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-02-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/54778/PB-2026---20260209---Planing-Board-Minutes-Approved"
+    },
+    {
+      "date": "2026-01-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/53716/Planning-Board-Minutes-01122026-Approved"
+    },
+    {
+      "date": "2025-12-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/53717/Planning-Board-minutes-12082025-Approved"
+    },
+    {
+      "date": "2025-11-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/53718/Planning-Board-Minutes-11102025-Approved"
+    },
+    {
+      "date": "2025-10-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/52604/PB-2025---20251013---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2025-09-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/52598/PB-2025---20250908---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2025-08-11",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/52163/PB-2025---20250811---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2025-07-14",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/52089/PB-2025---20250714---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2025-06-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/52164/PB-2025---20250609---Planning-Board-Minutes-Approved"
+    },
+    {
+      "date": "2025-05-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51202/PB-2025---20250512---Planning-Board-Minutes-Final"
+    },
+    {
+      "date": "2025-04-14",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51213/PB-2025---20250414---Planning-Board-Minutes"
+    },
+    {
+      "date": "2025-03-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51201/PB-2025---20250310---Planning-Board-Minutes-Final"
+    },
+    {
+      "date": "2025-02-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51200/PB-2025---20250210---Planning-Board-Minutes-Final"
+    },
+    {
+      "date": "2025-01-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51198/PB-2025---20250113---Planning-Board-Minutes-Final"
+    },
+    {
+      "date": "2024-12-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/51199/PB-2024---20241209---Minutes"
+    },
+    {
+      "date": "2024-11-04",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/49301/20241104---Planning-Board-Meeting-Minutes---Town-of-Apex"
+    },
+    {
+      "date": "2024-10-14",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/49300/20241014---Planning-Board-Meeting-Minutes---Town-of-Apex"
+    },
+    {
+      "date": "2024-09-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/49299/20240909---Planning-Board-Meeting-Minutes---Town-of-Apex"
+    },
+    {
+      "date": "2024-08-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/48326/20240812-Planning-Board-Meeting-Minutes-Approved"
+    },
+    {
+      "date": "2024-07-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/48308/20240708-Planning-Board-Meeting-Minutes-Approved"
+    },
+    {
+      "date": "2024-06-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/48307/20240610-Planning-Board-Meeting-Minutes-Approved"
+    },
+    {
+      "date": "2024-05-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/47633/05132024-PB-Signed-Minutes"
+    },
+    {
+      "date": "2024-04-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/47306/04082024-PB-Signed-Minutes"
+    },
+    {
+      "date": "2024-03-11",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/46635/03112024-PB-Signed-Minutes"
+    },
+    {
+      "date": "2024-02-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/46475/02122024-PB-Minutes"
+    },
+    {
+      "date": "2024-01-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/46229/010824-Signed-PB-Minutes"
+    },
+    {
+      "date": "2023-12-11",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/45718/121123-PB-Minutes-Signed"
+    },
+    {
+      "date": "2023-11-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/45663/111323-PB-Minutes-PDF"
+    },
+    {
+      "date": "2023-10-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/45290/100923-PB-Minutes-Signed"
+    },
+    {
+      "date": "2023-09-11",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/45258/091123-PB-Minutes-Signed"
+    },
+    {
+      "date": "2023-08-14",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/44845/081423-PB-Minutes-Signed"
+    },
+    {
+      "date": "2023-07-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/44429/071023-PB-Minutes-Signed"
+    },
+    {
+      "date": "2023-06-12",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/44002/061223-Minutes-Signed"
+    },
+    {
+      "date": "2023-05-08",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/43966/050823-Minutes-Signed"
+    },
+    {
+      "date": "2023-04-10",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/43751/041023-Minutes-Signed"
+    },
+    {
+      "date": "2023-03-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/43121/031323-Minutes-Signed"
+    },
+    {
+      "date": "2023-02-13",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/43120/021323-Minutes-Signed"
+    },
+    {
+      "date": "2023-01-09",
+      "label": "Planning Board minutes",
+      "url": "https://www.apexnc.org/DocumentCenter/View/42411/010923-Minutes"
+    }
+  ],
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-24",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": []
 }

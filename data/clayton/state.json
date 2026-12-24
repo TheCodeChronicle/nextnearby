@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 17,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
     "cc1067": {
       "baseline": true,
@@ -363,14 +363,6 @@
     {
       "board": "Town Council",
       "canceled": false,
-      "date": "2026-12-21",
-      "time": "18:00",
-      "title": "Town Council Regular Meeting",
-      "url": "https://claytonnc.portal.civicclerk.com/event/1083/files"
-    },
-    {
-      "board": "Town Council",
-      "canceled": false,
       "date": "2027-01-04",
       "time": "15:00",
       "title": "Town Council Work Session",
@@ -527,10 +519,18 @@
       "time": "18:00",
       "title": "Town Council Regular Meeting ",
       "url": "https://claytonnc.portal.civicclerk.com/event/2362/files"
+    },
+    {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "date": "2027-04-21",
+      "time": "18:00",
+      "title": "Board of Adjustment Meeting",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2417/files"
     }
   ],
-  "project_checked": "2026-12-21",
+  "project_checked": "2026-12-24",
   "project_coverage": "available",
-  "project_success": "2026-12-21",
+  "project_success": "2026-12-24",
   "review_conflicts": []
 }

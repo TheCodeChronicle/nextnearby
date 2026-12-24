@@ -2189,36 +2189,6 @@
     "status_changed": null,
     "type": "Homes"
   },
-  "fid:534": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": null,
-    "first_seen": "2026-12-02",
-    "group": "other",
-    "hearing_date": null,
-    "id": 534,
-    "key": "fid:534",
-    "kind": "Public project",
-    "lat": 35.728255,
-    "link": null,
-    "link_label": "Plans and details",
-    "lon": -78.848342,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "S Mason Street Sidewalk",
-    "non_res_sq_ft": null,
-    "number": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
-    "type": "Public project"
-  },
   "fid:543": {
     "baseline": true,
     "dates": {
@@ -3088,36 +3058,6 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Commercial"
-  },
-  "fid:592": {
-    "baseline": true,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2024-09-03"
-    },
-    "description": null,
-    "first_seen": "2026-12-02",
-    "group": "other",
-    "hearing_date": null,
-    "id": 592,
-    "key": "fid:592",
-    "kind": "Public project",
-    "lat": 35.731584,
-    "link": "https://www.apexnc.org/DocumentCenter/View/48270",
-    "link_label": "Plans and details",
-    "lon": -78.848148,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "Hughes Street Sidewalk",
-    "non_res_sq_ft": null,
-    "number": null,
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
-    "type": "Public project"
   },
   "fid:593": {
     "baseline": true,

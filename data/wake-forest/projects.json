@@ -727,7 +727,7 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Relocation of crosswalk Location: 11730 Retail Dr.",
+    "description": "Addition of crosswalk across Retail Drive. Location: 11730 Retail Dr.",
     "first_seen": "2026-12-03",
     "group": "business",
     "hearing_date": null,
@@ -2464,7 +2464,7 @@
     "dates": {
       "approved": "2026-05-26",
       "completed": null,
-      "construction_start": "2026-06-25",
+      "construction_start": null,
       "proposed": "2024-12-27"
     },
     "description": "Development of restaurant and bank and associated site improvements Location: Grove Village Rd.",
@@ -2484,9 +2484,9 @@
     "name": "Firebirds",
     "non_res_sq_ft": null,
     "number": "SP-24-31",
-    "previous_status": null,
-    "status": "Under Construction",
-    "status_changed": null,
+    "previous_status": "Under Construction",
+    "status": "Approved",
+    "status_changed": "2026-12-24",
     "type": "Commercial"
   },
   "ad:77": {
@@ -3217,7 +3217,7 @@
       "construction_start": null,
       "proposed": "2026-12-17"
     },
-    "description": "Development of a bank building with a drive-thru, which requires a special use permit. SOP hearing scheduled for BOC 1/19/27 meeting.",
+    "description": "Development of a bank building with a drive-thru, which requires a special use permit. The hearing for that permit is scheduled for the 1/19/27 Board of Commissioners meeting.",
     "first_seen": "2026-12-17",
     "group": "other",
     "hearing_date": null,
@@ -3337,7 +3337,7 @@
       "construction_start": "2026-06-25",
       "proposed": null
     },
-    "description": "Magnolia Trace (formerly known as White St Village) is under construction",
+    "description": "Magnolia Trace (formerly known as White St Village) construction is nearing completion.",
     "first_seen": "2026-12-03",
     "group": "other",
     "hearing_date": null,
@@ -3358,6 +3358,36 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Other development"
+  },
+  "uc:29": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": "2026-06-25",
+      "proposed": null
+    },
+    "description": "Firebirds buliding is completed. Huntington Bank is under construction and site improvements are ongoing.",
+    "first_seen": "2026-12-24",
+    "group": "business",
+    "hearing_date": null,
+    "id": 29,
+    "key": "uc:29",
+    "kind": "Commercial",
+    "lat": 35.96523743294227,
+    "link": null,
+    "link_label": null,
+    "lon": -78.53143989972156,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Firebirds and Huntington Bank",
+    "non_res_sq_ft": null,
+    "number": null,
+    "previous_status": null,
+    "status": "Under Construction",
+    "status_changed": null,
+    "type": "Commercial"
   },
   "uc:41": {
     "baseline": true,

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-21",
+  "agenda_checked": "2026-12-24",
   "agenda_errors": 0,
   "agenda_result_count": 21,
-  "agenda_success": "2026-12-21",
+  "agenda_success": "2026-12-24",
   "agendas": {
     "cw11702": {
       "baseline": true,
@@ -934,17 +934,8 @@
     }
   },
   "baseline": false,
-  "meetings": [
-    {
-      "board": "Appearance Commission",
-      "canceled": false,
-      "date": "2026-12-21",
-      "time": null,
-      "title": "Appearance Commission",
-      "url": "https://selma.civicweb.net/Portal/MeetingInformation.aspx?Id=11810"
-    }
-  ],
-  "project_checked": "2026-12-21",
+  "meetings": [],
+  "project_checked": "2026-12-24",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }
