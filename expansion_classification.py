@@ -80,3 +80,37 @@ def classify_energov(attributes, source_id):
     return {"source_key":key,"jurisdiction":jurisdiction,"category":category,
             "stage":stage,"review_candidate":bool(key and category and not excluded and stage != "unverified"),
             "opening_verified":False,"publication_allowed":False,"review_flags":flags}
+
+
+def stage_energov(rows, source_id):
+    """Deduplicate equivalent source records; quarantine conflicting versions.
+
+    Input rows are attributes from a single registered layer. Cross-source
+    identities are deliberately kept separate pending corroborating evidence.
+    """
+    grouped = {}
+    rejected = 0
+    duplicates = 0
+    conflicts = []
+    for attributes in rows:
+        result = classify_energov(attributes, source_id)
+        key = result["source_key"]
+        if key is None:
+            rejected += 1
+            continue
+        grouped.setdefault(key, []).append(result)
+    candidates = []
+    for key, versions in sorted(grouped.items()):
+        first = versions[0]
+        if any(version != first for version in versions[1:]):
+            conflicts.append({"source_key":key, "reason":"conflicting_source_versions",
+                              "publication_allowed":False})
+            continue
+        duplicates += len(versions)-1
+        if first["review_candidate"]:
+            candidates.append(first)
+        else:
+            rejected += 1
+    return {"candidates":candidates,"conflicts":conflicts,
+            "duplicate_count":duplicates,"rejected_count":rejected,
+            "publication_allowed":False}
