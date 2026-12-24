@@ -6,6 +6,8 @@ on:
       - 'test_clayton_layer_validation.py'
       - 'clayton_recent_extraction.py'
       - 'test_clayton_recent_extraction.py'
+      - 'clayton_sync_adapter.py'
+      - 'test_clayton_sync_adapter.py'
       - 'expansion_api_sources.json'
       - 'probe_expansion_apis.py'
       - '.github/workflows/clayton-layer-validation.yml'
@@ -18,6 +20,15 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_clayton_layer_validation test_clayton_recent_extraction
+      - run: python3 -m unittest test_clayton_layer_validation test_clayton_recent_extraction test_clayton_sync_adapter
       - run: python3 clayton_layer_validation.py
       - run: python3 clayton_recent_extraction.py
+      - name: Validate review manifest without database writes
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from clayton_sync_adapter import prepare_clayton
+          rows=prepare_clayton(json.loads(Path('expansion_api_sources.json').read_text())['sources'])
+          print(json.dumps({'validated_candidates':len(rows),'publication_allowed':False}))
+          PY
