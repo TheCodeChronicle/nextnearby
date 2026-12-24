@@ -4,6 +4,8 @@ on:
     paths:
       - 'johnston_approved_subdivisions.py'
       - 'test_johnston_approved_subdivisions.py'
+      - 'johnston_subdivision_manifest.py'
+      - 'test_johnston_subdivision_manifest.py'
       - '.github/workflows/johnston-approved-subdivisions.yml'
   workflow_dispatch:
 permissions:
@@ -14,5 +16,6 @@ jobs:
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -m unittest test_johnston_approved_subdivisions
+      - run: python3 -m unittest test_johnston_approved_subdivisions test_johnston_subdivision_manifest
       - run: python3 johnston_approved_subdivisions.py
+      - run: python3 johnston_subdivision_manifest.py
