@@ -170,7 +170,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -216,6 +216,19 @@ async function handle(req,res){
         if(!r.ok)return end(502);
         const changed=await r.json();
         return end(changed===true?204:changed===false?409:502);
+      }catch{return end(502)}
+    }
+    if(req.url==='/municipal-sync/history'){
+      if(recovery)return end(401);
+      if(!configured(process.env))return end(503);
+      try{
+        const q=new URLSearchParams({select:'started_at,finished_at,status,mode,candidates,confirmed,conflicts,duplicate_groups,error_type',order:'finished_at.desc,id.desc',limit:'30'});
+        const r=await fetch(dbBase()+'nn_municipal_sync_runs?'+q,{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(8000)});
+        if(!r.ok)return end(502);
+        const runs=await r.json();
+        if(!Array.isArray(runs)||runs.length>30)return end(502);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({runs,limit:30}));
       }catch{return end(502)}
     }
     if(req.url==='/development-review/list'){
