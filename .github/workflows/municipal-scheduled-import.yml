@@ -1,0 +1,47 @@
+name: Municipal scheduled review import
+on:
+  workflow_dispatch:
+  schedule:
+    # 07:30 Eastern: 11:30 UTC in summer, 12:30 UTC in winter.
+    # The server's Eastern-time policy and durable daily claim enforce eligibility.
+    - cron: '30 11,12 * * *'
+permissions: {}
+concurrency:
+  group: municipal-scheduled-review-import
+  cancel-in-progress: false
+jobs:
+  import:
+    if: vars.NN_MUNICIPAL_SCHEDULER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Request private review-only import
+        env:
+          SCHEDULER_KEY: ${{ secrets.NN_MUNICIPAL_SCHEDULER_KEY }}
+        run: |
+          set -eu
+          if [ "${#SCHEDULER_KEY}" -lt 32 ]; then
+            echo "Dedicated scheduler credential is missing or invalid."
+            exit 1
+          fi
+          hour=$(TZ=America/New_York date +%H)
+          minute=$(TZ=America/New_York date +%M)
+          if [ "$((10#$hour * 60 + 10#$minute))" -lt 450 ]; then
+            echo "Not yet within the Eastern scheduling window."
+            exit 0
+          fi
+          result="$RUNNER_TEMP/municipal-scheduled-result.json"
+          curl --silent --show-error --fail-with-body --max-time 330 \
+            --proto '=https' --request POST \
+            --header "Authorization: Bearer $SCHEDULER_KEY" \
+            --output "$result" \
+            'https://nextnearby-traffic.onrender.com/municipal-sync/scheduled'
+          python3 - "$result" <<'PY'
+          import json,sys
+          with open(sys.argv[1],encoding="utf-8") as f:
+              result=json.load(f)
+          status=result.get("status")
+          if status not in ("success","not_claimed","not_due"):
+              raise SystemExit("Scheduled execution was not confirmed")
+          print("Scheduled execution outcome:",status)
+          PY
