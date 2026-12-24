@@ -4,6 +4,7 @@ import {loadDataHealth} from './data-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
+import {executeMunicipalCheck,municipalExecutionStatus} from './municipal-execution.mjs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
@@ -170,7 +171,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -216,6 +217,22 @@ async function handle(req,res){
         if(!r.ok)return end(502);
         const changed=await r.json();
         return end(changed===true?204:changed===false?409:502);
+      }catch{return end(502)}
+    }
+    if(req.url==='/municipal-sync/status'||req.url==='/municipal-sync/check'){
+      if(recovery)return end(401);
+      if(req.url==='/municipal-sync/status'){
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({...municipalExecutionStatus(),productionWrites:false}));
+      }
+      if(!configured(process.env)||!municipalExecutionStatus().enabled)return end(503);
+      try{
+        const input=await boundedJson(req,1024);
+        if(!input||typeof input!=='object'||Array.isArray(input)||Object.keys(input).length!==1||input.mode!=='dry-run')return end(400);
+        const outcome=await executeMunicipalCheck({write:false});
+        if(outcome.status!==200)return end(outcome.status);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify(outcome.result));
       }catch{return end(502)}
     }
     if(req.url==='/municipal-sync/history'){
