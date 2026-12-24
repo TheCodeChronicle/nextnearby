@@ -14,8 +14,9 @@ export function municipalExecutionStatus(){return {active,runtimeReady,enabled:r
 
 // Fixed executable, fixed script and fixed argument list. Never use a shell.
 // Only the child receives the database credential when it needs to record results.
+export function municipalImportsEnabled(){return municipalExecutionStatus().enabled&&process.env.NN_MUNICIPAL_IMPORTS==='enabled'}
 export async function executeMunicipalCheck({write=false}={}){
- if(write)return {status:403}; // Production imports require a separate acceptance build.
+ if(write&&!municipalImportsEnabled())return {status:403};
  if(!municipalExecutionStatus().enabled)return {status:503};
  if(active)return {status:409};
  active=true;

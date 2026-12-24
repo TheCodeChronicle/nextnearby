@@ -58,6 +58,8 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
     elif alert_writer is not None:
         raise ValueError("Alert writer requires comparison snapshot")
     if write:
+        if snapshot_reader is None and writer is None:
+            raise ValueError("Production imports require a comparison snapshot")
         if writer is None:
             secret=os.environ.get("NN_SUPABASE_SECRET","")
             if not secret.startswith("sb_secret_"):
