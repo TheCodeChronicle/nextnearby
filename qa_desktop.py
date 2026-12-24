@@ -67,8 +67,11 @@ try:
                         cols=page.locator(selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
                         assert cols==expected,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
-                page.goto(base+"/advertise/")
+                response=page.goto(base+"/advertise/",wait_until="domcontentloaded")
+                assert response and response.ok and page.url==base+"/advertise/",(width,theme,page.url)
+                page.locator("#partner-options .partner-plans article").first.wait_for(state="visible")
                 assert page.locator("#partner-options .partner-plans article").count()==5
+                assert page.locator("#town option").count()>0,"Advertising configuration did not load"
                 for selector in ("#claim","#reports","#partner-options","#apply"):
                     panel=page.locator(selector)
                     assert panel.is_visible(),selector

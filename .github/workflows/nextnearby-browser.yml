@@ -83,6 +83,9 @@ jobs:
       - run: node --check docs/update-summary.js
       - run: node --check docs/map/map.js
       - run: python qa_seo.py chromium
+      - name: Initialize advertising page from public inventory
+        run: |
+          node --input-type=module -e 'import {readFileSync,writeFileSync} from "node:fs"; const file="docs/advertise/partners.js", source=readFileSync(file,"utf8"), config=JSON.parse(readFileSync("traffic/partners.json","utf8")); if (!source.includes("/*CONFIG*/null")) throw Error("Missing advertising configuration marker"); writeFileSync(file,source.replace("/*CONFIG*/null",()=>JSON.stringify(config)));'
       - run: node install-design.mjs
       - run: python qa_owner_scroll.py chromium
       - run: python qa_desktop.py chromium
@@ -106,6 +109,9 @@ jobs:
       - run: python publish_map.py
       - run: python qa_seo.py webkit
       - run: python publish_search.py
+      - name: Initialize advertising page from public inventory
+        run: |
+          node --input-type=module -e 'import {readFileSync,writeFileSync} from "node:fs"; const file="docs/advertise/partners.js", source=readFileSync(file,"utf8"), config=JSON.parse(readFileSync("traffic/partners.json","utf8")); if (!source.includes("/*CONFIG*/null")) throw Error("Missing advertising configuration marker"); writeFileSync(file,source.replace("/*CONFIG*/null",()=>JSON.stringify(config)));'
       - run: node install-design.mjs
       - run: python qa_owner_scroll.py webkit
       - run: python qa_desktop.py webkit
