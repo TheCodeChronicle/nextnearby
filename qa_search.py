@@ -75,7 +75,7 @@ with sync_playwright() as p:
   assert probe.locator('.town[data-county="Cumberland"]:visible').count()==9
   probe.locator('.town[href="hope-mills/"]').click()
   verify_record(probe,"Camden Commons")
-  assert probe.evaluate("document.documentElement.scrollWidth")<=width
+  assert probe.evaluate("document.documentElement.scrollWidth")<=width, probe.evaluate("""()=>Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.right>innerWidth+1&&!e.closest('.nav,.filters')}).slice(0,20).map(e=>({tag:e.tagName,id:e.id,cls:String(e.className),right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width}))""")
   probe.locator(".town-bottom a").first.click()
   assert probe.url==base+"/"
   probe.goto(base+"/map/?town=Linden")

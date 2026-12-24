@@ -87,3 +87,14 @@ body.premium-town[data-theme=light]{--rezoning:#1d4f9c;--rezoning-bg:#e5edfa;--a
  .premium-town .stages li{min-width:0}
  .premium-town section{scroll-margin-top:12px}
 }
+
+/* Prevent intrinsic content widths from stretching municipal pages on small screens. */
+@media(max-width:699px){
+ .premium-town .wrap,.premium-town header,.premium-town .nn-town-section,.premium-town section,.premium-town .card,.premium-town .stat,.premium-town .listing-grid>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .premium-town .stages{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .premium-town .stages li,.premium-town .steps li>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .premium-town .row>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .premium-town .tools,.premium-town .filters,.premium-town .nav{min-width:0;max-width:100%}
+ .premium-town .meetings{grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr))}
+ .premium-town .town-bottom>*{min-width:0}
+}
