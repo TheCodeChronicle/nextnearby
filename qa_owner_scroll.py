@@ -41,6 +41,37 @@ try:
                 assert visible==(0 if name=='overview' else 1),(width,name,visible)
             page.locator('#workspaceHome').click()
             assert page.locator('#commandDirectory').is_visible()
+            # Exercise the new overview with deterministic aggregate fixtures.
+            page.evaluate("""()=>{
+                checkedAt=Date.parse('2026-12-24T17:00:00Z');
+                updateOverview([
+                    ['2026-12-24','view','/','direct',12],
+                    ['2026-12-23','view','/','direct',8],
+                    ['2026-12-24','browser','/','first',3],
+                    ['2026-12-24','browser','/','returning',2],
+                    ['2026-12-24','leave','/','10-59s',2],
+                    ['2026-12-24','leave','/','1-4m',2],
+                    ['2026-12-24','entry','/','google.com',4]
+                ],{persistence:'durable'});
+                overviewIssue('quality','2 source errors','quality');
+            }""")
+            assert page.locator('#overviewMetrics strong').all_text_contents()==['12','5','2','≥ 0m 35s']
+            assert '8 recorded views' in page.locator('#overviewCompare').inner_text()
+            assert page.locator('#overviewTrend .trend-line').count()==7
+            assert page.locator('#overviewTrend .trend-line b').last.inner_text()=='12'
+            assert 'Stored report' in page.locator('#overviewFresh').inner_text()
+            details=page.locator('#overviewTraffic details').nth(1)
+            assert not details.evaluate('n=>n.open')
+            details.locator('summary').click()
+            assert 'Search' in page.locator('#overviewSources').inner_text()
+            assert page.locator('#overviewSources b').inner_text()=='4'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
+            page.locator('#overviewIssues button').first.click()
+            assert page.locator('#workspaceSelect').input_value()=='quality'
+            page.locator('#workspaceHome').click()
+            page.locator('#overviewOpenTraffic').click()
+            assert page.locator('#workspaceSelect').input_value()=='traffic'
+            page.locator('#workspaceHome').click()
             # Render tall fixtures into actual CSS containers, without logging in
             # or requesting owner APIs. Never change authentication in the app.
             page.evaluate("""()=>{
