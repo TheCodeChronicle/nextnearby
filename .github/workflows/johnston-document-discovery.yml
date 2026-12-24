@@ -1,0 +1,18 @@
+name: Johnston development document discovery
+on:
+  push:
+    paths:
+      - 'johnston_document_discovery.py'
+      - 'test_johnston_document_discovery.py'
+      - '.github/workflows/johnston-document-discovery.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest test_johnston_document_discovery
+      - run: python3 johnston_document_discovery.py
