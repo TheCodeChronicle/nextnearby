@@ -158,6 +158,16 @@ def read(town, state, today, fetch, parse_center, parse_rss):
     state["minutes_coverage"]=("source_error" if any(name in errors for name in BOARDS)
                                else "available" if minutes else "empty_source")
     meetings = source("OnBase",ONBASE,lambda s:council(s,today))
+    # Separate confirmed index availability from missing board coverage.
+    # An accessible council index must not imply planning boards are recovered.
+    state["durham_source_coverage"] = {
+        "checked": today.isoformat(),
+        "council": "unavailable" if "OnBase" in errors else "available",
+        "boards": {label: ("unavailable" if board in errors else "available")
+                   for board, label in labels.items()},
+        "minutes": state["minutes_coverage"],
+        "cached_minutes": len(state.get("minutes", [])),
+    }
     state["agenda_access_denials"] = dict(sorted(denied.items()))
     return merge(rss,center,meetings,state["agendas"],today), errors
 
