@@ -33,12 +33,42 @@ jobs:
           missing = required - fields.keys()
           if missing:
               raise RuntimeError("Missing required fields: " + str(sorted(missing)))
-          count = get("/query", {"where":"1=1","returnCountOnly":"true","f":"json"})["count"]
-          print("Record count:", count)
-          sample = get("/query", {"where":"1=1","outFields":"CASE_TYPE_DESC,STATUS_CODE,DATE_INITIATED","orderByFields":"DATE_INITIATED DESC","resultRecordCount":5,"returnGeometry":"false","f":"json"})
-          rows = sample.get("features", [])
-          print("Sample classification and dates:", json.dumps([r["attributes"] for r in rows]))
-          print("Pagination:", meta.get("advancedQueryCapabilities", {}).get("supportsPagination"), "Max records:", meta.get("maxRecordCount"))
-          if not count or not rows:
-              raise RuntimeError("No qualifying sample returned")
-          print("Endpoint responds; project relevance and publication terms still require review.")
+          from urllib.error import HTTPError
+          from datetime import date, timedelta
+          print("Query capabilities:", json.dumps(meta.get("advancedQueryCapabilities", {})))
+          print("Max records:", meta.get("maxRecordCount"))
+          cutoff = (date.today() - timedelta(days=90)).isoformat()
+          common = {"outFields":"CASE_TYPE_DESC,STATUS_CODE,DATE_INITIATED","returnGeometry":"false","f":"json","resultRecordCount":5}
+          probes = [
+              ("recent sample", dict(common, where="DATE_INITIATED >= DATE '"+cutoff+"'", orderByFields="DATE_INITIATED DESC")),
+              ("small unordered sample", dict(common, where="1=1")),
+          ]
+          found = False
+          for name, params in probes:
+              try:
+                  result = get("/query", params)
+              except HTTPError as exc:
+                  print(name, "HTTP", exc.code)
+                  if exc.code in (401,403,429):
+                      raise
+              except RuntimeError as exc:
+                  print(name, str(exc))
+                  if any("'code': "+str(code) in str(exc) for code in (401,403,429,498,499)):
+                      raise
+              else:
+                  rows = result.get("features", [])
+                  if len(rows)>5:
+                      raise RuntimeError("Server did not respect sample limit")
+                  print(name, "sample size:", len(rows))
+                  print("Sample classification and dates:", json.dumps([r["attributes"] for r in rows]))
+                  if rows:
+                      found = True
+                      break
+          if not found:
+              raise RuntimeError("No permit sample retrieved; source remains unverified")
+          try:
+              count = get("/query", {"where":"1=1","returnCountOnly":"true","f":"json"})["count"]
+              print("Record count:", count)
+          except (RuntimeError, HTTPError, KeyError) as exc:
+              print("Optional record count unavailable:", str(exc))
+          print("Permit records retrieved; project relevance and publication terms still require review.")
