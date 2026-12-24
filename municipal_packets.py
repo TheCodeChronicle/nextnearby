@@ -90,22 +90,38 @@ def dated_links(page, base, slug, today):
 
 
 def apex_planning(page, base, today):
-    """Collect explicitly dated Planning Board agenda links, not inferred minutes."""
-    rows = {}
+    """Collect published Apex Planning Board agendas and explicitly dated minutes."""
+    rows, minutes = {}, {}
     for raw, markup in re.findall(r"""<a\b[^>]*?href=["']([^"']+)["'][^>]*>(.*?)</a>""", page, re.I|re.S):
         label = text(markup)
-        if not re.search(r"\bplanning board agenda\b", label, re.I) or re.search(r"cancel|schedule",label,re.I):
+        if re.search(r"cancel|schedule",label,re.I):
             continue
-        stamp = re.search(r"([A-Za-z]+ \d{1,2},? 20\d\d)",label)
-        day = name_date(stamp[1]) if stamp else None
         link = urljoin(base, html.unescape(raw))
         u = urlsplit(link)
-        if not day or u.scheme != "https" or u.netloc not in ("apexnc.org","www.apexnc.org") or not re.fullmatch(r"/DocumentCenter/View/\d+(?:/[^?#]*)?",u.path,re.I):
+        if u.scheme != "https" or u.netloc not in ("apexnc.org","www.apexnc.org") or not re.fullmatch(r"/DocumentCenter/View/\d+(?:/[^?#]*)?",u.path,re.I):
             continue
-        if abs((date.fromisoformat(day)-today).days)>180:
-            continue
-        item = agenda("Planning Board",day,link)
-        rows[item["id"]] = item
+        if re.search(r"\bplanning board agenda\b",label,re.I):
+            stamp = re.search(r"([A-Za-z]+ \d{1,2},? 20\d\d)",label)
+            day = name_date(stamp[1]) if stamp else None
+            if not day or abs((date.fromisoformat(day)-today).days)>180:
+                continue
+            item = agenda("Planning Board",day,link)
+            rows[item["id"]] = item
+        else:
+            stamp = re.fullmatch(r"(\d{1,2})-(\d{1,2})-(20\d\d)\s*\(PDF\)",label,re.I)
+            if not stamp:
+                continue
+            # A date-only link is eligible only within a published minutes section.
+            # Require the document URL to independently identify minutes.
+            if not re.search(r"minutes|(?:^|[-_/])mins?(?:[-_/.]|$)",u.path,re.I):
+                continue
+            try:
+                day = date(int(stamp[3]),int(stamp[1]),int(stamp[2]))
+            except ValueError:
+                continue
+            if day > today:
+                continue
+            minutes[link] = dict(date=day.isoformat(),label="Planning Board minutes",url=link)
     if not rows:
         raise ValueError("No verified Apex planning agenda links")
-    return list(rows.values()), []
+    return list(rows.values()), list(minutes.values())
