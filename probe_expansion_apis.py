@@ -6,7 +6,7 @@ from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 
 ROOT = Path(__file__).resolve().parent
-HOSTS = {"gis.co.cumberland.nc.us", "services8.arcgis.com"}
+HOSTS = {"gis.co.cumberland.nc.us", "services8.arcgis.com", "gis11.services.ncdot.gov"}
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
@@ -35,7 +35,7 @@ def probe(s, fetch=request):
     count=fetch(layer+"/query", {"f":"json","where":"1=1","returnCountOnly":"true"})["count"]
     if isinstance(count,bool) or not isinstance(count,int) or count<0:
         raise ValueError("Invalid count")
-    sample=fetch(layer+"/query", {"f":"json","where":"1=1","outFields":",".join(s["fields"]),"returnGeometry":"false","resultRecordCount":5})
+    sample=fetch(layer+"/query", {"f":"json","where":"1=1","outFields":",".join(s["fields"] or [metadata.get("objectIdField") or next(f["name"] for f in metadata["fields"] if f.get("type") == "esriFieldTypeOID")]),"returnGeometry":"false","resultRecordCount":5})
     features=sample["features"]
     if not isinstance(features,list) or len(features)>5 or (count>0 and not features):
         raise ValueError("Unexpected sample response")
