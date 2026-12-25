@@ -201,7 +201,9 @@ async function handle(req,res){
   if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
-    if(!recovery&&!await owner.valid(req)){
+    const authorization=recovery?200:await owner.authorization(req);
+    if(authorization===503){res.setHeader('Retry-After','5');return end(503)}
+    if(authorization!==200){
       const window=Math.floor(Date.now()/60000);
       if(window!==authWindow){authWindow=window;authFailures=0}
       securityEvent('denied');
@@ -225,7 +227,9 @@ async function handle(req,res){
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/development-review/decision'||req.url==='/development-review/history'){
       // Review mutations and audit history require a current owner session, not the legacy recovery key.
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      const status=await owner.authorization(req);
+      if(status!==200)return end(status);
       if(!configured(process.env))return end(503);
       try{
         const x=await boundedJson(req,12000);

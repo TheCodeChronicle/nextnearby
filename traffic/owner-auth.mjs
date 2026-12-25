@@ -32,7 +32,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const r=await request(env.NN_SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/'+path,{
    method,headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)
   });
-  if(!r.ok)throw Error('Authentication unavailable');
+  if(!r.ok)throw Object.assign(Error('Authentication unavailable'),{status:r.status});
   return r.status===204?{}:r.json();
  }
  function allow(bucket,count,period){
@@ -65,17 +65,24 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const s=sessions.get(current(req));
   return s&&req.headers.origin===origin&&equal(bearer(req),s.csrf)?s:null;
  }
- async function valid(req){
+ async function authorization(req){
   const s=session(req);
-  if(!s||s.stage!=='active')return false;
+  if(!s||s.stage!=='active')return 401;
   if(s.access && now()-s.checked>=30000){
    try{
     if(!s.check)s.check=api('user',null,s.access).then(user=>owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'));
-    requireTrue(await s.check);s.checked=now();
-   }catch{forget(current(req));return false}finally{s.check=null}
+    if(!await s.check){forget(current(req));return 401}
+    s.checked=now();
+   }catch(e){
+    // Fail closed during temporary outages, but keep the unexpired session
+    // so a successful recheck can recover without another password or OTP.
+    if(e?.status===401||e?.status===403){forget(current(req));return 401}
+    return session(req)===s?503:401;
+   }finally{s.check=null}
   }
-  return session(req)===s;
+  return session(req)===s?200:401;
  }
+ async function valid(req){return await authorization(req)===200}
  async function route(req,res,end){
   res.setHeader('Content-Type','application/json');
   const reply=(status,body={})=>end(status,JSON.stringify(body));
@@ -87,7 +94,8 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    forget(id);setCookie(res,'');return reply(200);
   }
   if(path==='touch'){
-   if(!await valid(req))return reply(401);
+   const status=await authorization(req);
+   if(status!==200){if(status===503)res.setHeader('Retry-After','5');return reply(status)}
    s.until=now()+15*minute;return reply(200);
   }
   const start=['login','legacy','recover'].includes(path);
@@ -175,6 +183,6 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const data=await api('admin/users?page=1&per_page=100');
   return data.users?.some(owner)===true;
  }
- return {route,valid,legacyEnabled,readiness};
+ return {route,valid,authorization,legacyEnabled,readiness};
 }
 

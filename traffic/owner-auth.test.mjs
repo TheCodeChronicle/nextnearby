@@ -22,7 +22,11 @@ function harness(opts={}){
   if(path==='token?grant_type=password'&&body.password===password)return ok({access_token:'first',user:user()});
   if(path==='admin/generate_link')return ok({...user(),hashed_token:'recovery'});
   if(path==='verify'&&body.token_hash==='recovery')return ok({access_token:'first',user:user()});
-  if(path==='user')return opts.revoked?{ok:false}:ok(user());
+  if(path==='user'){
+   if(opts.network)throw new TypeError('temporary network failure');
+   if(opts.outage)return {ok:false,status:503};
+   return opts.revoked?{ok:false,status:401}:ok(user());
+  }
   if(path==='factors')return ok({id:'factor',totp:{secret:'setup',qr_code:'qr'}});
   if(path==='factors/factor/challenge')return ok({id:'challenge'});
   if(path==='factors/factor/verify'&&body.challenge_id==='challenge'&&body.code==='123456'){
@@ -119,4 +123,18 @@ test('retiring key login keeps MFA recovery and vault material available',async(
   assert.equal(active.stage,'active');
   assert.equal(Buffer.from(active.material,'base64').length,32);
  }
+});
+
+test('temporary provider outage denies access without destroying an unexpired MFA session',async()=>{
+ const opts={};const h=harness(opts);await h.login();await h.verify();h.tick(31000);
+ opts.outage=true;assert.equal((await h.send('touch')).status,503);assert.equal(await h.valid(),false);
+ opts.outage=false;opts.network=true;assert.equal((await h.send('touch')).status,503);
+ opts.network=false;assert.equal((await h.send('touch')).status,200);assert.equal(await h.valid(),true);
+});
+test('outage never extends idle expiration and revoked sessions cannot recover',async()=>{
+ const opts={};const h=harness(opts);await h.login();await h.verify();h.tick(899999);
+ opts.outage=true;assert.equal((await h.send('touch')).status,503);h.tick(1);
+ opts.outage=false;assert.equal((await h.send('touch')).status,401);
+ const p={};const k=harness(p);await k.login();await k.verify();k.tick(31000);p.revoked=true;
+ assert.equal((await k.send('touch')).status,401);p.revoked=false;assert.equal((await k.send('touch')).status,401);
 });
