@@ -1,0 +1,7 @@
+asset_class,known_terms,attribution_required,commercial_risk,legal_review_required
+NC Municipal Permits / Agendas / TRC PDFs,NC G.S. Chapter 132 public records,Recommended: URL + checked date,Low for factual metadata,No for metadata; yes for stamped architectural PDFs
+Harnett County ArcGIS Permits WebMap,Item metadata lists no special restrictions; liability disclaimer applies,Recommended: credit Harnett County GIS,Low (GET read-only only),Optional (verify public edit flag awareness)
+City of Burlington GIS Datasets,Website cites Non-Commercial GIS Data Use Agreement,Mandatory per agreement,HIGH,YES - licensed NC counsel required
+City of Charlotte Open Data (Floodplain sample),CC BY-NC-SA 4.0 NonCommercial-ShareAlike,Mandatory CC BY attribution,HIGH on NC-licensed layers,YES - audit every dataset license tag
+Esri ArcGIS JS SDK / Basemaps,Closed-source commercial Esri terms,Esri basemap attribution required,Medium,YES if serving commercial Esri tiles/keys
+Developer Brochures / News Articles,Copyrighted creative expression,Link + short factual excerpt only,Medium-High if mirroring PDFs/images,YES for fair-use policy
