@@ -188,5 +188,17 @@
   "local-events",
   "replacements",
   "community-digest",
-  "project-detail"
+  "project-detail",
+  "developments",
+  "development-detail",
+  "projects",
+  "project-category",
+  "project-index",
+  "market",
+  "local",
+  "regional-projects",
+  "transportation",
+  "transportation-detail",
+  "commercial-properties",
+  "real-estate"
 ]
