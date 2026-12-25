@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-24",
+  "agenda_checked": "2026-12-25",
   "agenda_errors": 0,
   "agenda_result_count": 12,
-  "agenda_success": "2026-12-24",
+  "agenda_success": "2026-12-25",
   "agendas": {
     "pl012626pdf": {
       "baseline": true,
@@ -168,7 +168,7 @@
       "url": "https://www.broadwaync.com/Agenda/12-29-26.pdf"
     }
   ],
-  "project_checked": "2026-12-24",
+  "project_checked": "2026-12-25",
   "project_coverage": "empty_source",
   "review_conflicts": []
 }

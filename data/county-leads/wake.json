@@ -1,8 +1,8 @@
 {
   "attempts": 1,
-  "checked": "2026-12-24",
+  "checked": "2026-12-25",
   "coverage": "available",
-  "last_success": "2026-12-24",
+  "last_success": "2026-12-25",
   "projects": {
     "permit:wake:cbpr-162629-2026": {
       "baseline": false,

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-24",
+  "agenda_checked": "2026-12-25",
   "agenda_errors": 0,
   "agenda_result_count": 10,
-  "agenda_success": "2026-12-24",
+  "agenda_success": "2026-12-25",
   "agendas": {
     "es1378859c-e80b-4f8b-9588-1fc1148f8e64": {
       "alt_url": "https://pub-knightdalenc.escribemeetings.com/Meeting.aspx?Id=1378859c-e80b-4f8b-9588-1fc1148f8e64&Agenda=Agenda&lang=English",
@@ -3077,11 +3077,11 @@
       "url": "https://pub-knightdalenc.escribemeetings.com/Meeting.aspx?Id=1378859c-e80b-4f8b-9588-1fc1148f8e64&lang=English"
     }
   ],
-  "permit_checked": "2026-12-24",
+  "permit_checked": "2026-12-25",
   "permit_coverage": "available",
-  "permit_success": "2026-12-24",
-  "project_checked": "2026-12-24",
+  "permit_success": "2026-12-25",
+  "project_checked": "2026-12-25",
   "project_coverage": "available",
-  "project_success": "2026-12-24",
+  "project_success": "2026-12-25",
   "review_conflicts": []
 }

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-24",
+  "agenda_checked": "2026-12-25",
   "agenda_errors": 0,
   "agenda_result_count": 19,
-  "agenda_success": "2026-12-24",
+  "agenda_success": "2026-12-25",
   "agendas": {
     "es074ad730-1a8a-4535-920c-213bfe2224a6": {
       "alt_url": "https://pub-townofgarner.escribemeetings.com/Meeting.aspx?Id=074ad730-1a8a-4535-920c-213bfe2224a6&Agenda=Agenda&lang=English",
@@ -1071,8 +1071,8 @@
       "url": "https://pub-townofgarner.escribemeetings.com/Meeting.aspx?Id=cda1de2b-e3bc-4072-95e2-87a5c43d3ea6&lang=English"
     }
   ],
-  "project_checked": "2026-12-24",
+  "project_checked": "2026-12-25",
   "project_coverage": "available",
-  "project_success": "2026-12-24",
+  "project_success": "2026-12-25",
   "review_conflicts": []
 }
