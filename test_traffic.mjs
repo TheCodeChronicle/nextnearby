@@ -120,7 +120,7 @@ try{
  assert.equal(report.writes.unconfirmed,0);
  assert.equal(report.writes.temporary,report.rows.reduce((n,r)=>n+r[4],0));
  assert(report.rows.some(r=>r[1]==='browser'&&r[7]==='US'));
- for(const [path,page] of [['radar','radar'],['centers/hidden-center','center-detail'],['project/'+'a'.repeat(32),'project-detail'],['community-digest','community-digest'],['nearby',null],['project/private',null]]){
+ for(const [path,page] of [['radar','radar'],['centers/hidden-center','center-detail'],['project/'+'a'.repeat(32),'project-detail'],['community-digest','community-digest'],['developments','developments'],['developments/private-name','development-detail'],['projects','projects'],['projects/retail/angier','project-category'],['project-index/angier','project-index'],['market','market'],['local','local'],['regional-projects','regional-projects'],['transportation','transportation'],['transportation/private-name','transportation-detail'],['commercial-properties','commercial-properties'],['real-estate','real-estate'],['nearby',null],['privacy',null],['project/private',null],['projects/one/two/three',null]]){
   const sent=[];
   const run=storage=>vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:storage,location:{href:'https://nextnearby.onrender.com/'+path+'/?private=query#secret'},fetch:async(u,o)=>sent.push(JSON.parse(o.body))});
   run({getItem:()=> '0'});
