@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {dataHealth} from './data-health.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {dataHealth,recoveryOverview} from './data-health.mjs';
 test('counts source failures, review dates and project issues without inferring absence',()=>{const d=dataHealth({source:{sources:[{area:'Apex',status:'source_error'},{area:'Cary',status:'not_connected'}]},town:{checks:[{town:'apex',checked:'2026-12-01',broken:['/x']}]},registry:{businesses:[{town:'Apex',verified:'2026-08-01'}]},projects:[{town:'Apex',group:'homes',date_conflict:true},{town:'Cary',record_source:'https://example.org'}]},'2026-12-20T12:00:00Z');assert.equal(d.counts.source_error,1);assert.equal(d.summary.reviewDue,1);assert.equal(d.summary.missingSources,1);assert.equal(d.summary.dateConflicts,1);assert.equal(d.summary.staleTowns,1);assert.equal(d.summary.brokenLinks,1);assert.equal(d.areas[0].name,'Apex');});
 test('invalid inputs fail rather than display fabricated zeros',()=>assert.throws(()=>dataHealth({source:{},town:{},registry:{},projects:[]},'2026-12-20')));
 
@@ -22,4 +22,20 @@ test('coverage overview counts unique areas and urgent source tasks separately',
  assert.equal(d.coverageOverview.reportedSources,4);
  assert.equal(d.coverageOverview.sourcesNeedingAttention,3);
  assert.equal(d.coverageOverview.highPriorityTasks,2);
+});
+
+test('recovery reports distinguish missing, invalid, fresh and stale observations',()=>{
+ const now=Date.parse('2026-12-26T12:00:00Z');
+ const report={schema_version:1,publication_allowed:false,checked_at:'2026-12-26T10:00:00Z',observed_unique_sources:3,last_observed_status_counts:{reachable:2,not_found:1},recovered_in_batch:1};
+ const read=(d,t=now)=>recoveryOverview(JSON.stringify(d),t);
+ assert.deepEqual(recoveryOverview(undefined,now),{status:'unavailable'});
+ assert.deepEqual(recoveryOverview('invalid',now),{status:'unavailable'});
+ const valid=read(report);
+ assert.equal(valid.status,'available');assert.equal(valid.observedSources,3);
+ assert.equal(valid.recoveredInBatch,1);assert.equal(valid.statuses.reachable,2);
+ assert.equal(valid.publicationAllowed,false);assert.equal(valid.stale,false);
+ assert.equal(read(report,now+72*3600000).stale,true);
+ for(const invalid of [{publication_allowed:true},{schema_version:2},{observed_unique_sources:4},{recovered_in_batch:4},{checked_at:'2026-12-27T00:00:00Z'},{last_observed_status_counts:{reachable:-1,not_found:4}}]){
+  assert.equal(read({...report,...invalid}).status,'unavailable');
+ }
 });
