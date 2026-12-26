@@ -216,7 +216,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -374,6 +374,20 @@ async function handle(req,res){
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify({records:data.slice(0,pageSize),page,limit:pageSize,has_more:data.length>pageSize&&page<400,publication_allowed:false}));
       }catch{return end(502)}
+    }
+    if(req.url==='/monthly-history'){
+      if(recovery||!await owner.valid(req))return end(401);
+      if(!configured(process.env))return end(503);
+      try{
+        const r=await fetch(dbBase()+'rpc/nn_monthly_history',{method:'POST',headers:dbHeaders(),body:'{}',redirect:'error',signal:AbortSignal.timeout(5000)});
+        if(!r.ok)throw Error('Monthly archive unavailable');
+        const rows=await r.json();
+        const events=new Set(['view','entry','internal','outbound','leave']);
+        if(!Array.isArray(rows)||rows.length>180||rows.some(x=>!x||typeof x.month_start!=='string'||!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(x.month_start)||!events.has(x.event_type)||typeof x.total!=='number'||!Number.isSafeInteger(x.total)||x.total<0))throw Error('Invalid archive report');
+        if(!await owner.valid(req))return end(401);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify({rows,period:'UTC calendar months',retentionDeletion:false}));
+      }catch{return end(503)}
     }
     if(req.url==='/infrastructure-health'){
       // Require the current owner session; recovery key alone cannot access readiness.
