@@ -43,7 +43,7 @@ jobs:
           assert len({r["record_key"] for r in rows}) == len(rows)
           assert all(r["claim_verified"] is False and r["content_verified"] is False and r["publication_allowed"] is False for r in rows)
           for r in rows:
-              print(json.dumps({k:r.get(k) for k in ("record_key","status","matched_phrases","expected_phrases","methods","text_present","pages_checked")}, ensure_ascii=True))
+              print(json.dumps({k:r.get(k) for k in ("record_key","status","matched_phrases","expected_phrases","alternate_evidence_groups","methods","text_present","pages_checked")}, ensure_ascii=True))
           with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
               f.write("## Apex plan title review candidates\n\n")
               for status,count in sorted(Counter(r["status"] for r in rows).items()):
