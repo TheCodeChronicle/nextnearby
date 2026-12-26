@@ -4,7 +4,8 @@ from tempfile import TemporaryDirectory
 import json
 from cumberland_planning_documents import discover, discover_inline, HOST
 from municipal_source_priorities import candidates, shared_sources, report
-from collect_cumberland_review import collect
+from collect_cumberland_review import collect, fetch_with_retry
+from urllib.error import HTTPError
 
 BASE = "https://" + HOST + "/departments/planning-group/planning-and-inspections/public-notices"
 PDF = "/docs/default-source/planning-documents/public-notices/zon-26-0048.pdf"
@@ -51,7 +52,7 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(report["records"][0]["review_status"], "pending_manual_review")
             def fail(url):
                 raise TimeoutError("source timeout")
-            failed = collect(root, loader=fail)
+            failed = collect(root, loader=fail, sleeper=lambda _: None)
             self.assertEqual(failed["record_count"], 0)
             self.assertEqual(failed["sources"][0]["status"], "source_error")
 
@@ -73,6 +74,23 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(result["county_summary"]["Wake"]["reasons"], {"not_connected": 1})
             self.assertEqual(result["county_summary"]["Lee"]["reasons"], {"not_verified": 1, "not_connected": 1})
             self.assertEqual(result["county_summary"]["Lee"]["without_candidate_links"], 2)
+
+    def test_retry_transient_not_denied(self):
+        calls = []
+        def transient(url):
+            calls.append(url)
+            if len(calls) == 1:
+                raise TimeoutError("timeout")
+            return HTML
+        self.assertEqual(fetch_with_retry(BASE, transient, lambda _: None), (HTML, 2))
+        self.assertEqual(len(calls), 2)
+        calls.clear()
+        def denied(url):
+            calls.append(url)
+            raise HTTPError(url, 403, "Denied", {}, None)
+        with self.assertRaises(HTTPError):
+            fetch_with_retry(BASE, denied, lambda _: None)
+        self.assertEqual(len(calls), 1)
 
 if __name__ == "__main__":
     unittest.main()
