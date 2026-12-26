@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-25",
+  "agenda_checked": "2026-12-26",
   "agenda_errors": 0,
   "agenda_result_count": 47,
-  "agenda_success": "2026-12-25",
+  "agenda_success": "2026-12-26",
   "agendas": {
     "pl101926_agendapdf": {
       "baseline": true,
@@ -1189,7 +1189,7 @@
   },
   "baseline": false,
   "meetings": [],
-  "project_checked": "2026-12-25",
+  "project_checked": "2026-12-26",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }
