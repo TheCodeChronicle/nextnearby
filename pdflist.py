@@ -223,6 +223,13 @@ def pinebluff_header(pdf):
                           check=True, timeout=35).stdout.decode(errors="replace")
 
 
+def pinebluff_meeting_date(text):
+    """Only accept an official regular-board agenda header, never a body date."""
+    header = " ".join(text.upper().split())[:240]
+    match = re.search(r"TOWN OF PINEBLUFF REGULAR MEETING OF THE BOARD [0-9: .APM]+ ([A-Z]+ \d{1,2}[.,] 20\d\d) AGENDA", header)
+    return name_date(match.group(1).replace(".", ",")) if match else None
+
+
 def pinebluff_full_text(pdf):
     """Bounded OCR for short official agendas; reject incomplete scans."""
     import subprocess
@@ -267,9 +274,7 @@ def pinebluff_agendas(page, known, fetch, read=pinebluff_header):
             out.append(dict(known[key], url=url))
             continue
         try:
-            header = " ".join(read(fetch(url)).upper().split())[:240]
-            match = re.search(r"TOWN OF PINEBLUFF REGULAR MEETING OF THE BOARD [0-9: .APM]+ ([A-Z]+ \d{1,2}[.,] 20\d\d) AGENDA", header)
-            day = name_date(match.group(1).replace(".",",")) if match else None
+            day = pinebluff_meeting_date(read(fetch(url)))
             if not day:
                 errors += 1
                 continue
