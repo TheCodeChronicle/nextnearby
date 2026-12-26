@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-26T22:21:18.040934+00:00",
+  "publication_allowed": false,
+  "observed_unique_sources": 21,
+  "last_observed_status_counts": {
+    "not_found": 21
+  },
+  "recovered_in_batch": 0
+}
