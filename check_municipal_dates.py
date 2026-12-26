@@ -64,13 +64,13 @@ def main():
           for n in ("2024-114-SP_CD", "2022-195-CZM"))]
     failures = 0
     results = []
-    for args in cases:
+    for case_args in cases:
         try:
-            results.append(evidence(*args))
+            results.append(evidence(*case_args))
         except Exception as exc:
-            print("NN_DATE unavailable", args[0], type(exc).__name__, getattr(exc, "code", ""))
+            print("NN_DATE unavailable", case_args[0], type(exc).__name__, getattr(exc, "code", ""))
             failures += 1
-            results.append({"case": args[0], "status": "unavailable", "error_type": type(exc).__name__, "correction_verified": False})
+            results.append({"case": case_args[0], "status": "unavailable", "error_type": type(exc).__name__, "correction_verified": False})
     if args.output:
         report = {"publication_allowed": False, "checked_at": datetime.now(timezone.utc).isoformat(),
                   "cases": results, "failed_checks": failures}
