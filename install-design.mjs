@@ -44,7 +44,7 @@ import {join} from 'node:path';
   }
  }
  unify('docs');
- for(const file of ['docs/search/projects.json','docs/map/projects.json']){
+ for(const file of ['docs/search/projects.json','docs/search/tracking.json','docs/map/projects.json']){
   const raw=readFileSync(file,'utf8');
   const records=JSON.parse(raw);
   function correct(value){
