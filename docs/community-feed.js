@@ -150,6 +150,13 @@ if(typeof document!=="undefined")(()=>{
  });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connectPanel,{once:true});
  else connectPanel();
+ // On mobile, a collapsed panel may be opened before observer delivery. Observe the
+ // panel state as well as intersection so native layout changes cannot strand the feed.
+ if(section&&typeof MutationObserver==="function"){
+  const observer=new MutationObserver(()=>{if(section.closest("details")?.open){observer.disconnect();activate()}});
+  const main=section.closest("main");
+  if(main)observer.observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
+ }
  if(section&&typeof IntersectionObserver==="function"){
   status.textContent="Recent updates load as you approach this section.";
   const observer=new IntersectionObserver(entries=>{
