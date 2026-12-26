@@ -248,5 +248,27 @@ class HistoricalMonitorTests(unittest.TestCase):
         unchanged = compare_observations(report("reachable"), restored["observations"])
         self.assertEqual(unchanged["events"], [])
 
+class ApexRecoveryInventoryTests(unittest.TestCase):
+    def test_recovery_inventory_retains_original_record_identity_and_review_hold(self):
+        from urllib.parse import urlparse
+        root = Path(__file__).resolve().parent
+        inventory = json.loads((root / "research/apex-document-recovery-2026-12-26.json").read_text())
+        self.assertFalse(inventory["publication_allowed"])
+        self.assertEqual(inventory["municipality"], "Apex")
+        records = inventory["records"]
+        self.assertEqual(len(records), 20)
+        self.assertEqual(len({r["record_key"] for r in records}), 20)
+        for row in records:
+            self.assertRegex(row["record_key"], r"^fid:\d+$")
+            self.assertFalse(row["claim_verified"])
+            self.assertIsNone(row["replacement_url"])
+            source = urlparse(row["original_url"])
+            self.assertEqual(source.scheme, "https")
+            self.assertEqual(source.hostname, "www.apexnc.org")
+            self.assertTrue(source.path.startswith("/DocumentCenter/View/"))
+        hopson = next(r for r in records if r["record_key"] == "fid:710")
+        self.assertEqual(hopson["review_status"], "conflicting_stage_review_required")
+        self.assertEqual({e["stage"] for e in hopson["alternative_evidence"]}, {"residential_plan", "rezoning"})
+
 if __name__ == "__main__":
     unittest.main()
