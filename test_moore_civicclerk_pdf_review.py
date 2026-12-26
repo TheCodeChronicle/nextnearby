@@ -46,3 +46,16 @@ class CountyPdfReviewTests(unittest.TestCase):
         findings=report["documents"][0]["location_candidates"]
         self.assertEqual({x["value"] for x in findings},{"6201 NC Highway 211","12345678"})
         self.assertTrue(all(not x["publication_allowed"] for x in findings))
+
+    def test_county_reconciliation_never_assigns_jurisdiction(self):
+        projects={"vass":{"a":{"parcel_id":"1234-5678"}},"cameron":{"b":{"parcel_id":"12345678"}},"pinehurst":{"c":{"parcel_id":"99999999"}}}
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"Rezoning parcel ID: 12345678 "+("planning reference "*10),projects=projects)
+        match=report["documents"][0]["reconciliation"][0]
+        self.assertEqual(match["possible_matches"],[{"town":"cameron","project_key":"b"},{"town":"vass","project_key":"a"}])
+        self.assertFalse(match["jurisdiction_verified"])
+        self.assertFalse(match["publication_allowed"])
+    def test_unmatched_parcel_remains_review_only(self):
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"Rezoning parcel ID: 00012345 "+("planning reference "*10),projects={"vass":{"a":{"parcel_id":"12345"}}})
+        match=report["documents"][0]["reconciliation"][0]
+        self.assertEqual(match["status"],"no_indexed_match")
+        self.assertFalse(match["publication_allowed"])

@@ -12,6 +12,7 @@ from civicclerk import file_url, valid_id, portal
 from collect_moore_meetings import NoRedirect
 from collect_moore_civicclerk import TENANT
 from moore_pdf_review import extract, review_cases, MAX_BYTES
+from research_queue import identifiers, PARCEL_FIELDS, CASE_FIELDS
 
 def valid(row):
     if not isinstance(row,dict) or row.get("jurisdiction")!="Moore County":
@@ -72,7 +73,48 @@ def evidence_locations(text):
                         return findings
     return findings
 
-def collect(discovery,get=fetch,convert=extract,offset=0):
+def county_index(root):
+    """Use registry membership for possible matches, not proof of jurisdiction."""
+    registry=json.loads((root/"regions.json").read_text(encoding="utf-8"))
+    projects={}
+    missing=[]
+    for place,meta in sorted(registry["places"].items()):
+        if not place.startswith("nc-") or "Moore" not in meta.get("counties",[]):
+            continue
+        town=place[3:]
+        if not re.fullmatch(r"[a-z0-9-]+",town):
+            continue
+        path=root/"data"/town/"projects.json"
+        try:
+            rows=json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(rows,dict):
+                raise ValueError("Expected project dictionary")
+            projects[town]=rows
+        except (OSError,ValueError):
+            missing.append(town)
+    return projects,missing
+
+def reconcile(document,projects):
+    matches=[]
+    for kind,field,values in (
+        ("parcel",PARCEL_FIELDS,[v["value"] for v in document.get("location_candidates",[]) if v["kind"]=="parcel_reference"]),
+        ("case",CASE_FIELDS,[v["case_reference"] for v in document.get("cases",[])]),
+    ):
+        for value in sorted(set(values)):
+            tokens=identifiers({field[0]:value},field)
+            hits=[]
+            for town,rows in sorted(projects.items()):
+                for key,row in sorted(rows.items()):
+                    if not isinstance(row,dict):
+                        continue
+                    if tokens & identifiers(row,field):
+                        hits.append({"town":town,"project_key":key})
+            matches.append({"kind":kind,"reference":value,"possible_matches":hits,
+                            "status":"possible_match" if hits else "no_indexed_match",
+                            "jurisdiction_verified":False,"publication_allowed":False})
+    return matches
+
+def collect(discovery,get=fetch,convert=extract,offset=0,projects=None):
     report={"jurisdiction":"Moore County","publication_allowed":False,"documents":[]}
     rows=discovery.get("documents",[])
     report["discovered_document_count"]=len(rows)
@@ -104,6 +146,7 @@ def collect(discovery,get=fetch,convert=extract,offset=0):
                 raise ValueError("Invalid PDF")
             text=convert(raw)
             entry.update(sha256=hashlib.sha256(raw).hexdigest(),text_characters=len(text.strip()),page_limit=60,status="readable_pdf" if len(text.strip())>=100 else "manual_review",cases=review_cases(text,{}) if len(text.strip())>=100 else [],topics=topic_mentions(text) if len(text.strip())>=100 else [],location_candidates=evidence_locations(text) if len(text.strip())>=100 else [])
+            entry["reconciliation"]=reconcile(entry,projects or {})
         except HTTPError as exc:
             entry.update(status="restricted" if exc.code in (401,403,429) else "source_error",http_status=exc.code)
             exc.close()
@@ -128,7 +171,10 @@ def main():
     output=args.output.resolve()
     if output==root or root in output.parents:
         p.error("Review output must be outside repository")
-    report=collect(json.loads(args.input.read_text()),offset=args.offset)
+    projects,missing=county_index(root)
+    report=collect(json.loads(args.input.read_text()),offset=args.offset,projects=projects)
+    report["indexed_communities"]=sorted(projects)
+    report["missing_project_indexes"]=missing
     output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
 
