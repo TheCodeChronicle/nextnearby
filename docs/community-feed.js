@@ -111,9 +111,35 @@ if(typeof document!=="undefined")(()=>{
  window.addEventListener("nextnearby-town",reconcile);
  window.addEventListener("storage",e=>{if(!e.key||e.key===key||e.key==="nextnearby-followed-towns-v1")reconcile()});
  window.addEventListener("pageshow",e=>{if(e.persisted)reconcile()});
- fetch("updates/opening-cards.json",{cache:"no-cache"}).then(r=>r.ok?r.json():[]).then(data=>{
-  if(Array.isArray(data)){openings=data;show()}
- }).catch(()=>{});
+ // Load the optional spotlight only when a followed-town business view needs it.
+ let openingRequest=null,openingsReady=false;
+ function loadOpenings(){
+  if(openingsReady||openingRequest||scope.value!=="following"||!towns().size||(kind.value&&kind.value!=="business")||activity.value!=="all")return;
+  openingRequest=fetch("updates/opening-cards.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+   if(!Array.isArray(data))throw Error();openings=data;openingsReady=true;show();
+  }).catch(()=>{}).finally(()=>{openingRequest=null});
+ }
  button.addEventListener("click",()=>{if(write())show();else status.textContent="Unable to save reviewed updates on this device."});
- fetch("updates/events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{if(!Array.isArray(data))throw Error();rows=communityEvents(data,communityToday());loaded=true;show();try{localStorage.setItem(visitKey,JSON.stringify(rows.map(communityKey)))}catch{}}).catch(()=>{status.textContent="The feed could not load. You can still browse all updates and business records.";});
+ let feedRequest=null;
+ function loadFeed(){
+  if(loaded||feedRequest)return;
+  status.textContent="Loading recorded updates…";
+  feedRequest=fetch("updates/events.json",{cache:"no-cache"}).then(r=>{if(!r.ok)throw Error();return r.json()}).then(data=>{
+   if(!Array.isArray(data))throw Error();rows=communityEvents(data,communityToday());loaded=true;show();loadOpenings();
+   try{localStorage.setItem(visitKey,JSON.stringify(rows.map(communityKey)))}catch{}
+  }).catch(()=>{status.textContent="The feed could not load. Change a filter to retry, or browse all updates and business records.";}).finally(()=>{feedRequest=null});
+ }
+ function activate(){loadFeed();if(loaded)loadOpenings()}
+ for(const control of [scope,kind,activity])control.addEventListener("change",activate);
+ window.addEventListener("nextnearby-town",()=>{if(loaded)loadOpenings()});
+ document.addEventListener("DOMContentLoaded",()=>{if(loaded)loadOpenings()},{once:true});
+ const section=el("community-feed");
+ if(section&&typeof IntersectionObserver==="function"){
+  status.textContent="Recent updates load as you approach this section.";
+  const observer=new IntersectionObserver(entries=>{
+   if(entries.some(e=>e.isIntersecting)){observer.disconnect();activate()}
+  },{rootMargin:"300px"});
+  observer.observe(section);
+  section.addEventListener("focusin",()=>{observer.disconnect();activate()},{once:true});
+ }else activate();
 })();

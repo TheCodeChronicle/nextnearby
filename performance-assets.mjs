@@ -1,6 +1,6 @@
 import {readFileSync,writeFileSync,existsSync} from 'node:fs';
 import {gzipSync,brotliCompressSync,constants} from 'node:zlib';
-export const inventory=['docs/index.html','docs/search/projects.json','docs/map/projects.json','docs/transportation-data.json','docs/business-verification/registry.json','docs/search/milestones.json','docs/updates/history.json','docs/premium.css','docs/premium-explore.css','docs/search/search.js','docs/map/map.js'];
+export const inventory=['docs/index.html','docs/search/projects.json','docs/map/projects.json','docs/transportation-data.json','docs/business-verification/registry.json','docs/search/milestones.json','docs/updates/history.json','docs/updates/events.json','docs/updates/opening-cards.json','docs/community-feed.js','docs/home-updates.js','docs/premium.css','docs/premium-explore.css','docs/search/search.js','docs/map/map.js'];
 export function compactJson(raw){return JSON.stringify(JSON.parse(raw));}
 export function sizes(raw){return {bytes:Buffer.byteLength(raw),gzipBytes:gzipSync(raw,{level:6}).length,brotliBytes:brotliCompressSync(raw,{params:{[constants.BROTLI_PARAM_QUALITY]:4}}).length};}
 export function performanceReport(files=inventory,root=''){
