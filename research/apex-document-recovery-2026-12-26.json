@@ -120,9 +120,18 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/54537",
       "recorded_status": "Approved",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "parent_evidence_only",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "stage": "parent_development",
+          "source_url": "https://www.apexnc.org/910/Veridea",
+          "acres_approximate": 220,
+          "scope": "Official town confirmation of hospital campus; no grading or infrastructure approval established by this source.",
+          "reviewed_on": "2026-12-26"
+        }
+      ]
     },
     {
       "record_key": "fid:712",
@@ -130,9 +139,18 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/54546",
       "recorded_status": "Approved",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "parent_evidence_only",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "stage": "parent_development",
+          "source_url": "https://www.apexnc.org/910/Veridea",
+          "acres_approximate": 220,
+          "scope": "Official town confirmation of hospital campus; no grading or infrastructure approval established by this source.",
+          "reviewed_on": "2026-12-26"
+        }
+      ]
     },
     {
       "record_key": "fid:713",
@@ -202,9 +220,24 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55443/Apex-Gateway-Ph2C-Grading-",
       "recorded_status": "Under Construction",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "stage": "related_transportation_plan_amendment",
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/52089/PB-2025---20250714---Planning-Board-Minutes-Approved#page=2",
+          "event_date": "2025-07-14",
+          "scope": "Planning Board transportation amendment related to Phase 2C; not grading approval."
+        },
+        {
+          "stage": "historical_parent_plan",
+          "source_url": "https://apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF?bidId=#page=10",
+          "reported_status": "Approved",
+          "acres": 71.75,
+          "scope": "Historical indexed report; mutable report URL and edition uncertain. Phase 2C South must remain separate."
+        }
+      ]
     },
     {
       "record_key": "fid:718",
