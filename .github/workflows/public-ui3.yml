@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - build-static.mjs
+      - docs/business-verification/index.html
       - docs/nn-navigation.js
       - docs/nn-theme.css
       - docs/premium.css

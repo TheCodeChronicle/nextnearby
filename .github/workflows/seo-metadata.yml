@@ -11,6 +11,7 @@ on:
       - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
+      - docs/business-verification/index.html
       - .github/workflows/seo-metadata.yml
   push:
     branches: [main]
@@ -24,6 +25,7 @@ on:
       - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
+      - docs/business-verification/index.html
       - .github/workflows/seo-metadata.yml
 permissions:
   contents: read
