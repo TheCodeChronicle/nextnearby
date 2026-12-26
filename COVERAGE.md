@@ -2,7 +2,7 @@
 
 Direct project caches only. County leads and unassigned candidates excluded. Shared locations count once. A dash means unknown. Success means a nonempty extraction. Critical means fewer than five projects or a source error. Counts do not prove completeness.
 
-Research queue — Check primary source (197) · Compare existing project (90) · Compare registry location (49) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
+Research queue — Check primary source (199) · Compare existing project (90) · Compare registry location (49) · Resolve conflict or duplicate (14) · Verify event or jurisdiction (13)
 
 Business directory by town — Aberdeen (2), Angier (7), Apex (2), Cameron (1), Cary (6), Clayton (51), Dunn (7), Erwin (1), Fayetteville (1), Fuquay-Varina (39), Garner (4), Harnett County (4), Holly Springs (29), Hope Mills (3), Knightdale (4), Lillington (6), Morrisville (1), Pittsboro (4), Raeford (2), Raleigh (2), Rolesville (14), Sanford (18), Siler City (1), Smithfield (1), Southern Pines (2), Wake Forest (3), Wendell (31), Zebulon (1). Names are screening matches only.
 
@@ -48,7 +48,7 @@ Business directory by town — Aberdeen (2), Angier (7), Apex (2), Cameron (1), 
 | Benson | Johnston | nc-triangle, nc-fayetteville | Partial | 7 | 3 | 2 | 322 | boardbook | not_connected | 2026-12-26 | 2026-12-17 |  | 0 | 7 | Verify 7 missing map locations · Check GIS/API · Review 2 statuses/openings without manual dates |
 | Coats | Harnett | nc-triangle, nc-fayetteville | Partial | 7 | 2 | 1 | 70 | pdflist, Harnett GIS available | not_connected | 2026-12-26 | 2026-12-26 |  | 2 | 5 | Verify 5 missing map locations · Check GIS/API · Review 1 statuses/openings without manual dates |
 | Erwin | Harnett | nc-triangle, nc-fayetteville | Partial | 8 | 1 | 5 | 21 | pdflist, Harnett GIS available | not_connected | 2026-12-26 | 2026-12-26 |  | 5 | 3 | Verify 3 missing map locations · Check GIS/API |
-| Four Oaks | Johnston | nc-triangle | Partial | 10 | 4 | 3 | 47 | pdflist | not_connected | 2026-12-26 | 2026-12-17 |  | 0 | 10 | Verify 10 missing map locations · Check GIS/API · Review 2 statuses/openings without manual dates |
+| Four Oaks | Johnston | nc-triangle | Partial | 10 | 4 | 3 | 47 | pdflist | not_connected | 2026-12-26 | 2026-12-17 |  | 0 | 10 | Verify 10 missing map locations · Check GIS/API · Check agenda archive · Review 2 statuses/openings without manual dates |
 | Carrboro | Orange | nc-triangle, nc-mebane | Partial | 13 | 6 | 7 | 5 | legistar, carrboro_arcgis | available | 2026-12-26 | — |  | 7 | 6 | Verify 6 missing map locations · Review 13 statuses/openings without manual dates |
 | Fayetteville | Cumberland | nc-fayetteville | Partial | 13 | 8 | 0 | 16 | legistar | not_connected | 2026-12-26 | 2026-12-16 |  | 7 | 6 | Verify 6 missing map locations · Find housing · Check GIS/API · Check city report access (HTTP 403 on initial probe) |
 | Lee County | Lee | nc-triangle | Partial | 13 | 4 | 6 | 0 | lee_api | available | 2026-12-26 | — |  | 9 | 4 | Verify 4 missing map locations · Check agenda archive · Review 13 statuses/openings without manual dates |
