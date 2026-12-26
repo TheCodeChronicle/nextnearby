@@ -135,10 +135,15 @@ try{
 // Exercise mixed storage outcomes with all outbound server requests intercepted.
 const fixture=`
 let writes=0;
-globalThis.fetch=async url=>{
+globalThis.fetch=async (url,opts)=>{
  const u=new URL(url);
  if(u.pathname.endsWith('/rpc/nn_increment_traffic'))return new Response(null,{status:++writes===1?204:503});
- if(u.pathname.endsWith('/rpc/nn_increment_traffic_once'))return new Response(null,{status:503});
+ if(u.pathname.endsWith('/rpc/nn_increment_traffic_once')){
+  const key=JSON.parse(opts.body).p_key;
+  if(key.endsWith('abe'))return Response.json(false);
+  if(key.endsWith('abf'))return Response.json(true);
+  return new Response(null,{status:503});
+ }
  if(u.pathname.endsWith('/nn_traffic_hourly'))return Response.json([]);
  throw Error('Unexpected request in isolated test');
 };
@@ -164,9 +169,12 @@ try{
  assert.equal((await post({...item,eventKey:'invalid'})).status,400);
  assert.equal((await post({event:'view',page:'home',aggregate:1,eventKey:id})).status,400);
  assert.equal((await post({...item,eventKey:'12345678-1234-4234-8234-123456789abd'})).status,204);
+ assert.equal((await post({...item,eventKey:'12345678-1234-4234-8234-123456789abe'})).status,204);
+ assert.equal((await post({...item,eventKey:'12345678-1234-4234-8234-123456789abf'})).status,204);
  const snapshot=await (await fetch(host+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(snapshot.persistence,'durable');
- assert.equal(snapshot.writes.stored,1);
+ assert.equal(snapshot.writes.stored,2);
+ assert.equal(snapshot.writes.duplicates,1);
  assert.equal(snapshot.writes.unconfirmed,3);
  assert.equal(snapshot.writes.temporary,0);
  assert(snapshot.writes.lastUnconfirmed);
