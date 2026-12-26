@@ -199,7 +199,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -363,6 +363,15 @@ async function handle(req,res){
       return end(200,JSON.stringify({started,scope:'Current server process only',counts:securityCounts,controls:{legacyLogin:owner.legacyEnabled,ownerKey:true,timingSafeComparison:true,failedRequestThrottle:true,httpsHeader:true,noStore:true,frameProtection:true}}));
     }
     if(req.url==='/vault')return vault(req,res);
+    if(req.url==='/performance-report'){
+      // Only aggregate synthetic measurements; no visitor data or credentials.
+      try{
+        const data=JSON.parse(readFileSync(new URL('./performance-history.json',import.meta.url),'utf8'));
+        if(!Array.isArray(data.reports)||data.reports.length>52)return end(502);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify(data));
+      }catch(error){return end(error.code==='ENOENT'?404:502)}
+    }
     if(req.url==='/seo-health'){
       try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();data.live=await liveHealth().catch(()=>null);res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
     }
