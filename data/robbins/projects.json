@@ -20,53 +20,27 @@
     "type": "Water infrastructure",
     "verified_on": "2026-12-18"
   },
-  "robbins-mill-redevelopment": {
-    "name": "Robbins Mill brownfield redevelopment",
-    "group": "business",
-    "kind": "Industrial redevelopment",
-    "type": "Industrial redevelopment",
-    "description": "The Town of Robbins issued a request for proposals for redevelopment of former mill property, including potential industrial or other commercial uses and environmental planning. Developer selection, approvals, construction and opening are unconfirmed.",
-    "status": "Proposals requested",
-    "link": "https://centralpinesnc.gov/procurement/request-for-proposals-town-of-robbins-brownfield-redevelopment/",
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-25",
-    "verified_on": "2026-12-25",
-    "manual_review": true,
-    "link_label": "Public source checked Dec 25, 2026"
-  },
-  "rockingham-food-park": {
-    "name": "North Rockingham Street food truck park",
-    "group": "business",
-    "kind": "Conditional rezoning",
-    "type": "Food truck park",
-    "description": "Local reporting on the March 13, 2025 board meeting describes approval of a conditional rezoning to accommodate a food truck park on North Rockingham Street. Current operating status and completion are not verified.",
-    "status": "Zoning approval reported",
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "first_seen": "2026-12-25",
-    "verified_on": "2026-12-25",
-    "manual_review": true,
-    "link": "https://sandhillssentinel.com/first-steps-taken-for-robbins-food-truck-park-townhomes/",
-    "link_label": "Local reporting checked Dec 25, 2026"
-  },
   "east-hemp-townhomes": {
-    "name": "East Hemp Street townhomes",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Local reporting on the March 13, 2025 board meeting describes approval of conditional residential zoning for a proposed townhome development on East Hemp Street. The conceptual plan shows 47 units; construction, final design and completion remain unverified.",
+    "first_seen": "2026-12-25",
     "group": "homes",
     "kind": "Conditional rezoning",
-    "type": "Townhomes",
-    "description": "Local reporting on the March 13, 2025 board meeting describes approval of conditional residential zoning for a proposed townhome development on East Hemp Street. The conceptual plan shows 47 units; construction, final design and completion remain unverified.",
+    "link": "https://sandhillssentinel.com/first-steps-taken-for-robbins-food-truck-park-townhomes/",
+    "link_label": "Local reporting checked Dec 25, 2026",
+    "manual_review": true,
+    "name": "East Hemp Street townhomes",
     "status": "Zoning approval reported",
+    "type": "Townhomes",
+    "verified_on": "2026-12-25"
+  },
+  "robbins-mill-redevelopment": {
     "baseline": false,
     "dates": {
       "approved": null,
@@ -74,10 +48,36 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "The Town of Robbins issued a request for proposals for redevelopment of former mill property, including potential industrial or other commercial uses and environmental planning. Developer selection, approvals, construction and opening are unconfirmed.",
     "first_seen": "2026-12-25",
-    "verified_on": "2026-12-25",
+    "group": "business",
+    "kind": "Industrial redevelopment",
+    "link": "https://centralpinesnc.gov/procurement/request-for-proposals-town-of-robbins-brownfield-redevelopment/",
+    "link_label": "Public source checked Dec 25, 2026",
     "manual_review": true,
+    "name": "Robbins Mill brownfield redevelopment",
+    "status": "Proposals requested",
+    "type": "Industrial redevelopment",
+    "verified_on": "2026-12-25"
+  },
+  "rockingham-food-park": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Local reporting on the March 13, 2025 board meeting describes approval of a conditional rezoning to accommodate a food truck park on North Rockingham Street. Current operating status and completion are not verified.",
+    "first_seen": "2026-12-25",
+    "group": "business",
+    "kind": "Conditional rezoning",
     "link": "https://sandhillssentinel.com/first-steps-taken-for-robbins-food-truck-park-townhomes/",
-    "link_label": "Local reporting checked Dec 25, 2026"
+    "link_label": "Local reporting checked Dec 25, 2026",
+    "manual_review": true,
+    "name": "North Rockingham Street food truck park",
+    "status": "Zoning approval reported",
+    "type": "Food truck park",
+    "verified_on": "2026-12-25"
   }
 }

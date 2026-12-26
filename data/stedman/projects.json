@@ -20,13 +20,6 @@
     "verified_on": "2026-12-17"
   },
   "zon-26-0017": {
-    "name": "Front Street conditional residential rezoning",
-    "group": "homes",
-    "kind": "Rezoning",
-    "type": "Rezoning",
-    "description": "Case ZON-26-0017 concerns approximately 34.90 acres across two parcels along Front Street west of Oak Spring Street. County notices describe a conditional residential rezoning request. Final decision and construction remain unconfirmed.",
-    "status": "Hearing noticed",
-    "link": "https://www.co.cumberland.nc.us/top-navigation-groups/business/public-and-legal-notices",
     "baseline": false,
     "dates": {
       "approved": null,
@@ -34,9 +27,16 @@
       "construction_start": null,
       "proposed": null
     },
+    "description": "Case ZON-26-0017 concerns approximately 34.90 acres across two parcels along Front Street west of Oak Spring Street. County notices describe a conditional residential rezoning request. Final decision and construction remain unconfirmed.",
     "first_seen": "2026-12-25",
-    "verified_on": "2026-12-25",
+    "group": "homes",
+    "kind": "Rezoning",
+    "link": "https://www.co.cumberland.nc.us/top-navigation-groups/business/public-and-legal-notices",
+    "link_label": "Public source checked Dec 25, 2026",
     "manual_review": true,
-    "link_label": "Public source checked Dec 25, 2026"
+    "name": "Front Street conditional residential rezoning",
+    "status": "Hearing noticed",
+    "type": "Rezoning",
+    "verified_on": "2026-12-25"
   }
 }

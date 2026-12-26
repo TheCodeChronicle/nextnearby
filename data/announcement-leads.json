@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-25T18:34:42.135593+00:00",
+  "generated": "2026-12-26T02:01:33.708629+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
@@ -21,7 +21,7 @@
       "note": "Publisher robots policy disallows retrieval."
     },
     "QSR Magazine": {
-      "status": "empty_source",
+      "status": "source_error",
       "count": 0
     }
   },

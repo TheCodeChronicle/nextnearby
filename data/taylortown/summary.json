@@ -1,11 +1,11 @@
 {
   "slug": "taylortown",
   "name": "Taylortown",
-  "business": 1,
+  "business": 2,
   "building": 0,
   "meetings": 0,
   "agenda_items": 0,
   "commercial_leads": 0,
   "project_coverage": "not_connected",
-  "project_total": 1
+  "project_total": 3
 }

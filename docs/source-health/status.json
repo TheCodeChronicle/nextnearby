@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "counts": {
     "review": 1,
-    "available": 90,
-    "empty_source": 4,
+    "available": 89,
+    "empty_source": 5,
     "source_error": 3,
     "not_connected": 60,
     "unknown": 0
@@ -573,7 +573,7 @@
     {
       "area": "Falcon",
       "source": "Meeting minutes index",
-      "status": "available",
+      "status": "empty_source",
       "url": "../falcon/",
       "checked": null,
       "last_success": "2026-12-25"
@@ -603,11 +603,11 @@
     {
       "area": "Four Oaks",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "empty_source",
       "url": "../four-oaks/#agendas",
       "checked": "2026-12-25",
       "last_success": "2026-12-25",
-      "count": 47,
+      "count": 0,
       "failures": 0,
       "indexes": [],
       "archive_gaps": [],
@@ -1770,7 +1770,7 @@
     {
       "area": "QSR Magazine",
       "source": "Announcement RSS",
-      "status": "empty_source",
+      "status": "source_error",
       "url": "../announcement-leads/",
       "manual_url": null,
       "count": 0
@@ -1782,8 +1782,8 @@
       "checked": "2026-12-25",
       "count": 14,
       "issues": [],
-      "last_success": "2026-12-24",
-      "status": "source_error"
+      "last_success": "2026-12-25",
+      "status": "available"
     }
   ]
 }
