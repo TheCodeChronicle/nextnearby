@@ -28,3 +28,15 @@ class CountyPdfReviewTests(unittest.TestCase):
         self.assertEqual(report["attempted_document_count"],4)
         self.assertEqual(report["documents"][0]["file_id"],20)
         self.assertEqual(report["unprocessed_reference_count"],3)
+
+    def test_topic_screening_without_case_number(self):
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"Proposed subdivision and public hearing. "+("planning discussion "*10))
+        doc=report["documents"][0]
+        self.assertEqual(doc["cases"],[])
+        self.assertEqual({x["topic"] for x in doc["topics"]},{"subdivision","public_hearing"})
+        self.assertTrue(all(not x["publication_allowed"] for x in doc["topics"]))
+    def test_offset_reaches_remaining_documents(self):
+        rows=[row(i) for i in range(10,17)]
+        report=collect(discovery(rows),get=lambda r:b"%PDF-test",convert=lambda raw:"text",offset=4)
+        self.assertEqual([x["file_id"] for x in report["documents"]],[14,15,16,10])
+        self.assertEqual(report["review_offset"],4)

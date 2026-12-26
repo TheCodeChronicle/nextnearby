@@ -28,7 +28,25 @@ def fetch(row):
     with build_opener(NoRedirect()).open(Request(row["file_url"],headers={"User-Agent":"NextNearby public meeting PDF review"}),timeout=12) as response:
         return response.read(MAX_BYTES+1)
 
-def collect(discovery,get=fetch,convert=extract):
+TOPICS = {
+    "rezoning": r"\brezon(?:ing|e|ed)\b|\bzoning map amendment\b",
+    "subdivision": r"\bsubdivision\b|\bpreliminary plat\b|\bfinal plat\b",
+    "special_use": r"\bspecial use permit\b|\bconditional use permit\b",
+    "site_plan": r"\bsite plan\b",
+    "ordinance": r"\bordinance amendment\b|\btext amendment\b",
+    "public_hearing": r"\bpublic hearing\b",
+}
+
+def topic_mentions(text):
+    """Page-level screening only; a topic may refer to policy, not a project."""
+    findings=[]
+    for page,body in enumerate(text.split("\f"),1):
+        for topic,pattern in TOPICS.items():
+            if re.search(pattern,body,re.I):
+                findings.append({"topic":topic,"page":page,"status":"topic_mention_only","publication_allowed":False})
+    return findings
+
+def collect(discovery,get=fetch,convert=extract,offset=0):
     report={"jurisdiction":"Moore County","publication_allowed":False,"documents":[]}
     rows=discovery.get("documents",[])
     report["discovered_document_count"]=len(rows)
@@ -37,7 +55,14 @@ def collect(discovery,get=fetch,convert=extract):
         return report
     seen=set()
     # Planning board first, followed by other boards; newest first within each.
-    for row in sorted((r for r in rows if valid(r)),key=lambda r:(r.get("board")=="Planning Board",str(r.get("meeting_date",""))),reverse=True):
+    ordered=sorted((r for r in rows if valid(r)),key=lambda r:(r.get("board")=="Planning Board",str(r.get("meeting_date",""))),reverse=True)
+    unique={row["file_url"]:row for row in reversed(ordered)}
+    ordered=[row for row in ordered if unique.pop(row["file_url"],None) is not None]
+    if ordered:
+        offset=offset % len(ordered)
+        ordered=ordered[offset:]+ordered[:offset]
+    report["review_offset"]=offset
+    for row in ordered:
         if len(report["documents"])>=4:
             break
         if row["file_url"] in seen:
@@ -52,7 +77,7 @@ def collect(discovery,get=fetch,convert=extract):
             if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or not raw.startswith(b"%PDF-"):
                 raise ValueError("Invalid PDF")
             text=convert(raw)
-            entry.update(sha256=hashlib.sha256(raw).hexdigest(),text_characters=len(text.strip()),page_limit=60,status="readable_pdf" if len(text.strip())>=100 else "manual_review",cases=review_cases(text,{}) if len(text.strip())>=100 else [])
+            entry.update(sha256=hashlib.sha256(raw).hexdigest(),text_characters=len(text.strip()),page_limit=60,status="readable_pdf" if len(text.strip())>=100 else "manual_review",cases=review_cases(text,{}) if len(text.strip())>=100 else [],topics=topic_mentions(text) if len(text.strip())>=100 else [])
         except HTTPError as exc:
             entry.update(status="restricted" if exc.code in (401,403,429) else "source_error",http_status=exc.code)
             exc.close()
@@ -69,12 +94,15 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--input",type=Path,required=True)
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--offset",type=int,default=0,help="Start at this position in the sorted review queue")
     args=p.parse_args()
+    if args.offset<0:
+        p.error("Offset must be nonnegative")
     root=Path(__file__).resolve().parent
     output=args.output.resolve()
     if output==root or root in output.parents:
         p.error("Review output must be outside repository")
-    report=collect(json.loads(args.input.read_text()))
+    report=collect(json.loads(args.input.read_text()),offset=args.offset)
     output.write_text(json.dumps(report,indent=2)+"\n",encoding="utf-8")
     print(json.dumps(report,indent=2))
 
