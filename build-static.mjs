@@ -1,4 +1,5 @@
 import cards from './docs/business-cards.js';
+import {metaTags,canonicals,isNoindex} from './seo-head.mjs';
 import {performanceReport} from './performance-assets.mjs';
 import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
@@ -579,6 +580,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!fs.existsSync(file))continue;
   let html=readFileSync(file,'utf8');
   if(!/<\/head>/i.test(html))continue;
+  if(isNoindex(html)){urls.delete(url);continue;}
   let title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'NextNearby');
   const name=title.replace(/^NextNearby\s*\|\s*/,'');
   const town=towns[route.replace(/^\/|\/$/g,'')];
@@ -594,15 +596,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   }
   const desc=town?'Explore new businesses, housing, planning and development records in '+town+', North Carolina. Check project statuses and cited sources.':'Explore '+name+' on NextNearby, with local discovery resources and available North Carolina development records.';
   let tags='';
-  if(!/<link\b[^>]*rel=["']canonical["']/i.test(html))tags+='<link rel="canonical" href="'+esc(url)+'">';
-  if(!/<meta\b[^>]*name=["']description["']/i.test(html))tags+='<meta name="description" content="'+esc(desc)+'">';
-  if(!/<meta\b[^>]*property=["']og:title["']/i.test(html))tags+='<meta property="og:title" content="'+esc(title)+'">';
-  if(!/<meta\b[^>]*property=["']og:url["']/i.test(html))tags+='<meta property="og:url" content="'+esc(url)+'">';
+  if(!canonicals(html).length)tags+='<link rel="canonical" href="'+esc(url)+'">';
+  if(!metaTags(html,'name','description').length)tags+='<meta name="description" content="'+esc(desc)+'">';
+  if(!metaTags(html,'property','og:title').length)tags+='<meta property="og:title" content="'+esc(title)+'">';
+  if(!metaTags(html,'property','og:url').length)tags+='<meta property="og:url" content="'+esc(url)+'">';
   if(!html.includes('application/ld+json')){
    const graph={'@context':'https://schema.org','@type':town||route.startsWith('/counties/')?'CollectionPage':'WebPage',url,name:title,inLanguage:'en-US',isPartOf:{'@type':'WebSite',name:'NextNearby',url:base+'/'}};
    tags+='<script type="application/ld+json">'+json(graph)+'</script>';
   }
-  if(!html.includes('property="og:description"'))tags+='<meta property="og:description" content="'+esc(desc)+'">';
+  if(!metaTags(html,'property','og:description').length)tags+='<meta property="og:description" content="'+esc(desc)+'">';
   if(tags){writeFileSync(file,html.replace(/<\/head>/i,()=>tags+'</head>'));metadata++}
  }
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
@@ -684,7 +686,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!file||!fs.existsSync(file)){audit.issues.push({route:u.pathname,issue:'Missing sitemap target'});continue}
   const html=readFileSync(file,'utf8');
   if(u.origin!==base||u.search||u.hash||!u.pathname.endsWith('/'))audit.issues.push({route:u.pathname,issue:'Unexpected sitemap URL'});
-  if(/<meta[^>]*name=["']robots["'][^>]*noindex/i.test(html))audit.issues.push({route:u.pathname,issue:'Noindex in sitemap'});
+  if(isNoindex(html))audit.issues.push({route:u.pathname,issue:'Noindex in sitemap'});
   for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
    try{
     const dest=new URL(link,href),p=dest.pathname.replace(/index\.html$/,'');
@@ -699,17 +701,17 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(html.includes('application/ld+json'))audit.structuredPages++;
   const generated=html.includes('data-nn-seo-generated');
   if(generated)audit.generated++;
-  const canon=[...html.matchAll(/<link\b[^>]*rel=["']canonical["'][^>]*>/gi)];
-  if(canon.length!==1||canon[0][0].match(/\bhref=["']([^"']+)["']/i)?.[1]!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});else audit.canonicalCount++;
+  const canon=canonicals(html);
+  if(canon.length!==1||canon[0].href!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});else audit.canonicalCount++;
   const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
   if(!title)audit.issues.push({route:u.pathname,issue:'Missing title'});
   else{if(!titleRoutes.has(title))titleRoutes.set(title,[]);titleRoutes.get(title).push(u.pathname)}
-  if(!/<meta\b[^>]*name=["']description["']/i.test(html))audit.issues.push({route:u.pathname,issue:'Missing description'});
+  if(!metaTags(html,'name','description').length)audit.issues.push({route:u.pathname,issue:'Missing description'});
   // Advisory heuristics only: Google has no fixed title or description length limit.
   if(title&&title.length<25)contentOpportunities.shortTitles.push({route:u.pathname,length:title.length});
   if(title.length>65)contentOpportunities.longTitles.push({route:u.pathname,length:title.length});
-  const meta=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(tag=>/\bname=["']description["']/i.test(tag));
-  const description=plain(meta?.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(v=>v!==undefined)||'');
+  const meta=metaTags(html,'name','description')[0];
+  const description=plain(meta?.content||'');
   if(meta&&description.length<70)contentOpportunities.shortDescriptions.push({route:u.pathname,length:description.length});
   if(description.length>170)contentOpportunities.longDescriptions.push({route:u.pathname,length:description.length});
   if(description){const key=description.toLowerCase();if(!descriptionRoutes.has(key))descriptionRoutes.set(key,[]);descriptionRoutes.get(key).push(u.pathname);}
