@@ -46,7 +46,7 @@ def discover(page, base):
             except ValueError:
                 return
             path = unquote(u.path)
-            if ".." in path.split("/") or not (path.lower().endswith(".pdf") or re.match(r"^/(AgendaCenter/ViewFile|DocumentCenter/View)/", path, re.I)):
+            if ".." in path.split("/") or not (path.lower().endswith(".pdf") or re.match(r"^/(AgendaCenter/ViewFile|DocumentCenter/View|home/showpublisheddocument)/", path, re.I)):
                 return
             if not re.search(r"agenda|minutes|packet|planning|rezon|hearing|subdivision", label + " " + path, re.I):
                 return
@@ -61,6 +61,10 @@ def inventory(root=ROOT):
     for s in SOURCES:
         if s["adapter"]:
             result[s["url"]] = {"url": s["url"], "areas": [s["area"]]}
+    # Exact county-hosted historical archive, explicitly scoped to Goldston.
+    if (root / "towns" / "goldston.json").is_file():
+        url = "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/agendas-and-minutes"
+        result[url] = {"url": url, "areas": ["Goldston"]}
     for row in candidates(root):
         # Catalog-only places remain in the onboarding queue, not the approved fetch inventory.
         config_path = root / "towns" / (row["slug"]+".json")
