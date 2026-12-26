@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - seo-head.mjs
+      - seo-structured.mjs
+      - seo-structured.test.mjs
       - seo-content-review.mjs
       - seo-content-review.test.mjs
       - business-search-content.mjs
@@ -14,6 +16,8 @@ on:
     branches: [main]
     paths:
       - seo-head.mjs
+      - seo-structured.mjs
+      - seo-structured.test.mjs
       - seo-content-review.mjs
       - seo-content-review.test.mjs
       - business-search-content.mjs
@@ -34,6 +38,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test-seo-head.mjs business-search-content.test.mjs seo-content-review.test.mjs
+      - run: node --test test-seo-head.mjs business-search-content.test.mjs seo-content-review.test.mjs seo-structured.test.mjs
       - run: node --check build-static.mjs
       - run: node build-static.mjs
