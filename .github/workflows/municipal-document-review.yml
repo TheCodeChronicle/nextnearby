@@ -2,9 +2,9 @@ name: Municipal document review
 on:
   push:
     branches: [main, nn-data-22-source-automation]
-    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   pull_request:
-    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   workflow_dispatch:
   schedule:
     - cron: '35 14 * * 1'
