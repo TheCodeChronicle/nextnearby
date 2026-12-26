@@ -1,0 +1,56 @@
+name: Apex plan title reconciliation
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'review_apex_plan_titles.py'
+      - 'test_review_apex_plan_titles.py'
+      - '.github/workflows/apex-plan-titles.yml'
+permissions:
+  contents: read
+concurrency:
+  group: apex-plan-titles
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test title reconciliation
+        run: python3 -m unittest -v test_review_apex_plan_titles
+      - name: Install PDF text utility
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Review candidate plans
+        run: python3 review_apex_plan_titles.py > "$RUNNER_TEMP/apex-title-review.json"
+      - name: Validate review-only results
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from collections import Counter
+          from pathlib import Path
+          data=json.loads((Path(os.environ["RUNNER_TEMP"])/"apex-title-review.json").read_text())
+          assert data["publication_allowed"] is False
+          rows=data["records"]
+          assert 0 < len(rows) <= 20
+          assert len({r["record_key"] for r in rows}) == len(rows)
+          assert all(r["claim_verified"] is False and r["content_verified"] is False and r["publication_allowed"] is False for r in rows)
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Apex plan title review candidates\n\n")
+              for status,count in sorted(Counter(r["status"] for r in rows).items()):
+                  f.write(f"- {status}: {count}\n")
+              f.write("\nMatches are evidence candidates only. No public records changed.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-plan-title-review
+          path: ${{ runner.temp }}/apex-title-review.json
+          retention-days: 30
+          if-no-files-found: error
