@@ -73,6 +73,18 @@
       [
         "Meetings and minutes",
         "https://www.silercity.org/AgendaCenter"
+      ],
+      [
+        "Municipal development tracker (historical project snapshot)",
+        "https://storymaps.arcgis.com/stories/c45f1b1e47064ea3904be61be5863ff8"
+      ],
+      [
+        "Chatham County Siler City zoning GIS",
+        "https://gisservices.chathamcountync.gov/opendataagol/rest/services/LandUsePlanning/Chatham_SilerCityZoning/MapServer/0"
+      ],
+      [
+        "Chatham County planning GIS layers",
+        "https://gisservices.chathamcountync.gov/webapps/rest/services/DedicatedDatasets/LandUsePlanning/MapServer/layers"
       ]
     ],
     "meeting_label": "Meetings and minutes",
