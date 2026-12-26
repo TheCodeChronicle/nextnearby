@@ -21,7 +21,13 @@ def valid(row):
     event=re.fullmatch(r"cc([0-9]+)",str(row.get("id","")))
     if not valid_id(fid) or not event:
         return False
-    return row.get("file_url")==file_url(TENANT,fid) and row.get("url")==f"{portal(TENANT)}/event/{event[1]}/files/agenda/{fid}"
+    kind=row.get("document_type","agenda")
+    if kind not in ("agenda","minutes"):
+        return False
+    expected=f"{portal(TENANT)}/event/{event[1]}/files"
+    if kind=="agenda":
+        expected+=f"/agenda/{fid}"
+    return row.get("file_url")==file_url(TENANT,fid) and row.get("url")==expected
 
 def fetch(row):
     if not valid(row):
@@ -147,7 +153,7 @@ def collect(discovery,get=fetch,convert=extract,offset=0,projects=None):
         return report
     seen=set()
     # Planning board first, followed by other boards; newest first within each.
-    ordered=sorted((r for r in rows if valid(r)),key=lambda r:(r.get("board")=="Planning Board",str(r.get("meeting_date",""))),reverse=True)
+    ordered=sorted((r for r in rows if valid(r)),key=lambda r:(r.get("document_type")=="minutes",r.get("board")=="Planning Board",str(r.get("meeting_date",""))),reverse=True)
     unique={row["file_url"]:row for row in reversed(ordered)}
     ordered=[row for row in ordered if unique.pop(row["file_url"],None) is not None]
     if ordered:
@@ -161,7 +167,7 @@ def collect(discovery,get=fetch,convert=extract,offset=0,projects=None):
             continue
         seen.add(row["file_url"])
         entry={k:row.get(k) for k in ("id","board","meeting_date","url","file_id")}
-        entry.update(publication_allowed=False,review_required=True)
+        entry.update(publication_allowed=False,review_required=True,document_type=row.get("document_type","agenda"))
         report["documents"].append(entry)
         try:
             date.fromisoformat(row["meeting_date"])
