@@ -927,6 +927,30 @@
           "claim_verified": false,
           "publication_allowed": false
         }
+      },
+      "independent_report_review": {
+        "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "review_date": "2026-12-26",
+        "method": "visual PDF page inspection",
+        "annexation": {
+          "page": 6,
+          "petition": 837,
+          "submitted": "2026-07-07",
+          "approval_date": "2026-10-13",
+          "acres": 22.19,
+          "location": "Camp Branch Lane"
+        },
+        "residential": {
+          "page": 8,
+          "submitted": "2026-08-03",
+          "units": 50,
+          "acres": 20.72,
+          "status": "Proposed"
+        },
+        "indexed_annexation_status": "Pending",
+        "discrepancy": "Rendered PDF reports October 13 approval; indexed text appears older. Annexation is not site-plan approval.",
+        "candidate_pdf_identity_confirmed": false,
+        "publication_allowed": false
       }
     },
     {
