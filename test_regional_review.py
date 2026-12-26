@@ -1,4 +1,5 @@
 import unittest
+from regional_review_priority import prioritize
 from consolidate_regional_review import consolidate
 from collect_regional_review import discover, collect, SameOriginRedirect
 from urllib.request import Request
@@ -59,6 +60,16 @@ class RegionalTests(unittest.TestCase):
         self.assertFalse(report["publication_allowed"])
         with self.assertRaises(ValueError):
             consolidate([{"publication_allowed":True}])
+
+    def test_priority(self):
+        base="https://www.vwpnc.org/agenda.aspx"
+        report=collect([{"url":base,"areas":["Whispering Pines"]}],lambda _: '<a href="/rezoning.pdf">Rezoning RZ-26-02</a><a href="/agenda.pdf">Agenda</a>')
+        ranked=prioritize(report)
+        self.assertEqual(ranked["review_priorities"],{"high":1,"standard":1})
+        self.assertEqual(ranked["records"][0]["metadata_case_candidates"],["RZ-26-02"])
+        self.assertFalse(ranked["records"][0]["document_contents_reviewed"])
+        self.assertIsNone(ranked["records"][0]["jurisdiction"])
+        self.assertFalse(ranked["publication_allowed"])
 
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
