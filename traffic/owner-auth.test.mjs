@@ -89,6 +89,7 @@ test('recovery requires legacy credential and existing factor, never grants repo
  assert.equal((await h.send('reset',{password})).status,401);
  assert.equal((await h.verify()).stage,'reset');assert.equal(await h.valid(),false);
  assert.equal((await h.send('reset',{password:'short'})).status,400);
+ assert.equal((await h.send('reset',{password:'12345678901234'})).status,400);
  assert.equal((await h.send('reset',{password})).stage,'changed');assert.ok(h.calls.includes('logout?scope=global'));
  assert.equal((await h.send('reset',{password})).status,401);
  const k=harness();assert.equal((await k.send('recover',{email,key})).status,401);assert.ok(!k.calls.includes('factors'));
