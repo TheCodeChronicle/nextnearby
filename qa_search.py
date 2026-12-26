@@ -15,6 +15,11 @@ import threading, os, json, csv
 from pathlib import Path
 os.chdir(Path(__file__).resolve().parent/'docs')
 projects=json.loads(Path('search/projects.json').read_text())
+tracking=json.loads(Path('search/tracking.json').read_text())
+tracking_fields={"id","name","town","county","slug","group","business_categories","stage","description","opening_source"}
+assert tracking==[{k:v for k,v in row.items() if k in tracking_fields} for row in projects]
+assert Path('search/tracking.json').stat().st_size < Path('search/projects.json').stat().st_size
+
 total=len(projects)
 mapped={r["id"] for r in json.loads(Path("map/projects.json").read_text())["records"]}
 history=json.loads(Path("search/milestones.json").read_text())
@@ -43,7 +48,7 @@ with sync_playwright() as p:
   a.on("pageerror",lambda e: errors.append(str(e)))
   a.goto(f'http://127.0.0.1:{srv.server_port}/')
   assert a.locator("#home-updates").is_hidden()
-  assert not a.evaluate("performance.getEntriesByType('resource').some(r=>r.name.endsWith('projects.json'))")
+  assert not a.evaluate("performance.getEntriesByType('resource').some(r=>/\/(projects|tracking)\.json$/.test(r.name))")
   base=f"http://127.0.0.1:{srv.server_port}"
   probe=b.new_page(viewport={"width":width,"height":820})
   probe.set_default_timeout(10000)
@@ -169,12 +174,12 @@ with sync_playwright() as p:
   assert a.evaluate("localStorage.getItem('nextnearby-snapshot-v1')===null")
   if width==390:
    a.reload()
-   a.route("**/search/projects.json",lambda route:route.fulfill(status=503,body="unavailable"))
+   a.route("**/search/tracking.json",lambda route:route.fulfill(status=503,body="unavailable"))
    follow("cary")
    a.wait_for_selector('#follow-feedback:text("Following saved")')
    assert a.evaluate("NextNearbyTowns.read().length")==1
    assert a.evaluate("localStorage.getItem('nextnearby-snapshot-v1')===null")
-   a.unroute("**/search/projects.json")
+   a.unroute("**/search/tracking.json")
    follow("cary")
   a.goto(f'http://127.0.0.1:{srv.server_port}/search/')
   a.wait_for_selector('article',timeout=4000)
