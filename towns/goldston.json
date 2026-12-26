@@ -51,7 +51,7 @@
         "Historic District Commission"
       ]
     ],
-    "agenda_note": "Current meetings archive is maintained by the town; automated collection is not yet available. County-hosted planning records are historical.",
+    "agenda_note": "Current town archive uses a searchable interface; automated current document discovery is not verified. Historical county documents are available separately.",
     "research_links": [
       [
         "Current agendas, minutes and packets",
@@ -72,6 +72,10 @@
       [
         "Town Board",
         "https://townofgoldston.gov/town-board/"
+      ],
+      [
+        "Historical agendas and minutes",
+        "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/agendas-and-minutes"
       ]
     ],
     "meeting_label": "Meetings and minutes",

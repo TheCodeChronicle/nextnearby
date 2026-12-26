@@ -38,6 +38,10 @@ class RegionalTests(unittest.TestCase):
         self.assertEqual(report["record_count"], 1)
         self.assertFalse(report["publication_allowed"])
         self.assertIsNone(report["records"][0]["jurisdiction"])
+    def test_county_historical_document(self):
+        rows = discover('<a href="/home/showpublisheddocument/123/456">Planning Board Minutes</a>', "https://www.chathamcountync.gov/archive")
+        self.assertEqual(len(rows), 1)
+        self.assertTrue(rows[0]["review_required"])
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
