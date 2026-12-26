@@ -969,6 +969,11 @@ def run_town(slug, today):
             merged = {**old_plans, **merged}
             state["supplement_coverage"] = "source_error"
             print(f"! Cary plans failed: {e}", file=sys.stderr)
+    if slug == "apex":
+        from apex_source_links import preserve_links
+        corrected = preserve_links(merged)
+        if corrected:
+            print(f"Preserved {corrected} reviewed Apex document URLs")
     state["project_checked"] = today.isoformat()
     for field in ("project", "permit", "supplement"):
         if state.get(field + "_coverage") == "available" and not (field == "supplement" and town.get("county") == "Harnett"):
