@@ -201,6 +201,27 @@ class MonitorTests(unittest.TestCase):
                                (503, "server_error")]:
             self.assertEqual(classify(code), expected)
 
+    def test_redirect_evidence_is_review_only(self):
+        from research_source_monitor import redirect_evidence, check
+        from unittest.mock import MagicMock
+        from urllib.error import HTTPError
+        from email.message import Message
+        url = "https://www.apexnc.org/DocumentCenter/View/54535"
+        candidate = redirect_evidence(url, "/DocumentCenter/View/12345/Plan?token=secret#page=2")
+        self.assertEqual(candidate["redirect_candidate"], "https://www.apexnc.org/DocumentCenter/View/12345/Plan")
+        self.assertTrue(candidate["redirect_query_omitted"])
+        self.assertEqual(redirect_evidence(url, "https://example.org/DocumentCenter/View/123")["redirect_destination_status"], "outside_approved_hosts")
+        self.assertEqual(redirect_evidence(url, "/Account/Login")["redirect_destination_status"], "manual_review_other_route")
+        self.assertEqual(redirect_evidence(url, None)["redirect_destination_status"], "unavailable")
+        headers = Message()
+        headers["Location"] = "/DocumentCenter/View/12345"
+        opener = MagicMock()
+        opener.open.side_effect = HTTPError(url, 302, "Found", headers, None)
+        result = check(url, opener)
+        self.assertEqual(result["availability"], "redirect_review")
+        self.assertEqual(result["redirect_candidate"], "https://www.apexnc.org/DocumentCenter/View/12345")
+        self.assertEqual(opener.open.call_count, 1)
+
     def test_apex_document_range_request_is_bounded_and_host_specific(self):
         from research_source_monitor import check
         from unittest.mock import MagicMock
