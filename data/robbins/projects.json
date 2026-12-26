@@ -19,5 +19,25 @@
     "status": "Construction reported",
     "type": "Water infrastructure",
     "verified_on": "2026-12-18"
+  },
+  "robbins-mill-redevelopment": {
+    "name": "Robbins Mill brownfield redevelopment",
+    "group": "business",
+    "kind": "Industrial redevelopment",
+    "type": "Industrial redevelopment",
+    "description": "The Town of Robbins issued a request for proposals for redevelopment of former mill property, including potential industrial or other commercial uses and environmental planning. Developer selection, approvals, construction and opening are unconfirmed.",
+    "status": "Proposals requested",
+    "link": "https://centralpinesnc.gov/procurement/request-for-proposals-town-of-robbins-brownfield-redevelopment/",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link_label": "Public source checked Dec 25, 2026"
   }
 }
