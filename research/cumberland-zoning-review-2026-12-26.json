@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-26",
+  "publication_allowed": false,
+  "scope": "Review-only zoning evidence; no construction, tenant or opening inference.",
+  "records": [
+    {
+      "case_id": "ZON-26-0031",
+      "acres": 36.61,
+      "category": "residential",
+      "decision": "removed_from_agenda",
+      "meeting_date": "2026-12-21",
+      "source": "https://www.cumberlandcountync.gov/home/2026/12/22/cumberland-county-commissioners-dec.-21-regular-meeting-wrap-up"
+    },
+    {
+      "case_id": "ZON-26-0060",
+      "acres": 3.7,
+      "category": "agricultural",
+      "decision": "rezoning_approved",
+      "meeting_date": "2026-12-21",
+      "source": "https://www.cumberlandcountync.gov/home/2026/12/22/cumberland-county-commissioners-dec.-21-regular-meeting-wrap-up"
+    },
+    {
+      "case_id": "ZON-26-0061",
+      "acres": 5.76,
+      "category": "commercial",
+      "municipality": "Godwin",
+      "decision": "unverified",
+      "meeting_date": "2026-12-15",
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+    },
+    {
+      "case_id": "ZON-26-0064",
+      "acres": 1.32,
+      "category": "residential",
+      "decision": "unverified",
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+    },
+    {
+      "case_id": "ZON-26-0065",
+      "acres": 2.37,
+      "category": "residential",
+      "decision": "unverified",
+      "conflict": "Notice heading identifies R40A; body identifies R40.",
+      "meeting_date": "2026-12-15",
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+    }
+  ]
+}
