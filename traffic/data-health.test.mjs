@@ -14,3 +14,12 @@ test('retained disputed records reach the owner repair queue',()=>{
  assert.equal(d.counts.review,1);
  assert.equal(d.counts.available,0);
 });
+
+test('coverage overview counts unique areas and urgent source tasks separately',()=>{
+ const d=dataHealth({source:{sources:[{area:'A',source:'Agendas',status:'source_error'},{area:'A',source:'Map',status:'not_connected'},{area:'B',source:'Agendas',status:'available',last_success:'2026-12-20'},{area:'C',source:'Map',status:'empty_source'}]},town:{checks:[]},registry:{businesses:[]},projects:[]},'2026-12-20T12:00:00Z');
+ assert.equal(d.coverageOverview.reportedAreas,3);
+ assert.equal(d.coverageOverview.areasNeedingAttention,2);
+ assert.equal(d.coverageOverview.reportedSources,4);
+ assert.equal(d.coverageOverview.sourcesNeedingAttention,3);
+ assert.equal(d.coverageOverview.highPriorityTasks,2);
+});
