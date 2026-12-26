@@ -3,6 +3,8 @@ on:
   pull_request:
     paths:
       - seo-head.mjs
+      - business-search-content.mjs
+      - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
       - .github/workflows/seo-metadata.yml
@@ -10,6 +12,8 @@ on:
     branches: [main]
     paths:
       - seo-head.mjs
+      - business-search-content.mjs
+      - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
       - .github/workflows/seo-metadata.yml
@@ -26,6 +30,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - run: node --test test-seo-head.mjs
+      - run: node --test test-seo-head.mjs business-search-content.test.mjs
       - run: node --check build-static.mjs
       - run: node build-static.mjs
