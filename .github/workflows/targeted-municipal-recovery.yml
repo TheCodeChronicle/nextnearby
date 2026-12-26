@@ -33,9 +33,10 @@ jobs:
           from regional_pdf_evidence import enrich
           from regional_project_matching import match
           path = Path(os.environ["RUNNER_TEMP"]) / "targeted-review.json"
-          report = match(enrich(prioritize(json.loads(path.read_text())), include_standard=True))
+          batch = int(os.environ["GITHUB_RUN_NUMBER"]) - 1
+          report = match(enrich(prioritize(json.loads(path.read_text())), include_standard=True, batch=batch))
           path.write_text(json.dumps(report, indent=2))
-          print(json.dumps({k: report[k] for k in ("record_count","pdf_extraction_attempted","pdf_extraction_outcomes","pdf_evidence_snippet_count","matching_summary","publication_allowed")}))
+          print(json.dumps({k: report[k] for k in ("record_count","pdf_extraction_attempted","pdf_batch_index","pdf_batch_count","pdf_extraction_outcomes","pdf_evidence_snippet_count","matching_summary","publication_allowed")}))
           PY
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
