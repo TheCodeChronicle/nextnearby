@@ -35,3 +35,20 @@ Use existing private directories outside the checkout. Keep the key on a separat
 Use a unique date for each export. Verification works disconnected and prints only table counts and capture time. The tool decrypts in process memory, refuses stale exports and never overwrites an existing destination. Retain 14 verified daily archives before pruning any earlier copies. This is a manual local export. No automatic off-project copies are implied.
 
 The five-table payload keeps application-level encryption intact. Independent custody of application keys, infrastructure settings, Auth and schema backups and a full isolated application restore are still required. Never import into production for a drill.
+
+## Persistent owner sessions rollout (corrected patch)
+
+The feature is off unless `NN_PERSISTENT_SESSIONS=enabled`. Only MFA-complete owner sessions are stored. The existing temporary legacy login, challenges and password-reset proofs remain memory-only; rate-limit counters also remain process-local. The application keeps the CSRF proof in the open tab, so this is restart resilience, not automatic sign-in after closing or refreshing the browser.
+
+1. Apply the **corrected** patch to a clean checkout. Do not apply the original session migration first. If it was already applied, reconcile the schema separately before proceeding.
+2. Run `node --test traffic/owner-auth.test.mjs traffic/owner-sessions.test.mjs traffic/infrastructure-readiness.test.mjs` and the complete existing security and browser suites.
+3. In an isolated Supabase-compatible database with the same roles and pg_cron, apply `ops/nn_owner_sessions_v1.sql` and run `ops/test_nn_owner_sessions_v1.sql`. Verify concurrent admission and scheduled cleanup. Never run that synthetic SQL test against production.
+4. Apply the reviewed migration to the intended production project, verify RLS and grants, and deploy code with the feature flag unset. Confirm normal login and encrypted vault compatibility before enabling the flag on the traffic service. No change to REPORT_KEY, Google token keys or existing data is required.
+5. On a trusted device, sign in with MFA. In the same open tab, verify private reads before and after a controlled Render restart. Verify the 15-minute idle and 55-minute maximum lifetimes, logout, a second sign-in, and an interrupted storage connection. Do not put owner credentials or authenticator codes in CI.
+6. Review the owner-only readiness panel, actual cleanup-job execution and release logs. Reachable tables do not certify successful live authentication. Logout deletes the application session; requests already executing before revocation cannot be retroactively cancelled. A failed network logout must not be described as verified remote revocation.
+
+Rollback: unset the feature flag and restart the traffic service. Verify memory-only sign-in. Before re-enabling, invalidate remaining persisted sessions through the private recovery-control procedure or allow all previous sessions to expire (maximum 55 minutes). Preserve application keys and existing data; never restore old session rows. The store, its generation control and analytics event receipts are ephemeral and deliberately excluded from backups. The database cap of 64 applies to persisted MFA admission through the transactional RPC; the existing separate memory-only cap remains per process. Legacy key-only access remains temporary until separately retired. An interrupted password recovery can block persistent admission for up to ten minutes; retry only after reviewing the actual recovery outcome.
+
+## Known backup coverage gap
+
+The v1 snapshot includes five application tables. Run `ops/nn_backup_coverage_audit.sql` to identify remaining tables and separate intentionally ephemeral data from durable data needing protection. The audit is read-only and does not expand the backup. Independent key custody, off-project restoration, Auth, Storage, schema and Render configuration recovery remain outstanding. Regional analytics eligibility and real authenticated production acceptance are also separate requirements.

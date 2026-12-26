@@ -1488,7 +1488,8 @@ async function infrastructureLoad(){
   seoMetric(root,'Basic analytics policy',d.privacy?.aggregatePolicy==='US-only configured'?'US-only configured':'Off or unknown');
   seoMetric(root,'Regional eligibility',states[d.privacy?.edgeEligibility]||'Unknown');
   seoMetric(root,'Independent recovery drill',states[d.recovery?.independentRestore]||'Unknown');
-  seoMetric(root,'Server restart',d.session?.restartRequiresLogin===true?'Sign-in required':'Unknown');
+  seoMetric(root,'Session storage',d.session?.status==='reachable'?'Database reachable — MFA only':d.session?.status==='disabled'?'Process memory':states[d.session?.status]||'Unknown');
+  seoMetric(root,'Server restart',d.session?.restartRequiresLogin===true?'Sign-in required':d.session?.restartRequiresLogin===false?'Configured for same-tab MFA — live test pending':'Unknown');
   status.textContent='Checked '+new Date(d.checkedAt).toLocaleString()+'. Write counters cover the current process only.';
  }catch{if(!locking&&token===proof&&id===infraRequest)status.textContent='Infrastructure check unavailable. No readiness conclusion can be drawn.'}
  finally{if(!locking&&token===proof&&id===infraRequest)el('infraRefresh').disabled=false}
@@ -1752,7 +1753,8 @@ async function sendAuth(path,body={},proof=attempt||token){
  if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Check your six-digit code. If it expired, start over.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
  return r.json();
 }
-function lockOwner(){
+if(location.search==='?logout=unconfirmed')el('authMessage').textContent='This device is locked. Remote logout could not be confirmed. Sign in again on a trusted connection or allow the old session to expire.';
+async function lockOwner(){
  if(locking)return;
  locking=true;
  const proof=token||attempt;
@@ -1770,8 +1772,15 @@ function lockOwner(){
  el('developmentReviewStatus').textContent='';
  el('developmentReviewPanel').hidden=true;
  document.documentElement.hidden=true;
- if(proof)sendAuth('logout',{},proof).catch(()=>{});
- location.replace(location.pathname);
+ let target=location.pathname;
+ if(proof){
+  let timer;
+  try{
+   await Promise.race([sendAuth('logout',{},proof),new Promise((_,reject)=>{timer=setTimeout(()=>reject(Error('Logout confirmation timed out')),4000)})]);
+  }catch(e){if(e.status!==401)target+='?logout=unconfirmed'}
+  finally{clearTimeout(timer)}
+ }
+ location.replace(target);
 }
 async function ownerFetch(path,options){
  const proof=token;

@@ -19,3 +19,18 @@ test('empty, malformed and failed data reads remain distinct',async()=>{
  assert.equal(d.identity,'unavailable');assert.equal(d.vault,'empty');assert.equal(d.traffic,'unavailable');assert.equal(d.google,'unavailable');assert.equal(d.analytics.unconfirmed,1);
  assert.equal(d.session.restartRequiresLogin,true);
 });
+
+
+test('persistent session readiness distinguishes flag, missing configuration, empty store and failed control read',async()=>{
+ const enabled={...env,REPORT_KEY:'synthetic-fixture-key-at-least-32-characters',NN_PERSISTENT_SESSIONS:'enabled'};
+ const calls=[];
+ const request=async url=>{calls.push(url);return {ok:true,json:async()=>url.includes('nn_owner_sessions?')?[]:[{fixture:true}]}};
+ const d=await infrastructureReadiness({env:enabled,ownerReady:async()=>true,request});
+ assert.equal(d.session.status,'reachable');assert.equal(d.session.restartRequiresLogin,false);
+ assert.equal(d.session.liveAcceptance,'not_verified');assert.equal(d.session.table,'empty');
+ assert(calls.every(x=>!x.includes('sealed')&&!x.includes('generation')));
+ const broken=await infrastructureReadiness({env:enabled,request:async url=>url.includes('nn_owner_session_control')?{ok:false}:{ok:true,json:async()=>[]}});
+ assert.equal(broken.session.status,'unavailable');assert.equal(broken.session.restartRequiresLogin,null);
+ const missing=await infrastructureReadiness({env:{...env,NN_PERSISTENT_SESSIONS:'enabled'},request});
+ assert.equal(missing.session.status,'not_configured');assert.equal(missing.session.restartRequiresLogin,null);
+});
