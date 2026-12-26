@@ -18,5 +18,46 @@
     "status": "Planned",
     "type": "Dam infrastructure",
     "verified_on": "2026-12-18"
+  },
+  "nc-wrestling-factory": {
+    "name": "North Carolina Wrestling Factory fitness facility",
+    "group": "business",
+    "kind": "Conditional rezoning",
+    "type": "Recreation and fitness",
+    "description": "Local reporting describes unanimous conditional rezoning approval for a proposed 12,000-square-foot nonprofit fitness facility in the village extraterritorial planning jurisdiction. Construction and opening remain unverified.",
+    "status": "Zoning approval reported",
+    "link": "https://sandhillssentinel.com/whispering-pines-pins-down-support-for-new-nc-wrestling-factory-location/",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link_label": "Source reviewed Dec 25, 2026"
+  },
+  "queens-cove-rezoning": {
+    "name": "Queens Cove area subdivision rezoning",
+    "group": "homes",
+    "kind": "Conditional rezoning",
+    "type": "Residential development",
+    "description": "An April 8, 2026 public hearing concerned conditional rezoning of approximately 129 acres for a proposed 95-lot subdivision. Subsequent local reporting says council denied the request. Development under existing zoning may still be possible; no alternative plan is confirmed.",
+    "status": "Rezoning denial reported",
+    "link": "https://www.vwpnc.org/files/documents/4826PublicHearingNoticeagenda118071314032626-025820PMa.pdf#page=1",
+    "additional_source": "https://star1025fm.com/whispering-pines-subdivision-proposal/",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link_label": "Source reviewed Dec 25, 2026"
   }
 }
