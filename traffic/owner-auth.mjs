@@ -196,7 +196,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
     }finally{s.busy=false}
    }
    requireTrue(s.stage==='reset'&&s.recovery);
-   if(typeof data.password!=='string'||data.password.length<12||data.password.length>256)return reply(400);
+   if(typeof data.password!=='string'||Array.from(data.password).length<15||data.password.length>256)return reply(400);
    s.busy=true;
    try{
     // Invalidate persisted sessions and pending normal MFA logins before

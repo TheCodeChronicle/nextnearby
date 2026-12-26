@@ -224,8 +224,8 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <label>Authenticator code<input id="ownerCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
 <button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint">Open Google Authenticator from your iPhone Home Screen or App Switcher, copy the NextNearby code, then return here. You can also use the keyboard’s verification-code suggestion if your code is saved in Apple Passwords.</p></form>
 <form id="resetPassword" method="post" hidden>
-<label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
-<label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="12" maxlength="256" required></label>
+<label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
+<label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
 <button>Save new password</button></form>
 <button type="button" id="backLogin" class="textButton" hidden>Back to sign in</button>
 <p role="status" id="authMessage"></p>
@@ -1491,7 +1491,8 @@ async function securityLoad(){
  if(!r.ok)throw Error();
  const d=await r.json();
  const root=el('securityMetrics');root.replaceChildren();
- for(const [label,key] of [['Rejected authentication requests','denied'],['Throttled requests','throttled'],['Oversized event requests','oversized'],['Unhandled request errors','errors']])seoMetric(root,label,Number(d.counts[key]).toLocaleString());
+ for(const [label,key] of [['Sign-in requests rejected','loginRejected'],['Verification requests rejected','codeRejected'],['Authentication requests limited','authThrottled'],['Authentication service unavailable','authUnavailable'],['Other protected requests rejected','denied'],['Other request limits','throttled'],['Oversized event requests','oversized'],['Server request errors','errors']])seoMetric(root,label,Number.isSafeInteger(d.counts?.[key])?d.counts[key].toLocaleString():'—');
+ const note=node('p','These are request counts, not confirmed intrusions or distinct people. Counts reset when the server restarts.',root);note.style.gridColumn='1/-1';
  el('securityStatus').textContent='Current server process since '+new Date(d.started).toLocaleString()+'. '+(d.controls?.legacyLogin===true?'Temporary key login is enabled.':d.controls?.legacyLogin===false?'Temporary key login is disabled.':'Login mode unavailable.');
  }catch{el('securityStatus').textContent='Security telemetry unavailable.'}
 }
@@ -1921,7 +1922,7 @@ async function submitAuth(path,form,data){
   }
   clearSetup();
   if(reply.stage==='reset'){
-   authScreen('resetPassword','Choose a password','Use at least 12 characters. Your encrypted records will keep their existing key.');
+   authScreen('resetPassword','Choose a password','Use at least 15 characters. A unique password or passphrase is recommended. Your encrypted records will keep their existing key.');
    return;
   }
   if(reply.stage!=='active'||!reply.csrf||!reply.material)throw Error('Sign in again.');
