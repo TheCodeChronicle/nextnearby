@@ -17,7 +17,10 @@ jobs:
     env:
       TZ: America/New_York
     steps:
-      - uses: actions/checkout@v4
+      - name: Check out current main after acquiring publication slot
+        uses: actions/checkout@v4
+        with:
+          ref: refs/heads/main
       - run: sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Build cached town pages before coverage tests
         run: python3 rebuild_cached.py
