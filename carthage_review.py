@@ -108,6 +108,23 @@ def collect(agendas, read_text, previous=()):
             rows[key] = row
     return [rows[k] for k in sorted(rows)],errors
 
+def scan_text(pdf, folder):
+    """Bounded OCR fallback for short, image-only municipal documents."""
+    info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, timeout=10, check=True).stdout
+    found = re.search(r"^Pages:\s+(\d+)", info, re.M)
+    pages = int(found[1]) if found else 0
+    if not 1 <= pages <= 5:
+        raise ValueError("Scan requires manual review: page limit exceeded or unknown")
+    prefix = Path(folder) / "scan"
+    subprocess.run(["pdftoppm", "-f", "1", "-l", str(pages), "-scale-to", "1600", "-png", str(pdf), str(prefix)], timeout=30, check=True, capture_output=True)
+    images = sorted(Path(folder).glob("scan-*.png"))
+    if len(images) != pages:
+        raise ValueError("Incomplete scan rendering")
+    texts = [subprocess.run(["tesseract", str(image), "stdout"], timeout=15, check=True, capture_output=True, text=True).stdout.strip() for image in images]
+    if any(len(t) < 30 for t in texts):
+        raise ValueError("Unreadable scanned page; manual review required")
+    return "\n".join(texts)
+
 def read_packet(url):
     url = validate_url(url)
     with tempfile.TemporaryDirectory(prefix="carthage-review-") as tmp:
@@ -121,7 +138,8 @@ def read_packet(url):
         subprocess.run(["pdftotext","-f","1","-l","100","-layout",str(pdf),str(txt)],check=True,timeout=45,stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
         if txt.stat().st_size>MAX_TEXT:
             raise ValueError("extracted text exceeds limit")
-        return txt.read_text(encoding="utf-8",errors="replace")
+        text = txt.read_text(encoding="utf-8",errors="replace")
+        return text if len(text.strip()) >= 100 else scan_text(pdf, tmp)
 
 def main():
     p = argparse.ArgumentParser()
