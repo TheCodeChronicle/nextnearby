@@ -67,8 +67,15 @@ def classify(code):
 def check(url, opener):
     if not allowed(url):
         return {"availability": "outside_approved_hosts"}
-    req = Request(urldefrag(url).url, method="HEAD",
-                  headers={"User-Agent": "TriangleResearchMonitor/1.0 (public source availability audit)"})
+    # Apex DocumentCenter links may respond differently to HEAD and GET.
+    # Use one bounded range request instead of HEAD for this exact official route.
+    parsed = urlsplit(url)
+    method = "GET" if parsed.hostname in {"www.apexnc.org", "apexnc.org"} and parsed.path.startswith("/DocumentCenter/View/") else "HEAD"
+    headers = {"User-Agent": "TriangleResearchMonitor/1.0 (public source availability audit)"}
+    if method == "GET":
+        headers["Range"] = "bytes=0-0"
+    req = Request(urldefrag(url).url, method=method, headers=headers)
+    # Never read the response body. The context manager closes the connection.
     validators = {}
     try:
         with opener.open(req, timeout=8) as response:
@@ -82,7 +89,7 @@ def check(url, opener):
     except (URLError, TimeoutError, OSError, ValueError):
         return {"availability": "network_error"}
     return {"availability": "method_unsupported" if code in (405, 501) else classify(code),
-            "http_status": code, "validators": validators if 200 <= code < 300 else {}}
+            "http_status": code, "check_method": method, "validators": validators if 200 <= code < 300 else {}}
 
 def recommendation(result):
     status=result["availability"]
@@ -90,7 +97,7 @@ def recommendation(result):
         return ("deferred","Respect rate limits; postpone until the next scheduled check or later.")
     return {
         "reachable":("none","Source responded; factual claims still require independent verification."),
-        "not_found":("high","Check the official site for a replacement document or archived copy."),
+        "not_found":("high","Availability check returned not found; confirm manually before declaring a document removed or replacing its link."),
         "redirect_review":("high","Review the replacement destination manually before changing any published link."),
         "restricted_or_rate_limited":("review","Review access requirements; do not bypass restrictions."),
         "server_error":("deferred","Preserve cached evidence and retry in a later scheduled batch."),
@@ -164,7 +171,7 @@ def compare_observations(report, previous):
             continue
         observed.add(url)
         old = retained.get(url)
-        current = {key: row[key] for key in ("availability", "http_status", "validators") if key in row}
+        current = {key: row[key] for key in ("availability", "http_status", "check_method", "validators") if key in row}
         current["checked_at"] = report["checked_at"]
         current["consecutive_failures"] = (old or {}).get("consecutive_failures", 0) + 1 if row["availability"] != "reachable" else 0
         def event(kind):
