@@ -4,6 +4,7 @@ CivicClerk publishes event times as local wall-clock time with a trailing "Z"
 (e.g. a 7:00 PM Town Council meeting is "T19:00:00Z"), so we do NOT convert zones.
 """
 import json
+import re
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
@@ -28,19 +29,32 @@ def fetch_json(url):
 def fetch_events(tenant, since, until, fetch_fn=fetch_json, page=200):
     """All events with startDateTime in [since, until). Skips CivicClerk's far-future test records."""
     flt = f"startDateTime ge {since.isoformat()}T00:00:00Z and startDateTime lt {until.isoformat()}T00:00:00Z"
-    out, skip = [], 0
+    if not 1 <= page <= 200 or since >= until:
+        raise ValueError("Invalid CivicClerk query window or page size")
+    out, skip, seen = [], 0, set()
     while skip <= 2000:
         url = (f"{api(tenant)}/Events?$filter={urllib.parse.quote(flt)}"
                f"&$orderby=startDateTime&$top={page}&$skip={skip}")
         data = fetch_fn(url)
         vals = data.get("value")
-        if vals is None:
-            raise RuntimeError(f"unexpected CivicClerk response: {str(data)[:200]}")
-        out += vals
-        if not vals:          # the server may cap a page below $top, so only an empty page ends the loop
-            break
+        if not isinstance(vals, list):
+            raise RuntimeError("Unexpected CivicClerk event response")
+        if not vals:          # the server may cap a page below $top
+            return out
+        for event in vals:
+            if not isinstance(event, dict) or not valid_id(event.get("id")):
+                raise RuntimeError("Missing or invalid CivicClerk event identity")
+            key = str(event["id"])
+            if key in seen:
+                raise RuntimeError("Repeated CivicClerk event; pagination may be incomplete")
+            seen.add(key)
+            out.append(event)
         skip += len(vals)
-    return out
+    raise RuntimeError("CivicClerk pagination safety limit reached; retain cached records")
+
+
+def valid_id(value):
+    return isinstance(value, (int, str)) and not isinstance(value, bool) and bool(re.fullmatch(r"[0-9]+", str(value)))
 
 
 def category(e):
@@ -85,9 +99,13 @@ def listings(events, tenant, categories):
         if not wanted(e, categories) or is_canceled(e):
             continue
         f = agenda_file(e)
-        if not f or not f.get("fileId"):
+        if not f or not valid_id(f.get("fileId")) or not valid_id(e.get("id")):
             continue
         d, _ = local_when(e)
+        try:
+            date.fromisoformat(d)
+        except ValueError:
+            continue
         out.append({
             "id": f"cc{e['id']}",
             "board": category(e),
