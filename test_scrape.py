@@ -135,6 +135,34 @@ class Diffing(unittest.TestCase):
         self.assertEqual([a["id"] for a in new], ["2000", "3000"])
         self.assertFalse(new[0]["baseline"])
 
+    def test_civicclerk_metadata_upgrade_and_revision(self):
+        today = date(2026, 12, 1)
+        state = {"baseline": True, "agendas": {}}
+        listing = dict(id="cc123", board="Planning Board", meeting_date="2026-12-01",
+                       title="Planning Board Agenda", url="https://example.org/agenda/1",
+                       file_url="https://example.org/pdf/1", file_id=1)
+        scrape.update(state, [dict(listing, metadata_only=True)], today, self.fetch, self.text)
+        original = dict(state["agendas"]["cc123"])
+        self.assertTrue(original["metadata_only"])
+        self.assertEqual(scrape.update(state, [listing], today, self.fetch, lambda b: ""), [])
+        self.assertEqual(state["agendas"]["cc123"], original)
+        later = date(2026, 12, 2)
+        updated = scrape.update(state, [listing], later, self.fetch, self.text)
+        self.assertEqual(len(updated), 1)
+        self.assertFalse(updated[0].get("metadata_only", False))
+        self.assertEqual(updated[0]["first_seen"], today.isoformat())
+        self.assertTrue(updated[0]["baseline"])
+        self.assertTrue(updated[0]["items"])
+        revised = dict(listing, file_id=2, url="https://example.org/agenda/2",
+                       file_url="https://example.org/pdf/2")
+        self.assertEqual(scrape.update(state, [revised], later, self.fetch, lambda b: ""), [])
+        self.assertEqual(state["agendas"]["cc123"]["file_id"], 1)
+        new = scrape.update(state, [revised], later, self.fetch, self.text)
+        self.assertEqual(new[0]["previous_urls"], [listing["url"]])
+        self.assertEqual(new[0]["file_id"], 2)
+        self.assertEqual(len(state["agendas"]), 1)
+        self.assertEqual(scrape.update(state, [revised], later, self.fetch, self.text), [])
+
     def test_failed_download_is_retried_next_run(self):
         state = {"baseline": True, "agendas": {}}
         boom = lambda url: (_ for _ in ()).throw(OSError("nope"))
