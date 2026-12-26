@@ -172,6 +172,8 @@ def compare_observations(report, previous):
         if old:
             if old["availability"] != current["availability"]:
                 event("availability_changed")
+                if current["availability"] == "reachable":
+                    event("source_recovered")
             if current["consecutive_failures"] == 2:
                 event("repeated_failure")
             if old["availability"] == current["availability"] == "reachable":
