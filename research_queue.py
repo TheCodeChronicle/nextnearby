@@ -64,6 +64,23 @@ def aliases(value):
     parts = re.split(r"\s+\((?:formerly|fka|previously known as)\s+([^)]*)\)", value, flags=re.I)
     return {normalize(p) for p in parts if len(normalize(p)) >= 6}
 
+def identifiers(row, fields):
+    """Compare explicit identifiers only; keep leading zeroes and ignore placeholders."""
+    found = set()
+    for field in fields:
+        raw = row.get(field)
+        values = raw if isinstance(raw, list) else [raw]
+        for value in values:
+            if not isinstance(value, (str, int)) or isinstance(value, bool):
+                continue
+            token = re.sub(r"[^a-z0-9]", "", str(value).casefold())
+            if len(token) >= 4 and any(c.isdigit() for c in token):
+                found.add(token)
+    return found
+
+CASE_FIELDS = ("case_number", "number", "case")
+PARCEL_FIELDS = ("parcel_id", "parcel_ids", "pin", "pins")
+
 def flags(row):
     stage = str(row.get("reported_stage", "")).lower()
     out = []
@@ -89,6 +106,8 @@ def build(root):
     files = sorted((root / "research").glob("development-candidates-*.json"))
     municipal = defaultdict(list)
     municipal_aliases = defaultdict(list)
+    municipal_cases = defaultdict(set)
+    municipal_parcels = defaultdict(set)
     for path in sorted((root / "data").glob("*/projects.json")):
         try:
             rows = json.loads(path.read_text(encoding="utf-8"))
@@ -99,6 +118,10 @@ def build(root):
                     name = row.get("name") or key
                     municipality = area(path.parent.name)
                     municipal[(municipality, normalize(name))].append(key)
+                    for token in identifiers(row, CASE_FIELDS):
+                        municipal_cases[(municipality, token)].add(key)
+                    for token in identifiers(row, PARCEL_FIELDS):
+                        municipal_parcels[(municipality, token)].add(key)
                     for alias in aliases(name):
                         municipal_aliases[(municipality, alias)].append(key)
         except (OSError, ValueError) as exc:
@@ -133,7 +156,14 @@ def build(root):
             alias_matches = sorted({k for a in aliases(name) for k in municipal_aliases.get((area(jurisdiction), a), [])} - set(matches))
             if alias_matches:
                 f.append("possible_renamed_project")
-            entries.append({"date_candidates": candidates, "event_date": row.get("event_date"), "research_as_of": as_of.isoformat(),
+            case_matches = sorted({k for token in identifiers(row, CASE_FIELDS) for k in municipal_cases.get((group[0], token), ())})
+            parcel_matches = sorted({k for token in identifiers(row, PARCEL_FIELDS) for k in municipal_parcels.get((group[0], token), ())})
+            if case_matches:
+                f.append("possible_case_identifier_match")
+            if parcel_matches:
+                f.append("possible_parcel_identifier_match")
+            entries.append({"municipal_case_matches": case_matches, "municipal_parcel_matches": parcel_matches,
+                "date_candidates": candidates, "event_date": row.get("event_date"), "research_as_of": as_of.isoformat(),
                 "source_freshness_note": row.get("source_freshness"),
                 "municipal_alias_matches": alias_matches, "id": key, "file": path.name, "index": index, "name": name,
                 "jurisdiction": jurisdiction, "source": row.get("source"),
