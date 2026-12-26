@@ -44,6 +44,23 @@ def match_title(text, phrases):
     normalized = " " + normalize(text) + " "
     return [p for p in phrases if " " + normalize(p) + " " in normalized]
 
+def alternate_evidence(key, text):
+    """Conservative evidence groups for unresolved plans; not proof of identity."""
+    groups = {
+        "fid:724": [
+            ("brand", ("sheetz",)),
+            ("location", ("old us 1", "old us highway 1", "humie olive")),
+            ("building_area", ("6139", "6 139")),
+        ],
+        "fid:725": [
+            ("location", ("camp branch lane", "camp branch ln")),
+            ("unit_count", ("50 lots", "50 residential lots", "50 dwelling units")),
+            ("site_area", ("20 72 acres", "20 72 ac")),
+        ],
+    }
+    return [label for label, alternatives in groups.get(key, [])
+            if any(match_title(text, [phrase]) for phrase in alternatives)]
+
 def extract_text(pdf, output, pages):
     subprocess.run(["pdftotext", "-f", "1", "-l", str(pages), "-layout", str(pdf), str(output)],
                    check=True, timeout=20, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -119,9 +136,10 @@ def review(row, opener, max_bytes=MAX_BYTES, extended=False):
                 text, extra = second_pass(pdf, output, text, phrases)
                 methods.extend(extra)
         matched = match_title(text, phrases)
+        alternate = alternate_evidence(key, text)
         return {**result, "status": "title_match_candidate" if len(matched) == len(phrases) else "manual_title_review",
                 "sha256": hashlib.sha256(data).hexdigest(), "matched_phrases": matched,
-                "expected_phrases": phrases, "pages_checked": "1-5 attempted" if "extended_text" in methods else "1-2", "methods": methods, "text_present": bool(text.strip())}
+                "expected_phrases": phrases, "alternate_evidence_groups": alternate, "pages_checked": "1-5 attempted" if "extended_text" in methods else "1-2", "methods": methods, "text_present": bool(text.strip())}
     except HTTPError as exc:
         code = exc.code
         exc.close()
