@@ -545,9 +545,19 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!fs.existsSync(file))continue;
   let html=readFileSync(file,'utf8');
   if(!/<\/head>/i.test(html))continue;
-  const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'NextNearby');
+  let title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'NextNearby');
   const name=title.replace(/^NextNearby\s*\|\s*/,'');
   const town=towns[route.replace(/^\/|\/$/g,'')];
+  // Rewrite only town pages with the standard legacy title; preserve custom guides.
+  if(town&&!/ county$/i.test(town)&&/^NextNearby\s*\|\s*What's Coming to /i.test(title)){
+   title='New Businesses & Developments in '+town+', NC | NextNearby';
+   const description='Explore reported new businesses, housing developments, rezonings and project updates in '+town+', North Carolina. Review statuses and sources.';
+   html=html.replace(/<title>[\s\S]*?<\/title>/i,()=>'<title>'+esc(title)+'</title>');
+   html=html.replace(/<meta\b[^>]*name=["']description["'][^>]*>/i,()=>'<meta name="description" content="'+esc(description)+'">');
+   html=html.replace(/<meta\b[^>]*property=["']og:title["'][^>]*>/i,()=>'<meta property="og:title" content="'+esc(title)+'">');
+   html=html.replace(/<meta\b[^>]*property=["']og:description["'][^>]*>/i,()=>'<meta property="og:description" content="'+esc(description)+'">');
+   writeFileSync(file,html);
+  }
   const desc=town?'Explore new businesses, housing, planning and development records in '+town+', North Carolina. Check project statuses and cited sources.':'Explore '+name+' on NextNearby, with local discovery resources and available North Carolina development records.';
   let tags='';
   if(!/<link\b[^>]*rel=["']canonical["']/i.test(html))tags+='<link rel="canonical" href="'+esc(url)+'">';
