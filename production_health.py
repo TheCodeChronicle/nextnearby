@@ -110,6 +110,38 @@ def collector_check(request=urlopen):
     return {"check":"collector origin check","attempts":1,"status":"healthy" if healthy else "failed",
             "reason":"" if healthy else "Origin or collector unavailable"}
 
+def summarize(rows):
+    """Keep service availability, coverage and untested private systems separate."""
+    failed = [r["check"] for r in rows if r["status"] == "failed"]
+    recovered = [r["check"] for r in rows if r["status"] == "recovered"]
+    coverage = next((r for r in rows if r["check"] == "source coverage"), {})
+    known = coverage.get("status") in ("healthy", "recovered") and "source_errors" in coverage
+    incomplete = known and bool(coverage["source_errors"] or coverage["unconnected"])
+    return {
+        "public_service_status": "failed" if failed else "recovered" if recovered else "healthy" if rows else "unknown",
+        "coverage_status": ("incomplete" if incomplete else "no_reported_gaps") if known else "unknown",
+        "failed_checks": failed,
+        "recovered_checks": recovered,
+        "source_errors": coverage["source_errors"] if known else None,
+        "unconnected_sources": coverage["unconnected"] if known else None,
+        "private_checks": {
+            "authenticated_owner_session": "not_checked",
+            "database_connectivity": "not_checked",
+            "off_project_restore": "not_checked",
+            "scheduled_workflow_heartbeat": "not_checked",
+            "client_error_rate": "not_checked",
+            "analytics_event_persistence": "not_checked",
+        },
+        "recommended_actions": (
+            (["Inspect failed endpoint and deployment logs; preserve the last verified snapshot."] if failed else [])
+            + (["Investigate transient failures before changing production."] if recovered else [])
+            + (["Review disconnected or failing sources; do not infer missing developments."] if incomplete else [])
+            + (["Verify source report availability before assessing coverage."] if not known else [])
+            + ["Validate private services through authorized owner checks; public probes do not establish their health."]
+        )
+    }
+
+
 def main():
     p=argparse.ArgumentParser()
     p.add_argument("--output",required=True)
@@ -119,7 +151,7 @@ def main():
     for row in rows:
         if row.get("source_errors"):
             print(f"::warning title=Municipal source errors::{row['source_errors']} failed source checks. Review the owner queue.")
-    report={"checked_at":datetime.now(timezone.utc).isoformat(),"checks":rows,"automatic_writes":False}
+    report={"checked_at":datetime.now(timezone.utc).isoformat(),"checks":rows,"summary":summarize(rows),"automatic_writes":False}
     Path(args.output).write_text(json.dumps(report,indent=2))
     for row in rows: print(row["check"],row["status"],row.get("reason",""))
     return int(any(r["status"]=="failed" for r in rows))
