@@ -95,7 +95,11 @@ try:
                 assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.goto(base+"/saved/")
                 if width<700:
-                    assert page.locator(".bottom-nav>a:visible").count()==3
+                    # Current navigation deliberately keeps Map and Explore alongside Home and Saved.
+                    links=page.locator(".bottom-nav>a:visible")
+                    assert links.count()==4
+                    assert links.all_inner_texts()==["Home","Explore","Map","Saved"]
+                    assert page.locator(".bottom-nav>a[href$='map/']:visible").count()==1
                     assert page.locator(".nn-mobile-more").is_visible()
                     page.locator(".nn-mobile-more").click()
                     assert page.locator(".nn-more-dialog").is_visible()
