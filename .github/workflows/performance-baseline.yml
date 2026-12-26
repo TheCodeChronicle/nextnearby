@@ -11,6 +11,7 @@ on:
       - 'performance-assets.mjs'
       - 'docs/search/search.js'
       - 'docs/home-updates.js'
+      - 'docs/community-feed.js'
       - 'docs/premium.js'
       - '.github/workflows/performance-baseline.yml'
 permissions:
@@ -34,4 +35,13 @@ jobs:
         with:
           name: browser-performance-baseline
           path: ${{ runner.temp }}/performance-baseline.json
+          retention-days: 30
+      - name: Measure public production site
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: python qa_performance.py --production --output "$RUNNER_TEMP/performance-production.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        with:
+          name: production-browser-performance
+          path: ${{ runner.temp }}/performance-production.json
           retention-days: 30

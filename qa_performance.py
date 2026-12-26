@@ -13,9 +13,14 @@ class Quiet(SimpleHTTPRequestHandler):
         pass
 
 def main():
+    import argparse
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output",required=True)
+    parser.add_argument("--production",action="store_true",help="Measure fixed public production origin")
+    args=parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT/"docs")))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base = "http://127.0.0.1:"+str(server.server_port)
+    base = "https://nextnearby.onrender.com" if args.production else "http://127.0.0.1:"+str(server.server_port)
     samples=[]
     try:
         with sync_playwright() as p:
@@ -24,10 +29,15 @@ def main():
                 for route,selector in (("/","h1"),("/search/","#results article")):
                     runs=[]
                     for _ in range(3):
-                        context=browser.new_context(viewport={"width":width,"height":820})
+                        context=browser.new_context(viewport={"width":width,"height":820}, is_mobile=width==390, has_touch=width==390, device_scale_factor=2 if width==390 else 1, service_workers="block", extra_http_headers={"DNT":"1","Sec-GPC":"1"})
+                        context.route("**/*",lambda route: route.abort() if route.request.url.startswith("https://nextnearby-traffic.onrender.com/") else route.continue_())
                         try:
                             page=context.new_page()
-                            page.goto(base+route,wait_until="domcontentloaded")
+                            response=page.goto(base+route,wait_until="domcontentloaded",timeout=60000)
+                            if response is None or not response.ok:
+                                raise AssertionError("Benchmark URL unavailable: "+route)
+                            if args.production and not page.url.startswith(base+"/"):
+                                raise AssertionError("Unexpected production redirect")
                             page.locator(selector).first.wait_for(timeout=15000)
                             timing=page.evaluate("""()=>({readyMs:performance.now(),domContentLoadedMs:performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd,resourceBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0),projectsRequested:performance.getEntriesByType('resource').some(r=>r.name.endsWith('/search/projects.json'))})""")
                             if route=="/" and timing["projectsRequested"]:
@@ -38,6 +48,8 @@ def main():
                                 elapsed=page.evaluate("""()=>{const q=document.querySelector('#project-query');const start=performance.now();q.value='zebulon';q.dispatchEvent(new Event('input',{bubbles:true}));return performance.now()-start;}""")
                                 timing["queryHandlerMs"]=elapsed
                                 page.locator("#results article").first.wait_for()
+                            timing["navigationResponseMs"]=page.evaluate("()=>performance.getEntriesByType('navigation')[0].responseStart")
+                            timing["horizontalOverflow"]=page.evaluate("()=>document.documentElement.scrollWidth>window.innerWidth+2")
                             runs.append(timing)
                         finally:
                             context.close()
@@ -55,14 +67,13 @@ def main():
             actual=statistics.median(r[metric] for r in sample["runs"])
             if actual>limit:
                 warnings.append({"route":sample["route"],"width":sample["width"],"metric":metric,"median":round(actual,2),"budget":limit})
-    report={"scope":"Local Chromium synthetic measurements; not production network speeds or real-user Core Web Vitals","samples":samples,"advisoryBudgets":budgets,"warnings":warnings}
+    report={"scope":("Production Chromium synthetic measurements from a CI runner; not real-user Core Web Vitals" if args.production else "Local Chromium synthetic measurements; not production network speeds or real-user Core Web Vitals"),"samples":samples,"advisoryBudgets":budgets,"warnings":warnings}
+    for sample in samples:
+        if any(r["horizontalOverflow"] for r in sample["runs"]):
+            warnings.append({"route":sample["route"],"width":sample["width"],"metric":"horizontalOverflow","median":1,"budget":0})
     for warning in warnings:
         print("::warning::Performance budget exceeded: "+json.dumps(warning))
     print(json.dumps(report,indent=2))
-    import argparse
-    parser=argparse.ArgumentParser()
-    parser.add_argument("--output",required=True)
-    args=parser.parse_args()
     Path(args.output).write_text(json.dumps(report,indent=2))
 if __name__=="__main__":
     main()
