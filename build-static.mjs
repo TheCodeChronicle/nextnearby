@@ -646,8 +646,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const priority=['fuquay-varina','clayton','angier','apex','holly-springs','dunn','lillington','sanford','zebulon'];
  const priorityLinks=priority.filter(id=>towns[id]).map(id=>[id,towns[id]]);
  const discoveryLinkCards=(items,label)=>'<ul class="nn-discovery-grid" aria-label="'+esc(label)+'">'+items.filter(([route])=>urls.has(publicUrl(route+'/'))&&fs.existsSync(join('docs',route,'index.html'))).map(([route,name])=>'<li><a href="/'+esc(route)+'/"><svg viewBox="0 0 24 24" aria-hidden="true" class="nn-discovery-icon"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg><span class="nn-discovery-name">'+esc(name)+(towns[route]?'<small>Explore town</small>':'')+'</span><span aria-hidden="true" class="nn-discovery-arrow">›</span></a></li>').join('')+'</ul>';
- discoverySection('','nn-local-research','Explore North Carolina',
-  '<p class="nn-discovery-intro">Choose a community to see what’s coming.</p><div class="nn-discovery-stats"><div><strong>'+records.length.toLocaleString('en-US')+'</strong><span>Published business records</span></div><div><strong>'+detailRoutes.size.toLocaleString('en-US')+'</strong><span>Source-linked municipal project records</span></div></div><h3>Explore popular towns</h3>'+discoveryLinkCards(priorityLinks,'Popular towns')+'<a class="nn-discovery-all" href="/local/">Explore all communities <span aria-hidden="true">›</span></a><details class="nn-discovery-more"><summary>More research tools and sources</summary>'+discoveryLinkCards([['businesses','Business directory'],['projects','Project categories'],['centers','Shopping centers & tenants'],['transportation','County transportation'],['editorial-standards','Editorial standards']],'Research tools')+'</details><p class="nn-discovery-note">Counts represent published records, not confirmed openings or distinct developments. Review original sources and reported stages; coverage varies by community.</p>');
+ discoverySection('','nn-local-research','North Carolina coverage',
+  '<p class="nn-discovery-intro">Explore the scope of published business and development records.</p><div class="nn-discovery-stats"><div><strong>'+records.length.toLocaleString('en-US')+'</strong><span>Published business records</span></div><div><strong>'+detailRoutes.size.toLocaleString('en-US')+'</strong><span>Source-linked municipal project records</span></div></div><details class="nn-discovery-more"><summary>Browse popular towns and research tools</summary><h3>Popular towns</h3>'+discoveryLinkCards(priorityLinks,'Popular towns')+'<a class="nn-discovery-all" href="/local/">Explore all communities <span aria-hidden="true">›</span></a>'+discoveryLinkCards([['businesses','Business directory'],['projects','Project categories'],['centers','Shopping centers & tenants'],['transportation','County transportation'],['editorial-standards','Editorial standards']],'Research tools')+'</details><p class="nn-discovery-note">Counts represent published records, not confirmed openings or distinct developments. Review original sources and reported stages; coverage varies by community.</p>');
  const townLookup=new Map(Object.entries(towns).map(([id,name])=>[name,id]));
  const recordGroups=new Map(),developmentGroups=new Map();
  for(const r of records){const id=townLookup.get(r.place);if(!id)continue;if(!recordGroups.has(id))recordGroups.set(id,[]);recordGroups.get(id).push(r)}
@@ -681,6 +681,16 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }).join('');
  discoverySection('','nn-local-highlights','Explore Your Town',
   '<p class="nn-town-intro">Discover reported business openings, housing proposals and local developments.</p><div class="nn-town-tools" hidden><label for="nn-town-query">Find a featured town</label><input type="search" id="nn-town-query" placeholder="Search towns…" autocomplete="off"><p id="nn-town-results" role="status" aria-live="polite"></p></div><div class="nn-town-grid">'+localHighlights+'</div><a class="nn-town-all" href="/local/">Browse all towns <span aria-hidden="true">→</span></a><details class="nn-discovery-more"><summary>More ways to explore</summary><p><a href="/business-discovery/">Business announcements and openings</a> · <a href="/projects/">Development categories</a></p><p>Counts represent published records, not confirmed openings or distinct developments. Coverage varies by community. Review original sources and reported statuses before making plans.</p></details>');
+ // NN-UI-07: move town highlights ahead of the secondary statewide research summary.
+ {
+  const home='docs/index.html',h=readFileSync(home,'utf8');
+  const town=h.match(/<section class="nn-local" id="nn-local-highlights"[\s\S]*?<\/section>/);
+  const coverage=h.indexOf('<section class="nn-local" id="nn-local-research"');
+  if(town&&coverage>=0&&town.index>coverage){
+   const without=h.slice(0,town.index)+h.slice(town.index+town[0].length);
+   writeFileSync(home,without.slice(0,coverage)+town[0]+without.slice(coverage));
+  }
+ }
  // Give crawlers and readers direct contextual links from development updates to their community.
  for(const r of developments){
   const id=townLookup.get(r.place);if(!id)continue;

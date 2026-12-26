@@ -96,6 +96,9 @@ def main():
             # NN-UI-03: generated town highlights, progressive enhancement and personalization.
             section=page.locator("#nn-local-highlights")
             assert section.count()==1
+            assert page.locator("#nn-local-research .nn-discovery-more").count()==1
+            assert page.locator("#nn-local-research .nn-discovery-more").evaluate("e=>!e.open")
+            assert page.evaluate("document.querySelector('#nn-local-highlights').compareDocumentPosition(document.querySelector('#nn-local-research')) & Node.DOCUMENT_POSITION_FOLLOWING")
             cards=section.locator(".nn-town-card")
             assert cards.count()>=2
             assert cards.first.get_attribute("data-town-slug")=="clayton"

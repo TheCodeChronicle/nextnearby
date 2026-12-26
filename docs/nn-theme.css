@@ -89,3 +89,8 @@ body>.bottom-nav .nn-mobile-more[aria-current],body>.town-bottom .nn-mobile-more
 /* NN-UI-07 — progressive town discovery */
 #nn-local-highlights .nn-town-more{display:block;width:100%;min-height:44px;margin-top:10px;padding:9px 12px;border:1px solid var(--line);background:var(--panel);color:var(--brand);font:inherit;font-weight:650;border-radius:10px;cursor:pointer}
 #nn-local-highlights .nn-town-more[hidden]{display:none}
+
+/* NN-UI-07 — compact statewide research summary */
+#nn-local-research{margin-block:1.25rem}
+#nn-local-research .nn-discovery-intro{font-size:.9rem;margin:6px 0 12px}
+#nn-local-research .nn-discovery-more>summary{min-height:44px;cursor:pointer;display:list-item;padding-block:10px}
