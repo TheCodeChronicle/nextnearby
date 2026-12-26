@@ -1,5 +1,6 @@
 import unittest
-from regional_pdf_evidence import enrich
+from regional_pdf_evidence import enrich, document_url
+from http.client import InvalidURL
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -116,6 +117,15 @@ class RegionalTests(unittest.TestCase):
         self.assertEqual(result["records"][0]["possible_existing_projects"],[{"town_slug":"vass","project_key":"rz-26-02","reason":"pdf_case_reference"}])
         self.assertIsNone(result["records"][0]["jurisdiction"])
         self.assertFalse(result["publication_allowed"])
+
+    def test_pdf_url_encoding(self):
+        self.assertEqual(document_url("https://pinelevel.org/Minutes/Planning Board.pdf"),"https://pinelevel.org/Minutes/Planning%20Board.pdf")
+        self.assertEqual(document_url("https://pinelevel.org/Minutes/Planning%20Board.pdf"),"https://pinelevel.org/Minutes/Planning%20Board.pdf")
+        with self.assertRaises(ValueError):
+            document_url("https://pinelevel.org/Minutes/\nBoard.pdf")
+        report=prioritize(collect([{"url":"https://pinelevel.org/","areas":["Pine Level"]}],lambda _: '<a href="/planning-board.pdf">Planning Board</a>'))
+        def fail(_): raise InvalidURL("invalid path")
+        self.assertEqual(enrich(report,loader=fail)["records"][0]["pdf_evidence_status"],"extraction_error")
 
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
