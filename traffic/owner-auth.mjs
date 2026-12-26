@@ -1,6 +1,7 @@
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {boundedJson} from './community-tips.mjs';
 import {configured} from './vault.mjs';
+import {sessionStore,SessionStorageError} from './owner-sessions.mjs';
 
 // Identity pins are not credentials. A re-created account with the same email fails closed.
 const identity='2fe0e3fc39b89b9cffaa4d0a7127da64895996f5512a5bf25f7f66c03174dc36';
@@ -19,6 +20,9 @@ export function vaultBytes(secret){
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
  const sessions=new Map(), limits=new Map();
+ // Opt-in until ops/nn_owner_sessions_v1.sql is applied. Only MFA-complete
+ // (active) sessions persist; challenges and resets stay in process memory.
+ const store=env.NN_PERSISTENT_SESSIONS==='enabled'?sessionStore({env,request,now}):null;
  const legacyEnabled=env.NN_LEGACY_LOGIN===undefined||env.NN_LEGACY_LOGIN==="enabled";
  const legacy=value=>env.REPORT_KEY?.length>=32 && equal(value,env.REPORT_KEY);
  function owner(user){
@@ -40,12 +44,20 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(recent.length>=count)return false;
   limits.set(bucket,[...recent,t]);return true;
  }
- function forget(id,remote=true){
-  const s=sessions.get(id);sessions.delete(id);
+ const stored=s=>!!(store&&s?.stage==='active'&&s.mfa===true&&s.recovery===false&&s.access&&s.factor);
+ async function load(id){
+  if(!id||!/^[A-Za-z0-9_-]{43}$/.test(id))return null;
+  return sessions.get(id)||(store?store.read(id):null);
+ }
+ // Throws if a persisted session cannot be deleted, so logout never reports a
+ // revocation that did not happen.
+ async function forget(id,remote=true){
+  let s=sessions.get(id);sessions.delete(id);
+  if(!s&&store&&typeof id==='string'&&/^[A-Za-z0-9_-]{43}$/.test(id)){s=await store.read(id).catch(()=>null);await store.remove(id)}
   if(remote&&s?.access)void api('logout?scope=local',{},s.access).catch(()=>{});
  }
  function sweep(){
-  for(const [id,s] of sessions)if(s.until<=now()||s.hard<=now())forget(id);
+  for(const [id,s] of sessions)if(s.until<=now()||s.hard<=now())void forget(id).catch(()=>{});
  }
  const timer=setInterval(sweep,30000);timer.unref();
  const current=req=>req.headers.cookie?.split(/;\s*/).find(c=>c.startsWith(cookie+'='))?.slice(cookie.length+1);
@@ -53,42 +65,65 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
  function setCookie(res,id){
   res.setHeader('Set-Cookie',cookie+'='+id+'; Path=/; Secure; HttpOnly; SameSite=Strict; Max-Age='+(id?3600:0));
  }
- function issue(res,stage,access,extra={},expiry=Infinity){
+ async function issue(res,stage,access,extra={},expiry=Infinity){
   sweep();requireTrue(sessions.size<64);
   const id=nonce(),csrf=nonce(),active=stage==='active';
-  const entry={...extra,csrf,stage,access,until:now()+(active?15:5)*minute,hard:Math.min(expiry,now()+(active?55:5)*minute)};
-  sessions.set(id,entry);setCookie(res,id);
+  const hard=Math.min(expiry,now()+(active?55:5)*minute);
+  const entry={...extra,csrf,stage,access,until:Math.min(hard,now()+(active?15:5)*minute),hard};
+  requireTrue(hard>now());
+  if(stored(entry))requireTrue(await store.create(id,entry));else sessions.set(id,entry);
+  setCookie(res,id);
   return {stage,csrf,...(active?{material:vaultBytes(env.REPORT_KEY),expires:entry.hard}:{})};
  }
- function session(req){
+ async function session(req){
   sweep();
-  const s=sessions.get(current(req));
-  return s&&req.headers.origin===origin&&equal(bearer(req),s.csrf)?s:null;
+  if(req.headers.origin!==origin||!bearer(req))return null;
+  const id=current(req),s=await load(id);
+  if(!s||!equal(bearer(req),s.csrf))return null;
+  if(s.until<=now()||s.hard<=now()){await forget(id).catch(()=>{});return null}
+  return s;
  }
  async function valid(req){
-  const s=session(req);
-  if(!s||s.stage!=='active')return false;
-  if(s.access && now()-s.checked>=30000){
-   try{
-    if(!s.check)s.check=api('user',null,s.access).then(user=>owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'));
-    requireTrue(await s.check);s.checked=now();
-   }catch{forget(current(req));return false}finally{s.check=null}
-  }
-  return session(req)===s;
+  try{
+   const id=current(req),s=await session(req);
+   if(!s||s.stage!=='active')return false;
+   if(s.access && now()-s.checked>=30000){
+    try{
+     if(!s.check)s.check=api('user',null,s.access).then(user=>owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'&&f.factor_type==='totp'));
+     requireTrue(await s.check);
+    }catch{await forget(id);return false}finally{s.check=null}
+    s.checked=now();
+    // Conditional update: a session revoked meanwhile is never recreated.
+    if(stored(s)&&!await store.update(id,{checked:s.checked}))return false;
+   }
+   if(stored(s)){
+    // Re-read after the upstream await (or a recent cached check). No old row
+    // authorizes a new request after it was deleted. Already-running handlers
+    // cannot be retroactively cancelled by logout.
+    const currentSession=await session(req);
+    return stored(currentSession)&&equal(currentSession.csrf,s.csrf)&&equal(digest(currentSession.access),digest(s.access));
+   }
+   return sessions.get(id)===s;
+  }catch{return false}
  }
  async function route(req,res,end){
   res.setHeader('Content-Type','application/json');
   const reply=(status,body={})=>end(status,JSON.stringify(body));
   if(req.method!=='POST'||req.headers.origin!==origin||req.headers['content-type']?.split(';')[0]!=='application/json')return reply(403);
   const path=req.url.slice(6);
-  const s=session(req),id=current(req);
+  const id=current(req);
+  let s;
+  try{s=await session(req)}catch{return reply(503)}
   if(path==='logout'){
    if(!s)return reply(401);
-   forget(id);setCookie(res,'');return reply(200);
+   try{await forget(id)}catch{return reply(503)}
+   setCookie(res,'');return reply(200);
   }
   if(path==='touch'){
    if(!await valid(req))return reply(401);
-   s.until=now()+15*minute;return reply(200);
+   const until=Math.min(s.hard,now()+15*minute);
+   if(!stored(s)){s.until=until;return reply(200)}
+   try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
   }
   const start=['login','legacy','recover'].includes(path);
   if(!start&&path!=='verify'&&path!=='reset')return reply(404);
@@ -100,12 +135,15 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    requireTrue(data && env.REPORT_KEY?.length>=32);
    if(start){
     if(path==='legacy'){
-     requireTrue(legacyEnabled&&legacy(data.key));forget(id);
-     return reply(200,issue(res,'active',null));
+     requireTrue(legacyEnabled&&legacy(data.key));await forget(id);
+     return reply(200,await issue(res,'active',null));
     }
     const email=typeof data.email==='string'?data.email.trim().toLowerCase():'';
     requireTrue(digest(email)===emailHash);
     const recovery=path==='recover';
+    // Read the generation before the password grant; reset invalidates even
+    // an MFA challenge already in flight on another process.
+    const generation=store&&!recovery?await store.generation():undefined;
     let auth;
     if(recovery){
      requireTrue(legacy(data.key)&&allow('reset',3,15*minute));
@@ -132,13 +170,13 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
      requireTrue(factor.totp?.secret);
      setup={qr:factor.totp.qr_code,secret:factor.totp.secret};
     }
-    requireTrue(factor.id);forget(id);
-    return reply(200,{...issue(res,'challenge',access,{factor:factor.id,attempts:0,recovery}),setup});
+    requireTrue(factor.id);await forget(id);
+    return reply(200,{...await issue(res,'challenge',access,{factor:factor.id,attempts:0,recovery,generation}),setup});
    }
    requireTrue(s&&!s.busy);
    if(path==='verify'){
     requireTrue(s.stage==='challenge'&&/^\d{6}$/.test(data.code)&&typeof data.code==='string');
-    if(++s.attempts>5||!allow('otp',12,5*minute)){forget(id);return reply(429)}
+    if(++s.attempts>5||!allow('otp',12,5*minute)){await forget(id);return reply(429)}
     s.busy=true;
     try{
      const prefix='factors/'+encodeURIComponent(s.factor);
@@ -151,9 +189,9 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
      const user=await api('user',null,access);
      requireTrue(owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'&&f.factor_type==='totp'));
      const claims=JSON.parse(Buffer.from(access.split('.')[1],'base64url').toString());
-     requireTrue(claims.aal==='aal2'&&claims.sub===user.id&&claims.exp*1000>now()&&session(req)===s);
-     forget(id,false);
-     const response=issue(res,s.recovery?'reset':'active',access,{checked:now(),factor:s.factor,recovery:s.recovery},claims.exp*1000);
+     requireTrue(claims.aal==='aal2'&&claims.sub===user.id&&claims.exp*1000>now()&&await session(req)===s);
+     await forget(id,false);
+     const response=await issue(res,s.recovery?'reset':'active',access,{checked:now(),factor:s.factor,recovery:s.recovery,mfa:true,generation:s.generation},claims.exp*1000);
      return reply(200,response);
     }finally{s.busy=false}
    }
@@ -161,14 +199,21 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    if(typeof data.password!=='string'||data.password.length<12||data.password.length>256)return reply(400);
    s.busy=true;
    try{
+    // Invalidate persisted sessions and pending normal MFA logins before
+    // changing the password. If an operation fails, the bounded fence stays
+    // closed; never report a completed reset after a storage failure.
+    const generation=store?await store.beginReset():undefined;
+    sessions.clear();
+    setCookie(res,'');
     const updated=await api('user',{password:data.password},s.access,'PUT');
     requireTrue(owner(updated));
-    for(const other of sessions.keys())forget(other,false);
-    setCookie(res,'');
-    await api('logout?scope=global',{},s.access).catch(()=>{});
+    if(store){
+     await api('logout?scope=global',{},s.access);
+     await store.finishReset(generation);
+    }else await api('logout?scope=global',{},s.access).catch(()=>{});
     return reply(200,{stage:'changed'});
    }finally{s.busy=false}
-  }catch{return reply(401)}
+  }catch(err){return reply(err instanceof SessionStorageError?503:401)}
  }
  async function readiness(){
   // Read-only startup check. Never log user details, tokens or factors.
