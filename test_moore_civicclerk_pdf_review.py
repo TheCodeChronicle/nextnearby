@@ -1,0 +1,30 @@
+import unittest
+from urllib.error import HTTPError
+from moore_civicclerk_pdf_review import collect, valid
+
+def row(fid=12,board="Planning Board"):
+    return {"jurisdiction":"Moore County","id":"cc2511","file_id":fid,"board":board,"meeting_date":"2026-12-03","url":f"https://mooreconc.portal.civicclerk.com/event/2511/files/agenda/{fid}","file_url":f"https://mooreconc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId={fid},plainText=false)"}
+
+def discovery(rows):
+    return {"tenant":"mooreconc","status":"references_discovered","documents":rows}
+
+class CountyPdfReviewTests(unittest.TestCase):
+    def test_validated_case_mentions_only(self):
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"RZ-26-02 "+("planning reference "*10))
+        self.assertEqual(report["documents"][0]["cases"][0]["status"],"case_mention_only")
+        self.assertFalse(report["documents"][0]["publication_allowed"])
+    def test_identity(self):
+        self.assertFalse(valid(dict(row(),file_url="https://example.org/a.pdf")))
+        self.assertFalse(valid(dict(row(),jurisdiction="Vass")))
+        self.assertTrue(valid(row()))
+    def test_restrictions_stop(self):
+        def denied(r):
+            raise HTTPError(r["file_url"],403,"Forbidden",{},None)
+        report=collect(discovery([row(),row(13)]),get=denied)
+        self.assertEqual(report["attempted_document_count"],1)
+        self.assertEqual(report["documents"][0]["status"],"restricted")
+    def test_budget_and_board_priority(self):
+        report=collect(discovery([row(i,"Board of Commissioners") for i in range(10,16)]+[row(20)]),get=lambda r:b"%PDF-test",convert=lambda raw:"text")
+        self.assertEqual(report["attempted_document_count"],4)
+        self.assertEqual(report["documents"][0]["file_id"],20)
+        self.assertEqual(report["unprocessed_reference_count"],3)
