@@ -1170,6 +1170,10 @@ function presentMonitor(data){
  const cards=node('div','',box);cards.className='indexCards';
  for(const [k,v] of [['Indexed',ok.length],['Unknown to Google',unknown.length],['Other verdicts',urls.length-ok.length-unknown.length-failed.length],['Unavailable',failed.length]])seoMetric(cards,k,v);
  node('p',ok.length+' of '+urls.length+' sampled pages are indexed. This is not the total for your entire website.',box);
+ const crawled=urls.filter(x=>x.status===200&&x.verdict!=='PASS'&&/crawled.*not indexed/i.test(x.coverage||''));
+ const hubs=urls.filter(x=>['/','/businesses/','/clayton/','/fuquay-varina/','/angier/'].includes(x.path)&&x.status===200&&x.verdict&&x.verdict!=='PASS');
+ if(hubs.length){const alert=node('article','',box);node('h3','Start with your most important pages',alert);node('p',hubs.length+' core pages in this sample are not indexed. Review these before individual business listings.',alert);for(const x of hubs){const line=node('p','',alert);const link=node('a',x.path==='/'?'Homepage':x.path,line);link.href='https://nextnearby.onrender.com'+x.path;link.target='_blank';link.rel='noreferrer';node('small',' · '+(x.coverage||x.verdict),line);}}
+ if(crawled.length)node('p',crawled.length+' sampled pages were crawled but not indexed. Improve their useful, distinct information; submitting again alone may not help.',box);
  node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Priority pages plus rotating town, county, business, development and project groups.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
  if(monitor.history?.length){
  const log=node('details','',box);node('summary','Daily inspection history · up to 14 days',log);
@@ -1191,7 +1195,7 @@ function presentMonitor(data){
  }else node('p','Inventory counts are inconsistent; refresh before comparing coverage.',box);
  if(monitor.inventoryStale)node('p','Coverage is based on the last saved sitemap inventory, not the current live sitemap.',box);
  if(m&&Number.isFinite(Number(m.reported))&&m.reported!==null&&m.reported!==''&&Number(m.reported)!==total)node('p','Google reports '+Number(m.reported).toLocaleString()+' submitted URLs; the saved inventory contains '+total.toLocaleString()+'. Check sitemap processing and inventory freshness before treating this difference as a problem.',box);
- node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected by oldest successful inspection first.',box);
+ node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected across page types, oldest successful inspection first within each type.',box);
  }
  // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
  const priority=node('section','',box);node('h3','Priority indexing review',priority);
