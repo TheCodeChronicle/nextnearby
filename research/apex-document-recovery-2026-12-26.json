@@ -32,9 +32,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/54533",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "conflicting_stage_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 10,
+          "stage": "commercial_site_plan",
+          "approval_date": "2026-07-23",
+          "acres": 47.5,
+          "square_feet": 144,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:709",
@@ -42,9 +53,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/54608",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 10,
+          "stage": "commercial_site_plan",
+          "reported_status": "Proposed",
+          "square_feet": 343032,
+          "acres": 35.39,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:710",
@@ -101,9 +123,21 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/54536",
       "recorded_status": "Proposed",
       "category": "Mixed use",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 13,
+          "stage": "mixed_use_plan",
+          "reported_status": "Proposed",
+          "units": 289,
+          "square_feet": 92616,
+          "acres": 12.55,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=13",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:714",
@@ -161,9 +195,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55497",
       "recorded_status": "Proposed",
       "category": "Public project",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 10,
+          "stage": "commercial_report_public_project",
+          "reported_status": "Proposed",
+          "square_feet": 28800,
+          "acres": 5,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:719",
@@ -192,9 +237,19 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55508",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 13,
+          "stage": "early_grading",
+          "reported_status": "Proposed",
+          "acres": 12.62,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=13",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:721",
@@ -202,9 +257,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55848",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 10,
+          "stage": "commercial_site_plan",
+          "reported_status": "Proposed",
+          "square_feet": 3660,
+          "acres": 1.28,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:722",
@@ -234,9 +300,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55852",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 11,
+          "stage": "commercial_site_plan",
+          "reported_status": "Proposed",
+          "square_feet": 6139,
+          "acres": 11.43,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:725",
@@ -254,9 +331,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/55857",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 12,
+          "stage": "commercial_site_plan",
+          "reported_status": "Proposed",
+          "square_feet": 589680,
+          "acres": 129.53,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=12",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     },
     {
       "record_key": "fid:729",
@@ -285,9 +373,20 @@
       "original_url": "https://www.apexnc.org/DocumentCenter/View/56177",
       "recorded_status": "Proposed",
       "category": "Commercial",
-      "review_status": "availability_review_required",
+      "review_status": "alternative_evidence_review_required",
       "replacement_url": null,
-      "claim_verified": false
+      "claim_verified": false,
+      "alternative_evidence": [
+        {
+          "page": 10,
+          "stage": "commercial_site_plan",
+          "reported_status": "Proposed",
+          "square_feet": 205967,
+          "acres": 106.65,
+          "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
+          "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
+        }
+      ]
     }
   ]
 }
