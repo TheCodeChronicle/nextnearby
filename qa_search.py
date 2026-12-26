@@ -63,6 +63,27 @@ with sync_playwright() as p:
   probe.goto(base+"/search/?q=Great+Clips&town=Wendell")
   probe.locator("#independent-results article").first.wait_for()
   assert "Great Clips" in probe.locator("#independent-results").inner_text()
+  if width==390:
+   # Inject synthetic independent businesses to exercise pagination without changing public records.
+   def business_fixture(route):
+    rows=[{"id":"qa-independent-"+str(i),"name":"QA Independent "+str(i),"town":"Wendell",
+           "location":"Test location","label":"Announced","verified":"2026-12-01",
+           "source":None} for i in range(85)]
+    route.fulfill(json={"businesses":rows})
+   probe.route("**/business-verification/registry.json",business_fixture)
+   probe.goto(base+"/search/?q=QA+Independent")
+   probe.locator("#independent-results article").first.wait_for()
+   assert probe.locator("#independent-results article").count()==40
+   probe.get_by_role("button",name="Show more business listings (40)").click()
+   assert probe.locator("#independent-results article").count()==80
+   probe.get_by_role("button",name="Show more business listings (5)").click()
+   assert probe.locator("#independent-results article").count()==85
+   probe.locator("#project-query").fill("QA Independent 1")
+   assert probe.locator("#independent-results article").count()==11
+   probe.locator("#project-query").fill("QA Independent")
+   assert probe.locator("#independent-results article").count()==40
+   assert probe.evaluate("document.documentElement.scrollWidth")<=width
+   probe.unroute("**/business-verification/registry.json")
   probe.goto(base+"/search/?q=Paris+Baguette")
   probe.locator('#results article:has-text("Gold Leaf Crossing")').first.wait_for()
   probe.goto(base+"/map/?town=Fuquay-Varina&q=Paris+Baguette")
