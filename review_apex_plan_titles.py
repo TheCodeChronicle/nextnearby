@@ -57,9 +57,22 @@ def review(row, opener):
         with opener.open(request, timeout=10) as response:
             if response.status != 200:
                 return {**result, "status": "http_review", "http_status": response.status}
-            data = response.read(MAX_BYTES + 1)
-        if len(data) > MAX_BYTES:
-            return {**result, "status": "size_limit"}
+            # Stream into bounded memory in chunks, with a total elapsed-time cap.
+            declared = response.headers.get("Content-Length")
+            if declared and declared.isdecimal() and int(declared) > MAX_BYTES:
+                return {**result, "status": "size_limit", "declared_bytes": int(declared)}
+            chunks, total, started = [], 0, time.monotonic()
+            while True:
+                if time.monotonic() - started > 45:
+                    return {**result, "status": "download_time_limit"}
+                chunk = response.read(min(65536, MAX_BYTES + 1 - total))
+                if not chunk:
+                    break
+                chunks.append(chunk)
+                total += len(chunk)
+                if total > MAX_BYTES:
+                    return {**result, "status": "size_limit"}
+            data = b"".join(chunks)
         if not data.startswith(b"%PDF-"):
             return {**result, "status": "non_pdf"}
         with tempfile.TemporaryDirectory() as tmp:
