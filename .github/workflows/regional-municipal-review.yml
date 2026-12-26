@@ -2,9 +2,9 @@ name: Regional municipal review
 on:
   push:
     branches: [main, nn-data-23-moore-sources]
-    paths: ['collect_regional_review.py', 'consolidate_regional_review.py', 'moore_source_inventory.py', 'vass_meeting_documents.py', 'test_regional_review.py', '.github/workflows/regional-municipal-review.yml']
+    paths: ['collect_regional_review.py', 'consolidate_regional_review.py', 'regional_review_priority.py', 'regional_project_matching.py', 'moore_source_inventory.py', 'vass_meeting_documents.py', 'test_regional_review.py', '.github/workflows/regional-municipal-review.yml']
   pull_request:
-    paths: ['collect_regional_review.py', 'consolidate_regional_review.py', 'moore_source_inventory.py', 'vass_meeting_documents.py', 'test_regional_review.py', '.github/workflows/regional-municipal-review.yml']
+    paths: ['collect_regional_review.py', 'consolidate_regional_review.py', 'regional_review_priority.py', 'regional_project_matching.py', 'moore_source_inventory.py', 'vass_meeting_documents.py', 'test_regional_review.py', '.github/workflows/regional-municipal-review.yml']
   workflow_dispatch:
   schedule:
     - cron: '15 15 * * 1'
