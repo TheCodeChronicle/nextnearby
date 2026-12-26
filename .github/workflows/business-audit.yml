@@ -1,14 +1,20 @@
 name: Business verification inventory
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '20 13 * * 1'
   push:
     branches: [main]
-    paths: ['business_audit.py','verified_tenants.py','verified_tenants.json','test_verified_tenants.py']
+    paths: ['business_audit.py','verified_tenants.py','verified_tenants.json','test_verified_tenants.py','business_names.py','business_evidence.py','publish_business_registry.py','towns/**','data/**/projects.json','.github/workflows/business-audit.yml']
 permissions:
   contents: read
+concurrency:
+  group: business-verification-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   audit:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
         with:
@@ -19,3 +25,4 @@ jobs:
         with:
           name: business-review-queue
           path: ${{ runner.temp }}/business-review-queue.json
+          retention-days: 14
