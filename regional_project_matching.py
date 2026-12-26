@@ -37,6 +37,10 @@ def match(report, root=ROOT):
         for case in row.get("metadata_case_candidates",[]):
             for town,key in cases.get(case.upper(),set()):
                 refs.add((town,key,"case_reference"))
+        for snippet in row.get("pdf_evidence",[]):
+            for case in snippet.get("case_references",[]):
+                for town,key in cases.get(case.upper(),set()):
+                    refs.add((town,key,"pdf_case_reference"))
         for town,key in links.get(source_key(row.get("url")),set()):
             refs.add((town,key,"shared_source_url"))
         row["possible_existing_projects"]=[{"town_slug":town,"project_key":key,"reason":reason} for town,key,reason in sorted(refs)]
