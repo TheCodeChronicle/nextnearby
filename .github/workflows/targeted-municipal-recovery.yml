@@ -10,6 +10,10 @@ on:
     - cron: '20 15 * * 3'
 permissions:
   contents: read
+  actions: read
+concurrency:
+  group: targeted-municipal-recovery-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
   review:
     runs-on: ubuntu-latest
@@ -22,6 +26,19 @@ jobs:
       - name: Collect Goldston and Siler City public document leads
         if: github.event_name != 'pull_request'
         run: python3 collect_regional_review.py --area Goldston --area 'Siler City' --output "$RUNNER_TEMP/targeted-review.json"
+      - name: Restore latest prior review artifact
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/targeted-history"
+          if ! previous=$(gh run list --workflow targeted-municipal-recovery.yml --branch main --status success --limit 20 --json databaseId,event --jq '[.[] | select(.event != "pull_request")][0].databaseId // empty'); then
+            echo "::error::Cannot query previous review history"
+            exit 1
+          fi
+          if [ -n "$previous" ]; then
+            gh run download "$previous" --name targeted-municipal-review --dir "$RUNNER_TEMP/targeted-history"
+          fi
       - name: Extract bounded evidence and match existing projects
         if: github.event_name != 'pull_request'
         run: |
@@ -34,7 +51,9 @@ jobs:
           from regional_project_matching import match
           path = Path(os.environ["RUNNER_TEMP"]) / "targeted-review.json"
           batch = int(os.environ["GITHUB_RUN_NUMBER"]) - 1
-          report = match(enrich(prioritize(json.loads(path.read_text())), include_standard=True, batch=batch))
+          prior_path = path.parent / "targeted-history" / "targeted-review.json"
+          history = json.loads(prior_path.read_text()) if prior_path.exists() else {"publication_allowed":False,"records":[]}
+          report = match(enrich(prioritize(json.loads(path.read_text())), include_standard=True, batch=batch, history=history))
           path.write_text(json.dumps(report, indent=2))
           print(json.dumps({k: report[k] for k in ("record_count","pdf_extraction_attempted","pdf_batch_index","pdf_batch_count","pdf_extraction_outcomes","pdf_evidence_snippet_count","matching_summary","publication_allowed")}))
           PY
@@ -43,5 +62,5 @@ jobs:
         with:
           name: targeted-municipal-review
           path: ${{ runner.temp }}/targeted-review.json
-          retention-days: 14
+          retention-days: 90
           if-no-files-found: error

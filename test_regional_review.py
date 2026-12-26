@@ -69,6 +69,19 @@ class RegionalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             enrich(report,batch=-1)
 
+    def test_pdf_history_progress(self):
+        base="https://www.silercity.gov/AgendaCenter"
+        report=prioritize(collect([{"url":base,"areas":["Siler City"]}],lambda _: "".join(f'<a href="/agenda{i:02d}.pdf">Agenda</a>' for i in range(25))))
+        first=enrich(report,loader=lambda _: "Planning Board",include_standard=True,history={"publication_allowed":False,"records":[]})
+        second=enrich(report,loader=lambda _: "Planning Board",include_standard=True,history=first)
+        third=enrich(report,loader=lambda _: "Planning Board",include_standard=True,history=second)
+        self.assertEqual([r["pdf_extraction_attempted"] for r in (first,second,third)],[12,12,1])
+        self.assertEqual(third["pdf_extraction_outcomes"],{"text_extracted":25})
+        self.assertEqual(sum(bool(r.get("pdf_evidence_reused")) for r in third["records"]),24)
+        self.assertFalse(third["publication_allowed"])
+        with self.assertRaises(ValueError):
+            enrich(report,history={"publication_allowed":True})
+
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
