@@ -242,7 +242,11 @@ class HistoricalMonitorTests(unittest.TestCase):
         self.assertTrue(all(not e["claim_verified"] for e in repeated["events"]))
         restored = compare_observations(report("reachable"),repeated["observations"])
         self.assertEqual(restored["observations"][url]["consecutive_failures"],0)
-        self.assertEqual([e["kind"] for e in restored["events"]],["availability_changed"])
+        self.assertEqual([e["kind"] for e in restored["events"]],["availability_changed","source_recovered"])
+        self.assertFalse(restored["publication_allowed"])
+        self.assertTrue(all(not e["claim_verified"] for e in restored["events"]))
+        unchanged = compare_observations(report("reachable"), restored["observations"])
+        self.assertEqual(unchanged["events"], [])
 
 if __name__ == "__main__":
     unittest.main()
