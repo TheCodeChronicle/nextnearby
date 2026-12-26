@@ -16,3 +16,13 @@ class MeetingTests(unittest.TestCase):
     def test_wrong_source(self):
         with self.assertRaises(ValueError):
             discover("", "vass", "https://example.org")
+
+    def test_municipal_one_document_endpoints(self):
+        prefix="/apps/boards/meetings/viewdoc/"
+        html=''.join(f'<a href="{prefix}{kind}.ashx?meetingid=10791">download {kind.title()} (PDF) - December 14, 2026 6:00 PM Town Council Regular Meeting</a>' for kind in ("agenda","packet","minutes"))
+        html+=f'<a href="{prefix}agenda.ashx?meetingid=10791&amp;extra=1">Agenda (PDF) - December 14, 2026</a>'
+        html+=f'<a href="{prefix}agenda.ashx?meetingid=abc">Agenda (PDF) - December 14, 2026</a>'
+        rows=discover(html,"vass",BASE)
+        self.assertEqual(len(rows),3)
+        self.assertEqual({r["document_type"] for r in rows},{"agenda","packet","minutes"})
+        self.assertTrue(all(r["meeting_date"]=="2026-12-14" and r["board"]=="Town Council" and not r["publication_allowed"] for r in rows))
