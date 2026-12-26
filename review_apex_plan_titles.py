@@ -44,7 +44,38 @@ def match_title(text, phrases):
     normalized = " " + normalize(text) + " "
     return [p for p in phrases if " " + normalize(p) + " " in normalized]
 
-def review(row, opener, max_bytes=MAX_BYTES):
+def extract_text(pdf, output, pages):
+    subprocess.run(["pdftotext", "-f", "1", "-l", str(pages), "-layout", str(pdf), str(output)],
+                   check=True, timeout=20, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    with output.open("r", encoding="utf-8", errors="replace") as stream:
+        return stream.read(200000)
+
+def second_pass(pdf, output, text, phrases):
+    methods = ["extended_text"]
+    try:
+        text = extract_text(pdf, output, 5)
+    except (OSError, subprocess.SubprocessError):
+        methods.append("extended_text_failed")
+    if len(match_title(text, phrases)) < len(phrases):
+        methods.append("ocr")
+        for page in (1, 2):
+            image = pdf.parent / "scan"
+            try:
+                subprocess.run(["pdftoppm", "-f", str(page), "-l", str(page), "-scale-to", "2400",
+                                "-singlefile", "-png", str(pdf), str(image)], check=True, timeout=15,
+                               stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                result = subprocess.run(["tesseract", str(image)+".png", "stdout", "--psm", "11"],
+                                        check=True, timeout=20, capture_output=True, text=True)
+                text += "\n" + result.stdout[:40000]
+            except (OSError, subprocess.SubprocessError):
+                methods.append("ocr_page_failed")
+            finally:
+                image.with_suffix(".png").unlink(missing_ok=True)
+            if len(match_title(text, phrases)) == len(phrases):
+                break
+    return text, methods
+
+def review(row, opener, max_bytes=MAX_BYTES, extended=False):
     if not isinstance(max_bytes, int) or not 1 <= max_bytes <= 64 * 1024 * 1024:
         raise ValueError("Invalid document byte budget")
     key = row["record_key"]
@@ -82,14 +113,15 @@ def review(row, opener, max_bytes=MAX_BYTES):
             pdf = Path(tmp) / "source.pdf"
             output = Path(tmp) / "title.txt"
             pdf.write_bytes(data)
-            subprocess.run(["pdftotext", "-f", "1", "-l", "2", "-layout", str(pdf), str(output)],
-                           check=True, timeout=15, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            with output.open("r", encoding="utf-8", errors="replace") as stream:
-                text = stream.read(200000)
+            text = extract_text(pdf, output, 2)
+            methods = ["initial_text"]
+            if extended and len(match_title(text, phrases)) < len(phrases):
+                text, extra = second_pass(pdf, output, text, phrases)
+                methods.extend(extra)
         matched = match_title(text, phrases)
         return {**result, "status": "title_match_candidate" if len(matched) == len(phrases) else "manual_title_review",
                 "sha256": hashlib.sha256(data).hexdigest(), "matched_phrases": matched,
-                "expected_phrases": phrases, "pages_checked": "1-2", "text_present": bool(text.strip())}
+                "expected_phrases": phrases, "pages_checked": "1-5 attempted" if "extended_text" in methods else "1-2", "methods": methods, "text_present": bool(text.strip())}
     except HTTPError as exc:
         code = exc.code
         exc.close()
@@ -97,7 +129,7 @@ def review(row, opener, max_bytes=MAX_BYTES):
     except (URLError, OSError, ValueError, subprocess.SubprocessError):
         return {**result, "status": "manual_review"}
 
-def run(max_bytes=MAX_BYTES):
+def run(max_bytes=MAX_BYTES, extended=False):
     inventory = json.loads(INVENTORY.read_text())
     if inventory.get("publication_allowed") is not False:
         raise ValueError("Missing review hold")
@@ -107,12 +139,13 @@ def run(max_bytes=MAX_BYTES):
     opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
     results = []
     for row in rows:
-        results.append(review(row, opener, max_bytes=max_bytes))
+        results.append(review(row, opener, max_bytes=max_bytes, extended=extended))
         time.sleep(1)
     return {"publication_allowed": False, "records": results}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--large-document-review", action="store_true", help="Allow up to 64 MiB per official candidate document")
+    parser.add_argument("--extended-review", action="store_true", help="Try five pages and bounded OCR only for unmatched titles")
     args = parser.parse_args()
-    print(json.dumps(run(max_bytes=64 * 1024 * 1024 if args.large_document_review else MAX_BYTES), indent=2))
+    print(json.dumps(run(max_bytes=64 * 1024 * 1024 if args.large_document_review else MAX_BYTES, extended=args.extended_review), indent=2))
