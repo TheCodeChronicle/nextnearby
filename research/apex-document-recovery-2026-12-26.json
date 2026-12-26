@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "municipality": "Apex",
+  "monitor_run": 52017297899,
+  "publication_allowed": false,
+  "scope": "Review-only references from monitored HEAD failures; not confirmation that documents were removed.",
+  "records": [
+    {
+      "record_key": "fid:574",
+      "name": "Ashburn",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54548",
+      "recorded_status": "Approved",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:707",
+      "name": "1341 Perry Road Yard Waste Site",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54533",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:709",
+      "name": "2320 Ten Ten Road Major Site",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54608",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:710",
+      "name": "Hopson Gateway",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54535",
+      "recorded_status": "Approved",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:711",
+      "name": "NC Childrens Health Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54537",
+      "recorded_status": "Approved",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:712",
+      "name": "NC Childrens Health Infrastructure",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54546",
+      "recorded_status": "Approved",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:713",
+      "name": "The Reserve at Westford",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54536",
+      "recorded_status": "Proposed",
+      "category": "Mixed use",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:714",
+      "name": "New Hill Commons",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55067",
+      "recorded_status": "Approved",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:716",
+      "name": "Welch Homestead",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55068",
+      "recorded_status": "Proposed",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:717",
+      "name": "Apex Gateway Phase 2C Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55443/Apex-Gateway-Ph2C-Grading-",
+      "recorded_status": "Under Construction",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:718",
+      "name": "Apex Public Safety Campus",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55497",
+      "recorded_status": "Proposed",
+      "category": "Public project",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:719",
+      "name": "Jordan Lutheran Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55507",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:720",
+      "name": "The Reserve at Westford Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55508",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:721",
+      "name": "Atlantic Union Bank",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55848",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:722",
+      "name": "Vimb (FKA 0 Smith Road MSP)",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55849",
+      "recorded_status": "Proposed",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:724",
+      "name": "Sheetz",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55852",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:725",
+      "name": "Ivy Gate",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55853",
+      "recorded_status": "Proposed",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:726",
+      "name": "Veridea South Industrial 2",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55857",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:729",
+      "name": "Gracewood Ph3B",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/56099/Gacewood_Ph3B",
+      "recorded_status": "Under Construction",
+      "category": "Homes",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    },
+    {
+      "record_key": "fid:733",
+      "name": "Apex Gateway Ph 2B2",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/56177",
+      "recorded_status": "Proposed",
+      "category": "Commercial",
+      "review_status": "availability_review_required",
+      "replacement_url": null,
+      "claim_verified": false
+    }
+  ]
+}
