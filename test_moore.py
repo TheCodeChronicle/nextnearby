@@ -98,20 +98,37 @@ class MooreCountyTests(unittest.TestCase):
         state = {"agendas": {old["id"]: deepcopy(old)}}
         listing = dict(old, format="pinebluff_ocr")
         listing.pop("metadata_only")
-        wrong = "Town of Pinebluff Regular Meeting of the Board December 10, 2026 AGENDA"
+        wrong = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 10, 2026 AGENDA"
         with patch("pdflist.pinebluff_full_text", return_value=wrong):
             self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
         self.assertEqual(state["agendas"][old["id"]],old)
         with patch("pdflist.pinebluff_full_text", side_effect=ValueError("Unreadable scan")):
             self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
         self.assertEqual(state["agendas"][old["id"]],old)
-        correct = "Town of Pinebluff Regular Meeting of the Board December 9, 2026 AGENDA"
+        correct = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 9, 2026 AGENDA"
         with patch("pdflist.pinebluff_full_text", return_value=correct):
             self.assertEqual(len(scrape.update(state,[listing],day,lambda _:b"pdf")),1)
         row = state["agendas"][old["id"]]
         self.assertFalse(row.get("metadata_only"))
         self.assertEqual(row["first_seen"],old["first_seen"])
         self.assertEqual(row["baseline"],old["baseline"])
+
+    def test_pinebluff_identity_fallback(self):
+        from unittest.mock import patch
+        day = date(2026, 12, 18)
+        listing = dict(id="pinebluff-test", url="https://example.org/agenda.pdf",
+                       meeting_date="2026-12-09", board="Board of Commissioners",
+                       title="Regular board meeting", format="pinebluff_ocr")
+        header = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 9, 2026 AGENDA"
+        wrong = header.replace("December 9", "December 10")
+        state = {"agendas": {}}
+        with patch("pdflist.pinebluff_full_text", return_value=wrong), patch("pdflist.pinebluff_header", return_value=header) as fallback:
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+            fallback.assert_not_called()
+        with patch("pdflist.pinebluff_full_text", return_value="OCR text without a recognized meeting header"), patch("pdflist.pinebluff_header", return_value=header):
+            self.assertEqual(len(scrape.update(state,[listing],day,lambda _:b"pdf")),1)
+        self.assertIsNone(pdflist.pinebluff_meeting_date("Minutes December 9, 2026"))
+        self.assertEqual(pdflist.pinebluff_meeting_date(header),"2026-12-09")
 
     def test_pinebluff_ocr_rejects_non_pdf(self):
         with self.assertRaises(ValueError):
