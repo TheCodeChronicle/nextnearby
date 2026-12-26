@@ -133,36 +133,9 @@ if(typeof document!=="undefined")(()=>{
  for(const control of [scope,kind,activity])control.addEventListener("change",activate);
  window.addEventListener("nextnearby-town",()=>{if(loaded)loadOpenings()});
  document.addEventListener("DOMContentLoaded",()=>{if(loaded)loadOpenings()},{once:true});
- const section=el("community-feed");
- // Mobile layout wraps the feed in a collapsed details panel after this script initializes.
- // Resolve the current panel on every interaction: responsive layout moves the section
- // between its desktop position and the mobile details element.
- function connectPanel(){
-  if(section?.closest("details")?.open)activate();
- }
- document.addEventListener("toggle",e=>{
-  if(e.target===section?.closest("details")&&e.target.open)activate();
- },true);
- // Native summary activation is also a fallback for delayed/coalesced WebKit toggle events.
- document.addEventListener("click",e=>{
-  const panel=section?.closest("details");
-  if(panel&&!panel.open&&e.target.closest?.("summary")?.parentElement===panel)activate();
- });
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connectPanel,{once:true});
- else connectPanel();
- // On mobile, a collapsed panel may be opened before observer delivery. Observe the
- // panel state as well as intersection so native layout changes cannot strand the feed.
- if(section&&typeof MutationObserver==="function"){
-  const observer=new MutationObserver(()=>{if(section.closest("details")?.open){observer.disconnect();activate()}});
-  const main=section.closest("main");
-  if(main)observer.observe(main,{subtree:true,childList:true,attributes:true,attributeFilter:["open"]});
- }
- if(section&&typeof IntersectionObserver==="function"){
-  status.textContent="Recent updates load as you approach this section.";
-  const observer=new IntersectionObserver(entries=>{
-   if(entries.some(e=>e.isIntersecting)){observer.disconnect();activate()}
-  },{rootMargin:"300px"});
-  observer.observe(section);
-  section.addEventListener("focusin",()=>{observer.disconnect();activate()},{once:true});
- }else activate();
+ // Fetch once after deferred homepage scripts initialize. Do not depend on
+ // intersection, responsive reparenting or browser-specific details events.
+ // Existing request guards prevent duplicate loads; filter changes can retry errors.
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",activate,{once:true});
+ else activate();
 })();
