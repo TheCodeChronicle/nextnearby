@@ -1,5 +1,7 @@
 """Read-only checks against public authority records. Never print response bodies."""
+import argparse
 import json
+from pathlib import Path
 from datetime import datetime, timezone
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -27,14 +29,31 @@ def evidence(case, layer, key, fields):
         records = [row["attributes"] for row in rows]
     if not records:
         raise ValueError("no matches")
+    observations = []
     for row in records:
         row = {k.lower(): v for k, v in row.items()}
         if str(row[key.lower()]).casefold() != case.casefold():
             raise ValueError("identity mismatch")
-        print("NN_DATE", case, [(f, day(row[f.lower()])) for f in fields.split(",")])
+        dates = [(f, day(row[f.lower()])) for f in fields.split(",")]
+        print("NN_DATE", case, dates)
+        known = [(field, value) for field, value in dates if value]
+        conflicts = [{"earlier_field": a[0], "earlier_date": a[1], "later_field": b[0], "later_date": b[1]}
+                     for a, b in zip(known, known[1:]) if a[1] > b[1]]
+        observations.append({"dates": dict(dates), "conflicts": conflicts})
+    return {"case": case, "source": layer or carymap.BASE + "/developments/records",
+            "status": "requires_review" if len(observations) != 1 or any(o["conflicts"] for o in observations) else "source_order_consistent",
+            "observations": observations, "correction_verified": False}
 
 
-if __name__ == "__main__":
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path)
+    args = parser.parse_args()
+    if args.output:
+        root = Path(__file__).resolve().parent
+        destination = args.output.resolve()
+        if destination == root or root in destination.parents:
+            raise SystemExit("Choose an output outside the repository")
     cases = [
         ("Ashburn", apexmap.LAYER, "Name", "Submittal_Date,Action_Date"),
         ("22-DP-7716", None, "applicationnumber", "applicationdate,actiondate"),
@@ -44,11 +63,22 @@ if __name__ == "__main__":
         *((n, claytonmap.LAYER, "Permit_ID", "Submittal_Date,Approved_Date")
           for n in ("2024-114-SP_CD", "2022-195-CZM"))]
     failures = 0
-    for args in cases:
+    results = []
+    for case_args in cases:
         try:
-            evidence(*args)
+            results.append(evidence(*case_args))
         except Exception as exc:
-            print("NN_DATE unavailable", args[0], type(exc).__name__, getattr(exc, "code", ""))
+            print("NN_DATE unavailable", case_args[0], type(exc).__name__, getattr(exc, "code", ""))
             failures += 1
+            results.append({"case": case_args[0], "status": "unavailable", "error_type": type(exc).__name__, "correction_verified": False})
+    if args.output:
+        report = {"publication_allowed": False, "checked_at": datetime.now(timezone.utc).isoformat(),
+                  "cases": results, "failed_checks": failures}
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if failures:
         raise SystemExit("Incomplete authority checks")
+
+
+if __name__ == "__main__":
+    main()

@@ -477,6 +477,11 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             if old["url"].split("?")[0] != a["url"].split("?")[0]:
                 old["previous_urls"] = list(dict.fromkeys(old.get("previous_urls", []) + [old["url"]]))
             old["url"] = a["url"]
+        # Promote cached metadata only after a successful full-document extraction.
+        if old and old.get("metadata_only") and not a.get("metadata_only"):
+            recheck = True
+        if old and a["id"].startswith("cc") and not a.get("metadata_only") and old.get("file_id") != a.get("file_id"):
+            recheck = True
         if old and not recheck:
             continue
         if len(new) >= MAX_PDFS_PER_RUN:
@@ -492,10 +497,20 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             if not u:
                 continue
             try:
-                text = text_fn(fetch_fn(u))
+                raw = fetch_fn(u)
+                if a.get("format") == "pinebluff_ocr":
+                    text = pdflist.pinebluff_full_text(raw)
+                    meeting = pdflist.pinebluff_meeting_date(text)
+                    # Retry identity at the independently validated discovery resolution.
+                    if meeting is None:
+                        meeting = pdflist.pinebluff_meeting_date(pdflist.pinebluff_header(raw))
+                    if meeting != a["meeting_date"]:
+                        raise ValueError("Pinebluff agenda identity not confirmed")
+                else:
+                    text = text_fn(raw)
                 if a.get("format") in ("durham_council","durham_board") and not re.search(r"\bagenda\b",text,re.I):
                     raise ValueError("Unexpected Durham agenda content")
-                if a["id"].startswith("rss") and not text.strip():
+                if a["id"].startswith(("rss", "cc")) and not text.strip():
                     raise ValueError("No readable agenda text")
                 if a["id"].startswith("lf") and "agenda" not in text.lower():
                     raise ValueError("Archive did not return agenda text")
@@ -528,6 +543,10 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                 print(f"  ! could not read {a['alt_url']}: {e}", file=sys.stderr)
         a["first_seen"] = old["first_seen"] if old else today.isoformat()
         a["baseline"] = old["baseline"] if old else first_run  # initial import never shows a "new" badge
+        if old and a["id"].startswith("cc") and old.get("url") != a["url"]:
+            a["previous_urls"] = list(dict.fromkeys(old.get("previous_urls", []) + [old["url"]]))
+        elif old and old.get("previous_urls"):
+            a["previous_urls"] = list(old["previous_urls"])
         a["web_checked"] = True
         a["ti"] = TITLE_ITEMS
         state["agendas"][a["id"]] = a
@@ -713,6 +732,10 @@ def run_town(slug, today):
                     if source.get("format") == "pinebluff_agendas":
                         found, failures = pdflist.pinebluff_agendas(page, state["agendas"], fetch)
                         state["agenda_errors"] += failures
+                        if source.get("full_ocr"):
+                            for entry in found:
+                                entry.pop("metadata_only", None)
+                                entry["format"] = "pinebluff_ocr"
                     elif source.get("format") == "carthage_packets":
                         found = pdflist.carthage_packets(page, town["base"])
                     elif source.get("format") == "harnett_planning":

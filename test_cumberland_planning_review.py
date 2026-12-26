@@ -3,8 +3,9 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 from cumberland_planning_documents import discover, discover_inline, HOST
-from municipal_source_priorities import candidates, shared_sources
-from collect_cumberland_review import collect
+from municipal_source_priorities import candidates, shared_sources, report
+from collect_cumberland_review import collect, fetch_with_retry
+from urllib.error import HTTPError
 
 BASE = "https://" + HOST + "/departments/planning-group/planning-and-inspections/public-notices"
 PDF = "/docs/default-source/planning-documents/public-notices/zon-26-0048.pdf"
@@ -51,9 +52,59 @@ class SourceTests(unittest.TestCase):
             self.assertEqual(report["records"][0]["review_status"], "pending_manual_review")
             def fail(url):
                 raise TimeoutError("source timeout")
-            failed = collect(root, loader=fail)
+            failed = collect(root, loader=fail, sleeper=lambda _: None)
             self.assertEqual(failed["record_count"], 0)
             self.assertEqual(failed["sources"][0]["status"], "source_error")
+
+    def test_county_priority_summary(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "towns").mkdir()
+            for slug, county in (("alpha", "Wake"), ("beta", "Lee")):
+                config = {"slug": slug, "name": slug.title(), "county": county,
+                          "agendas": {"type": "example"}, "projects": {"type": "none"}}
+                (root / "towns" / (slug + ".json")).write_text(json.dumps(config))
+                folder = root / "data" / slug
+                folder.mkdir(parents=True)
+                if slug == "alpha":
+                    (folder / "state.json").write_text(json.dumps({"agenda_checked": "2026-12-25", "agenda_result_count": 0}))
+            result = report(root)
+            self.assertFalse(result["publication_allowed"])
+            self.assertEqual(result["priority_count"], 3)
+            self.assertEqual(result["county_summary"]["Wake"]["reasons"], {"not_connected": 1})
+            self.assertEqual(result["county_summary"]["Lee"]["reasons"], {"not_verified": 1, "not_connected": 1})
+            self.assertEqual(result["county_summary"]["Lee"]["without_candidate_links"], 2)
+
+    def test_retry_transient_not_denied(self):
+        calls = []
+        def transient(url):
+            calls.append(url)
+            if len(calls) == 1:
+                raise TimeoutError("timeout")
+            return HTML
+        self.assertEqual(fetch_with_retry(BASE, transient, lambda _: None), (HTML, 2))
+        self.assertEqual(len(calls), 2)
+        calls.clear()
+        def denied(url):
+            calls.append(url)
+            raise HTTPError(url, 403, "Denied", {}, None)
+        with self.assertRaises(HTTPError):
+            fetch_with_retry(BASE, denied, lambda _: None)
+        self.assertEqual(len(calls), 1)
+
+    def test_catalog_only_municipalities_are_prioritized(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "towns").mkdir()
+            catalog = {"places": {
+                "nc-example": {"name": "Example", "type": "municipality", "primary_county": "Moore"},
+                "nc-region": {"name": "Region", "type": "region", "primary_county": "Moore"}}}
+            (root / "regions.json").write_text(json.dumps(catalog))
+            rows = candidates(root)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({row["source"] for row in rows}, {"agendas", "projects"})
+            self.assertTrue(all(row["reason"] == "not_onboarded" for row in rows))
+            self.assertEqual(report(root)["county_summary"]["Moore"]["town_count"], 1)
 
 if __name__ == "__main__":
     unittest.main()

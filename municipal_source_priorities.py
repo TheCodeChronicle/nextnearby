@@ -1,5 +1,6 @@
 """Offline municipal source integration priorities. Never publish unreviewed leads."""
 import json
+from collections import Counter
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,7 +23,9 @@ def candidates(root=ROOT):
                 "available" if state.get("agenda_result_count") else "unknown")
             disconnected = config.get("type", "none") == "none"
             metadata = bool(config.get("metadata_only"))
-            if not (disconnected or metadata or coverage == "source_error"):
+            if kind == "agendas" and state.get("agenda_checked") and not state.get("agenda_result_count") and coverage != "source_error":
+                coverage = "empty_source"
+            if not (disconnected or metadata or coverage in ("source_error", "unknown")):
                 continue
             links = []
             display = town.get("display", {})
@@ -42,8 +45,23 @@ def candidates(root=ROOT):
                     links.append({"label": label, "url": url})
             rows.append({"slug": slug, "town": town["name"], "county": town.get("county"),
                          "source": kind, "adapter": config.get("type", "none"),
-                         "reason": "not_connected" if disconnected else "source_error" if coverage == "source_error" else "metadata_only",
+                         "reason": "not_connected" if disconnected else "source_error" if coverage == "source_error" else "metadata_only" if metadata else "not_verified",
+                         "recorded_coverage": coverage,
+                         "last_checked": state.get("agenda_checked" if kind == "agendas" else "project_checked"),
+                         "last_success": state.get("agenda_success" if kind == "agendas" else "project_success"),
                          "record_count": len(records), "candidate_links": links})
+    # Catalog-only municipalities must appear in the onboarding queue too.
+    configured = {p.stem for p in (root / "towns").glob("*.json")}
+    for key, place in read(root / "regions.json").get("places", {}).items():
+        slug = key.removeprefix("nc-")
+        if place.get("type") != "municipality" or slug in configured:
+            continue
+        for kind in ("agendas", "projects"):
+            rows.append({"slug": slug, "town": place["name"], "county": place.get("primary_county"),
+                         "source": kind, "adapter": "none", "reason": "not_onboarded",
+                         "recorded_coverage": "unknown", "last_checked": None, "last_success": None,
+                         "record_count": len(read(root / "data" / slug / "projects.json")),
+                         "candidate_links": []})
     return sorted(rows, key=lambda r: (r["record_count"], r["slug"], r["source"]))
 
 def shared_sources(rows):
@@ -66,6 +84,21 @@ def shared_sources(rows):
     return [dict(item, towns=sorted(item["towns"]), review_required=True)
             for _, item in sorted(grouped.items())]
 
+def report(root=ROOT):
+    rows = candidates(root)
+    counties = {}
+    for row in rows:
+        county = row["county"] or "Unknown"
+        item = counties.setdefault(county, {"towns": set(), "reasons": Counter(), "without_candidate_links": 0})
+        item["towns"].add(row["slug"])
+        item["reasons"][row["reason"]] += 1
+        item["without_candidate_links"] += not bool(row["candidate_links"])
+    summary = {county: {"town_count": len(item["towns"]), "source_count": sum(item["reasons"].values()),
+                        "reasons": dict(item["reasons"]), "without_candidate_links": item["without_candidate_links"]}
+               for county, item in sorted(counties.items())}
+    return {"scope": "Offline configuration audit; candidate links are not verified feeds.",
+            "publication_allowed": False, "priority_count": len(rows), "county_summary": summary,
+            "priorities": rows, "shared_sources": shared_sources(rows)}
+
 if __name__ == "__main__":
-    rows = candidates()
-    print(json.dumps({"scope": "Offline configuration audit; candidate links are not verified feeds.", "priorities": rows, "shared_sources": shared_sources(rows)}, indent=2))
+    print(json.dumps(report(), indent=2))

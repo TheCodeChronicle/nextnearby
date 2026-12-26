@@ -13,6 +13,26 @@ BASE = "https://www.townofcarthage.org"
 
 
 class MooreCountyTests(unittest.TestCase):
+    def test_civicclerk_pagination_and_identity(self):
+        import civicclerk
+        from urllib.parse import parse_qs
+        since, until = date(2026, 12, 1), date(2027, 1, 1)
+        def pages(url):
+            offset = int(parse_qs(urlsplit(url).query)["$skip"][0])
+            return {"value": [{"id": offset+1}] if offset < 2 else []}
+        self.assertEqual([r["id"] for r in civicclerk.fetch_events("pinehurstnc", since, until, pages)], [1,2])
+        with self.assertRaisesRegex(RuntimeError, "Repeated"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":[{"id":1}]})
+        with self.assertRaisesRegex(RuntimeError, "identity"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":[{"id":"bad"}]})
+        with self.assertRaisesRegex(RuntimeError, "response"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":{}})
+        event = dict(id=1,categoryName="Planning Board",startDateTime="2026-12-10T18:00:00Z",
+                     publishedFiles=[dict(type="Agenda",fileId=2)])
+        self.assertEqual(len(civicclerk.listings([event],"pinehurstnc",["Planning Board"])),1)
+        self.assertFalse(civicclerk.listings([dict(event,startDateTime="2026-02-30")],"pinehurstnc",["Planning Board"]))
+        self.assertFalse(civicclerk.listings([dict(event,publishedFiles=[dict(type="Agenda",fileId="bad")])],"pinehurstnc",["Planning Board"]))
+
     def test_carthage_date_formats_and_invalid_links(self):
         paths = ["/boc-files/boc-agenda-packet_january-20-2026.pdf",
                  "/planning-board/agendas/agenda-packet-11-6-2026.pdf",
@@ -66,6 +86,53 @@ class MooreCountyTests(unittest.TestCase):
         self.assertEqual((len(cached), failures),(1,0))
         self.assertTrue(cached[0]["url"].endswith("?ver=2"))
         self.assertEqual(pdflist.pinebluff_agendas(page,{},lambda url:b"",lambda data:"Minutes November 19, 2026"),([],1))
+
+    def test_pinebluff_ocr_preserves_metadata_on_failure(self):
+        from unittest.mock import patch
+        from copy import deepcopy
+        day = date(2026, 12, 18)
+        old = dict(id="pinebluff-test", url="https://example.org/agenda.pdf",
+                   meeting_date="2026-12-09", board="Board of Commissioners",
+                   title="Regular board meeting", metadata_only=True,
+                   first_seen="2026-12-18", baseline=True, items=[], ti=True)
+        state = {"agendas": {old["id"]: deepcopy(old)}}
+        listing = dict(old, format="pinebluff_ocr")
+        listing.pop("metadata_only")
+        wrong = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 10, 2026 AGENDA"
+        with patch("pdflist.pinebluff_full_text", return_value=wrong):
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+        self.assertEqual(state["agendas"][old["id"]],old)
+        with patch("pdflist.pinebluff_full_text", side_effect=ValueError("Unreadable scan")):
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+        self.assertEqual(state["agendas"][old["id"]],old)
+        correct = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 9, 2026 AGENDA"
+        with patch("pdflist.pinebluff_full_text", return_value=correct):
+            self.assertEqual(len(scrape.update(state,[listing],day,lambda _:b"pdf")),1)
+        row = state["agendas"][old["id"]]
+        self.assertFalse(row.get("metadata_only"))
+        self.assertEqual(row["first_seen"],old["first_seen"])
+        self.assertEqual(row["baseline"],old["baseline"])
+
+    def test_pinebluff_identity_fallback(self):
+        from unittest.mock import patch
+        day = date(2026, 12, 18)
+        listing = dict(id="pinebluff-test", url="https://example.org/agenda.pdf",
+                       meeting_date="2026-12-09", board="Board of Commissioners",
+                       title="Regular board meeting", format="pinebluff_ocr")
+        header = "Town of Pinebluff Regular Meeting of the Board 6:30 P.M. December 9, 2026 AGENDA"
+        wrong = header.replace("December 9", "December 10")
+        state = {"agendas": {}}
+        with patch("pdflist.pinebluff_full_text", return_value=wrong), patch("pdflist.pinebluff_header", return_value=header) as fallback:
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+            fallback.assert_not_called()
+        with patch("pdflist.pinebluff_full_text", return_value="OCR text without a recognized meeting header"), patch("pdflist.pinebluff_header", return_value=header):
+            self.assertEqual(len(scrape.update(state,[listing],day,lambda _:b"pdf")),1)
+        self.assertIsNone(pdflist.pinebluff_meeting_date("Minutes December 9, 2026"))
+        self.assertEqual(pdflist.pinebluff_meeting_date(header),"2026-12-09")
+
+    def test_pinebluff_ocr_rejects_non_pdf(self):
+        with self.assertRaises(ValueError):
+            pdflist.pinebluff_full_text(b"<html>not a document</html>")
 
     def test_moore_and_montgomery_coverage(self):
         from municipal_directory import regional_groups, roster

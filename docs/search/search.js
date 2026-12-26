@@ -486,7 +486,8 @@
   window.addEventListener("popstate",()=>{if(dialog.open&&!location.hash.startsWith("#project="))render();});
   render();
  }
- let independent=[],independentState="idle";
+ let independent=[],independentState="idle",independentLimit=40;
+ let independentFilterKey="";
  function loadIndependent(){
   if(independentState==="loading"||independentState==="ready")return;
   independentState="loading";
@@ -525,6 +526,8 @@
    return;
   }
   const towns=new Set((window.NextNearbyTowns?.read()||[]).map(t=>t.name));
+  const filterKey=JSON.stringify(f);
+  if(filterKey!==independentFilterKey){independentLimit=40;independentFilterKey=filterKey;}
   const found=independent.filter(b=>(!f.location||b.town===f.location)&&(!f.following||towns.has(b.town))&&
    terms.every(t=>[b.name,b.town,b.location,b.center].join(" ").toLowerCase().includes(t)));
   if(!found.length)return;
@@ -532,12 +535,17 @@
   node("h2","Independent business listings ("+found.length+")",target);
   node("p","These listings are separate from municipal project totals.",target);
   const grid=node("div","",target);grid.className="grid";
-  for(const b of found){
+  for(const b of found.slice(0,independentLimit)){
    const card=node("article","",grid);
    node("a",b.name,card).href="../business-verification/#"+encodeURIComponent(b.id);
    node("p",b.town+" · "+b.location,card);
    node("p",b.label+" · Checked "+b.verified,card);
-   if(b.source.startsWith("https://"))node("a","Source",card).href=b.source;
+   if(typeof b.source==="string"&&b.source.startsWith("https://"))node("a","Source",card).href=b.source;
+  }
+  if(found.length>independentLimit){
+   const moreIndependent=node("button","Show more business listings ("+Math.min(40,found.length-independentLimit)+")",target);
+   moreIndependent.type="button";
+   moreIndependent.onclick=()=>{independentLimit+=40;showIndependent(currentFilters());};
   }
  }
  function show(){

@@ -190,5 +190,29 @@ class MonitorTests(unittest.TestCase):
             self.assertFalse(first["publication_allowed"])
             self.assertTrue(all(not r["claim_verified"] for r in first["sources"]))
 
+class HistoricalMonitorTests(unittest.TestCase):
+    def test_observation_changes_and_repeated_failures(self):
+        from research_source_monitor import compare_observations
+        url = "https://www.apexnc.org/example"
+        def report(status, validators=None):
+            return {"checked_at":"2026-12-25T12:00:00+00:00","sources":[
+                {"url":url,"availability":status,"validators":validators or {}},
+                {"url":url+"#duplicate","availability":status,"validators":validators or {}}]}
+        first = compare_observations(report("reachable", {"ETag":"one"}), {})
+        self.assertEqual(first["events"], [])
+        second = compare_observations(report("reachable", {"ETag":"two"}), first["observations"])
+        self.assertEqual([e["kind"] for e in second["events"]], ["http_validator_changed"])
+        failed = compare_observations(report("not_found"),second["observations"])
+        self.assertEqual(failed["observations"][url]["consecutive_failures"],1)
+        skipped = compare_observations(report("not_checked_budget"), failed["observations"])
+        self.assertEqual(skipped["observations"],failed["observations"])
+        repeated = compare_observations(report("not_found"),skipped["observations"])
+        self.assertEqual([e["kind"] for e in repeated["events"]],["repeated_failure"])
+        self.assertFalse(repeated["publication_allowed"])
+        self.assertTrue(all(not e["claim_verified"] for e in repeated["events"]))
+        restored = compare_observations(report("reachable"),repeated["observations"])
+        self.assertEqual(restored["observations"][url]["consecutive_failures"],0)
+        self.assertEqual([e["kind"] for e in restored["events"]],["availability_changed"])
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,10 +1,10 @@
 name: Municipal document review
 on:
   push:
-    branches: [nn-data-22-source-automation]
-    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    branches: [main, nn-data-22-source-automation]
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'pdflist.py', 'scrape.py', 'test_moore.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   pull_request:
-    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'pdflist.py', 'scrape.py', 'test_moore.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   workflow_dispatch:
   schedule:
     - cron: '35 14 * * 1'
@@ -16,18 +16,95 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install PDF text extraction
+        run: sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Run offline tests
-        run: python3 -m unittest -v test_cumberland_planning_review
+        run: python3 -m unittest -v test_cumberland_planning_review test_moore.MooreCountyTests.test_pinebluff_ocr_preserves_metadata_on_failure test_moore.MooreCountyTests.test_pinebluff_identity_fallback test_moore.MooreCountyTests.test_pinebluff_ocr_rejects_non_pdf test_moore.MooreCountyTests.test_pinebluff_scans_require_dated_header_and_cache_by_document
       - name: Generate source priority inventory
         run: python3 municipal_source_priorities.py > "$RUNNER_TEMP/municipal-source-priorities.json"
       - name: Check live sources and collect review candidates
         if: github.event_name != 'pull_request'
         run: python3 collect_cumberland_review.py --output "$RUNNER_TEMP/cumberland-review.json"
+      - name: Validate cached municipal PDF documents
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, tempfile
+          from pathlib import Path
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from civicclerk import file_url, valid_id
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = build_opener(NoRedirect())
+          report = {"publication_allowed": False, "documents": []}
+          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc"), ("carthage", None), ("pinebluff", None)):
+              state = json.loads(Path("data", slug, "state.json").read_text())
+              candidates = sorted(state["agendas"].values(), key=lambda r: r.get("meeting_date", ""), reverse=True)
+              for row in candidates[:3]:
+                  entry = {"town": slug, "id": row.get("id"), "status": "unverified"}
+                  report["documents"].append(entry)
+                  try:
+                      if tenant:
+                          fid = row.get("file_id")
+                          if not valid_id(fid) or row.get("file_url") != file_url(tenant, fid):
+                              raise ValueError("Unexpected source identity")
+                          url = file_url(tenant, fid)
+                      elif slug == "pinebluff":
+                          import re
+                          url = row.get("url", "")
+                          prefix = "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/"
+                          source = url.split("?")[0]
+                          if not source.startswith(prefix) or not re.fullmatch(r"[a-f0-9-]{36}/[^/]+\.pdf", source[len(prefix):], re.I):
+                              raise ValueError("Unexpected Pinebluff source identity")
+                      else:
+                          from urllib.parse import urlsplit, unquote
+                          url = row.get("url", "")
+                          parts = urlsplit(url)
+                          source_path = unquote(parts.path).lower()
+                          if parts.scheme != "https" or parts.netloc != "www.townofcarthage.org" or not source_path.endswith(".pdf") or not any(p in source_path for p in ("/planning-board/agendas/", "/boc-files/")):
+                              raise ValueError("Unexpected Carthage source identity")
+                      with opener.open(Request(url, headers={"User-Agent": "NextNearby public document review"}), timeout=12) as response:
+                          raw = response.read(12 * 1024 * 1024 + 1)
+                      if len(raw) > 12 * 1024 * 1024 or not raw.lstrip().startswith(b"%PDF-"):
+                          raise ValueError("Invalid or oversized PDF")
+                      with tempfile.TemporaryDirectory() as tmp:
+                          pdf = Path(tmp) / "agenda.pdf"
+                          pdf.write_bytes(raw)
+                          result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=12, check=True)
+                          extracted = result.stdout.strip()
+                          if slug == "pinebluff" and len(extracted) < 100:
+                              import re
+                              info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, timeout=10, check=True).stdout
+                              match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+                              pages = int(match.group(1)) if match else 0
+                              if not 1 <= pages <= 5:
+                                  raise ValueError("Scan exceeds review page limit")
+                              prefix = Path(tmp) / "page"
+                              subprocess.run(["pdftoppm", "-scale-to", "1800", "-png", str(pdf), str(prefix)], capture_output=True, timeout=25, check=True)
+                              images = sorted(Path(tmp).glob("page-*.png"))
+                              if len(images) != pages:
+                                  raise ValueError("Incomplete scan rendering")
+                              texts = [subprocess.run(["tesseract", str(image), "stdout"], capture_output=True, text=True, timeout=20, check=True).stdout.strip() for image in images]
+                              if any(len(text) < 30 for text in texts):
+                                  raise ValueError("Unreadable scanned page")
+                              extracted = "\n".join(texts)
+                              entry["ocr_pages"] = pages
+                          entry["text_characters"] = len(extracted)
+                          entry["status"] = "readable_pdf" if len(extracted) >= 100 else "manual_review"
+                  except Exception as exc:
+                      entry["error_type"] = type(exc).__name__
+                      if isinstance(getattr(exc, "code", None), int):
+                          entry["http_status"] = exc.code
+          output = Path(os.environ["RUNNER_TEMP"]) / "civicclerk-review.json"
+          output.write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
       - name: Preserve review artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,5 +113,6 @@ jobs:
           path: |
             ${{ runner.temp }}/municipal-source-priorities.json
             ${{ runner.temp }}/cumberland-review.json
+            ${{ runner.temp }}/civicclerk-review.json
           retention-days: 14
           if-no-files-found: warn

@@ -11,8 +11,7 @@
       "Planning Board",
       "Board of Adjustment",
       "Historic District Commission"
-    ],
-    "metadata_only": true
+    ]
   },
   "meetings": {
     "type": "civicclerk"
@@ -59,7 +58,7 @@
         "Historic District Commission"
       ]
     ],
-    "agenda_note": "Agenda links only; verify meeting details with the official village portal.",
+    "agenda_note": "Extracted agenda references are leads, not verified project approvals. Confirm details with the official village portal.",
     "research_links": [
       [
         "Local planning and project information",
@@ -71,7 +70,6 @@
       ]
     ],
     "meeting_label": "Meetings and agendas",
-    "moore": true,
-    "agenda_links_only": true
+    "moore": true
   }
 }

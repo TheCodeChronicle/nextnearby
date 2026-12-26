@@ -19,6 +19,13 @@ class SourceRecovery(unittest.TestCase):
         events=[dict(base,EventId=i,EventAgendaStatusName=status) for i,status in enumerate(("Hidden"," hidden ","Final",None))]
         self.assertEqual([a["id"] for a in legistar.listings(events)],["lg2","lg3"])
 
+    def test_sandhills_announcement_geography(self):
+        for town in ("Raeford", "Pinehurst", "Southern Pines", "Spring Lake", "Red Springs", "Vass"):
+            self.assertTrue(leads.local_headline("New restaurant opens in "+town+", North Carolina", "QSR Magazine"))
+            self.assertFalse(leads.local_headline("New restaurant opens in "+town, "QSR Magazine"))
+        self.assertFalse(leads.local_headline("Restaurant opens in Seattle, Washington", "QSR Magazine"))
+        self.assertTrue(leads.local_headline("New restaurant opens in Moore County", "QSR Magazine"))
+
     def test_chamber(self):
         def item(slug,title):
             return f'<item><title>{title}</title><link>https://members.fuquay-varina.com/events/details/{slug}</link></item>'
