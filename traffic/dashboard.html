@@ -1485,6 +1485,7 @@ async function dataHealthLoad(){
   audit.append(heading,areas);
  }
  if(!audit.childElementCount)audit.textContent='No connection audit entries available.';const root=el('dataHealthCards');root.replaceChildren();
+ if(d.coverageOverview){const c=d.coverageOverview;for(const [k,v] of [['Areas in source reports',c.reportedAreas],['Areas needing attention',c.areasNeedingAttention],['Reported sources',c.reportedSources],['Sources needing attention',c.sourcesNeedingAttention],['Urgent repair tasks',c.highPriorityTasks]])seoMetric(root,k,v.toLocaleString());}
  for(const [k,v] of [['Source errors',d.counts.source_error],['Unconnected sources',d.counts.not_connected],['County alternative available',d.summary.countyBacked],['No available alternative listed',d.summary.withoutAlternative],['Missing project sources',d.summary.missingSources],['Date conflicts',d.summary.dateConflicts],['Business reviews due',d.summary.reviewDue],['Town checks over 7 days / unknown',d.summary.staleTowns],['Broken town links',d.summary.brokenLinks]])seoMetric(root,k,v.toLocaleString());
  const quality=d.quality;if(quality){
  const panel=el('qualityReview');panel.replaceChildren();
