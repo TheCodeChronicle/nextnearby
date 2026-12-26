@@ -929,6 +929,29 @@ async function seoLoad(){
  for(const [label,value] of [['Sitemap targets',d.total],['Generated pages',d.generated],['Matching canonicals',d.canonicalCount??'—'],['Structured pages',d.structuredPages??'—'],['No inbound links',d.unlinked?.length??'—'],['Technical issues',d.issues.length],['Duplicate title groups',d.duplicateTitles.length]])seoMetric(cards,label,value.toLocaleString());
  el('seoStatus').textContent='Build audit · '+new Date(d.built).toLocaleString()+' · not Google indexing data.';
  const issues=el('seoIssues');issues.replaceChildren();
+ const gaps=node('section','',issues);node('h3','Content and discovery review',gaps);
+ node('p','These build-audit signals identify pages to review, not confirmed missing content or Google ranking problems.',gaps);
+ const opportunities=d.contentOpportunities;
+ if(!opportunities)node('p','The published build does not yet provide content opportunity data.',gaps);
+ else{
+  const definitions=[['shortTitles','Short titles','Check whether the title describes the location and subject.'],['longTitles','Long titles','Put the most useful information first; shorten only where clarity improves.'],['shortDescriptions','Short descriptions','Check whether the summary explains what the page contains.'],['longDescriptions','Long descriptions','Review for concise, accurate summaries.'],['duplicateDescriptions','Repeated descriptions','Review whether distinct pages need distinct summaries.'],['deepPages','Pages more than three links from home','Add relevant links from existing public directories or town pages.']];
+  for(const [key,label,advice] of definitions){
+   const item=opportunities[key];if(!item||!Number.isFinite(item.count))continue;
+   const detail=node('details','',gaps);node('summary',label+' · '+item.count.toLocaleString(),detail);
+   node('p',advice,detail);
+   if(!item.count){node('p','No examples flagged by this check.',detail);continue;}
+   const list=node('ul','',detail);
+   for(const example of (Array.isArray(item.examples)?item.examples:[]).slice(0,10)){
+    const routes=Array.isArray(example.routes)?example.routes.slice(0,5):[example.route];
+    const li=node('li','',list);
+    for(const route of routes){if(typeof route!=='string'||!/^\/[a-z0-9/-]*$/.test(route))continue;const p=node('p','',li),a=node('a',route,p);a.href='https://nextnearby.onrender.com'+route;a.target='_blank';a.rel='noreferrer';}
+    if(Number.isFinite(example.length))node('small',example.length+' characters',li);
+    if(Number.isFinite(example.clicks))node('small',example.clicks+' links from home',li);
+   }
+   node('small','Showing up to 10 examples; download the technical report for the full retained sample.',detail);
+  }
+ }
+
  if(d.live){
  node('h3','Live website checks',issues);
  node('small',d.live.scope+' Checked '+new Date(d.live.checked).toLocaleString(),issues);
