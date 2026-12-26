@@ -3,6 +3,14 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '41 14 * * 1'
+  pull_request:
+    paths:
+      - '.github/workflows/recovery-drill.yml'
+      - 'offline_recovery.py'
+      - 'test_offline_recovery.py'
+      - 'protected_backup.py'
+      - 'commercial_backup.py'
+      - 'RECOVERY.md'
   push:
     branches: [main]
     paths:
@@ -11,6 +19,8 @@ on:
       - 'protected_backup.py'
       - 'test_commercial_backup.py'
       - 'test_protected_backup.py'
+      - 'offline_recovery.py'
+      - 'test_offline_recovery.py'
       - 'recovery_drill.py'
       - 'ops/nn_recovery_v1.sql'
       - 'RECOVERY.md'
@@ -26,6 +36,6 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m pip install 'cryptography>=46,<51'
-      - run: python3 -m unittest -v test_commercial_backup test_protected_backup test_recovery_drill
+      - run: python3 -m unittest -v test_commercial_backup test_protected_backup test_recovery_drill test_offline_recovery
       - name: Verify public snapshot restoration
         run: python3 recovery_drill.py
