@@ -1,9 +1,117 @@
 {
   "agenda_checked": "2026-12-25",
   "agenda_errors": 0,
-  "agenda_result_count": 18,
+  "agenda_result_count": 27,
   "agenda_success": "2026-12-25",
   "agendas": {
+    "cc400": {
+      "baseline": false,
+      "board": "Planning Board",
+      "file_id": 1531,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1531,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc400",
+      "items": [
+        {
+          "acres": "2.85",
+          "address": null,
+          "case": "REZ Z-03-26 Request to Rezone 2.85 Acres on Old US Hwy 1 from General Business (GB) to General",
+          "context": "Z-03-26 Request to Rezone 2.85 Acres on Old US Hwy 1 from General Business (GB) to General Business Conditional District (GB-CD) to Allow the Development of a Three-Story, Mixed Use Building UNFINISHED BUSINESS NEW BUSINESS ADJOURNMENT",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-23",
+      "ti": true,
+      "title": "Planning Board Regular Meeting",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/400/files/agenda/1531",
+      "web_checked": true
+    },
+    "cc429": {
+      "baseline": false,
+      "board": "Historic District Commission",
+      "file_id": 1520,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=1520,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc429",
+      "items": [],
+      "meeting_date": "2026-07-09",
+      "ti": true,
+      "title": "Historic District Commission",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/429/files/agenda/1520",
+      "web_checked": true
+    },
+    "cc482": {
+      "baseline": false,
+      "board": "Town Council",
+      "file_id": 2541,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2541,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc482",
+      "items": [
+        {
+          "acres": "13.935",
+          "address": null,
+          "case": "ANX Approve Resolution #1156 - Directing the Clerk to Investigate an Annexation Petition Recei",
+          "context": "Approve Resolution #1156 - Directing the Clerk to Investigate an Annexation Petition Received Under G.S. 160A-31 Chandler Pond Properties, LLC, is requesting to annex approximately 13.935 acres",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Ace Hardware Planned Development Phase 3B (File #PD-04-26) Rhetson Companies requests appr",
+          "context": "Ace Hardware Planned Development Phase 3B (File #PD-04-26) Rhetson Companies requests approval of a Preliminary Development Plan (PDP) for Phase 3B of the Southern Pines Ace Hardware Conceptual Development Plan (CDP) that is located near the Moore County Airport. The proposal consists of a \u00b12,537-sq",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-07-28",
+      "ti": true,
+      "title": "Town Council Business Meeting",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/482/files/agenda/2541",
+      "web_checked": true
+    },
+    "cc483": {
+      "baseline": false,
+      "board": "Town Council",
+      "file_id": 2551,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2551,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc483",
+      "items": [
+        {
+          "acres": "13.935",
+          "address": null,
+          "case": "ANX Approve Resolution #1159 - Setting a Public Hearing Date for Annexation Petition AX-03-26",
+          "context": "Approve Resolution #1159 - Setting a Public Hearing Date for Annexation Petition AX-03-26: Chandler Pond Properties, LLC.; NC Hwy 22 Chandler Pond Properties, LLC. County is petitioning the Town of Southern Pines for annexation of +/- 13.935 acres of land. Per Resolution #1158 - Directing the Clerk ",
+          "pins": []
+        },
+        {
+          "acres": "2.85",
+          "address": "1039 Old US Hwy",
+          "case": "REZ Rezoning 2.85 Acres at 1039 Old US Hwy 1 to Neighborhood Business Conditional District (Z",
+          "context": "Rezoning 2.85 Acres at 1039 Old US Hwy 1 to Neighborhood Business Conditional District (Z-03-26) A request from Rhetson Capital, LLC to rezone approximately 2.85 acres at 1039 Old U.S. Highway 1 from General Business (GB) to Neighborhood Business Conditional Zoning (NB-CD) to allow redevelopment of ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Hawthorne at Southern Pines Apartments Architectural Compliance Permit Modification (AR-10",
+          "context": "Hawthorne at Southern Pines Apartments Architectural Compliance Permit Modification (AR-10-26) Paul Saathoff of V3 Southeast, on behalf of Southern Pines Apartments, LLC, is applying to make modifications to the approved Architectural Compliance Permit for Hawthorne at Southern Pines Apartments. Haw",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Written Decision for Ace Hardware Phase 3B Preliminary Development Plan (PD-04-26) Plannin",
+          "context": "Written Decision for Ace Hardware Phase 3B Preliminary Development Plan (PD-04-26) Planning staff has prepared a draft Written Decision summarizing Town Council approval of a Preliminary Development Plan (PDP) for Ace Hardware Phase 3B",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-08-11",
+      "ti": true,
+      "title": "Town Council Business Meeting",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/483/files/agenda/2551",
+      "web_checked": true
+    },
     "cc484": {
       "baseline": true,
       "board": "Town Council",
@@ -113,10 +221,10 @@
       "id": "cc495",
       "items": [],
       "meeting_date": "2026-08-25",
-      "metadata_only": true,
       "ti": true,
       "title": "Town Council Work Session",
-      "url": "https://southernpinesnc.portal.civicclerk.com/event/495/files/agenda/2557"
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/495/files/agenda/2557",
+      "web_checked": true
     },
     "cc496": {
       "baseline": true,
@@ -199,10 +307,24 @@
       "id": "cc605",
       "items": [],
       "meeting_date": "2026-08-25",
-      "metadata_only": true,
       "ti": true,
       "title": "Technical Review Committee",
-      "url": "https://southernpinesnc.portal.civicclerk.com/event/605/files/agenda/2560"
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/605/files/agenda/2560",
+      "web_checked": true
+    },
+    "cc656": {
+      "baseline": false,
+      "board": "Historic District Commission",
+      "file_id": 2553,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2553,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc656",
+      "items": [],
+      "meeting_date": "2026-08-13",
+      "ti": true,
+      "title": "Historic District Commission",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/656/files/agenda/2553",
+      "web_checked": true
     },
     "cc657": {
       "baseline": true,
@@ -213,10 +335,10 @@
       "id": "cc657",
       "items": [],
       "meeting_date": "2026-08-20",
-      "metadata_only": true,
       "ti": true,
       "title": "Planning Board Regular Meeting",
-      "url": "https://southernpinesnc.portal.civicclerk.com/event/657/files/agenda/2555"
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/657/files/agenda/2555",
+      "web_checked": true
     },
     "cc659": {
       "baseline": true,
@@ -266,6 +388,20 @@
       "ti": true,
       "title": "Planning Board Regular Meeting",
       "url": "https://southernpinesnc.portal.civicclerk.com/event/661/files/agenda/2646",
+      "web_checked": true
+    },
+    "cc670": {
+      "baseline": false,
+      "board": "Technical Review Committee",
+      "file_id": 2544,
+      "file_url": "https://southernpinesnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=2544,plainText=false)",
+      "first_seen": "2026-12-25",
+      "id": "cc670",
+      "items": [],
+      "meeting_date": "2026-08-04",
+      "ti": true,
+      "title": "Technical Review Committee",
+      "url": "https://southernpinesnc.portal.civicclerk.com/event/670/files/agenda/2544",
       "web_checked": true
     },
     "cc675": {
