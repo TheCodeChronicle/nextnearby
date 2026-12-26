@@ -72,17 +72,18 @@ def generate(root=ROOT):
             slug = towns.get(place["name"].casefold())
             label = esc(place["name"])
             counties = " · ".join(county_link(c, "../../") for c in place["counties"])
-            link = f'<a href="../../{esc(slug)}/">View existing town records</a>' if slug else '<span>Research integration pending</span>'
+            coverage = "Town records available" if slug else "Directory only"
+            link = f'<a class="nn-county-cta" href="../../{esc(slug)}/">Explore {label} <span aria-hidden="true">→</span></a>' if slug else f'<a class="nn-county-cta" href="../../{county_path(place["primary_county"])}#{pid}">Town details <span aria-hidden="true">→</span></a>'
             if place["type"] == "unincorporated_community":
-                link = "<span>Unincorporated community</span>"
-            elif not slug:
-                link = f'<a href="../../{county_path(place["primary_county"])}#{pid}">Directory only · Town details</a>'
-            cards.append(f'<article data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p>{counties}</p>{link}</article>')
+                coverage = "Unincorporated community"
+                link = ""
+            cards.append(f'<article class="nn-county-card nn-region-community" data-coverage="{"available" if slug else "directory"}" data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p class="nn-region-counties">{counties}</p><p class="nn-county-coverage">{coverage}</p>{link}</article>')
         folder = output / rid
         folder.mkdir(exist_ok=True)
-        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{intro}{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
-        options.append(f'<article><h2><a href="{esc(rid)}/">{esc(region["name"])}</a></h2><p>{status} · {len(cards)} designated locations</p></article>')
-    (output / "index.html").write_text(page("Explore North Carolina", '<p><a href="../counties/">Browse all 100 NC counties</a> · Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
+        (folder / "index.html").write_text(page(region["name"], f'<p>{status}. Existing shared town pages may have incomplete coverage.</p>{intro}{reviews(root,rid)}<label for="query">Find a town or county</label><input id="query" type="search"><p id="count" role="status"></p><div class="grid nn-county-grid">{"".join(cards)}</div>', "../../"), encoding="utf-8")
+        available = sum(catalog["places"][pid]["name"].casefold() in towns for pid in region["place_ids"])
+        options.append(f'<article class="nn-county-card" data-coverage="{"active" if region["status"] == "active" else "directory"}"><h2><a href="{esc(rid)}/">{esc(region["name"])}</a></h2><p class="nn-county-coverage">{status}</p><div class="nn-county-stats"><div><strong>{len(cards)}</strong><span>Designated locations</span></div><div><strong>{available}</strong><span>Town pages</span></div></div><a class="nn-county-cta" href="{esc(rid)}/">Explore region <span aria-hidden="true">→</span></a></article>')
+    (output / "index.html").write_text(page("Explore North Carolina", '<p><a href="../counties/">Browse all 100 NC counties</a> · Choose your region. Planned markets do not yet have full research coverage.</p><div class="grid nn-county-grid">' + "".join(options) + "</div>", "../"), encoding="utf-8")
 
 def page(title, body, base):
     active = "businesses" if title == "New & Upcoming Businesses" else "search" if title == "Search developments" else "map" if title == "Explore development map" else "saved" if title == "Saved developments" else "updates" if title == "Development updates" else "regions"

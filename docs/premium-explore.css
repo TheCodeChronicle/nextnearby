@@ -267,3 +267,8 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
 .premium-explore .nn-county-filter select{width:100%}
 @media(min-width:650px){.premium-explore .nn-county-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px){.premium-explore .nn-county-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* NN-UI-05 — regional community cards */
+.premium-explore .nn-region-community[data-coverage=available] .nn-county-coverage{color:var(--brand);font-weight:650}
+.premium-explore .nn-region-counties{margin:0;line-height:1.4}
+.premium-explore .nn-region-counties a{padding:4px 0}
