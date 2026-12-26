@@ -19,9 +19,9 @@ SOURCES={
 }
 AGENT="WakeWatchPublicRecords/1.0"
 SIGNAL=re.compile(r"\b(?:opening|opens|opened|coming soon|coming to|new location|new restaurant|new store|expansion|breaks ground|groundbreaking|new retail|new lease|grand opening|ribbon cutting|set to open|plans to open|will open|first location|second location|relocates|coming this|coming next)\b",re.I)
-LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Fayetteville|Cumberland County|Hope Mills|Mebane|Alamance County|Haw River|Graham|Burlington|Four Oaks|Apex|Coats|Dunn|Benson|Kenly|Selma|Broadway|Durham County|Chatham County|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
+LOCAL=re.compile(r"\b(?:Raleigh|Durham|Cary|Fuquay[- ]Varina|Holly Springs|Morrisville|Knightdale|Wendell|Zebulon|Rolesville|Wake Forest|Garner|Chapel Hill|Carrboro|Hillsborough|Pittsboro|Smithfield|Clayton|Sanford|Lillington|Angier|Archer Lodge|Fayetteville|Cumberland County|Hope Mills|Spring Lake|Stedman|Eastover|Godwin|Falcon|Linden|Wade|Fort Liberty|Fort Bragg|Raeford|Hoke County|Carthage|Southern Pines|Pinehurst|Aberdeen|Vass|Whispering Pines|Pinebluff|Robbins|Taylortown|Foxfire Village|Moore County|Lumberton|Pembroke|Red Springs|Robeson County|Mebane|Alamance County|Haw River|Graham|Burlington|Four Oaks|Apex|Coats|Dunn|Benson|Kenly|Selma|Broadway|Durham County|Chatham County|Johnston County|Harnett County|Lee County|Orange County|Wake County|Research Triangle)\b",re.I)
 # National feeds require regional evidence for ambiguous place names.
-REGIONAL=re.compile(r"\b(?:North Carolina|N\.?C\.?|Research Triangle|Raleigh-Durham|Fuquay[- ]Varina|Harnett County|Johnston County|Wake County)\b",re.I)
+REGIONAL=re.compile(r"\b(?:North Carolina|N\.?C\.?|Research Triangle|Raleigh-Durham|Fuquay[- ]Varina|Harnett County|Johnston County|Wake County|Cumberland County|Hoke County|Moore County|Robeson County)\b",re.I)
 def local_headline(title,source):
     if not LOCAL.search(title): return False
     if source=="QSR Magazine" and not REGIONAL.search(title):
