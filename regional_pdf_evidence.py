@@ -50,11 +50,17 @@ def evidence(text):
             break
     return snippets
 
-def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS,include_standard=False):
+def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS,include_standard=False,batch=0):
     if report.get("publication_allowed") is not False:
         raise ValueError("Expected review-only report")
     if not 0<=limit<=MAX_DOCUMENTS:
         raise ValueError("Invalid extraction limit")
+    if not isinstance(batch,int) or batch<0:
+        raise ValueError("Invalid batch")
+    eligible=[r for r in report["records"] if include_standard or r.get("review_priority") in ("high","medium")]
+    batch_count=(len(eligible)+limit-1)//limit if limit else 0
+    batch_index=batch%batch_count if batch_count else 0
+    selected={r["url"] for r in eligible[batch_index*limit:(batch_index+1)*limit]}
     rows=[]
     attempted=0
     restricted_hosts=set()
@@ -66,7 +72,7 @@ def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS,include_standard=False):
         host=urlsplit(row["url"]).hostname
         if host in restricted_hosts:
             row["pdf_evidence_status"]="skipped_access_restricted"
-        elif attempted<limit and (include_standard or row.get("review_priority") in ("high","medium")):
+        elif attempted<limit and row["url"] in selected:
             attempted+=1
             try:
                 text=loader(row["url"])
@@ -86,5 +92,6 @@ def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS,include_standard=False):
                 row["pdf_evidence_error"]=type(exc).__name__
         rows.append(row)
     return dict(report,records=rows,pdf_extraction_attempted=attempted,
+                pdf_batch_index=batch_index,pdf_batch_count=batch_count,
                 pdf_extraction_outcomes=dict(Counter(r['pdf_evidence_status'] for r in rows)),
                 pdf_evidence_snippet_count=sum(len(r.get('pdf_evidence',[])) for r in rows))
