@@ -46,5 +46,26 @@ def candidates(root=ROOT):
                          "record_count": len(records), "candidate_links": links})
     return sorted(rows, key=lambda r: (r["record_count"], r["slug"], r["source"]))
 
+def shared_sources(rows):
+    """Group exact official Cumberland planning references once; retain town attribution for review."""
+    host = "www.cumberlandcountync.gov"
+    prefix = "/departments/planning-group/planning-and-inspections/"
+    allowed = {prefix + "public-notices", prefix + "boards/planning-board",
+               prefix + "boards/planning-board/joint-planning-board-calendar"}
+    grouped = {}
+    for row in rows:
+        if row["county"] != "Cumberland":
+            continue
+        for link in row["candidate_links"]:
+            u = urlsplit(link["url"])
+            if u.scheme != "https" or u.netloc != host or u.path.rstrip("/") not in allowed or u.query or u.fragment:
+                continue
+            key = "https://" + host + u.path.rstrip("/")
+            item = grouped.setdefault(key, {"url": key, "towns": set(), "purpose": "Planning notice discovery only"})
+            item["towns"].add(row["slug"])
+    return [dict(item, towns=sorted(item["towns"]), review_required=True)
+            for _, item in sorted(grouped.items())]
+
 if __name__ == "__main__":
-    print(json.dumps({"scope": "Offline configuration audit; candidate links are not verified feeds.", "priorities": candidates()}, indent=2))
+    rows = candidates()
+    print(json.dumps({"scope": "Offline configuration audit; candidate links are not verified feeds.", "priorities": rows, "shared_sources": shared_sources(rows)}, indent=2))
