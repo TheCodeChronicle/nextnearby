@@ -1,5 +1,7 @@
 import unittest
-from collect_regional_review import discover, collect
+from collect_regional_review import discover, collect, SameOriginRedirect
+from urllib.request import Request
+from urllib.error import HTTPError
 from vass_meeting_documents import discover as vass
 class RegionalTests(unittest.TestCase):
     def test_links(self):
@@ -19,6 +21,29 @@ class RegionalTests(unittest.TestCase):
         self.assertFalse(report["publication_allowed"])
         self.assertIsNone(report["records"][0]["jurisdiction"])
         self.assertEqual(report["records"][0]["review_status"],"pending_manual_review")
+    def test_direct_pdf(self):
+        url="https://www.moorecountync.gov/DocumentCenter/View/3272/TOWN-OF-TAYLORTOWN"
+        report=collect([{"url":url,"areas":["Taylortown"]}],lambda _:{"pdf_url":url})
+        self.assertEqual(report["record_count"],1)
+        self.assertIsNone(report["records"][0]["jurisdiction"])
+        self.assertFalse(report["publication_allowed"])
+
+    def test_restricted_source(self):
+        url="https://www.vwpnc.org/agenda.aspx"
+        def fail(_):
+            raise HTTPError(url,403,"Forbidden",None,None)
+        report=collect([{"url":url,"areas":[]}],fail)
+        self.assertEqual(report["sources"][0]["status"],"access_restricted")
+        self.assertEqual(report["sources"][0]["http_status"],403)
+
+    def test_redirect_policy(self):
+        handler=SameOriginRedirect()
+        req=Request("https://www.vwpnc.org/agenda.aspx")
+        self.assertIsNone(handler.redirect_request(req,None,301,"Moved",{},"https://example.org/agenda.aspx"))
+        self.assertIsNone(handler.redirect_request(req,None,301,"Moved",{},"http://www.vwpnc.org/agenda.aspx"))
+        approved=handler.redirect_request(req,None,301,"Moved",{},"https://www.vwpnc.org/agendas")
+        self.assertEqual(approved.full_url,"https://www.vwpnc.org/agendas")
+
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
         report=collect([{"url":"https://www.vwpnc.org/agenda.aspx","areas":[]}],fail)
