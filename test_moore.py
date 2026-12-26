@@ -87,6 +87,36 @@ class MooreCountyTests(unittest.TestCase):
         self.assertTrue(cached[0]["url"].endswith("?ver=2"))
         self.assertEqual(pdflist.pinebluff_agendas(page,{},lambda url:b"",lambda data:"Minutes November 19, 2026"),([],1))
 
+    def test_pinebluff_ocr_preserves_metadata_on_failure(self):
+        from unittest.mock import patch
+        from copy import deepcopy
+        day = date(2026, 12, 18)
+        old = dict(id="pinebluff-test", url="https://example.org/agenda.pdf",
+                   meeting_date="2026-12-09", board="Board of Commissioners",
+                   title="Regular board meeting", metadata_only=True,
+                   first_seen="2026-12-18", baseline=True, items=[], ti=True)
+        state = {"agendas": {old["id"]: deepcopy(old)}}
+        listing = dict(old, format="pinebluff_ocr")
+        listing.pop("metadata_only")
+        wrong = "Town of Pinebluff Regular Meeting of the Board December 10, 2026 AGENDA"
+        with patch("pdflist.pinebluff_full_text", return_value=wrong):
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+        self.assertEqual(state["agendas"][old["id"]],old)
+        with patch("pdflist.pinebluff_full_text", side_effect=ValueError("Unreadable scan")):
+            self.assertEqual(scrape.update(state,[listing],day,lambda _:b"pdf"),[])
+        self.assertEqual(state["agendas"][old["id"]],old)
+        correct = "Town of Pinebluff Regular Meeting of the Board December 9, 2026 AGENDA"
+        with patch("pdflist.pinebluff_full_text", return_value=correct):
+            self.assertEqual(len(scrape.update(state,[listing],day,lambda _:b"pdf")),1)
+        row = state["agendas"][old["id"]]
+        self.assertFalse(row.get("metadata_only"))
+        self.assertEqual(row["first_seen"],old["first_seen"])
+        self.assertEqual(row["baseline"],old["baseline"])
+
+    def test_pinebluff_ocr_rejects_non_pdf(self):
+        with self.assertRaises(ValueError):
+            pdflist.pinebluff_full_text(b"<html>not a document</html>")
+
     def test_moore_and_montgomery_coverage(self):
         from municipal_directory import regional_groups, roster
         towns = [json.loads(path.read_text()) for path in (ROOT/"towns").glob("*.json")]

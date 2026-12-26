@@ -7,7 +7,8 @@
     "type": "pdflist",
     "page": "https://townofpinebluffnc.org/meeting-agendas",
     "format": "pinebluff_agendas",
-    "board": "Board of Commissioners"
+    "board": "Board of Commissioners",
+    "full_ocr": true
   },
   "meetings": {
     "type": "pdflist"
@@ -54,7 +55,7 @@
         "Historic District Commission"
       ]
     ],
-    "agenda_note": null,
+    "agenda_note": "Scanned agenda references are preliminary leads; confirm wording and meeting decisions in the official document.",
     "research_links": [
       [
         "Local planning and project information",
@@ -66,7 +67,6 @@
       ]
     ],
     "meeting_label": "Meetings and agendas",
-    "moore": true,
-    "agenda_links_only": true
+    "moore": true
   }
 }

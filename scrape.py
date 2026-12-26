@@ -497,7 +497,13 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
             if not u:
                 continue
             try:
-                text = text_fn(fetch_fn(u))
+                raw = fetch_fn(u)
+                if a.get("format") == "pinebluff_ocr":
+                    text = pdflist.pinebluff_full_text(raw)
+                    if pdflist.name_date(" ".join(text.split())[:240]) != a["meeting_date"] or not re.search(r"\bagenda\b", text[:500], re.I):
+                        raise ValueError("Pinebluff agenda identity not confirmed")
+                else:
+                    text = text_fn(raw)
                 if a.get("format") in ("durham_council","durham_board") and not re.search(r"\bagenda\b",text,re.I):
                     raise ValueError("Unexpected Durham agenda content")
                 if a["id"].startswith(("rss", "cc")) and not text.strip():
@@ -722,6 +728,10 @@ def run_town(slug, today):
                     if source.get("format") == "pinebluff_agendas":
                         found, failures = pdflist.pinebluff_agendas(page, state["agendas"], fetch)
                         state["agenda_errors"] += failures
+                        if source.get("full_ocr"):
+                            for entry in found:
+                                entry.pop("metadata_only", None)
+                                entry["format"] = "pinebluff_ocr"
                     elif source.get("format") == "carthage_packets":
                         found = pdflist.carthage_packets(page, town["base"])
                     elif source.get("format") == "harnett_planning":
