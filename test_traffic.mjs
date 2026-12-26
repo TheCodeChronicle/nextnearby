@@ -52,7 +52,7 @@ try{
   assert.equal(!!banner,saved===null);
   if(!hasFooter)assert(appended[0].childNodes[0].href.endsWith('privacy/#preferences'));
   if(banner){
-   assert.deepEqual(payloads,[{event:'view',page:'clayton',aggregate:1}]);
+   assert.deepEqual(payloads,[]);
    const buttons=created.filter(n=>n.tag==='button');
    assert.equal(buttons.length,5);
    assert.equal(buttons[0].textContent,'Accept all');assert.equal(buttons[1].textContent,'Essential only');
@@ -65,25 +65,25 @@ try{
    toggle.checked=hasFooter;
    buttons[3].onclick();
    assert(banner.removed);
-   if(hasFooter){assert(Number(preference)>Date.now());assert(payloads.some(p=>p.consent===1&&p.afterBasic===1));}
-   else{assert.equal(preference,'0');assert.equal(payloads.length,1);}
+   if(hasFooter){assert(Number(preference)>Date.now());assert(payloads.some(p=>p.consent===1&&!p.afterBasic));}
+   else{assert.equal(preference,'0');assert.equal(payloads.length,0);}
   }
  }
  const minimal=[];
  const fresh={getItem:()=>null,setItem:()=>{throw Error('basic analytics must not write storage')}};
  const basicContext={...context,localStorage:fresh,window:{addEventListener:on},fetch:async(url,options)=>{assert.equal(options.credentials,'omit');assert.equal(options.referrerPolicy,'no-referrer');minimal.push(JSON.parse(options.body))}};
  vm.runInNewContext(script,basicContext);handlers.pageshow({persisted:false});handlers.pagehide();
- assert.equal(minimal.length,1);
- assert.deepEqual(minimal[0],{event:'view',page:'clayton',aggregate:1});
+ assert.equal(minimal.length,0);
+ const legacyMinimal={event:'view',page:'clayton',aggregate:1};
  const headers={origin,'cf-ipcountry':'US'};
  const post=(payload,h=headers)=>fetch(base+'/event',{method:'POST',headers:h,body:JSON.stringify(payload)});
- assert.equal((await post({...minimal[0],screen:'small'})).status,400);
- assert.equal((await post({...minimal[0],event:'browser'})).status,400);
- assert.equal((await post(minimal[0],{origin})).status,204);
- assert.equal((await post(minimal[0],{origin,'cf-ipcountry':'GB'})).status,204);
- assert.equal((await post(minimal[0],{...headers,'sec-gpc':'1'})).status,400);
- assert.equal((await post(minimal[0],{...headers,dnt:'1'})).status,400);
- assert.equal((await post(minimal[0])).status,204);
+ assert.equal((await post({...legacyMinimal,screen:'small'})).status,400);
+ assert.equal((await post({...legacyMinimal,event:'browser'})).status,400);
+ assert.equal((await post(legacyMinimal,{origin})).status,204);
+ assert.equal((await post(legacyMinimal,{origin,'cf-ipcountry':'GB'})).status,204);
+ assert.equal((await post(legacyMinimal,{...headers,'sec-gpc':'1'})).status,400);
+ assert.equal((await post(legacyMinimal,{...headers,dnt:'1'})).status,400);
+ assert.equal((await post(legacyMinimal)).status,204);
  const followUp={event:'view',page:'radar',via:'entry',screen:'small',consent:1,afterBasic:1};
  for(const geo of ['US','GB']){
   const h={origin,'cf-ipcountry':geo};
@@ -93,19 +93,19 @@ try{
  }
  assert.equal((await post({...followUp,consent:0})).status,400);
  const basicReport=await (await fetch(base+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
- assert.equal(basicReport.basicMode,'US-only');
+ assert.equal(basicReport.basicMode,'off');
  const radar=basicReport.rows.filter(r=>r[2]==='radar');
  assert.equal(radar.reduce((n,r)=>n+r[4],0),2);
- assert.equal(radar.filter(r=>r[3]==='aggregate').length,1);
+ assert.equal(radar.filter(r=>r[3]==='aggregate').length,0);
+ assert.equal(radar.filter(r=>r[3]==='entry'&&r[7]==='US').length,1);
  assert.equal(radar.filter(r=>r[3]==='entry'&&r[7]==='GB').length,1);
  const basicRows=basicReport.rows.filter(r=>r[3]==='aggregate'&&r[2]==='clayton');
- assert.equal(basicRows.length,1);
- assert.deepEqual(basicRows[0].slice(1),['view','clayton','aggregate',1,'unknown','','unknown']);
+ assert.equal(basicRows.length,0);
  for(const optout of ['0','1'])vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:{getItem:()=>optout}});
  vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},navigator:{globalPrivacyControl:true}});
  vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},navigator:{doNotTrack:'1'}});
  vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:{getItem:()=>{throw Error()}}});
- assert.equal(minimal.length,1);
+ assert.equal(minimal.length,0);
  let day='';
  const seen={getItem:k=>k==='nn-analytics-v1'?'9999999999999':day,setItem:(k,d)=>{day=d}};
  for(let i=0;i<2;i++)vm.runInNewContext(script,{...context,localStorage:seen,window:{addEventListener:on}});
@@ -126,7 +126,9 @@ try{
   run({getItem:()=> '0'});
   assert.equal(sent.length,0);
   run(fresh);
-  assert.deepEqual(sent,page?[{event:'view',page,aggregate:1}]:[]);
+  assert.deepEqual(sent,[]);
+  run(opt);
+  assert.deepEqual(sent.filter(p=>p.event==='view').map(p=>p.page),page?[page]:[]);
   if(page)assert(JSON.parse(readFileSync('traffic/pages.json')).includes(page));
  }
  console.log('PASS: traffic, privacy, history, validation and authenticated report');
@@ -173,9 +175,9 @@ try{
  assert.equal((await post({...item,eventKey:'12345678-1234-4234-8234-123456789abf'})).status,204);
  const snapshot=await (await fetch(host+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(snapshot.persistence,'durable');
- assert.equal(snapshot.writes.stored,2);
+ assert.equal(snapshot.writes.stored,1);
  assert.equal(snapshot.writes.duplicates,1);
- assert.equal(snapshot.writes.unconfirmed,3);
+ assert.equal(snapshot.writes.unconfirmed,2);
  assert.equal(snapshot.writes.temporary,0);
  assert(snapshot.writes.lastUnconfirmed);
  assert.deepEqual(snapshot.rows,[]);

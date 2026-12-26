@@ -1485,8 +1485,10 @@ async function infrastructureLoad(){
   const states={ready:'Ready',reachable:'Reachable',empty:'Reachable — no records returned',unavailable:'Unavailable',not_configured:'Not configured',not_verified:'Not verified'};
   for(const [label,key] of [['Owner identity','identity'],['Encrypted vault','vault'],['Analytics database','traffic'],['Google token storage','google']])seoMetric(root,label,states[d[key]]||'Unknown');
   for(const [label,key] of [['Confirmed writes','stored'],['Unconfirmed writes','unconfirmed'],['Temporary writes','temporary']])seoMetric(root,label,Number.isSafeInteger(d.analytics?.[key])?String(d.analytics[key]):'Unknown');
-  seoMetric(root,'Basic analytics policy',d.privacy?.aggregatePolicy==='US-only configured'?'US-only configured':'Off or unknown');
-  seoMetric(root,'Regional eligibility',states[d.privacy?.edgeEligibility]||'Unknown');
+  seoMetric(root,'Analytics policy',d.privacy?.collectionPolicy==='consent_only'?'Opt-in only — all regions':'Unknown');
+  seoMetric(root,'Basic analytics',d.privacy?.aggregatePolicy==='off'?'Disabled':'Unknown');
+  seoMetric(root,'Regional eligibility',d.privacy?.edgeEligibility==='not_required_for_consent_only'?'Not used to enable collection':'Unknown');
+  if(d.privacy?.legacySettingIgnored)seoMetric(root,'Legacy analytics setting','Ignored — consent still required');
   seoMetric(root,'Independent recovery drill',states[d.recovery?.independentRestore]||'Unknown');
   seoMetric(root,'Session storage',d.session?.status==='reachable'?'Database reachable — MFA only':d.session?.status==='disabled'?'Process memory':states[d.session?.status]||'Unknown');
   seoMetric(root,'Server restart',d.session?.restartRequiresLogin===true?'Sign-in required':d.session?.restartRequiresLogin===false?'Configured for same-tab MFA — live test pending':'Unknown');

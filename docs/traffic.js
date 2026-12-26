@@ -6,20 +6,7 @@
   function permitted(){
     try{return !blocked()&&Number(localStorage.getItem(choice))>Date.now()}catch{return false}
   }
-  // Only an undecided browser can use the minimal counter. A previous refusal
-  // or expired opt-in is never silently converted to permission.
-  function basicEligible(){
-    try{return !blocked()&&localStorage.getItem(choice)===null}catch{return false}
-  }
-  let basicAttempted=false;
-  function basicView(){
-    if(basicAttempted||!basicEligible()||document.prerendering)return;
-    basicAttempted=true;
-    try{fetch('https://nextnearby-traffic.onrender.com/event',{
-      method:'POST',body:JSON.stringify({event:'view',page,aggregate:1}),
-      credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store',keepalive:true
-    }).catch(()=>{})}catch{}
-  }
+  // Consent is required before any analytics request, including page counts.
   let base='https://nextnearby.onrender.com/';
   /* legacy-start */
   const sourceURL=new URL(location.href);
@@ -148,7 +135,7 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
       // Fresh random key per consented event only; not stored in browser storage.
       const eventKey=typeof globalThis.crypto?.randomUUID==='function'?globalThis.crypto.randomUUID():undefined;
       fetch('https://nextnearby-traffic.onrender.com/event',{
-        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,eventKey,...(event==='view'&&basicAttempted?{afterBasic:1}:{}),...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
+        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,eventKey,...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
     }catch{}
@@ -161,14 +148,13 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
   }
   function start(restored){
     if(active||document.prerendering)return;
-    if(!permitted()){basicView();return;}
+    if(!permitted())return;
     active=true;visible=0;since=null;visibility();
     let ref;
     try{ref=new URL(document.referrer)}catch{}
     const type=performance.getEntriesByType('navigation')[0]?.type;
     const via=restored||type==='back_forward'?'restored':type==='reload'?'reload':
       ref?.href.startsWith(base)?'internal':'entry';
-    // The server knows whether this page qualified for the earlier minimal count.
     send('view',via);watchSponsor();
     // Only the date stays in the browser. No token links today's counts to yesterday's.
     try{
@@ -209,7 +195,6 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
   window.addEventListener('click',click);
   window.addEventListener('auxclick',click);
   window.addEventListener('pagehide',()=>{
-    basicAttempted=false;
     if(!active)return;
     visibility();active=false;
     send('leave',visible<10000?'0-9s':visible<60000?'10-59s':visible<300000?'1-4m':'5m+');
