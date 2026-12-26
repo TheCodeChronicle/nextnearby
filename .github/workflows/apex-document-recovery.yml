@@ -1,0 +1,48 @@
+name: Apex document recovery verification
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'verify_apex_recovery.py'
+      - 'test_verify_apex_recovery.py'
+      - '.github/workflows/apex-document-recovery.yml'
+permissions:
+  contents: read
+concurrency:
+  group: apex-document-recovery
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test verifier
+        run: python3 -m unittest -v test_verify_apex_recovery
+      - name: Check candidate document signatures
+        run: python3 verify_apex_recovery.py > "$RUNNER_TEMP/apex-verification.json"
+      - name: Validate review hold and summarize
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from collections import Counter
+          from pathlib import Path
+          data=json.loads((Path(os.environ["RUNNER_TEMP"])/"apex-verification.json").read_text())
+          assert data["publication_allowed"] is False
+          assert 0 < len(data["records"]) <= 20
+          assert all(r["publication_allowed"] is False and r["claim_verified"] is False and r["content_verified"] is False for r in data["records"])
+          with open(os.environ["GITHUB_STEP_SUMMARY"],"a") as f:
+              f.write("## Apex candidate availability only\n\n")
+              for status,count in Counter(r["status"] for r in data["records"]).items():
+                  f.write(f"- {status}: {count}\n")
+              f.write("\nNo document contents or public project statuses verified or changed.\n")
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apex-document-verification
+          path: ${{ runner.temp }}/apex-verification.json
+          retention-days: 30
+          if-no-files-found: error
