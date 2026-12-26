@@ -1,0 +1,47 @@
+name: Carthage document review
+on:
+  pull_request:
+    paths:
+      - carthage_review.py
+      - test_carthage_review.py
+      - .github/workflows/carthage-review.yml
+  workflow_dispatch:
+  schedule:
+    - cron: '35 15 * * 2'
+permissions:
+  contents: read
+concurrency:
+  group: carthage-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_carthage_review
+      - run: python3 -m unittest discover
+  review:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Ensure PDF extraction available
+        run: |
+          if ! command -v pdftotext >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends poppler-utils
+          fi
+      - name: Collect review-only leads
+        run: python3 carthage_review.py --out "$RUNNER_TEMP/carthage-review.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carthage-review
+          path: ${{ runner.temp }}/carthage-review.json
+          retention-days: 14
