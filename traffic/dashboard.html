@@ -84,7 +84,7 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 #authMessage:empty{margin:8px 0}
 #authQR{display:block;background:white;border-radius:14px;margin:0 auto 18px;padding:8px;max-width:100%;height:auto}
 #manualSetup{user-select:all;word-break:break-all}
-#ownerCode{letter-spacing:.25em}
+#ownerCode{letter-spacing:.25em;font-size:24px;text-align:center;font-variant-numeric:tabular-nums;min-height:52px}
 #lockedImport{max-width:430px;margin:18px auto;text-align:center}
 #trafficFreshness{margin:14px 0;padding:16px;border-radius:14px;border:1px solid #304256;background:#17273a}
 #trafficFreshness h2{margin:0 0 6px;font-size:19px;color:#40d9b0}
@@ -1800,7 +1800,7 @@ function clearSetup(){
 async function sendAuth(path,body={},proof=attempt||token){
  const r=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',
  headers:{'Content-Type':'application/json',...(proof?{Authorization:'Bearer '+proof}:{})},body:JSON.stringify(body),keepalive:path==='logout'});
- if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Check your six-digit code. If it expired, start over.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
+ if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Code not accepted. Enter the newest six-digit code. If your verification session expired, return to sign in.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
  return r.json();
 }
 if(location.search==='?logout=unconfirmed')el('authMessage').textContent='This device is locked. Remote logout could not be confirmed. Sign in again on a trusted connection or allow the old session to expire.';
@@ -1915,7 +1915,7 @@ document.addEventListener('visibilitychange',resumeOwner);
 window.addEventListener('online',resumeOwner);
 async function submitAuth(path,form,data){
  const button=form.querySelector('button');
- if(button.disabled)return;
+ if(button.disabled||form.hidden)return;
  button.disabled=true;el('authMessage').textContent='Checking…';
  try{
   const reply=await sendAuth(path,data);
@@ -1961,6 +1961,7 @@ async function submitAuth(path,form,data){
 function bindAuth(id,path,fields){
  el(id).onsubmit=e=>{
   e.preventDefault();
+  if(el(id).hidden||el(id).querySelector('button').disabled)return;
   const data={};
   for(const [name,input] of Object.entries(fields)){
    data[name]=el(input).value;
@@ -1977,13 +1978,23 @@ bindAuth('login','login',{email:'ownerEmail',password:'ownerPassword'});
 bindAuth('recover','recover',{email:'recoverEmail',key:'recoverKey'});
 bindAuth('legacyForm','legacy',{key:'secret'});
 bindAuth('challenge','verify',{code:'ownerCode'});
+function submitCompleteCode(){
+ const form=el('challenge'),field=el('ownerCode');
+ if(form.hidden||!attempt||form.querySelector('button').disabled||!/^\d{6}$/.test(field.value))return;
+ form.requestSubmit();
+}
+el('ownerCode').addEventListener('input',submitCompleteCode);
 el('pasteAuthenticator').onclick=async()=>{
+ const currentAttempt=attempt;
+ if(el('challenge').hidden||!currentAttempt||el('challenge').querySelector('button').disabled)return;
  try{
   const value=(await navigator.clipboard.readText()).trim().replace(/\s+/g,'');
   if(!/^\d{6}$/.test(value))throw Error();
+  if(attempt!==currentAttempt||el('challenge').hidden||el('challenge').querySelector('button').disabled)return;
   el('ownerCode').value=value;
-  el('authMessage').textContent='Code pasted. Tap Verify code.';
+  submitCompleteCode();
  }catch{
+  if(attempt!==currentAttempt||el('challenge').hidden||el('challenge').querySelector('button').disabled)return;
   el('ownerCode').focus();
   el('authMessage').textContent='Touch and hold the code field, then choose Paste, or type the six digits.';
  }
