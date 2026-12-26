@@ -2,9 +2,9 @@ name: Municipal document review
 on:
   push:
     branches: [main, nn-data-22-source-automation]
-    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'pdflist.py', 'scrape.py', 'test_moore.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   pull_request:
-    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'pdflist.py', 'scrape.py', 'test_moore.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   workflow_dispatch:
   schedule:
     - cron: '35 14 * * 1'
@@ -24,7 +24,7 @@ jobs:
       - name: Install PDF text extraction
         run: sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Run offline tests
-        run: python3 -m unittest -v test_cumberland_planning_review
+        run: python3 -m unittest -v test_cumberland_planning_review test_moore.MooreCountyTests.test_pinebluff_ocr_preserves_metadata_on_failure test_moore.MooreCountyTests.test_pinebluff_ocr_rejects_non_pdf test_moore.MooreCountyTests.test_pinebluff_scans_require_dated_header_and_cache_by_document
       - name: Generate source priority inventory
         run: python3 municipal_source_priorities.py > "$RUNNER_TEMP/municipal-source-priorities.json"
       - name: Check live sources and collect review candidates
