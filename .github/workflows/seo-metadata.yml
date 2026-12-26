@@ -41,3 +41,10 @@ jobs:
       - run: node --test test-seo-head.mjs business-search-content.test.mjs seo-content-review.test.mjs seo-structured.test.mjs
       - run: node --check build-static.mjs
       - run: node build-static.mjs
+      - name: Report actionable public SEO audit
+        run: |
+          node --input-type=module <<'EOF'
+          import {readFileSync} from 'node:fs';
+          const a=JSON.parse(readFileSync('docs/seo-health.json','utf8'));
+          console.log('NN_SEO_AUDIT '+JSON.stringify({total:a.total,generated:a.generated,issues:a.issues.slice(0,20),duplicateTitles:a.duplicateTitles.slice(0,20),unlinked:a.unlinked.slice(0,20),discovery:{depth:a.discovery.depth,maxDepth:a.discovery.maxDepth,unreachable:a.discovery.unreachable.slice(0,20)},content:Object.fromEntries(Object.entries(a.contentOpportunities).map(([k,v])=>[k,{count:v.count,examples:v.examples.slice(0,10)}]))}));
+          EOF
