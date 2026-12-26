@@ -84,10 +84,7 @@ async function reportRows(){
  throw Error('report exceeds bounded row limit');
 }
 function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via,screen,item,country]=JSON.parse(s);return [hour,event,page,via,n,screen,item,country]})}
-// Basic collection is disabled unless a deployment policy explicitly enables
-// it and the existing hosting-edge country signal matches its reviewed scope.
-// Unknown jurisdiction fails closed; no country or visitor data is retained.
-const basicCountry=process.env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US':'';
+// Global consent-only policy. Legacy configuration cannot enable basic counts.
 // Opt-in events may carry a single-use random event key, never a browser ID.
 // Keep a bounded in-process set and a short-lived private database receipt; never log keys.
 // An uncertain write is not retried: the database may already have committed it.
@@ -110,15 +107,8 @@ async function record(body,geo,privacyBlocked=false){
   if(privacyBlocked)return false;
   const payload=JSON.parse(body);
   if(payload?.aggregate===1){
-    if(Object.keys(payload).sort().join(',')!=='aggregate,event,page'||payload.event!=='view'||!pages.has(payload.page))return false;
-    if(!basicCountry||geo!==basicCountry)return true; // no recording
-    const at=new Date().toISOString().slice(0,13)+':00:00.000Z';
-    const slot=JSON.stringify([at.slice(0,13),'view',payload.page,'aggregate','unknown','','unknown']);
-    if(!rows.has(slot)&&rows.size>=20000)return false;
-    rows.set(slot,(rows.get(slot)||0)+1);
-    const durable=(await persist(slot))==='stored';
-    console.log('NN_TRAFFIC '+JSON.stringify({at,event:'view',page:payload.page,via:'aggregate',durable}));
-    return true;
+    // Older cached clients may still send minimal events. Validate, then discard.
+    return Object.keys(payload).sort().join(',')==='aggregate,event,page'&&payload.event==='view'&&pages.has(payload.page);
   }
   const country=/^[A-Z]{2}$/.test(geo||'')&&geo!=='XX'?geo:'unknown';
   const {event,page,via,screen='unknown',item='',consent}=JSON.parse(body);
@@ -143,9 +133,6 @@ async function record(body,geo,privacyBlocked=false){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
   }else if(event==='view'){
     if(!['internal','entry','restored','reload'].includes(via))return false;
-    // Match the basic eligibility guard independently of request arrival order.
-    // No ID or geography is returned to the browser.
-    if(payload.afterBasic===1&&basicCountry&&geo===basicCountry)return true;
   }else if(event==='internal'){
     if(!pages.has(via))return false;
   }else if(event==='browser'){
@@ -423,7 +410,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     let data,persistence;
     try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
-    return end(200,JSON.stringify({started,basicMode:basicCountry?'US-only':'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,writes,rows:data}));
+    return end(200,JSON.stringify({started,basicMode:'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,writes,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
