@@ -1,4 +1,4 @@
-"""Bounded, review-only Moore County CivicClerk agenda discovery."""
+"""Bounded, review-only Moore County CivicClerk agenda and minutes discovery."""
 import argparse
 import json
 from datetime import date, timedelta
@@ -36,7 +36,7 @@ def collect(today, get=fetch):
         events = fetch_events(TENANT, today-timedelta(days=180), today+timedelta(days=45), fetch_fn=bounded, page=100)
         rows = [dict(row,document_type="agenda") for row in listings(events, TENANT, CATEGORIES)]
         for event in events:
-            if not wanted(event,CATEGORIES) or is_canceled(event):
+            if event.get("isPublished") != "Published" or not wanted(event,CATEGORIES) or is_canceled(event):
                 continue
             day,_=local_when(event)
             try:
@@ -46,6 +46,9 @@ def collect(today, get=fetch):
                 continue
             for f in event.get("publishedFiles") or []:
                 if not isinstance(f,dict) or str(f.get("type","")).strip().lower() not in ("minutes","approved minutes","meeting minutes") or not valid_id(f.get("fileId")):
+                    continue
+                labels = " ".join(str(f.get(k) or "") for k in ("title","name","fileName","displayName","description"))
+                if "draft" in labels.casefold() or "unapproved" in labels.casefold():
                     continue
                 fid=f["fileId"]
                 eid=event["id"]
