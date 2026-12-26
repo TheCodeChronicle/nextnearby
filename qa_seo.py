@@ -101,11 +101,11 @@ try:
         page.locator("#enroll").wait_for()
         assert not page.locator("#ownerPassword").input_value()
         page.locator("#ownerCode").fill("111111")
-        page.locator("#challenge").get_by_role("button", name="Verify code", exact=True).click()
-        page.get_by_text("Check your six-digit",exact=False).wait_for()
+        page.get_by_text("Code not accepted",exact=False).wait_for(timeout=5000)
+        assert page.locator("#ownerCode").input_value()==""
+        assert page.locator("#challenge button").first.is_enabled()
         assert page.locator("#office").is_hidden()
         page.locator("#ownerCode").fill("123456")
-        page.locator("#challenge").get_by_role("button", name="Verify code", exact=True).click()
         page.locator("#workspaceNav").wait_for(timeout=10000)
         page.locator("#workspaceSelect").select_option("traffic")
         assert page.locator("#range").input_value()=="1"
@@ -139,7 +139,6 @@ try:
         page.locator("#recoverKey").fill(key)
         page.locator("#recover button").click()
         page.locator("#ownerCode").fill("123456")
-        page.locator("#challenge").get_by_role("button", name="Verify code", exact=True).click()
         page.locator("#newPassword").fill(fixture_password)
         page.locator("#repeatPassword").fill(fixture_password)
         page.locator("#resetPassword button").click()
