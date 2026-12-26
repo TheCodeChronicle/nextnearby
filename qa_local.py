@@ -29,10 +29,11 @@ with sync_playwright() as pw:
     assert values and values==sorted(values, reverse=True)
     page.fill('#guide-find','Clayton')
     page.locator('#guide-results h3 a').click()
-    page.locator('.nn-local').wait_for()
+    highlights = page.locator('.nn-local[aria-labelledby="local-highlights"]')
+    highlights.wait_for()
     for width in (320,375,430,760):
         page.set_viewport_size({'width':width,'height':740})
-        assert page.locator('.nn-local').evaluate('(e)=> e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth+1')
-    assert page.locator('.nn-local li a').count()>0
+        assert page.locator('.nn-local').evaluate_all('(sections)=> sections.length>0 && sections.every(e=>e.scrollWidth<=e.clientWidth+1 && e.getBoundingClientRect().right<=innerWidth+1)')
+    assert highlights.locator('li a').count()>0
     browser.close()
     print('PASS local town search, sort, linked records and responsive highlights')
