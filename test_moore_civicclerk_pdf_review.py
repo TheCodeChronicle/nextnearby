@@ -40,3 +40,9 @@ class CountyPdfReviewTests(unittest.TestCase):
         report=collect(discovery(rows),get=lambda r:b"%PDF-test",convert=lambda raw:"text",offset=4)
         self.assertEqual([x["file_id"] for x in report["documents"]],[14,15,16,10])
         self.assertEqual(report["review_offset"],4)
+
+    def test_location_candidates_require_planning_context(self):
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"Meeting at 10 Main Street\nRezoning at 6201 NC Highway 211, parcel ID: 12345678\n"+("Planning discussion "*10))
+        findings=report["documents"][0]["location_candidates"]
+        self.assertEqual({x["value"] for x in findings},{"6201 NC Highway 211","12345678"})
+        self.assertTrue(all(not x["publication_allowed"] for x in findings))

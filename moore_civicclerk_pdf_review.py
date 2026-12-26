@@ -46,6 +46,32 @@ def topic_mentions(text):
                 findings.append({"topic":topic,"page":page,"status":"topic_mention_only","publication_allowed":False})
     return findings
 
+def evidence_locations(text):
+    """Identify explicitly labeled parcel references and road-address candidates.
+    No jurisdiction, ownership, project status or approval is inferred.
+    """
+    patterns = {
+        "parcel_reference": r"\b(?:parcel\s*(?:id|number|no\.?|#)|PIN)\s*[:#]?\s*([0-9][0-9.\-]{4,24})\b",
+        "road_address": r"\b(\d{1,6}\s+(?:[NSEW]\.?\s+)?(?:[A-Za-z0-9'-]+\s+){0,5}(?:Road|Rd\.?|Street|St\.?|Drive|Dr\.?|Avenue|Ave\.?|Lane|Ln\.?|Boulevard|Blvd\.?|Court|Ct\.?|Highway|Hwy\.?)\s*(?:\d{1,3})?)\b",
+    }
+    findings=[]
+    seen=set()
+    for page,body in enumerate(text.split("\f"),1):
+        for line in body.splitlines():
+            if not any(re.search(pattern,line,re.I) for pattern in TOPICS.values()):
+                continue
+            for kind,pattern in patterns.items():
+                for match in re.finditer(pattern,line,re.I):
+                    value=" ".join(match.group(1).split())
+                    key=(kind,value.casefold(),page)
+                    if key in seen:
+                        continue
+                    seen.add(key)
+                    findings.append({"kind":kind,"value":value,"page":page,"status":"location_candidate_only","publication_allowed":False})
+                    if len(findings)>=40:
+                        return findings
+    return findings
+
 def collect(discovery,get=fetch,convert=extract,offset=0):
     report={"jurisdiction":"Moore County","publication_allowed":False,"documents":[]}
     rows=discovery.get("documents",[])
@@ -77,7 +103,7 @@ def collect(discovery,get=fetch,convert=extract,offset=0):
             if not isinstance(raw,bytes) or len(raw)>MAX_BYTES or not raw.startswith(b"%PDF-"):
                 raise ValueError("Invalid PDF")
             text=convert(raw)
-            entry.update(sha256=hashlib.sha256(raw).hexdigest(),text_characters=len(text.strip()),page_limit=60,status="readable_pdf" if len(text.strip())>=100 else "manual_review",cases=review_cases(text,{}) if len(text.strip())>=100 else [],topics=topic_mentions(text) if len(text.strip())>=100 else [])
+            entry.update(sha256=hashlib.sha256(raw).hexdigest(),text_characters=len(text.strip()),page_limit=60,status="readable_pdf" if len(text.strip())>=100 else "manual_review",cases=review_cases(text,{}) if len(text.strip())>=100 else [],topics=topic_mentions(text) if len(text.strip())>=100 else [],location_candidates=evidence_locations(text) if len(text.strip())>=100 else [])
         except HTTPError as exc:
             entry.update(status="restricted" if exc.code in (401,403,429) else "source_error",http_status=exc.code)
             exc.close()
