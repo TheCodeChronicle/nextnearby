@@ -127,7 +127,8 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 .command-grid a{grid-template-columns:28px minmax(0,1fr) 16px;column-gap:12px;min-height:76px;background:#132337}.command-grid .workspace-icon{grid-column:1;grid-row:1/3;color:#40d9b0;align-self:center}.command-grid strong,.command-grid small{grid-column:2}.command-grid span{grid-column:3;grid-row:1/3}.command-grid small{line-height:1.45;color:#bac9da}.command-grid a:focus-visible{outline-color:#40d9b0}#quickAccessHeading{margin-top:24px}#workspaceNav label{font-size:13px}#workspaceNav button{min-height:44px}#workspaceSelect{min-height:44px}#commandDirectory h3{line-height:1.35}#overviewIssues button{min-height:44px}@media(max-width:480px){#commandDirectory{padding:12px}.command-grid{grid-template-columns:minmax(0,1fr)}.command-grid a{padding:12px}}
 .overview-detail{margin:12px 0;border:1px solid #304256;border-radius:12px;background:#132337;padding:10px 12px}.overview-detail summary{cursor:pointer;min-height:28px;line-height:1.55;font-weight:600;color:#f2f7fc}.overview-detail[open] summary{margin-bottom:10px}.overview-detail p{color:#bac9da}#overviewFresh{color:#bac9da;font-size:13px;overflow-wrap:anywhere}#overviewIssues button{background:#263c50;border:1px solid #40566b}#overviewIssues button:hover{background:#30485e}
 #authCard button.auth-app-link{display:block;text-align:center;background:#101f2f;color:#67e4c4;border:1px solid #668499;border-radius:10px;padding:12px;min-height:48px;margin-top:10px;text-decoration:none;font-weight:650;opacity:1}#authCard button.auth-app-link:hover{background:#203849;color:#a5ffe6}#authCard button.auth-app-link:active{background:#294557;color:#e5fff7}#authCard .auth-app-hint{font-size:13px;line-height:1.5;margin:6px 0 0;color:#bac9da}
-.developmentReviewFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}.developmentReviewFilters input,.developmentReviewFilters select{box-sizing:border-box;width:100%;min-width:0}.developmentReviewPager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.developmentReviewPager button{min-height:44px}#developmentReviewRows{min-width:0;overflow-wrap:anywhere}#developmentReviewRows article{margin:10px 0;padding:12px}#developmentReviewRows textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;margin:6px 0 12px;min-height:80px;font:inherit;color:inherit;background:transparent;border:1px solid #64748b;border-radius:8px;padding:10px}#developmentReviewRows button{min-height:44px;margin:4px 6px 4px 0}</style>
+.developmentReviewFilters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0}.developmentReviewFilters input,.developmentReviewFilters select{box-sizing:border-box;width:100%;min-width:0}.developmentReviewPager{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:12px}.developmentReviewPager button{min-height:44px}#developmentReviewRows{min-width:0;overflow-wrap:anywhere}#developmentReviewRows article{margin:10px 0;padding:12px}#developmentReviewRows textarea{box-sizing:border-box;display:block;width:100%;max-width:100%;margin:6px 0 12px;min-height:80px;font:inherit;color:inherit;background:transparent;border:1px solid #64748b;border-radius:8px;padding:10px}#developmentReviewRows button{min-height:44px;margin:4px 6px 4px 0}.nnPerformanceChart{margin:16px 0;min-width:0;overflow-wrap:anywhere}.nnPerformanceSummary{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr));gap:8px;margin:12px 0}.nnPerformanceRow{display:grid;grid-template-columns:45px minmax(0,1fr) minmax(65px,auto);gap:8px;align-items:center;font-size:.82rem;min-height:24px}.nnPerformanceRow>span:last-child{text-align:right;font-variant-numeric:tabular-nums}.nnPerformanceTrack{min-width:0;height:12px}.nnPerformanceTrack meter{display:block;width:100%;height:12px;accent-color:#40d9b0}.nnPerformanceTrack.nnMissing{opacity:.3;background:repeating-linear-gradient(135deg,currentColor 0 1px,transparent 1px 6px);border-radius:4px}.nnPerformanceChart select{max-width:100%;min-height:44px}.nnPerformanceChart h4{margin:16px 0 8px}
+</style>
 <section id="authCard" aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
 <h1 id="authTitle">Owner sign in</h1>
@@ -844,6 +845,41 @@ async function seoLoad(){
  for(const a of d.live.alerts)node('p',a.severity.toUpperCase()+' · '+a.path+' · '+a.message,issues);
  node('small',d.live.historyScope+' Automatic checks every 30 minutes while the server is awake; owner refreshes may also run a check.',issues);
  if(Array.isArray(d.live.daily)&&d.live.daily.length){
+ const chart=node('section','',issues);chart.className='nnPerformanceChart';
+ node('h3','Website performance over time',chart);
+ node('p','Successful checks mean the website responded as expected. Response time measures server headers, not the full page loading time.',chart);
+ const label=node('label','Date range ',chart),range=node('select','',label);
+ for(const days of [7,14,30]){const o=node('option','Last '+days+' days',range);o.value=String(days);}
+ const summary=node('div','',chart),plot=node('div','',chart);plot.setAttribute('aria-live','polite');
+ function drawPerformance(){
+  const days=Number(range.value),today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York'}).format(new Date());
+  const date=new Date(today+'T00:00:00Z');const rows=new Map(d.live.daily.map(x=>[x.day,x]));
+  const timeline=Array.from({length:days},(_,i)=>{const key=new Date(date.getTime()-(days-1-i)*86400000).toISOString().slice(0,10);return {key,data:rows.get(key)};});
+  const samples=timeline.filter(x=>x.data).map(x=>x.data),total=samples.reduce((n,x)=>n+x.total,0),ok=samples.reduce((n,x)=>n+x.available,0);
+  summary.replaceChildren();summary.className='nnPerformanceSummary';
+  seoMetric(summary,'Successful checks',total?(100*ok/total).toFixed(1)+'%':'No data');
+  seoMetric(summary,'Recorded checks',samples.reduce((n,x)=>n+x.checks,0).toLocaleString());
+  seoMetric(summary,'Days with measurements',samples.length+' of '+days);
+  plot.replaceChildren();node('h4','Daily successful checks',plot);
+  const max=Math.max(2000,...samples.map(x=>Number.isFinite(x.meanMs)?x.meanMs:0));
+  function barRow(root,item,kind){
+   const line=node('div','',root);line.className='nnPerformanceRow';
+   node('span',item.key.slice(5),line);
+   const track=node('div','',line);track.className='nnPerformanceTrack';
+   const value=kind==='availability'?item.data?.availability:item.data?.meanMs;
+   const valid=typeof value==='number'&&Number.isFinite(value);
+   const desc=valid?(kind==='availability'?value.toFixed(1)+'%':Math.round(value)+' ms'):'No data';
+   if(valid){const meter=node('meter','',track);meter.min=0;meter.max=kind==='availability'?100:max;meter.value=Math.max(0,Math.min(meter.max,value));meter.setAttribute('aria-label',item.key+' '+desc);}
+   else{track.classList.add('nnMissing');track.setAttribute('aria-label','No measurement');}
+   node('span',desc,line);
+  }
+  for(const item of timeline)barRow(plot,item,'availability');
+  node('h4','Average successful response time',plot);
+  node('small','Shorter bars mean faster server responses. Missing measurements are not counted as failures.',plot);
+  for(const item of timeline)barRow(plot,item,'response');
+ }
+ range.addEventListener('change',drawPerformance);drawPerformance();
+
  const details=node('details','',issues);node('summary','Daily performance — Eastern time',details);
  const week=d.live.daily.slice(0,7),total=week.reduce((n,x)=>n+x.total,0),available=week.reduce((n,x)=>n+x.available,0);
  node('p','Latest seven sampled days: '+(total?(100*available/total).toFixed(1)+'% successful probes':'No measurements')+'. Not continuous uptime.',details);
