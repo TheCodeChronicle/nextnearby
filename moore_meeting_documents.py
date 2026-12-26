@@ -4,7 +4,7 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin, urlsplit, unquote, parse_qs
 from pdflist import name_date
 
-HOSTS = {"vass":"www.townofvassnc.gov","foxfire":"www.foxfirenc.gov"}
+HOSTS = {"whispering-pines":"www.vwpnc.org","vass":"www.townofvassnc.gov","foxfire":"www.foxfirenc.gov"}
 class Links(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -47,6 +47,20 @@ def discover(html, town, index_url):
                 continue
         elif p.query or not filename.lower().endswith(".pdf"):
             continue
+        if town == "whispering-pines":
+            match = re.fullmatch(r"(PlanningandZoningBoard|VillageCouncil)(Agenda|Minutes|Packet)(\d{2})-(\d{2})-(\d{2})\d+[AP]M\d+\.pdf", filename, re.I)
+            if match and not p.query:
+                from datetime import date
+                try:
+                    day = date(2000+int(match[5]),int(match[3]),int(match[4])).isoformat()
+                except ValueError:
+                    continue
+                label_day = name_date(label)
+                if label_day and label_day != day:
+                    continue
+                board = "Planning and Zoning Board" if match[1].lower().startswith("planning") else "Village Council"
+                rows[url] = {"town":town,"url":url,"meeting_date":day,"document_type":match[2].lower(),"board":board,"title":label or filename,"review_required":True,"publication_allowed":False}
+                continue
         evidence = label+" "+filename
         if re.search(r"\b(cancelled|canceled)\b", evidence, re.I):
             continue

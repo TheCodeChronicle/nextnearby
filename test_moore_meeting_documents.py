@@ -26,3 +26,13 @@ class MeetingTests(unittest.TestCase):
         self.assertEqual(len(rows),3)
         self.assertEqual({r["document_type"] for r in rows},{"agenda","packet","minutes"})
         self.assertTrue(all(r["meeting_date"]=="2026-12-14" and r["board"]=="Town Council" and not r["publication_allowed"] for r in rows))
+
+    def test_whispering_pines_document_filename(self):
+        base="https://www.vwpnc.org/agendalist.aspx?categoryid=9973"
+        html='<a href="/files/documents/PlanningandZoningBoardMinutes05-21-25081214071725AM1314.pdf">Minutes</a>'
+        html+='<a href="/files/documents/PlanningandZoningBoardMinutes02-30-26081214071725AM1314.pdf">Minutes</a>'
+        rows=discover(html,"whispering-pines",base)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["meeting_date"],"2025-05-21")
+        self.assertEqual(rows[0]["board"],"Planning and Zoning Board")
+        self.assertFalse(rows[0]["publication_allowed"])

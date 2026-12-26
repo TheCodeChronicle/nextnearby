@@ -9,6 +9,7 @@ from moore_meeting_documents import discover
 INDEXES = {
     "vass": "https://www.townofvassnc.gov/apps/boards/meetings/all.aspx",
     "foxfire": "https://www.foxfirenc.gov/apps/boards/",
+    "whispering-pines": "https://www.vwpnc.org/agendalist.aspx?categoryid=9973",
 }
 MAX_BYTES = 2 * 1024 * 1024
 
