@@ -1803,6 +1803,7 @@ async function sendAuth(path,body={},proof=attempt||token){
  if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':r.status===503?'Sign-in is temporarily unavailable. Try again shortly.':path==='verify'?'Code not accepted. Enter the newest six-digit code. If your verification session expired, return to sign in.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
  return r.json();
 }
+if(location.search==='?login=verification-expired')el('authMessage').textContent='Your verification session expired. Sign in again, then enter a fresh authenticator code.';
 if(location.search==='?logout=unconfirmed')el('authMessage').textContent='This device is locked. Remote logout could not be confirmed. Sign in again on a trusted connection or allow the old session to expire.';
 let monthlyRequest=0,monthlyData=new Map();
 function monthlyShift(key,delta){
@@ -1836,7 +1837,7 @@ async function monthlyLoad(){
  }catch{if(token===proof&&!locking&&id===monthlyRequest)status.textContent='History unavailable. Refresh to try again.'}
 }
 el('monthlyRefresh').onclick=monthlyLoad;el('monthlyPeriod').onchange=monthlyDraw;
-async function lockOwner(){
+async function lockOwner(reason){
  if(locking)return;
  locking=true;
  monthlyRequest++;monthlyData.clear();el('monthlyMetrics').replaceChildren();el('monthlyRows').replaceChildren();el('monthlyPeriod').replaceChildren();el('monthlyHistory').hidden=true;
@@ -1856,6 +1857,7 @@ async function lockOwner(){
  el('developmentReviewPanel').hidden=true;
  document.documentElement.hidden=true;
  let target=location.pathname;
+ const expired=reason==='verification-expired'&&!token;
  if(proof){
   let timer;
   try{
@@ -1863,6 +1865,7 @@ async function lockOwner(){
   }catch(e){if(e.status!==401)target+='?logout=unconfirmed'}
   finally{clearTimeout(timer)}
  }
+ if(expired&&target===location.pathname)target+='?login=verification-expired';
  location.replace(target);
 }
 async function ownerFetch(path,options){
@@ -1926,7 +1929,7 @@ async function submitAuth(path,form,data){
   }
   attempt=reply.csrf;
   clearTimeout(authTimer);
-  authTimer=setTimeout(lockOwner,300000);
+  authTimer=setTimeout(()=>lockOwner('verification-expired'),300000);
   if(reply.stage==='challenge'){
    clearSetup();
    authScreen('challenge',reply.setup?'Set up two-factor login':'Verify your identity',reply.setup?'Scan this code with your authenticator, then enter the six-digit code.':'Enter the six-digit code from your authenticator.');
