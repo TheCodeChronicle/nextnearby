@@ -70,8 +70,9 @@ class SourceTests(unittest.TestCase):
                     (folder / "state.json").write_text(json.dumps({"agenda_checked": "2026-12-25", "agenda_result_count": 0}))
             result = report(root)
             self.assertFalse(result["publication_allowed"])
-            self.assertEqual(result["priority_count"], 3)
-            self.assertEqual(result["county_summary"]["Wake"]["reasons"], {"not_connected": 1})
+            self.assertEqual(result["priority_count"], 4)
+            self.assertEqual(result["county_summary"]["Wake"]["reasons"], {"empty_source": 1, "not_connected": 1})
+            self.assertEqual(result["county_summary"]["Wake"]["without_candidate_links"], 2)
             self.assertEqual(result["county_summary"]["Lee"]["reasons"], {"not_verified": 1, "not_connected": 1})
             self.assertEqual(result["county_summary"]["Lee"]["without_candidate_links"], 2)
 
