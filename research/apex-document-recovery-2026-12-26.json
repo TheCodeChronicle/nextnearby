@@ -24,7 +24,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=7",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:707",
@@ -52,7 +54,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Obtain dated decision record and compare like-for-like milestones before changing public status.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:709",
@@ -73,7 +77,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:710",
@@ -112,7 +118,9 @@
           "report_date": "2026-11-30",
           "scope": "Direct PDF page confirms approval; supersedes earlier proposed reading."
         }
-      ]
+      ],
+      "recovery_next_action": "Obtain dated decision record and compare like-for-like milestones before changing public status.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:711",
@@ -131,7 +139,9 @@
           "scope": "Official town confirmation of hospital campus; no grading or infrastructure approval established by this source.",
           "reviewed_on": "2026-12-26"
         }
-      ]
+      ],
+      "recovery_next_action": "Locate the individual grading or infrastructure approval; parent campus evidence is insufficient.",
+      "evidence_scope": "parent_only"
     },
     {
       "record_key": "fid:712",
@@ -150,7 +160,9 @@
           "scope": "Official town confirmation of hospital campus; no grading or infrastructure approval established by this source.",
           "reviewed_on": "2026-12-26"
         }
-      ]
+      ],
+      "recovery_next_action": "Locate the individual grading or infrastructure approval; parent campus evidence is insufficient.",
+      "evidence_scope": "parent_only"
     },
     {
       "record_key": "fid:713",
@@ -172,7 +184,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=13",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:714",
@@ -192,7 +206,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=14",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
+      "evidence_scope": "related_milestone_only"
     },
     {
       "record_key": "fid:716",
@@ -212,7 +228,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=14",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
+      "evidence_scope": "related_milestone_only"
     },
     {
       "record_key": "fid:717",
@@ -237,7 +255,9 @@
           "acres": 71.75,
           "scope": "Historical indexed report; mutable report URL and edition uncertain. Phase 2C South must remain separate."
         }
-      ]
+      ],
+      "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
+      "evidence_scope": "related_milestone_only"
     },
     {
       "record_key": "fid:718",
@@ -258,7 +278,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:719",
@@ -279,7 +301,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=14",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
+      "evidence_scope": "related_milestone_only"
     },
     {
       "record_key": "fid:720",
@@ -299,7 +323,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=13",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:721",
@@ -320,7 +346,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:722",
@@ -342,7 +370,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=7",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Verify renamed project identity and locate exact plan document.",
+      "evidence_scope": "alias_review"
     },
     {
       "record_key": "fid:724",
@@ -363,7 +393,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=11",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:725",
@@ -394,7 +426,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=6",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:726",
@@ -415,7 +449,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=12",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:729",
@@ -444,7 +480,9 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=8",
           "report_date": "2026-11-30"
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     },
     {
       "record_key": "fid:733",
@@ -465,7 +503,26 @@
           "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF#page=10",
           "scope": "Indexed municipal report snapshot; exact edition and original document pending verification."
         }
-      ]
+      ],
+      "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
+      "evidence_scope": "project_stage_candidate"
     }
-  ]
+  ],
+  "review_summary": {
+    "total_records": 20,
+    "with_alternative_evidence": 20,
+    "exact_replacements_verified": 0,
+    "by_review_status": {
+      "alternative_evidence_review_required": 16,
+      "conflicting_stage_review_required": 2,
+      "parent_evidence_only": 2
+    },
+    "by_evidence_scope": {
+      "project_stage_candidate": 13,
+      "parent_only": 2,
+      "related_milestone_only": 4,
+      "alias_review": 1
+    },
+    "publication_allowed": false
+  }
 }
