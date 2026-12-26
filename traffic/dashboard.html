@@ -1198,6 +1198,19 @@ function presentMonitor(data){
  if(m&&Number.isFinite(Number(m.reported))&&m.reported!==null&&m.reported!==''&&Number(m.reported)!==total)node('p','Google reports '+Number(m.reported).toLocaleString()+' submitted URLs; the saved inventory contains '+total.toLocaleString()+'. Check sitemap processing and inventory freshness before treating this difference as a problem.',box);
  node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected across page types, oldest successful inspection first within each type.',box);
  }
+ if(Array.isArray(monitor.inventoryHistory)&&monitor.inventoryHistory.length){
+ const history=monitor.inventoryHistory.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&Number.isInteger(x.total)&&x.total>0&&Number.isInteger(x.checked)&&Number.isInteger(x.indexed)&&x.indexed>=0&&x.indexed<=x.checked&&x.checked<=x.total).slice(0,90);
+ if(history.length){
+ const panel=node('section','',box);node('h3','Indexing discovery progress',panel);
+ node('p','Daily saved inventory, up to 90 UTC days. Last-known indexed pages may be stale; growth can reflect new inspections rather than new Google indexing.',panel);
+ const latest=history[0],first=history.at(-1);
+ node('p',latest.checked.toLocaleString()+' of '+latest.total.toLocaleString()+' pages inspected · '+latest.indexed.toLocaleString()+' last known indexed.',panel);
+ if(history.length>1)node('p','Compared with '+first.day+': '+(latest.checked-first.checked).toLocaleString()+' change in saved inspections; '+(latest.indexed-first.indexed).toLocaleString()+' change in last-known indexed pages.',panel);
+ else node('p','First saved baseline. Additional successful daily checks are needed for a comparison.',panel);
+ const details=node('details','',panel);node('summary','Daily discovery history',details);
+ for(const x of history){const row=node('article','',details);node('b',x.day,row);node('p',x.checked+' / '+x.total+' inspected · '+x.indexed+' last known indexed',row);const meter=node('meter','',row);meter.min=0;meter.max=x.total;meter.value=x.checked;meter.style.width='100%';meter.setAttribute('aria-label','Saved inspection coverage on '+x.day);}
+ }
+ }
  // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
  const priority=node('section','',box);node('h3','Priority indexing review',priority);
  node('p','Review the most important sampled pages with a reported non-PASS verdict first. This queue does not request indexing automatically.',priority);
