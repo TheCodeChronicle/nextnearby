@@ -1041,6 +1041,20 @@ function presentMonitor(data){
  for(const [k,v] of [['Last known indexed',indexed],['Last known not indexed',checked-indexed],['Not inspected yet',Math.max(0,monitor.inventoryTotal-checked)]])seoMetric(totals,k,v);
  node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected by oldest successful inspection first.',box);
  }
+ // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
+ const priority=node('section','',box);node('h3','Priority indexing review',priority);
+ node('p','Review the most important sampled pages with a reported non-PASS verdict first. This queue does not request indexing automatically.',priority);
+ const score=x=>x.path==='/'?100:/^\/(?:businesses|projects|business-discovery|opening-calendar)\/$/.test(x.path)?90:/^\/[a-z0-9-]+\/$/.test(x.path)?80:/^\/businesses\/locations\/[a-z0-9-]+\/$/.test(x.path)?75:50;
+ const review=urls.filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS'&&/^\/[a-z0-9/-]*$/.test(x.path)).sort((a,b)=>score(b)-score(a)||a.path.localeCompare(b.path));
+ node('p',review.length+' sampled pages with a reported non-PASS verdict · '+failed.length+' unavailable inspections (separate).',priority);
+ if(!review.length)node('p','No qualifying pages in the current sample. This is not a sitewide indexing clearance.',priority);
+ for(const x of review.slice(0,12)){
+  const card=node('article','',priority);node('h4',x.path,card);
+  node('p',(score(x)>=75?'High discovery priority':'Individual page review')+' · '+(x.coverage||x.verdict),card);
+  node('p',x.diagnostic?.action||'Check the live page, canonical URL and internal links before reviewing it in Search Console.',card);
+  const link=node('a','Open public page',card);link.href='https://nextnearby.onrender.com'+x.path;link.target='_blank';link.rel='noreferrer';
+ }
+ if(review.length>12)node('p','Showing 12 priority pages. Full current sample is available below.',priority);
  node('h3','Production sitemap',box);
  node('p',monitor.sitemapStatus!==200?'Sitemap list unavailable · '+monitor.sitemapStatus:m?m.reported+' submitted URLs · '+m.errors+' errors · '+m.warnings+' warnings · '+(m.pending?'pending':'processed')+' · submitted '+when(m.submitted)+' · last read '+when(m.read):'The production sitemap was absent from the returned list.',box);
  if(monitor.planned>urls.length)node('p','Inspection stopped early (for example, API rate limiting). '+urls.length+' of '+monitor.planned+' planned requests completed.',box);
