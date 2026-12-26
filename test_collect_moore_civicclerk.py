@@ -34,3 +34,12 @@ class CountyReviewTests(unittest.TestCase):
         self.assertEqual(report["document_type_counts"],{"agenda":1,"minutes":1})
         self.assertEqual({r["file_id"] for r in report["documents"]},{19,21})
         self.assertTrue(all(not r["publication_allowed"] for r in report["documents"]))
+
+    def test_minutes_require_explicit_publication_and_no_draft_label(self):
+        event={"id":12,"categoryName":"Board of Commissioners","startDateTime":"2026-11-17T18:00:00Z","isPublished":"Published","publishedFiles":[{"type":"Minutes","fileId":19},{"type":"Minutes","fileId":20,"title":"Draft meeting minutes"},{"type":"Minutes","fileId":21,"fileName":"Unapproved minutes.pdf"}]}
+        missing=dict(event,id=13,publishedFiles=[{"type":"Minutes","fileId":22}])
+        missing.pop("isPublished")
+        pages=iter([{"value":[event,missing]},{"value":[]}])
+        report=collect(date(2026,12,26),lambda url:next(pages))
+        self.assertEqual(report["document_type_counts"],{"agenda":0,"minutes":1})
+        self.assertEqual([r["file_id"] for r in report["documents"]],[19])
