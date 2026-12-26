@@ -32,6 +32,8 @@ import {join} from 'node:path';
     else if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,footer+'</body>');
    }
    if(!html.includes('nn-polish.js'))html=html.replace(/<\/head>/i,'<script defer src="/nn-polish.js"></script></head>');
+   // Correct a known brand typo in visible generated pages without modifying source evidence.
+   html=html.replaceAll('Stuarbucks','Starbucks');
    // Format source-check dates only; preserve machine-readable dates and statuses.
    html=html.replace(/(Source checked )(\d{4}-\d\d-\d\d)(?=[<\s]|$)/g,(match,label,day)=>{
     const date=new Date(day+'T12:00:00Z');
@@ -42,6 +44,20 @@ import {join} from 'node:path';
   }
  }
  unify('docs');
+ for(const file of ['docs/search/projects.json','docs/map/projects.json']){
+  const raw=readFileSync(file,'utf8');
+  const records=JSON.parse(raw);
+  function correct(value){
+   if(Array.isArray(value)){value.forEach(correct);return;}
+   if(!value||typeof value!=='object')return;
+   for(const [key,item] of Object.entries(value)){
+    if(['name','title','description','label'].includes(key)&&typeof item==='string')value[key]=item.replaceAll('Stuarbucks','Starbucks');
+    else if(item&&typeof item==='object')correct(item);
+   }
+  }
+  correct(records);
+  if(JSON.stringify(records)!==JSON.stringify(JSON.parse(raw)))writeFileSync(file,JSON.stringify(records));
+ }
  writeFileSync('docs/design-health.json',JSON.stringify({sharedCount:report.shared.length,convertedCount:report.converted.length,legacyCount:report.legacy.length,legacy:report.legacy}));
  console.log('Unified appearance: '+report.shared.length+' shared-theme pages; '+report.converted.length+' converted; '+report.legacy.length+' remaining');
 }

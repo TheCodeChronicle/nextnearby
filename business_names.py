@@ -17,7 +17,7 @@ ALIASES = {
     "Target": ("target store", "target retail"),
     "Home Depot": ("home depot",),
     "Lowe's Home Improvement": ("lowe's home improvement", "lowes home improvement"),
-    "Starbucks": ("starbucks",),
+    "Starbucks": ("starbucks", "stuarbucks"),
     "Dunkin'": ("dunkin donuts", "dunkin'"),
     "Dutch Bros": ("dutch bros",),
     "7 Brew": ("7 brew",),
