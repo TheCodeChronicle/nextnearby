@@ -11,7 +11,7 @@ window.NextNearbyTowns=(()=>{
  if(!home&&!list)return;
  const buttons=[];
  function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
- function render(){const towns=NextNearbyTowns.read();for(const [target,base] of [[home,""],[list,"../"]]){if(!target)continue;target.replaceChildren();if(!towns.length){add(target,"p","No followed communities yet.");continue}for(const t of towns){const row=add(target,"div","");row.className="followed-card";const link=add(row,"a",t.name);link.href=base+t.slug+"/";const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));}}for(const [b,t] of buttons){const active=towns.some(x=>x.slug===t.slug);b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",String(active))}}
+ function render(){const towns=NextNearbyTowns.read(),followed=new Set(towns.map(t=>t.slug));for(const [target,base] of [[home,""],[list,"../"]]){if(!target)continue;target.replaceChildren();if(!towns.length){add(target,"p","No followed communities yet.");continue}for(const t of towns){const row=add(target,"div","");row.className="followed-card";const link=add(row,"a",t.name);link.href=base+t.slug+"/";const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));}}for(const [b,t] of buttons){const active=followed.has(t.slug),pressed=String(active);if(b.getAttribute("aria-pressed")!==pressed){b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",pressed)}}}
  function change(t){
   try{
    const active=NextNearbyTowns.toggle(t);
