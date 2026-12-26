@@ -14,13 +14,19 @@ export async function infrastructureReadiness({env=process.env,request=fetch,own
    return Array.isArray(rows)&&rows.length<=1?(rows.length?'reachable':'empty'):'unavailable';
   }catch{return 'unavailable'}
  };
- const [identity,vault,traffic,google]=await Promise.all([
+ const persistent=env.NN_PERSISTENT_SESSIONS==='enabled';
+ const sessionConfigured=ready&&env.REPORT_KEY?.length>=32;
+ const [identity,vault,traffic,google,sessions,control]=await Promise.all([
   ready?Promise.resolve().then(ownerReady).then(ok=>ok===true?'ready':'unavailable').catch(()=> 'unavailable'):'not_configured',
   check('nn_owner_vault','updated_at'),
   check('nn_traffic_hourly','hour'),
-  check('nn_google_token','updated_at')
+  check('nn_google_token','updated_at'),
+  persistent&&sessionConfigured?check('nn_owner_sessions','hard_at'):'not_checked',
+  persistent&&sessionConfigured?check('nn_owner_session_control','singleton'):'not_checked'
  ]);
+ const sessionStatus=!persistent?'disabled':!sessionConfigured?'not_configured':
+  (sessions==='reachable'||sessions==='empty')&&control==='reachable'?'reachable':'unavailable';
  const count=k=>Number.isSafeInteger(writes[k])&&writes[k]>=0?writes[k]:null;
  const stamp=k=>typeof writes[k]==='string'&&Number.isFinite(Date.parse(writes[k]))?writes[k]:null;
- return {checkedAt,started,identity,vault,traffic,google,analytics:{stored:count('stored'),unconfirmed:count('unconfirmed'),temporary:count('temporary'),lastStored:stamp('lastStored'),lastUnconfirmed:stamp('lastUnconfirmed')},privacy:{aggregatePolicy:env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US-only configured':'off',edgeEligibility:'not_verified'},recovery:{independentRestore:'not_verified'},session:{storage:'process_memory',restartRequiresLogin:true}};
+ return {checkedAt,started,identity,vault,traffic,google,analytics:{stored:count('stored'),unconfirmed:count('unconfirmed'),temporary:count('temporary'),lastStored:stamp('lastStored'),lastUnconfirmed:stamp('lastUnconfirmed')},privacy:{aggregatePolicy:env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US-only configured':'off',edgeEligibility:'not_verified'},recovery:{independentRestore:'not_verified'},session:persistent?{storage:'database',status:sessionStatus,restartRequiresLogin:sessionStatus==='reachable'?false:null,table:sessions,control,liveAcceptance:'not_verified'}:{storage:'process_memory',status:'disabled',restartRequiresLogin:true}};
 }
