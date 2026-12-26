@@ -87,5 +87,15 @@
    if(pending.get(town.slug)===ticket)pending.delete(town.slug);
   }
  });
- refresh();
+ // Let the initial page load finish before downloading optional update data.
+ function initialRefresh(){
+  if(document.hidden)return;
+  if(typeof window.requestIdleCallback==="function"){
+   window.requestIdleCallback(()=>{if(!document.hidden)refresh();},{timeout:2000});
+  }else{
+   window.setTimeout(()=>{if(!document.hidden)refresh();},250);
+  }
+ }
+ if(document.readyState==="complete")initialRefresh();
+ else window.addEventListener("load",initialRefresh,{once:true});
 })();
