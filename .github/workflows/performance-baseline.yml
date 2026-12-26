@@ -13,9 +13,17 @@ on:
       - 'docs/home-updates.js'
       - 'docs/community-feed.js'
       - 'docs/premium.js'
+      - 'docs/premium*.css'
+      - 'docs/index.html'
+      - 'docs/search/index.html'
+      - 'render.py'
+      - 'publish_search.py'
       - '.github/workflows/performance-baseline.yml'
 permissions:
   contents: read
+concurrency:
+  group: performance-baseline-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
 jobs:
   measure:
     runs-on: ubuntu-24.04
