@@ -3,13 +3,14 @@ Never interpret HTTP success as factual verification.
 """
 import argparse
 import hashlib
+import re
 import json
 import ssl
 import time
 from collections import Counter
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.parse import urlsplit, urldefrag
+from urllib.parse import urlsplit, urldefrag, urljoin
 from urllib.request import Request, build_opener, HTTPRedirectHandler, HTTPSHandler, ProxyHandler
 from urllib.error import HTTPError, URLError
 from research_queue import build
@@ -64,6 +65,23 @@ def classify(code):
         return "server_error"
     return "http_error"
 
+def redirect_evidence(source, location):
+    """Record an approved destination for review only; never follow a redirect."""
+    if not isinstance(location, str) or not location or len(location) > 2048 or any(ord(c) < 32 for c in location):
+        return {"redirect_destination_status": "unavailable"}
+    try:
+        target = urlsplit(urljoin(source, location))
+        if not allowed(target.geturl()):
+            return {"redirect_destination_status": "outside_approved_hosts"}
+        # Do not retain query strings, fragments, credentials, or arbitrary paths.
+        if not re.fullmatch(r"/DocumentCenter/View/[0-9]+(?:/[A-Za-z0-9_.%-]+)?/?", target.path):
+            return {"redirect_destination_status": "manual_review_other_route"}
+        return {"redirect_destination_status": "document_candidate",
+                "redirect_candidate": target._replace(query="", fragment="").geturl(),
+                "redirect_query_omitted": bool(target.query)}
+    except (ValueError, TypeError):
+        return {"redirect_destination_status": "unavailable"}
+
 def check(url, opener):
     if not allowed(url):
         return {"availability": "outside_approved_hosts"}
@@ -77,19 +95,23 @@ def check(url, opener):
     req = Request(urldefrag(url).url, method=method, headers=headers)
     # Never read the response body. The context manager closes the connection.
     validators = {}
+    location = None
     try:
         with opener.open(req, timeout=8) as response:
             code = response.status
+            location = response.headers.get('Location') if 300 <= code < 400 else None
             validators = {key: hashlib.sha256(value.encode('utf-8')).hexdigest()
                           for key in ('ETag', 'Last-Modified')
                           if (value := response.headers.get(key)) and len(value) <= 4096}
     except HTTPError as exc:
         code = exc.code
+        location = exc.headers.get('Location') if exc.headers and 300 <= code < 400 else None
         exc.close()
     except (URLError, TimeoutError, OSError, ValueError):
         return {"availability": "network_error"}
     return {"availability": "method_unsupported" if code in (405, 501) else classify(code),
-            "http_status": code, "check_method": method, "validators": validators if 200 <= code < 300 else {}}
+            "http_status": code, "check_method": method, "validators": validators if 200 <= code < 300 else {},
+            **(redirect_evidence(url, location) if 300 <= code < 400 else {})}
 
 def recommendation(result):
     status=result["availability"]
