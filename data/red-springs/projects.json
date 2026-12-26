@@ -1,4 +1,25 @@
 {
+  "2026-zoning-map-update": {
+    "additional_source": "https://www.robesonian.com/news/340957/red-springs-board-approves-new-zoning-map",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "The town published a May 15, 2026 public hearing notice for a zoning map update. Local news subsequently reported board approval affecting 97 parcels. This is a land-use policy update, not a specific construction project. The exact approval date has not been independently verified from signed minutes.",
+    "first_seen": "2026-12-25",
+    "group": "other",
+    "kind": "Zoning map amendment",
+    "link": "https://www.redsprings.org/index.asp?DE=8E771B75-C5DB-46DE-8F87-9BB83DFD546C&SEC=FEA03E57-6599-476A-96D7-CA29DEFDA259",
+    "link_label": "Town agenda archive checked Dec 25, 2026",
+    "manual_review": true,
+    "name": "Town zoning map update",
+    "status": "Approval reported",
+    "type": "Zoning map amendment",
+    "verified_on": "2026-12-25"
+  },
   "splash-pad": {
     "additional_source": "https://www.robesonian.com/news/340957/red-springs-board-approves-new-zoning-map",
     "baseline": false,
@@ -19,26 +40,5 @@
     "status": "Open",
     "type": "Local development",
     "verified_on": "2026-12-19"
-  },
-  "2026-zoning-map-update": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": null
-    },
-    "description": "The town published a May 15, 2026 public hearing notice for a zoning map update. Local news subsequently reported board approval affecting 97 parcels. This is a land-use policy update, not a specific construction project. The exact approval date has not been independently verified from signed minutes.",
-    "first_seen": "2026-12-25",
-    "group": "other",
-    "kind": "Zoning map amendment",
-    "link": "https://www.redsprings.org/index.asp?DE=8E771B75-C5DB-46DE-8F87-9BB83DFD546C&SEC=FEA03E57-6599-476A-96D7-CA29DEFDA259",
-    "additional_source": "https://www.robesonian.com/news/340957/red-springs-board-approves-new-zoning-map",
-    "link_label": "Town agenda archive checked Dec 25, 2026",
-    "manual_review": true,
-    "name": "Town zoning map update",
-    "status": "Approval reported",
-    "type": "Zoning map amendment",
-    "verified_on": "2026-12-25"
   }
 }

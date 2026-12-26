@@ -16,13 +16,13 @@
     "link_label": "Builder and listing evidence reviewed Dec 25, 2026",
     "manual_review": true,
     "name": "Goldston Fields",
-    "status": "Construction reported",
-    "type": "Local development",
-    "verified_on": "2026-12-25",
     "planning_sources": [
       "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/2023-rezoning-subdivision-items/goldston-fields-first-plat",
       "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/2023-rezoning-subdivision-items/goldston-fields-phase-ii-first-plat"
-    ]
+    ],
+    "status": "Construction reported",
+    "type": "Local development",
+    "verified_on": "2026-12-25"
   },
   "library": {
     "additional_source": "https://www.chathamcountync.gov/Home/Components/News/News/17066/5394",
