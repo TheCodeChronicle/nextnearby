@@ -94,6 +94,21 @@ def county_index(root):
             missing.append(town)
     return projects,missing
 
+def address_token(value):
+    """Conservative street-address comparison, never a jurisdiction assignment."""
+    if not isinstance(value,str):
+        return ""
+    words=re.findall(r"[a-z0-9]+",value.casefold().split(",")[0])
+    if not words or not words[0].isdigit():
+        return ""
+    suffix={"road":"rd","street":"st","drive":"dr","avenue":"ave","lane":"ln","boulevard":"blvd","court":"ct","highway":"hwy"}
+    words=[suffix.get(w,w) for w in words]
+    if len(words)==5 and words[1]=="nc" and words[2]=="hwy" and words[3].isdigit():
+        return " ".join(words)
+    if len(words)==4 and words[1]=="nc" and words[2].isdigit() and words[3]=="hwy":
+        words=[words[0],"nc","hwy",words[2]]
+    return " ".join(words)
+
 def reconcile(document,projects):
     matches=[]
     for kind,field,values in (
@@ -112,6 +127,15 @@ def reconcile(document,projects):
             matches.append({"kind":kind,"reference":value,"possible_matches":hits,
                             "status":"possible_match" if hits else "no_indexed_match",
                             "jurisdiction_verified":False,"publication_allowed":False})
+    for value in sorted({v["value"] for v in document.get("location_candidates",[]) if v["kind"]=="road_address"}):
+        token=address_token(value)
+        hits=[]
+        if token:
+            for town,rows in sorted(projects.items()):
+                for key,row in sorted(rows.items()):
+                    if isinstance(row,dict) and any(address_token(row.get(field))==token for field in ("address","street_address","location")):
+                        hits.append({"town":town,"project_key":key})
+        matches.append({"kind":"address","reference":value,"possible_matches":hits,"status":"possible_match" if hits else "no_indexed_match","jurisdiction_verified":False,"publication_allowed":False})
     return matches
 
 def collect(discovery,get=fetch,convert=extract,offset=0,projects=None):

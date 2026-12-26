@@ -59,3 +59,11 @@ class CountyPdfReviewTests(unittest.TestCase):
         match=report["documents"][0]["reconciliation"][0]
         self.assertEqual(match["status"],"no_indexed_match")
         self.assertFalse(match["publication_allowed"])
+
+    def test_address_reconciliation_highway_variants(self):
+        projects={"pinehurst":{"a":{"address":"6201 NC Highway 211"}},"vass":{"b":{"address":"6202 NC Highway 211"}}}
+        report=collect(discovery([row()]),get=lambda r:b"%PDF-test",convert=lambda raw:"Rezoning at 6201 NC 211 Hwy "+("planning reference "*10),projects=projects)
+        match=report["documents"][0]["reconciliation"][0]
+        self.assertEqual(match["possible_matches"],[{"town":"pinehurst","project_key":"a"}])
+        self.assertFalse(match["jurisdiction_verified"])
+        self.assertFalse(match["publication_allowed"])
