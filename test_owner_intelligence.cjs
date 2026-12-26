@@ -7,10 +7,10 @@ const ctx={window:{addEventListener(){}},location:{search:'',pathname:'/dashboar
 const code=require('fs').readFileSync('traffic/dashboard.html','utf8').split('<script>')[1].split('</script>')[0];
 vm.runInNewContext(code,ctx);
 // Exercise the logout warning in an isolated browser context, without real credentials.
-const warningContext={...ctx,location:{search:'?logout=unconfirmed',pathname:'/dashboard.html'}};
+const warningEls={};
+const warningContext={...ctx,location:{search:'?logout=unconfirmed',pathname:'/dashboard.html'},document:{...ctx.document,getElementById:k=>warningEls[k]??=new E()}};
 vm.runInNewContext(code,warningContext);
-assert.match(els.authMessage.textContent,/Remote logout could not be confirmed/);
-els.authMessage.textContent='';
+assert.match(warningEls.authMessage.textContent,/Remote logout could not be confirmed/);
 getElementById('searchMetric').value='impressions';
 vm.runInNewContext("seoData.dates=[{name:'2026-12-01',clicks:0,impressions:3,position:2}];seoDraw()",ctx);
 assert.match(JSON.stringify(els.googleTrend),/Peak 3/);
