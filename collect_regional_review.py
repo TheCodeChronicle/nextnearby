@@ -6,8 +6,9 @@ import re
 from pathlib import Path
 from html.parser import HTMLParser
 from urllib.parse import urlsplit, urljoin, unquote
-from urllib.request import Request, build_opener
-from collect_cumberland_review import NoRedirect
+from urllib.request import Request, build_opener, HTTPRedirectHandler
+from urllib.error import HTTPError
+
 from municipal_source_priorities import candidates, ROOT
 from moore_source_inventory import SOURCES
 from vass_meeting_documents import discover as vass_discover, BASE as VASS_BASE
@@ -73,12 +74,25 @@ def inventory(root=ROOT):
         item["areas"] = sorted(set(item["areas"] + [row["town"]]))
     return [result[k] for k in sorted(result)]
 
+class SameOriginRedirect(HTTPRedirectHandler):
+    max_redirections = 3
+    max_repeats = 2
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if safe_origin(newurl) and urlsplit(newurl).hostname == urlsplit(req.full_url).hostname:
+            return super().redirect_request(req, fp, code, msg, headers, newurl)
+        return None
+
 def fetch(url):
     if not safe_origin(url):
         raise ValueError("Invalid origin")
-    with build_opener(NoRedirect()).open(Request(url, headers={"User-Agent":"NextNearby municipal research"}), timeout=10) as response:
-        if response.headers.get_content_type() != "text/html":
-            raise ValueError("Expected HTML")
+    with build_opener(SameOriginRedirect()).open(Request(url, headers={"User-Agent":"NextNearby municipal research"}), timeout=10) as response:
+        content_type = response.headers.get_content_type()
+        if content_type == "application/pdf":
+            if response.read(5) != b"%PDF-":
+                raise ValueError("Invalid PDF signature")
+            return {"pdf_url": response.geturl()}
+        if content_type != "text/html":
+            raise ValueError("Expected HTML or PDF")
         raw = response.read(12_000_001)
         if len(raw)>12_000_000:
             raise ValueError("Index exceeds size limit")
@@ -90,9 +104,12 @@ def collect(sources, loader=fetch):
         url = source["url"]
         try:
             page = loader(url)
-            rows = discover(page, url)
-            if url == VASS_BASE:
-                rows += vass_discover(page)
+            if isinstance(page, dict) and page.get("pdf_url"):
+                rows = [{"url": page["pdf_url"], "label": "Direct municipal PDF (contents not reviewed)", "review_required": True}]
+            else:
+                rows = discover(page, url)
+                if url == VASS_BASE:
+                    rows += vass_discover(page)
             for row in rows:
                 key = row["url"]
                 item = documents.setdefault(key, dict(row, index_urls=[], potential_service_areas=[]))
@@ -102,6 +119,9 @@ def collect(sources, loader=fetch):
                 item["review_status"] = "pending_manual_review"
                 item["id"] = hashlib.sha256(key.encode()).hexdigest()[:24]
             outcomes.append({"url":url,"status":"candidates_found" if rows else "no_matching_links","count":len(rows)})
+        except HTTPError as exc:
+            status = "access_restricted" if exc.code in (401, 403, 429) else "source_error"
+            outcomes.append({"url":url,"status":status,"http_status":exc.code,"error":str(exc)[:300]})
         except (OSError, ValueError) as exc:
             outcomes.append({"url":url,"status":"source_error","error":str(exc)[:300]})
     return {"publication_allowed":False,"record_count":len(documents),"sources":outcomes,"records":list(documents.values())}
