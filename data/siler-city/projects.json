@@ -197,5 +197,89 @@
     "status": "Proposed",
     "type": "Local development",
     "verified_on": "2026-12-19"
+  },
+  "mid-state-residential": {
+    "baseline": false,
+    "dates": {
+      "approved": "2025-04-21",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Stockyard Road development; May 2026 town sewer allocation report lists 1,100 proposed homes. November draft traffic analysis lists a different housing mix totaling 1,092 units. Final phase counts and construction status remain unconfirmed.",
+    "first_seen": "2026-12-26",
+    "group": "homes",
+    "kind": "Residential development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_05042026-878#page=21",
+    "link_label": "Municipal report checked Dec 26, 2026",
+    "manual_review": true,
+    "name": "Mid-State residential development",
+    "status": "Zoning approved",
+    "type": "Residential development",
+    "verified_on": "2026-12-26",
+    "additional_source": "https://www.silercity.org/AgendaCenter/ViewFile/ArchivedAgenda/_05052025-42#page=4"
+  },
+  "everest-park-residential": {
+    "baseline": false,
+    "dates": {
+      "approved": "2023-05-15",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Glosson Road planned unit development; May 2026 municipal report lists 1,024 proposed homes. Distinct from the separate 18-lot rezoning application R25-0902. Current construction status and final sewer capacity unconfirmed.",
+    "first_seen": "2026-12-26",
+    "group": "homes",
+    "kind": "Residential development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_05042026-878#page=21",
+    "link_label": "Municipal report checked Dec 26, 2026",
+    "manual_review": true,
+    "name": "Everest Park residential development",
+    "status": "Zoning approved",
+    "type": "Residential development",
+    "verified_on": "2026-12-26",
+    "additional_source": "https://storymaps.arcgis.com/stories/c45f1b1e47064ea3904be61be5863ff8"
+  },
+  "fox-haven-residential": {
+    "baseline": false,
+    "dates": {
+      "approved": "2023-04-17",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "May 2026 municipal sewer allocation report lists 560 proposed units following plan revisions. November 2026 draft traffic analysis references a different 772-unit scenario; current controlling plan and construction status require confirmation.",
+    "first_seen": "2026-12-26",
+    "group": "homes",
+    "kind": "Residential development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_05042026-878#page=21",
+    "link_label": "Municipal report checked Dec 26, 2026",
+    "manual_review": true,
+    "name": "Fox Haven residential development",
+    "status": "Zoning approved",
+    "type": "Residential development",
+    "verified_on": "2026-12-26",
+    "additional_source": "https://www.silercity.gov/AgendaCenter/ViewFile/Agenda/_11092026-890#page=66"
+  },
+  "serenity-estates-residential": {
+    "baseline": false,
+    "dates": {
+      "approved": "2022-06-27",
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "May 2026 municipal sewer allocation report lists 214 proposed homes. Developer reports rezoning and site plan approvals; current construction status and timing remain unconfirmed.",
+    "first_seen": "2026-12-26",
+    "group": "homes",
+    "kind": "Residential development",
+    "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_05042026-878#page=21",
+    "link_label": "Municipal report checked Dec 26, 2026",
+    "manual_review": true,
+    "name": "Serenity Estates residential development",
+    "status": "Zoning approved",
+    "type": "Residential development",
+    "verified_on": "2026-12-26",
+    "additional_source": "https://www.aahandream.com/portfolio/serenity-estates-residential-developement-siler-city/"
   }
 }
