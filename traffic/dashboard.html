@@ -193,7 +193,7 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 #trafficFreshness details{margin-top:8px}#trafficFreshness summary{cursor:pointer;color:#b2c1d2;font-size:13px}
 #trafficFreshness p{font-size:14px;line-height:1.5}
 #seoProbeRows{display:grid;gap:6px}.nn-probe{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:9px 10px;border:1px solid #304256;border-radius:9px;font-size:13px}.nn-probe strong{overflow-wrap:anywhere}.nn-probe small{grid-column:1/-1;color:#b2c1d2}
-@media(max-width:600px){#workspaceNav{position:sticky;top:0;z-index:20;background:#0b1524;box-shadow:0 5px 12px #0003}#actions{gap:6px}#actions button{min-height:40px;padding:7px 9px;font-size:13px}#actions a{font-size:13px}#workspaceTitle{margin:12px 0}.owner-workspace{margin:10px 0}#commandDirectory{padding:14px}#overviewMetrics article{padding:10px}}
+@media(max-width:600px){#workspaceNav{position:fixed;inset:auto 0 0;z-index:40;margin:0;padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px));border-radius:16px 16px 0 0;background:#0b1524;box-shadow:0 -5px 18px #0005}body:has(#workspaceNav:not([hidden])){padding-bottom:calc(100px + env(safe-area-inset-bottom, 0px))}#workspaceNav #workspaceSelectFallback{display:none}#workspaceNav:has(#ownerMore:not([hidden])) #workspaceSelectFallback{display:block}#ownerMore{position:absolute;bottom:calc(100% + 6px);left:10px;right:10px;background:#17273a;border:1px solid #304256;border-radius:14px;padding:8px;max-height:55dvh;overflow:auto;box-shadow:0 -5px 18px #0005}#workspaceNav:has(#ownerMore:not([hidden])) #workspaceSelectFallback{display:none}#actions{gap:6px}#actions button{min-height:40px;padding:7px 9px;font-size:13px}#actions a{font-size:13px}#workspaceTitle{margin:12px 0}.owner-workspace{margin:10px 0}#commandDirectory{padding:14px}#overviewMetrics article{padding:10px}}
 #monthlyHistory{margin:12px 0;padding:16px;background:#17273a;border:1px solid #304256;border-radius:14px}
 #monthlyHistory[hidden]{display:none!important}
 #monthlyHistory select{width:100%;min-height:44px;margin:8px 0}
@@ -283,7 +283,7 @@ function chooseWorkspace(next,focus=false){
  workspace=next;
  el('workspaceSelect').value=next;
  for(const b of document.querySelectorAll('[data-owner-tab]')){if(b.dataset.ownerTab===next)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
- el('ownerMore').hidden=true;el('ownerMoreToggle').setAttribute('aria-expanded','false');
+ el('ownerMore').hidden=true;el('ownerMoreToggle').setAttribute('aria-expanded','false');el('workspaceSelectFallback').open=false;
  el('workspaceTitle').textContent=workspaceNames[next];
  el('workspaceTitle').hidden=false;
  el('commandDirectory').hidden=next!=='overview'||!ownerWorkspaceReady;
@@ -297,6 +297,7 @@ function chooseWorkspace(next,focus=false){
 el('workspaceSelect').onchange=()=>chooseWorkspace(el('workspaceSelect').value,true);
 for(const b of document.querySelectorAll('[data-owner-tab]'))b.onclick=()=>chooseWorkspace(b.dataset.ownerTab,true);
 el('ownerMoreToggle').onclick=()=>{const open=el('ownerMore').hidden;el('ownerMore').hidden=!open;el('ownerMoreToggle').setAttribute('aria-expanded',String(open));};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!el('ownerMore').hidden){el('ownerMore').hidden=true;el('ownerMoreToggle').setAttribute('aria-expanded','false');el('ownerMoreToggle').focus();}});
 let speedHistory=[];
 function clearSpeed(){speedHistory=[];el('speedTrend').replaceChildren();el('speedTrendNote').textContent='No production history loaded.';el('speedCards').replaceChildren();el('speedAdvice').replaceChildren();el('speedStatus').textContent='No benchmark imported yet.';el('speedImport').value=''}
 el('speedClear').onclick=()=>{speedRequest++;clearSpeed()};
