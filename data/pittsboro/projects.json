@@ -7,15 +7,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "2027",
+    "description": "Second Pittsboro branch at MOSAIC, 99 Russet Run; developer targets 2027.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
-    "link_label": "Research source",
+    "link_label": "Source reviewed Dec 26, 2026",
     "name": "First Horizon Bank",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Coming soon",
+    "type": "Non-Residential",
+    "manual_review": true,
+    "verified_on": "2026-12-26"
   },
   "flying biscuit cafe": {
     "baseline": true,
@@ -25,15 +27,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Spring 2028 (revised)",
+    "description": "MOSAIC directory lists revised target spring 2028; opening date not confirmed.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
-    "link_label": "Research source",
+    "link_label": "Source reviewed Dec 26, 2026",
     "name": "Flying Biscuit Cafe",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Coming soon",
+    "type": "Non-Residential",
+    "manual_review": true,
+    "verified_on": "2026-12-26"
   },
   "la cucina della nonna": {
     "baseline": true,
@@ -43,15 +47,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Early 2027 restaurant phase",
+    "description": "At 39 West Street, Nonna’s Cafe is open; full Italian restaurant phase is planned for early 2027 according to the tourism bureau.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
-    "link": "https://chathamjournal.com/2026/09/07/a-cafe-first-a-kitchen-second-the-soco-reboot/",
-    "link_label": "Research source",
+    "link": "https://visitpittsboro.com/location/la-cucina-della-nonna/",
+    "link_label": "Source reviewed Dec 26, 2026",
     "name": "La Cucina della Nonna",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Coming soon",
+    "type": "Non-Residential",
+    "manual_review": true,
+    "verified_on": "2026-12-26"
   },
   "new view eyecare": {
     "baseline": true,
@@ -61,15 +67,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Spring 2027",
+    "description": "Existing practice relocating to MOSAIC; developer targets spring 2027.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
-    "link_label": "Research source",
+    "link_label": "Source reviewed Dec 26, 2026",
     "name": "New View EyeCare",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Coming soon",
+    "type": "Non-Residential",
+    "manual_review": true,
+    "verified_on": "2026-12-26"
   },
   "pecan jacks ice cream & candy kitchen": {
     "baseline": true,
@@ -79,15 +87,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "January 2027",
+    "description": "MOSAIC directory targets January 2027; actual opening unconfirmed.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
-    "link_label": "Research source",
+    "link_label": "Source reviewed Dec 26, 2026",
     "name": "Pecan Jacks Ice Cream & Candy Kitchen",
-    "status": "Status unknown",
-    "type": "Non-Residential"
+    "status": "Coming soon",
+    "type": "Non-Residential",
+    "manual_review": true,
+    "verified_on": "2026-12-26"
   },
   "rezoning:pittsboro:pb-24-509": {
     "baseline": false,
