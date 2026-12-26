@@ -39,5 +39,45 @@
     "verified_on": "2026-12-25",
     "manual_review": true,
     "link_label": "Public source checked Dec 25, 2026"
+  },
+  "rockingham-food-park": {
+    "name": "North Rockingham Street food truck park",
+    "group": "business",
+    "kind": "Conditional rezoning",
+    "type": "Food truck park",
+    "description": "Local reporting on the March 13, 2025 board meeting describes approval of a conditional rezoning to accommodate a food truck park on North Rockingham Street. Current operating status and completion are not verified.",
+    "status": "Zoning approval reported",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link": "https://sandhillssentinel.com/first-steps-taken-for-robbins-food-truck-park-townhomes/",
+    "link_label": "Local reporting checked Dec 25, 2026"
+  },
+  "east-hemp-townhomes": {
+    "name": "East Hemp Street townhomes",
+    "group": "homes",
+    "kind": "Conditional rezoning",
+    "type": "Townhomes",
+    "description": "Local reporting on the March 13, 2025 board meeting describes approval of conditional residential zoning for a proposed townhome development on East Hemp Street. The conceptual plan shows 47 units; construction, final design and completion remain unverified.",
+    "status": "Zoning approval reported",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link": "https://sandhillssentinel.com/first-steps-taken-for-robbins-food-truck-park-townhomes/",
+    "link_label": "Local reporting checked Dec 25, 2026"
   }
 }
