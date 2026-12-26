@@ -27,6 +27,19 @@ try:
                     assert page.locator('.nn-project-sidebar a:text("Original record source")').count()==1
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.close()
+        index=root/"project-index"/"fuquay-varina"/"index.html"
+        assert index.exists()
+        page=browser.new_page(viewport={"width":390,"height":844})
+        page.goto(f"http://127.0.0.1:{server.server_port}/project-index/fuquay-varina/")
+        cards=page.locator(".nn-development-card")
+        assert cards.count()>0
+        card=cards.first
+        assert card.locator(".nn-development-status").inner_text().strip()
+        assert card.locator(".nn-development-evidence").evaluate("e=>!e.open")
+        card.locator("summary").click()
+        assert card.get_by_role("link",name="Original record source",exact=True).is_visible()
+        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
+        page.close()
         browser.close()
     print("PASS generated project detail layouts and original source links")
 finally:
