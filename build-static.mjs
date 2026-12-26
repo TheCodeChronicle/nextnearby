@@ -12,6 +12,7 @@ import {transportationPages} from './transportation-seo.mjs';
 import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
 import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
+import {businessSearchDescription,businessLocationContext} from './business-search-content.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
@@ -152,13 +153,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const locationDetail=placeName=>placeName==='Clayton'&&/^Dunkin[’']?$/i.test(plain(name))?plain(body.match(/<p>([\s\S]*?)<\/p>/i)?.[1]||'').split(' · ').at(-1):'';
   const place=plain(town),address=locationDetail(place);
   const label=plain(name)+(address?' — '+address:''),state=plain(body.match(/<strong>([\s\S]*?)<\/strong>/i)?.[1]||status);
-  const desc=label+' in '+place+', NC: '+state+'. See the recorded location, source and verification details.';
+  const evidence=evidenceRegistry.get(id);
+  const desc=businessSearchDescription({label,place,state,evidence});
+  const context=businessLocationContext(evidence,esc);
   const townId=Object.keys(towns).find(k=>towns[k]===place);
   const route='businesses/'+id;
   // Reuse only known text and HTTPS source links, not arbitrary embedded HTML.
   const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
   const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
-  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+businessEvidence(evidenceRegistry.get(id),evidenceAsOf,esc)+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
+  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p>'+context+'</section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+businessEvidence(evidenceRegistry.get(id),evidenceAsOf,esc)+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
   records.push({id,label,place,state,status});
   return whole.replace('</article>','<p><a data-nn-detail href="/'+route+'/">Full business record &rarr;</a></p></article>');
  });
