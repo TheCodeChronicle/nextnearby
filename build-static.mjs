@@ -13,6 +13,7 @@ import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
 import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
 import {businessSearchDescription,businessLocationContext} from './business-search-content.mjs';
+import {contentReview} from './seo-content-review.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
@@ -699,6 +700,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const known=new Set([...urls].map(x=>new URL(x).pathname));
  audit.canonicalCount=0;audit.structuredPages=0;
  const descriptionRoutes=new Map();
+ const contentRows=[];
  const contentOpportunities={shortTitles:[],longTitles:[],shortDescriptions:[],longDescriptions:[],duplicateDescriptions:[],deepPages:[]};
 
  const root=path.resolve('docs');
@@ -727,7 +729,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   }
   if(html.includes('application/ld+json'))audit.structuredPages++;
   const generated=html.includes('data-nn-seo-generated');
-  if(generated)audit.generated++;
+  if(generated){audit.generated++;contentRows.push({route:u.pathname,html});}
   const canon=canonicals(html);
   if(canon.length!==1||canon[0].href!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});else audit.canonicalCount++;
   const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
@@ -762,8 +764,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  for(const [description,routes] of descriptionRoutes)if(routes.length>1)contentOpportunities.duplicateDescriptions.push({routes});
  for(const [route,clicks] of distance)if(clicks>3)contentOpportunities.deepPages.push({route,clicks});
  contentOpportunities.deepPages.sort((a,b)=>b.clicks-a.clicks);
+ Object.assign(contentOpportunities,contentReview(contentRows));
  audit.contentOpportunities=Object.fromEntries(Object.entries(contentOpportunities).map(([key,rows])=>[key,{count:rows.length,examples:rows.slice(0,50)}]));
- audit.contentOpportunityScope='Advisory metadata and internal-link heuristics; not Google ranking, indexing, or keyword demand measurements.';
+ audit.contentOpportunityScope='Advisory metadata, generated main-content and internal-link heuristics; not Google ranking, indexing, or keyword demand measurements.';
 
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
  // Track municipal coverage against the full supported location registry, including zero-record locations.
