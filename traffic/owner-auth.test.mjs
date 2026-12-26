@@ -120,3 +120,17 @@ test('retiring key login keeps MFA recovery and vault material available',async(
   assert.equal(Buffer.from(active.material,'base64').length,32);
  }
 });
+
+test('a process restart rejects stale cookies and requires a fresh authenticated session',async()=>{
+ const old=harness({enrolled:true});await old.login();await old.verify();
+ const headers=old.headers();assert.equal(await old.valid(headers),true);
+ const restarted=harness({enrolled:true});
+ assert.equal(await restarted.valid(headers),false);
+ assert.equal((await restarted.login()).stage,'challenge');
+ assert.equal((await restarted.verify()).stage,'active');
+ assert.equal(await restarted.valid(),true);
+ assert.equal(await restarted.valid(headers),false);
+ const current=restarted.headers();await restarted.send('logout');
+ assert.equal(await restarted.valid(current),false);
+ await restarted.login();await restarted.verify();assert.equal(await restarted.valid(),true);
+});
