@@ -16,13 +16,13 @@ concurrency:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
       - name: Install PDF text extraction
-        run: sudo apt-get install -y poppler-utils
+        run: sudo apt-get install -y poppler-utils tesseract-ocr
       - name: Run offline tests
         run: python3 -m unittest -v test_cumberland_planning_review
       - name: Generate source priority inventory
@@ -43,7 +43,7 @@ jobs:
                   return None
           opener = build_opener(NoRedirect())
           report = {"publication_allowed": False, "documents": []}
-          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc"), ("carthage", None)):
+          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc"), ("carthage", None), ("pinebluff", None)):
               state = json.loads(Path("data", slug, "state.json").read_text())
               candidates = sorted(state["agendas"].values(), key=lambda r: r.get("meeting_date", ""), reverse=True)
               for row in candidates[:3]:
@@ -55,6 +55,13 @@ jobs:
                           if not valid_id(fid) or row.get("file_url") != file_url(tenant, fid):
                               raise ValueError("Unexpected source identity")
                           url = file_url(tenant, fid)
+                      elif slug == "pinebluff":
+                          import re
+                          url = row.get("url", "")
+                          prefix = "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/"
+                          source = url.split("?")[0]
+                          if not source.startswith(prefix) or not re.fullmatch(r"[a-f0-9-]{36}/[^/]+\.pdf", source[len(prefix):], re.I):
+                              raise ValueError("Unexpected Pinebluff source identity")
                       else:
                           from urllib.parse import urlsplit, unquote
                           url = row.get("url", "")
@@ -70,8 +77,26 @@ jobs:
                           pdf = Path(tmp) / "agenda.pdf"
                           pdf.write_bytes(raw)
                           result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=12, check=True)
-                      entry["text_characters"] = len(result.stdout.strip())
-                      entry["status"] = "readable_pdf" if entry["text_characters"] >= 100 else "manual_review"
+                          extracted = result.stdout.strip()
+                          if slug == "pinebluff" and len(extracted) < 100:
+                              import re
+                              info = subprocess.run(["pdfinfo", str(pdf)], capture_output=True, text=True, timeout=10, check=True).stdout
+                              match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+                              pages = int(match.group(1)) if match else 0
+                              if not 1 <= pages <= 5:
+                                  raise ValueError("Scan exceeds review page limit")
+                              prefix = Path(tmp) / "page"
+                              subprocess.run(["pdftoppm", "-scale-to", "1800", "-png", str(pdf), str(prefix)], capture_output=True, timeout=25, check=True)
+                              images = sorted(Path(tmp).glob("page-*.png"))
+                              if len(images) != pages:
+                                  raise ValueError("Incomplete scan rendering")
+                              texts = [subprocess.run(["tesseract", str(image), "stdout"], capture_output=True, text=True, timeout=20, check=True).stdout.strip() for image in images]
+                              if any(len(text) < 30 for text in texts):
+                                  raise ValueError("Unreadable scanned page")
+                              extracted = "\n".join(texts)
+                              entry["ocr_pages"] = pages
+                          entry["text_characters"] = len(extracted)
+                          entry["status"] = "readable_pdf" if len(extracted) >= 100 else "manual_review"
                   except Exception as exc:
                       entry["error_type"] = type(exc).__name__
                       if isinstance(getattr(exc, "code", None), int):
