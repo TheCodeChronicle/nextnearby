@@ -1,0 +1,31 @@
+name: SEO metadata regression
+on:
+  pull_request:
+    paths:
+      - seo-head.mjs
+      - test-seo-head.mjs
+      - build-static.mjs
+      - .github/workflows/seo-metadata.yml
+  push:
+    branches: [main]
+    paths:
+      - seo-head.mjs
+      - test-seo-head.mjs
+      - build-static.mjs
+      - .github/workflows/seo-metadata.yml
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test test-seo-head.mjs
+      - run: node --check build-static.mjs
+      - run: node build-static.mjs
