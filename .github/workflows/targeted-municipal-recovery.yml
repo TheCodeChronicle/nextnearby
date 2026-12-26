@@ -1,0 +1,31 @@
+name: Targeted municipal recovery
+on:
+  push:
+    branches: [main]
+    paths: ['collect_regional_review.py', 'test_regional_review.py', '.github/workflows/targeted-municipal-recovery.yml']
+  pull_request:
+    paths: ['collect_regional_review.py', 'test_regional_review.py', '.github/workflows/targeted-municipal-recovery.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '20 15 * * 3'
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_regional_review
+      - name: Collect Goldston and Siler City public document leads
+        if: github.event_name != 'pull_request'
+        run: python3 collect_regional_review.py --area Goldston --area 'Siler City' --output "$RUNNER_TEMP/targeted-review.json"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: targeted-municipal-review
+          path: ${{ runner.temp }}/targeted-review.json
+          retention-days: 14
+          if-no-files-found: error
