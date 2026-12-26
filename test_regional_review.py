@@ -55,6 +55,20 @@ class RegionalTests(unittest.TestCase):
         self.assertEqual(result["records"][1]["pdf_evidence_status"],"skipped_access_restricted")
         self.assertFalse(result["publication_allowed"])
 
+    def test_pdf_batch_rotation(self):
+        base="https://www.silercity.gov/AgendaCenter"
+        report=prioritize(collect([{"url":base,"areas":["Siler City"]}],lambda _: "".join(f'<a href="/agenda{i:02d}.pdf">Agenda</a>' for i in range(25))))
+        batches=[]
+        for batch in range(3):
+            result=enrich(report,loader=lambda _: "Planning Board",include_standard=True,batch=batch)
+            batches.append({r["url"] for r in result["records"] if r["pdf_evidence_status"]=="text_extracted"})
+            self.assertEqual(result["pdf_batch_count"],3)
+        self.assertEqual([len(s) for s in batches],[12,12,1])
+        self.assertEqual(len(set.union(*batches)),25)
+        self.assertEqual(enrich(report,loader=lambda _: "Planning Board",include_standard=True,batch=3)["pdf_batch_index"],0)
+        with self.assertRaises(ValueError):
+            enrich(report,batch=-1)
+
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
