@@ -26,7 +26,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54548/Ashburn-Revised",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:707",
@@ -56,7 +66,17 @@
         }
       ],
       "recovery_next_action": "Obtain dated decision record and compare like-for-like milestones before changing public status.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54533/1341-Perry-Road-Yard-Waste-Site",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:709",
@@ -79,7 +99,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54608/2320-Ten-Ten-Rd-Development",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:710",
@@ -120,7 +150,17 @@
         }
       ],
       "recovery_next_action": "Obtain dated decision record and compare like-for-like milestones before changing public status.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54535/Hopson-Gateway---Master-Sub-and-Major-Site",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:711",
@@ -141,7 +181,17 @@
         }
       ],
       "recovery_next_action": "Locate the individual grading or infrastructure approval; parent campus evidence is insufficient.",
-      "evidence_scope": "parent_only"
+      "evidence_scope": "parent_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54537/NC-Childrens-Health---Grading-Only",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:712",
@@ -162,7 +212,17 @@
         }
       ],
       "recovery_next_action": "Locate the individual grading or infrastructure approval; parent campus evidence is insufficient.",
-      "evidence_scope": "parent_only"
+      "evidence_scope": "parent_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54546/NC-Childrens-Health---Infrastructure-Only",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:713",
@@ -186,7 +246,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54536/The-Reserve-at-Westford-2026",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:714",
@@ -208,7 +278,17 @@
         }
       ],
       "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
-      "evidence_scope": "related_milestone_only"
+      "evidence_scope": "related_milestone_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55067/New-Hill-Commons",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:716",
@@ -230,7 +310,17 @@
         }
       ],
       "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
-      "evidence_scope": "related_milestone_only"
+      "evidence_scope": "related_milestone_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55068/Welch-Homestead-MSP",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:717",
@@ -257,7 +347,17 @@
         }
       ],
       "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
-      "evidence_scope": "related_milestone_only"
+      "evidence_scope": "related_milestone_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55443/Apex-Gateway-Ph2C-Grading-ONLY",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:718",
@@ -280,7 +380,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55497/Apex-Public-Safety-Campus",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:719",
@@ -303,7 +413,17 @@
         }
       ],
       "recovery_next_action": "Locate project-stage decision or plan; related zoning or parent evidence is not a direct replacement.",
-      "evidence_scope": "related_milestone_only"
+      "evidence_scope": "related_milestone_only",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55507/Jordan_Lutheran_Grading",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:720",
@@ -325,7 +445,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55508/The-Reserve-at-Westford_Early-Grading",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:721",
@@ -348,7 +478,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55848/0-E-Williams---Atlantic-Union",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:722",
@@ -372,7 +512,17 @@
         }
       ],
       "recovery_next_action": "Verify renamed project identity and locate exact plan document.",
-      "evidence_scope": "alias_review"
+      "evidence_scope": "alias_review",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55849/0-Smith-Rd-MSP",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:724",
@@ -395,7 +545,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55852/Sheetz_Humie_Olive",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:725",
@@ -428,7 +588,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55853/Ivy-Gate-MSP",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:726",
@@ -451,7 +621,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55857/Veridea-South-Industrial-2-Ph1",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:729",
@@ -482,7 +662,15 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 200,
+        "method": "GET",
+        "destination_verified": false,
+        "scope": "Availability only; document contents not inspected.",
+        "monitor_run": 52021514383
+      }
     },
     {
       "record_key": "fid:733",
@@ -505,7 +693,17 @@
         }
       ],
       "recovery_next_action": "Confirm report edition, project identity and exact replacement document.",
-      "evidence_scope": "project_stage_candidate"
+      "evidence_scope": "project_stage_candidate",
+      "document_availability_evidence": {
+        "observed_at": "2026-12-26T22:58:52.938041+00:00",
+        "http_status": 301,
+        "method": "GET",
+        "candidate_url": "https://www.apexnc.org/DocumentCenter/View/56177/Apex-Gateway-Phase-2B2",
+        "same_document_id": true,
+        "query_omitted": true,
+        "destination_verified": false,
+        "monitor_run": 52021514383
+      }
     }
   ],
   "review_summary": {
@@ -523,6 +721,15 @@
       "related_milestone_only": 4,
       "alias_review": 1
     },
-    "publication_allowed": false
+    "publication_allowed": false,
+    "redirect_candidates": 19,
+    "same_document_id_candidates": 19,
+    "original_urls_responding": 1
+  },
+  "additional_monitor_reference": {
+    "url": "https://www.apexnc.org/DocumentCenter/View/56178",
+    "last_status": 404,
+    "observed_at": "2026-12-26T18:57:32.569929+00:00",
+    "scope": "Historical observation predates GET upgrade; identity and current availability require review."
   }
 }
