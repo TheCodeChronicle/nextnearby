@@ -67,6 +67,19 @@ jobs:
           assert q["publication_allowed"] is False
           assert q["requests_attempted"] <= 20
           assert all(r["claim_verified"] is False for r in q["sources"])
+          state=json.loads((Path(os.environ["RUNNER_TEMP"])/"state.json").read_text())
+          assert state["publication_allowed"] is False
+          from collections import Counter
+          events=Counter(e["kind"] for e in state["events"])
+          assert all(e["claim_verified"] is False for e in state["events"])
+          summary={"schema_version":1,"checked_at":q["checked_at"],"publication_allowed":False,
+                   "scope":"Availability observations only; not verified development claims.",
+                   "observed_unique_sources":len(state["observations"]),
+                   "last_observed_status_counts":dict(Counter(v["availability"] for v in state["observations"].values())),
+                   "batch_event_counts":dict(events),
+                   "recovered_in_batch":events["source_recovered"]}
+          (Path(os.environ["RUNNER_TEMP"])/"recovery-summary.json").write_text(json.dumps(summary,indent=2)+"\n")
+
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as f:
               f.write("## Source availability only\n\n")
               f.write(f"Batch {q['batch']+1} of {q['batch_count']}; requests: {q['requests_attempted']}\n\n")
@@ -84,4 +97,12 @@ jobs:
           name: research-availability-${{ github.run_id }}
           path: ${{ runner.temp }}/research-availability.json
           retention-days: 14
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: research-recovery-summary
+          path: ${{ runner.temp }}/recovery-summary.json
+          retention-days: 30
           if-no-files-found: error
