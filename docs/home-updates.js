@@ -7,7 +7,7 @@
  badge.className="update-badge";
  badge.hidden=true;
  nav.append(badge);
- let cache=null,expires=0,generation=0;
+ let cache=null,request=null,expires=0,generation=0;
  function display(count){
   link.hidden=badge.hidden=!count;
   if(!count){
@@ -20,16 +20,17 @@
   nav.setAttribute("aria-label","Saved · "+label);
  }
  function recordsForHome(){
-   if(!cache||Date.now()>=expires){
+   if(request)return request;
+   if(cache&&Date.now()<expires)return Promise.resolve(cache);
+   request=fetch("search/tracking.json",{cache:"no-cache"}).then(async response=>{
+    if(!response.ok)throw Error();
+    const rows=await response.json();
+    if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r.id))throw Error();
+    cache=new Map(rows.map(r=>[r.id,r]));
     expires=Date.now()+300000;
-    cache=fetch("search/tracking.json",{cache:"no-cache"}).then(async response=>{
-     if(!response.ok)throw Error();
-     const rows=await response.json();
-     if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r.id))throw Error();
-     return new Map(rows.map(r=>[r.id,r]));
-    });
-   }
-   return cache;
+    return cache;
+   }).finally(()=>{request=null;});
+   return request;
  }
  async function refresh(){
   const turn=++generation;
