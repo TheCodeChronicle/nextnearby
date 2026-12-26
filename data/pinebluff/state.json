@@ -1,6 +1,6 @@
 {
   "agenda_checked": "2026-12-25",
-  "agenda_errors": 1,
+  "agenda_errors": 0,
   "agenda_result_count": 9,
   "agenda_success": "2026-12-25",
   "agendas": {
@@ -47,13 +47,14 @@
       "baseline": true,
       "board": "Board of Commissioners",
       "first_seen": "2026-12-18",
+      "format": "pinebluff_ocr",
       "id": "pinebluff-5fda7ca4b9463da69e10",
       "items": [],
       "meeting_date": "2026-06-18",
-      "metadata_only": true,
       "ti": true,
       "title": "Regular board meeting 2026-06-18",
-      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/f07c20ad-ffbf-4841-b77a-81d0f26ddcf4/June%20agenda.pdf?ver=1797880494009"
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/f07c20ad-ffbf-4841-b77a-81d0f26ddcf4/June%20agenda.pdf?ver=1797880494009",
+      "web_checked": true
     },
     "pinebluff-663198993eb49c5e4b92": {
       "baseline": true,
