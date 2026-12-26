@@ -464,8 +464,27 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const related=categories.filter(([s,,k])=>s!==slug&&extraRoutes.has('projects/'+s)&&(family?k==='business'||key==='business':k==='business')).map(([s,n])=>['projects/'+s,n]);
   appendNav('projects/'+slug,'Explore other project categories',related);
  }
- for(const [slug] of groups){
-  if(extraRoutes.has('businesses/'+slug))appendNav('businesses/'+slug,'Browse other business statuses',groups.filter(([s])=>s!==slug&&extraRoutes.has('businesses/'+s)).map(([s,n])=>['businesses/'+s,n]));
+ for(const [slug,title] of groups){
+  const route='businesses/'+slug;
+  if(!extraRoutes.has(route))continue;
+  appendNav(route,'Browse other business statuses',groups.filter(([s])=>s!==slug&&extraRoutes.has('businesses/'+s)).map(([s,n])=>['businesses/'+s,n]));
+  const localLinks=Object.entries(towns).filter(([id])=>extraRoutes.has('businesses/locations/'+id+'/'+slug)).sort((a,b)=>a[1].localeCompare(b[1]));
+  if(localLinks.length){
+   const file=join('docs',route,'index.html'),html=readFileSync(file,'utf8');
+   const block='<nav aria-label="Browse by town" data-nn-local-status><h2>Explore '+esc(title.toLowerCase())+' by town</h2><ul>'+localLinks.map(([id,name])=>'<li><a href="/businesses/locations/'+esc(id)+'/'+esc(slug)+'/">'+esc(name)+'</a></li>').join('')+'</ul></nav>';
+   writeFileSync(file,html.replace('</main>',()=>block+'</main>'));
+  }
+ }
+ // Provide two independent discovery paths to each new local status page.
+ for(const [id,name] of Object.entries(towns)){
+  const links=groups.filter(([slug])=>extraRoutes.has('businesses/locations/'+id+'/'+slug));
+  if(!links.length)continue;
+  const file=join('docs',id,'index.html');
+  let html=readFileSync(file,'utf8').replace(/<nav data-nn-town-status="true"[\s\S]*?<\/nav>/g,'');
+  const block='<nav data-nn-town-status="true" aria-label="Business statuses in '+esc(name)+'"><h2>Business updates in '+esc(name)+'</h2><ul>'+links.map(([slug,title])=>'<li><a href="/businesses/locations/'+esc(id)+'/'+esc(slug)+'/">'+esc(title)+'</a></li>').join('')+'</ul></nav>';
+  const marker=html.includes('</main>')?'</main>':'<footer';
+  if(!html.includes(marker))throw Error('Missing local business status navigation target '+id);
+  writeFileSync(file,html.replace(marker,()=>block+marker));
  }
  for(const r of developments){
   const id=Object.keys(towns).find(k=>towns[k]===r.place);
