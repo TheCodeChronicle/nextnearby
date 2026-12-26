@@ -1,4 +1,6 @@
 import copy
+import json
+from pathlib import Path
 import unittest
 from apex_source_links import REPAIRS, preserve_links
 
@@ -27,6 +29,14 @@ class ApexSourceLinkTests(unittest.TestCase):
         projects = {}
         self.assertEqual(preserve_links(projects), 0)
         self.assertEqual(projects, {})
+
+    def test_committed_dataset_has_no_known_obsolete_links(self):
+        root = Path(__file__).resolve().parent
+        projects = json.loads((root / "data" / "apex" / "projects.json").read_text())
+        for key, (old, new) in REPAIRS.items():
+            if key in projects:
+                with self.subTest(key=key):
+                    self.assertNotEqual(projects[key].get("link"), old)
 
 if __name__ == "__main__":
     unittest.main()
