@@ -36,14 +36,15 @@ sections[0]?.before(areaGrid);for(const section of sections)areaGrid.append(sect
 const showCounties=document.createElement("button");showCounties.type="button";showCounties.className="area-show-counties";showCounties.setAttribute("aria-expanded","false");areaGrid.after(showCounties);
 let allCounties=false;showCounties.addEventListener("click",()=>{allCounties=!allCounties;filter();});
 const normalize = text => text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
+const indexedCards=cards.map(card=>({card,name:normalize(card.dataset.town),area:normalize(card.dataset.county),eligible:eligibleSet.has(card.closest(".region-county"))}));
+const countyNames=new Set(indexedCards.map(item=>item.area));
 function filter(){
   const q=normalize(input.value);
   const county=q.replace(/ county$/,"");
-  const exactCounty=cards.some(c=>normalize(c.dataset.county)===county);
+  const exactCounty=countyNames.has(county);
   const seen=new Set();
-  for(const card of cards){
-    const name=normalize(card.dataset.town), area=normalize(card.dataset.county);
-    const match=eligibleSet.has(card.closest(".region-county"))&&(exactCounty ? area===county :
+  for(const {card,name,area,eligible:cardEligible} of indexedCards){
+    const match=cardEligible&&(exactCounty ? area===county :
       !q || area.includes(q) || (name.includes(q) && !seen.has(name)));
     card.hidden=!match;
     if(card.parentElement.classList.contains("follow-wrapper"))card.parentElement.hidden=!match;
