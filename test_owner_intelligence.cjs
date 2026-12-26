@@ -3,9 +3,14 @@ const els={};class E{constructor(t,v=''){this.value=v;this.style={};this.dataset
 const getElementById=k=>els[k]??=new E();
 getElementById('rank').value='view';
 let cipher=null;
-const ctx={window:{addEventListener(){}},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:k=>k==='nn-seo-mode'?null:cipher,setItem:(k,v)=>{if(k!=='nn-seo-mode')cipher=v}},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[],visibilityState:'visible',addEventListener(){}},Option:E};
+const ctx={window:{addEventListener(){}},location:{search:'',pathname:'/dashboard.html'},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:k=>k==='nn-seo-mode'?null:cipher,setItem:(k,v)=>{if(k!=='nn-seo-mode')cipher=v}},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[],visibilityState:'visible',addEventListener(){}},Option:E};
 const code=require('fs').readFileSync('traffic/dashboard.html','utf8').split('<script>')[1].split('</script>')[0];
 vm.runInNewContext(code,ctx);
+// Exercise the logout warning in an isolated browser context, without real credentials.
+const warningContext={...ctx,location:{search:'?logout=unconfirmed',pathname:'/dashboard.html'}};
+vm.runInNewContext(code,warningContext);
+assert.match(els.authMessage.textContent,/Remote logout could not be confirmed/);
+els.authMessage.textContent='';
 getElementById('searchMetric').value='impressions';
 vm.runInNewContext("seoData.dates=[{name:'2026-12-01',clicks:0,impressions:3,position:2}];seoDraw()",ctx);
 assert.match(JSON.stringify(els.googleTrend),/Peak 3/);
