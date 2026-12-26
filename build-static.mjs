@@ -625,6 +625,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const inbound=new Set(),edges=new Map(),parents=new Map();
  const known=new Set([...urls].map(x=>new URL(x).pathname));
  audit.canonicalCount=0;audit.structuredPages=0;
+ const descriptionRoutes=new Map();
+ const contentOpportunities={shortTitles:[],longTitles:[],shortDescriptions:[],longDescriptions:[],duplicateDescriptions:[],deepPages:[]};
 
  const root=path.resolve('docs');
  function fileFor(url){
@@ -659,6 +661,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!title)audit.issues.push({route:u.pathname,issue:'Missing title'});
   else{if(!titleRoutes.has(title))titleRoutes.set(title,[]);titleRoutes.get(title).push(u.pathname)}
   if(!/<meta\b[^>]*name=["']description["']/i.test(html))audit.issues.push({route:u.pathname,issue:'Missing description'});
+  // Advisory heuristics only: Google has no fixed title or description length limit.
+  if(title&&title.length<25)contentOpportunities.shortTitles.push({route:u.pathname,length:title.length});
+  if(title.length>65)contentOpportunities.longTitles.push({route:u.pathname,length:title.length});
+  const meta=[...html.matchAll(/<meta\b[^>]*>/gi)].map(m=>m[0]).find(tag=>/\bname=["']description["']/i.test(tag));
+  const description=plain(meta?.match(/\bcontent=(?:"([^"]*)"|'([^']*)')/i)?.slice(1).find(v=>v!==undefined)||'');
+  if(meta&&description.length<70)contentOpportunities.shortDescriptions.push({route:u.pathname,length:description.length});
+  if(description.length>170)contentOpportunities.longDescriptions.push({route:u.pathname,length:description.length});
+  if(description){const key=description.toLowerCase();if(!descriptionRoutes.has(key))descriptionRoutes.set(key,[]);descriptionRoutes.get(key).push(u.pathname);}
+
   if(generated){
    for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
     try{const dest=new URL(link.replaceAll('&amp;','&'),href);if(dest.origin!==base)continue;const target=fileFor(dest);if(!target||!fs.existsSync(target))audit.issues.push({route:u.pathname,issue:'Missing internal link',target:dest.pathname})}
@@ -675,6 +686,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const weakCenters=centerGroups.filter(c=>(parents.get('/'+c.route+'/')?.size||0)<2);
  if(weakCenters.length)throw Error('Center internal-link regression: '+weakCenters.map(c=>c.route).join(', '));
  audit.unlinked=[...urls].map(x=>new URL(x).pathname).filter(p=>p!=='/'&&!inbound.has(p));
+ for(const [description,routes] of descriptionRoutes)if(routes.length>1)contentOpportunities.duplicateDescriptions.push({routes});
+ for(const [route,clicks] of distance)if(clicks>3)contentOpportunities.deepPages.push({route,clicks});
+ contentOpportunities.deepPages.sort((a,b)=>b.clicks-a.clicks);
+ audit.contentOpportunities=Object.fromEntries(Object.entries(contentOpportunities).map(([key,rows])=>[key,{count:rows.length,examples:rows.slice(0,50)}]));
+ audit.contentOpportunityScope='Advisory metadata and internal-link heuristics; not Google ranking, indexing, or keyword demand measurements.';
+
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
  writeFileSync('docs/seo-health.json',JSON.stringify(audit));
  console.log('SEO audit: '+audit.total+' sitemap targets; '+audit.generated+' generated pages; '+audit.issues.length+' issues; '+audit.duplicateTitles.length+' duplicate title groups');
