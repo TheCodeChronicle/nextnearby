@@ -201,6 +201,32 @@ class MonitorTests(unittest.TestCase):
                                (503, "server_error")]:
             self.assertEqual(classify(code), expected)
 
+    def test_apex_document_range_request_is_bounded_and_host_specific(self):
+        from research_source_monitor import check
+        from unittest.mock import MagicMock
+        for url, method, status in [
+            ("https://www.apexnc.org/DocumentCenter/View/54535#page=1", "GET", 206),
+            ("https://apexnc.org/DocumentCenter/View/54535", "GET", 200),
+            ("https://www.apexnc.org/182/Planning-Board", "HEAD", 200),
+            ("https://www.moorecountync.gov/DocumentCenter/View/123", "HEAD", 200)]:
+            with self.subTest(url=url):
+                opener = MagicMock()
+                response = opener.open.return_value.__enter__.return_value
+                response.status = status
+                response.headers = {"ETag": "test"}
+                result = check(url, opener)
+                request = opener.open.call_args.args[0]
+                self.assertEqual(request.get_method(), method)
+                self.assertEqual(request.get_header("Range"), "bytes=0-0" if method == "GET" else None)
+                self.assertNotIn("#", request.full_url)
+                self.assertEqual(result["availability"], "reachable")
+                self.assertEqual(result["check_method"], method)
+                self.assertEqual(opener.open.call_count, 1)
+                response.read.assert_not_called()
+        opener = MagicMock()
+        self.assertEqual(check("https://www.apexnc.org.example.org/DocumentCenter/View/123", opener)["availability"], "outside_approved_hosts")
+        opener.open.assert_not_called()
+
     def test_rotation_and_fragment_deduplication(self):
         from research_source_monitor import audit
         from unittest.mock import patch
