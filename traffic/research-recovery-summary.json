@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-26T22:51:05.954082+00:00",
+  "checked_at": "2026-12-26T22:57:56.739115+00:00",
   "publication_allowed": false,
   "observed_unique_sources": 21,
   "last_observed_status_counts": {
@@ -8,5 +8,5 @@
     "reachable": 1,
     "not_found": 1
   },
-  "recovered_in_batch": 1
+  "recovered_in_batch": 0
 }
