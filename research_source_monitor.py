@@ -2,6 +2,7 @@
 Never interpret HTTP success as factual verification.
 """
 import argparse
+import hashlib
 import json
 import ssl
 import time
@@ -68,16 +69,20 @@ def check(url, opener):
         return {"availability": "outside_approved_hosts"}
     req = Request(urldefrag(url).url, method="HEAD",
                   headers={"User-Agent": "TriangleResearchMonitor/1.0 (public source availability audit)"})
+    validators = {}
     try:
         with opener.open(req, timeout=8) as response:
             code = response.status
+            validators = {key: hashlib.sha256(value.encode('utf-8')).hexdigest()
+                          for key in ('ETag', 'Last-Modified')
+                          if (value := response.headers.get(key)) and len(value) <= 4096}
     except HTTPError as exc:
         code = exc.code
         exc.close()
     except (URLError, TimeoutError, OSError, ValueError):
         return {"availability": "network_error"}
     return {"availability": "method_unsupported" if code in (405, 501) else classify(code),
-            "http_status": code}
+            "http_status": code, "validators": validators if 200 <= code < 300 else {}}
 
 def recommendation(result):
     status=result["availability"]
@@ -147,9 +152,41 @@ def inventory_with_reviews(root, queue):
     return inventory({"records":rows})
 
 
+def compare_observations(report, previous):
+    """Compare only actual observations. HTTP validators are change hints, not facts."""
+    retained = dict(previous)
+    events = []
+    observed = set()
+    skipped = {"outside_approved_hosts", "not_checked_budget"}
+    for row in report["sources"]:
+        url = urldefrag(row["url"]).url
+        if url in observed or row["availability"] in skipped or not allowed(url):
+            continue
+        observed.add(url)
+        old = retained.get(url)
+        current = {key: row[key] for key in ("availability", "http_status", "validators") if key in row}
+        current["checked_at"] = report["checked_at"]
+        current["consecutive_failures"] = (old or {}).get("consecutive_failures", 0) + 1 if row["availability"] != "reachable" else 0
+        def event(kind):
+            events.append({"url": url, "kind": kind, "claim_verified": False})
+        if old:
+            if old["availability"] != current["availability"]:
+                event("availability_changed")
+            if current["consecutive_failures"] == 2:
+                event("repeated_failure")
+            if old["availability"] == current["availability"] == "reachable":
+                before, after = old.get("validators", {}), current.get("validators", {})
+                if any(before[key] != after[key] for key in before.keys() & after.keys()):
+                    event("http_validator_changed")
+        retained[url] = current
+    return {"observations": retained, "events": events, "publication_allowed": False}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--previous", type=Path, default=None)
+    parser.add_argument("--state-output", type=Path, default=None)
     parser.add_argument("--limit", type=int, choices=range(1, 51), default=20)
     parser.add_argument("--slot", type=int, default=None)
     args = parser.parse_args()
@@ -163,6 +200,16 @@ def main():
     slot = args.slot if args.slot is not None else int(datetime.now(timezone.utc).timestamp()) // 86400
     report = audit(inventory_with_reviews(root, q), args.limit, slot=slot)
     output.write_text(json.dumps(report, indent=2)+"\n", encoding="utf-8")
+    if args.state_output:
+        target = args.state_output.resolve()
+        if target == root or root in target.parents:
+            raise SystemExit("State output must be outside repository")
+        previous = {}
+        if args.previous:
+            previous = json.loads(args.previous.read_text(encoding="utf-8"))["observations"]
+        comparison = compare_observations(report, previous)
+        target.write_text(json.dumps(comparison, indent=2)+"\n", encoding="utf-8")
+        print("Source observation change hints:", len(comparison["events"]))
     print(json.dumps({k:v for k,v in report.items() if k!="sources"}, indent=2))
 
 if __name__ == "__main__":
