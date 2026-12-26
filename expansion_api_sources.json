@@ -227,6 +227,36 @@
       "purpose": "development_review",
       "freshness": "Official live metadata and 178 records verified 2026-12-24; review-only extraction pending",
       "publication_allowed": false
+    },
+    {
+      "id": "durham-all-development-cases",
+      "region": "nc-triangle",
+      "jurisdiction": "Durham city/county shared source",
+      "layer": "https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/ArcGIS/rest/services/Permits/FeatureServer/20",
+      "fields": [
+        "OBJECTID",
+        "A_NUMBER",
+        "A_PROJECT_NAME",
+        "A_DATE",
+        "A_STATUS_DATE",
+        "AppStatus",
+        "AppType"
+      ],
+      "purpose": "planning_cases",
+      "freshness": "Official service metadata identified 2026-12-25; live bounded query pending",
+      "publication_allowed": false
+    },
+    {
+      "id": "durham-active-building-permits",
+      "region": "nc-triangle",
+      "jurisdiction": "Durham city/county shared source",
+      "layer": "https://services2.arcgis.com/G5vR3cOjh6g2Ed8E/ArcGIS/rest/services/Permits/FeatureServer/13",
+      "fields": [
+        "OBJECTID"
+      ],
+      "purpose": "building_permits",
+      "freshness": "Official service metadata identified 2026-12-25; live bounded query pending",
+      "publication_allowed": false
     }
   ]
 }
