@@ -1,6 +1,11 @@
 name: Production health monitor
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - production_health.py
+      - test_production_health.py
+      - .github/workflows/production-health.yml
   schedule:
     - cron: '17 13,21 * * *'
   push:
@@ -24,9 +29,10 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest -v test_production_health
       - name: Check public production
+        if: github.event_name != 'pull_request'
         run: python3 production_health.py --output "$RUNNER_TEMP/production-health.json"
       - name: Incident summary
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
           import json,os
@@ -38,6 +44,15 @@ jobs:
                   f.write("Report unavailable; inspect job logs.\n")
               else:
                   d=json.loads(p.read_text())
+                  s=d["summary"]
+                  f.write(f"**Public services:** {s['public_service_status']} · **Municipal coverage:** {s['coverage_status']}\n\n")
+                  f.write("### Recommended actions\n\n")
+                  for action in s["recommended_actions"]:
+                      f.write("- "+action+"\n")
+                  f.write("\n### Private systems (not checked by this monitor)\n\n")
+                  for name, status in s["private_checks"].items():
+                      f.write("- "+name+": "+status+"\n")
+                  f.write("\n### Endpoint checks\n\n")
                   for r in d["checks"]:
                       f.write("- **"+r["check"]+"**: "+r["status"]+" ("+str(r["attempts"])+" attempts) "+r.get("reason","")+"\n")
                       if "source_errors" in r:

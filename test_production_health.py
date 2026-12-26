@@ -76,3 +76,35 @@ class CollectorCheck(unittest.TestCase):
             result=collector_check(request)
             self.assertEqual(result['status'],expected)
             self.assertEqual(result['attempts'],1)
+
+class HealthSummaryTest(unittest.TestCase):
+    def test_coverage_is_independent_of_public_availability(self):
+        from production_health import summarize
+        result = summarize([dict(check="homepage", status="healthy"),
+                            dict(check="source coverage", status="healthy", source_errors=2, unconnected=60)])
+        self.assertEqual(result["public_service_status"], "healthy")
+        self.assertEqual(result["coverage_status"], "incomplete")
+        self.assertEqual(result["source_errors"], 2)
+        self.assertEqual(result["unconnected_sources"], 60)
+        self.assertTrue(all(v == "not_checked" for v in result["private_checks"].values()))
+
+    def test_missing_and_failed_coverage(self):
+        from production_health import summarize
+        for rows in ([], [dict(check="source coverage",status="failed")]):
+            result = summarize(rows)
+            self.assertEqual(result["coverage_status"], "unknown")
+            self.assertIsNone(result["source_errors"])
+        self.assertEqual(summarize([])["public_service_status"], "unknown")
+
+    def test_recovered_and_failed_checks(self):
+        from production_health import summarize
+        rows = [dict(check="homepage",status="recovered"),
+                dict(check="source coverage",status="healthy",source_errors=0,unconnected=0)]
+        result = summarize(rows)
+        self.assertEqual(result["public_service_status"],"recovered")
+        self.assertEqual(result["coverage_status"],"no_reported_gaps")
+        self.assertEqual(result["recovered_checks"],["homepage"])
+        rows.append(dict(check="search",status="failed"))
+        result = summarize(rows)
+        self.assertEqual(result["public_service_status"],"failed")
+        self.assertEqual(result["failed_checks"],["search"])
