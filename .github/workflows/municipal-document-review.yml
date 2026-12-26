@@ -30,7 +30,7 @@ jobs:
       - name: Check live sources and collect review candidates
         if: github.event_name != 'pull_request'
         run: python3 collect_cumberland_review.py --output "$RUNNER_TEMP/cumberland-review.json"
-      - name: Validate cached CivicClerk PDF documents
+      - name: Validate cached municipal PDF documents
         if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
@@ -43,17 +43,26 @@ jobs:
                   return None
           opener = build_opener(NoRedirect())
           report = {"publication_allowed": False, "documents": []}
-          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc")):
+          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc"), ("carthage", None)):
               state = json.loads(Path("data", slug, "state.json").read_text())
               candidates = sorted(state["agendas"].values(), key=lambda r: r.get("meeting_date", ""), reverse=True)
               for row in candidates[:3]:
                   entry = {"town": slug, "id": row.get("id"), "status": "unverified"}
                   report["documents"].append(entry)
                   try:
-                      fid = row.get("file_id")
-                      if not valid_id(fid) or row.get("file_url") != file_url(tenant, fid):
-                          raise ValueError("Unexpected source identity")
-                      with opener.open(Request(file_url(tenant, fid), headers={"User-Agent": "NextNearby public document review"}), timeout=12) as response:
+                      if tenant:
+                          fid = row.get("file_id")
+                          if not valid_id(fid) or row.get("file_url") != file_url(tenant, fid):
+                              raise ValueError("Unexpected source identity")
+                          url = file_url(tenant, fid)
+                      else:
+                          from urllib.parse import urlsplit, unquote
+                          url = row.get("url", "")
+                          parts = urlsplit(url)
+                          source_path = unquote(parts.path).lower()
+                          if parts.scheme != "https" or parts.netloc != "www.townofcarthage.org" or not source_path.endswith(".pdf") or not any(p in source_path for p in ("/planning-board/agendas/", "/boc-files/")):
+                              raise ValueError("Unexpected Carthage source identity")
+                      with opener.open(Request(url, headers={"User-Agent": "NextNearby public document review"}), timeout=12) as response:
                           raw = response.read(12 * 1024 * 1024 + 1)
                       if len(raw) > 12 * 1024 * 1024 or not raw.lstrip().startswith(b"%PDF-"):
                           raise ValueError("Invalid or oversized PDF")
