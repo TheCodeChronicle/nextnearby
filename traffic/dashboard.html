@@ -1053,7 +1053,7 @@ async function seoLoad(){
  const opportunities=d.contentOpportunities;
  if(!opportunities)node('p','The published build does not yet provide content opportunity data.',gaps);
  else{
-  const definitions=[['shortTitles','Short titles','Check whether the title describes the location and subject.'],['longTitles','Long titles','Put the most useful information first; shorten only where clarity improves.'],['shortDescriptions','Short descriptions','Check whether the summary explains what the page contains.'],['longDescriptions','Long descriptions','Review for concise, accurate summaries.'],['duplicateDescriptions','Repeated descriptions','Review whether distinct pages need distinct summaries.'],['deepPages','Pages more than three links from home','Add relevant links from existing public directories or town pages.']];
+  const definitions=[['shortTitles','Short titles','Check whether the title describes the location and subject.'],['longTitles','Long titles','Put the most useful information first; shorten only where clarity improves.'],['shortDescriptions','Short descriptions','Check whether the summary explains what the page contains.'],['longDescriptions','Long descriptions','Review for concise, accurate summaries.'],['duplicateDescriptions','Repeated descriptions','Review whether distinct pages need distinct summaries.'],['shortMain','Generated pages with under 100 main-content words','Review whether the record needs additional source-supported information. Word count alone does not determine quality.'],['duplicateMain','Identical generated main content','Check whether the records are distinct or duplicated; do not delete or merge without evidence.'],['deepPages','Pages more than three links from home','Add relevant links from existing public directories or town pages.']];
   for(const [key,label,advice] of definitions){
    const item=opportunities[key];if(!item||!Number.isFinite(item.count))continue;
    const detail=node('details','',gaps);node('summary',label+' · '+item.count.toLocaleString(),detail);
@@ -1065,6 +1065,7 @@ async function seoLoad(){
     const li=node('li','',list);
     for(const route of routes){if(typeof route!=='string'||!/^\/[a-z0-9/-]*$/.test(route))continue;const p=node('p','',li),a=node('a',route,p);a.href='https://nextnearby.onrender.com'+route;a.target='_blank';a.rel='noreferrer';}
     if(Number.isFinite(example.length))node('small',example.length+' characters',li);
+    if(Number.isFinite(example.words))node('small',example.words+' main-content words',li);
     if(Number.isFinite(example.clicks))node('small',example.clicks+' links from home',li);
    }
    node('small','Showing up to 10 examples; download the technical report for the full retained sample.',detail);
