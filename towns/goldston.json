@@ -14,7 +14,7 @@
   },
   "title_items": true,
   "display": {
-    "agenda_center": "https://townofgoldston.gov/town-board/",
+    "agenda_center": "https://townofgoldston.gov/meetings/",
     "map_page": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston",
     "map_label": "Local planning and project information",
     "contact": "the Goldston municipal office",
@@ -51,14 +51,26 @@
         "Historic District Commission"
       ]
     ],
-    "agenda_note": null,
+    "agenda_note": "Current meetings archive is maintained by the town; automated collection is not yet available. County-hosted planning records are historical.",
     "research_links": [
       [
-        "Project information",
+        "Current agendas, minutes and packets",
+        "https://townofgoldston.gov/meetings/"
+      ],
+      [
+        "Current Planning Board",
+        "https://www.townofgoldston.gov/planning-board/"
+      ],
+      [
+        "Historical county planning records",
         "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston"
       ],
       [
-        "Meetings and minutes",
+        "Historical board records and planning administration",
+        "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/goldston-town-board-planning-board"
+      ],
+      [
+        "Town Board",
         "https://townofgoldston.gov/town-board/"
       ]
     ],
