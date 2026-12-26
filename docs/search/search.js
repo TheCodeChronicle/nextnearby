@@ -561,15 +561,21 @@
   for(const r of matches.slice(0,limit)){
    const card=document.createElement("article");cards.append(card);
    card.dataset.project=r.id;
-   node("a",r.name,node("h2","",card)).href="#project="+r.id;node("p",r.town+" · "+r.group+" · "+r.stage,card);
+   card.className="nn-development-card";
+   const stageKey=String(r.stage||"").toLowerCase();
+   card.dataset.stage=["approved","completed","under construction","proposed","under review"].includes(stageKey)?stageKey.replaceAll(" ","-"):"unknown";
+   const kind=node("p",({homes:"Housing",business:"Commercial",other:"Other development"})[r.group]||"Development",card);kind.className="nn-development-kind";
+   node("a",r.name,node("h2","",card)).href="#project="+r.id;
+   node("p",r.town,card).className="nn-development-town";
+   node("p",r.stage||"Status unknown",card).className="nn-development-status";
    if(type&&r.business_categories?.length){const labels=r.business_categories.map(k=>categoryLabels.get(k)||k);node("p","Project type: "+labels.join(", "),card);}
    if(r.date_conflict)node("p","Milestone dates conflict in the source record; timeline unconfirmed.",card);
    if(r.opening)node("p",r.opening,card);
    showBusinesses(r,card);
    if(typeof r.opening_source==="string"&&/^https:\/\//i.test(r.opening_source))node("a","Opening source",card).href=r.opening_source;
-   if(r.description)node("p",r.description.slice(0,240)+(r.description.length>240?"…":""),card);
+   if(r.description){const details=node("details","",card);details.className="nn-development-evidence";node("summary","Project description",details);node("p",r.description,details);}
    if(r.id&&window.NextNearbyFavorites){const save=node("button","",card);save.type="button";save.className="save-project";save.dataset.favorite=r.id;const sync=(active=NextNearbyFavorites.has(r.id))=>{save.textContent=active?"♥ Saved":"♡ Save";save.setAttribute("aria-pressed",String(active));};sync(savedIds.has(r.id));save.addEventListener("click",()=>{try{NextNearbyFavorites.toggle(r.id,r,save.getAttribute("aria-pressed")!=="true");sync();const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent=NextNearbyFavorites.has(r.id)?"Saved. Tracking changes on this device.":"Development removed from Saved.";}catch(e){const feedback=document.getElementById("save-feedback");if(feedback)feedback.textContent="Unable to save on this device. Check browser storage settings.";}});}
-   const a=node("a","View town records",card);
+   const a=node("a","View town records",card);a.className="nn-development-cta";
    if(/^[a-z0-9-]+$/.test(r.slug))a.href="../"+r.slug+"/";
   }
   out.replaceChildren(cards);

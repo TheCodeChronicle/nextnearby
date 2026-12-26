@@ -391,7 +391,17 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
  function validSource(value){try{const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password}catch{return false}}
  function projectCards(rows){
-  return '<div class="grid">'+rows.map(r=>'<article><h2>'+(projectDetails.has(r.id)?'<a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a>':esc(r.name))+'</h2><p>'+esc(r.town)+' · '+esc(r.stage||'Status unknown')+'</p><p>'+esc(r.description||'See the source for details.')+'</p>'+(r.date_conflict?'<p class="muted">Milestone dates conflict in the source record; timeline unconfirmed.</p>':'')+(r.opening?'<p>'+esc(r.opening)+'</p>':'')+'<p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+r.slug+'/">Town records</a>':'')+'</p></article>').join('')+'</div>';
+  const groupLabel={homes:'Housing',business:'Commercial',other:'Other development'};
+  return '<div class="grid nn-development-grid">'+rows.map(r=>{
+   const route=projectDetails.get(r.id);
+   const stage=String(r.stage||'Status unknown');
+   const status=['approved','completed','under construction','proposed','under review'].includes(stage.toLowerCase())?stage.toLowerCase().replaceAll(' ','-'):'unknown';
+   return '<article class="nn-development-card" data-stage="'+esc(status)+'"><p class="nn-development-kind">'+esc(groupLabel[r.group]||'Development')+'</p><h2>'+(route?'<a href="/'+esc(route)+'/">'+esc(r.name)+'</a>':esc(r.name))+'</h2><p class="nn-development-town">'+esc(r.town)+'</p><p class="nn-development-status">'+esc(stage)+'</p>'+
+    (r.date_conflict?'<p class="muted">Milestone dates conflict in the source record; timeline unconfirmed.</p>':'')+
+    (r.opening?'<p>'+esc(r.opening)+'</p>':'')+
+    '<details class="nn-development-evidence"><summary>Project details &amp; sources</summary><p>'+esc(r.description||'See the source for details.')+'</p><p><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a>'+(towns[r.slug]?' · <a href="/'+esc(r.slug)+'/">Town records</a>':'')+'</p></details>'+
+    (route?'<a class="nn-development-cta" href="/'+esc(route)+'/">View development <span aria-hidden="true">→</span></a>':'')+'</article>';
+  }).join('')+'</div>';
  }
  for(const [slug,label,key] of categories){
   const matched=projectRows.filter(r=>r.name&&r.town&&r.description&&validSource(r.record_source)&&(['homes','business','other'].includes(key)?r.group===key:Array.isArray(r.business_categories)&&r.business_categories.includes(key)));
@@ -421,7 +431,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  for(const [id,rows] of byLocation){
   const label=towns[id]||rows[0].town;
   const route='project-index/'+id;
-  page(route,'Development records in '+label+', NC | NextNearby','Browse '+rows.length+' individual source-linked municipal development records for '+label+', North Carolina.','<section class="hero"><h1>Development records in '+esc(label)+'</h1><p>'+rows.length+' records with individual project pages.</p></section><ul>'+rows.map(r=>'<li><a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a> — '+esc(r.stage)+'</li>').join('')+'</ul><p><a href="/search/">Search all records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[label,publicUrl(route+'/')]]);
+  page(route,'Development records in '+label+', NC | NextNearby','Browse '+rows.length+' individual source-linked municipal development records for '+label+', North Carolina.','<section class="hero"><h1>Development records in '+esc(label)+'</h1><p>'+rows.length+' records with individual project pages.</p></section>'+projectCards(rows.filter(r=>validSource(r.record_source)))+((rows.some(r=>!validSource(r.record_source)))?'<ul>'+rows.filter(r=>!validSource(r.record_source)).map(r=>'<li><a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a> — '+esc(r.stage)+'</li>').join('')+'</ul>':'')+'<p><a href="/search/">Search all records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[label,publicUrl(route+'/')]]);
   extraRoutes.add(route);projectIndexes.push([label,route,rows.length]);
  }
  // Neighbouring records in the same published location, never a geographic proximity claim.

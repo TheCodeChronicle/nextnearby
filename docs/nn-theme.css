@@ -94,3 +94,27 @@ body>.bottom-nav .nn-mobile-more[aria-current],body>.town-bottom .nn-mobile-more
 #nn-local-research{margin-block:1.25rem}
 #nn-local-research .nn-discovery-intro{font-size:.9rem;margin:6px 0 12px}
 #nn-local-research .nn-discovery-more>summary{min-height:44px;cursor:pointer;display:list-item;padding-block:10px}
+
+/* NN-UI-08 — municipal development directory cards */
+.premium-explore .nn-development-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.premium-explore .nn-development-card{min-width:0;display:flex;flex-direction:column;gap:8px;padding:16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow-wrap:anywhere}
+.premium-explore .nn-development-card :is(h2,p){margin:0}
+.premium-explore .nn-development-card .nn-development-kind{font-size:.75rem;font-weight:650;color:var(--muted)}
+.premium-explore .nn-development-card .nn-development-status{font-weight:700;color:var(--ink);border-left:3px solid var(--line);padding-left:8px}
+.premium-explore .nn-development-card:is([data-stage=approved],[data-stage=completed]) .nn-development-status{border-color:var(--brand);color:var(--brand)}
+.premium-explore .nn-development-evidence{border-top:1px solid var(--line);padding-top:4px}
+.premium-explore .nn-development-evidence summary{cursor:pointer;min-height:44px;padding:10px 0;font-weight:600;color:var(--muted)}
+.premium-explore .nn-development-card .nn-development-cta{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin-top:auto;padding:8px 12px;border:1px solid var(--line);border-radius:10px;color:var(--brand);text-decoration:none}
+@media(min-width:650px){.premium-explore .nn-development-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.premium-explore .nn-development-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* NN-UI-08 — searchable development records */
+.premium-explore #results:has(>.nn-development-card){display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.premium-explore #results .nn-development-card .save-project{align-self:flex-start;min-height:44px;margin:4px 0}
+@media(min-width:650px){.premium-explore #results:has(>.nn-development-card){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.premium-explore #results:has(>.nn-development-card){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Saved cards share the search and directory card hierarchy. */
+.premium-explore #saved-results .nn-development-card.has-updates{border-color:var(--brand)}
+.premium-explore #saved-results .nn-development-card>div:last-child{display:flex;gap:8px;flex-wrap:wrap}
+.premium-explore #saved-results .nn-development-card button{min-height:44px}

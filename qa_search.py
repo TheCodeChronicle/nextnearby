@@ -122,6 +122,13 @@ with sync_playwright() as p:
   assert probe.locator("#townships .local-links a").count()==13
   probe.locator("#townships a:text('Anderson Creek')").first.click()
   probe.locator("#results article").first.wait_for()
+  result=probe.locator("#results .nn-development-card").first
+  assert result.locator(".nn-development-status").inner_text().strip()
+  assert result.locator(".nn-development-town").inner_text().strip()
+  if result.locator(".nn-development-evidence").count():
+   assert result.locator(".nn-development-evidence").evaluate("e=>!e.open")
+   result.locator(".nn-development-evidence summary").click()
+   assert result.locator(".nn-development-evidence p").is_visible()
   assert "Anderson Creek Township" in probe.locator("#results").inner_text()
   probe.goto(base+"/harnett-county/")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
@@ -316,6 +323,7 @@ with sync_playwright() as p:
              [r['id'] for r in (reports[:1]+[x for x in projects if not x.get('opening_source')][:26])])
   a.goto(f'http://127.0.0.1:{srv.server_port}/saved/')
   a.wait_for_selector("#saved-results article")
+  assert a.locator("#saved-results article.nn-development-card").count()>0
   assert a.locator("#saved-results article").count()==24
   a.locator('#saved-more').click()
   assert a.locator("#saved-results article").count()>=26
