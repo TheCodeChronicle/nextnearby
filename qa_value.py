@@ -73,7 +73,10 @@ def main():
             page.route("**/updates/opening-cards.json",lambda route:route.fulfill(json=[dict(slug="clayton",town="Clayton",name="Sample shop",status="announced",id="sample")]))
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'}]))""")
             visit("/")
-            page.wait_for_selector("#community-results article",state="attached")
+            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
+            if panel.count() and not panel.evaluate("e=>e.open"):
+                panel.locator(":scope > summary").click()
+            page.wait_for_selector("#community-results article",state="visible")
             assert page.locator("#community-scope").input_value()=="following"
             assert page.locator("#community-results article").count()==3
             page.wait_for_selector(".community-spotlight a",state="attached")
@@ -89,6 +92,10 @@ def main():
             page.locator("#community-kind").select_option("business")
             sample.append(dict(sample[0],event="Recorded status changed",stage="approved"))
             visit("/")
+            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
+            if panel.count() and not panel.evaluate("e=>e.open"):
+                panel.locator(":scope > summary").click()
+            page.wait_for_selector("#community-results article",state="visible")
             assert page.locator("#community-kind").input_value()=="business"
             if not page.locator("#community-activity").is_visible():
                 page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
