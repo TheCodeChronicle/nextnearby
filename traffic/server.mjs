@@ -50,19 +50,19 @@ const dbHeaders=()=>({apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'appl
 const dbBase=()=>process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
 // Process counters only. Only accepted events reach this point.
 const writes={stored:0,unconfirmed:0,temporary:0,lastStored:null,lastUnconfirmed:null};
-async function persist(slot){
+async function persist(slot,eventKey){
  if(!configured(process.env)){writes.temporary++;return false}
- const ok=await storeSlot(slot);
+ const ok=await storeSlot(slot,eventKey);
  if(ok){writes.stored++;writes.lastStored=new Date().toISOString()}
  else{writes.unconfirmed++;writes.lastUnconfirmed=new Date().toISOString()}
  return ok;
 }
-async function storeSlot(slot){
+async function storeSlot(slot,eventKey){
  if(!configured(process.env)||pending>=20)return false;
  pending++;
  try{
  const [hour,event,page,via,screen,item,country]=JSON.parse(slot);
- const r=await fetch(dbBase()+'rpc/nn_increment_traffic',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_hour:hour+':00:00Z',p_event:event,p_page:page,p_via:via,p_screen:screen,p_item:item,p_country:country}),redirect:'error',signal:AbortSignal.timeout(5000)});
+ const r=await fetch(dbBase()+'rpc/'+(eventKey?'nn_increment_traffic_once':'nn_increment_traffic'),{method:'POST',headers:dbHeaders(),body:JSON.stringify({...(eventKey?{p_key:eventKey}:{}),p_hour:hour+':00:00Z',p_event:event,p_page:page,p_via:via,p_screen:screen,p_item:item,p_country:country}),redirect:'error',signal:AbortSignal.timeout(5000)});
  return r.ok;
  }catch{return false}finally{pending--}
 }
@@ -131,7 +131,7 @@ async function record(body,geo,privacyBlocked=false){
     if(!rows.has(slot)&&rows.size>=20000)return false;
     const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
     rows.set(slot,(rows.get(slot)||0)+1);
-    const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
+    const durable=await persist(slot,eventKey);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
   }
   if(event==='entry'||event==='outbound'){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
@@ -154,7 +154,7 @@ async function record(body,geo,privacyBlocked=false){
   if(!rows.has(slot)&&rows.size>=20000)return false;
   const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
   rows.set(slot,(rows.get(slot)||0)+1);
-  const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
+  const durable=await persist(slot,eventKey);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
   return true;
 }
 let tipMinute=0,tipUsed=0,tipPending=0;
