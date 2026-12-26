@@ -1,5 +1,11 @@
 name: Carthage document review
 on:
+  push:
+    branches: [main]
+    paths:
+      - carthage_review.py
+      - test_carthage_review.py
+      - .github/workflows/carthage-review.yml
   pull_request:
     paths:
       - carthage_review.py
@@ -34,9 +40,9 @@ jobs:
           persist-credentials: false
       - name: Ensure PDF extraction available
         run: |
-          if ! command -v pdftotext >/dev/null; then
+          if ! command -v pdftotext >/dev/null || ! command -v tesseract >/dev/null; then
             sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends poppler-utils
+            sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr
           fi
       - name: Collect review-only leads
         run: python3 carthage_review.py --out "$RUNNER_TEMP/carthage-review.json"

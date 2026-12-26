@@ -11,6 +11,21 @@ A = {"url":BASE+"packet.pdf","meeting_date":"2026-11-06"}
 TEXT = "November 5th, 2026\nRZ-10-26: PARID 20010158 & 00003503\nRZ \u2013 08-26: PARID 00990242\nRZ-10-26 again"
 
 class CarthageReview(unittest.TestCase):
+    def test_ocr_page_limit(self):
+        from unittest.mock import Mock
+        with patch.object(cr.subprocess, "run", return_value=Mock(stdout="Pages: 25\n")) as run:
+            with self.assertRaises(ValueError):
+                cr.scan_text(Path("packet.pdf"), Path("."))
+            self.assertEqual(run.call_count, 1)
+
+    def test_ocr_short_scan(self):
+        from unittest.mock import Mock
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "scan-1.png").touch()
+            with patch.object(cr.subprocess, "run", side_effect=[Mock(stdout="Pages: 1\n"), Mock(), Mock(stdout="Planning Board public hearing RZ-10-26 for municipal review")]):
+                self.assertIn("RZ-10-26", cr.scan_text(folder / "packet.pdf", folder))
+
     def test_cases_parcels(self):
         rows = {r["case"]:r for r in cr.extract(TEXT,A)}
         self.assertEqual(set(rows),{"RZ-10-26","RZ-08-26"})
