@@ -737,6 +737,14 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  audit.contentOpportunityScope='Advisory metadata and internal-link heuristics; not Google ranking, indexing, or keyword demand measurements.';
 
  for(const [title,routes] of titleRoutes)if(routes.length>1)audit.duplicateTitles.push({title,routes});
+ // Track municipal coverage against the full supported location registry, including zero-record locations.
+ const coverageByTown=new Map(Object.entries(towns).map(([slug,name])=>[slug,{slug,name,total:0,homes:0,business:0,other:0,unclassified:0}]));
+ for(const row of projectRows){
+  const t=coverageByTown.get(row.slug);if(!t)continue;
+  t.total++;if(['homes','business','other'].includes(row.group))t[row.group]++;else t.unclassified++;
+ }
+ const coverageRows=[...coverageByTown.values()].sort((a,b)=>a.total-b.total||a.name.localeCompare(b.name));
+ audit.municipalCoverage={scope:'Published project-index records only; counts are not evidence of actual development activity or missing records.',indexTotal:projectRows.length,locations:coverageRows.length,zero:coverageRows.filter(t=>!t.total).length,low:coverageRows.filter(t=>t.total>0&&t.total<=5).length,noHousing:coverageRows.filter(t=>!t.homes).length,noCommercial:coverageRows.filter(t=>!t.business).length,rows:coverageRows};
  writeFileSync('docs/seo-health.json',JSON.stringify(audit));
  console.log('SEO audit: '+audit.total+' sitemap targets; '+audit.generated+' generated pages; '+audit.issues.length+' issues; '+audit.duplicateTitles.length+' duplicate title groups');
  // Generated page regressions should fail deployment; pre-existing issues are reported for review.
