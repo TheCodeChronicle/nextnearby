@@ -96,8 +96,16 @@ def report(root=ROOT):
     summary = {county: {"town_count": len(item["towns"]), "source_count": sum(item["reasons"].values()),
                         "reasons": dict(item["reasons"]), "without_candidate_links": item["without_candidate_links"]}
                for county, item in sorted(counties.items())}
+    # Summarize known configuration gaps without claiming live endpoint health.
+    reason_counts = dict(sorted(Counter(row["reason"] for row in rows).items()))
+    source_counts = dict(sorted(Counter(row["source"] for row in rows).items()))
+    town_counts = Counter(row["slug"] for row in rows)
     return {"scope": "Offline configuration audit; candidate links are not verified feeds.",
             "publication_allowed": False, "priority_count": len(rows), "county_summary": summary,
+            "configuration_health": {"scope": "Recorded state and configuration only; not a live availability check.",
+                                     "municipalities_affected": len(town_counts),
+                                     "reason_counts": reason_counts, "source_counts": source_counts,
+                                     "without_candidate_links": sum(not row["candidate_links"] for row in rows)},
             "priorities": rows, "shared_sources": shared_sources(rows)}
 
 if __name__ == "__main__":
