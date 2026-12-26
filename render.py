@@ -673,7 +673,7 @@ def render_page(state, today):
         links = "".join(f'<li><a href="{esc(a["url"])}">{esc(a["meeting_date"])} · {esc(a["board"])}</a></li>' for a in packets)
         if links:
             label = "Published agendas" if T.get("agenda_links_only") or T["name"] == "Durham" else "Meeting packets"
-            packets_html = f'<details class="how"><summary>{label} ({len(packets)})</summary><ul>{links}</ul></details>'
+            packets_html = f'<details class="how" id="published-agendas"><summary>{label} ({len(packets)})</summary><ul>{links}</ul></details>'
     agenda_intro = ("Follow the published agenda links below for individual cases. Meeting details are indexed separately from case decisions."
                     if T.get("agenda_links_only") else
                     f"Requests heading to the Planning Board and {T['governing']}, one card each. The list on each card shows every meeting where it has appeared, newest first.")
