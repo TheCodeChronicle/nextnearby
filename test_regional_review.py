@@ -1,4 +1,8 @@
 import unittest
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from regional_project_matching import match
 from regional_review_priority import prioritize
 from consolidate_regional_review import consolidate
 from collect_regional_review import discover, collect, SameOriginRedirect
@@ -70,6 +74,20 @@ class RegionalTests(unittest.TestCase):
         self.assertFalse(ranked["records"][0]["document_contents_reviewed"])
         self.assertIsNone(ranked["records"][0]["jurisdiction"])
         self.assertFalse(ranked["publication_allowed"])
+
+    def test_existing_project_matching(self):
+        base="https://www.vwpnc.org/agenda.aspx"
+        report=prioritize(collect([{"url":base,"areas":["Whispering Pines"]}],lambda _: '<a href="/rezoning.pdf">Rezoning RZ-26-02</a><a href="/agenda.pdf">Agenda</a>'))
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            folder=root/"data"/"vass"
+            folder.mkdir(parents=True)
+            (folder/"projects.json").write_text(json.dumps({"rz-26-02":{"name":"Existing project","link":"https://www.vwpnc.org/rezoning.pdf#page=2"}}))
+            result=match(report,root)
+        self.assertEqual(result["matching_summary"],{"possible_existing_reference":1,"no_metadata_match":1})
+        self.assertEqual({m["reason"] for m in result["records"][0]["possible_existing_projects"]},{"case_reference","shared_source_url"})
+        self.assertIsNone(result["records"][0]["jurisdiction"])
+        self.assertFalse(result["publication_allowed"])
 
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
