@@ -52,7 +52,15 @@ export function dataHealth({source,town,registry,projects},asOf){
   gaps.get(label).push(String(s.area));
  }
  const audit=[...gaps].map(([label,names])=>({label,names:names.sort()}));
- return {releaseLedger,audit,freshness,sourceQueue,durhamCoverage,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ const coverageOverview={
+  reportedAreas:new Set(source.sources.map(s=>String(s.area||"Unknown"))).size,
+  areasNeedingAttention:new Set(sourceQueue.map(s=>s.area)).size,
+  reportedSources:source.sources.length,
+  sourcesNeedingAttention:sourceQueue.length,
+  highPriorityTasks:sourceQueue.filter(s=>s.priority<=2).length,
+  scope:"Published source reports only; not a complete municipal census or a live availability check."
+ };
+ return {releaseLedger,audit,freshness,sourceQueue,coverageOverview,durhamCoverage,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
