@@ -72,6 +72,30 @@ try:
             page.locator('#overviewOpenTraffic').click()
             assert page.locator('#workspaceSelect').input_value()=='traffic'
             page.locator('#workspaceHome').click()
+            # Exercise actual page-performance rendering at every viewport.
+            page.evaluate("""()=>{
+                chooseWorkspace('traffic');
+                performanceRows([
+                    ['2026-12-24','view','/example-long-page','direct',12],
+                    ['2026-12-24','entry','/example-long-page','direct',3],
+                    ['2026-12-24','internal','/example-long-page','other',2],
+                    ['2026-12-24','outbound','/example-long-page','other',4],
+                    ['2026-12-24','leave','/example-long-page','1-4m',2]
+                ]);
+            }""")
+            row=page.locator('#pages tr').first
+            assert row.locator('td').count()==7
+            assert row.locator('td span:not(.mobileMetricLabel)').all_text_contents()==['12','3','2','4','33.3','2 / 2 · 100.0%']
+            assert row.locator('.mobileMetricLabel').count()==6
+            if width<=900:
+                assert row.locator('.mobileMetricLabel:visible').count()==6
+                assert row.evaluate("n=>getComputedStyle(n).display")=="grid"
+                assert page.locator('#flow .scroll').evaluate("n=>n.scrollWidth<=n.clientWidth+1"),width
+            else:
+                assert row.locator('.mobileMetricLabel:visible').count()==0
+                assert row.evaluate("n=>getComputedStyle(n).display")=="table-row"
+            page.locator('#workspaceHome').click()
+            assert page.locator('.command-grid a[href="#speedPanel"]').is_visible()
             # Render tall fixtures into actual CSS containers, without logging in
             # or requesting owner APIs. Never change authentication in the app.
             page.evaluate("""()=>{
