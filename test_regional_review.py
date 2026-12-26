@@ -42,6 +42,19 @@ class RegionalTests(unittest.TestCase):
         rows = discover('<a href="/home/showpublisheddocument/123/456">Planning Board Minutes</a>', "https://www.chathamcountync.gov/archive")
         self.assertEqual(len(rows), 1)
         self.assertTrue(rows[0]["review_required"])
+    def test_siler_case_and_access_restriction(self):
+        base="https://www.silercity.gov/AgendaCenter"
+        report=prioritize(collect([{"url":base,"areas":["Siler City"]}],lambda _: '<a href="/agenda1.pdf">Agenda R26-1002</a><a href="/agenda2.pdf">Agenda</a>'))
+        self.assertEqual(report["records"][0]["metadata_case_candidates"],["R26-1002"])
+        calls=[]
+        def denied(url):
+            calls.append(url)
+            raise HTTPError(url,403,"Forbidden",None,None)
+        result=enrich(report,loader=denied,include_standard=True)
+        self.assertEqual(len(calls),1)
+        self.assertEqual(result["records"][1]["pdf_evidence_status"],"skipped_access_restricted")
+        self.assertFalse(result["publication_allowed"])
+
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
