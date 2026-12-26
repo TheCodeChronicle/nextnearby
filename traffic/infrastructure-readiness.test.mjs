@@ -7,7 +7,7 @@ test('readiness uses only fixed read-only metadata probes and omits private cont
  const d=await infrastructureReadiness({env,ownerReady:async()=>true,request:async(url,opts)=>{calls.push(url);assert.equal(opts.method,undefined);assert.equal(opts.redirect,'error');return {ok:true,json:async()=>[{updated_at:'private fixture'}]}}});
  assert.equal(calls.length,3);assert(calls.every(x=>x.includes('limit=1')&&!x.includes('payload')));
  assert.equal(d.identity,'ready');assert.equal(d.vault,'reachable');assert.equal(d.traffic,'reachable');assert.equal(d.google,'reachable');
- assert.equal(d.recovery.independentRestore,'not_verified');assert.equal(d.privacy.edgeEligibility,'not_verified');
+ assert.equal(d.recovery.independentRestore,'not_verified');assert.equal(d.privacy.edgeEligibility,'not_required_for_consent_only');assert.equal(d.privacy.collectionPolicy,'consent_only');
  assert(!JSON.stringify(d).includes('private fixture'));assert(!JSON.stringify(d).includes(env.NN_SUPABASE_SECRET));
 });
 test('unconfigured state does not attempt network reads',async()=>{
@@ -33,4 +33,9 @@ test('persistent session readiness distinguishes flag, missing configuration, em
  assert.equal(broken.session.status,'unavailable');assert.equal(broken.session.restartRequiresLogin,null);
  const missing=await infrastructureReadiness({env:{...env,NN_PERSISTENT_SESSIONS:'enabled'},request});
  assert.equal(missing.session.status,'not_configured');assert.equal(missing.session.restartRequiresLogin,null);
+});
+
+test('legacy regional setting cannot enable basic collection',async()=>{
+ const d=await infrastructureReadiness({env:{NN_BASIC_ANALYTICS_COUNTRY:'US'}});
+ assert.equal(d.privacy.aggregatePolicy,'off');assert.equal(d.privacy.collectionPolicy,'consent_only');assert.equal(d.privacy.legacySettingIgnored,true);
 });
