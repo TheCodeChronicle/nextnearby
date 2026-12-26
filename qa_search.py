@@ -323,6 +323,7 @@ with sync_playwright() as p:
              [r['id'] for r in (reports[:1]+[x for x in projects if not x.get('opening_source')][:26])])
   a.goto(f'http://127.0.0.1:{srv.server_port}/saved/')
   a.wait_for_selector("#saved-results article")
+  assert a.locator("#saved-results article.nn-development-card").count()>0
   assert a.locator("#saved-results article").count()==24
   a.locator('#saved-more').click()
   assert a.locator("#saved-results article").count()>=26

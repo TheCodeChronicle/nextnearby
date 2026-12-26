@@ -30,24 +30,27 @@
  }
  function card(item){
   const {id,r,changes,current}=item;
-  const article=add(out,"article","");
+  const article=add(out,"article","");article.className="nn-development-card";
+  const stage=String(current.stage||"").toLowerCase();article.dataset.stage=["approved","completed","under construction","proposed","under review"].includes(stage)?stage.replaceAll(" ","-"):"unknown";
+  if(r)add(article,"p",({homes:"Housing",business:"Commercial",other:"Other development"})[r.group]||"Development").className="nn-development-kind";
   if(changes.length){
-   article.className="has-updates";
+   article.classList.add("has-updates");
    for(const text of changes)add(article,"p",text).className="saved-change";
   }
   if(r)add(add(article,"h2",""),"a",current.name).href="../search/#project="+id;
   else add(article,"h2",current.name);
-  add(article,"p",r?r.town+" · "+current.stage:"Missing from the current index. This does not confirm a closure.");
+  if(r){add(article,"p",r.town).className="nn-development-town";add(article,"p",current.stage||"Status unknown").className="nn-development-status";}
+  else add(article,"p","Missing from the current index. This does not confirm a closure.");
   if(r?.opening)add(article,"p",r.opening);
   if(current.source)add(article,"a","Opening source").href=current.source;
   const events=Array.isArray(history[id])?history[id]:[];
   if(events.length){
-   const details=add(article,"details","");
+   const details=add(article,"details","");details.className="nn-development-evidence";
    add(details,"summary","Activity history ("+events.length+")");
    for(const e of events)add(details,"p",e.date+" · "+e.event+(e.stage?" · "+(e.previous_stage?e.previous_stage+" → ":"")+e.stage:""));
    add(details,"p","Observation dates are not opening dates.");
   }
-  if(r&&/^[a-z0-9-]+$/.test(r.slug))add(article,"a","View town records").href="../"+r.slug+"/";
+  if(r&&/^[a-z0-9-]+$/.test(r.slug)){const link=add(article,"a","View town records");link.href="../"+r.slug+"/";link.className="nn-development-cta";}
   const actions=add(article,"div","");
   if(changes.length)button(actions,"Reviewed",()=>acknowledge([item]));
   button(actions,"Remove",()=>run(()=>{

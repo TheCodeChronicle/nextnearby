@@ -376,7 +376,7 @@ def dev_card(p, today):
     number = f'<span class="case">{esc(p["number"])}</span>' if p.get("number") else ""
     search = esc(f'{p["name"]} {p.get("description") or ""}'.lower())
     return (
-        f'<article class="card" data-group="{group}" data-search="{search}">'
+        f'<article class="card nn-municipal-development" data-group="{group}" data-search="{search}">'
         f'<div class="row"><span class="chip t-{CHIP[grp]}">{esc(kind)}</span>'
         f'<span class="status s-{group}">{esc(label)}</span>{badges}{number}</div>'
         f'<h3>{esc(p["name"])}</h3>'
