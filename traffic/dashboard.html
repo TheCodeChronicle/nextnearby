@@ -221,7 +221,7 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <img width="200" height="200" id="authQR" alt="Scan with your authenticator">
 <details><summary>Set up on this phone</summary><p>Enter this setup key in your authenticator. Keep it private.</p><code id="manualSetup"></code></details>
 </div>
-<label>Authenticator code<input id="ownerCode" aria-describedby="codeHelp" enterkeyhint="done" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
+<label>Authenticator code<input id="ownerCode" aria-describedby="codeHelp" enterkeyhint="done" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" required></label>
 <button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint" id="codeHelp">Verification starts automatically when you enter six digits.</p><ol class="auth-app-hint"><li>Open Google Authenticator from your Home Screen or App Switcher.</li><li>Copy the NextNearby code.</li><li>Return here and tap Paste verification code.</li></ol><p class="auth-app-hint">If your code is saved in Apple Passwords, use the keyboard’s verification-code suggestion.</p><details><summary>Replacing your phone?</summary><p class="auth-app-hint">Transfer your authenticator account using your authenticator app before erasing your old phone. Verify access on the new phone first. If you have lost access, use the established owner recovery process; password recovery alone does not reset your authenticator.</p></details></form>
 <form id="resetPassword" method="post" hidden>
 <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
@@ -1800,7 +1800,7 @@ function clearSetup(){
 async function sendAuth(path,body={},proof=attempt||token){
  const r=await fetch('/auth/'+path,{method:'POST',credentials:'same-origin',redirect:'error',cache:'no-store',
  headers:{'Content-Type':'application/json',...(proof?{Authorization:'Bearer '+proof}:{})},body:JSON.stringify(body),keepalive:path==='logout'});
- if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':path==='verify'?'Code not accepted. Enter the newest six-digit code. If your verification session expired, return to sign in.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
+ if(!r.ok)throw Object.assign(Error(r.status===429?'Too many attempts. Wait five minutes before trying again.':r.status===503?'Sign-in is temporarily unavailable. Try again shortly.':path==='verify'?'Code not accepted. Enter the newest six-digit code. If your verification session expired, return to sign in.':path==='recover'?'Recovery needs the correct key and an enrolled authenticator.':path==='reset'?'Choose a different password or restart recovery.':'Unable to sign in. Check your details and try again.'),{status:r.status});
  return r.json();
 }
 if(location.search==='?logout=unconfirmed')el('authMessage').textContent='This device is locked. Remote logout could not be confirmed. Sign in again on a trusted connection or allow the old session to expire.';
@@ -1980,6 +1980,9 @@ bindAuth('legacyForm','legacy',{key:'secret'});
 bindAuth('challenge','verify',{code:'ownerCode'});
 function submitCompleteCode(){
  const form=el('challenge'),field=el('ownerCode');
+ const raw=field.value.replace(/[\s-]/g,'');
+ if(!/^\d{0,6}$/.test(raw))return;
+ field.value=raw;
  if(form.hidden||!attempt||form.querySelector('button').disabled||!/^\d{6}$/.test(field.value))return;
  form.requestSubmit();
 }
@@ -1988,7 +1991,7 @@ el('pasteAuthenticator').onclick=async()=>{
  const currentAttempt=attempt;
  if(el('challenge').hidden||!currentAttempt||el('challenge').querySelector('button').disabled)return;
  try{
-  const value=(await navigator.clipboard.readText()).trim().replace(/\s+/g,'');
+  const value=(await navigator.clipboard.readText()).replace(/[\s-]/g,'');
   if(!/^\d{6}$/.test(value))throw Error();
   if(attempt!==currentAttempt||el('challenge').hidden||el('challenge').querySelector('button').disabled)return;
   el('ownerCode').value=value;
