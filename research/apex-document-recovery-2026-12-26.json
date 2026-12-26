@@ -35,7 +35,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "ashburn"
+          ],
+          "expected_phrases": [
+            "ashburn"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -75,7 +93,29 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "perry road",
+            "yard waste"
+          ],
+          "expected_phrases": [
+            "perry road",
+            "yard waste"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -108,7 +148,27 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "2320",
+            "ten ten"
+          ],
+          "expected_phrases": [
+            "2320",
+            "ten ten"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -159,7 +219,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "hopson gateway"
+          ],
+          "expected_phrases": [
+            "hopson gateway"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -190,7 +268,27 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "childrens health",
+            "grading"
+          ],
+          "expected_phrases": [
+            "childrens health",
+            "grading"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -221,7 +319,27 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "childrens health",
+            "infrastructure"
+          ],
+          "expected_phrases": [
+            "childrens health",
+            "infrastructure"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -255,7 +373,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "reserve at westford"
+          ],
+          "expected_phrases": [
+            "reserve at westford"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -287,7 +423,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "new hill commons"
+          ],
+          "expected_phrases": [
+            "new hill commons"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -319,7 +473,26 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "welch homestead"
+          ],
+          "expected_phrases": [
+            "welch homestead"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -356,7 +529,29 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "apex gateway",
+            "2c",
+            "grading"
+          ],
+          "expected_phrases": [
+            "apex gateway",
+            "2c",
+            "grading"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -389,7 +584,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "public safety campus"
+          ],
+          "expected_phrases": [
+            "public safety campus"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -422,7 +635,28 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "jordan lutheran",
+            "grading"
+          ],
+          "expected_phrases": [
+            "jordan lutheran",
+            "grading"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -454,7 +688,27 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "reserve at westford",
+            "grading"
+          ],
+          "expected_phrases": [
+            "reserve at westford",
+            "grading"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -487,7 +741,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "atlantic union"
+          ],
+          "expected_phrases": [
+            "atlantic union"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -521,7 +793,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "smith road"
+          ],
+          "expected_phrases": [
+            "smith road"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -554,7 +844,28 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "manual_title_review",
+          "matched_phrases": [
+            "sheetz"
+          ],
+          "expected_phrases": [
+            "sheetz",
+            "humie olive"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -597,7 +908,25 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "manual_title_review",
+          "matched_phrases": [],
+          "expected_phrases": [
+            "ivy gate"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -630,7 +959,29 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "veridea south",
+            "industrial",
+            "2"
+          ],
+          "expected_phrases": [
+            "veridea south",
+            "industrial",
+            "2"
+          ],
+          "methods": [
+            "initial_text"
+          ],
+          "text_present": true,
+          "pages_checked": "1-2",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     },
     {
@@ -702,7 +1053,29 @@
         "same_document_id": true,
         "query_omitted": true,
         "destination_verified": false,
-        "monitor_run": 52021514383
+        "monitor_run": 52021514383,
+        "title_review": {
+          "run_id": 52025659119,
+          "job_id": 160860219695,
+          "status": "title_match_candidate",
+          "matched_phrases": [
+            "apex gateway",
+            "2b2"
+          ],
+          "expected_phrases": [
+            "apex gateway",
+            "2b2"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "text_present": true,
+          "pages_checked": "1-5 attempted",
+          "claim_verified": false,
+          "publication_allowed": false
+        }
       }
     }
   ],
@@ -731,5 +1104,12 @@
     "last_status": 404,
     "observed_at": "2026-12-26T18:57:32.569929+00:00",
     "scope": "Historical observation predates GET upgrade; identity and current availability require review."
+  },
+  "title_review_summary": {
+    "run_id": 52025659119,
+    "total": 19,
+    "title_match_candidates": 17,
+    "manual_review": 2,
+    "publication_allowed": false
   }
 }
