@@ -82,13 +82,18 @@ def publish(root, catalog, towns, page):
     output = root / "docs" / "counties"
     output.mkdir(parents=True, exist_ok=True)
     index = []
+    active = counties_with_results(root)
     for county in data["counties"]:
         members = [(pid, name, pop, parts) for pid, (name, _, pop, parts) in places.items() if county in parts]
         count = len(members)
         label = f'{count} incorporated ' + ('municipality' if count == 1 else 'municipalities')
         names = ' '.join(name for _, name, _, _ in members)
-        index.append(f'<article data-search="{escape(county+" County "+names)}"><h2>'
-                     f'{county_link(county, "../")}</h2><p>{label}</p></article>')
+        tracked = sum(name.casefold() in towns for _, name, _, _ in members)
+        coverage = "Development records available" if county in active else "Town pages available" if tracked or towns.get(county.casefold()+" county") else "Directory only"
+        index.append(f'<article class="nn-county-card" data-coverage="{"active" if county in active else "directory"}" data-search="{escape(county+" County "+names)}"><h2>'
+                     f'{county_link(county, "../")}</h2><p class="nn-county-coverage">{coverage}</p>'
+                     f'<div class="nn-county-stats"><div><strong>{count}</strong><span>Municipalities</span></div><div><strong>{tracked}</strong><span>Town pages</span></div></div>'
+                     f'<a class="nn-county-cta" href="../{county_path(county)}">Explore {escape(county)} County <span aria-hidden="true">→</span></a></article>')
         cards = []
         for pid, name, pop, parts in members:
             slug = towns.get(name.casefold())
@@ -122,8 +127,8 @@ def publish(root, catalog, towns, page):
         folder = root / "docs" / county_path(county)
         folder.mkdir(exist_ok=True)
         (folder / "index.html").write_text(page(county+" County", body, "../../"), encoding="utf-8")
-    body = (f'<p>{len(index)} counties · {len(places)} incorporated cities, towns and villages. '
-            'Development records are available for selected municipalities.</p>'
+    body = (f'<div class="nn-county-overview"><div><strong>{len(index)}</strong><span>NC counties</span></div><div><strong>{len(places)}</strong><span>Municipalities</span></div><div><strong>{len(active)}</strong><span>Counties with upcoming records</span></div></div><p>'
+            'Browse every county. Coverage varies; a town page does not guarantee current development records.</p>'
             '<label for="query">Find a county or municipality</label><input id="query" type="search">'
-            '<p id="count" role="status"></p><div class="grid">' + "".join(index) + '</div>')
+            '<div class="nn-county-filter" hidden><label for="county-coverage">Coverage</label><select id="county-coverage"><option value="all">All counties</option><option value="active">Counties with upcoming records</option></select></div><p id="count" role="status"></p><div class="grid nn-county-grid">' + "".join(index) + '</div>')
     (output / "index.html").write_text(page("North Carolina counties", body, "../"), encoding="utf-8")

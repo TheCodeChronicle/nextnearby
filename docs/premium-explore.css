@@ -251,3 +251,19 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
  .premium-explore #project-panel .project-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
  body[data-nn-seo-generated] nav[data-nn-discovery]{padding:14px;margin:16px 0}
 }
+
+/* NN-UI-04 — statewide county directory */
+.premium-explore .nn-county-overview,.premium-explore .nn-county-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.premium-explore .nn-county-overview{grid-template-columns:repeat(3,minmax(0,1fr));margin:12px 0}
+.premium-explore :is(.nn-county-overview,.nn-county-stats)>div{min-width:0;padding:10px;border-radius:10px;background:var(--bg);border:1px solid var(--line)}
+.premium-explore :is(.nn-county-overview,.nn-county-stats) strong{display:block;color:var(--brand);font-size:1.35rem;font-variant-numeric:tabular-nums}
+.premium-explore :is(.nn-county-overview,.nn-county-stats) span{display:block;font-size:.78rem;color:var(--muted);overflow-wrap:anywhere}
+.premium-explore .nn-county-grid{grid-template-columns:minmax(0,1fr)}
+.premium-explore .nn-county-card{min-width:0;display:flex;flex-direction:column;gap:10px}
+.premium-explore .nn-county-card[hidden],.premium-explore .nn-county-filter[hidden]{display:none}
+.premium-explore .nn-county-card h2,.premium-explore .nn-county-coverage{margin:0}
+.premium-explore .nn-county-card[data-coverage=active] .nn-county-coverage{color:var(--brand);font-weight:650}
+.premium-explore .nn-county-card .nn-county-cta{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:8px 10px;margin-top:auto;border:1px solid var(--line);border-radius:9px;text-decoration:none;color:var(--brand)}
+.premium-explore .nn-county-filter select{width:100%}
+@media(min-width:650px){.premium-explore .nn-county-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1050px){.premium-explore .nn-county-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}

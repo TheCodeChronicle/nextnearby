@@ -4,15 +4,18 @@
   if(!input)return;
   const cards=[...document.querySelectorAll("[data-search]")];
   const normalize=text=>text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
+  const coverage=document.getElementById("county-coverage");
+  if(coverage)coverage.closest(".nn-county-filter").hidden=false;
   const filter=()=>{
     const query=normalize(input.value);
     let count=0;
     for(const card of cards){
-      card.hidden=!normalize(card.dataset.search).includes(query);
+      card.hidden=!normalize(card.dataset.search).includes(query)||(coverage&&coverage.value==="active"&&card.dataset.coverage!=="active");
       if(!card.hidden)count++;
     }
     document.getElementById("count").textContent=count+" matching locations";
   };
   input.addEventListener("input",filter);
+  coverage?.addEventListener("change",filter);
   filter();
 })();

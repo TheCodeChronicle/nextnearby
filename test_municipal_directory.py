@@ -47,6 +47,13 @@ class MunicipalDirectory(unittest.TestCase):
             root = Path(tmp)
             (root/"nc-municipalities.json").write_bytes((ROOT/"nc-municipalities.json").read_bytes())
             publish(root,self.catalog,{"mebane":"mebane"},page)
+            index = (root/"docs/counties/index.html").read_text()
+            self.assertEqual(index.count('class="nn-county-card"'),100)
+            self.assertIn('id="county-coverage"',index)
+            self.assertIn('Town pages available',index)
+            self.assertIn('Directory only',index)
+            self.assertIn('Explore Alamance County',index)
+            self.assertNotIn('data-coverage="active"',index)
             for county in roster()["counties"]:
                 html = (root/"docs"/county_path(county)/"index.html").read_text()
                 members = [pid for pid, v in self.places.items() if county in v[3]]
