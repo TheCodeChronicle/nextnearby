@@ -13,10 +13,10 @@
       "id": "cc1029",
       "items": [],
       "meeting_date": "2026-09-08",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1029/files/agenda/3795"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1029/files/agenda/3795",
+      "web_checked": true
     },
     "cc1030": {
       "baseline": true,
@@ -27,10 +27,10 @@
       "id": "cc1030",
       "items": [],
       "meeting_date": "2026-10-13",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1030/files/agenda/3833"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1030/files/agenda/3833",
+      "web_checked": true
     },
     "cc1031": {
       "baseline": true,
@@ -41,10 +41,10 @@
       "id": "cc1031",
       "items": [],
       "meeting_date": "2026-11-17",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1031/files/agenda/3886"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1031/files/agenda/3886",
+      "web_checked": true
     },
     "cc1032": {
       "baseline": true,
@@ -53,12 +53,34 @@
       "file_url": "https://pinehurstnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=3931,plainText=false)",
       "first_seen": "2026-12-21",
       "id": "cc1032",
-      "items": [],
+      "items": [
+        {
+          "acres": "1.43",
+          "address": null,
+          "case": "REZ Arnette Street/Olivia Lane Road Connection Conditional Zoning The purpose of this public h",
+          "context": "Arnette Street/Olivia Lane Road Connection Conditional Zoning The purpose of this public hearing is to consider an Official Zoning Map Amendment for Parcel ID #00051131 totaling approximately 1.43 acres of land (one parcel) located between Arnette St. and Olivia Ln. This proposed map amendment would",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "28 Arnette Street",
+          "case": "REZ Consider Ordinance 26-28 Arnette Street/Olivia Lane Road Connection Conditional Zoning",
+          "context": "Consider Ordinance 26-28 Arnette Street/Olivia Lane Road Connection Conditional Zoning",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Ordinance - Official Zoning Map Amendment",
+          "context": "Ordinance - Official Zoning Map Amendment",
+          "pins": []
+        }
+      ],
       "meeting_date": "2026-12-08",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1032/files/agenda/3931"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1032/files/agenda/3931",
+      "web_checked": true
     },
     "cc1042": {
       "baseline": true,
@@ -69,10 +91,10 @@
       "id": "cc1042",
       "items": [],
       "meeting_date": "2026-09-22",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1042/files/agenda/3816"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1042/files/agenda/3816",
+      "web_checked": true
     },
     "cc1043": {
       "baseline": true,
@@ -83,10 +105,10 @@
       "id": "cc1043",
       "items": [],
       "meeting_date": "2026-10-27",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Regular Meeting",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1043/files/agenda/3863"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1043/files/agenda/3863",
+      "web_checked": true
     },
     "cc1055": {
       "baseline": true,
@@ -97,10 +119,10 @@
       "id": "cc1055",
       "items": [],
       "meeting_date": "2026-09-08",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1055/files/agenda/3797"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1055/files/agenda/3797",
+      "web_checked": true
     },
     "cc1056": {
       "baseline": true,
@@ -111,10 +133,10 @@
       "id": "cc1056",
       "items": [],
       "meeting_date": "2026-10-13",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1056/files/agenda/3831"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1056/files/agenda/3831",
+      "web_checked": true
     },
     "cc1057": {
       "baseline": true,
@@ -125,10 +147,10 @@
       "id": "cc1057",
       "items": [],
       "meeting_date": "2026-11-17",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1057/files/agenda/3887"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1057/files/agenda/3887",
+      "web_checked": true
     },
     "cc1058": {
       "baseline": true,
@@ -139,10 +161,10 @@
       "id": "cc1058",
       "items": [],
       "meeting_date": "2026-12-08",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1058/files/agenda/3927"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1058/files/agenda/3927",
+      "web_checked": true
     },
     "cc1068": {
       "baseline": true,
@@ -153,10 +175,10 @@
       "id": "cc1068",
       "items": [],
       "meeting_date": "2026-09-22",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1068/files/agenda/3815"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1068/files/agenda/3815",
+      "web_checked": true
     },
     "cc1069": {
       "baseline": true,
@@ -167,10 +189,10 @@
       "id": "cc1069",
       "items": [],
       "meeting_date": "2026-10-27",
-      "metadata_only": true,
       "ti": true,
       "title": "Village Council Work Session",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1069/files/agenda/3865"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1069/files/agenda/3865",
+      "web_checked": true
     },
     "cc1235": {
       "baseline": true,
@@ -181,10 +203,10 @@
       "id": "cc1235",
       "items": [],
       "meeting_date": "2026-12-03",
-      "metadata_only": true,
       "ti": true,
       "title": "Board of Adjustment",
-      "url": "https://pinehurstnc.portal.civicclerk.com/event/1235/files/agenda/3908"
+      "url": "https://pinehurstnc.portal.civicclerk.com/event/1235/files/agenda/3908",
+      "web_checked": true
     }
   },
   "baseline": false,

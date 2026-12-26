@@ -2,8 +2,8 @@
   "generated": "2026-12-25",
   "counts": {
     "review": 1,
-    "available": 91,
-    "empty_source": 4,
+    "available": 89,
+    "empty_source": 6,
     "source_error": 2,
     "not_connected": 60,
     "unknown": 0
@@ -573,7 +573,7 @@
     {
       "area": "Falcon",
       "source": "Meeting minutes index",
-      "status": "available",
+      "status": "empty_source",
       "url": "../falcon/",
       "checked": null,
       "last_success": "2026-12-25"
@@ -603,11 +603,11 @@
     {
       "area": "Four Oaks",
       "source": "Meeting agendas",
-      "status": "available",
+      "status": "empty_source",
       "url": "../four-oaks/#agendas",
       "checked": "2026-12-25",
       "last_success": "2026-12-25",
-      "count": 47,
+      "count": 0,
       "failures": 0,
       "indexes": [],
       "archive_gaps": [],
@@ -1143,7 +1143,7 @@
     },
     {
       "area": "Pinehurst",
-      "source": "Agenda links",
+      "source": "Meeting agendas",
       "status": "available",
       "url": "../pinehurst/#agendas",
       "checked": "2026-12-25",
