@@ -46,3 +46,40 @@ def discover(page, base):
             item["case_ids"] = sorted(set(item["case_ids"]) | set(refs))
     Links().feed(page)
     return [found[k] for k in sorted(found)]
+
+NOTICE_PATH = "/departments/planning-group/planning-and-inspections/public-notices"
+
+def discover_inline(page, base):
+    """Identify explicit zoning case references in visible HTML notice headings.
+    Do not infer jurisdiction, decision or project status from a heading.
+    """
+    u = urlsplit(base)
+    if u.scheme != "https" or u.netloc != HOST or u.path.rstrip("/") != NOTICE_PATH:
+        return []
+    found = {}
+    class Headings(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.tag = None
+            self.parts = []
+        def handle_starttag(self, tag, attrs):
+            if self.tag is None and tag in ("h2", "h3", "h4", "h5", "h6", "button"):
+                self.tag, self.parts = tag, []
+        def handle_data(self, data):
+            if self.tag:
+                self.parts.append(data)
+        def handle_endtag(self, tag):
+            if tag != self.tag:
+                return
+            label = " ".join(" ".join(self.parts).split())
+            self.tag = None
+            if not re.search(r"rezoning|zoning|hearing", label, re.I):
+                return
+            for a, b in CASE.findall(label):
+                key = "ZON-" + a + "-" + b
+                found.setdefault(key, {"url": base, "label": label[:240], "case_ids": [key],
+                    "candidate_key": "inline:" + key, "status": "inline_notice_candidate",
+                    "review_required": True})
+    Headings().feed(page)
+    return [found[k] for k in sorted(found)]
+
