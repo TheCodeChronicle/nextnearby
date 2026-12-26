@@ -35,6 +35,10 @@
  const feedback=document.getElementById('nn-town-results');
  if(!grid||!input||!feedback)return;
  const cards=[...grid.querySelectorAll('.nn-town-card')];
+ const more=document.createElement('button');more.type='button';more.className='nn-town-more';more.setAttribute('aria-expanded','false');grid.after(more);
+ let expanded=false;
+ const limit=3;
+ more.addEventListener('click',()=>{expanded=!expanded;filter()});
  function order(){
    let selected=[];
    try{const raw=JSON.parse(localStorage.getItem('nextnearby-followed-towns-v1')||'[]');if(Array.isArray(raw))selected=raw.map(t=>t?.slug)}catch{}
@@ -44,12 +48,20 @@
  function filter(){
    const query=input.value.trim().toLowerCase();
    let count=0;
-   for(const card of cards){const name=card.querySelector('h3')?.textContent.toLowerCase()||'';card.hidden=Boolean(query&&!name.includes(query));if(!card.hidden)count++}
-   feedback.textContent=count?count+' featured town'+(count===1?'':'s'):'No featured towns match. Browse all towns below.';
+   for(const card of grid.querySelectorAll('.nn-town-card')){
+     const name=card.querySelector('h3')?.textContent.toLowerCase()||'';
+     const matches=!query||name.includes(query);
+     card.hidden=!matches||(!query&&!expanded&&count>=limit);
+     if(matches)count++;
+   }
+   more.hidden=Boolean(query)||count<=limit;
+   more.setAttribute('aria-expanded',String(expanded));
+   more.textContent=expanded?'Show fewer featured towns':'Show all '+count+' featured towns';
+   feedback.textContent=count?(query||expanded||count<=limit?count+' featured town'+(count===1?'':'s'):'Showing '+limit+' of '+count+' featured towns'):'No featured towns match. Browse all towns below.';
  }
  input.closest('.nn-town-tools').hidden=false;
  input.addEventListener('input',filter);
- window.addEventListener('nextnearby-town',order);
- window.addEventListener('storage',e=>{if(!e.key||e.key==='nextnearby-followed-towns-v1')order()});
+ window.addEventListener('nextnearby-town',()=>{order();filter()});
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='nextnearby-followed-towns-v1'){order();filter()}});
  order();filter();
 })();

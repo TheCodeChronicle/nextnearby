@@ -85,3 +85,7 @@ body>.bottom-nav .nn-mobile-more[aria-current],body>.town-bottom .nn-mobile-more
 #nn-local-highlights #nn-town-results{color:var(--muted,#506378);font-size:.85rem;margin:5px 0 10px}
 @media(min-width:650px){#nn-local-highlights .nn-town-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1050px){#nn-local-highlights .nn-town-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* NN-UI-07 — progressive town discovery */
+#nn-local-highlights .nn-town-more{display:block;width:100%;min-height:44px;margin-top:10px;padding:9px 12px;border:1px solid var(--line);background:var(--panel);color:var(--brand);font:inherit;font-weight:650;border-radius:10px;cursor:pointer}
+#nn-local-highlights .nn-town-more[hidden]{display:none}

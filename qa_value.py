@@ -108,7 +108,12 @@ def main():
             assert section.locator(".nn-town-card:visible").count()==0
             assert "No featured towns match" in section.locator("#nn-town-results").inner_text()
             query.fill("")
-            assert section.locator(".nn-town-card:visible").count()==cards.count()
+            assert section.locator(".nn-town-card:visible").count()==min(3,cards.count())
+            if cards.count()>3:
+                section.locator(".nn-town-more").click()
+                assert section.locator(".nn-town-card:visible").count()==cards.count()
+                section.locator(".nn-town-more").click()
+                assert section.locator(".nn-town-card:visible").count()==3
             for width,columns in ((320,1),(390,1),(768,2),(1440,3)):
                 page.set_viewport_size({"width":width,"height":844})
                 for theme in ("light","dark"):
