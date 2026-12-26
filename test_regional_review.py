@@ -103,6 +103,20 @@ class RegionalTests(unittest.TestCase):
         def fail(_): raise TimeoutError("timeout")
         self.assertEqual(enrich(report,loader=fail,limit=1)["records"][0]["pdf_evidence_status"],"extraction_error")
 
+    def test_pdf_case_matching(self):
+        base="https://www.vwpnc.org/agenda.aspx"
+        report=prioritize(collect([{"url":base,"areas":["Whispering Pines"]}],lambda _: '<a href="/planning-board.pdf">Planning Board</a>'))
+        report=enrich(report,loader=lambda _: "Public hearing RZ-26-02",limit=1)
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            folder=root/"data"/"vass"
+            folder.mkdir(parents=True)
+            (folder/"projects.json").write_text(json.dumps({"rz-26-02":{"name":"Existing case"}}))
+            result=match(report,root)
+        self.assertEqual(result["records"][0]["possible_existing_projects"],[{"town_slug":"vass","project_key":"rz-26-02","reason":"pdf_case_reference"}])
+        self.assertIsNone(result["records"][0]["jurisdiction"])
+        self.assertFalse(result["publication_allowed"])
+
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
         report=collect([{"url":"https://www.vwpnc.org/agenda.aspx","areas":[]}],fail)
