@@ -27,14 +27,40 @@
       "municipality": "Godwin",
       "decision": "unverified",
       "meeting_date": "2026-12-15",
-      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+      "notice_evidence": {
+        "source": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+        "checked": "2026-12-26",
+        "meeting_date": "2026-12-15",
+        "location": "West of I-95 in Godwin",
+        "requested_from": "County A1",
+        "requested_to": "Town C(P)",
+        "scope": "Initial zoning request only; outcome unverified"
+      },
+      "secondary_review": {
+        "source": "https://mytownview.com/north-carolina/cumberland/meetings/co-1865-joint-planning-board-2026-12-15",
+        "reported_staff_recommendation": "denial",
+        "official_decision_verified": false
+      }
     },
     {
       "case_id": "ZON-26-0064",
       "acres": 1.32,
       "category": "residential",
       "decision": "unverified",
-      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+      "notice_evidence": {
+        "source": "https://libraryapp.cumberlandcountync.gov/departments/non-departmental-group/public-notices",
+        "checked": "2026-12-26",
+        "meeting_date": "2026-12-15",
+        "location": "5740 Longview Dr",
+        "requested_from": [
+          "R6A",
+          "R10"
+        ],
+        "requested_to": "R6A",
+        "scope": "Rezoning request only; outcome unverified"
+      }
     },
     {
       "case_id": "ZON-26-0065",
