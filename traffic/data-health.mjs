@@ -62,11 +62,27 @@ export function dataHealth({source,town,registry,projects},asOf){
  };
  return {releaseLedger,audit,freshness,sourceQueue,coverageOverview,durhamCoverage,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
+// Optional owner-side summary supplied by a trusted deployment configuration.
+ // Never substitute zeros for a missing report or accept unverified publication flags.
+export function recoveryOverview(raw,now=Date.now()){
+ if(typeof raw!=="string"||raw.length>32768)return {status:"unavailable"};
+ try{
+  const d=JSON.parse(raw),count=n=>Number.isSafeInteger(n)&&n>=0&&n<=1000000;
+  const checked=Date.parse(d.checked_at);
+  if(d.schema_version!==1||d.publication_allowed!==false||!Number.isFinite(checked)||checked>now||!count(d.observed_unique_sources)||!count(d.recovered_in_batch))throw Error();
+  const statuses={};
+  for(const k of ["reachable","not_found","redirect_review","restricted_or_rate_limited","server_error","network_error","method_unsupported","http_error"]){
+   const n=d.last_observed_status_counts?.[k]??0;if(!count(n))throw Error();statuses[k]=n;
+  }
+  if(Object.values(statuses).reduce((a,b)=>a+b,0)!==d.observed_unique_sources||d.recovered_in_batch>d.observed_unique_sources)throw Error();
+  return {status:"available",checkedAt:new Date(checked).toISOString(),stale:now-checked>48*3600000,observedSources:d.observed_unique_sources,recoveredInBatch:d.recovered_in_batch,statuses,publicationAllowed:false};
+ }catch{return {status:"unavailable"}}
+}
 const origin="https://nextnearby.onrender.com";
 let cached=null,pending=null;
 export async function loadDataHealth(fetcher=fetch){
  if(cached&&Date.now()-cached.at<300000)return cached.data;
  if(pending)return pending;
- pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));const data=dataHealth(Object.fromEntries(entries),new Date().toISOString());cached={at:Date.now(),data};return data;})();
+ pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));const data=dataHealth(Object.fromEntries(entries),new Date().toISOString());data.recovery=recoveryOverview(process.env.NN_RESEARCH_RECOVERY_SUMMARY);cached={at:Date.now(),data};return data;})();
  try{return await pending}finally{pending=null}
 }
