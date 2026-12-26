@@ -72,7 +72,9 @@ def review_cases(text,projects):
             for key,item in sorted(cases.items())]
 
 def collect(discovery,projects,get=fetch,convert=extract,pause=time.sleep):
-    result={"publication_allowed":False,"documents":[]}
+    result={"publication_allowed":False,"documents":[],
+            "source_status":discovery.get("sources",[]),
+            "discovered_document_count":len(discovery.get("documents",[]))}
     stopped=set()
     seen=set()
     for row in discovery.get("documents",[]):

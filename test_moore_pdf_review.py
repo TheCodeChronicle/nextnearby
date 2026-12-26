@@ -31,3 +31,10 @@ class PDFReviewTests(unittest.TestCase):
         result=collect({"documents":[{"town":"vass","url":u} for u in urls]}, {},get=denied,pause=lambda _:None)
         self.assertEqual(len(result["documents"]),1)
         self.assertEqual(result["documents"][0]["status"],"restricted")
+
+    def test_restricted_discovery_remains_visible(self):
+        sources=[{"town":"vass","status":"restricted","http_status":403}]
+        result=collect({"sources":sources,"documents":[]},{},get=self.fail,pause=lambda _:None)
+        self.assertEqual(result["source_status"],sources)
+        self.assertEqual(result["discovered_document_count"],0)
+        self.assertFalse(result["publication_allowed"])
