@@ -31,3 +31,5 @@ jobs:
       - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_monthly_recovery.sql
 
       - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_monthly_automation.sql
+
+      - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_monthly_history.sql
