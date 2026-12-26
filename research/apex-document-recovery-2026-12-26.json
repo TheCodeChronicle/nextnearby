@@ -866,6 +866,22 @@
           "claim_verified": false,
           "publication_allowed": false
         }
+      },
+      "independent_report_review": {
+        "source_url": "https://www.apexnc.org/DocumentCenter/View/405/Apex-Development-Report-PDF",
+        "report_date": "2026-11-30",
+        "review_date": "2026-12-26",
+        "method": "visual PDF page inspection",
+        "commercial": {
+          "page": 11,
+          "submitted": "2026-08-03",
+          "location": "0 Old US 1 Hwy",
+          "square_feet": 6139,
+          "acres": 11.43,
+          "status": "Proposed"
+        },
+        "candidate_pdf_identity_confirmed": false,
+        "publication_allowed": false
       }
     },
     {
@@ -950,7 +966,8 @@
         "indexed_annexation_status": "Pending",
         "discrepancy": "Rendered PDF reports October 13 approval; indexed text appears older. Annexation is not site-plan approval.",
         "candidate_pdf_identity_confirmed": false,
-        "publication_allowed": false
+        "publication_allowed": false,
+        "report_date": "2026-11-30"
       }
     },
     {
