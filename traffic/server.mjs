@@ -1,6 +1,7 @@
 import {ownerAuth} from './owner-auth.mjs';
 import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
+import {liveHealth} from './live-seo-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import http from 'node:http';
@@ -363,7 +364,7 @@ async function handle(req,res){
     }
     if(req.url==='/vault')return vault(req,res);
     if(req.url==='/seo-health'){
-      try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
+      try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();data.live=await liveHealth().catch(()=>null);res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
     }
     if(req.url==='/data-health'){try{const data=await loadDataHealth();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}}
     if(req.url==='/town-health'){

@@ -835,6 +835,11 @@ async function seoLoad(){
  for(const [label,value] of [['Sitemap targets',d.total],['Generated pages',d.generated],['Matching canonicals',d.canonicalCount??'—'],['Structured pages',d.structuredPages??'—'],['No inbound links',d.unlinked?.length??'—'],['Technical issues',d.issues.length],['Duplicate title groups',d.duplicateTitles.length]])seoMetric(cards,label,value.toLocaleString());
  el('seoStatus').textContent='Build audit · '+new Date(d.built).toLocaleString()+' · not Google indexing data.';
  const issues=el('seoIssues');issues.replaceChildren();
+ if(d.live){
+ node('h3','Live website checks',issues);
+ node('small',d.live.scope+' Checked '+new Date(d.live.checked).toLocaleString(),issues);
+ for(const p of d.live.pages||[])node('p',p.path+' · '+(p.status?'HTTP '+p.status:'Unavailable')+' · '+p.responseMs+' ms'+(p.valid===false?' · expected sitemap or robots content missing':'')+(p.valid===true?' · content check passed':'')+(p.responseMs>2000?' · slow response':''),issues);
+ }
  if(d.guides){
   seoMetric(cards,'Local guides',d.guides.towns);
   seoMetric(cards,'With highlighted sources',d.guides.withHighlights);
