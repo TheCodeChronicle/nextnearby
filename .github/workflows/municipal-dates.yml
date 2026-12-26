@@ -1,11 +1,16 @@
 name: Municipal milestone evidence
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '45 13 * * 1'
   push:
     branches: [main]
-    paths: ['check_municipal_dates.py', '.github/workflows/municipal-dates.yml']
+    paths: ['check_municipal_dates.py', 'apexmap.py', 'claytonmap.py', 'carymap.py', 'public_api.py', 'raleighmap.py', '.github/workflows/municipal-dates.yml']
 permissions:
   contents: read
+concurrency:
+  group: municipal-milestone-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   evidence:
     runs-on: ubuntu-latest
