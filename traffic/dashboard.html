@@ -1485,6 +1485,16 @@ async function dataHealthLoad(){
   audit.append(heading,areas);
  }
  if(!audit.childElementCount)audit.textContent='No connection audit entries available.';const root=el('dataHealthCards');root.replaceChildren();
+ const recovery=d.recovery;
+ const recoveryPanel=node('article','',root);
+ node('h3','Source Recovery Intelligence',recoveryPanel);
+ if(recovery?.status==='available'){
+  node('p','Last report: '+new Date(recovery.checkedAt).toLocaleString()+(recovery.stale?' · Outdated report':''),recoveryPanel);
+  node('p',recovery.observedSources.toLocaleString()+' observed sources · '+recovery.recoveredInBatch.toLocaleString()+' recovered in latest batch',recoveryPanel);
+  const labels={reachable:'Responding',not_found:'Missing document',redirect_review:'Replacement needs review',restricted_or_rate_limited:'Restricted or rate limited',server_error:'Server error',network_error:'Network error',method_unsupported:'Check method unsupported',http_error:'Other HTTP error'};
+  for(const [key,label] of Object.entries(labels))node('p',label+': '+(recovery.statuses[key]??0).toLocaleString(),recoveryPanel);
+  node('p','Source availability only. Review recovered documents before publishing changes; respect access limits and retry temporary failures later.',recoveryPanel);
+ }else node('p','Recovery report unavailable. Monitoring results have not been synchronized or validated. No availability counts inferred.',recoveryPanel);
  if(d.coverageOverview){const c=d.coverageOverview;for(const [k,v] of [['Areas in source reports',c.reportedAreas],['Areas needing attention',c.areasNeedingAttention],['Reported sources',c.reportedSources],['Sources needing attention',c.sourcesNeedingAttention],['Urgent repair tasks',c.highPriorityTasks]])seoMetric(root,k,v.toLocaleString());}
  for(const [k,v] of [['Source errors',d.counts.source_error],['Unconnected sources',d.counts.not_connected],['County alternative available',d.summary.countyBacked],['No available alternative listed',d.summary.withoutAlternative],['Missing project sources',d.summary.missingSources],['Date conflicts',d.summary.dateConflicts],['Business reviews due',d.summary.reviewDue],['Town checks over 7 days / unknown',d.summary.staleTowns],['Broken town links',d.summary.brokenLinks]])seoMetric(root,k,v.toLocaleString());
  const quality=d.quality;if(quality){
