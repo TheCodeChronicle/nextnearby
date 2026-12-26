@@ -135,10 +135,18 @@ export async function snapshot(request,summary){
  if(!r.ok)throw Error('monitor storage');
  if(!summary)return (await r.json())[0]?.summary;
 }
+// Historical last-known inventory, not a live or sitewide Google index count.
+export function inventoryHistory(summary,prior=[]){
+ const previous=Array.isArray(prior)?prior.filter(x=>x&&/^\d{4}-\d{2}-\d{2}$/.test(x.day)&&Number.isInteger(x.total)&&Number.isInteger(x.checked)&&Number.isInteger(x.indexed)&&x.total>0&&x.indexed>=0&&x.indexed<=x.checked&&x.checked<=x.total):[];
+ if(summary.inventoryStale||!Array.isArray(summary.inventory)||!Number.isInteger(summary.inventoryTotal)||summary.inventoryTotal<=0||summary.inventory.length>summary.inventoryTotal||!summary.urls?.some(x=>x.status===200&&x.verdict))return previous.slice(0,90);
+ const day=summary.checked.slice(0,10);
+ const row={day,total:summary.inventoryTotal,checked:summary.inventory.length,indexed:summary.inventory.filter(x=>x.verdict==='PASS').length};
+ return [row,...previous.filter(x=>x.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,90);
+}
 export async function monitor(access,request,performance){
  const prior=await snapshot(request).catch(()=>null);
- if(prior?.version===13&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:13,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
+ if(prior?.version===14&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
+ const summary={version:14,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
  if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
@@ -148,6 +156,7 @@ export async function monitor(access,request,performance){
  const days=Array.isArray(prior?.history)?prior.history:[];
  const day=summary.checked.slice(0,10);
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);
+ summary.inventoryHistory=inventoryHistory(summary,prior?.inventoryHistory);
  try{await snapshot(request,summary)}catch{summary.unsaved=true}
  return summary;
 }
