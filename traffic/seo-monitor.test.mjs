@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyPaths,expandedPaths,indexingAction,sitemapPaths,inventoryBatch,mergeInventory,inspect,windowPT,monitor} from './seo-monitor.mjs';
+import {dailyPaths,expandedPaths,indexingAction,sitemapPaths,inventoryBatch,mergeInventory,inspect,windowPT,monitor,inventoryHistory} from './seo-monitor.mjs';
 test('Pacific day boundary, sitemap matching and unavailable inspections',async()=>{
  const now=Date.parse('2026-12-20T02:00:00Z');
  assert.deepEqual(windowPT(now),{start:'2026-06-23',end:'2026-12-19'});
@@ -23,7 +23,7 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={version:13,checked:new Date().toISOString(),urls:[]};
+ const prior={version:14,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
 });
@@ -75,4 +75,13 @@ test('priority inventory interleaves route families instead of alphabetical busi
  const result=inventoryBatch(paths,[],24);
  assert.equal(result.length,24);assert.equal(new Set(result).size,24);
  for(const p of ['','businesses/','clayton/','fuquay-varina/','angier/','counties/wake/','project/abc/','developments/one/'])assert(result.includes(p),p);
+});
+
+test('inventory history records daily last-known coverage without treating failed refreshes as changes',()=>{
+ const base={checked:'2026-12-26T12:00:00Z',inventoryTotal:20,inventory:[{verdict:'PASS'},{verdict:'NEUTRAL'}],urls:[{status:200,verdict:'PASS'}]};
+ const first=inventoryHistory(base);assert.deepEqual(first,[{day:'2026-12-26',total:20,checked:2,indexed:1}]);
+ assert.deepEqual(inventoryHistory({...base,inventoryStale:true},first),first);
+ assert.deepEqual(inventoryHistory({...base,urls:[{status:429}]},first),first);
+ assert.equal(inventoryHistory({...base,inventory:[{verdict:'PASS'}]},first).length,1);
+ const next=inventoryHistory({...base,checked:'2026-12-27T12:00:00Z'},first);assert.equal(next.length,2);assert.equal(next[0].day,'2026-12-27');
 });

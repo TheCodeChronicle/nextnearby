@@ -68,7 +68,7 @@ export async function checkSEO(){
  if(!ready()||busy||inflight)return;
  try{
  const previous=await snapshot(request);
- if((previous?.version===13&&Date.now()-Date.parse(previous.checked)<21600000)||busy||inflight)return;
+ if((previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)||busy||inflight)return;
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data}}).finally(()=>{inflight=null});
  await inflight;
  }catch{console.warn('NN_SEO scheduled check unavailable')}
