@@ -107,7 +107,13 @@ try:
         assert page.locator("#office").is_hidden()
         page.locator("#ownerCode").fill("123456")
         page.locator("#workspaceNav").wait_for(timeout=10000)
-        page.locator("#workspaceSelect").select_option("traffic")
+        def open_workspace(name):
+            tab=page.locator(f\'[data-owner-tab="{name}"]\')
+            if not tab.is_visible():
+                page.locator("#ownerMoreToggle").click()
+            tab.click()
+            assert tab.get_attribute("aria-current")=="page"
+        open_workspace("traffic")
         assert page.locator("#range").input_value()=="1"
         assert "No views recorded" in page.locator("#trafficDay").inner_text()
         # Simulated report only, including UTC midnight before the Eastern day ends.
@@ -149,7 +155,7 @@ try:
         page.locator("#secret").fill(key)
         page.locator("#legacyForm button").click()
         page.locator("#workspaceNav").wait_for(timeout=15000)
-        page.locator("#workspaceSelect").select_option("seo")
+        open_workspace("seo")
         page.locator(".searchBars button").wait_for(timeout=10000)
         page.locator("#searchRange").select_option("7")
         assert page.locator("#seoFrom").input_value() == "2026-12-13"
@@ -157,7 +163,7 @@ try:
         assert "Peak 3" in page.locator("#googleTrend").inner_text()
         for width in [320,375,390,430,768,874,900,901,1280]:
             page.set_viewport_size({"width":width,"height":800})
-            page.locator("#workspaceSelect").select_option("seo")
+            open_workspace("seo")
             daily=page.locator('#seoTables .googleTable[data-kind="dates"]')
             assert daily.locator("th").first.inner_text()=="Date"
             assert daily.locator("td").first.evaluate("e=>getComputedStyle(e).whiteSpace==='nowrap'")
@@ -173,7 +179,7 @@ try:
             assert daily.evaluate("e=>e.getBoundingClientRect().right<=innerWidth+1")
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             for workspace,left,right in [("seo","seoFrom","seoTo"),("traffic","from","to"),("business","begins","until")]:
-                page.locator("#workspaceSelect").select_option(workspace)
+                open_workspace(workspace)
                 a,b = [page.locator("#"+i).bounding_box() for i in [left,right]]
                 assert a and b
                 assert all(v["x"] >= -1 and v["x"]+v["width"]<=width+1 for v in [a,b]), (width,left,a,b)
