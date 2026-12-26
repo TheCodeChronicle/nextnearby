@@ -8,9 +8,9 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Session Law 2026-66 shifts planning jurisdiction for parcels 00022796701 and 00015594 to Moore County. The change does not establish construction or an opening date for either hotel site.",
+    "description": "Session Law 2026-66 shifts planning jurisdiction for parcels 00022796701 and 00015594 to Moore County. The change does not establish construction or an opening date for either hotel site. This is a jurisdictional change affecting the two separately listed hotel proposals, not an additional hotel.",
     "first_seen": "2026-12-18",
-    "group": "business",
+    "group": "other",
     "kind": "Planning jurisdiction",
     "link": "https://www3.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-66.html",
     "link_label": "Source checked Dec 18, 2026",
@@ -19,5 +19,47 @@
     "status": "Zoning jurisdiction changed",
     "type": "Planning jurisdiction",
     "verified_on": "2026-12-18"
+  },
+  "residence-inn-murdocksville": {
+    "name": "Residence Inn by Marriott — Murdocksville Road",
+    "description": "Parks Hospitality Group proposed a four-story, 128-room extended-stay hotel at 4224 Murdocksville Road. Local reporting in August 2025 described conditional approval, including sewer requirements. December 2026 reporting documents continuing utility and planning-jurisdiction issues affecting hotel development. Current room count, construction and opening remain unverified.",
+    "group": "business",
+    "kind": "Hotel development",
+    "type": "Hotel development",
+    "status": "Conditional approval reported",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link": "https://thesevenlakesinsider.com/2025/08/taylortown-approves-two-new-hotels/",
+    "additional_source": "https://sandhillssentinel.com/we-have-to-do-right-by-each-other-taylortown-speaks-out/",
+    "link_label": "Local reporting reviewed Dec 25, 2026"
+  },
+  "ac-hotel-central-park": {
+    "name": "AC Hotel by Marriott — Central Park Avenue",
+    "description": "Summit Hospitality Group proposed a hotel behind Homewood Suites on Central Park Avenue, with an outdoor pavilion. August 2025 reporting described conditional approval and an initial 150-room plan. December 2026 reporting describes continuing utility and planning-jurisdiction issues for the two hotel projects. Current design, construction and opening remain unverified.",
+    "group": "business",
+    "kind": "Hotel development",
+    "type": "Hotel development",
+    "status": "Conditional approval reported",
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "first_seen": "2026-12-25",
+    "verified_on": "2026-12-25",
+    "manual_review": true,
+    "link": "https://thesevenlakesinsider.com/2025/08/taylortown-approves-two-new-hotels/",
+    "additional_source": "https://sandhillssentinel.com/we-have-to-do-right-by-each-other-taylortown-speaks-out/",
+    "link_label": "Local reporting reviewed Dec 25, 2026"
   }
 }
