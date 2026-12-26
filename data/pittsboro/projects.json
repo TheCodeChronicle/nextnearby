@@ -13,10 +13,10 @@
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
     "link_label": "Source reviewed Dec 26, 2026",
+    "manual_review": true,
     "name": "First Horizon Bank",
     "status": "Coming soon",
     "type": "Non-Residential",
-    "manual_review": true,
     "verified_on": "2026-12-26"
   },
   "flying biscuit cafe": {
@@ -33,10 +33,10 @@
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
     "link_label": "Source reviewed Dec 26, 2026",
+    "manual_review": true,
     "name": "Flying Biscuit Cafe",
     "status": "Coming soon",
     "type": "Non-Residential",
-    "manual_review": true,
     "verified_on": "2026-12-26"
   },
   "la cucina della nonna": {
@@ -47,16 +47,16 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "At 39 West Street, Nonna’s Cafe is open; full Italian restaurant phase is planned for early 2027 according to the tourism bureau.",
+    "description": "At 39 West Street, Nonna\u2019s Cafe is open; full Italian restaurant phase is planned for early 2027 according to the tourism bureau.",
     "first_seen": "2026-12-15",
     "group": "business",
     "kind": "Commercial development",
     "link": "https://visitpittsboro.com/location/la-cucina-della-nonna/",
     "link_label": "Source reviewed Dec 26, 2026",
+    "manual_review": true,
     "name": "La Cucina della Nonna",
     "status": "Coming soon",
     "type": "Non-Residential",
-    "manual_review": true,
     "verified_on": "2026-12-26"
   },
   "new view eyecare": {
@@ -73,10 +73,10 @@
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
     "link_label": "Source reviewed Dec 26, 2026",
+    "manual_review": true,
     "name": "New View EyeCare",
     "status": "Coming soon",
     "type": "Non-Residential",
-    "manual_review": true,
     "verified_on": "2026-12-26"
   },
   "pecan jacks ice cream & candy kitchen": {
@@ -93,10 +93,10 @@
     "kind": "Commercial development",
     "link": "https://www.mosaicatchathampark.com/directory/",
     "link_label": "Source reviewed Dec 26, 2026",
+    "manual_review": true,
     "name": "Pecan Jacks Ice Cream & Candy Kitchen",
     "status": "Coming soon",
     "type": "Non-Residential",
-    "manual_review": true,
     "verified_on": "2026-12-26"
   },
   "rezoning:pittsboro:pb-24-509": {
