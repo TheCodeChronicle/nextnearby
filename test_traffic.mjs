@@ -138,6 +138,7 @@ let writes=0;
 globalThis.fetch=async url=>{
  const u=new URL(url);
  if(u.pathname.endsWith('/rpc/nn_increment_traffic'))return new Response(null,{status:++writes===1?204:503});
+ if(u.pathname.endsWith('/rpc/nn_increment_traffic_once'))return new Response(null,{status:503});
  if(u.pathname.endsWith('/nn_traffic_hourly'))return Response.json([]);
  throw Error('Unexpected request in isolated test');
 };
