@@ -23,6 +23,11 @@ class EmptySourceTests(unittest.TestCase):
             self.assertEqual(result["priority_count"],2)
             self.assertEqual({r["reason"] for r in result["priorities"]},{"empty_source"})
             self.assertEqual(result["county_summary"]["Example"]["reasons"]["empty_source"],2)
+            health = result["configuration_health"]
+            self.assertEqual(health["municipalities_affected"], 1)
+            self.assertEqual(health["reason_counts"], {"empty_source": 2})
+            self.assertEqual(health["source_counts"], {"agendas": 1, "projects": 1})
+            self.assertEqual(health["without_candidate_links"], 1)
             state.write_text(json.dumps({"agenda_errors":1,
                 "agenda_checked":"2026-12-26","project_coverage":"available"}))
             result = report(root)
