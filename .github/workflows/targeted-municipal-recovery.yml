@@ -2,9 +2,9 @@ name: Targeted municipal recovery
 on:
   push:
     branches: [main]
-    paths: ['collect_regional_review.py', 'test_regional_review.py', '.github/workflows/targeted-municipal-recovery.yml']
+    paths: ['collect_regional_review.py', 'test_regional_review.py', 'regional_review_priority.py', 'regional_pdf_evidence.py', 'regional_project_matching.py', '.github/workflows/targeted-municipal-recovery.yml']
   pull_request:
-    paths: ['collect_regional_review.py', 'test_regional_review.py', '.github/workflows/targeted-municipal-recovery.yml']
+    paths: ['collect_regional_review.py', 'test_regional_review.py', 'regional_review_priority.py', 'regional_pdf_evidence.py', 'regional_project_matching.py', '.github/workflows/targeted-municipal-recovery.yml']
   workflow_dispatch:
   schedule:
     - cron: '20 15 * * 3'
@@ -13,7 +13,7 @@ permissions:
 jobs:
   review:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,6 +22,21 @@ jobs:
       - name: Collect Goldston and Siler City public document leads
         if: github.event_name != 'pull_request'
         run: python3 collect_regional_review.py --area Goldston --area 'Siler City' --output "$RUNNER_TEMP/targeted-review.json"
+      - name: Extract bounded evidence and match existing projects
+        if: github.event_name != 'pull_request'
+        run: |
+          command -v pdftotext >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y poppler-utils)
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          from regional_review_priority import prioritize
+          from regional_pdf_evidence import enrich
+          from regional_project_matching import match
+          path = Path(os.environ["RUNNER_TEMP"]) / "targeted-review.json"
+          report = match(enrich(prioritize(json.loads(path.read_text())), include_standard=True))
+          path.write_text(json.dumps(report, indent=2))
+          print(json.dumps({k: report[k] for k in ("record_count","pdf_extraction_attempted","pdf_extraction_outcomes","pdf_evidence_snippet_count","matching_summary","publication_allowed")}))
+          PY
       - uses: actions/upload-artifact@v4
         if: github.event_name != 'pull_request'
         with:
