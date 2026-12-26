@@ -6,6 +6,7 @@ from http.client import HTTPException
 from tempfile import TemporaryDirectory
 from pathlib import Path
 from urllib.request import Request, build_opener
+from urllib.error import HTTPError
 from urllib.parse import urlsplit, quote
 from collect_regional_review import SameOriginRedirect, safe_origin
 from regional_review_priority import CASE, TERMS
@@ -49,19 +50,23 @@ def evidence(text):
             break
     return snippets
 
-def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS):
+def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS,include_standard=False):
     if report.get("publication_allowed") is not False:
         raise ValueError("Expected review-only report")
     if not 0<=limit<=MAX_DOCUMENTS:
         raise ValueError("Invalid extraction limit")
     rows=[]
     attempted=0
+    restricted_hosts=set()
     for original in report["records"]:
         if original.get("review_status")!="pending_manual_review" or original.get("jurisdiction") is not None:
             raise ValueError("Unexpected review state")
         row=dict(original)
         row["pdf_evidence_status"]="not_attempted"
-        if attempted<limit and row.get("review_priority") in ("high","medium"):
+        host=urlsplit(row["url"]).hostname
+        if host in restricted_hosts:
+            row["pdf_evidence_status"]="skipped_access_restricted"
+        elif attempted<limit and (include_standard or row.get("review_priority") in ("high","medium")):
             attempted+=1
             try:
                 text=loader(row["url"])
@@ -69,6 +74,13 @@ def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS):
                 row["pdf_evidence_status"]="text_extracted" if text.strip() else "no_extractable_text"
                 row["pdf_page_limit"]=MAX_PAGES
                 row["document_contents_reviewed"]=False
+            except HTTPError as exc:
+                row["pdf_evidence_status"]="extraction_error"
+                row["pdf_evidence_error"]="HTTPError"
+                row["pdf_http_status"]=exc.code
+                if exc.code in (401,403,429):
+                    restricted_hosts.add(host)
+                exc.close()
             except (OSError,ValueError,HTTPException,subprocess.SubprocessError) as exc:
                 row["pdf_evidence_status"]="extraction_error"
                 row["pdf_evidence_error"]=type(exc).__name__
