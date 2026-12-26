@@ -8,7 +8,7 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Smith Douglas Homes reported groundbreaking on October 6, 2025. The builder now advertises sales across 92 homesites, and listing MLS 10195505 describes a home under construction. The community uses a Bear Creek mailing address. Individual home and overall subdivision completion remain unverified.",
+    "description": "Smith Douglas Homes reported groundbreaking on October 6, 2025. The builder now advertises sales across 92 homesites, and listing MLS 10195505 describes a home under construction. The community uses a Bear Creek mailing address. Individual home and overall subdivision completion remain unverified. Historical county first-plat applications describe 41 lots on 24.91 acres (Phase I, parcel 9533) and 53 lots on 25.07 acres (Phase II, parcel 95591), totaling 94 proposed lots. This differs from the builder's current 92 homesites; final recorded plat and phase boundaries require reconciliation.",
     "first_seen": "2026-12-19",
     "group": "homes",
     "kind": "Local development",
@@ -18,7 +18,11 @@
     "name": "Goldston Fields",
     "status": "Construction reported",
     "type": "Local development",
-    "verified_on": "2026-12-25"
+    "verified_on": "2026-12-25",
+    "planning_sources": [
+      "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/2023-rezoning-subdivision-items/goldston-fields-first-plat",
+      "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/2023-rezoning-subdivision-items/goldston-fields-phase-ii-first-plat"
+    ]
   },
   "library": {
     "additional_source": "https://www.chathamcountync.gov/Home/Components/News/News/17066/5394",
