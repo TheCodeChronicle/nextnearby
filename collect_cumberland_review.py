@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 from cumberland_planning_documents import discover, HOST
 from municipal_source_priorities import candidates, shared_sources, ROOT
 
-MAX_BYTES = 2_000_000
+MAX_BYTES = 12_000_000  # County public notice index exceeded the original 2 MB cap.
 
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
