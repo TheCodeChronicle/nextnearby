@@ -14,9 +14,9 @@
   },
   "title_items": true,
   "display": {
-    "agenda_center": "https://www.foxfirenc.gov/list.aspx?categoryid=10165",
-    "map_page": "https://www.foxfirenc.gov/news/11514/stage-2-mandatory-water-conservation-in-effect",
-    "map_label": "Local planning and project information",
+    "agenda_center": "https://www.foxfirenc.gov/apps/boards/",
+    "map_page": "https://gis.moorecountync.gov/server/rest/services/Planning/Planning_Public/MapServer",
+    "map_label": "County public planning GIS (regional context)",
     "contact": "the Foxfire municipal office",
     "meeting_place": "the venue listed in the official notice",
     "governing": "Village Council",
@@ -54,8 +54,16 @@
     "agenda_note": null,
     "research_links": [
       [
-        "Local planning and project information",
-        "https://www.foxfirenc.gov/news/11514/stage-2-mandatory-water-conservation-in-effect"
+        "Official agenda center",
+        "https://www.foxfirenc.gov/apps/boards/"
+      ],
+      [
+        "Village boards and committees",
+        "https://www.foxfirenc.gov/24489/boards-and-committees"
+      ],
+      [
+        "Moore County public planning GIS (regional context)",
+        "https://gis.moorecountync.gov/server/rest/services/Planning/Planning_Public/MapServer"
       ],
       [
         "Meetings and agendas",

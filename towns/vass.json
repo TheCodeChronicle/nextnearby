@@ -14,7 +14,7 @@
   },
   "title_items": true,
   "display": {
-    "agenda_center": "https://www.townofvassnc.gov/boards/meetings/29/Town-Council",
+    "agenda_center": "https://www.townofvassnc.gov/apps/boards/meetings/all.aspx",
     "map_page": "https://www.townofvassnc.gov/calendar/2772/public-hearing-rz-26-02-at-board-meeting",
     "map_label": "Local planning and project information",
     "contact": "the Vass municipal office",
@@ -53,6 +53,22 @@
     ],
     "agenda_note": null,
     "research_links": [
+      [
+        "Official all-board meeting archive",
+        "https://www.townofvassnc.gov/apps/boards/meetings/all.aspx"
+      ],
+      [
+        "Planning Board",
+        "https://www.townofvassnc.gov/14/Planning%20Board"
+      ],
+      [
+        "Planning and zoning",
+        "https://www.townofvassnc.gov/37/planning-and-zoning"
+      ],
+      [
+        "Moore County public planning GIS (regional context)",
+        "https://gis.moorecountync.gov/server/rest/services/Planning/Planning_Public/MapServer"
+      ],
       [
         "Local planning and project information",
         "https://www.townofvassnc.gov/calendar/2772/public-hearing-rz-26-02-at-board-meeting"
