@@ -28,11 +28,15 @@ def main():
             for width in (390,1440):
                 for route,selector in (("/","h1"),("/search/","#results article")):
                     runs=[]
+                    repeat_runs=[]
                     for _ in range(3):
                         context=browser.new_context(viewport={"width":width,"height":820}, is_mobile=width==390, has_touch=width==390, device_scale_factor=2 if width==390 else 1, service_workers="block", extra_http_headers={"DNT":"1","Sec-GPC":"1"})
-                        context.route("**/*",lambda route: route.abort() if route.request.url.startswith("https://nextnearby-traffic.onrender.com/") else route.continue_())
                         try:
                             page=context.new_page()
+                            # Playwright routing disables HTTP caching; block analytics via CDP instead.
+                            session=context.new_cdp_session(page)
+                            session.send("Network.enable")
+                            session.send("Network.setBlockedURLs",{"urls":["https://nextnearby-traffic.onrender.com/*"]})
                             response=page.goto(base+route,wait_until="domcontentloaded",timeout=60000)
                             if response is None or not response.ok:
                                 raise AssertionError("Benchmark URL unavailable: "+route)
@@ -51,9 +55,17 @@ def main():
                             timing["navigationResponseMs"]=page.evaluate("()=>performance.getEntriesByType('navigation')[0].responseStart")
                             timing["horizontalOverflow"]=page.evaluate("()=>document.documentElement.scrollWidth>window.innerWidth+2")
                             runs.append(timing)
+                            # Finish the first load, then revisit in the same cache-enabled context.
+                            page.wait_for_load_state("load",timeout=60000)
+                            response=page.goto(base+route,wait_until="domcontentloaded",timeout=60000)
+                            if response is None or not response.ok:
+                                raise AssertionError("Repeat benchmark URL unavailable: "+route)
+                            page.locator(selector).first.wait_for(timeout=15000)
+                            repeat_runs.append(page.evaluate("""()=>({readyMs:performance.now(),resourceBytes:performance.getEntriesByType('resource').reduce((n,r)=>n+r.transferSize,0),cachedResources:performance.getEntriesByType('resource').filter(r=>r.transferSize===0&&r.decodedBodySize>0).length,navigationResponseMs:performance.getEntriesByType('navigation')[0].responseStart})"""))
+
                         finally:
                             context.close()
-                    samples.append({"width":width,"route":route,"runs":runs,"medianReadyMs":round(statistics.median(r["readyMs"] for r in runs),2),"medianQueryHandlerMs":round(statistics.median(r["queryHandlerMs"] for r in runs),2) if route=="/search/" else None})
+                    samples.append({"width":width,"route":route,"runs":runs,"repeatRuns":repeat_runs,"medianRepeatReadyMs":round(statistics.median(r["readyMs"] for r in repeat_runs),2),"medianRepeatResourceBytes":round(statistics.median(r["resourceBytes"] for r in repeat_runs),2),"medianReadyMs":round(statistics.median(r["readyMs"] for r in runs),2),"medianQueryHandlerMs":round(statistics.median(r["queryHandlerMs"] for r in runs),2) if route=="/search/" else None})
             browser.close()
     finally:
         server.shutdown()
