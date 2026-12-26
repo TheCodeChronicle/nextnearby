@@ -36,11 +36,20 @@ try:
                 chooseWorkspace('overview');
             }""")
             for name in ('business','moderation','quality','security','seo','traffic','geography','recovery','overview'):
-                page.locator('#workspaceSelect').select_option(name)
+                if name not in ('overview','traffic','quality','seo'):
+                    page.locator('#ownerMoreToggle').click()
+                page.locator(f'[data-owner-tab="{name}"]').click()
+                assert page.locator('#workspaceSelect').input_value()==name
+                assert page.locator('#ownerMore').is_hidden()
                 visible=page.locator('[data-workspace]:visible').count()
                 assert visible==(0 if name=='overview' else 1),(width,name,visible)
-            page.locator('#workspaceHome').click()
+            page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('#commandDirectory').is_visible()
+            page.locator('#workspaceSelectFallback summary').click()
+            page.locator('#workspaceSelect').select_option('traffic')
+            assert page.locator('[data-owner-tab="traffic"]').get_attribute('aria-current')=='page'
+            page.locator('#workspaceHome').click()
+            page.locator('#workspaceSelectFallback summary').click()
             # Exercise the new overview with deterministic aggregate fixtures.
             page.evaluate("""()=>{
                 checkedAt=Date.parse('2026-12-24T17:00:00Z');
@@ -68,10 +77,10 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
             page.locator('#overviewIssues button').first.click()
             assert page.locator('#workspaceSelect').input_value()=='quality'
-            page.locator('#workspaceHome').click()
+            page.locator('[data-owner-tab="overview"]').click()
             page.locator('#overviewOpenTraffic').click()
             assert page.locator('#workspaceSelect').input_value()=='traffic'
-            page.locator('#workspaceHome').click()
+            page.locator('[data-owner-tab="overview"]').click()
             # Exercise actual page-performance rendering at every viewport.
             page.evaluate("""()=>{
                 chooseWorkspace('traffic');
@@ -94,7 +103,7 @@ try:
             else:
                 assert row.locator('.mobileMetricLabel:visible').count()==0
                 assert row.evaluate("n=>getComputedStyle(n).display")=="table-row"
-            page.locator('#workspaceHome').click()
+            page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('.command-grid a[href="#speedPanel"]').is_visible()
             # Render tall fixtures into actual CSS containers, without logging in
             # or requesting owner APIs. Never change authentication in the app.
