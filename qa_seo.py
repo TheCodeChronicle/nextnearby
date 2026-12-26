@@ -108,7 +108,7 @@ try:
         page.locator("#ownerCode").fill("123456")
         page.locator("#workspaceNav").wait_for(timeout=10000)
         def open_workspace(name):
-            tab=page.locator(f\'[data-owner-tab="{name}"]\')
+            tab=page.locator(f'[data-owner-tab="{name}"]')
             if not tab.is_visible():
                 page.locator("#ownerMoreToggle").click()
             tab.click()
