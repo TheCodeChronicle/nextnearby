@@ -1,6 +1,6 @@
 {
   "goldston-fields": {
-    "additional_source": "https://www.smithdouglas.com/communities/raleigh-nc/bear-creek/goldston-fields",
+    "additional_source": "https://www.smithdouglas.com/communities/raleigh-nc/bear-creek/goldston-fields?nhf_channel=6&nhf_listing_id=701333&nhf_listing_type=community",
     "baseline": false,
     "dates": {
       "approved": null,
@@ -8,17 +8,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "Smith Douglas Homes reported breaking ground with town officials in October 2025. The builder describes a 92-home community and uses a Bear Creek mailing location.",
+    "description": "Smith Douglas Homes reported groundbreaking on October 6, 2025. The builder now advertises sales across 92 homesites, and listing MLS 10195505 describes a home under construction. The community uses a Bear Creek mailing address. Individual home and overall subdivision completion remain unverified.",
     "first_seen": "2026-12-19",
     "group": "homes",
     "kind": "Local development",
     "link": "https://www.smithdouglas.com/blog/goldston-fields-groundbreaking-for-new-single-family-homes-in-goldston-nc",
-    "link_label": "Source checked Dec 19, 2026",
+    "link_label": "Builder and listing evidence reviewed Dec 25, 2026",
     "manual_review": true,
     "name": "Goldston Fields",
-    "status": "Groundbreaking reported",
+    "status": "Construction reported",
     "type": "Local development",
-    "verified_on": "2026-12-19"
+    "verified_on": "2026-12-25"
   },
   "library": {
     "additional_source": "https://www.chathamcountync.gov/Home/Components/News/News/17066/5394",
