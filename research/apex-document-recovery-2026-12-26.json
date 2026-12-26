@@ -865,6 +865,31 @@
           "pages_checked": "1-5 attempted",
           "claim_verified": false,
           "publication_allowed": false
+        },
+        "targeted_review": {
+          "run_id": 52027146727,
+          "job_id": 160865069466,
+          "status": "manual_title_review",
+          "matched_phrases": [
+            "sheetz"
+          ],
+          "expected_phrases": [
+            "sheetz",
+            "humie olive"
+          ],
+          "alternate_evidence_groups": [
+            "brand",
+            "location",
+            "building_area"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "pages_checked": "1-5 attempted",
+          "publication_allowed": false,
+          "claim_verified": false
         }
       },
       "independent_report_review": {
@@ -942,6 +967,26 @@
           "pages_checked": "1-5 attempted",
           "claim_verified": false,
           "publication_allowed": false
+        },
+        "targeted_review": {
+          "run_id": 52027146727,
+          "job_id": 160865069466,
+          "status": "manual_title_review",
+          "matched_phrases": [],
+          "expected_phrases": [
+            "ivy gate"
+          ],
+          "alternate_evidence_groups": [
+            "location"
+          ],
+          "methods": [
+            "initial_text",
+            "extended_text",
+            "ocr"
+          ],
+          "pages_checked": "1-5 attempted",
+          "publication_allowed": false,
+          "claim_verified": false
         }
       },
       "independent_report_review": {
