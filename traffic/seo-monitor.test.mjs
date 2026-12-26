@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyPaths,expandedPaths,indexingAction,inspect,windowPT,monitor} from './seo-monitor.mjs';
+import {dailyPaths,expandedPaths,indexingAction,sitemapPaths,inventoryBatch,mergeInventory,inspect,windowPT,monitor} from './seo-monitor.mjs';
 test('Pacific day boundary, sitemap matching and unavailable inspections',async()=>{
  const now=Date.parse('2026-12-20T02:00:00Z');
  assert.deepEqual(windowPT(now),{start:'2026-06-23',end:'2026-12-19'});
@@ -23,7 +23,7 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={version:11,checked:new Date().toISOString(),urls:[]};
+ const prior={version:12,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
 });
@@ -57,4 +57,15 @@ test('expanded inspections are bounded and reject unsafe inventory paths',()=>{
 test('diagnostics distinguish discovery, fetch, canonical, quality and unavailable results',()=>{
  const row={path:'/town/',status:200,verdict:'NEUTRAL'};
  for(const [fields,kind] of [[{coverage:'URL is unknown to Google'},'discovery'],[{coverage:'Crawled - currently not indexed'},'quality'],[{robots:'DISALLOWED'},'blocked'],[{fetch:'NOT_FOUND'},'fetch'],[{google:'https://nextnearby.onrender.com/other/'},'canonical'],[{status:429},'unavailable'],[{verdict:'PASS'},'indexed']])assert.equal(indexingAction({...row,...fields}).kind,kind);
+});
+
+test('sitemap inventory uses only same-origin clean canonical routes',()=>{
+ const xml='<urlset><url><loc>https://nextnearby.onrender.com/</loc></url><url><loc>https://nextnearby.onrender.com/clayton/</loc></url><url><loc>https://other.example/</loc></url><url><loc>https://nextnearby.onrender.com/private/?token=x</loc></url></urlset>';
+ assert.deepEqual(sitemapPaths(xml),['/','/clayton/']);assert.deepEqual(sitemapPaths('<urlset>'),[]);
+});
+test('inventory rotates uninspected paths first and preserves last good verdict on errors',()=>{
+ const paths=['/','/a/','/b/','/c/'];const prior=[{path:'/a/',checked:'2026-12-01',verdict:'PASS',kind:'indexed'},{path:'/removed/',checked:'2026-12-01',verdict:'PASS'}];
+ assert.deepEqual(inventoryBatch(paths,prior,3),['','b/','c/']);
+ const next=mergeInventory(paths,prior,[{path:'/a/',status:429},{path:'/b/',status:200,verdict:'NEUTRAL',coverage:'URL is unknown to Google'}],'2026-12-02');
+ assert.equal(next.length,2);assert.equal(next[0].verdict,'PASS');assert.equal(next[1].kind,'discovery');
 });

@@ -52,7 +52,27 @@ export function indexingAction(x){
  if(/crawled.*not indexed/i.test(x.coverage||''))return {kind:'quality',action:'Review distinct useful content, duplication and internal links; indexing is not guaranteed.'};
  return {kind:'review',action:'Open URL Inspection in Search Console and review the specific coverage reason.'};
 }
-export async function inspect(access,request,now=Date.now()){
+export function sitemapPaths(xml){
+ if(typeof xml!=='string'||xml.length>2000000||!/<urlset\b/.test(xml)||!/<\/urlset>/.test(xml))return [];
+ const paths=new Set();
+ for(const [,raw] of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)){
+  try{const u=new URL(raw.trim());if(u.origin===new URL(base).origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
+ }
+ return [...paths].sort().slice(0,5000);
+}
+export function inventoryBatch(paths,prior,limit=48){
+ const known=new Map((Array.isArray(prior)?prior:[]).map(x=>[x.path,x]));
+ const priority=['/','/businesses/','/clayton/','/fuquay-varina/','/angier/'];
+ const order=paths.filter(p=>!priority.includes(p)).sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b));
+ return [...priority.filter(p=>paths.includes(p)),...order].slice(0,limit).map(p=>p.slice(1));
+}
+export function mergeInventory(paths,prior,rows,checked){
+ const valid=new Set(paths),entries=new Map();
+ for(const x of Array.isArray(prior)?prior:[])if(valid.has(x.path)&&x.checked&&x.verdict)entries.set(x.path,x);
+ for(const x of rows)if(valid.has(x.path)&&x.status===200&&x.verdict)entries.set(x.path,{path:x.path,checked,verdict:x.verdict,kind:indexingAction(x).kind});
+ return [...entries.values()].sort((a,b)=>a.path.localeCompare(b.path));
+}
+export async function inspect(access,request,now=Date.now(),prior=[]){
  async function call(url,body){
   try{
    const r=await request(url,{headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},...(body?{method:'POST',body:JSON.stringify(body)}:{})});
@@ -68,7 +88,12 @@ export async function inspect(access,request,now=Date.now()){
   const response=await request(base+'discovery-sample.json',{method:'GET'});
   if(response.ok)inventory=await response.json();
  }catch{}
- const paths=expandedPaths(inventory,now);
+ let sitemap=[];
+ try{
+  const r=await request(base+'sitemap.xml',{method:'GET',redirect:'error'});
+  if(r.ok)sitemap=sitemapPaths(await r.text());
+ }catch{}
+ const paths=sitemap.length?inventoryBatch(sitemap,prior):expandedPaths(inventory,now);
  summary.expanded=paths.length>=11;
  summary.urls=[];
  for(let offset=0;offset<paths.length;offset+=4){
@@ -81,6 +106,12 @@ export async function inspect(access,request,now=Date.now()){
  if(batch.some(x=>x.status===429))break;
  }
  summary.planned=paths.length;
+ if(sitemap.length){
+  summary.inventory=mergeInventory(sitemap,prior,summary.urls,new Date(now).toISOString());
+  summary.inventoryTotal=sitemap.length;
+ }else if(Array.isArray(prior)&&prior.length){
+  summary.inventory=prior;summary.inventoryStale=true;
+ }
  return summary;
 }
 export async function snapshot(request,summary){
@@ -92,8 +123,9 @@ export async function snapshot(request,summary){
 }
 export async function monitor(access,request,performance){
  const prior=await snapshot(request).catch(()=>null);
- if(prior?.version===11&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:11,checked:new Date().toISOString(),...await inspect(access,request),performance};
+ if(prior?.version===12&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
+ const summary={version:12,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
+ if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
   const prev=previous.get(x.path);

@@ -885,6 +885,14 @@ function presentMonitor(data){
  node('small','UTC days. The sample changes daily. These are counts for each sample, not sitewide trends.',log);
  for(const h of monitor.history)node('p',h.day+' · '+h.indexed+' indexed out of '+h.checked+' checked · '+h.unavailable+' unavailable',log);
  }
+ if(Array.isArray(monitor.inventory)&&monitor.inventoryTotal){
+ const inv=monitor.inventory,checked=inv.length,indexed=inv.filter(x=>x.verdict==='PASS').length;
+ node('h3','Website-wide indexing inventory',box);
+ node('p',checked+' of '+monitor.inventoryTotal+' sitemap URLs have a saved inspection result'+(monitor.inventoryStale?' · sitemap retrieval unavailable; showing last saved inventory.':'.'),box);
+ const totals=node('div','',box);totals.className='indexCards';
+ for(const [k,v] of [['Last known indexed',indexed],['Last known not indexed',checked-indexed],['Not inspected yet',Math.max(0,monitor.inventoryTotal-checked)]])seoMetric(totals,k,v);
+ node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected by oldest successful inspection first.',box);
+ }
  node('h3','Production sitemap',box);
  node('p',monitor.sitemapStatus!==200?'Sitemap list unavailable · '+monitor.sitemapStatus:m?m.reported+' submitted URLs · '+m.errors+' errors · '+m.warnings+' warnings · '+(m.pending?'pending':'processed')+' · submitted '+when(m.submitted)+' · last read '+when(m.read):'The production sitemap was absent from the returned list.',box);
  if(monitor.planned>urls.length)node('p','Inspection stopped early (for example, API rate limiting). '+urls.length+' of '+monitor.planned+' planned requests completed.',box);
