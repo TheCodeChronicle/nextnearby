@@ -65,6 +65,36 @@ class ResearchQueueTests(unittest.TestCase):
             self.assertIn("possible_renamed_project", result["records"][0]["flags"])
             self.assertFalse(result["publication_allowed"])
 
+class IdentifierMatchTests(unittest.TestCase):
+    def test_identifiers_preserve_zeroes_and_ignore_placeholders(self):
+        from research_queue import identifiers, PARCEL_FIELDS
+        self.assertEqual(identifiers({"pins":["001-234", "N/A", None, True, 1234]}, PARCEL_FIELDS), {"001234", "1234"})
+
+    def test_case_and_parcel_matches_are_jurisdiction_scoped(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "research").mkdir()
+            for city in ("apex", "garner"):
+                folder = root / "data" / city
+                folder.mkdir(parents=True)
+                (folder / "projects.json").write_text(json.dumps({
+                    city+":case": {"name":"Original name", "number":"RZ-2026-001"},
+                    city+":parcel": {"name":"Different name", "pins":["001-234"]},
+                    city+":other": {"name":"Other parcel", "pin":"1234"}
+                }))
+            row = {"name":"Renamed development", "jurisdiction":"Apex",
+                   "source":"https://example.org", "case_number":"rz2026001", "parcel_id":"001234"}
+            (root / "research" / "development-candidates-example.json").write_text(json.dumps({"records":[row]}))
+            queue = build(root)
+            item = queue["records"][0]
+            self.assertEqual(item["municipal_case_matches"], ["apex:case"])
+            self.assertEqual(item["municipal_parcel_matches"], ["apex:parcel"])
+            self.assertIn("possible_case_identifier_match", item["flags"])
+            self.assertIn("possible_parcel_identifier_match", item["flags"])
+            self.assertEqual(item["municipal_exact_matches"], [])
+            self.assertEqual(item["review_status"], "pending_manual_review")
+            self.assertFalse(queue["publication_allowed"])
+
 class PublicationTests(unittest.TestCase):
     def test_historical_publication_guard(self):
         from publish_research import eligible
