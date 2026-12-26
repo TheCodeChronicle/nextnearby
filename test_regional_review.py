@@ -1,4 +1,5 @@
 import unittest
+from regional_pdf_evidence import enrich
 import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -88,6 +89,19 @@ class RegionalTests(unittest.TestCase):
         self.assertEqual({m["reason"] for m in result["records"][0]["possible_existing_projects"]},{"case_reference","shared_source_url"})
         self.assertIsNone(result["records"][0]["jurisdiction"])
         self.assertFalse(result["publication_allowed"])
+
+    def test_pdf_evidence(self):
+        base="https://www.vwpnc.org/agenda.aspx"
+        report=prioritize(collect([{"url":base,"areas":["Whispering Pines"]}],lambda _: '<a href="/rezoning.pdf">Rezoning RZ-26-02</a><a href="/agenda.pdf">Agenda</a>'))
+        result=enrich(report,loader=lambda _: "Public hearing RZ-26-02 for rezoning",limit=1)
+        self.assertEqual(result["pdf_extraction_attempted"],1)
+        self.assertEqual(result["records"][0]["pdf_evidence_status"],"text_extracted")
+        self.assertEqual(result["records"][0]["pdf_evidence"][0]["case_references"],["RZ-26-02"])
+        self.assertFalse(result["records"][0]["document_contents_reviewed"])
+        self.assertEqual(result["records"][1]["pdf_evidence_status"],"not_attempted")
+        self.assertFalse(result["publication_allowed"])
+        def fail(_): raise TimeoutError("timeout")
+        self.assertEqual(enrich(report,loader=fail,limit=1)["records"][0]["pdf_evidence_status"],"extraction_error")
 
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
