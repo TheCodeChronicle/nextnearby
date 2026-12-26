@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 from tempfile import TemporaryDirectory
-from offline_recovery import TABLES, export, verify, inspect_snapshot
+from offline_recovery import TABLES, TABLES_V2, export, verify, inspect_snapshot
 from protected_backup import generate_key
 
 class OfflineRecoveryTest(unittest.TestCase):
@@ -65,3 +65,23 @@ class OfflineRecoveryTest(unittest.TestCase):
     def test_key_and_archive_must_be_separate(self):
         with self.assertRaises(ValueError):
             export(self.key.parent / "same-directory.bin", self.key, reader=self.data)
+
+    def test_expanded_archive_requires_all_twelve_tables(self):
+        for name in TABLES_V2 - TABLES:
+            self.doc["tables"][name] = [{"fixture": name}]
+        expected = inspect_snapshot(self.data(), expanded=True)
+        self.assertEqual(len(expected["counts"]), 12)
+        self.assertEqual(export(self.archive, self.key, reader=self.data, expanded=True), expected)
+        self.assertEqual(verify(self.archive, self.key, expanded=True), expected)
+        with self.assertRaises(ValueError):
+            verify(self.archive, self.key)
+        for name in TABLES_V2 - TABLES:
+            rows = self.doc["tables"].pop(name)
+            with self.assertRaises(ValueError):
+                inspect_snapshot(self.data(), expanded=True)
+            self.doc["tables"][name] = rows
+
+    def test_v1_archive_cannot_be_certified_as_expanded(self):
+        export(self.archive, self.key, reader=self.data)
+        with self.assertRaises(ValueError):
+            verify(self.archive, self.key, expanded=True)
