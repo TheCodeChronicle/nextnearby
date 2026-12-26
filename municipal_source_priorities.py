@@ -25,7 +25,7 @@ def candidates(root=ROOT):
             metadata = bool(config.get("metadata_only"))
             if kind == "agendas" and state.get("agenda_checked") and not state.get("agenda_result_count") and coverage != "source_error":
                 coverage = "empty_source"
-            if not (disconnected or metadata or coverage in ("source_error", "unknown")):
+            if not (disconnected or metadata or coverage in ("source_error", "unknown", "empty_source")):
                 continue
             links = []
             display = town.get("display", {})
@@ -45,7 +45,7 @@ def candidates(root=ROOT):
                     links.append({"label": label, "url": url})
             rows.append({"slug": slug, "town": town["name"], "county": town.get("county"),
                          "source": kind, "adapter": config.get("type", "none"),
-                         "reason": "not_connected" if disconnected else "source_error" if coverage == "source_error" else "metadata_only" if metadata else "not_verified",
+                         "reason": "not_connected" if disconnected else "source_error" if coverage == "source_error" else "metadata_only" if metadata else "empty_source" if coverage == "empty_source" else "not_verified",
                          "recorded_coverage": coverage,
                          "last_checked": state.get("agenda_checked" if kind == "agendas" else "project_checked"),
                          "last_success": state.get("agenda_success" if kind == "agendas" else "project_success"),
