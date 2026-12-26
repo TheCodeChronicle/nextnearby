@@ -49,22 +49,26 @@ let pending=0;
 const dbHeaders=()=>({apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json'});
 const dbBase=()=>process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
 // Process counters only. Only accepted events reach this point.
-const writes={stored:0,unconfirmed:0,temporary:0,lastStored:null,lastUnconfirmed:null};
-async function persist(slot){
- if(!configured(process.env)){writes.temporary++;return false}
- const ok=await storeSlot(slot);
- if(ok){writes.stored++;writes.lastStored=new Date().toISOString()}
+const writes={stored:0,unconfirmed:0,temporary:0,duplicates:0,lastStored:null,lastUnconfirmed:null};
+async function persist(slot,eventKey){
+ if(!configured(process.env)){writes.temporary++;return 'temporary'}
+ const outcome=await storeSlot(slot,eventKey);
+ if(outcome==='stored'){writes.stored++;writes.lastStored=new Date().toISOString()}
+ else if(outcome==='duplicate'){writes.duplicates++}
  else{writes.unconfirmed++;writes.lastUnconfirmed=new Date().toISOString()}
- return ok;
+ return outcome;
 }
-async function storeSlot(slot){
- if(!configured(process.env)||pending>=20)return false;
+async function storeSlot(slot,eventKey){
+ if(!configured(process.env)||pending>=20)return 'unconfirmed';
  pending++;
  try{
  const [hour,event,page,via,screen,item,country]=JSON.parse(slot);
- const r=await fetch(dbBase()+'rpc/nn_increment_traffic',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_hour:hour+':00:00Z',p_event:event,p_page:page,p_via:via,p_screen:screen,p_item:item,p_country:country}),redirect:'error',signal:AbortSignal.timeout(5000)});
- return r.ok;
- }catch{return false}finally{pending--}
+ const r=await fetch(dbBase()+'rpc/'+(eventKey?'nn_increment_traffic_once':'nn_increment_traffic'),{method:'POST',headers:dbHeaders(),body:JSON.stringify({...(eventKey?{p_key:eventKey}:{}),p_hour:hour+':00:00Z',p_event:event,p_page:page,p_via:via,p_screen:screen,p_item:item,p_country:country}),redirect:'error',signal:AbortSignal.timeout(5000)});
+ if(!r.ok)return 'unconfirmed';
+ if(!eventKey)return 'stored';
+ const result=await r.json();
+ return result===true?'stored':result===false?'duplicate':'unconfirmed';
+ }catch{return 'unconfirmed'}finally{pending--}
 }
 async function reportRows(){
  if(!configured(process.env))throw Error('not configured');
@@ -85,7 +89,7 @@ function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via
 // Unknown jurisdiction fails closed; no country or visitor data is retained.
 const basicCountry=process.env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US':'';
 // Opt-in events may carry a single-use random event key, never a browser ID.
-// Keep only a bounded, short-lived in-process set; never log or persist keys.
+// Keep a bounded in-process set and a short-lived private database receipt; never log keys.
 // An uncertain write is not retried: the database may already have committed it.
 const recentEvents=new Map();
 const eventLifetime=5*60000;
@@ -112,7 +116,7 @@ async function record(body,geo,privacyBlocked=false){
     const slot=JSON.stringify([at.slice(0,13),'view',payload.page,'aggregate','unknown','','unknown']);
     if(!rows.has(slot)&&rows.size>=20000)return false;
     rows.set(slot,(rows.get(slot)||0)+1);
-    const durable=await persist(slot);
+    const durable=(await persist(slot))==='stored';
     console.log('NN_TRAFFIC '+JSON.stringify({at,event:'view',page:payload.page,via:'aggregate',durable}));
     return true;
   }
@@ -131,7 +135,9 @@ async function record(body,geo,privacyBlocked=false){
     if(!rows.has(slot)&&rows.size>=20000)return false;
     const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
     rows.set(slot,(rows.get(slot)||0)+1);
-    const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
+    const outcome=await persist(slot,eventKey);
+    if(outcome==='duplicate'){const n=rows.get(slot)||0;if(n<=1)rows.delete(slot);else rows.set(slot,n-1);return true}
+    const durable=outcome==='stored';console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
   }
   if(event==='entry'||event==='outbound'){
     if(!domain.test(via)&&!(event==='entry'&&via==='direct'))return false;
@@ -154,7 +160,9 @@ async function record(body,geo,privacyBlocked=false){
   if(!rows.has(slot)&&rows.size>=20000)return false;
   const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
   rows.set(slot,(rows.get(slot)||0)+1);
-  const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
+  const outcome=await persist(slot,eventKey);
+    if(outcome==='duplicate'){const n=rows.get(slot)||0;if(n<=1)rows.delete(slot);else rows.set(slot,n-1);return true}
+    const durable=outcome==='stored';console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
   return true;
 }
 let tipMinute=0,tipUsed=0,tipPending=0;
