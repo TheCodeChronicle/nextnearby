@@ -62,9 +62,23 @@ export function sitemapPaths(xml){
 }
 export function inventoryBatch(paths,prior,limit=48){
  const known=new Map((Array.isArray(prior)?prior:[]).map(x=>[x.path,x]));
- const priority=['/','/businesses/','/clayton/','/fuquay-varina/','/angier/'];
- const order=paths.filter(p=>!priority.includes(p)).sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b));
- return [...priority.filter(p=>paths.includes(p)),...order].slice(0,limit).map(p=>p.slice(1));
+ const priority=['/','/businesses/','/clayton/','/fuquay-varina/','/angier/','/local/','/business-discovery/','/opening-calendar/','/projects/','/apex/','/holly-springs/','/dunn/','/lillington/','/sanford/'];
+ const fixed=priority.filter(p=>paths.includes(p)).slice(0,Math.max(1,Math.floor(limit/3)));
+ const pool=paths.filter(p=>!fixed.includes(p));
+ const group=p=>p.split('/').filter(Boolean).length===1?'hubs':p.split('/')[1];
+ const queues=new Map();
+ for(const p of pool.sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b))){
+  const k=group(p);if(!queues.has(k))queues.set(k,[]);queues.get(k).push(p);
+ }
+ // Interleave route families so early scans do not spend nearly all slots on business URLs.
+ const selected=[...fixed];
+ while(selected.length<limit&&queues.size){
+  for(const [k,q] of queues){
+   if(selected.length>=limit)break;
+   selected.push(q.shift());if(!q.length)queues.delete(k);
+  }
+ }
+ return selected.map(p=>p.slice(1));
 }
 export function mergeInventory(paths,prior,rows,checked){
  const valid=new Set(paths),entries=new Map();
@@ -123,8 +137,8 @@ export async function snapshot(request,summary){
 }
 export async function monitor(access,request,performance){
  const prior=await snapshot(request).catch(()=>null);
- if(prior?.version===12&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:12,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
+ if(prior?.version===13&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
+ const summary={version:13,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
  if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){

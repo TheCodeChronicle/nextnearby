@@ -23,7 +23,7 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={version:12,checked:new Date().toISOString(),urls:[]};
+ const prior={version:13,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
 });
@@ -68,4 +68,11 @@ test('inventory rotates uninspected paths first and preserves last good verdict 
  assert.deepEqual(inventoryBatch(paths,prior,3),['','b/','c/']);
  const next=mergeInventory(paths,prior,[{path:'/a/',status:429},{path:'/b/',status:200,verdict:'NEUTRAL',coverage:'URL is unknown to Google'}],'2026-12-02');
  assert.equal(next.length,2);assert.equal(next[0].verdict,'PASS');assert.equal(next[1].kind,'discovery');
+});
+
+test('priority inventory interleaves route families instead of alphabetical business-only batches',()=>{
+ const paths=['/','/businesses/','/clayton/','/fuquay-varina/','/angier/',...Array.from({length:60},(_,i)=>'/businesses/item-'+i+'/'),'/counties/wake/','/project/abc/','/developments/one/'];
+ const result=inventoryBatch(paths,[],24);
+ assert.equal(result.length,24);assert.equal(new Set(result).size,24);
+ for(const p of ['','businesses/','clayton/','fuquay-varina/','angier/','counties/wake/','project/abc/','developments/one/'])assert(result.includes(p),p);
 });
