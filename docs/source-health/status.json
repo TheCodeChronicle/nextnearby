@@ -2,9 +2,9 @@
   "generated": "2026-12-25",
   "counts": {
     "review": 1,
-    "available": 91,
+    "available": 90,
     "empty_source": 4,
-    "source_error": 2,
+    "source_error": 3,
     "not_connected": 60,
     "unknown": 0
   },
@@ -1121,13 +1121,13 @@
     },
     {
       "area": "Pinebluff",
-      "source": "Agenda links",
-      "status": "available",
+      "source": "Meeting agendas",
+      "status": "source_error",
       "url": "../pinebluff/#agendas",
       "checked": "2026-12-25",
       "last_success": "2026-12-25",
       "count": 9,
-      "failures": 0,
+      "failures": 1,
       "indexes": [],
       "archive_gaps": [],
       "access_denials": {}
