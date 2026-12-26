@@ -135,3 +135,30 @@ test('a process restart rejects stale cookies and requires a fresh authenticated
  assert.equal(await restarted.valid(current),false);
  await restarted.login();await restarted.verify();assert.equal(await restarted.valid(),true);
 });
+
+test('unknown identities never reach the authentication provider',async()=>{
+ const h=harness({enrolled:true});
+ for(const candidate of ['unknown@example.invalid','',null,123]){
+  assert.equal((await h.send('login',{email:candidate,password})).status,401);
+ }
+ assert.equal(h.calls.length,0);
+ assert.equal(await h.valid(),false);
+});
+test('invalid verification input cannot reach the provider',async()=>{
+ const h=harness({enrolled:true});await h.login();
+ const calls=h.calls.length;
+ for(const code of ['12345','1234567','123-456','123 456',123456,null]){
+  assert.equal((await h.send('verify',{code})).status,401);
+ }
+ assert.equal(h.calls.length,calls);
+ assert.equal(await h.valid(),false);
+ assert.equal((await h.verify()).stage,'active');
+});
+test('expired verification challenge cannot grant access',async()=>{
+ const h=harness({enrolled:true});await h.login();
+ h.tick(300001);
+ assert.equal((await h.verify()).status,401);
+ assert.equal(await h.valid(),false);
+ assert.equal((await h.login()).stage,'challenge');
+ assert.equal((await h.verify()).stage,'active');
+});
