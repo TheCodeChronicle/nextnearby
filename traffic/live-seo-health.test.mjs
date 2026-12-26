@@ -22,3 +22,19 @@ test('regression detection distinguishes one-off failures, repeated failures and
  assert.deepEqual(regressions(check(200,300),[check(200,500)]),[]);
  assert.equal(regressions(check(200,100,false),[])[0].kind,'availability');
 });
+
+import {performanceStore,summarizePerformance,incidentChanges} from './performance-store.mjs';
+test('history summarizes measured checks and detects recovery',()=>{
+ const checked='2026-12-25T15:00:00Z',now=Date.parse(checked);
+ const a={checked,pages:[{path:'/',status:200,responseMs:200},{path:'/local/',status:503,responseMs:100}]};
+ const b={checked,pages:[{path:'/',status:200,responseMs:300},{path:'/local/',status:200,responseMs:400}]};
+ assert.equal(summarizePerformance([a,b],now)[0].availability,75);
+ assert.equal(summarizePerformance([a,b],now)[0].meanMs,300);
+ assert.deepEqual(incidentChanges(b,a),[{path:'/local/',kind:'recovered'}]);
+});
+test('storage writes only public probe fields to fixed database endpoint',async()=>{
+ let requests=[];
+ const store=performanceStore(async(url,opts)=>{requests.push({url,opts});return new Response(opts.method==='GET'?'[]':null,{status:opts.method==='GET'?200:204});},{NN_SUPABASE_URL:'https://example.supabase.co',NN_SUPABASE_SECRET:'test-only'});
+ await store.read(Date.now());await store.append({checked:new Date().toISOString(),pages:[{path:'/',status:200,responseMs:100,secret:'excluded'}]});await store.prune(Date.now());
+ assert.equal(requests.length,3);assert.equal(requests[1].opts.redirect,'error');assert(!requests[1].opts.body.includes('excluded'));assert(requests[2].url.includes('checked_at=lt.'));
+});

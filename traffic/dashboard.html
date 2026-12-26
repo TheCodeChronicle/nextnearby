@@ -843,6 +843,13 @@ async function seoLoad(){
  if(!d.live.alerts.length)node('p','No alerts in the latest check.',issues);
  for(const a of d.live.alerts)node('p',a.severity.toUpperCase()+' · '+a.path+' · '+a.message,issues);
  node('small',d.live.historyScope+' Automatic checks every 30 minutes while the server is awake; owner refreshes may also run a check.',issues);
+ if(Array.isArray(d.live.daily)&&d.live.daily.length){
+ const details=node('details','',issues);node('summary','Daily performance — Eastern time',details);
+ const week=d.live.daily.slice(0,7),total=week.reduce((n,x)=>n+x.total,0),available=week.reduce((n,x)=>n+x.available,0);
+ node('p','Latest seven sampled days: '+(total?(100*available/total).toFixed(1)+'% successful probes':'No measurements')+'. Not continuous uptime.',details);
+ for(const day of d.live.daily)node('p',day.day+' · '+day.checks+' checks · '+day.availability+'% successful · '+(day.meanMs??'—')+' ms average successful response',details);
+ }
+ for(const x of d.live.incidents||[])node('p',x.kind==='recovered'?'Recovered: '+x.path:'New incident: '+x.path,issues);
  if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const h of d.live.history)node('p',new Date(h.checked).toLocaleString()+' · '+h.available+' available · '+h.slow+' slow',log);}
  }
  for(const p of d.live.pages||[])node('p',p.path+' · '+(p.status?'HTTP '+p.status:'Unavailable')+' · '+p.responseMs+' ms'+(p.valid===false?' · expected sitemap or robots content missing':'')+(p.valid===true?' · content check passed':'')+(p.responseMs>2000?' · slow response':''),issues);

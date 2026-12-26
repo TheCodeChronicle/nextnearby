@@ -1,3 +1,4 @@
+import {performanceStore,summarizePerformance,incidentChanges} from './performance-store.mjs';
 // Fixed public URLs only; no owner credentials or visitor identifiers.
 const origin='https://nextnearby.onrender.com';
 const routes=['/','/robots.txt','/sitemap.xml','/clayton/','/fuquay-varina/','/businesses/','/local/'];
@@ -40,17 +41,24 @@ export function regressions(current,history){
  }
  return alerts;
 }
-let cache=null,pending=null,history=[];
+let cache=null,pending=null,history=[],lastPrune=0;
 const historyLimit=48;
 export async function liveHealth(){
  if(cache&&Date.now()-cache.at<300000)return cache.value;
  if(pending)return pending;
- pending=probeSite().then(value=>{
-  const alerts=regressions(value,history);
-  history=[{checked:value.checked,pages:value.pages},...history].slice(0,historyLimit);
-  const report={...value,alerts,history:history.map(h=>({checked:h.checked,available:h.pages.filter(p=>p.status===200&&p.valid!==false).length,slow:h.pages.filter(p=>p.status===200&&p.responseMs>2000).length})),historyScope:'Current server process only; restarts clear history.'};
+ pending=probeSite().then(async value=>{
+  const now=Date.now();let durable=false,prior=history,store;
+  try{store=performanceStore();const saved=await store.read(now);prior=[...new Map([...saved,...history].map(h=>[Date.parse(h.checked),h])).values()].sort((a,b)=>Date.parse(b.checked)-Date.parse(a.checked));await store.append(value);durable=true;}catch{console.warn('NN_SEO_PERFORMANCE storage unavailable');}
+  const alerts=regressions(value,prior),incidents=incidentChanges(value,prior[0]);
+  const priorAlerts=prior.length>1?regressions(prior[0],prior.slice(1)):[];
+  const changed=alerts.filter(a=>!priorAlerts.some(b=>b.path===a.path&&b.kind===a.kind&&b.severity===a.severity));
+  const full=[{checked:value.checked,pages:value.pages},...prior];
+  history=full.slice(0,historyLimit);
+  if(durable&&now-lastPrune>86400000){try{await store.prune(now);lastPrune=now;}catch{console.warn('NN_SEO_PERFORMANCE retention cleanup unavailable');}}
+  const daily=summarizePerformance(full,now);
+  const report={...value,alerts,incidents,daily,durable,history:history.map(h=>({checked:h.checked,available:h.pages.filter(p=>p.status===200&&p.valid!==false).length,slow:h.pages.filter(p=>p.status===200&&p.responseMs>2000).length})),historyScope:durable?'Database-backed rolling 30-day sampled history. Missing checks are not uptime.':'Storage unavailable; showing temporary process history only.'};
   cache={at:Date.now(),value:report};
-  if(alerts.length)console.warn('NN_SEO_PERFORMANCE '+JSON.stringify({checked:value.checked,alerts}));
+  if(changed.length||incidents.length)console.warn('NN_SEO_PERFORMANCE '+JSON.stringify({checked:value.checked,alerts:changed,incidents}));
   return report;
  }).finally(()=>{pending=null});
  return pending;
