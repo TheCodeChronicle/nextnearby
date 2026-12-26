@@ -5,6 +5,7 @@ from collections import Counter
 from pathlib import Path
 from municipal_source_priorities import ROOT
 from regional_review_priority import prioritize
+from regional_project_matching import match
 
 def consolidate(reports):
     documents, sources = {}, {}
@@ -38,7 +39,7 @@ def main():
     if not files:
         raise SystemExit("No batch reports found")
     result=consolidate([json.loads(p.read_text(encoding="utf-8")) for p in files])
-    result=prioritize(result)
+    result=match(prioritize(result))
     result["batch_count"]=len(files)
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,indent=2),encoding="utf-8")
