@@ -1,0 +1,31 @@
+name: Monthly retention isolated acceptance
+on:
+  pull_request:
+    paths:
+      - 'ops/*retention*'
+      - 'ops/*monthly*'
+      - '.github/workflows/monthly-retention.yml'
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_PASSWORD: disposable-fixture-only
+          POSTGRES_DB: fixture
+        ports:
+          - 5432:5432
+        options: --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: disposable-fixture-only
+      PGDATABASE: fixture
+    steps:
+      - uses: actions/checkout@v4
+      - run: psql -v ON_ERROR_STOP=1 -c 'create role anon; create role authenticated; create role service_role;'
+      - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_retention_stage.sql
+      - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_monthly_recovery.sql
