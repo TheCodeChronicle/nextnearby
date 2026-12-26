@@ -92,5 +92,19 @@ class SourceTests(unittest.TestCase):
             fetch_with_retry(BASE, denied, lambda _: None)
         self.assertEqual(len(calls), 1)
 
+    def test_catalog_only_municipalities_are_prioritized(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "towns").mkdir()
+            catalog = {"places": {
+                "nc-example": {"name": "Example", "type": "municipality", "primary_county": "Moore"},
+                "nc-region": {"name": "Region", "type": "region", "primary_county": "Moore"}}}
+            (root / "regions.json").write_text(json.dumps(catalog))
+            rows = candidates(root)
+            self.assertEqual(len(rows), 2)
+            self.assertEqual({row["source"] for row in rows}, {"agendas", "projects"})
+            self.assertTrue(all(row["reason"] == "not_onboarded" for row in rows))
+            self.assertEqual(report(root)["county_summary"]["Moore"]["town_count"], 1)
+
 if __name__ == "__main__":
     unittest.main()
