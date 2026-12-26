@@ -67,3 +67,11 @@ class CountyPdfReviewTests(unittest.TestCase):
         self.assertEqual(match["possible_matches"],[{"town":"pinehurst","project_key":"a"}])
         self.assertFalse(match["jurisdiction_verified"])
         self.assertFalse(match["publication_allowed"])
+
+    def test_minutes_identity_and_priority(self):
+        minutes=dict(row(42),document_type="minutes",url="https://mooreconc.portal.civicclerk.com/event/2511/files")
+        self.assertTrue(valid(minutes))
+        self.assertFalse(valid(dict(minutes,document_type="packet")))
+        report=collect(discovery([row(),minutes]),get=lambda r:b"%PDF-test",convert=lambda raw:"text")
+        self.assertEqual(report["documents"][0]["document_type"],"minutes")
+        self.assertFalse(report["documents"][0]["publication_allowed"])
