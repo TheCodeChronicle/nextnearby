@@ -838,6 +838,13 @@ async function seoLoad(){
  if(d.live){
  node('h3','Live website checks',issues);
  node('small',d.live.scope+' Checked '+new Date(d.live.checked).toLocaleString(),issues);
+ if(Array.isArray(d.live.alerts)){
+ node('h3','Performance alerts',issues);
+ if(!d.live.alerts.length)node('p','No alerts in the latest check.',issues);
+ for(const a of d.live.alerts)node('p',a.severity.toUpperCase()+' · '+a.path+' · '+a.message,issues);
+ node('small',d.live.historyScope+' Automatic checks every 30 minutes while the server is awake; owner refreshes may also run a check.',issues);
+ if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const h of d.live.history)node('p',new Date(h.checked).toLocaleString()+' · '+h.available+' available · '+h.slow+' slow',log);}
+ }
  for(const p of d.live.pages||[])node('p',p.path+' · '+(p.status?'HTTP '+p.status:'Unavailable')+' · '+p.responseMs+' ms'+(p.valid===false?' · expected sitemap or robots content missing':'')+(p.valid===true?' · content check passed':'')+(p.responseMs>2000?' · slow response':''),issues);
  }
  if(d.guides){

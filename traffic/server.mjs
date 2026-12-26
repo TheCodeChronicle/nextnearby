@@ -424,4 +424,8 @@ if(process.env.RENDER==='true'){
 // Free instances may sleep. Also check on owner report load.
 setTimeout(checkSEO,8000).unref();
 setInterval(checkSEO,21600000).unref();
+// Best effort on free hosting: sleeping instances do not run scheduled probes.
+const checkLiveSEO=()=>liveHealth().catch(()=>console.warn('NN_SEO_PERFORMANCE probe unavailable'));
+setTimeout(checkLiveSEO,20000).unref();
+setInterval(checkLiveSEO,1800000).unref();
 

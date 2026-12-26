@@ -21,10 +21,37 @@ export async function probeSite(request=fetch,now=Date.now){
  }));
  return {checked,pages,scope:'Server-side response-header timing, not browser load time or Core Web Vitals.'};
 }
-let cache=null,pending=null;
+// Bounded process-local history, fixed public paths only.
+export function regressions(current,history){
+ const alerts=[];
+ for(const p of current.pages){
+  const earlier=history.map(h=>h.pages.find(x=>x.path===p.path)).filter(Boolean).slice(0,5);
+  const last=earlier[0];
+  const good=earlier.filter(x=>x.status===200&&x.valid!==false).map(x=>x.responseMs).sort((a,b)=>a-b);
+  const baseline=good.length>=3?good[Math.floor(good.length/2)]:null;
+  if(p.status!==200||p.valid===false){
+   const repeated=last&&(last.status!==200||last.valid===false);
+   alerts.push({path:p.path,kind:'availability',severity:repeated?'critical':'warning',message:p.valid===false?'Expected sitemap or robots content missing':p.status?'Unexpected HTTP '+p.status:'Request unavailable'});
+  }else if(p.responseMs>2000&&last?.status===200&&last.responseMs>2000){
+   alerts.push({path:p.path,kind:'slow',severity:'warning',message:'Response exceeded two seconds in consecutive checks'});
+  }else if(baseline!==null&&p.responseMs>1000&&p.responseMs>=baseline*2&&p.responseMs-baseline>=500){
+   alerts.push({path:p.path,kind:'regression',severity:'warning',message:'Response time increased substantially over recent successful checks'});
+  }
+ }
+ return alerts;
+}
+let cache=null,pending=null,history=[];
+const historyLimit=48;
 export async function liveHealth(){
  if(cache&&Date.now()-cache.at<300000)return cache.value;
  if(pending)return pending;
- pending=probeSite().then(value=>{cache={at:Date.now(),value};return value}).finally(()=>{pending=null});
+ pending=probeSite().then(value=>{
+  const alerts=regressions(value,history);
+  history=[{checked:value.checked,pages:value.pages},...history].slice(0,historyLimit);
+  const report={...value,alerts,history:history.map(h=>({checked:h.checked,available:h.pages.filter(p=>p.status===200&&p.valid!==false).length,slow:h.pages.filter(p=>p.status===200&&p.responseMs>2000).length})),historyScope:'Current server process only; restarts clear history.'};
+  cache={at:Date.now(),value:report};
+  if(alerts.length)console.warn('NN_SEO_PERFORMANCE '+JSON.stringify({checked:value.checked,alerts}));
+  return report;
+ }).finally(()=>{pending=null});
  return pending;
 }
