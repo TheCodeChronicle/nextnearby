@@ -38,3 +38,18 @@ class PDFReviewTests(unittest.TestCase):
         self.assertEqual(result["source_status"],sources)
         self.assertEqual(result["discovered_document_count"],0)
         self.assertFalse(result["publication_allowed"])
+
+    def test_round_robin_prevents_one_town_consuming_budget(self):
+        rows=[{"town":"vass","url":URL.replace("10791",str(i)),"meeting_date":"2026-12-01"} for i in range(100,110)]
+        rows.append({"town":"whispering-pines","url":"https://www.vwpnc.org/docs/agenda.pdf","meeting_date":"2026-12-20"})
+        rows.append({"town":"foxfire","url":"https://www.foxfirenc.gov/docs/agenda.pdf","meeting_date":"2026-12-20"})
+        report=collect({"documents":rows},{},get=lambda *_:b"%PDF-fixture",convert=lambda _:"x"*120,pause=lambda _:None)
+        self.assertEqual([r["town"] for r in report["documents"][:3]],["vass","whispering-pines","foxfire"])
+        self.assertEqual(report["attempted_document_count"],6)
+        self.assertEqual(report["unprocessed_reference_count"],6)
+
+    def test_newest_document_prioritized_within_town(self):
+        rows=[{"town":"vass","url":URL,"meeting_date":"2026-12-01"},
+              {"town":"vass","url":URL.replace("10791","10792"),"meeting_date":"2026-12-21"}]
+        report=collect({"documents":rows},{},get=lambda *_:b"%PDF-fixture",convert=lambda _:"x"*120,pause=lambda _:None)
+        self.assertEqual(report["documents"][0]["meeting_date"],"2026-12-21")

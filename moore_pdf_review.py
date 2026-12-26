@@ -8,6 +8,7 @@ import re
 import subprocess
 import tempfile
 import time
+from collections import deque
 from pathlib import Path
 from urllib.parse import urlsplit, parse_qs, unquote
 from urllib.request import Request, build_opener
@@ -71,13 +72,33 @@ def review_cases(text,projects):
                  status="case_mention_only",publication_allowed=False)
             for key,item in sorted(cases.items())]
 
+def fair_queue(rows):
+    """Newest documents first within each municipality, round-robin across towns."""
+    groups={}
+    seen=set()
+    for row in rows:
+        town,url=row.get("town"),row.get("url")
+        if not valid_url(url,town) or url in seen:
+            continue
+        seen.add(url)
+        groups.setdefault(town,[]).append(row)
+    queues=[deque(sorted(group,key=lambda row:(row.get("meeting_date") or "",row["url"]),reverse=True))
+            for group in groups.values()]
+    while queues:
+        remaining=[]
+        for queue in queues:
+            yield queue.popleft()
+            if queue:
+                remaining.append(queue)
+        queues=remaining
+
 def collect(discovery,projects,get=fetch,convert=extract,pause=time.sleep):
     result={"publication_allowed":False,"documents":[],
             "source_status":discovery.get("sources",[]),
             "discovered_document_count":len(discovery.get("documents",[]))}
     stopped=set()
     seen=set()
-    for row in discovery.get("documents",[]):
+    for row in fair_queue(discovery.get("documents",[])):
         if len(result["documents"])>=6:
             break
         town,url=row.get("town"),row.get("url")
@@ -102,6 +123,8 @@ def collect(discovery,projects,get=fetch,convert=extract,pause=time.sleep):
             exc.close()
         except (OSError,ValueError,subprocess.SubprocessError) as exc:
             entry.update(status="manual_review",error_type=type(exc).__name__)
+    result["attempted_document_count"]=len(result["documents"])
+    result["unprocessed_reference_count"]=max(0,result["discovered_document_count"]-len(result["documents"]))
     return result
 
 def main():
