@@ -27,3 +27,29 @@
    grid.after(button);update(false);
  }
 })();
+
+;(()=>{
+ const section=document.getElementById('nn-local-highlights');
+ const grid=section?.querySelector('.nn-town-grid');
+ const input=document.getElementById('nn-town-query');
+ const feedback=document.getElementById('nn-town-results');
+ if(!grid||!input||!feedback)return;
+ const cards=[...grid.querySelectorAll('.nn-town-card')];
+ function order(){
+   let selected=[];
+   try{const raw=JSON.parse(localStorage.getItem('nextnearby-followed-towns-v1')||'[]');if(Array.isArray(raw))selected=raw.map(t=>t?.slug)}catch{}
+   const followed=new Set(selected);
+   [...cards].sort((a,b)=>Number(followed.has(b.dataset.townSlug))-Number(followed.has(a.dataset.townSlug))).forEach(card=>grid.append(card));
+ }
+ function filter(){
+   const query=input.value.trim().toLowerCase();
+   let count=0;
+   for(const card of cards){const name=card.querySelector('h3')?.textContent.toLowerCase()||'';card.hidden=Boolean(query&&!name.includes(query));if(!card.hidden)count++}
+   feedback.textContent=count?count+' featured town'+(count===1?'':'s'):'No featured towns match. Browse all towns below.';
+ }
+ input.closest('.nn-town-tools').hidden=false;
+ input.addEventListener('input',filter);
+ window.addEventListener('nextnearby-town',order);
+ window.addEventListener('storage',e=>{if(!e.key||e.key==='nextnearby-followed-towns-v1')order()});
+ order();filter();
+})();

@@ -672,12 +672,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const business=recordGroups.get(id)||[],projects=byLocation.get(id)||[];
   const featured=business.find(r=>['coming_soon','announced','approved','under_review','proposed'].includes(r.status))||business[0];
   const project=projects.find(r=>r.group==='homes')||projects[0];
-  return '<article><h3><a href="/'+esc(id)+'/">'+esc(towns[id])+', NC</a></h3><p>'+business.length+' published business records and '+projects.length+' individual sourced project pages.</p>'+
-   (featured?'<p>Business record: <a href="/businesses/'+esc(featured.id)+'/">'+esc(featured.label)+'</a> — '+esc(featured.state)+'.</p>':'')+
-   (project?'<p>Project record: <a href="/'+esc(projectDetails.get(project.id))+'/">'+esc(project.name)+'</a> — '+esc(project.stage)+'.</p>':'')+'</article>';
+  const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>';
+  const featuredRow=(kind,route,name,status)=>'<div class="nn-town-feature"><span class="nn-town-kind">'+kind+'</span><a href="/'+esc(route)+'/">'+esc(name)+'</a><span class="nn-town-status">'+esc(status)+'</span></div>';
+  return '<article class="nn-town-card" data-town-slug="'+esc(id)+'"><h3>'+pin+'<a href="/'+esc(id)+'/">'+esc(towns[id])+'</a></h3><div class="nn-town-stats"><a href="/businesses/locations/'+esc(id)+'/"><strong>'+business.length+'</strong><span>Business records</span></a><a href="/project-index/'+esc(id)+'/"><strong>'+projects.length+'</strong><span>Project records</span></a></div>'+
+   (featured?featuredRow('Business','businesses/'+featured.id,featured.label,featured.state):'')+
+   (project&&projectDetails.get(project.id)?featuredRow('Development',projectDetails.get(project.id),project.name,project.stage):'')+
+   '<a class="nn-town-cta" href="/'+esc(id)+'/">Explore '+esc(towns[id])+' <span aria-hidden="true">→</span></a></article>';
  }).join('');
- discoverySection('','nn-local-highlights','New businesses and development records by town',
-  '<p>NextNearby brings together reported business openings, tenant announcements, housing proposals and municipal development records in North Carolina. Browse the original sources and reported status before making plans.</p><div class="grid">'+localHighlights+'</div><p><a href="/local/">Browse all town guides</a> · <a href="/business-discovery/">Browse business announcements and openings</a> · <a href="/projects/">Explore development categories</a></p><p>These are selected published records, not a complete list of construction activity or confirmed future openings.</p>');
+ discoverySection('','nn-local-highlights','Explore Your Town',
+  '<p class="nn-town-intro">Discover reported business openings, housing proposals and local developments.</p><div class="nn-town-tools" hidden><label for="nn-town-query">Find a featured town</label><input type="search" id="nn-town-query" placeholder="Search towns…" autocomplete="off"><p id="nn-town-results" role="status" aria-live="polite"></p></div><div class="nn-town-grid">'+localHighlights+'</div><a class="nn-town-all" href="/local/">Browse all towns <span aria-hidden="true">→</span></a><details class="nn-discovery-more"><summary>More ways to explore</summary><p><a href="/business-discovery/">Business announcements and openings</a> · <a href="/projects/">Development categories</a></p><p>Counts represent published records, not confirmed openings or distinct developments. Coverage varies by community. Review original sources and reported statuses before making plans.</p></details>');
  // Give crawlers and readers direct contextual links from development updates to their community.
  for(const r of developments){
   const id=townLookup.get(r.place);if(!id)continue;
