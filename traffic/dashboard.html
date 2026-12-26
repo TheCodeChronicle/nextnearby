@@ -84,7 +84,7 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 #authMessage:empty{margin:8px 0}
 #authQR{display:block;background:white;border-radius:14px;margin:0 auto 18px;padding:8px;max-width:100%;height:auto}
 #manualSetup{user-select:all;word-break:break-all}
-#ownerCode{letter-spacing:.25em;font-size:24px;text-align:center;font-variant-numeric:tabular-nums;min-height:52px}
+#ownerCode{letter-spacing:.25em}#authCard #ownerCode{font-size:28px;min-height:60px;text-align:center;font-variant-numeric:tabular-nums}#authCard ol.auth-app-hint{margin:0;padding-left:20px}
 #lockedImport{max-width:430px;margin:18px auto;text-align:center}
 #trafficFreshness{margin:14px 0;padding:16px;border-radius:14px;border:1px solid #304256;background:#17273a}
 #trafficFreshness h2{margin:0 0 6px;font-size:19px;color:#40d9b0}
@@ -221,8 +221,8 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <img width="200" height="200" id="authQR" alt="Scan with your authenticator">
 <details><summary>Set up on this phone</summary><p>Enter this setup key in your authenticator. Keep it private.</p><code id="manualSetup"></code></details>
 </div>
-<label>Authenticator code<input id="ownerCode" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
-<button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint">Open Google Authenticator from your iPhone Home Screen or App Switcher, copy the NextNearby code, then return here. You can also use the keyboard’s verification-code suggestion if your code is saved in Apple Passwords.</p></form>
+<label>Authenticator code<input id="ownerCode" aria-describedby="codeHelp" enterkeyhint="done" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" maxlength="6" required></label>
+<button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint" id="codeHelp">Verification starts automatically when you enter six digits.</p><ol class="auth-app-hint"><li>Open Google Authenticator from your Home Screen or App Switcher.</li><li>Copy the NextNearby code.</li><li>Return here and tap Paste verification code.</li></ol><p class="auth-app-hint">If your code is saved in Apple Passwords, use the keyboard’s verification-code suggestion.</p><details><summary>Replacing your phone?</summary><p class="auth-app-hint">Transfer your authenticator account using your authenticator app before erasing your old phone. Verify access on the new phone first. If you have lost access, use the established owner recovery process; password recovery alone does not reset your authenticator.</p></details></form>
 <form id="resetPassword" method="post" hidden>
 <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
 <label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>

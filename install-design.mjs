@@ -31,6 +31,7 @@ import {join} from 'node:path';
     if(/<\/footer>/i.test(html))html=html.replace(/<\/footer>/i,footer+'</footer>');
     else if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,footer+'</body>');
    }
+   if(!html.includes('nn-polish.js'))html=html.replace(/<\/head>/i,'<script defer src="/nn-polish.js"></script></head>');
    writeFileSync(file,html);
   }
  }
