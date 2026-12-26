@@ -6,6 +6,7 @@ from pathlib import Path
 from municipal_source_priorities import ROOT
 from regional_review_priority import prioritize
 from regional_project_matching import match
+from regional_pdf_evidence import enrich
 
 def consolidate(reports):
     documents, sources = {}, {}
@@ -31,6 +32,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--input",type=Path,required=True)
     parser.add_argument("--output",type=Path,required=True)
+    parser.add_argument("--pdf-evidence",action="store_true")
     args=parser.parse_args()
     out=args.output.resolve()
     if out==ROOT or ROOT in out.parents:
@@ -39,7 +41,10 @@ def main():
     if not files:
         raise SystemExit("No batch reports found")
     result=consolidate([json.loads(p.read_text(encoding="utf-8")) for p in files])
-    result=match(prioritize(result))
+    result=prioritize(result)
+    if args.pdf_evidence:
+        result=enrich(result)
+    result=match(result)
     result["batch_count"]=len(files)
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(result,indent=2),encoding="utf-8")
