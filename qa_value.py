@@ -73,6 +73,29 @@ def main():
             page.route("**/updates/opening-cards.json",lambda route:route.fulfill(json=[dict(slug="clayton",town="Clayton",name="Sample shop",status="announced",id="sample")]))
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'}]))""")
             visit("/")
+            # NN-UI-03: generated town highlights, progressive enhancement and personalization.
+            section=page.locator("#nn-local-highlights")
+            assert section.count()==1
+            cards=section.locator(".nn-town-card")
+            assert cards.count()>=2
+            assert cards.first.get_attribute("data-town-slug")=="clayton"
+            query=section.locator("#nn-town-query")
+            assert query.is_visible()
+            query.fill("Clayton")
+            assert section.locator(".nn-town-card:visible").count()==1
+            assert section.locator(".nn-town-card:visible").first.get_attribute("data-town-slug")=="clayton"
+            query.fill("zz-no-such-town-zz")
+            assert section.locator(".nn-town-card:visible").count()==0
+            assert "No featured towns match" in section.locator("#nn-town-results").inner_text()
+            query.fill("")
+            assert section.locator(".nn-town-card:visible").count()==cards.count()
+            for width,columns in ((320,1),(390,1),(768,2),(1440,3)):
+                page.set_viewport_size({"width":width,"height":844})
+                for theme in ("light","dark"):
+                    page.evaluate("(theme)=>document.body.dataset.theme=theme",theme)
+                    assert section.locator(".nn-town-grid").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==columns
+                    assert section.evaluate("e=>e.scrollWidth<=e.clientWidth+2"),(width,theme)
+            page.set_viewport_size({"width":390,"height":844})
             panel=page.locator("details.mobile-home-panel:has(#community-feed)")
             if panel.count() and not panel.evaluate("e=>e.open"):
                 panel.locator(":scope > summary").click()
