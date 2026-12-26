@@ -18,7 +18,7 @@ const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
 const scriptHash=createHash('sha256').update(dashboard.toString().split('<script>')[1].split('</script>')[0].replace(/\r\n?/g,'\n')).digest('base64');
 const key=Buffer.from(process.env.REPORT_KEY||'');
 const started=new Date().toISOString();
-const securityCounts={denied:0,throttled:0,oversized:0,errors:0};
+const securityCounts={denied:0,throttled:0,oversized:0,errors:0,loginRejected:0,codeRejected:0,authThrottled:0,authUnavailable:0};
 let authWindow=0,authFailures=0;
 function securityEvent(kind){
  securityCounts[kind]++;
@@ -194,7 +194,14 @@ async function handle(req,res){
       return end(result.status==='failed'?502:200,JSON.stringify(result));
     }catch{return end(502)}
   }
-  if(req.url.startsWith('/auth/'))return owner.route(req,res,end);
+  if(req.url.startsWith('/auth/'))return owner.route(req,res,(status,body)=>{
+    const path=req.url.slice(6);
+    if(status===429)securityEvent('authThrottled');
+    else if(status===503)securityEvent('authUnavailable');
+    else if(status===401&&['login','legacy','recover'].includes(path))securityEvent('loginRejected');
+    else if(status===401&&path==='verify')securityEvent('codeRejected');
+    return end(status,body);
+  });
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
   if((req.method==='GET'||req.method==='HEAD')&&['/','/dashboard.html','/dashboard'].includes(req.url.split('?')[0])){
