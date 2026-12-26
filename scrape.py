@@ -500,7 +500,11 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                 raw = fetch_fn(u)
                 if a.get("format") == "pinebluff_ocr":
                     text = pdflist.pinebluff_full_text(raw)
-                    if pdflist.name_date(" ".join(text.split())[:240]) != a["meeting_date"] or not re.search(r"\bagenda\b", text[:500], re.I):
+                    meeting = pdflist.pinebluff_meeting_date(text)
+                    # Retry identity at the independently validated discovery resolution.
+                    if meeting is None:
+                        meeting = pdflist.pinebluff_meeting_date(pdflist.pinebluff_header(raw))
+                    if meeting != a["meeting_date"]:
                         raise ValueError("Pinebluff agenda identity not confirmed")
                 else:
                     text = text_fn(raw)
