@@ -5,12 +5,16 @@ on:
     branches: [main]
     paths:
       - 'research/**'
+      - 'data/**/projects.json'
       - 'research_queue.py'
       - 'research_sources.py'
       - 'tools/research-review.html'
       - 'publish_research.py'
       - 'test_research_queue.py'
       - '.github/workflows/research-validation.yml'
+concurrency:
+  group: research-validation-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
