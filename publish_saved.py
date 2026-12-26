@@ -29,8 +29,11 @@ def generate(root=ROOT):
 <p id="saved-count" role="status">Loading saved developments…</p>
 <div id="saved-results" class="grid"></div><button id="saved-more" type="button" hidden>Show more saved projects</button>
 <p><a href="../search/">Find developments to save</a></p></section>
-<section id="followed-towns"><h2>My Towns</h2><p>Follow communities from the homepage. Your choices stay in this browser.</p>
-<div id="followed-list" class="grid"></div><p><a href="../search/?following=1">Search my towns</a> · <a href="../#areas">Find towns to follow</a></p></section>
+<section id="followed-towns"><h2>My Towns</h2><p>Your personal community dashboard. Follow towns to keep their development records within reach. Your choices stay in this browser.</p>
+<div id="nn-followed-summary" class="nn-followed-summary" role="status"></div>
+<div class="nn-followed-actions"><a href="../#areas">+ Add towns</a><a href="../search/?following=1">Explore my town records</a></div>
+<div class="nn-followed-tools" hidden><label for="nn-followed-query">Find a followed town</label><input id="nn-followed-query" type="search" placeholder="Town name" autocomplete="off"></div>
+<div id="followed-list" class="grid"></div><p id="follow-feedback" role="status"></p><noscript><p>Enable JavaScript to manage followed towns on this device.</p></noscript></section>
 <script src="../my-towns.js" defer></script><script src="../favorites.js" defer></script><script src="../update-summary.js" defer></script><script src="saved.js" defer></script><script src="transfer.js" defer></script>"""
     (folder/"index.html").write_text(page("Saved developments",body,"../"),encoding="utf-8")
 if __name__=="__main__":

@@ -11,7 +11,39 @@ window.NextNearbyTowns=(()=>{
  if(!home&&!list)return;
  const buttons=[];
  function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
- function render(){const towns=NextNearbyTowns.read(),followed=new Set(towns.map(t=>t.slug));for(const [target,base] of [[home,""],[list,"../"]]){if(!target)continue;target.replaceChildren();if(!towns.length){add(target,"p","No followed communities yet.");continue}for(const t of towns){const row=add(target,"div","");row.className="followed-card";const link=add(row,"a",t.name);link.href=base+t.slug+"/";const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));}}for(const [b,t] of buttons){const active=followed.has(t.slug),pressed=String(active);if(b.getAttribute("aria-pressed")!==pressed){b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",pressed)}}}
+ const query=document.getElementById("nn-followed-query"),summary=document.getElementById("nn-followed-summary");
+ function render(){
+  const towns=NextNearbyTowns.read(),followed=new Set(towns.map(t=>t.slug));
+  if(summary)summary.textContent=towns.length+" followed "+(towns.length===1?"town":"towns");
+  if(query){query.closest(".nn-followed-tools").hidden=towns.length<2;if(towns.length<2)query.value="";}
+  for(const [target,base] of [[home,""],[list,"../"]]){
+   if(!target)continue;
+   target.replaceChildren();
+   if(!towns.length){
+    add(target,"p","No followed communities yet.");
+    if(target===list){const link=add(target,"a","Find towns to follow");link.href="../#areas";link.className="nn-followed-empty-link"}
+    continue;
+   }
+   const term=target===list&&query?query.value.trim().toLowerCase():"";
+   const matches=towns.filter(t=>!term||t.name.toLowerCase().includes(term));
+   if(!matches.length){add(target,"p","No followed towns match your search.");continue}
+   for(const t of matches){
+    const row=add(target,"div","");row.className="followed-card";
+    const link=add(row,"a",t.name);link.href=base+t.slug+"/";
+    if(target===list){
+     row.classList.add("nn-followed-town");
+     link.className="nn-followed-name";
+     const actions=add(row,"div","");actions.className="nn-followed-card-actions";
+     const explore=add(actions,"a","Explore town →");explore.href=base+t.slug+"/";
+     const remove=add(actions,"button","Unfollow");remove.type="button";remove.setAttribute("aria-label","Unfollow "+t.name);remove.addEventListener("click",()=>change(t));
+    }else{
+     const remove=add(row,"button","Unfollow");remove.type="button";remove.addEventListener("click",()=>change(t));
+    }
+   }
+  }
+  for(const [b,t] of buttons){const active=followed.has(t.slug),pressed=String(active);if(b.getAttribute("aria-pressed")!==pressed){b.textContent=active?"✓ Following":"+ Follow";b.setAttribute("aria-pressed",pressed)}}
+ }
+ if(query)query.addEventListener("input",render);
  function change(t){
   try{
    const active=NextNearbyTowns.toggle(t);

@@ -54,6 +54,26 @@ def main():
                     assert measurements["top"]==measurements["lower"],(width,theme,measurements)
                     assert measurements["icons"]==4 and measurements["scroll"] and not measurements["overflow"],(width,theme,measurements)
             page.set_viewport_size({"width":390,"height":844})
+            # NN-UI-06: isolated device-local town dashboard acceptance.
+            page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'},{name:'Angier',slug:'angier'}]))""")
+            visit("/saved/")
+            assert page.locator("#nn-followed-summary").inner_text()=="2 followed towns"
+            assert page.locator("#followed-list .nn-followed-town").count()==2
+            page.locator("#nn-followed-query").fill("Angier")
+            assert page.locator("#followed-list .nn-followed-town").count()==1
+            assert page.locator("#followed-list .nn-followed-name").inner_text()=="Angier"
+            page.locator("#nn-followed-query").fill("no-match-zz")
+            assert "No followed towns match" in page.locator("#followed-list").inner_text()
+            page.locator("#nn-followed-query").fill("")
+            page.get_by_role("button",name="Unfollow Angier",exact=True).click()
+            assert page.locator("#nn-followed-summary").inner_text()=="1 followed town"
+            assert page.locator("#nn-followed-query").is_hidden()
+            assert page.evaluate("NextNearbyTowns.read().map(t=>t.slug)")==["clayton"]
+            page.get_by_role("button",name="Unfollow Clayton",exact=True).click()
+            assert "No followed communities yet" in page.locator("#followed-list").inner_text()
+            assert page.locator("#followed-list a").count()==1
+            assert page.evaluate("NextNearbyTowns.read().length")==0
+            assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
             visit("/business-discovery/")
             town=page.locator("#business-discovery-town")
             assert town.count()==1
