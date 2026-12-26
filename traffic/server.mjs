@@ -4,6 +4,7 @@ import {loadDataHealth} from './data-health.mjs';
 import {liveHealth} from './live-seo-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
+import {infrastructureReadiness} from './infrastructure-readiness.mjs';
 import http from 'node:http';
 import {executeMunicipalCheck,municipalExecutionStatus,municipalImportsEnabled} from './municipal-execution.mjs';
 import {scheduledImport} from './municipal-schedule.mjs';
@@ -199,7 +200,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -357,6 +358,13 @@ async function handle(req,res){
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify({records:data.slice(0,pageSize),page,limit:pageSize,has_more:data.length>pageSize&&page<400,publication_allowed:false}));
       }catch{return end(502)}
+    }
+    if(req.url==='/infrastructure-health'){
+      // Require the current owner session; recovery key alone cannot access readiness.
+      if(recovery||!await owner.valid(req))return end(401);
+      const result=await infrastructureReadiness({env:process.env,ownerReady:()=>owner.readiness(),writes,started});
+      res.setHeader('Content-Type','application/json');
+      return end(200,JSON.stringify(result));
     }
     if(req.url==='/security-health'){
       res.setHeader('Content-Type','application/json');
