@@ -6,7 +6,7 @@ project identity, approval, opening, or verified jurisdiction is made.
 import re
 from collections import Counter
 
-CASE = re.compile(r"\b(?:ZON-\d{2}-\d{4}|RZ-\d{2}-\d{2,4}|PLAN\d{4}-\d{4}|SUP?-\d{4}-\d{3})\b", re.I)
+CASE = re.compile(r"\b(?:ZON-\d{2}-\d{4}|R\d{2}-\d{4}|RZ-\d{2}-\d{2,4}|PLAN\d{4}-\d{4}|SUP?-\d{4}-\d{3})\b", re.I)
 TERMS = {
     "rezoning": r"\brezon(?:ing|e|ed)\b|\bzoning amendment\b",
     "subdivision": r"\bsubdivision\b|\bpreliminary plat\b|\bfinal plat\b",
