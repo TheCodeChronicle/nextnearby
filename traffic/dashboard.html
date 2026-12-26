@@ -1058,10 +1058,19 @@ function presentMonitor(data){
  }
  if(Array.isArray(monitor.inventory)&&monitor.inventoryTotal){
  const inv=monitor.inventory,checked=inv.length,indexed=inv.filter(x=>x.verdict==='PASS').length;
+ const knownOther=inv.filter(x=>x.verdict&&x.verdict!=='PASS').length,unresolved=checked-indexed-knownOther;
+ const total=Number(monitor.inventoryTotal),remaining=Math.max(0,total-checked);
  node('h3','Website-wide indexing inventory',box);
  node('p',checked+' of '+monitor.inventoryTotal+' sitemap URLs have a saved inspection result'+(monitor.inventoryStale?' · sitemap retrieval unavailable; showing last saved inventory.':'.'),box);
  const totals=node('div','',box);totals.className='indexCards';
- for(const [k,v] of [['Last known indexed',indexed],['Last known not indexed',checked-indexed],['Not inspected yet',Math.max(0,monitor.inventoryTotal-checked)]])seoMetric(totals,k,v);
+ for(const [k,v] of [['Last known indexed',indexed],['Other reported verdicts',knownOther],['No usable verdict',unresolved],['Not inspected yet',remaining]])seoMetric(totals,k,v);
+ if(Number.isFinite(total)&&total>0&&checked<=total){
+  const label=node('label','Saved inspection coverage: '+(100*checked/total).toFixed(1)+'%',box);
+  const meter=node('meter','',label);meter.min=0;meter.max=total;meter.value=checked;meter.style.width='100%';meter.setAttribute('aria-label','Saved inspection coverage');
+  node('p',remaining.toLocaleString()+' sitemap URLs still have no saved inspection. '+indexed.toLocaleString()+' have a last known PASS verdict. Neither figure proves current Google index coverage.',box);
+ }else node('p','Inventory counts are inconsistent; refresh before comparing coverage.',box);
+ if(monitor.inventoryStale)node('p','Coverage is based on the last saved sitemap inventory, not the current live sitemap.',box);
+ if(m&&Number.isFinite(Number(m.reported))&&m.reported!==null&&m.reported!==''&&Number(m.reported)!==total)node('p','Google reports '+Number(m.reported).toLocaleString()+' submitted URLs; the saved inventory contains '+total.toLocaleString()+'. Check sitemap processing and inventory freshness before treating this difference as a problem.',box);
  node('small','Saved results accumulate across checks. They may be stale and are not a live Google index total. Priority pages are rechecked; remaining URLs are selected by oldest successful inspection first.',box);
  }
  // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
