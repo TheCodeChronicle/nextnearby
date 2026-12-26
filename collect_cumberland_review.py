@@ -2,6 +2,9 @@
 import argparse
 import hashlib
 import json
+import time
+from urllib.error import HTTPError, URLError
+from collections import Counter
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, HTTPRedirectHandler
@@ -27,14 +30,27 @@ def fetch(url):
             raise ValueError("Index exceeds size limit")
         return payload.decode("utf-8", errors="replace")
 
-def collect(root=ROOT, loader=fetch):
+def fetch_with_retry(url, loader=fetch, sleeper=time.sleep):
+    """Retry a transient failure once; never retry access denials or invalid responses."""
+    try:
+        return loader(url), 1
+    except HTTPError as exc:
+        if exc.code not in (500, 502, 503, 504):
+            raise
+    except (TimeoutError, URLError) as exc:
+        if isinstance(exc, URLError) and not isinstance(exc.reason, TimeoutError):
+            raise
+    sleeper(2)
+    return loader(url), 2
+
+def collect(root=ROOT, loader=fetch, sleeper=time.sleep):
     documents, outcomes = {}, []
     for source in shared_sources(candidates(root)):
         url = source["url"]
         try:
-            page = loader(url)
+            page, attempts = fetch_with_retry(url, loader, sleeper)
             rows = discover(page, url) + discover_inline(page, url)
-            outcomes.append({"url": url, "status": "candidates_found" if rows else "no_matching_links", "count": len(rows)})
+            outcomes.append({"url": url, "status": "candidates_found" if rows else "no_matching_links", "count": len(rows), "attempts": attempts})
             for row in rows:
                 key = row.get("candidate_key", "pdf:" + row["url"])
                 item = documents.setdefault(key, dict(row, index_urls=[], potential_service_areas=[]))
@@ -42,7 +58,8 @@ def collect(root=ROOT, loader=fetch):
                 item["potential_service_areas"] = sorted(set(item["potential_service_areas"] + source["towns"]))
                 item["case_ids"] = sorted(set(item["case_ids"] + row["case_ids"]))
         except (OSError, ValueError) as exc:
-            outcomes.append({"url": url, "status": "source_error", "error": str(exc)[:300]})
+            category = "access_denied" if isinstance(exc, HTTPError) and exc.code in (401, 403, 429) else "retrieval_error"
+            outcomes.append({"url": url, "status": "source_error", "error_category": category, "error": str(exc)[:300]})
     rows = []
     for key, item in sorted(documents.items()):
         identity = item.get('candidate_key', item['url'])
@@ -50,7 +67,8 @@ def collect(root=ROOT, loader=fetch):
                          jurisdiction=None, review_status="pending_manual_review"))
     return {"schema_version": 1, "collected_at": datetime.now(timezone.utc).isoformat(),
             "publication_allowed": False, "scope": "Document links and inline notice headings only; service areas are not project jurisdictions.",
-            "sources": outcomes, "record_count": len(rows), "records": rows}
+            "sources": outcomes, "source_status_counts": dict(Counter(s["status"] for s in outcomes)),
+            "record_count": len(rows), "records": rows}
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
