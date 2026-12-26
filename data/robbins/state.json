@@ -13,10 +13,10 @@
       "id": "cc12",
       "items": [],
       "meeting_date": "2026-10-08",
-      "metadata_only": true,
       "ti": true,
       "title": "October Board of Commissioners Meeting ",
-      "url": "https://robbinsnc.portal.civicclerk.com/event/12/files/agenda/59"
+      "url": "https://robbinsnc.portal.civicclerk.com/event/12/files/agenda/59",
+      "web_checked": true
     },
     "cc14": {
       "baseline": true,
@@ -27,10 +27,10 @@
       "id": "cc14",
       "items": [],
       "meeting_date": "2026-11-12",
-      "metadata_only": true,
       "ti": true,
       "title": "November Board of Commissioners ",
-      "url": "https://robbinsnc.portal.civicclerk.com/event/14/files/agenda/81"
+      "url": "https://robbinsnc.portal.civicclerk.com/event/14/files/agenda/81",
+      "web_checked": true
     },
     "cc18": {
       "baseline": true,
@@ -41,10 +41,10 @@
       "id": "cc18",
       "items": [],
       "meeting_date": "2026-12-10",
-      "metadata_only": true,
       "ti": true,
       "title": "December Board of Commissioners",
-      "url": "https://robbinsnc.portal.civicclerk.com/event/18/files/agenda/278"
+      "url": "https://robbinsnc.portal.civicclerk.com/event/18/files/agenda/278",
+      "web_checked": true
     },
     "cc49": {
       "baseline": true,
@@ -55,10 +55,10 @@
       "id": "cc49",
       "items": [],
       "meeting_date": "2026-09-10",
-      "metadata_only": true,
       "ti": true,
       "title": "Board of Commissioners Regular Meeting",
-      "url": "https://robbinsnc.portal.civicclerk.com/event/49/files/agenda/135"
+      "url": "https://robbinsnc.portal.civicclerk.com/event/49/files/agenda/135",
+      "web_checked": true
     }
   },
   "baseline": false,
