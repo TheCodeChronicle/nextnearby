@@ -44,3 +44,10 @@ body .nn-analytics-choice button{flex:1 1 112px;max-width:170px;min-height:44px;
 .nn-legacy-theme :is(#partner-options,#claim,#draft,#reports,#apply) small,.nn-legacy-theme .partner-plans small{color:var(--brand)}
 .nn-legacy-theme :is(#inquiry,#correction) button,.nn-legacy-theme #draft .cta{background:var(--brand);color:var(--bg);border-color:var(--brand)}
 .nn-legacy-theme .partner-plans article{background:var(--bg);color:var(--ink);border-color:var(--line)}
+
+/* UI 3.0 unified navigation icons and five visible primary destinations. */
+.nn-nav-icon{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body>.bottom-nav>a[hidden],body>.town-bottom>a[hidden]{display:none!important}
+body>.bottom-nav .nn-mobile-more:not([hidden]),body>.town-bottom .nn-mobile-more:not([hidden]),body>.nn-shared-nav .nn-mobile-more:not([hidden]){display:flex;flex:1;align-items:center;justify-content:center;gap:6px;min-width:0;min-height:44px;border:0;background:transparent;color:var(--muted,var(--ink));font:inherit;font-size:13px;cursor:pointer}
+body>.bottom-nav .nn-mobile-more[aria-current],body>.town-bottom .nn-mobile-more[aria-current],body>.nn-shared-nav .nn-mobile-more[aria-current]{color:var(--brand)}
+@media(max-width:699px){body>.bottom-nav .nn-mobile-more:not([hidden]),body>.town-bottom .nn-mobile-more:not([hidden]),body>.nn-shared-nav .nn-mobile-more:not([hidden]){flex-direction:column;gap:3px;font-size:11px}.nn-nav-icon{width:22px;height:22px}}
