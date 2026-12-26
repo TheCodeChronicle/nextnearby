@@ -12,7 +12,8 @@
       "Planning Board",
       "Historic District Commission",
       "Board of Adjustment"
-    ]
+    ],
+    "lookback_days": 180
   },
   "meetings": {
     "type": "civicclerk"
