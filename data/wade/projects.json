@@ -18,5 +18,25 @@
     "status": "Funding awarded",
     "type": "Water infrastructure",
     "verified_on": "2026-12-17"
+  },
+  "zon-26-0048": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "Case ZON-26-0048 requests residential zoning for three parcels totaling approximately 0.75 acres on Lofton Street west of Main Street. A town public hearing was noticed for October 13, 2026. Final decision, construction plans and timing remain unconfirmed.",
+    "first_seen": "2026-12-25",
+    "group": "homes",
+    "kind": "Rezoning",
+    "link": "https://webserver.co.cumberland.nc.us/top-navigation-groups/business/public-and-legal-notices",
+    "link_label": "County public hearing notice checked Dec 25, 2026",
+    "manual_review": true,
+    "name": "Lofton Street residential rezoning",
+    "status": "Hearing noticed",
+    "type": "Rezoning",
+    "verified_on": "2026-12-25"
   }
 }
