@@ -67,6 +67,7 @@
       ]
     ],
     "meeting_label": "Meetings and agendas",
-    "moore": true
+    "moore": true,
+    "agenda_links_only": true
   }
 }

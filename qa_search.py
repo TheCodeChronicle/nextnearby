@@ -112,8 +112,8 @@ with sync_playwright() as p:
   assert probe.locator("#agendas article:has-text('902 Slater Road')").count()==1
   assert probe.locator("#agendas article:has-text('Alexan Farrington') a[href*='OnBaseAgendaOnline']").count()>=2
   if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
-  probe.locator("summary:text('Published agendas')").click()
-  assert probe.locator("details[open] a[href*='ViewMeeting']").count()>0
+  probe.locator("#published-agendas > summary").click()
+  assert probe.locator("#published-agendas[open] a[href*='ViewMeeting']:visible").count()>0
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   probe.locator(".town-bottom a").first.click()
   assert probe.url==base+"/"
@@ -137,8 +137,8 @@ with sync_playwright() as p:
   verify_record(probe,"Merus industrial warehouse")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
   if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
-  probe.locator("summary:text('Published agendas')").click()
-  assert probe.locator('details[open] a[href*="other-agenda-files"]').count()>0
+  probe.locator("#published-agendas > summary").click()
+  assert probe.locator('#published-agendas[open] a[href*="other-agenda-files"]:visible').count()>0
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Hoke County")
   assert probe.locator('.town[data-county="Hoke"]:visible').count()==2
@@ -154,8 +154,8 @@ with sync_playwright() as p:
   assert probe.locator('article a:text("View town records")').count()==12
   probe.locator("#nc-pinebluff a:text('View town records')").click()
   if probe.locator(".nn-town-section:has(#agendas)>summary").count() and not probe.locator(".nn-town-section:has(#agendas)").evaluate("e=>e.open"): probe.locator(".nn-town-section:has(#agendas)>summary").click()
-  probe.locator("summary:text('Published agendas')").click()
-  assert probe.locator('details[open] a[href*="img1.wsimg.com"]').count()>=9
+  probe.locator("#published-agendas > summary").click()
+  assert probe.locator('#published-agendas[open] a[href*="img1.wsimg.com"]:visible').count()>=9
   probe.locator(".town-bottom a").first.click()
   probe.locator("#town-search").fill("Montgomery County")
   # Counties without active results remain accessible through the statewide directory.
