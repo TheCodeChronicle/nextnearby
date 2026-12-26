@@ -7,6 +7,8 @@ on:
       - 'research/**'
       - 'data/**/projects.json'
       - 'research_queue.py'
+      - 'durham_notifications.py'
+      - 'test_durham_notifications.py'
       - 'research_sources.py'
       - 'tools/research-review.html'
       - 'publish_research.py'
@@ -26,7 +28,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run verification tests
-        run: python3 -m unittest -v test_research_queue
+        run: python3 -m unittest -v test_research_queue test_durham_notifications
       - name: Audit repository research inventory
         run: python3 research_queue.py --output "$RUNNER_TEMP/research-review.json"
       - name: Generate source inventory
@@ -79,7 +81,7 @@ jobs:
           if not p.exists():
               raise SystemExit("No review report generated")
           q = json.loads(p.read_text(encoding="utf-8"))
-          fields = ["id", "jurisdiction", "name", "reported_stage", "event_date", "date_candidates", "research_as_of", "source", "source_freshness_note", "flags", "municipal_exact_matches", "municipal_alias_matches", "review_status", "file", "index"]
+          fields = ["id", "jurisdiction", "name", "reported_stage", "event_date", "date_candidates", "research_as_of", "source", "source_freshness_note", "flags", "municipal_exact_matches", "municipal_alias_matches", "municipal_case_matches", "municipal_parcel_matches", "review_status", "file", "index"]
           def safe(value):
               if isinstance(value, list):
                   value = "; ".join(json.dumps(v, ensure_ascii=False) if isinstance(v, dict) else str(v) for v in value)

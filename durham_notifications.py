@@ -77,13 +77,35 @@ def parse_notice(html, source, issued):
                          "publish":False})
     return {"publication_allowed":False,"records":rows,"warnings":warnings}
 
+def reconcile(report, projects):
+    """Attach existing case references without mutating projects or authorizing publication."""
+    index = {}
+    for key, project in projects.items():
+        if not isinstance(project, dict):
+            continue
+        number = str(project.get("number") or project.get("case_number") or "").strip().upper()
+        if CASE.fullmatch(number):
+            index.setdefault(number, []).append(key)
+    rows = []
+    for row in report["records"]:
+        matches = sorted(index.get(row["case_number"], []))
+        rows.append(dict(row, existing_project_keys=matches,
+                         reconciliation="existing_case" if len(matches) == 1 else
+                         "ambiguous_case" if matches else "unmatched_case",
+                         publish=False))
+    return dict(report, records=rows, publication_allowed=False)
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("html", type=Path)
     p.add_argument("--source", required=True)
     p.add_argument("--issued", required=True)
+    p.add_argument("--projects", type=Path)
     args = p.parse_args()
-    print(json.dumps(parse_notice(args.html.read_text(encoding="utf-8"), args.source, args.issued), indent=2))
+    report = parse_notice(args.html.read_text(encoding="utf-8"), args.source, args.issued)
+    if args.projects:
+        report = reconcile(report, json.loads(args.projects.read_text(encoding="utf-8")))
+    print(json.dumps(report, indent=2))
 
 if __name__ == "__main__":
     main()
