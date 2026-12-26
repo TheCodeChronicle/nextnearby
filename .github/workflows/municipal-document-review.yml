@@ -74,6 +74,8 @@ jobs:
                       entry["status"] = "readable_pdf" if entry["text_characters"] >= 100 else "manual_review"
                   except Exception as exc:
                       entry["error_type"] = type(exc).__name__
+                      if isinstance(getattr(exc, "code", None), int):
+                          entry["http_status"] = exc.code
           output = Path(os.environ["RUNNER_TEMP"]) / "civicclerk-review.json"
           output.write_text(json.dumps(report, indent=2))
           print(json.dumps(report, indent=2))
