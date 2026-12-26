@@ -106,3 +106,46 @@ jobs:
           path: ${{ runner.temp }}/recovery-summary.json
           retention-days: 30
           if-no-files-found: error
+
+  publish_owner_summary:
+    needs: monitor
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          name: research-recovery-summary
+          path: ${{ runner.temp }}/recovery
+      - name: Retain aggregate owner report
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          source = Path(os.environ['RUNNER_TEMP']) / 'recovery/recovery-summary.json'
+          data = json.loads(source.read_text())
+          assert set(data) == {'schema_version','checked_at','publication_allowed','scope','observed_unique_sources','last_observed_status_counts','batch_event_counts','recovered_in_batch'}
+          assert data['schema_version'] == 1 and data['publication_allowed'] is False
+          allowed = {'reachable','not_found','redirect_review','restricted_or_rate_limited','server_error','network_error','method_unsupported','http_error'}
+          counts = data['last_observed_status_counts']
+          assert set(counts) <= allowed and all(type(n) is int and 0 <= n <= 1000000 for n in counts.values())
+          assert sum(counts.values()) == data['observed_unique_sources']
+          assert type(data['recovered_in_batch']) is int and 0 <= data['recovered_in_batch'] <= data['observed_unique_sources']
+          # Reconstruct the aggregate only; no URLs, credentials or source-level history.
+          summary = {k:data[k] for k in ('schema_version','checked_at','publication_allowed','observed_unique_sources','last_observed_status_counts','recovered_in_batch')}
+          target = Path('traffic/research-recovery-summary.json')
+          if target.exists():
+              assert json.loads(target.read_text())['checked_at'] <= summary['checked_at']
+          target.write_text(json.dumps(summary,indent=2)+'\n')
+          PY
+          git config user.name "nextnearby"
+          git config user.email "actions@users.noreply.github.com"
+          git add traffic/research-recovery-summary.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Refresh aggregate research recovery report"
+          git push origin HEAD:refs/heads/main
