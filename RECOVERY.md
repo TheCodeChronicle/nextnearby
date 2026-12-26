@@ -52,3 +52,7 @@ Rollback: unset the feature flag and restart the traffic service. Verify memory-
 ## Known backup coverage gap
 
 The v1 snapshot includes five application tables. Run `ops/nn_backup_coverage_audit.sql` to identify remaining tables and separate intentionally ephemeral data from durable data needing protection. The audit is read-only and does not expand the backup. Independent key custody, off-project restoration, Auth, Storage, schema and Render configuration recovery remain outstanding. Regional analytics eligibility and real authenticated production acceptance are also separate requirements.
+
+## Expanded recovery v2
+
+The separate v2 migration captures all twelve durable application tables in one statement, verifies typed temporary restores, and keeps fourteen successful encrypted snapshots. Existing v1 snapshots and schedule remain unchanged during rollout. Check `select captured,octet_length(ciphertext),nn_recovery.drill_v2(captured) from nn_recovery.snapshots_v2 order by captured desc limit 1;` privately. Maximum ciphertext is 4 MiB per snapshot. This is not independent disaster recovery; the v1 offline exporter does not yet export v2. Never restore live sessions or overwrite production during a drill.
