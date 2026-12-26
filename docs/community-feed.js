@@ -134,6 +134,15 @@ if(typeof document!=="undefined")(()=>{
  window.addEventListener("nextnearby-town",()=>{if(loaded)loadOpenings()});
  document.addEventListener("DOMContentLoaded",()=>{if(loaded)loadOpenings()},{once:true});
  const section=el("community-feed");
+ // Mobile layout wraps the feed in a collapsed details panel after this script initializes.
+ function connectPanel(){
+  const panel=section?.closest("details");
+  if(!panel)return;
+  panel.addEventListener("toggle",()=>{if(panel.open)activate()});
+  if(panel.open)activate();
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connectPanel,{once:true});
+ else connectPanel();
  if(section&&typeof IntersectionObserver==="function"){
   status.textContent="Recent updates load as you approach this section.";
   const observer=new IntersectionObserver(entries=>{
