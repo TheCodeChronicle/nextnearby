@@ -666,6 +666,29 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   discoverySection('businesses/'+r.id,'nn-related-local','More business and development records in '+r.place,
    linkList([[id,r.place+' town guide'],['businesses/locations/'+id,'Business records in '+r.place],['project-index/'+id,'Municipal project records in '+r.place],...related.map(x=>['businesses/'+x.id,x.label+' — '+x.state])]));
  }
+ // Source-backed discovery improvements: use actual published records, never inferred openings.
+ const localPriority=priority.filter(id=>towns[id]&&urls.has(publicUrl(id+'/')));
+ const localHighlights=localPriority.map(id=>{
+  const business=recordGroups.get(id)||[],projects=byLocation.get(id)||[];
+  const featured=business.find(r=>['coming_soon','announced','approved','under_review','proposed'].includes(r.status))||business[0];
+  const project=projects.find(r=>r.group==='homes')||projects[0];
+  return '<article><h3><a href="/'+esc(id)+'/">'+esc(towns[id])+', NC</a></h3><p>'+business.length+' published business records and '+projects.length+' individual sourced project pages.</p>'+
+   (featured?'<p>Business record: <a href="/businesses/'+esc(featured.id)+'/">'+esc(featured.label)+'</a> — '+esc(featured.state)+'.</p>':'')+
+   (project?'<p>Project record: <a href="/'+esc(projectDetails.get(project.id))+'/">'+esc(project.name)+'</a> — '+esc(project.stage)+'.</p>':'')+'</article>';
+ }).join('');
+ discoverySection('','nn-local-highlights','New businesses and development records by town',
+  '<p>NextNearby brings together reported business openings, tenant announcements, housing proposals and municipal development records in North Carolina. Browse the original sources and reported status before making plans.</p><div class="grid">'+localHighlights+'</div><p><a href="/local/">Browse all town guides</a> · <a href="/business-discovery/">Browse business announcements and openings</a> · <a href="/projects/">Explore development categories</a></p><p>These are selected published records, not a complete list of construction activity or confirmed future openings.</p>');
+ // Give crawlers and readers direct contextual links from development updates to their community.
+ for(const r of developments){
+  const id=townLookup.get(r.place);if(!id)continue;
+  const related=(developmentGroups.get(id)||[]).filter(x=>x.route!==r.route).slice(0,3);
+  discoverySection(r.route,'nn-development-context','Explore development records in '+r.place,
+   linkList([[id,r.place+' town guide'],['project-index/'+id,'Individual municipal projects in '+r.place],['businesses/locations/'+id,'Business records in '+r.place],...related.map(x=>[x.route,x.label])]));
+ }
+ // Use source-backed status and location in visible, descriptive link text on the business hub.
+ const directoryHighlights=localPriority.flatMap(id=>(recordGroups.get(id)||[]).filter(r=>['coming_soon','announced','approved','under_review','proposed'].includes(r.status)).slice(0,2));
+ if(directoryHighlights.length)discoverySection('businesses','nn-business-discovery-context','Reported upcoming businesses by community',
+  '<p>Selected future business records from the published directory. Reported stages are not confirmed opening dates.</p>'+linkList(directoryHighlights.map(r=>['businesses/'+r.id,r.label+' in '+r.place+' — '+r.state]))+'<p><a href="/opening-calendar/">Review source-supported opening dates</a></p>');
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
