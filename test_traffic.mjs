@@ -153,10 +153,20 @@ try{
   const res=await fetch(host+'/event',{method:'POST',headers:{origin:'https://nextnearby.onrender.com','cf-ipcountry':'US'},body:JSON.stringify({event:'view',page,aggregate:1})});
   assert.equal(res.status,204);
  }
+ // Same single-use key must never trigger a second increment, even after an
+ // ambiguous database response. Separate legitimate events keep separate keys.
+ const id='12345678-1234-4234-8234-123456789abc';
+ const item={event:'view',page:'home',via:'entry',consent:1,eventKey:id};
+ const post=item=>fetch(host+'/event',{method:'POST',headers:{origin:'https://nextnearby.onrender.com'},body:JSON.stringify(item)});
+ const results=await Promise.all([post(item),post(item),post(item)]);
+ assert(results.every(r=>r.status===204));
+ assert.equal((await post({...item,eventKey:'invalid'})).status,400);
+ assert.equal((await post({event:'view',page:'home',aggregate:1,eventKey:id})).status,400);
+ assert.equal((await post({...item,eventKey:'12345678-1234-4234-8234-123456789abd'})).status,204);
  const snapshot=await (await fetch(host+'/report',{method:'POST',headers:{authorization:'Bearer '+token}})).json();
  assert.equal(snapshot.persistence,'durable');
  assert.equal(snapshot.writes.stored,1);
- assert.equal(snapshot.writes.unconfirmed,1);
+ assert.equal(snapshot.writes.unconfirmed,3);
  assert.equal(snapshot.writes.temporary,0);
  assert(snapshot.writes.lastUnconfirmed);
  assert.deepEqual(snapshot.rows,[]);
