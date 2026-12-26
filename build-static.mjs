@@ -585,6 +585,40 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    '<script src="/business-watchlist.js" defer></script>';
   writeFileSync(path,h.replace('</head>',assets+'</head>'));
  }
+ // NN-SEO-11: source-based homepage summary and direct contextual links.
+ // Run after appearance installation so these visible links remain in final HTML.
+ function discoverySection(route,id,title,body){
+  const target=join('docs',route,'index.html');
+  if(!fs.existsSync(target))return;
+  const html=readFileSync(target,'utf8');
+  if(html.includes('id="'+id+'"'))return;
+  const marker=html.includes('</main>')?'</main>':'<footer';
+  if(!html.includes(marker))throw Error('Missing discovery section anchor: '+route);
+  writeFileSync(target,html.replace(marker,()=>'<section class="nn-local" id="'+id+'" aria-labelledby="'+id+'-heading"><h2 id="'+id+'-heading">'+esc(title)+'</h2>'+body+'</section>'+marker));
+ }
+ const linkList=items=>'<ul>'+items.filter(([route])=>urls.has(publicUrl(route+'/'))&&fs.existsSync(join('docs',route,'index.html'))).map(([route,label])=>'<li><a href="/'+esc(route)+'/">'+esc(label)+'</a></li>').join('')+'</ul>';
+ const priority=['fuquay-varina','clayton','angier','apex','holly-springs','dunn','lillington','sanford','zebulon'];
+ const priorityLinks=priority.filter(id=>towns[id]).map(id=>[id,'Business openings and development records in '+towns[id]]);
+ discoverySection('','nn-local-research','Explore North Carolina development records',
+  '<p>NextNearby is an independent guide to publicly reported business openings, housing proposals and municipal development activity. Browse '+records.length+' published business records and '+detailRoutes.size+' individual source-linked municipal project records. These are record counts, not counts of confirmed openings or distinct developments.</p><p>Read the original sources, check the reported stage and distinguish a proposal or approval from an actual opening. Coverage varies by community.</p>'+linkList([...priorityLinks,['businesses','Business opening and development directory'],['projects','Development project categories'],['local','North Carolina town guides'],['centers','Shopping center and tenant records'],['transportation','County transportation records'],['editorial-standards','How NextNearby evaluates sources']]));
+ const townLookup=new Map(Object.entries(towns).map(([id,name])=>[name,id]));
+ const recordGroups=new Map(),developmentGroups=new Map();
+ for(const r of records){const id=townLookup.get(r.place);if(!id)continue;if(!recordGroups.has(id))recordGroups.set(id,[]);recordGroups.get(id).push(r)}
+ for(const r of developments){const id=townLookup.get(r.place);if(!id)continue;if(!developmentGroups.has(id))developmentGroups.set(id,[]);developmentGroups.get(id).push(r)}
+ for(const [id,name] of Object.entries(towns)){
+  const businesses=recordGroups.get(id)||[],develop=developmentGroups.get(id)||[],projects=byLocation.get(id)||[];
+  if(!businesses.length&&!develop.length&&!projects.length)continue;
+  const items=[['businesses/locations/'+id,'All business records in '+name],['project-index/'+id,'All individual project records in '+name],...businesses.slice(0,8).map(r=>['businesses/'+r.id,r.label+' — '+r.state]),...develop.slice(0,5).map(r=>[r.route,r.label])];
+  discoverySection(id,'nn-town-research','Business openings and development research in '+name,
+   '<p>Explore the '+businesses.length+' published business records and '+projects.length+' individually published municipal project records associated with '+esc(name)+'. Separately featured development reports: '+develop.length+'. These categories can overlap; counts do not establish confirmed openings or unique projects.</p><p>Review each record for its reported status and cited evidence.</p>'+linkList(items));
+ }
+ // Link business records to their local directory and related records, without inventing details.
+ for(const r of records){
+  const id=townLookup.get(r.place);if(!id)continue;
+  const related=(recordGroups.get(id)||[]).filter(x=>x.id!==r.id).slice(0,4);
+  discoverySection('businesses/'+r.id,'nn-related-local','More business and development records in '+r.place,
+   linkList([[id,r.place+' town guide'],['businesses/locations/'+id,'Business records in '+r.place],['project-index/'+id,'Municipal project records in '+r.place],...related.map(x=>['businesses/'+x.id,x.label+' — '+x.state])]));
+ }
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
  const titleRoutes=new Map();
