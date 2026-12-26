@@ -37,5 +37,18 @@ class ApexTitleTests(unittest.TestCase):
         self.assertEqual(result["declared_bytes"],MAX_BYTES+1)
         response.read.assert_not_called()
 
+    def test_large_document_budget(self):
+        url="https://www.apexnc.org/DocumentCenter/View/54535/Plan"
+        opener=MagicMock()
+        response=opener.open.return_value.__enter__.return_value
+        response.status=200
+        response.headers={"Content-Length":str(13*1024*1024)}
+        response.read.side_effect=[b"<html>Not a PDF</html>",b""]
+        self.assertEqual(review(self.row(url),opener)["status"],"size_limit")
+        response.read.assert_not_called()
+        self.assertEqual(review(self.row(url),opener,max_bytes=64*1024*1024)["status"],"non_pdf")
+        with self.assertRaises(ValueError):
+            review(self.row(url),opener,max_bytes=65*1024*1024)
+
 if __name__ == "__main__":
     unittest.main()
