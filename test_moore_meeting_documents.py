@@ -36,3 +36,15 @@ class MeetingTests(unittest.TestCase):
         self.assertEqual(rows[0]["meeting_date"],"2025-05-21")
         self.assertEqual(rows[0]["board"],"Planning and Zoning Board")
         self.assertFalse(rows[0]["publication_allowed"])
+
+    def test_canceled_whispering_pines_and_council_documents(self):
+        base="https://www.vwpnc.org/agendalist.aspx?categoryid=9941"
+        html='<a href="/files/documents/VillageCouncilAgenda12-09-26081214071725AM1314.pdf">Canceled Village Council Agenda</a>'
+        html+='<a href="/files/documents/VillageCouncilMinutes12-10-26081214071725AM1314.pdf">Village Council Minutes</a>'
+        html+='<a href="/files/documents/PlanningandZoningBoardAgenda12-11-26081214071725AM1314.pdf">Cancelled planning agenda</a>'
+        rows=discover(html,"whispering-pines",base)
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]["board"],"Village Council")
+        self.assertEqual(rows[0]["meeting_date"],"2026-12-10")
+        self.assertEqual(rows[0]["document_type"],"minutes")
+        self.assertFalse(rows[0]["publication_allowed"])

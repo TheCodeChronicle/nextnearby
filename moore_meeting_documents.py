@@ -47,6 +47,9 @@ def discover(html, town, index_url):
                 continue
         elif p.query or not filename.lower().endswith(".pdf"):
             continue
+        evidence = label+" "+filename
+        if re.search(r"\b(cancelled|canceled)\b", evidence, re.I):
+            continue
         if town == "whispering-pines":
             match = re.fullmatch(r"(PlanningandZoningBoard|VillageCouncil)(Agenda|Minutes|Packet)(\d{2})-(\d{2})-(\d{2})\d+[AP]M\d+\.pdf", filename, re.I)
             if match and not p.query:
@@ -61,9 +64,6 @@ def discover(html, town, index_url):
                 board = "Planning and Zoning Board" if match[1].lower().startswith("planning") else "Village Council"
                 rows[url] = {"town":town,"url":url,"meeting_date":day,"document_type":match[2].lower(),"board":board,"title":label or filename,"review_required":True,"publication_allowed":False}
                 continue
-        evidence = label+" "+filename
-        if re.search(r"\b(cancelled|canceled)\b", evidence, re.I):
-            continue
         types = set(re.findall(r"\b(agenda|minutes)\b", evidence.replace("_"," ").replace("-"," "), re.I))
         types = {v.lower() for v in types}
         if endpoint:
