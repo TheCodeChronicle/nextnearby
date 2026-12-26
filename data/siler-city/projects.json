@@ -281,5 +281,25 @@
     "type": "Residential development",
     "verified_on": "2026-12-26",
     "additional_source": "https://www.aahandream.com/portfolio/serenity-estates-residential-developement-siler-city/"
+  },
+  "r26-1002": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": null
+    },
+    "description": "November 9, 2026 Planning Board application R26-1002 seeks conditional rezoning for approximately 19.36 acres near Graham Moore Road and US 64. Proposed uses include an 8,000-square-foot convenience store and a 38,000-square-foot self-storage facility. Final decision, tenant identity and construction dates are unconfirmed.",
+    "first_seen": "2026-12-26",
+    "group": "business",
+    "kind": "Commercial development",
+    "link": "https://www.silercity.gov/AgendaCenter/ViewFile/Agenda/_11092026-890",
+    "link_label": "November 9, 2026 Planning Board agenda",
+    "manual_review": true,
+    "name": "Graham Moore Road commercial development",
+    "status": "Rezoning requested",
+    "type": "Commercial development",
+    "verified_on": "2026-12-26"
   }
 }
