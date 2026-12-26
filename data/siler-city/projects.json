@@ -14,7 +14,7 @@
     "link": "https://chathamnewsrecord.com/family-opens-pizzeria-to-honor-late-patriarch/",
     "link_label": "Source checked Dec 19, 2026",
     "manual_review": true,
-    "name": "Art\u2019s Pizzeria",
+    "name": "Art’s Pizzeria",
     "status": "Open",
     "type": "Local development",
     "verified_on": "2026-12-19"
@@ -158,7 +158,7 @@
     "verified_on": "2026-12-19"
   },
   "siler-village": {
-    "additional_source": "https://mytownview.com/north-carolina/chatham/siler-city/meetings/16233-siler-city-board-of-commissioners-2026-12-07",
+    "additional_source": "https://chathamnewsrecord.com/siler-village-project-expands-60-acres/",
     "baseline": false,
     "dates": {
       "approved": null,
@@ -166,17 +166,17 @@
       "construction_start": null,
       "proposed": null
     },
-    "description": "The December hearing concerned adding six parcels and replacing apartments in the original plan with a revised mix of 692 homes. The final terms still need confirmation from adopted minutes.",
+    "description": "Local reporting on December 10, 2026 confirms commissioners approved the December 7 expansion of Siler Village (formerly Loves Creek Church Road Assemblage). The submitted master plan adds approximately 64 acres, removes apartments from the permitted mix and caps residential units at 692, up from 562. Adopted minutes and construction status remain to be confirmed.",
     "first_seen": "2026-12-19",
     "group": "homes",
     "kind": "Local development",
     "link": "https://www.silercity.org/AgendaCenter/ViewFile/Agenda/_12072026-939",
-    "link_label": "Source checked Dec 19, 2026",
+    "link_label": "Source checked Dec 26, 2026",
     "manual_review": true,
     "name": "Siler Village rezoning amendment",
-    "status": "Hearing held",
+    "status": "Approval reported",
     "type": "Local development",
-    "verified_on": "2026-12-19"
+    "verified_on": "2026-12-26"
   },
   "water-treatment": {
     "baseline": false,
