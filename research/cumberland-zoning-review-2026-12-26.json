@@ -41,6 +41,13 @@
         "source": "https://mytownview.com/north-carolina/cumberland/meetings/co-1865-joint-planning-board-2026-12-15",
         "reported_staff_recommendation": "denial",
         "official_decision_verified": false
+      },
+      "outcome_review": {
+        "checked": "2026-12-26",
+        "secondary_source": "https://northcarolinarecord.org/cumberlandcounty/meetings/2026-12-15-joint-planning-board-dec-15-2026-07885478-76dd-4069-bf64-f5491142e8fc",
+        "minutes_confirmed": false,
+        "decision_verified": false,
+        "publication_allowed": false
       }
     },
     {
@@ -60,6 +67,13 @@
         ],
         "requested_to": "R6A",
         "scope": "Rezoning request only; outcome unverified"
+      },
+      "outcome_review": {
+        "checked": "2026-12-26",
+        "secondary_source": "https://northcarolinarecord.org/cumberlandcounty/meetings/2026-12-15-joint-planning-board-dec-15-2026-07885478-76dd-4069-bf64-f5491142e8fc",
+        "minutes_confirmed": false,
+        "decision_verified": false,
+        "publication_allowed": false
       }
     },
     {
@@ -69,7 +83,26 @@
       "decision": "unverified",
       "conflict": "Notice heading identifies R40A; body identifies R40.",
       "meeting_date": "2026-12-15",
-      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices"
+      "source": "https://libraryapp.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+      "notice_evidence": {
+        "source": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/public-notices",
+        "checked": "2026-12-26",
+        "notice_date": "2026-11-30",
+        "meeting_date": "2026-12-15",
+        "location": "Butler Nursery Road",
+        "requested_from": "A1",
+        "requested_to_heading": "R40A",
+        "requested_to_body": "R40",
+        "classification_conflict": true,
+        "scope": "Application notice only; final decision unverified"
+      },
+      "outcome_review": {
+        "checked": "2026-12-26",
+        "secondary_source": "https://northcarolinarecord.org/cumberlandcounty/meetings/2026-12-15-joint-planning-board-dec-15-2026-07885478-76dd-4069-bf64-f5491142e8fc",
+        "minutes_confirmed": false,
+        "decision_verified": false,
+        "publication_allowed": false
+      }
     }
   ]
 }
