@@ -1,0 +1,40 @@
+name: Municipal document review
+on:
+  push:
+    branches: [nn-data-22-source-automation]
+    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+  pull_request:
+    paths: ['municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '35 14 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: municipal-document-review-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run offline tests
+        run: python3 -m unittest -v test_cumberland_planning_review
+      - name: Generate source priority inventory
+        run: python3 municipal_source_priorities.py > "$RUNNER_TEMP/municipal-source-priorities.json"
+      - name: Check live sources and collect review candidates
+        if: github.event_name != 'pull_request'
+        run: python3 collect_cumberland_review.py --output "$RUNNER_TEMP/cumberland-review.json"
+      - name: Preserve review artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: municipal-document-review
+          path: |
+            ${{ runner.temp }}/municipal-source-priorities.json
+            ${{ runner.temp }}/cumberland-review.json
+          retention-days: 14
+          if-no-files-found: warn
