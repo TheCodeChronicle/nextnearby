@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {infrastructureReadiness} from './infrastructure-readiness.mjs';
+const env={NN_SUPABASE_URL:'https://examplefixture.supabase.co',NN_SUPABASE_SECRET:'sb_secret_fixture01234567890'};
+test('readiness uses only fixed read-only metadata probes and omits private content',async()=>{
+ const calls=[];
+ const d=await infrastructureReadiness({env,ownerReady:async()=>true,request:async(url,opts)=>{calls.push(url);assert.equal(opts.method,undefined);assert.equal(opts.redirect,'error');return {ok:true,json:async()=>[{updated_at:'private fixture'}]}}});
+ assert.equal(calls.length,3);assert(calls.every(x=>x.includes('limit=1')&&!x.includes('payload')));
+ assert.equal(d.identity,'ready');assert.equal(d.vault,'reachable');assert.equal(d.traffic,'reachable');assert.equal(d.google,'reachable');
+ assert.equal(d.recovery.independentRestore,'not_verified');assert.equal(d.privacy.edgeEligibility,'not_verified');
+ assert(!JSON.stringify(d).includes('private fixture'));assert(!JSON.stringify(d).includes(env.NN_SUPABASE_SECRET));
+});
+test('unconfigured state does not attempt network reads',async()=>{
+ const d=await infrastructureReadiness({env:{},request:()=>{throw Error('unexpected request')},ownerReady:()=>{throw Error('unexpected check')}});
+ assert.equal(d.identity,'not_configured');assert.equal(d.vault,'not_configured');assert.equal(d.traffic,'not_configured');
+});
+test('empty, malformed and failed data reads remain distinct',async()=>{
+ const d=await infrastructureReadiness({env,ownerReady:async()=>{throw Error('private error')},request:async url=>url.includes('vault')?{ok:true,json:async()=>[]}:url.includes('traffic')?{ok:true,json:async()=>({})}:{ok:false},writes:{stored:2,unconfirmed:1,temporary:0}});
+ assert.equal(d.identity,'unavailable');assert.equal(d.vault,'empty');assert.equal(d.traffic,'unavailable');assert.equal(d.google,'unavailable');assert.equal(d.analytics.unconfirmed,1);
+ assert.equal(d.session.restartRequiresLogin,true);
+});
