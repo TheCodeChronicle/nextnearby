@@ -130,16 +130,23 @@ def collect(sources, loader=fetch):
             outcomes.append({"url":url,"status":"source_error","error":str(exc)[:300]})
     return {"publication_allowed":False,"record_count":len(documents),"sources":outcomes,"records":list(documents.values())}
 
+def select_areas(sources, areas):
+    wanted = {area.strip().casefold() for area in areas}
+    return [s for s in sources if not wanted or wanted.intersection(a.casefold() for a in s["areas"])]
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--output",type=Path,required=True)
     p.add_argument("--batch",type=int,default=0)
     p.add_argument("--batch-size",type=int,default=15)
+    p.add_argument("--area", action="append", default=[], help="Limit to configured service area (repeatable)")
     a = p.parse_args()
     out = a.output.resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit("Output must be outside repository")
-    sources = inventory()
+    sources = select_areas(inventory(), a.area)
+    if a.area and not sources:
+        raise SystemExit("No configured sources match requested areas")
     if not 1 <= a.batch_size <= 20 or a.batch < 0:
         raise SystemExit("Invalid batch")
     start = a.batch*a.batch_size

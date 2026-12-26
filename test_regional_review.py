@@ -27,6 +27,17 @@ class RegionalTests(unittest.TestCase):
             ]
             with patch("collect_regional_review.candidates", return_value=rows), patch("collect_regional_review.SOURCES", []):
                 self.assertEqual(inventory(root), [{"url": "https://example.gov/agendas", "areas": ["Configured"]}])
+    def test_targeted_areas(self):
+        from collect_regional_review import select_areas
+        sources = [{"url":"https://townofgoldston.gov/meetings/","areas":["Goldston"]}, {"url":"https://example.gov/","areas":["Other"]}]
+        self.assertEqual(select_areas(sources, [" goldston "]), sources[:1])
+        self.assertEqual(select_areas(sources, []), sources)
+        self.assertEqual(select_areas(sources, ["unknown"]), [])
+    def test_goldston_document_discovery(self):
+        report = collect([{"url":"https://townofgoldston.gov/meetings/","areas":["Goldston"]}], lambda _: '<a href="/uploads/meeting-minutes.pdf">Minutes</a><a href="https://example.org/agenda.pdf">Agenda</a>')
+        self.assertEqual(report["record_count"], 1)
+        self.assertFalse(report["publication_allowed"])
+        self.assertIsNone(report["records"][0]["jurisdiction"])
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
