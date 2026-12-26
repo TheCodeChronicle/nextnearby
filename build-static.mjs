@@ -300,6 +300,21 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const route='businesses/locations/'+id;
   page(route,'New businesses in '+name+', NC | NextNearby','Explore '+items.length+' source-linked business records in '+name+', including reported openings and proposed developments.','<section class="hero"><h1>New businesses in '+esc(name)+', NC</h1><p>Recorded proposals, announcements, approvals and openings. Check the individual source and status.</p></section>'+indexList(items)+'<p><a href="/'+id+'/">Explore all local developments</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[name,publicUrl(route+'/')]]);
   extraRoutes.add(route);
+  // Distinct status-specific search intent, only where the town has sufficient records.
+  const localStatusLinks=[];
+  for(const [statusSlug,statusTitle,statusItems] of groups){
+   const local=statusItems.filter(r=>r.place===name);
+   if(local.length<3)continue;
+   const localRoute=route+'/'+statusSlug;
+   const heading=(statusSlug==='coming-soon'?'Businesses coming soon':statusSlug==='reported-open'?'Reported open businesses':statusTitle)+' in '+name+', NC';
+   page(localRoute,heading+' | NextNearby','Browse '+local.length+' source-linked '+statusTitle.toLowerCase()+' business records in '+name+', North Carolina. Check reported status and evidence.','<section class="hero"><h1>'+esc(heading)+'</h1><p>'+local.length+' matching business records. Status may change; verify each cited source. Announcements do not guarantee opening dates.</p></section>'+indexList(local)+'<p><a href="/'+route+'/">All business records in '+esc(name)+'</a></p><p><a href="/businesses/'+statusSlug+'/">Statewide '+esc(statusTitle.toLowerCase())+' records</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[name,publicUrl(route+'/')],[statusTitle,publicUrl(localRoute+'/')]]);
+   extraRoutes.add(localRoute);localStatusLinks.push([localRoute,heading]);
+  }
+  if(localStatusLinks.length){
+   const localFile=join('docs',route,'index.html');
+   const localHtml=readFileSync(localFile,'utf8');
+   writeFileSync(localFile,localHtml.replace('</main>',()=>'<nav aria-label="Local business status"><h2>Explore by business status</h2><ul>'+localStatusLinks.map(([url,label])=>'<li><a href="/'+esc(url)+'/">'+esc(label)+'</a></li>').join('')+'</ul></nav></main>'));
+  }
   for(const record of items){
    const detail=join('docs','businesses',record.id,'index.html');
    const more=items.filter(r=>r.id!==record.id).slice(0,3);
