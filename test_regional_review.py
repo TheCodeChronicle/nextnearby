@@ -1,4 +1,5 @@
 import unittest
+from consolidate_regional_review import consolidate
 from collect_regional_review import discover, collect, SameOriginRedirect
 from urllib.request import Request
 from urllib.error import HTTPError
@@ -43,6 +44,21 @@ class RegionalTests(unittest.TestCase):
         self.assertIsNone(handler.redirect_request(req,None,301,"Moved",{},"http://www.vwpnc.org/agenda.aspx"))
         approved=handler.redirect_request(req,None,301,"Moved",{},"https://www.vwpnc.org/agendas")
         self.assertEqual(approved.full_url,"https://www.vwpnc.org/agendas")
+
+    def test_consolidation(self):
+        base="https://www.vwpnc.org/agenda.aspx"
+        second="https://www.vwpnc.org/planning"
+        loader=lambda _: '<a href="/agenda.pdf">Agenda</a>'
+        first=collect([{"url":base,"areas":["Whispering Pines"]}],loader)
+        later=collect([{"url":second,"areas":["Moore County"]}],loader)
+        report=consolidate([first,later])
+        self.assertEqual(report["record_count"],1)
+        self.assertEqual(report["source_count"],2)
+        self.assertEqual(report["records"][0]["index_urls"],sorted([base,second]))
+        self.assertEqual(report["records"][0]["potential_service_areas"],["Moore County","Whispering Pines"])
+        self.assertFalse(report["publication_allowed"])
+        with self.assertRaises(ValueError):
+            consolidate([{"publication_allowed":True}])
 
     def test_failure(self):
         def fail(url): raise TimeoutError("timeout")
