@@ -223,6 +223,34 @@ def pinebluff_header(pdf):
                           check=True, timeout=35).stdout.decode(errors="replace")
 
 
+def pinebluff_full_text(pdf):
+    """Bounded OCR for short official agendas; reject incomplete scans."""
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    if not pdf.startswith(b"%PDF-") or len(pdf) > 12000000:
+        raise ValueError("Unexpected agenda file")
+    with tempfile.TemporaryDirectory() as tmp:
+        source = Path(tmp) / "agenda.pdf"
+        source.write_bytes(pdf)
+        info = subprocess.run(["pdfinfo", str(source)], capture_output=True, text=True,
+                              check=True, timeout=10).stdout
+        match = re.search(r"^Pages:\s+(\d+)", info, re.M)
+        pages = int(match.group(1)) if match else 0
+        if not 1 <= pages <= 5:
+            raise ValueError("Scan exceeds review page limit")
+        subprocess.run(["pdftoppm", "-scale-to", "1800", "-png", str(source), str(Path(tmp) / "page")],
+                       capture_output=True, check=True, timeout=25)
+        images = sorted(Path(tmp).glob("page-*.png"))
+        if len(images) != pages:
+            raise ValueError("Incomplete scan rendering")
+        texts = [subprocess.run(["tesseract", str(image), "stdout"], capture_output=True,
+                                text=True, check=True, timeout=20).stdout.strip() for image in images]
+        if any(len(text) < 30 for text in texts) or sum(map(len, texts)) < 100:
+            raise ValueError("Unreadable scan")
+        return "\n".join(texts)
+
+
 def pinebluff_agendas(page, known, fetch, read=pinebluff_header):
     """Ignore CDN version changes. Never infer a meeting date from a previous month's minutes."""
     import hashlib
