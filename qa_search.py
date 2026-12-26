@@ -170,9 +170,15 @@ with sync_playwright() as p:
   probe.locator("a[href='../counties/moore/']").first.click()
   probe.locator("main a:text('All NC counties')").click()
   assert probe.locator("article[data-search]").count()==100
+  assert probe.locator(".nn-county-card").count()==100
+  probe.locator("#county-coverage").select_option("active")
+  assert probe.locator(".nn-county-card:visible").count()>0
+  assert probe.locator('.nn-county-card[data-coverage="directory"]:visible').count()==0
+  probe.locator("#county-coverage").select_option("all")
+  assert probe.locator(".nn-county-card:visible").count()==100
   probe.locator("#query").fill("Mebane")
   assert probe.locator("article:visible").count()==2
-  probe.locator("article:visible a:text('Orange County')").click()
+  probe.locator("article.nn-county-card:visible").get_by_role("link",name="Orange County",exact=True).click()
   probe.locator("#nc-mebane a[href='../../mebane/']").click()
   probe.locator(".town-bottom a").first.click()
   assert probe.url==base+"/"
