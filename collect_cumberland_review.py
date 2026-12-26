@@ -6,7 +6,7 @@ from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import Request, build_opener, HTTPRedirectHandler
 from urllib.parse import urlsplit
-from cumberland_planning_documents import discover, HOST
+from cumberland_planning_documents import discover, discover_inline, HOST
 from municipal_source_priorities import candidates, shared_sources, ROOT
 
 MAX_BYTES = 12_000_000  # County public notice index exceeded the original 2 MB cap.
@@ -32,10 +32,11 @@ def collect(root=ROOT, loader=fetch):
     for source in shared_sources(candidates(root)):
         url = source["url"]
         try:
-            rows = discover(loader(url), url)
+            page = loader(url)
+            rows = discover(page, url) + discover_inline(page, url)
             outcomes.append({"url": url, "status": "candidates_found" if rows else "no_matching_links", "count": len(rows)})
             for row in rows:
-                key = row["url"]
+                key = row.get("candidate_key", "pdf:" + row["url"])
                 item = documents.setdefault(key, dict(row, index_urls=[], potential_service_areas=[]))
                 item["index_urls"] = sorted(set(item["index_urls"] + [url]))
                 item["potential_service_areas"] = sorted(set(item["potential_service_areas"] + source["towns"]))
@@ -43,11 +44,12 @@ def collect(root=ROOT, loader=fetch):
         except (OSError, ValueError) as exc:
             outcomes.append({"url": url, "status": "source_error", "error": str(exc)[:300]})
     rows = []
-    for url, item in sorted(documents.items()):
-        rows.append(dict(item, id=hashlib.sha256(url.encode()).hexdigest()[:24],
+    for key, item in sorted(documents.items()):
+        identity = item.get('candidate_key', item['url'])
+        rows.append(dict(item, id=hashlib.sha256(identity.encode()).hexdigest()[:24],
                          jurisdiction=None, review_status="pending_manual_review"))
     return {"schema_version": 1, "collected_at": datetime.now(timezone.utc).isoformat(),
-            "publication_allowed": False, "scope": "Document links only; service areas are not project jurisdictions.",
+            "publication_allowed": False, "scope": "Document links and inline notice headings only; service areas are not project jurisdictions.",
             "sources": outcomes, "record_count": len(rows), "records": rows}
 
 def main():
