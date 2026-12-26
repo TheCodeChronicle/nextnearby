@@ -84,6 +84,24 @@ function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via
 // it and the existing hosting-edge country signal matches its reviewed scope.
 // Unknown jurisdiction fails closed; no country or visitor data is retained.
 const basicCountry=process.env.NN_BASIC_ANALYTICS_COUNTRY==='US'?'US':'';
+// Opt-in events may carry a single-use random event key, never a browser ID.
+// Keep only a bounded, short-lived in-process set; never log or persist keys.
+// An uncertain write is not retried: the database may already have committed it.
+const recentEvents=new Map();
+const eventLifetime=5*60000;
+function claimEvent(id){
+ if(id===undefined)return 'new'; // older clients remain compatible
+ if(typeof id!=='string'||! /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(id))return 'invalid';
+ const now=Date.now();
+ for(const [key,expires] of recentEvents){
+  if(expires>now)break;
+  recentEvents.delete(key);
+ }
+ if(recentEvents.has(id))return 'duplicate';
+ if(recentEvents.size>=15000)return 'full';
+ recentEvents.set(id,now+eventLifetime);
+ return 'new';
+}
 async function record(body,geo,privacyBlocked=false){
   if(privacyBlocked)return false;
   const payload=JSON.parse(body);
@@ -101,6 +119,7 @@ async function record(body,geo,privacyBlocked=false){
   const country=/^[A-Z]{2}$/.test(geo||'')&&geo!=='XX'?geo:'unknown';
   const {event,page,via,screen='unknown',item='',consent}=JSON.parse(body);
   if(consent!==1)return false;
+  const eventKey=payload.eventKey;
   if(!['small','medium','large','unknown'].includes(screen)||typeof item!=='string')return false;
   const listing=event==='outbound'&&Object.hasOwn(listings,item)?item:'';
   if(!pages.has(page)||typeof via!=='string'||via.length>100)return false;
@@ -110,6 +129,7 @@ async function record(body,geo,privacyBlocked=false){
     if(!p||JSON.parse(body).sponsorConsent!==1)return false;
     const at=new Date().toISOString(),slot=JSON.stringify([at.slice(0,13),event,page,via,'unknown','','unknown']);
     if(!rows.has(slot)&&rows.size>=20000)return false;
+    const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
     rows.set(slot,(rows.get(slot)||0)+1);
     const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,durable}));return true;
   }
@@ -132,6 +152,7 @@ async function record(body,geo,privacyBlocked=false){
   const at=new Date().toISOString();
   const slot=JSON.stringify([at.slice(0,13),event,page,via,screen,listing,country]);
   if(!rows.has(slot)&&rows.size>=20000)return false;
+  const claim=claimEvent(eventKey);if(claim!=='new')return claim==='duplicate';
   rows.set(slot,(rows.get(slot)||0)+1);
   const durable=await persist(slot);console.log('NN_TRAFFIC '+JSON.stringify({at,event,page,via,screen,listing,country,durable}));
   return true;

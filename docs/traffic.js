@@ -145,8 +145,10 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
   function send(event,via,item=''){
     if(!permitted())return;
     try{
+      // Fresh random key per consented event only; not stored in browser storage.
+      const eventKey=typeof globalThis.crypto?.randomUUID==='function'?globalThis.crypto.randomUUID():undefined;
       fetch('https://nextnearby-traffic.onrender.com/event',{
-        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,...(event==='view'&&basicAttempted?{afterBasic:1}:{}),...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
+        method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,eventKey,...(event==='view'&&basicAttempted?{afterBasic:1}:{}),...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
     }catch{}
