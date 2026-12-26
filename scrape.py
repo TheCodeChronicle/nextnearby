@@ -367,13 +367,39 @@ BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like G
 _SESSIONS = {}
 
 
+MAX_FETCH_BYTES = 48 * 1024 * 1024
+
+def _bounded(response, limit=None):
+    """Read a bounded response; reject rather than silently truncate."""
+    limit = MAX_FETCH_BYTES if limit is None else limit
+    if not isinstance(limit, int) or limit <= 0:
+        raise ValueError("invalid response size limit")
+    headers = getattr(response, "headers", {})
+    length = headers.get("Content-Length") if headers is not None else None
+    if length is not None:
+        try:
+            declared = int(length)
+        except (ValueError, TypeError):
+            declared = None
+        if declared is not None and declared > limit:
+            raise ValueError("response exceeds size limit")
+    data = bytearray()
+    while len(data) <= limit:
+        chunk = response.read(min(65536, limit + 1 - len(data)))
+        if not chunk:
+            return bytes(data)
+        data.extend(chunk)
+    raise ValueError("response exceeds size limit")
+
+
 def _session(root):
     """One cookie-keeping opener per portal, primed by loading its meeting list first."""
     if root not in _SESSIONS:
         import http.cookiejar
         op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
         try:
-            op.open(urllib.request.Request(root + "/?MeetingviewId=1", headers={"User-Agent": BROWSER_UA}), timeout=60).read()
+            with op.open(urllib.request.Request(root + "/?MeetingviewId=1", headers={"User-Agent": BROWSER_UA}), timeout=60) as response:
+                _bounded(response)
         except Exception as e:
             print(f"  ! could not open {root}: {e}", file=sys.stderr)
         _SESSIONS[root] = op
@@ -387,7 +413,7 @@ def fetch(url):
     # HTTP response. Never retry these municipal denials with another identity.
     if urlsplit(url).hostname in {"wadenc.com", "www.wadenc.com", "www.durhamnc.gov", "durhamnc.gov"}:
         with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as response:
-            return response.read()
+            return _bounded(response)
     if "granicus.com/AgendaViewer" in url:
         # the viewer redirects to an S3 host whose certificate doesn't match; ask S3 by path instead
         class _Stop(urllib.request.HTTPRedirectHandler):
@@ -395,32 +421,32 @@ def fetch(url):
                 return None
         try:
             with urllib.request.build_opener(_Stop).open(urllib.request.Request(url, headers={"User-Agent": BROWSER_UA}), timeout=60) as r:
-                return r.read()
+                return _bounded(r)
         except urllib.error.HTTPError as e:
             loc = e.headers.get("Location") if e.code in (301, 302, 303, 307, 308) else None
             if not loc:
                 raise
             loc = re.sub(r"^https?://([A-Za-z0-9_.\-]+?)\.s3\.amazonaws\.com/", r"https://s3.amazonaws.com/\1/", loc)
             with urllib.request.urlopen(urllib.request.Request(loc, headers={"User-Agent": BROWSER_UA}), timeout=90) as r:
-                return r.read()
+                return _bounded(r)
     if "iqm2.com" in url:
         req = urllib.request.Request(url, headers={"User-Agent": BROWSER_UA})
         with urllib.request.urlopen(req, timeout=90) as r:
-            return r.read()
+            return _bounded(r)
     if "escribemeetings.com" in url:
         root = "/".join(url.split("/")[:3])
         headers = {"User-Agent": BROWSER_UA, "Referer": root + "/?MeetingviewId=1",
                    "Accept": "application/pdf,text/html,*/*;q=0.8", "Accept-Language": "en-US,en;q=0.9"}
         time.sleep(1.0)
         with _session(root).open(urllib.request.Request(url, headers=headers), timeout=60) as r:
-            return r.read()
+            return _bounded(r)
     last = None
     # some town sites refuse unknown agents (403); try a "compatible" agent, then a full browser one
     for headers in ({"User-Agent": UA}, {"User-Agent": COMPAT_UA, "Accept": "*/*"},
                     {"User-Agent": BROWSER_UA, "Accept-Language": "en-US,en;q=0.9"}):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
-                return r.read()
+                return _bounded(r)
         except urllib.error.HTTPError as e:
             if e.code != 403:
                 raise
