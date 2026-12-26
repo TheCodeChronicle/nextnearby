@@ -18,12 +18,24 @@ class ApexTitleTests(unittest.TestCase):
         opener=MagicMock()
         response=opener.open.return_value.__enter__.return_value
         response.status=200
-        response.read.return_value=b"<html>Not a PDF</html>"
+        response.headers={}
+        response.read.side_effect=[b"<html>Not a PDF</html>", b""]
         result=review(self.row("https://www.apexnc.org/DocumentCenter/View/54535/Plan"),opener)
         self.assertEqual(result["status"],"non_pdf")
         self.assertFalse(result["publication_allowed"])
         self.assertFalse(result["content_verified"])
-        response.read.assert_called_once_with(MAX_BYTES+1)
+        self.assertEqual(response.read.call_count,2)
+        self.assertEqual(response.read.call_args_list[0].args[0],65536)
+
+    def test_declared_oversize_skips_body(self):
+        opener=MagicMock()
+        response=opener.open.return_value.__enter__.return_value
+        response.status=200
+        response.headers={"Content-Length":str(MAX_BYTES+1)}
+        result=review(self.row("https://www.apexnc.org/DocumentCenter/View/54535/Plan"),opener)
+        self.assertEqual(result["status"],"size_limit")
+        self.assertEqual(result["declared_bytes"],MAX_BYTES+1)
+        response.read.assert_not_called()
 
 if __name__ == "__main__":
     unittest.main()
