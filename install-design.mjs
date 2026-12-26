@@ -32,6 +32,12 @@ import {join} from 'node:path';
     else if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,footer+'</body>');
    }
    if(!html.includes('nn-polish.js'))html=html.replace(/<\/head>/i,'<script defer src="/nn-polish.js"></script></head>');
+   // Format source-check dates only; preserve machine-readable dates and statuses.
+   html=html.replace(/(Source checked )(\d{4}-\d\d-\d\d)(?=[<\s]|$)/g,(match,label,day)=>{
+    const date=new Date(day+'T12:00:00Z');
+    if(!Number.isFinite(date.getTime())||date.toISOString().slice(0,10)!==day)return match;
+    return label+date.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+   });
    writeFileSync(file,html);
   }
  }
