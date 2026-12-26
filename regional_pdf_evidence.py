@@ -18,10 +18,11 @@ def document_url(url):
     if not safe_origin(url) or any(ord(ch)<32 or ord(ch)==127 for ch in url):
         raise ValueError("Invalid document origin or control character")
     u=urlsplit(url)
-    return u._replace(path=quote(u.path,safe="/%:@!def pdf_text(url):
-    if not safe_origin(url):
-        raise ValueError("Invalid document origin")'()*+,;=-._~"),
-                      query=quote(u.query,safe="%=&/?+:@!
+    return u._replace(path=quote(u.path,safe="/%:@!$&'()*+,;=-._~"),
+                      query=quote(u.query,safe="%=&/?+:@!$'()*;,.-_~"),fragment="").geturl()
+
+def pdf_text(url):
+    url=document_url(url)
     with build_opener(SameOriginRedirect()).open(Request(url,headers={"User-Agent":"NextNearby municipal research"}),timeout=12) as response:
         if response.headers.get_content_type() not in ("application/pdf","application/octet-stream"):
             raise ValueError("Expected PDF response")
