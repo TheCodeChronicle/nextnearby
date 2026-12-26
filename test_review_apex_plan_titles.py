@@ -1,6 +1,9 @@
 import unittest
-from unittest.mock import MagicMock
-from review_apex_plan_titles import match_title, review, MAX_BYTES
+from unittest.mock import MagicMock, patch
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from subprocess import TimeoutExpired
+from review_apex_plan_titles import match_title, review, MAX_BYTES, second_pass
 
 class ApexTitleTests(unittest.TestCase):
     def test_normalization(self):
@@ -49,6 +52,41 @@ class ApexTitleTests(unittest.TestCase):
         self.assertEqual(review(self.row(url),opener,max_bytes=64*1024*1024)["status"],"non_pdf")
         with self.assertRaises(ValueError):
             review(self.row(url),opener,max_bytes=65*1024*1024)
+
+    @patch("review_apex_plan_titles.subprocess.run")
+    @patch("review_apex_plan_titles.extract_text", return_value="Hopson Gateway")
+    def test_extended_text_match_skips_ocr(self, extract, run):
+        text, methods = second_pass(Path("source.pdf"), Path("title.txt"), "", ["hopson gateway"])
+        self.assertEqual(methods, ["extended_text"])
+        self.assertEqual(match_title(text, ["hopson gateway"]), ["hopson gateway"])
+        run.assert_not_called()
+
+    @patch("review_apex_plan_titles.subprocess.run")
+    @patch("review_apex_plan_titles.extract_text", return_value="")
+    def test_ocr_fallback_and_cleanup(self, extract, run):
+        with TemporaryDirectory() as folder:
+            pdf = Path(folder) / "source.pdf"
+            def command(args, **kwargs):
+                if args[0] == "pdftoppm":
+                    (pdf.parent / "scan.png").write_bytes(b"mock")
+                    return MagicMock()
+                return MagicMock(stdout="Hopson Gateway")
+            run.side_effect = command
+            text, methods = second_pass(pdf, pdf.parent / "title.txt", "", ["hopson gateway"])
+            self.assertEqual(methods, ["extended_text", "ocr"])
+            self.assertIn("Hopson Gateway", text)
+            self.assertEqual(run.call_count, 2)
+            self.assertFalse((pdf.parent / "scan.png").exists())
+
+    @patch("review_apex_plan_titles.subprocess.run", side_effect=TimeoutExpired("pdftoppm", 15))
+    @patch("review_apex_plan_titles.extract_text", return_value="")
+    def test_ocr_timeout_remains_unmatched(self, extract, run):
+        with TemporaryDirectory() as folder:
+            pdf = Path(folder) / "source.pdf"
+            text, methods = second_pass(pdf, pdf.parent / "title.txt", "", ["hopson gateway"])
+            self.assertEqual(text, "")
+            self.assertEqual(methods.count("ocr_page_failed"), 2)
+            self.assertEqual(run.call_count, 2)
 
 if __name__ == "__main__":
     unittest.main()
