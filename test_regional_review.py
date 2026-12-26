@@ -12,6 +12,21 @@ from urllib.request import Request
 from urllib.error import HTTPError
 from vass_meeting_documents import discover as vass
 class RegionalTests(unittest.TestCase):
+    def test_inventory_catalog_only(self):
+        from unittest.mock import patch
+        from collect_regional_review import inventory
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "towns").mkdir()
+            (root / "towns" / "configured.json").write_text(json.dumps({
+                "base": "https://example.gov", "display": {"agenda_center": "https://example.gov/agendas"}
+            }), encoding="utf-8")
+            rows = [
+                {"slug": "alamance", "town": "Alamance", "source": "agendas", "reason": "not_onboarded"},
+                {"slug": "configured", "town": "Configured", "source": "agendas", "reason": "not_connected"}
+            ]
+            with patch("collect_regional_review.candidates", return_value=rows), patch("collect_regional_review.SOURCES", []):
+                self.assertEqual(inventory(root), [{"url": "https://example.gov/agendas", "areas": ["Configured"]}])
     def test_links(self):
         base="https://www.vwpnc.org/agenda.aspx"
         html='<a href="/files/agenda.pdf">Planning agenda</a><a href="/files/agenda.pdf#page=2">Agenda</a><a href="https://example.org/agenda.pdf">Agenda</a><a href="/files/menu.pdf">Menu</a>'
