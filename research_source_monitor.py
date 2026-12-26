@@ -193,7 +193,8 @@ def compare_observations(report, previous):
             continue
         observed.add(url)
         old = retained.get(url)
-        current = {key: row[key] for key in ("availability", "http_status", "check_method", "validators") if key in row}
+        current = {key: row[key] for key in ("availability", "http_status", "check_method", "validators",
+                                             "redirect_destination_status", "redirect_candidate", "redirect_query_omitted") if key in row}
         current["checked_at"] = report["checked_at"]
         current["consecutive_failures"] = (old or {}).get("consecutive_failures", 0) + 1 if row["availability"] != "reachable" else 0
         def event(kind):
