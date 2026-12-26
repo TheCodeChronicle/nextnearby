@@ -62,7 +62,11 @@ def inventory(root=ROOT):
         if s["adapter"]:
             result[s["url"]] = {"url": s["url"], "areas": [s["area"]]}
     for row in candidates(root):
-        town = json.loads((root / "towns" / (row["slug"]+".json")).read_text())
+        # Catalog-only places remain in the onboarding queue, not the approved fetch inventory.
+        config_path = root / "towns" / (row["slug"]+".json")
+        if row.get("reason") == "not_onboarded" or not config_path.is_file():
+            continue
+        town = json.loads(config_path.read_text(encoding="utf-8"))
         display = town.get("display", {})
         url = display.get("agenda_center") if row["source"] == "agendas" else display.get("map_page")
         try:
