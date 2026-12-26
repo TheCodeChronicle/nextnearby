@@ -22,7 +22,7 @@
  function recordsForHome(){
    if(!cache||Date.now()>=expires){
     expires=Date.now()+300000;
-    cache=fetch("search/projects.json",{cache:"no-cache"}).then(async response=>{
+    cache=fetch("search/tracking.json",{cache:"no-cache"}).then(async response=>{
      if(!response.ok)throw Error();
      const rows=await response.json();
      if(!Array.isArray(rows)||!rows.length||rows.some(r=>!r.id))throw Error();
