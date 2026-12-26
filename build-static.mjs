@@ -14,6 +14,7 @@ import {localGuides} from './local-guides.mjs';
 import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
 import {businessSearchDescription,businessLocationContext} from './business-search-content.mjs';
 import {contentReview} from './seo-content-review.mjs';
+import {generatedGraph} from './seo-structured.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
@@ -120,18 +121,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const datePart=k=>evidenceDate.find(p=>p.type===k).value;
  const evidenceAsOf=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
  const seen=new Set();
- function page(route,title,description,body,crumbs){
+ function page(route,title,description,body,crumbs,record){
   const folder=join('docs',route);
   fs.mkdirSync(folder,{recursive:true});
   const target=join(folder,'index.html');
   if(fs.existsSync(target)&&!readFileSync(target,'utf8').includes('data-nn-seo-generated'))throw Error('SEO route conflict: '+route);
   const url=publicUrl(route+'/');
-  const schema={'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:crumbs.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:link}))};
-  const graph={'@context':'https://schema.org','@graph':[
-   {'@type':'WebSite','@id':base+'/#website',url:base+'/',name:'NextNearby'},
-   {...schema,'@id':url+'#breadcrumbs'},
-   {'@type':/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')||body.includes('class="nn-cards"')||route==='local'?'CollectionPage':'WebPage','@id':url+'#page',url,name:title,description,inLanguage:'en-US',isPartOf:{'@id':base+'/#website'},breadcrumb:{'@id':url+'#breadcrumbs'}}
-  ]};
+  const graph=generatedGraph({base,url,route,title,description,crumbs,record,collection:/class="hero"[\s\S]*<ul>/.test(body)&&!body.includes('<article>')||body.includes('class="nn-cards"')||route==='local'});
   writeFileSync(target,'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc(title)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+esc(url)+'"><meta name="twitter:card" content="summary"><meta property="og:locale" content="en_US"><meta property="og:site_name" content="NextNearby"><meta property="og:type" content="website"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><link rel="icon" href="/nextnearby-icon-v2.svg"><link rel="stylesheet" href="/premium.css"><link rel="stylesheet" href="/premium-explore.css"><script type="application/ld+json">'+json(graph)+'</script></head><body class="premium-explore" data-nn-seo-generated><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a></header><main><nav aria-label="Breadcrumb">'+crumbs.map(([n,l])=>'<a href="'+esc(l)+'">'+esc(n)+'</a>').join(' / ')+'</nav>'+body+'</main><footer><a href="/">Home</a> · <a href="/business-verification/">Business directory</a> · <a href="/counties/">Counties</a><p>Public records may be incomplete. Status is based on the cited source, not a guarantee of opening.</p></footer></div></body></html>');
  }
  source=source.replace(/<article\b([^>]*?)>([\s\S]*?)<\/article>/gi,(whole,attrs,body)=>{
@@ -145,7 +141,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
    const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
    if(!paragraphs||!links)return whole;
-   page(route,label+' — '+place+', NC | NextNearby','Read the sourced development update for '+label+' in '+place+', North Carolina.','<section class="hero"><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded development update</h2>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the cited source for current status.</p></article><p><a href="/business-verification/#development-updates">Original development directory</a></p>',[['Home',base+'/'],['Developments',publicUrl('developments/')],[label,publicUrl(route+'/')]]);
+   page(route,label+' — '+place+', NC | NextNearby','Read the sourced development update for '+label+' in '+place+', North Carolina.','<section class="hero"><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Recorded development update</h2>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the cited source for current status.</p></article><p><a href="/business-verification/#development-updates">Original development directory</a></p>',[['Home',base+'/'],['Developments',publicUrl('developments/')],[label,publicUrl(route+'/')]],{name:label,town:place});
    extraRoutes.add(route);developments.push({route,label,place});
    return whole.replace('</article>','<p><a href="/'+route+'/">Full development update &rarr;</a></p></article>');
   }
@@ -162,7 +158,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   // Reuse only known text and HTTPS source links, not arbitrary embedded HTML.
   const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
   const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
-  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p>'+context+'</section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+businessEvidence(evidenceRegistry.get(id),evidenceAsOf,esc)+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]]);
+  page(route,label+' in '+place+', NC | NextNearby',desc,'<section class="hero"><p class="eyebrow">BUSINESS DEVELOPMENT RECORD</p><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p>'+context+'</section><article><h2>Recorded status</h2><p><strong>'+esc(state)+'</strong></p>'+paragraphs+businessEvidence(evidenceRegistry.get(id),evidenceAsOf,esc)+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the original source for the latest status. A proposal, approval or announcement does not guarantee an opening.</p></article><p><a href="/business-verification/#'+id+'">Original directory record</a>'+(townId?' · <a href="/'+townId+'/">More developments in '+esc(place)+'</a>':'')+'</p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')],[label,publicUrl(route+'/')]],{name:label,town:place});
   records.push({id,label,place,state,status});
   return whole.replace('</article>','<p><a data-nn-detail href="/'+route+'/">Full business record &rarr;</a></p></article>');
  });
@@ -356,7 +352,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
   const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
-  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported stage</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]]);
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported stage</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original record source</a></li>'+openingLink+'</ul><p>Public records may overlap or change. A planning approval does not establish construction or a business opening.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town});
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
  // Enrich only the deployment copy, leaving the observation archive unchanged.
