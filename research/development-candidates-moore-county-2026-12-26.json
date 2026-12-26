@@ -1,0 +1,38 @@
+{
+  "as_of": "2026-12-26",
+  "records": [
+    {
+      "name": "NC 211 farm market and food processing facility",
+      "jurisdiction": "moore-county",
+      "address": "6201 NC Highway 211, West End area",
+      "parcel_id": "00016283",
+      "source": "https://sandhillssentinel.com/on-the-moo-ve-proposed-farm-to-market-business-advances/",
+      "additional_sources": [
+        "https://mooreconc.portal.civicclerk.com/event/2479/files/agenda/3047",
+        "https://www.thepilot.com/classifieds/legal_notices/2-public-hearings/ad_a10858e4-83e3-54a9-8136-2778a5806c9c.html",
+        "https://sandhills.news/2026/11/19/moore-county-west-end-food-store-disband-flock-camera-committee/"
+      ],
+      "reported_stage": "Local reporting indicates conventional rezoning RA-40 to B-1 approved November 17 2026 for approximately 2.33 acres; site plan and engineering approvals remain unverified. Official final decision record pending review.",
+      "event_date": "2026-11-17",
+      "opening_verified": false,
+      "source_freshness": "Sources reviewed December 26 2026",
+      "publication_status": "hold_pending_primary_verification"
+    },
+    {
+      "name": "West End 134-unit apartment proposal",
+      "jurisdiction": "moore-county",
+      "address": "8003 NC Highway 211, West End",
+      "parcel_id": "00026090",
+      "source": "https://www.moorecountync.gov/m/newsflash/Home/Detail/393",
+      "additional_sources": [
+        "https://sandhillssentinel.com/commissioners-reject-134-unit-apartment-complex-near-west-end/",
+        "https://star1025fm.com/moore-county-rejects-134-unit-west-end-apartment-proposal/"
+      ],
+      "reported_stage": "Official notice confirms RA-5 to MF-CZ request; local reporting indicates denial October 20 2026 of 134-unit proposal on approximately 11.73 acres. Official final decision record pending review; do not list as coming soon.",
+      "event_date": "2026-10-20",
+      "opening_verified": false,
+      "source_freshness": "Sources reviewed December 26 2026",
+      "publication_status": "hold_pending_primary_verification"
+    }
+  ]
+}
