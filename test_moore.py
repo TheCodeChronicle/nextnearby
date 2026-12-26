@@ -13,6 +13,26 @@ BASE = "https://www.townofcarthage.org"
 
 
 class MooreCountyTests(unittest.TestCase):
+    def test_civicclerk_pagination_and_identity(self):
+        import civicclerk
+        from urllib.parse import parse_qs
+        since, until = date(2026, 12, 1), date(2027, 1, 1)
+        def pages(url):
+            offset = int(parse_qs(urlsplit(url).query)["$skip"][0])
+            return {"value": [{"id": offset+1}] if offset < 2 else []}
+        self.assertEqual([r["id"] for r in civicclerk.fetch_events("pinehurstnc", since, until, pages)], [1,2])
+        with self.assertRaisesRegex(RuntimeError, "Repeated"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":[{"id":1}]})
+        with self.assertRaisesRegex(RuntimeError, "identity"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":[{"id":"bad"}]})
+        with self.assertRaisesRegex(RuntimeError, "response"):
+            civicclerk.fetch_events("pinehurstnc", since, until, lambda _: {"value":{}})
+        event = dict(id=1,categoryName="Planning Board",startDateTime="2026-12-10T18:00:00Z",
+                     publishedFiles=[dict(type="Agenda",fileId=2)])
+        self.assertEqual(len(civicclerk.listings([event],"pinehurstnc",["Planning Board"])),1)
+        self.assertFalse(civicclerk.listings([dict(event,startDateTime="2026-02-30")],"pinehurstnc",["Planning Board"]))
+        self.assertFalse(civicclerk.listings([dict(event,publishedFiles=[dict(type="Agenda",fileId="bad")])],"pinehurstnc",["Planning Board"]))
+
     def test_carthage_date_formats_and_invalid_links(self):
         paths = ["/boc-files/boc-agenda-packet_january-20-2026.pdf",
                  "/planning-board/agendas/agenda-packet-11-6-2026.pdf",
