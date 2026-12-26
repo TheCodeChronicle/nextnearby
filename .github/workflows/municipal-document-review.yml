@@ -41,7 +41,10 @@ jobs:
         run: python3 collect_moore_civicclerk.py --output "$RUNNER_TEMP/moore-civicclerk-review.json"
       - name: Review county CivicClerk agenda PDFs
         if: github.event_name != 'pull_request'
-        run: python3 moore_civicclerk_pdf_review.py --input "$RUNNER_TEMP/moore-civicclerk-review.json" --output "$RUNNER_TEMP/moore-civicclerk-pdf-review.json"
+        run: |
+          offset=$(( (GITHUB_RUN_NUMBER - 55) * 4 ))
+          if [ "$offset" -lt 0 ]; then offset=0; fi
+          python3 moore_civicclerk_pdf_review.py --input "$RUNNER_TEMP/moore-civicclerk-review.json" --output "$RUNNER_TEMP/moore-civicclerk-pdf-review.json" --offset "$offset"
       - name: Validate newly discovered Moore meeting PDFs
         if: github.event_name != 'pull_request'
         run: python3 moore_pdf_review.py --input "$RUNNER_TEMP/moore-meeting-review.json" --output "$RUNNER_TEMP/moore-pdf-review.json"
