@@ -28,6 +28,30 @@ export function dailyPaths(inventory,now){
  if(hubs.length)paths.add(hubs[day%hubs.length]+'/');
  return [...paths];
 }
+// Keep the legacy sample selector for compatibility; expand using bounded, validated paths.
+export function expandedPaths(inventory,now){
+ const paths=new Set(dailyPaths(inventory,now)),day=Math.floor(now/86400000);
+ const groups={town:[/^[a-z0-9-]+$/,5],county:[/^counties\/[a-z-]+$/,4],business:[/^businesses\/[a-z0-9-]+$/,6],development:[/^developments\/[a-z0-9-]+$/,5],project:[/^project\/[a-f0-9]{32}$/,6],center:[/^centers\/[a-z0-9-]+$/,3],transportation:[/^transportation\/[a-z-]+$/,3]};
+ if(!inventory||typeof inventory!=='object')return [...paths];
+ for(const [kind,[shape,count]] of Object.entries(groups)){
+  const source=Array.isArray(inventory[kind])?inventory[kind]:[];
+  const choices=[...new Set(source.filter(x=>typeof x==='string'&&x.length<=150&&shape.test(x)))].sort();
+  if(!choices.length)continue;
+  const start=((day*count)%choices.length+choices.length)%choices.length;
+  for(let i=0;i<Math.min(count,choices.length);i++)paths.add(choices[(start+i)%choices.length]+'/');
+ }
+ return [...paths].slice(0,48);
+}
+export function indexingAction(x){
+ if(x.status!==200||!x.verdict)return {kind:'unavailable',action:'Retry inspection; check API quota or access. No indexing verdict is available.'};
+ if(x.robots==='DISALLOWED'||x.indexing?.startsWith('BLOCKED'))return {kind:'blocked',action:'Review robots.txt, HTTP headers and meta robots. Remove unintended restrictions only.'};
+ if(x.fetch&&x.fetch!=='SUCCESSFUL'&&!x.fetch.includes('UNSPECIFIED'))return {kind:'fetch',action:'Check the live URL response, redirects and server errors before requesting indexing.'};
+ if((x.google&&x.google!==base+x.path.slice(1))||(x.declared&&x.declared!==base+x.path.slice(1)))return {kind:'canonical',action:'Compare declared and Google-selected canonicals; align sitemap and internal links.'};
+ if(x.verdict==='PASS')return {kind:'indexed',action:'Keep the page accessible and its source-linked content current.'};
+ if(/unknown to google|discovered.*not indexed/i.test(x.coverage||''))return {kind:'discovery',action:'Verify the URL is in the production sitemap and linked from relevant hubs; request indexing in Search Console for priority pages.'};
+ if(/crawled.*not indexed/i.test(x.coverage||''))return {kind:'quality',action:'Review distinct useful content, duplication and internal links; indexing is not guaranteed.'};
+ return {kind:'review',action:'Open URL Inspection in Search Console and review the specific coverage reason.'};
+}
 export async function inspect(access,request,now=Date.now()){
  async function call(url,body){
   try{
@@ -44,13 +68,19 @@ export async function inspect(access,request,now=Date.now()){
   const response=await request(base+'discovery-sample.json',{method:'GET'});
   if(response.ok)inventory=await response.json();
  }catch{}
- const paths=dailyPaths(inventory,now);
+ const paths=expandedPaths(inventory,now);
  summary.expanded=paths.length>=11;
- summary.urls=await Promise.all(paths.map(async path=>{
+ summary.urls=[];
+ for(let offset=0;offset<paths.length;offset+=4){
+ const batch=await Promise.all(paths.slice(offset,offset+4).map(async path=>{
  const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:base,languageCode:'en-US'});
  const x=r.value?.inspectionResult?.indexStatusResult||{};
  return {path:'/'+path,status:r.status,verdict:safe(x.verdict),coverage:safe(x.coverageState),crawl:safe(x.lastCrawlTime),fetch:safe(x.pageFetchState),robots:safe(x.robotsTxtState),indexing:safe(x.indexingState),google:canonical(x.googleCanonical),declared:canonical(x.userCanonical)};
  }));
+ summary.urls.push(...batch.map(x=>({...x,diagnostic:indexingAction(x)})));
+ if(batch.some(x=>x.status===429))break;
+ }
+ summary.planned=paths.length;
  return summary;
 }
 export async function snapshot(request,summary){
@@ -62,8 +92,8 @@ export async function snapshot(request,summary){
 }
 export async function monitor(access,request,performance){
  const prior=await snapshot(request).catch(()=>null);
- if(prior?.version===10&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:10,checked:new Date().toISOString(),...await inspect(access,request),performance};
+ if(prior?.version===11&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
+ const summary={version:11,checked:new Date().toISOString(),...await inspect(access,request),performance};
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
   const prev=previous.get(x.path);

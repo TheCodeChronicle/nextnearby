@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyPaths,inspect,windowPT,monitor} from './seo-monitor.mjs';
+import {dailyPaths,expandedPaths,indexingAction,inspect,windowPT,monitor} from './seo-monitor.mjs';
 test('Pacific day boundary, sitemap matching and unavailable inspections',async()=>{
  const now=Date.parse('2026-12-20T02:00:00Z');
  assert.deepEqual(windowPT(now),{start:'2026-06-23',end:'2026-12-19'});
@@ -14,7 +14,8 @@ test('Pacific day boundary, sitemap matching and unavailable inspections',async(
  return Response.json({inspectionResult:{indexStatusResult:{verdict:'PASS',googleCanonical:base+'?private=test'}}});
  },now);
  assert.equal(out.sitemap.reported,6);assert.equal(out.urls[0].google,base);
- assert.equal(out.urls.filter(x=>x.status===429).length,5);
+ assert.equal(out.urls.filter(x=>x.status===429).length,3);
+ assert.equal(out.planned,6);
  assert(!JSON.stringify(out).includes('private'));
 });
 test('recent monitor snapshot avoids Google calls',async t=>{
@@ -22,7 +23,7 @@ test('recent monitor snapshot avoids Google calls',async t=>{
  process.env.NN_SUPABASE_URL='https://sample.supabase.co';
  t.after(()=>{if(before)process.env.NN_SUPABASE_URL=before;else delete process.env.NN_SUPABASE_URL});
  let calls=0;
- const prior={version:10,checked:new Date().toISOString(),urls:[]};
+ const prior={version:11,checked:new Date().toISOString(),urls:[]};
  const result=await monitor('synthetic',async url=>{calls++;assert(url.includes('nn_seo_monitor'));return Response.json([{summary:prior}])},{});
  assert.deepEqual(result,prior);assert.equal(calls,1);
 });
@@ -37,7 +38,7 @@ test('daily inspection pool accepts only production paths and separates public a
  assert.equal(opts.headers.Authorization,'Bearer synthetic');
  return Response.json({});
  },0);
- assert.equal(result.urls.length,11);
+ assert.equal(result.urls.length,expandedPaths(inventory,0).length);
 });
 test('transportation sample uses only valid canonical county paths',()=>{const paths=dailyPaths({transportation:['../private','transportation/wake']},0);assert(paths.includes('transportation/'));assert(paths.includes('transportation/wake/'));assert(!paths.some(x=>x.includes('..')));});
 
@@ -47,4 +48,13 @@ test('center and discovery inspection rotates through approved public routes onl
  assert(dailyPaths(inventory,86400000).includes('centers/two/'));
  assert(dailyPaths(inventory,86400000).includes('radar/'));
  assert(!dailyPaths(inventory,86400000).some(x=>x.includes('private')||x.includes('dashboard')));
+});
+
+test('expanded inspections are bounded and reject unsafe inventory paths',()=>{
+ const inventory={town:Array.from({length:100},(_,i)=>'town-'+i),business:Array.from({length:100},(_,i)=>'businesses/item-'+i),project:['project/'+'a'.repeat(32),'../private']};
+ const first=expandedPaths(inventory,0);assert(first.length>dailyPaths(inventory,0).length);assert(first.length<=48);assert.equal(first.length,new Set(first).size);assert(!first.some(x=>x.includes('..')));assert.notDeepEqual(first,expandedPaths(inventory,86400000));
+});
+test('diagnostics distinguish discovery, fetch, canonical, quality and unavailable results',()=>{
+ const row={path:'/town/',status:200,verdict:'NEUTRAL'};
+ for(const [fields,kind] of [[{coverage:'URL is unknown to Google'},'discovery'],[{coverage:'Crawled - currently not indexed'},'quality'],[{robots:'DISALLOWED'},'blocked'],[{fetch:'NOT_FOUND'},'fetch'],[{google:'https://nextnearby.onrender.com/other/'},'canonical'],[{status:429},'unavailable'],[{verdict:'PASS'},'indexed']])assert.equal(indexingAction({...row,...fields}).kind,kind);
 });

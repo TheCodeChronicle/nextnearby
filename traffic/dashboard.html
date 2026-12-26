@@ -872,14 +872,14 @@ function presentMonitor(data){
  if(Object.keys(data.failures||{}).length)node('p','Incomplete retrieval · '+Object.entries(data.failures).map(([k,v])=>k+' '+v).join(', ')+'. Retry after the cache refresh.',box);
  if(data.incomplete)node('p','Preliminary data from '+data.incomplete+' · Pacific time.',box);
  if(!monitor){node('p','Index checks unavailable. Performance retrieval is separate.',box);return}
- const m=monitor.sitemap,urls=monitor.urls||[],ok=urls.filter(x=>x.verdict==='PASS'),unknown=urls.filter(x=>x.coverage?.includes('unknown to Google')),failed=urls.filter(x=>x.status!==200||!x.verdict);
+ const m=monitor.sitemap,urls=monitor.urls||[],failed=urls.filter(x=>x.status!==200||!x.verdict),ok=urls.filter(x=>x.status===200&&x.verdict==='PASS'),unknown=urls.filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS'&&/unknown to google/i.test(x.coverage||''));
  const when=s=>s?new Date(s).toLocaleString():'not reported';
  node('h3','Can people find your pages on Google?',box);
  node('p','Checked '+when(monitor.checked)+' · '+(monitor.permission||'property check unavailable')+(monitor.unsaved?' · snapshot could not be saved':'')+' · up to 6 hours between checks while running. Sleep may delay updates.',box);
  const cards=node('div','',box);cards.className='indexCards';
  for(const [k,v] of [['Indexed',ok.length],['Unknown to Google',unknown.length],['Other verdicts',urls.length-ok.length-unknown.length-failed.length],['Unavailable',failed.length]])seoMetric(cards,k,v);
  node('p',ok.length+' of '+urls.length+' sampled pages are indexed. This is not the total for your entire website.',box);
- node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Priority pages plus a daily rotation of one town, county, business, development and project.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
+ node('small','Sample only · '+urls.length+' checks. '+(monitor.expanded?'Priority pages plus rotating town, county, business, development and project groups.':'Limited sample. The full list was unavailable.')+' Submitted URLs are not an indexed count.',box);
  if(monitor.history?.length){
  const log=node('details','',box);node('summary','Daily inspection history · up to 14 days',log);
  node('small','UTC days. The sample changes daily. These are counts for each sample, not sitewide trends.',log);
@@ -887,7 +887,8 @@ function presentMonitor(data){
  }
  node('h3','Production sitemap',box);
  node('p',monitor.sitemapStatus!==200?'Sitemap list unavailable · '+monitor.sitemapStatus:m?m.reported+' submitted URLs · '+m.errors+' errors · '+m.warnings+' warnings · '+(m.pending?'pending':'processed')+' · submitted '+when(m.submitted)+' · last read '+when(m.read):'The production sitemap was absent from the returned list.',box);
- const details=node('details','',box);node('summary','Inspect URL results and canonicals',details);
+ if(monitor.planned>urls.length)node('p','Inspection stopped early (for example, API rate limiting). '+urls.length+' of '+monitor.planned+' planned requests completed.',box);
+ const details=node('details','',box);node('summary','Inspect URL results and recommended fixes',details);
  for(const x of urls){
  const row=node('article','',details);node('b',x.path,row);
  if(x.previous)node('p','Changed since last check · '+x.previous+' → '+x.verdict,row);
@@ -896,6 +897,7 @@ function presentMonitor(data){
  }
  node('p',[x.coverage||'Inspection unavailable',x.verdict||'HTTP '+x.status,x.fetch,x.robots,x.indexing].filter(Boolean).join(' · '),row);
  node('small','Last crawl '+when(x.crawl)+' · Declared '+(x.declared||'—')+' · Google '+(x.google||'—'),row);
+ if(x.diagnostic?.action)node('p','Recommended action: '+x.diagnostic.action,row);
  }
  node('h3','What should I work on next?',box);const list=node('ul','',box);
  const add=t=>node('li',t,list);
