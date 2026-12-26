@@ -45,11 +45,27 @@ try:
                 assert visible==(0 if name=='overview' else 1),(width,name,visible)
             page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('#commandDirectory').is_visible()
-            page.locator('#workspaceSelectFallback summary').click()
-            page.locator('#workspaceSelect').select_option('traffic')
-            assert page.locator('[data-owner-tab="traffic"]').get_attribute('aria-current')=='page'
-            page.locator('#workspaceHome').click()
-            page.locator('#workspaceSelectFallback summary').click()
+            if width<=600:
+                assert page.locator('#workspaceSelectFallback').is_hidden()
+                nav=page.locator('#workspaceNav')
+                assert nav.evaluate("n=>getComputedStyle(n).position")=='fixed'
+                assert nav.evaluate("n=>Math.abs(n.getBoundingClientRect().bottom-innerHeight)<=2")
+                page.locator('#ownerMoreToggle').click()
+                assert page.locator('#ownerMore').is_visible()
+                assert page.evaluate("el('ownerMore').getBoundingClientRect().bottom<=el('workspaceNav').getBoundingClientRect().top")
+                page.keyboard.press('Escape')
+                assert page.locator('#ownerMore').is_hidden()
+                page.locator('[data-owner-tab="traffic"]').click()
+                assert page.locator('[data-owner-tab="traffic"]').get_attribute('aria-current')=='page'
+                page.evaluate("window.scrollTo(0,document.scrollingElement.scrollHeight)")
+                assert nav.evaluate("n=>Math.abs(n.getBoundingClientRect().bottom-innerHeight)<=2")
+                assert page.evaluate("parseFloat(getComputedStyle(document.body).paddingBottom)>=el('workspaceNav').getBoundingClientRect().height")
+                page.locator('[data-owner-tab="overview"]').click()
+            else:
+                page.locator('#workspaceSelectFallback summary').click()
+                page.locator('#workspaceSelect').select_option('traffic')
+                assert page.locator('[data-owner-tab="traffic"]').get_attribute('aria-current')=='page'
+                page.locator('[data-owner-tab="overview"]').click()
             # Exercise the new overview with deterministic aggregate fixtures.
             page.evaluate("""()=>{
                 checkedAt=Date.parse('2026-12-24T17:00:00Z');
