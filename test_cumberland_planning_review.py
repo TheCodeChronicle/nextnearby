@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
-from cumberland_planning_documents import discover, HOST
+from cumberland_planning_documents import discover, discover_inline, HOST
 from municipal_source_priorities import candidates, shared_sources
 from collect_cumberland_review import collect
 
@@ -23,6 +23,14 @@ class SourceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             discover(HTML, "https://example.com/")
 
+    def test_inline_notice_distinct_cases(self):
+        html = '<h3>Rezoning ZON-26-0048</h3><button>Public hearing ZON-26-0061</button><h4>Zoning ZON-26-0048</h4>'
+        rows = discover_inline(html, BASE)
+        self.assertEqual([r["case_ids"] for r in rows], [["ZON-26-0048"], ["ZON-26-0061"]])
+        self.assertEqual(len({r["candidate_key"] for r in rows}), 2)
+        self.assertTrue(all(r["review_required"] for r in rows))
+        self.assertEqual(discover_inline(html, "https://example.com/"), [])
+
     def test_shared_collection(self):
         with TemporaryDirectory() as temp:
             root = Path(temp)
@@ -35,9 +43,9 @@ class SourceTests(unittest.TestCase):
             sources = shared_sources(candidates(root))
             self.assertEqual(len(sources), 1)
             self.assertEqual(sources[0]["towns"], ["godwin", "wade"])
-            report = collect(root, loader=lambda url: HTML)
+            report = collect(root, loader=lambda url: HTML + '<h3>Rezoning ZON-26-0061</h3>')
             self.assertFalse(report["publication_allowed"])
-            self.assertEqual(report["record_count"], 1)
+            self.assertEqual(report["record_count"], 2)
             self.assertIsNone(report["records"][0]["jurisdiction"])
             self.assertEqual(report["records"][0]["potential_service_areas"], ["godwin", "wade"])
             self.assertEqual(report["records"][0]["review_status"], "pending_manual_review")
