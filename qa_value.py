@@ -96,6 +96,9 @@ def main():
             # NN-UI-03: generated town highlights, progressive enhancement and personalization.
             section=page.locator("#nn-local-highlights")
             assert section.count()==1
+            assert page.locator("#nn-local-research .nn-discovery-more").count()==1
+            assert page.locator("#nn-local-research .nn-discovery-more").evaluate("e=>!e.open")
+            assert page.evaluate("document.querySelector('#nn-local-highlights').compareDocumentPosition(document.querySelector('#nn-local-research')) & Node.DOCUMENT_POSITION_FOLLOWING")
             cards=section.locator(".nn-town-card")
             assert cards.count()>=2
             assert cards.first.get_attribute("data-town-slug")=="clayton"
@@ -108,7 +111,12 @@ def main():
             assert section.locator(".nn-town-card:visible").count()==0
             assert "No featured towns match" in section.locator("#nn-town-results").inner_text()
             query.fill("")
-            assert section.locator(".nn-town-card:visible").count()==cards.count()
+            assert section.locator(".nn-town-card:visible").count()==min(3,cards.count())
+            if cards.count()>3:
+                section.locator(".nn-town-more").click()
+                assert section.locator(".nn-town-card:visible").count()==cards.count()
+                section.locator(".nn-town-more").click()
+                assert section.locator(".nn-town-card:visible").count()==3
             for width,columns in ((320,1),(390,1),(768,2),(1440,3)):
                 page.set_viewport_size({"width":width,"height":844})
                 for theme in ("light","dark"):

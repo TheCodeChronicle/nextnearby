@@ -73,6 +73,7 @@ jobs:
         run: |
           python rebuild_cached.py
           python publish_regions.py
+          python publish_saved.py
           python publish_search.py
           python publish_map.py
           python publish_business_registry.py
@@ -106,6 +107,7 @@ jobs:
       - run: python -m pip install playwright==1.56.0
       - run: python -m playwright install --with-deps webkit
       - run: python rebuild_cached.py
+      - run: python publish_saved.py
       - run: python publish_map.py
       - run: python qa_seo.py webkit
       - run: python publish_search.py
