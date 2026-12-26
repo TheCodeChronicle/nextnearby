@@ -5,6 +5,12 @@
 #home-updates:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:14px}
 #home-updates strong{color:var(--ink)}
 #home-updates span{font-weight:650}
+/* Keep asynchronous notification changes below the primary navigation from
+   resizing its badge or changing the bottom navigation's fixed footprint. */
+.bottom-nav .update-badge{font-variant-numeric:tabular-nums;min-width:24px;text-align:center;pointer-events:none}
+#community-status{min-height:2.8em;overflow-wrap:anywhere}
+@media(min-width:800px){#community-status{min-height:1.5em}}
+
 .bottom-nav a{position:relative}
 .update-badge{position:absolute;top:0;left:54%;background:var(--brand);color:var(--panel);font-size:11px;line-height:17px;min-width:17px;border-radius:12px;padding:0 4px;text-align:center}
 #update-inbox{scroll-margin-top:82px}
