@@ -78,8 +78,8 @@ with sync_playwright() as p:
    assert probe.locator("#independent-results article").count()==80
    probe.get_by_role("button",name="Show more business listings (5)").click()
    assert probe.locator("#independent-results article").count()==85
-   probe.locator("#project-query").fill("QA Independent 1")
-   assert probe.locator("#independent-results article").count()==11
+   probe.locator("#project-query").fill("QA Independent 84")
+   assert probe.locator("#independent-results article").count()==1
    probe.locator("#project-query").fill("QA Independent")
    assert probe.locator("#independent-results article").count()==40
    assert probe.evaluate("document.documentElement.scrollWidth")<=width
