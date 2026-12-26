@@ -1,4 +1,5 @@
 """Bounded Apex plan title review. Matching text is evidence, not publication approval."""
+import argparse
 import hashlib
 import json
 import re
@@ -43,7 +44,9 @@ def match_title(text, phrases):
     normalized = " " + normalize(text) + " "
     return [p for p in phrases if " " + normalize(p) + " " in normalized]
 
-def review(row, opener):
+def review(row, opener, max_bytes=MAX_BYTES):
+    if not isinstance(max_bytes, int) or not 1 <= max_bytes <= 64 * 1024 * 1024:
+        raise ValueError("Invalid document byte budget")
     key = row["record_key"]
     original = row["original_url"]
     candidate = row.get("document_availability_evidence", {}).get("candidate_url")
@@ -59,18 +62,18 @@ def review(row, opener):
                 return {**result, "status": "http_review", "http_status": response.status}
             # Stream into bounded memory in chunks, with a total elapsed-time cap.
             declared = response.headers.get("Content-Length")
-            if declared and declared.isdecimal() and int(declared) > MAX_BYTES:
+            if declared and declared.isdecimal() and int(declared) > max_bytes:
                 return {**result, "status": "size_limit", "declared_bytes": int(declared)}
             chunks, total, started = [], 0, time.monotonic()
             while True:
                 if time.monotonic() - started > 45:
                     return {**result, "status": "download_time_limit"}
-                chunk = response.read(min(65536, MAX_BYTES + 1 - total))
+                chunk = response.read(min(65536, max_bytes + 1 - total))
                 if not chunk:
                     break
                 chunks.append(chunk)
                 total += len(chunk)
-                if total > MAX_BYTES:
+                if total > max_bytes:
                     return {**result, "status": "size_limit"}
             data = b"".join(chunks)
         if not data.startswith(b"%PDF-"):
@@ -94,7 +97,7 @@ def review(row, opener):
     except (URLError, OSError, ValueError, subprocess.SubprocessError):
         return {**result, "status": "manual_review"}
 
-def run():
+def run(max_bytes=MAX_BYTES):
     inventory = json.loads(INVENTORY.read_text())
     if inventory.get("publication_allowed") is not False:
         raise ValueError("Missing review hold")
@@ -104,9 +107,12 @@ def run():
     opener = build_opener(ProxyHandler({}), NoRedirect(), HTTPSHandler(context=ssl.create_default_context()))
     results = []
     for row in rows:
-        results.append(review(row, opener))
+        results.append(review(row, opener, max_bytes=max_bytes))
         time.sleep(1)
     return {"publication_allowed": False, "records": results}
 
 if __name__ == "__main__":
-    print(json.dumps(run(), indent=2))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--large-document-review", action="store_true", help="Allow up to 64 MiB per official candidate document")
+    args = parser.parse_args()
+    print(json.dumps(run(max_bytes=64 * 1024 * 1024 if args.large_document_review else MAX_BYTES), indent=2))
