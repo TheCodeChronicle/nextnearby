@@ -13,7 +13,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:707",
@@ -35,7 +45,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:710",
@@ -79,7 +99,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:714",
@@ -123,7 +153,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:719",
@@ -145,7 +185,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:721",
@@ -156,7 +206,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:722",
@@ -200,7 +260,17 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     },
     {
       "record_key": "fid:729",
@@ -222,7 +292,25 @@
       "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
       "review_run": 52025659119,
       "status_change_allowed": false,
-      "publication_allowed": false
+      "publication_allowed": false,
+      "repair_execution": {
+        "dataset_path": "data/apex/projects.json",
+        "field": "link",
+        "commit": "b08cef5d7886d02fdb5e257ab0cc441f03056479",
+        "preservation_commit": "7c859ae0bf7129b240d0362df18aa21caf193db4",
+        "dataset_link_confirmed": true,
+        "production_deploy_commit_confirmed": true,
+        "public_page_verified": false,
+        "claim_verified": false
+      }
     }
-  ]
+  ],
+  "execution_summary": {
+    "applied_dataset_links": 8,
+    "remaining_candidate_links": 11,
+    "existing_direct_links": 1,
+    "claim_changes": 0,
+    "publication_workflow_test_run": 52026453011,
+    "publication_workflow_complete": false
+  }
 }
