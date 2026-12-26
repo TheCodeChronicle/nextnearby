@@ -1,5 +1,6 @@
 """Bounded PDF text evidence extraction for review only; never publishes projects."""
 import re
+from collections import Counter
 import subprocess
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -65,4 +66,6 @@ def enrich(report,loader=pdf_text,limit=MAX_DOCUMENTS):
                 row["pdf_evidence_status"]="extraction_error"
                 row["pdf_evidence_error"]=type(exc).__name__
         rows.append(row)
-    return dict(report,records=rows,pdf_extraction_attempted=attempted)
+    return dict(report,records=rows,pdf_extraction_attempted=attempted,
+                pdf_extraction_outcomes=dict(Counter(r['pdf_evidence_status'] for r in rows)),
+                pdf_evidence_snippet_count=sum(len(r.get('pdf_evidence',[])) for r in rows))
