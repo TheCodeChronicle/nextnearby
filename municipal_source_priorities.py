@@ -50,6 +50,18 @@ def candidates(root=ROOT):
                          "last_checked": state.get("agenda_checked" if kind == "agendas" else "project_checked"),
                          "last_success": state.get("agenda_success" if kind == "agendas" else "project_success"),
                          "record_count": len(records), "candidate_links": links})
+    # Catalog-only municipalities must appear in the onboarding queue too.
+    configured = {p.stem for p in (root / "towns").glob("*.json")}
+    for key, place in read(root / "regions.json").get("places", {}).items():
+        slug = key.removeprefix("nc-")
+        if place.get("type") != "municipality" or slug in configured:
+            continue
+        for kind in ("agendas", "projects"):
+            rows.append({"slug": slug, "town": place["name"], "county": place.get("primary_county"),
+                         "source": kind, "adapter": "none", "reason": "not_onboarded",
+                         "recorded_coverage": "unknown", "last_checked": None, "last_success": None,
+                         "record_count": len(read(root / "data" / slug / "projects.json")),
+                         "candidate_links": []})
     return sorted(rows, key=lambda r: (r["record_count"], r["slug"], r["source"]))
 
 def shared_sources(rows):
