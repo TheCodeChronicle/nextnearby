@@ -3,7 +3,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
 from cumberland_planning_documents import discover, discover_inline, HOST
-from municipal_source_priorities import candidates, shared_sources
+from municipal_source_priorities import candidates, shared_sources, report
 from collect_cumberland_review import collect
 
 BASE = "https://" + HOST + "/departments/planning-group/planning-and-inspections/public-notices"
@@ -54,6 +54,25 @@ class SourceTests(unittest.TestCase):
             failed = collect(root, loader=fail)
             self.assertEqual(failed["record_count"], 0)
             self.assertEqual(failed["sources"][0]["status"], "source_error")
+
+    def test_county_priority_summary(self):
+        with TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "towns").mkdir()
+            for slug, county in (("alpha", "Wake"), ("beta", "Lee")):
+                config = {"slug": slug, "name": slug.title(), "county": county,
+                          "agendas": {"type": "example"}, "projects": {"type": "none"}}
+                (root / "towns" / (slug + ".json")).write_text(json.dumps(config))
+                folder = root / "data" / slug
+                folder.mkdir(parents=True)
+                if slug == "alpha":
+                    (folder / "state.json").write_text(json.dumps({"agenda_checked": "2026-12-25", "agenda_result_count": 0}))
+            result = report(root)
+            self.assertFalse(result["publication_allowed"])
+            self.assertEqual(result["priority_count"], 3)
+            self.assertEqual(result["county_summary"]["Wake"]["reasons"], {"not_connected": 1})
+            self.assertEqual(result["county_summary"]["Lee"]["reasons"], {"not_verified": 1, "not_connected": 1})
+            self.assertEqual(result["county_summary"]["Lee"]["without_candidate_links"], 2)
 
 if __name__ == "__main__":
     unittest.main()
