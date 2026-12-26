@@ -15,5 +15,8 @@ class MyTownsTests(unittest.TestCase):
             html=(Path(tmp)/"docs/saved/index.html").read_text()
             self.assertIn('id="followed-list"',html)
             self.assertIn('href="../search/?following=1"',html)
+            self.assertIn('id="nn-followed-query"',html)
+            self.assertIn('id="nn-followed-summary"',html)
+            self.assertIn('id="follow-feedback"',html)
 if __name__=="__main__":
     unittest.main()

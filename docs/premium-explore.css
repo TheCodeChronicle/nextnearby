@@ -272,3 +272,13 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
 .premium-explore .nn-region-community[data-coverage=available] .nn-county-coverage{color:var(--brand);font-weight:650}
 .premium-explore .nn-region-counties{margin:0;line-height:1.4}
 .premium-explore .nn-region-counties a{padding:4px 0}
+
+/* NN-UI-06 — personalized communities */
+#followed-towns .nn-followed-summary{font-size:1.15rem;font-weight:700;color:var(--brand);margin:12px 0}
+#followed-towns .nn-followed-actions,#followed-towns .nn-followed-card-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#followed-towns :is(.nn-followed-actions,.nn-followed-card-actions) a,#followed-towns .nn-followed-empty-link{display:inline-flex;align-items:center;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--brand);font-weight:650;text-decoration:none}
+#followed-towns .nn-followed-town{display:grid;gap:12px;padding:14px;border:1px solid var(--line);background:var(--bg);border-radius:14px;min-width:0}
+#followed-towns .nn-followed-name{font-weight:750;font-size:1.1rem;overflow-wrap:anywhere}
+#followed-towns .nn-followed-card-actions button{font-size:.85rem;color:var(--muted)}
+#followed-towns .nn-followed-tools[hidden]{display:none}
+#followed-towns #followed-list{margin:12px 0}
