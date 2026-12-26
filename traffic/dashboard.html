@@ -1983,7 +1983,7 @@ function submitCompleteCode(){
  if(form.hidden||!attempt||form.querySelector('button').disabled||!/^\d{6}$/.test(field.value))return;
  form.requestSubmit();
 }
-el('ownerCode').addEventListener('input',submitCompleteCode);
+el('ownerCode').oninput=submitCompleteCode;
 el('pasteAuthenticator').onclick=async()=>{
  const currentAttempt=attempt;
  if(el('challenge').hidden||!currentAttempt||el('challenge').querySelector('button').disabled)return;
