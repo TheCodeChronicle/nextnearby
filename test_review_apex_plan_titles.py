@@ -3,7 +3,7 @@ from unittest.mock import MagicMock, patch
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from subprocess import TimeoutExpired
-from review_apex_plan_titles import match_title, review, MAX_BYTES, second_pass
+from review_apex_plan_titles import match_title, review, MAX_BYTES, second_pass, alternate_evidence
 
 class ApexTitleTests(unittest.TestCase):
     def test_normalization(self):
@@ -87,6 +87,34 @@ class ApexTitleTests(unittest.TestCase):
             self.assertEqual(text, "")
             self.assertEqual(methods.count("ocr_page_failed"), 2)
             self.assertEqual(run.call_count, 2)
+
+    def test_sheetz_alternate_evidence(self):
+        self.assertEqual(alternate_evidence("fid:724", "Sheetz — Old US Highway 1 — 6,139 square feet"),
+                         ["brand", "location", "building_area"])
+        self.assertEqual(alternate_evidence("fid:724", "Sheetz"), ["brand"])
+        self.assertEqual(alternate_evidence("fid:724", "61390"), [])
+
+    def test_ivy_gate_alternate_evidence(self):
+        self.assertEqual(alternate_evidence("fid:725", "Camp Branch Lane, 50 residential lots, 20.72 acres"),
+                         ["location", "unit_count", "site_area"])
+        self.assertEqual(alternate_evidence("fid:725", "500 lots, 120.72 acres"), [])
+        self.assertEqual(alternate_evidence("fid:710", "Camp Branch Lane"), [])
+
+    @patch("review_apex_plan_titles.extract_text", return_value="Camp Branch Lane, 50 lots, 20.72 acres")
+    def test_alternate_evidence_does_not_approve_publication(self, extract):
+        opener = MagicMock()
+        response = opener.open.return_value.__enter__.return_value
+        response.status = 200
+        response.headers = {}
+        response.read.side_effect = [b"%PDF-1.4", b""]
+        row = {"record_key": "fid:725", "original_url": "https://www.apexnc.org/DocumentCenter/View/55853",
+               "document_availability_evidence": {"candidate_url": "https://www.apexnc.org/DocumentCenter/View/55853/Ivy-Gate-MSP"}}
+        result = review(row, opener)
+        self.assertEqual(result["status"], "manual_title_review")
+        self.assertEqual(result["alternate_evidence_groups"], ["location", "unit_count", "site_area"])
+        self.assertFalse(result["publication_allowed"])
+        self.assertFalse(result["claim_verified"])
+        self.assertFalse(result["content_verified"])
 
 if __name__ == "__main__":
     unittest.main()
