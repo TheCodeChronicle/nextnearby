@@ -94,6 +94,11 @@ def generate(root=ROOT):
     history = {"as_of":today.isoformat(), "months":timeline}
     (folder / "milestones.json").write_text(json.dumps(history,separators=(",",":")),encoding="utf-8")
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    # Keep homepage update semantics identical to the full search index.
+    tracking_fields = ("id", "name", "town", "county", "slug", "group",
+                       "business_categories", "stage", "description", "opening_source")
+    tracking = [{key: row[key] for key in tracking_fields if key in row} for row in rows]
+    (folder / "tracking.json").write_text(json.dumps(tracking, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())
     body = """<p><a href="../business-verification/">New &amp; Upcoming Businesses</a>.</p><p>Search municipal development records across available towns. Project completion does not establish a business opening. Results may overlap.</p>
 <div class="desktop-search-workspace"><div class="desktop-search-filters"><label for="project-query">Business, project, address or town</label><input id="project-query" type="search" placeholder="Search projects">
