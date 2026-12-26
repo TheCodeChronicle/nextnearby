@@ -2,9 +2,9 @@ name: Municipal document review
 on:
   push:
     branches: [main, nn-data-22-source-automation]
-    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   pull_request:
-    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
+    paths: ['regions.json', 'towns/**', 'municipal_source_priorities.py', 'civicclerk.py', 'cumberland_planning_documents.py', 'collect_cumberland_review.py', 'test_cumberland_planning_review.py', '.github/workflows/municipal-document-review.yml']
   workflow_dispatch:
   schedule:
     - cron: '35 14 * * 1'
@@ -21,6 +21,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install PDF text extraction
+        run: sudo apt-get install -y poppler-utils
       - name: Run offline tests
         run: python3 -m unittest -v test_cumberland_planning_review
       - name: Generate source priority inventory
@@ -28,6 +30,45 @@ jobs:
       - name: Check live sources and collect review candidates
         if: github.event_name != 'pull_request'
         run: python3 collect_cumberland_review.py --output "$RUNNER_TEMP/cumberland-review.json"
+      - name: Validate cached CivicClerk PDF documents
+        if: github.event_name != 'pull_request'
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess, tempfile
+          from pathlib import Path
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from civicclerk import file_url, valid_id
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = build_opener(NoRedirect())
+          report = {"publication_allowed": False, "documents": []}
+          for slug, tenant in (("pinehurst", "pinehurstnc"), ("southern-pines", "southernpinesnc"), ("robbins", "robbinsnc")):
+              state = json.loads(Path("data", slug, "state.json").read_text())
+              candidates = sorted(state["agendas"].values(), key=lambda r: r.get("meeting_date", ""), reverse=True)
+              for row in candidates[:3]:
+                  entry = {"town": slug, "id": row.get("id"), "status": "unverified"}
+                  report["documents"].append(entry)
+                  try:
+                      fid = row.get("file_id")
+                      if not valid_id(fid) or row.get("file_url") != file_url(tenant, fid):
+                          raise ValueError("Unexpected source identity")
+                      with opener.open(Request(file_url(tenant, fid), headers={"User-Agent": "NextNearby public document review"}), timeout=12) as response:
+                          raw = response.read(12 * 1024 * 1024 + 1)
+                      if len(raw) > 12 * 1024 * 1024 or not raw.lstrip().startswith(b"%PDF-"):
+                          raise ValueError("Invalid or oversized PDF")
+                      with tempfile.TemporaryDirectory() as tmp:
+                          pdf = Path(tmp) / "agenda.pdf"
+                          pdf.write_bytes(raw)
+                          result = subprocess.run(["pdftotext", "-layout", str(pdf), "-"], capture_output=True, text=True, timeout=12, check=True)
+                      entry["text_characters"] = len(result.stdout.strip())
+                      entry["status"] = "readable_pdf" if entry["text_characters"] >= 100 else "manual_review"
+                  except Exception as exc:
+                      entry["error_type"] = type(exc).__name__
+          output = Path(os.environ["RUNNER_TEMP"]) / "civicclerk-review.json"
+          output.write_text(json.dumps(report, indent=2))
+          print(json.dumps(report, indent=2))
+          PY
       - name: Preserve review artifacts
         if: always()
         uses: actions/upload-artifact@v4
@@ -36,5 +77,6 @@ jobs:
           path: |
             ${{ runner.temp }}/municipal-source-priorities.json
             ${{ runner.temp }}/cumberland-review.json
+            ${{ runner.temp }}/civicclerk-review.json
           retention-days: 14
           if-no-files-found: warn
