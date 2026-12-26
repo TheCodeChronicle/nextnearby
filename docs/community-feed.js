@@ -135,12 +135,19 @@ if(typeof document!=="undefined")(()=>{
  document.addEventListener("DOMContentLoaded",()=>{if(loaded)loadOpenings()},{once:true});
  const section=el("community-feed");
  // Mobile layout wraps the feed in a collapsed details panel after this script initializes.
+ // Resolve the current panel on every interaction: responsive layout moves the section
+ // between its desktop position and the mobile details element.
  function connectPanel(){
-  const panel=section?.closest("details");
-  if(!panel)return;
-  panel.addEventListener("toggle",()=>{if(panel.open)activate()});
-  if(panel.open)activate();
+  if(section?.closest("details")?.open)activate();
  }
+ document.addEventListener("toggle",e=>{
+  if(e.target===section?.closest("details")&&e.target.open)activate();
+ },true);
+ // Native summary activation is also a fallback for delayed/coalesced WebKit toggle events.
+ document.addEventListener("click",e=>{
+  const panel=section?.closest("details");
+  if(panel&&!panel.open&&e.target.closest?.("summary")?.parentElement===panel)activate();
+ });
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",connectPanel,{once:true});
  else connectPanel();
  if(section&&typeof IntersectionObserver==="function"){
