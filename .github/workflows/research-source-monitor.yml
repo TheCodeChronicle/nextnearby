@@ -1,6 +1,11 @@
 name: Research source availability
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research_source_monitor.py'
+      - 'test_research_queue.py'
+      - '.github/workflows/research-source-monitor.yml'
   schedule:
     - cron: '25 14 * * *'
   push:
@@ -10,6 +15,7 @@ on:
       - '.github/workflows/research-source-monitor.yml'
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: research-source-availability
   cancel-in-progress: false
@@ -23,9 +29,36 @@ jobs:
           persist-credentials: false
       - name: Test monitor
         run: python3 -m unittest -v test_research_queue
+      - name: Restore previous successful observation state
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id="$(gh run list --repo "$GITHUB_REPOSITORY" --workflow research-source-monitor.yml --branch main --status success --limit 10 --json databaseId,event --jq '[.[] | select(.event != "pull_request")][0].databaseId // empty')"
+          if [ -n "$id" ]; then
+            # Older runs may predate this state artifact.
+            count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$id/artifacts" --jq '[.artifacts[] | select(.name == "research-observations" and .expired == false)] | length')"
+            if [ "$count" = 1 ]; then
+              gh run download "$id" --repo "$GITHUB_REPOSITORY" --name research-observations --dir "$RUNNER_TEMP/previous-observations"
+            fi
+          fi
       - name: Check bounded source batch
-        run: python3 research_source_monitor.py --limit 20 --output "$RUNNER_TEMP/research-availability.json"
+        if: github.event_name != 'pull_request'
+        run: |
+          args=()
+          if [ -f "$RUNNER_TEMP/previous-observations/state.json" ]; then
+            args+=(--previous "$RUNNER_TEMP/previous-observations/state.json")
+          fi
+          python3 research_source_monitor.py --limit 20 --output "$RUNNER_TEMP/research-availability.json" --state-output "$RUNNER_TEMP/state.json" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
+        with:
+          name: research-observations
+          path: ${{ runner.temp }}/state.json
+          retention-days: 30
+          if-no-files-found: error
       - name: Summarize availability
+        if: github.event_name != 'pull_request'
         run: |
           python3 - <<'PY'
           import json, os
@@ -46,6 +79,7 @@ jobs:
               f.write("\nDetailed recommendations are included in the artifact. No factual claims verified; no public listings modified.\n")
           PY
       - uses: actions/upload-artifact@v4
+        if: github.event_name != 'pull_request'
         with:
           name: research-availability-${{ github.run_id }}
           path: ${{ runner.temp }}/research-availability.json
