@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "source_inventory": "research/apex-document-recovery-2026-12-26.json",
+  "source_inventory_blob": "c720392f8626d31fa66b2e6e1377dea610ba6651",
+  "publication_allowed": false,
+  "records": [
+    {
+      "record_key": "fid:574",
+      "name": "Ashburn",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54548",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54548/Ashburn-Revised",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:707",
+      "name": "1341 Perry Road Yard Waste Site",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54533",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54533/1341-Perry-Road-Yard-Waste-Site",
+      "disposition": "hold",
+      "reason": "Conflicting development stages",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:709",
+      "name": "2320 Ten Ten Road Major Site",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54608",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54608/2320-Ten-Ten-Rd-Development",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:710",
+      "name": "Hopson Gateway",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54535",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54535/Hopson-Gateway---Master-Sub-and-Major-Site",
+      "disposition": "hold",
+      "reason": "Conflicting development stages",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:711",
+      "name": "NC Childrens Health Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54537",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54537/NC-Childrens-Health---Grading-Only",
+      "disposition": "hold",
+      "reason": "Separate project scope requires confirmation",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:712",
+      "name": "NC Childrens Health Infrastructure",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54546",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54546/NC-Childrens-Health---Infrastructure-Only",
+      "disposition": "hold",
+      "reason": "Separate project scope requires confirmation",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:713",
+      "name": "The Reserve at Westford",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/54536",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/54536/The-Reserve-at-Westford-2026",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:714",
+      "name": "New Hill Commons",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55067",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55067/New-Hill-Commons",
+      "disposition": "hold",
+      "reason": "Related milestone must be distinguished from recorded stage",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:716",
+      "name": "Welch Homestead",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55068",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55068/Welch-Homestead-MSP",
+      "disposition": "hold",
+      "reason": "Related milestone must be distinguished from recorded stage",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:717",
+      "name": "Apex Gateway Phase 2C Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55443/Apex-Gateway-Ph2C-Grading-",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55443/Apex-Gateway-Ph2C-Grading-ONLY",
+      "disposition": "hold",
+      "reason": "Related milestone must be distinguished from recorded stage",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:718",
+      "name": "Apex Public Safety Campus",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55497",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55497/Apex-Public-Safety-Campus",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:719",
+      "name": "Jordan Lutheran Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55507",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55507/Jordan_Lutheran_Grading",
+      "disposition": "hold",
+      "reason": "Related milestone must be distinguished from recorded stage",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:720",
+      "name": "The Reserve at Westford Grading",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55508",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55508/The-Reserve-at-Westford_Early-Grading",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:721",
+      "name": "Atlantic Union Bank",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55848",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55848/0-E-Williams---Atlantic-Union",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:722",
+      "name": "Vimb (FKA 0 Smith Road MSP)",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55849",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55849/0-Smith-Rd-MSP",
+      "disposition": "hold",
+      "reason": "Historical alias requires confirmation",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:724",
+      "name": "Sheetz",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55852",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55852/Sheetz_Humie_Olive",
+      "disposition": "hold",
+      "reason": "No matching document title",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:725",
+      "name": "Ivy Gate",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55853",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55853/Ivy-Gate-MSP",
+      "disposition": "hold",
+      "reason": "No matching document title",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:726",
+      "name": "Veridea South Industrial 2",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/55857",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/55857/Veridea-South-Industrial-2-Ph1",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:729",
+      "name": "Gracewood Ph3B",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/56099/Gacewood_Ph3B",
+      "candidate_url": null,
+      "disposition": "hold",
+      "reason": "Existing direct link; no replacement proposed",
+      "review_run": null,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    },
+    {
+      "record_key": "fid:733",
+      "name": "Apex Gateway Ph 2B2",
+      "original_url": "https://www.apexnc.org/DocumentCenter/View/56177",
+      "candidate_url": "https://www.apexnc.org/DocumentCenter/View/56177/Apex-Gateway-Phase-2B2",
+      "disposition": "link_review_candidate",
+      "reason": "Same municipal document identifier and matched expected phrases; confirm exact source field before repair",
+      "review_run": 52025659119,
+      "status_change_allowed": false,
+      "publication_allowed": false
+    }
+  ]
+}
