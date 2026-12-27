@@ -1548,6 +1548,11 @@ async function infrastructureLoad(){
   seoMetric(root,'Basic analytics',d.privacy?.aggregatePolicy==='off'?'Disabled':'Unknown');
   seoMetric(root,'Regional eligibility',d.privacy?.edgeEligibility==='not_required_for_consent_only'?'Not used to enable collection':'Unknown');
   if(d.privacy?.legacySettingIgnored)seoMetric(root,'Legacy analytics setting','Ignored — consent still required');
+  const backup=d.recovery?.snapshot;
+  const snapshotDate=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET':'Unavailable';
+  seoMetric(root,'Daily encrypted snapshot',snapshotDate(backup?.daily));
+  seoMetric(root,'Monthly totals snapshot',snapshotDate(backup?.monthly));
+  seoMetric(root,'Local restore check',({passed:'Passed · '+snapshotDate(backup?.verified),stale:'Snapshot over 26 hours old',missing:'Snapshot missing',disabled:'Schedule inactive',pending:'Latest snapshots not yet verified'})[backup?.status]||'Unavailable');
   seoMetric(root,'Independent recovery drill',states[d.recovery?.independentRestore]||'Unknown');
   seoMetric(root,'Session storage',d.session?.status==='reachable'?'Database reachable — MFA only':d.session?.status==='disabled'?'Process memory':states[d.session?.status]||'Unknown');
   seoMetric(root,'Server restart',d.session?.restartRequiresLogin===true?'Sign-in required':d.session?.restartRequiresLogin===false?'Configured for same-tab MFA — live test pending':'Unknown');

@@ -25,3 +25,7 @@ The Quality workspace reads only archive totals and latest successful sync count
 ## Evidence triage and recovery drill
 Reviewed the 31 unmatched excerpts from run 52111769150. DocumentCenter 510 contributes 18 planning excerpts, 8926 contributes 12 solar ordinance excerpts and 8927 contributes one ordinance excerpt. None establishes a specific project. The owner summary counts exact document, page and excerpt matches without rewriting historical records.
 The recovery job uses only the workflow artifact, a temporary key and a network-isolated PostgreSQL 17 container. It checks duplicate replay, modified ciphertext rejection and exact payload recovery. This tests archive portability only. Production database disaster recovery, durable independent key custody and live owner acceptance remain separate checks.
+
+## Verification ledger, December 27, 2026
+
+8247dcde — Wayne recovery, sync and monitor passed in run 52127516727. Chromium and WebKit passed in runs 52127516724 and 52127516734. Production owner sign-in, archive refresh (31 policy excerpts, zero other unmatched), readiness and lock were verified. Automated local snapshot drills are distinct from offsite recovery. Independent full database restore and separate recovery-key custody remain open.
