@@ -7,6 +7,8 @@ on:
     branches: [main]
     paths:
       - 'wayne_document_watch.py'
+      - 'wayne_document_review.py'
+      - 'test_wayne_document_review.py'
       - 'wayne_source_health.py'
       - 'test_wayne_document_watch.py'
       - 'research/wayne-source-inventory.json'
@@ -46,9 +48,17 @@ jobs:
           args=()
           if [ -f "$previous" ]; then args+=(--previous "$previous"); fi
           python3 wayne_document_watch.py --output "$RUNNER_TEMP/wayne-document-watch.json" "${args[@]}"
+      - name: Extract PDF evidence for manual review
+        run: |
+          set -euo pipefail
+          command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
+          python3 -m unittest -v test_wayne_document_review
+          python3 wayne_document_review.py --snapshot "$RUNNER_TEMP/wayne-document-watch.json" --output "$RUNNER_TEMP/wayne-document-review.json"
       - uses: actions/upload-artifact@v4
         with:
           name: wayne-document-watch-${{ github.run_id }}
-          path: ${{ runner.temp }}/wayne-document-watch.json
+          path: |
+            ${{ runner.temp }}/wayne-document-watch.json
+            ${{ runner.temp }}/wayne-document-review.json
           retention-days: 30
           if-no-files-found: error
