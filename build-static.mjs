@@ -727,6 +727,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const directoryHighlights=localPriority.flatMap(id=>(recordGroups.get(id)||[]).filter(r=>['coming_soon','announced','approved','under_review','proposed'].includes(r.status)).slice(0,2));
  if(directoryHighlights.length)discoverySection('businesses','nn-business-discovery-context','Reported upcoming businesses by community',
   '<p>Selected future business records from the published directory. Reported stages are not confirmed opening dates.</p>'+linkList(directoryHighlights.map(r=>['businesses/'+r.id,r.label+' in '+r.place+' — '+r.state]))+'<p><a href="/opening-calendar/">Review source-supported opening dates</a></p>');
+ // Connect each town's published directories to its source-backed records and adjacent hub.
+ for(const [id,name] of Object.entries(towns)){
+  const businessRoute='businesses/locations/'+id,projectRoute='project-index/'+id;
+  const related=[[id,name+' town guide'],['local','All communities'],['businesses','Business directory'],['projects','Development categories']];
+  discoverySection(businessRoute,'nn-directory-context','More local research in '+name,
+   linkList([...related,[projectRoute,'Municipal project records in '+name]]));
+  discoverySection(projectRoute,'nn-project-directory-context','Explore more in '+name,
+   linkList([...related,[businessRoute,'Business records in '+name]]));
+ }
  publishSpanish({base,urls,esc,records,projects:projectRows});
  connectWilson();
  connectWayne();
