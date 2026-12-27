@@ -1024,8 +1024,18 @@ function remediationQueue(audit,monitor){
  for(const p of new Set([...list(audit?.unlinked),...list(audit?.discovery?.unreachable)]))add(p,2,'Missing crawlable path','Add a relevant contextual link from an accessible hub.');
  for(const x of list(audit?.contentOpportunities?.deepPages?.examples))add(x?.route,4,'Deep page','Review whether a closer contextual link is useful.');
  for(const x of list(audit?.contentOpportunities?.shortMain?.examples))add(x?.route,4,'Short main content (advisory)','Add useful verified information where appropriate; avoid filler.');
+ // Search performance is advisory; keep technical and discovery issues ahead of it.
+ for(const x of pageSearchOpportunities(seoData.pages)){
+  const p=new URL(x.name).pathname;
+  add(p,4,x.position>10?'Search ranking opportunity':'Search snippet opportunity',x.position>10?'Improve distinct, source-backed local information and relevant links.':'Review the title and description against actual search intent.');
+ }
+ for(const group of overlappingSearchPages(seoData.queryPages))for(const x of group.pages.slice(0,5))add(x.path,4,'Shared search term (review only)','Compare distinct page purpose and search intent; preserve legitimate separate locations and translations.');
+ for(const row of rows.values()){
+  const performance=seoData.pages.find(x=>x.name==='https://nextnearby.onrender.com'+row.path);
+  row.impressions=Number.isFinite(performance?.impressions)&&performance.impressions>=0?performance.impressions:null;
+ }
  const core=new Set(['/','/businesses/','/clayton/','/fuquay-varina/','/angier/','/local/']);
- return [...rows.values()].sort((a,b)=>a.rank-b.rank||Number(core.has(b.path))-Number(core.has(a.path))||b.reasons.length-a.reasons.length||a.path.localeCompare(b.path));
+ return [...rows.values()].sort((a,b)=>a.rank-b.rank||Number(core.has(b.path))-Number(core.has(a.path))||(b.impressions??0)-(a.impressions??0)||b.reasons.length-a.reasons.length||a.path.localeCompare(b.path));
 }
 function drawSeoActions(){
  const root=el('seoActionRows');root.replaceChildren();
@@ -1050,10 +1060,10 @@ function drawSeoActions(){
  const queue=remediationQueue(d,m);
  if(queue.length){
   const panel=node('details','',root);node('summary','Page-specific SEO repair queue · '+queue.length+' pages',panel);
-  node('p','Combines last-known Google verdicts with build-audit findings. Advisory signals are not proof of ranking problems. Showing up to 30 priorities.',panel);
+  node('p','Combines technical findings, saved indexing verdicts and search opportunities. Technical issues come first; search visibility helps order similar priorities. Showing up to 30 pages. Advisory signals are not confirmed ranking problems.',panel);
   for(const x of queue.slice(0,30)){
    const card=node('article','',panel);node('h4',x.path==='/'?'Homepage':x.path,card);
-   node('p',x.reasons.join(' · '),card);for(const action of x.actions)node('p',action,card);
+   node('small',x.rank===1?'Fix first':x.rank===2?'Improve discovery':x.rank===3?'Review indexing':'Optimization review',card);if(x.impressions!==null)node('p',x.impressions.toLocaleString()+' search appearances in loaded report',card);node('p',x.reasons.join(' · '),card);for(const action of x.actions)node('p',action,card);
    const a=node('a','Open public page',card);a.href='https://nextnearby.onrender.com'+x.path;a.target='_blank';a.rel='noopener noreferrer';
   }
  }
