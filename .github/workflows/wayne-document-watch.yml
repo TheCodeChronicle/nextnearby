@@ -41,6 +41,35 @@ jobs:
               rm -f "$RUNNER_TEMP/wayne-previous/wayne-document-watch.json" "$RUNNER_TEMP/wayne-previous/wayne-document-review.json"
             fi
           fi
+      - name: Recover pre-upgrade evidence if prior snapshot is empty
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          prior="$RUNNER_TEMP/wayne-previous"
+          if python3 - "$prior/wayne-document-review.json" <<'PY'
+          import json, sys
+          from pathlib import Path
+          p = Path(sys.argv[1])
+          if not p.exists():
+              raise SystemExit(0)
+          data = json.loads(p.read_text())
+          has_evidence = bool(data.get("review_groups") or data.get("retained_review_groups") or any(r.get("status") == "extracted" for r in data.get("documents", [])))
+          raise SystemExit(1 if has_evidence else 0)
+          PY
+          then
+            historical="$RUNNER_TEMP/wayne-historical"
+            mkdir -p "$historical"
+            if gh run download 52057718117 --repo "$GITHUB_REPOSITORY" --name wayne-document-watch-52057718117 --dir "$historical"; then
+              cp "$historical/wayne-document-review.json" "$prior/wayne-document-review.json"
+              if [ -f "$historical/wayne-document-watch.json" ]; then
+                cp "$historical/wayne-document-watch.json" "$prior/wayne-document-watch.json"
+              fi
+              echo "Historical research snapshot recovered; evidence remains unverified."
+            else
+              echo "::warning::Historical snapshot unavailable or expired."
+            fi
+          fi
       - name: Discover meeting documents
         run: |
           set -euo pipefail
