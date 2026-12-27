@@ -47,4 +47,21 @@ end $store$;
 revoke all on function public.nn_store_municipal_evidence(text,jsonb) from public,anon,authenticated;
 grant execute on function public.nn_store_municipal_evidence(text,jsonb) to service_role;
 -- Deliberately no update, delete or private schema exposure.
+-- Restricted bounded history of retained review reports, not an approval queue.
+create function public.nn_list_municipal_evidence(p_limit integer default 50)
+returns jsonb language plpgsql security invoker set search_path='' as $history$
+declare output jsonb;
+begin
+ if current_user <> 'service_role' then raise exception 'Forbidden' using errcode='42501'; end if;
+ if p_limit is null or p_limit not between 1 and 100 then raise exception 'Invalid limit'; end if;
+ select coalesce(jsonb_agg(to_jsonb(q) order by q.created_at desc,q.document_sha256),'[]'::jsonb) into output from (
+ select document_sha256,created_at,left(payload->>'document_kind',12) as document_kind,
+ left(coalesce(payload->>'town',payload->>'source','Unknown'),120) as source,
+ jsonb_array_length(payload->'records') as record_count
+ from nn_municipal_evidence.reviews order by created_at desc,document_sha256 limit p_limit
+ ) q;
+ return jsonb_build_object('publication_allowed',false,'records',output,'limit',p_limit);
+end $history$;
+revoke all on function public.nn_list_municipal_evidence(integer) from public,anon,authenticated;
+grant execute on function public.nn_list_municipal_evidence(integer) to service_role;
 commit;
