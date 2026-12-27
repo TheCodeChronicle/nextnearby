@@ -1,4 +1,5 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
+import {lostPages} from './seo-insights.mjs';
 const base='https://nextnearby.onrender.com/';
 const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
 const pause=6*3600000;
@@ -166,6 +167,7 @@ export async function monitor(access,request,performance){
   const prev=previous.get(x.path);
   if(prev?.verdict&&x.verdict&&prev.verdict!==x.verdict)x.previous=prev.verdict;
  }
+ summary.lost=lostPages(prior,summary.urls,summary.checked);
  const days=Array.isArray(prior?.history)?prior.history:[];
  const day=summary.checked.slice(0,10);
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);

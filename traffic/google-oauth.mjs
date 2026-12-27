@@ -1,6 +1,7 @@
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
 import {collectHistory,readHistory} from './seo-history.mjs';
 import {compare} from './seo-compare.mjs';
+import {insights} from './seo-insights.mjs';
 import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
 import {configured} from './vault.mjs';
@@ -128,6 +129,12 @@ export async function google(req,res){
   const options=await body(req);
   const collection=options.collect===true?await history():undefined;
   return reply(200,{collection,...compare(await readHistory(request),options)});
+ }
+ if(req.url==='/google/insights'){
+  const options=await body(req);
+  // A failed read is itself reported as an alert.
+  const [saved,summary,rows]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null)]);
+  return reply(200,insights({snapshot:summary,history:rows,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){
  if(busy||inflight)return reply(409,{});
