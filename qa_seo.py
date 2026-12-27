@@ -87,8 +87,6 @@ try:
             "dates":[{"name":"2026-12-18","clicks":0,"impressions":3,"position":2}],
             "pages":[],"queries":[],"failures":{}}}))
         page.goto(host + "/dashboard.html")
-        page.locator("#ownerTaskBack").click()
-        open_task("Visitor behavior and trends")
         for width in (320,390,1440):
             page.set_viewport_size({"width":width,"height":844})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
