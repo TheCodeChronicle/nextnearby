@@ -1461,6 +1461,20 @@ function drawOverlappingSearchPages(root){
  }
  node('small','Review candidates only, not confirmed duplicate content. Requires at least 10 impressions per page and a second page with at least 25% of the leading page’s appearances. No pages are modified.',panel);
 }
+function drawContentAssessment(root){
+ const panel=node('section','',root);node('h2','Content improvement assessment',panel);
+ const rows=remediationQueue(seoAudit,actionMonitor).filter(x=>x.reasons.some(s=>/Short main content|Crawled, not indexed|Shared search term|Search ranking opportunity|Deep page/.test(s)));
+ node('p','Evidence-based review priorities, not a Google quality score. '+rows.length+' pages flagged in the loaded checks.',panel);
+ if(!rows.length){node('p','No matching signals in the loaded reports; this does not establish that every page has been assessed.',panel);return}
+ for(const r of rows.slice(0,15)){
+  const item=node('article','',panel),h=node('h3','',item),link=node('a',r.path,h);link.href='https://nextnearby.onrender.com'+r.path;link.target='_blank';link.rel='noopener noreferrer';
+  node('small',r.rank<=2?'Resolve technical or discovery findings first':r.rank===3?'Review indexing evidence':'Advisory content review',item);
+  node('p',r.reasons.join(' · '),item);
+  if(r.impressions!==null)node('p',r.impressions.toLocaleString()+' search appearances in loaded report',item);
+  for(const action of r.actions)node('p',action,item);
+ }
+ node('small','Showing up to 15 candidates. Short content alone is not a defect; add only relevant, verified information. Audit examples and Google samples may be incomplete.',panel);
+}
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
  drawSeoActions();
@@ -1485,6 +1499,7 @@ function seoDraw(){
  drawKeywordOpportunities(tables);
  drawPageSearchOpportunities(tables);
  drawOverlappingSearchPages(tables);
+ drawContentAssessment(tables);
  for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
