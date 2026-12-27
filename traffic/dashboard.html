@@ -1384,11 +1384,13 @@ el('seoClear').onclick=()=>{for(const k of Object.keys(seoData))seoData[k]=[];go
 async function googleCall(path){
  const r=await ownerFetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token},cache:'no-store'});
  const d=await r.json().catch(()=>({}));
+ if(!r.ok&&d.renew===true)throw Object.assign(Error('Google rejected the saved authorization. Reconnect Google to resume search reports.'),{renew:true,lastCheck:d.lastCheck});
  if(!r.ok)throw Error(r.status===503?'Google configuration needs attention: '+(Array.isArray(d.issues)?d.issues.join(', '):'check server settings')+'.': 'Google request unavailable. Check the connection and try again.');
  return d;
 }
-function googleControls(configured,connected){
- el('googleConnect').disabled=!configured||connected;
+function googleControls(configured,connected,renew=false){
+ el('googleConnect').textContent=renew?'Reconnect Google':'Connect Google';
+ el('googleConnect').disabled=!configured||(connected&&!renew);
  el('googleRefresh').disabled=!configured||!connected;
  el('googleDisconnect').disabled=!configured||!connected;
 }
@@ -1397,26 +1399,30 @@ async function googleLoad(report=true){
  googleLoading=true;
  const owner=token;
  const status=el('googleStatus'),reportStatus=el('googleReportStatus');
- let connected=false,configured=false;
+ let connected=false,configured=false,renew=false;
  googleControls(false,false);
  el('googleCheck').disabled=true;
  if(report)reportStatus.textContent='Checking Google connection and loading performance…';
  try{
  const d=await googleCall('status');if(token!==owner)return;
- configured=d.configured;connected=d.connected;
- status.dataset.connected=String(connected);
- status.textContent=connected?'Connected · read-only · '+d.property:'Google is not connected.';
+ configured=d.configured;connected=d.connected;renew=d.renew===true;
+ status.dataset.connected=String(connected&&!renew);
+ status.textContent=renew?'Google reconnection required.':connected?'Saved authorization · '+d.property:'Google is not connected.';
  if(!connected){if(googleReportReady){el('seoClear').click()}reportStatus.textContent='Connect Google to load automatic search performance.';seoDraw();return}
  if(!report)return;
- reportStatus.textContent='Connected. Retrieving Google search performance…';
+ reportStatus.textContent='Retrieving Google search performance…';
  const data=(await googleCall('report')).report;if(token!==owner)return;
  if(!data)throw Error('No report returned. Check the connection and retry.');
+ renew=false;status.dataset.connected='true';status.textContent='Connected · read-only · '+d.property;
  for(const k of Object.keys(seoData))seoData[k]=Array.isArray(data[k])?data[k]:[];
  googleReportReady=true;presentMonitor(data);el('searchRange').value=seoMode==='simple'?'28':'180';
  el('seoFrom').value=seoMode==='simple'&&data.end?shift(data.end,-27):data.start;el('seoTo').value=data.end;
  reportStatus.textContent='Google Search Console · '+data.start+' through '+data.end+' · Pacific time · retrieved '+new Date(data.updated).toLocaleString()+' · cached for one hour. Recent values may change. Presets filter daily metrics only. Top lists cover the entire loaded period.';seoDraw();
- }catch(e){if(token!==owner)return;if(!connected){status.dataset.connected='false';status.textContent=e.message}reportStatus.textContent=(connected?'Connected, but report could not be retrieved. ':'')+e.message+(googleReportReady?' Previously loaded data remains visible.':'');seoDraw()}
- finally{googleLoading=false;if(token===owner){googleControls(configured,connected);el('googleCheck').disabled=false}}
+ }catch(e){if(token!==owner)return;if(e.renew)renew=true;
+ status.dataset.connected='false';
+ status.textContent=renew?'Google reconnection required.':connected?'Google refresh unavailable.':e.message;
+ reportStatus.textContent=e.message+(e.lastCheck?' Last saved indexing check '+new Date(e.lastCheck).toLocaleString()+'.':'')+(googleReportReady?' Previously loaded data remains visible.':'');seoDraw()}
+ finally{googleLoading=false;if(token===owner){googleControls(configured,connected,renew);el('googleCheck').disabled=false}}
 }
 el('googleConnect').onclick=async()=>{try{const d=await googleCall('connect');const u=new URL(d.url);if(u.origin!=='https://accounts.google.com')throw Error('Invalid authorization URL');location.assign(u.href)}catch(e){el('googleStatus').textContent=e.message}};
 el('googleCheck').onclick=()=>googleLoad();

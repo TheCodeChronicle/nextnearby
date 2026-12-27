@@ -257,6 +257,7 @@ async function handle(req,res){
        if(!r.ok)return end(502);const data=await r.json();return end(Array.isArray(data)&&data.length===1?204:409);
       }catch{return end(502)}
     }
+    if(recovery&&['/google/connect','/google/disconnect'].includes(req.url))return end(401);
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/development-review/decision'||req.url==='/development-review/history'){
       // Review mutations and audit history require a current owner session, not the legacy recovery key.

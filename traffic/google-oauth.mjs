@@ -6,6 +6,7 @@ const scope='https://www.googleapis.com/auth/webmasters.readonly';
 const redirect='https://nextnearby-traffic.onrender.com/google/callback';
 const property='https://nextnearby.onrender.com/';
 const states=new Map();
+let rejectedIV=null;
 let cached=null,inflight=null,busy=false;
 const clientId=env=>(env.NN_GOOGLE_CLIENT_ID||'').trim();
 const clientSecret=env=>(env.NN_GOOGLE_CLIENT_SECRET||'').trim();
@@ -28,7 +29,11 @@ async function db(method='GET',payload){
 }
 async function exchange(fields){
  const r=await request('https://oauth2.googleapis.com/token',{method:'POST',body:new URLSearchParams({...fields,client_id:clientId(process.env),client_secret:clientSecret(process.env)})});
- if(!r.ok)throw Error('authorization');
+ if(!r.ok){
+  const code=(await r.json().catch(()=>null))?.error;
+  if(r.status===400&&code==='invalid_grant'&&fields.grant_type==='refresh_token')throw Error('renew');
+  throw Error(code==='invalid_client'?'client':'authorization');
+ }
  const d=await r.json();if(typeof d.access_token!=='string')throw Error('authorization');return d;
 }
 function prune(){for(const [k,v] of states)if(v.expires<Date.now())states.delete(k)}
@@ -43,12 +48,26 @@ export async function callback(req,res){
  states.clear();busy=true;
  try{const d=await exchange({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:v.verifier});
  if(typeof d.refresh_token!=='string'||!d.scope?.split(' ').includes(scope))throw Error('scope');
- await db('POST',seal(d.refresh_token));cached=null;finish(true);
+ if(v.renewIV){
+  const site=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property),{headers:{Authorization:'Bearer '+d.access_token}});
+  if(!site.ok)throw Error('property');
+  const proof=await site.json();
+  if(proof.siteUrl!==property||!['siteOwner','siteFullUser','siteRestrictedUser'].includes(proof.permissionLevel))throw Error('property');
+  if((await db())?.iv!==v.renewIV||rejectedIV!==v.renewIV)throw Error('changed');
+ }
+ await db('POST',seal(d.refresh_token));rejectedIV=null;cached=null;finish(true);
  }catch{finish(false)}finally{busy=false}
 }
 async function report(){
  const payload=await db();if(!payload)return null;
- const d=await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)});
+ let d;
+ try{
+  d=await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)});
+  rejectedIV=null;
+ }catch(e){
+  if(e.message==='renew'){rejectedIV=payload.iv;cached=null}
+  throw e;
+ }
  const result={...windowPT(),property,updated:new Date().toISOString(),failures:{}};
  await Promise.all([['dates','date'],['queries','query'],['pages','page']].map(async ([key,dim])=>{
  result[key]=[];
@@ -71,19 +90,23 @@ export async function checkSEO(){
  if((previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)||busy||inflight)return;
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data}}).finally(()=>{inflight=null});
  await inflight;
- }catch{console.warn('NN_SEO scheduled check unavailable')}
+ }catch(e){console.warn('NN_SEO scheduled check unavailable '+(['renew','client','authorization','storage'].includes(e.message)?e.message:'temporary'))}
 }
 export async function google(req,res){
  const reply=(s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d))};
  if(!ready())return reply(503,{configured:false,issues:configurationIssues()});
  try{
- if(req.url==='/google/status')return reply(200,{configured:true,connected:!!await db(),property});
+ if(req.url==='/google/status'){
+  const saved=await db();
+  return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property});
+ }
  if(req.url==='/google/connect'){
  if(busy||inflight)return reply(409,{});
- if(await db())return reply(409,{});
+ const saved=await db();
+ if(saved&&(!rejectedIV||saved.iv!==rejectedIV))return reply(409,{});
  prune();if(states.size>=32)return reply(429,{});
  const state=randomBytes(32).toString('base64url'),verifier=randomBytes(48).toString('base64url');
- states.set(state,{verifier,expires:Date.now()+600000});
+ states.set(state,{verifier,renewIV:saved?.iv,expires:Date.now()+600000});
  res.setHeader('Set-Cookie',cookie(state,600));
  const q=new URLSearchParams({client_id:clientId(process.env),redirect_uri:redirect,response_type:'code',scope,access_type:'offline',prompt:'consent',state,code_challenge:challenge(verifier),code_challenge_method:'S256'});
  return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+q});
@@ -91,7 +114,7 @@ export async function google(req,res){
  if(req.url==='/google/disconnect'){
  if(busy||inflight)return reply(409,{});
  busy=true;
- try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
+ try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}rejectedIV=null;cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
  }
  if(req.url==='/google/report'){
  if(busy)return reply(409,{});
@@ -103,5 +126,12 @@ export async function google(req,res){
  return reply(200,{connected:!!cached.data,report:cached.data});
  }
  return reply(404,{});
- }catch{return reply(502,{error:'Google connection or report unavailable'})}
+ }catch(e){
+  if(req.url==='/google/report'&&e.message==='renew'){
+   const prior=await snapshot(request).catch(()=>null);
+   const last=Date.parse(prior?.checked);
+   return reply(502,{renew:true,lastCheck:Number.isFinite(last)?new Date(last).toISOString():null});
+  }
+  return reply(502,{error:'Google connection or report unavailable'});
+ }
 }
