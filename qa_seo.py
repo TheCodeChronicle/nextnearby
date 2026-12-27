@@ -87,6 +87,8 @@ try:
             "dates":[{"name":"2026-12-18","clicks":0,"impressions":3,"position":2}],
             "pages":[],"queries":[],"failures":{}}}))
         page.goto(host + "/dashboard.html")
+        page.locator("#ownerTaskBack").click()
+        open_task("Visitor behavior and trends")
         for width in (320,390,1440):
             page.set_viewport_size({"width":width,"height":844})
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
@@ -113,7 +115,12 @@ try:
                 page.locator("#ownerMoreToggle").click()
             tab.click()
             assert tab.get_attribute("aria-current")=="page"
+        def open_task(name):
+            page.locator("#ownerTaskList button").filter(has=page.get_by_text(name, exact=True)).click()
+            assert page.locator("#ownerTaskHeading").inner_text()==name
+            assert page.locator("#ownerTaskList").is_hidden()
         open_workspace("traffic")
+        open_task("Daily visitor activity")
         assert page.locator("#range").input_value()=="1"
         assert "No views recorded" in page.locator("#trafficDay").inner_text()
         # Simulated report only, including UTC midnight before the Eastern day ends.
@@ -129,6 +136,8 @@ try:
             assert page.evaluate("""()=>Array.from(document.querySelectorAll('#charts .row')).every(r=>
                 r.querySelector('i').getBoundingClientRect().top>=r.querySelector('span').getBoundingClientRect().bottom
                 && r.scrollWidth<=r.clientWidth+1)""")
+        page.locator("#ownerTaskBack").click()
+        open_task("Daily visitor activity")
         page.locator("#viewToday").click()
         page.evaluate("""()=>show([['2026-12-20T05','view','home','entry',2,'small','','unknown'],
             ['2026-12-21T00','view','home','entry',1,'small','','unknown']],
@@ -156,6 +165,7 @@ try:
         page.locator("#legacyForm button").click()
         page.locator("#workspaceNav").wait_for(timeout=15000)
         open_workspace("seo")
+        open_task("Google search performance")
         page.locator(".searchBars button").wait_for(timeout=10000)
         page.locator("#searchRange").select_option("7")
         assert page.locator("#seoFrom").input_value() == "2026-12-13"
@@ -164,6 +174,7 @@ try:
         for width in [320,375,390,430,768,874,900,901,1280]:
             page.set_viewport_size({"width":width,"height":800})
             open_workspace("seo")
+            open_task("Ways to attract more visitors")
             daily=page.locator('#seoTables .googleTable[data-kind="dates"]')
             assert daily.locator("th").first.inner_text()=="Date"
             assert daily.locator("td").first.evaluate("e=>getComputedStyle(e).whiteSpace==='nowrap'")
@@ -180,6 +191,7 @@ try:
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             for workspace,left,right in [("seo","seoFrom","seoTo"),("traffic","from","to"),("business","begins","until")]:
                 open_workspace(workspace)
+                open_task({"seo":"Google search performance","traffic":"Daily visitor activity","business":"Sponsors"}[workspace])
                 a,b = [page.locator("#"+i).bounding_box() for i in [left,right]]
                 assert a and b
                 assert all(v["x"] >= -1 and v["x"]+v["width"]<=width+1 for v in [a,b]), (width,left,a,b)
