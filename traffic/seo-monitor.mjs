@@ -155,17 +155,7 @@ export function inventoryHistory(summary,prior=[]){
  const row={day,total:summary.inventoryTotal,checked:summary.inventory.length,indexed:summary.inventory.filter(x=>x.verdict==='PASS').length};
  return [row,...previous.filter(x=>x.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,90);
 }
-// Bounded daily samples of aggregated Search Console performance; never store visitor identifiers.
-export function performanceHistory(report,prior=[]){
- const old=Array.isArray(prior)?prior:[];
- if(!report||report.failures?.queries||report.failures?.pages||!report.queries?.length||!report.pages?.length)return old.slice(0,30);
- const compact=rows=>rows.filter(x=>typeof x.name==='string'&&x.name.length<=512&&Number.isFinite(x.clicks)&&Number.isFinite(x.impressions)&&x.clicks>=0&&x.impressions>=x.clicks&&Number.isFinite(x.position)&&x.position>=0).sort((a,b)=>b.impressions-a.impressions).slice(0,50).map(({name,clicks,impressions,position})=>({name,clicks,impressions,position}));
- const queries=compact(report.queries),pages=compact(report.pages);
- if(!queries.length||!pages.length)return old.slice(0,30);
- const day=new Date().toISOString().slice(0,10);
- return [{day,start:report.start,end:report.end,queries,pages},...old.filter(x=>x.day!==day)].slice(0,30);
-}
-export async function monitor(access,request,performance,report){
+export async function monitor(access,request,performance){
  // Never replace durable inspection history when the previous snapshot cannot be read.
  const prior=await snapshot(request);
  if(prior?.version===14&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
@@ -180,7 +170,6 @@ export async function monitor(access,request,performance,report){
  const day=summary.checked.slice(0,10);
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);
  summary.inventoryHistory=inventoryHistory(summary,prior?.inventoryHistory);
- summary.performanceHistory=performanceHistory(report,prior?.performanceHistory);
  if(!summary.urls?.some(x=>x.status===200&&x.verdict)){console.warn('NN_SEO no successful inspections; preserving durable history');return {...summary,unsaved:true}}
  try{await snapshot(request,summary);const saved=await snapshot(request);if(saved?.checked!==summary.checked)throw Error('monitor verification')}catch{console.warn('NN_SEO snapshot not verified');summary.unsaved=true}
  return summary;

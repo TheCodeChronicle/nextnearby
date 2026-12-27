@@ -1097,7 +1097,7 @@ async function seoLoad(){
   node('p','Published language pairs are not a guarantee of complete translation. Missing translations are coverage gaps, not automatically Google indexing errors.',panel);
   const findings=node('details','',panel);node('summary','Language metadata and alternate-link findings',findings);
   for(const x of (Array.isArray(b.issues)?b.issues:[]).slice(0,30)){
-   if(typeof x.route!=='string'||!/^\\/(?:[a-z0-9-]+\\/)*$/.test(x.route))continue;
+   if(typeof x.route!=='string'||!/^\/(?:[a-z0-9-]+\/)*$/.test(x.route))continue;
    const row=node('p','',findings),link=node('a',x.route,row);link.href='https://nextnearby.onrender.com'+x.route;link.target='_blank';link.rel='noopener noreferrer';node('small',' · '+String(x.issue||''),row);
   }
   if(!b.issueCount)node('p','No findings in the published bilingual audit.',findings);

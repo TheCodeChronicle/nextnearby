@@ -1,4 +1,5 @@
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
+import {collectHistory} from './seo-history.mjs';
 import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
 import {configured} from './vault.mjs';
@@ -80,7 +81,9 @@ async function report(){
  }catch{result.failures[key]='unavailable'}
  }));
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
- result.monitor=await monitor(d.access_token,request,counts,result).catch(()=>null);
+ result.monitor=await monitor(d.access_token,request,counts).catch(()=>null);
+ // Independent of inspections, so a cached or failed inspection run does not block history.
+ result.history=await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0}));
  return result;
 }
 export async function checkSEO(){
