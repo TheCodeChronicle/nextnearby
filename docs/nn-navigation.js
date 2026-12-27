@@ -26,14 +26,17 @@
  close.className="nn-more-close";close.addEventListener("click",()=>dialog.close());
  dialog.append(heading,close);
  const menu=document.createElement("div");menu.className="nn-more-links";
- for(const [title,path] of [
-  ["Coming Around Me","nearby/"],["Development map","map/"],["My Towns","saved/#followed-towns"],["Browse categories","projects/"],["Opening calendar","opening-calendar/"],["Find a town","#areas"],
-  ["Latest updates","updates/"],["NextNearby Intelligence","search/#intel"],["Real Estate Intelligence","real-estate/"],
-  ["Regions","regions/"],["All counties","counties/"],["Business directory","business-verification/"],
-  ["Advertise with us","advertise/"],["About NextNearby","about/"],["Contact","contact/"],["FAQ","faq/"],["Privacy Policy","privacy/"],["Cookie Preferences","privacy/#preferences"],["All discovery tools","#areas"]
- ]){
-   const a=document.createElement("a");a.href=new URL(path,root).href;a.textContent=title;
-   a.addEventListener("click",()=>dialog.close());menu.append(a);
+ const groups=[
+ ["Discover your community", [["Coming Around Me","nearby/"],["Development map","map/"],["Find a town","/#areas"],["Opening calendar","opening-calendar/"]]],
+ ["Stay informed", [["My Towns","saved/#followed-towns"],["Latest updates","updates/"],["Local insights","search/#intel"]]],
+ ["Directories and resources", [["Browse categories","projects/"],["Regions","regions/"],["All counties","counties/"],["Business directory","business-verification/"],["Real estate resources","real-estate/"],["All discovery tools","/#areas"]]],
+ ["Website information", [["Advertise with us","advertise/"],["About NextNearby","about/"],["Contact","contact/"],["FAQ","faq/"],["Privacy Policy","privacy/"],["Cookie Preferences","privacy/#preferences"]]]
+ ];
+ for(const [name,items] of groups){
+   const section=document.createElement("section");section.className="nn-more-group";
+   const title=document.createElement("h3");title.textContent=name;section.append(title);
+   for(const [label,path] of items){const a=document.createElement("a");a.href=new URL(path,root).href;a.textContent=label;a.addEventListener("click",()=>dialog.close());section.append(a);}
+   menu.append(section);
  }
  const appearance=document.getElementById("appearance");
  if(appearance){
