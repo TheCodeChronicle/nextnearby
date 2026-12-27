@@ -1601,7 +1601,7 @@ async function municipalSyncLoad(){
    node('p','Finished: '+new Date(run.finished_at).toLocaleString(),a);
    const seconds=(Date.parse(run.finished_at)-Date.parse(run.started_at))/1000;
    if(Number.isFinite(seconds)&&seconds>=0)node('p','Duration: '+Math.round(seconds)+' seconds',a);
-   for(const [key,label] of [['candidates','Candidates found'],['confirmed','Import confirmations (includes existing records)'],['conflicts','Conflicts isolated'],['duplicate_groups','Duplicate groups'],['new_candidates','New candidates'],['changed_candidates','Changed candidates (review required)'],['unchanged_candidates','Unchanged candidates'],['not_observed_candidates','Not observed in current source scope (not proof of cancellation)']]){
+   for(const [key,label] of [['candidates','Candidates found'],['confirmed','Import confirmations (includes existing records)'],['conflicts','Conflicts isolated'],['duplicate_groups','Equivalent extra rows (Cumberland)'],['new_candidates','New candidates'],['changed_candidates','Changed candidates (review required)'],['unchanged_candidates','Unchanged candidates'],['not_observed_candidates','Not observed in current source scope (not proof of cancellation)']]){
     if(Number.isSafeInteger(run[key])&&run[key]>=0)node('p',label+': '+run[key].toLocaleString(),a);
    }
    if(run.status==='failed'&&run.error_type)node('p','Failure category: '+String(run.error_type),a);
@@ -1696,6 +1696,18 @@ async function municipalControlLoad(){
   importStatus.textContent=d.reviewImportsEnabled===true?'Review-only imports enabled. Public publication remains blocked.':'Review-only imports are disabled on the server.';
  }catch{if(!locking&&token===owner&&requestId===municipalControlRequest)status.textContent='Execution availability could not be confirmed.';}
 }
+function municipalBreakdown(d){
+ if(!Array.isArray(d.conflict_summary))return ' Conflict breakdown unavailable.';
+ const labels={stage:'stage',category:'category',jurisdiction:'jurisdiction',provisional_city:'postal city',review_candidate:'review eligibility',review_flags:'review flags'};
+ const lines=['Cumberland County · '+d.duplicate_rows.toLocaleString()+' equivalent extra rows removed. '+d.conflicts+' conflicting IDs held for review.'];
+ for(const item of d.conflict_summary){
+  const area=item.source==='cumberland-energov-plans'?'Plans':'Permits';
+  const reasons=Object.entries(labels).filter(([key])=>item.fields[key]).map(([key,name])=>name+' ('+item.fields[key]+')');
+  lines.push(area+' · '+item.count+' held'+(reasons.length?' — '+reasons.join(', '):'')+'.');
+ }
+ if(d.conflicts)lines.push('One ID can differ in several fields. Check the county records before using a disputed stage or location.');
+ return ' '+lines.join(' ');
+}
 el('municipalRunCheck').onclick=async()=>{
  if(municipalCheckActive||!token||locking)return;
  const owner=token,button=el('municipalRunCheck'),status=el('municipalExecutionStatus');
@@ -1707,7 +1719,7 @@ el('municipalRunCheck').onclick=async()=>{
   const d=await r.json();
   if(locking||token!==owner)return;
   if(d.mode!=='dry-run'||d.publication_allowed!==false||!Number.isSafeInteger(d.candidates))throw Error();
-  status.textContent='Source check completed: '+d.candidates.toLocaleString()+' candidates. No development imports.';
+  status.textContent='Source check completed: '+d.candidates.toLocaleString()+' candidates. No development imports.'+municipalBreakdown(d);
   await municipalSyncLoad();await municipalAlertsLoad();
  }catch{if(!locking&&token===owner)status.textContent='Source check not confirmed. Refresh history before retrying.';}
  finally{
@@ -1728,7 +1740,7 @@ el('municipalImport').onclick=async()=>{
   const d=await r.json();
   if(locking||token!==owner)return;
   if(d.mode!=='write'||d.publication_allowed!==false||!Number.isSafeInteger(d.candidates)||d.confirmed!==d.candidates)throw Error();
-  status.textContent='Import confirmed for '+d.confirmed.toLocaleString()+' candidates, including existing records. Nothing published.';
+  status.textContent='Import confirmed for '+d.confirmed.toLocaleString()+' candidates, including existing records. Nothing published.'+municipalBreakdown(d);
   await municipalSyncLoad();await municipalAlertsLoad();await developmentReviewLoad();
  }catch{if(!locking&&token===owner)status.textContent='Import not confirmed. Review history before retrying.';}
  finally{municipalCheckActive=false;}

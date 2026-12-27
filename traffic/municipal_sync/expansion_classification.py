@@ -112,7 +112,10 @@ def stage_energov(rows, source_id):
     for key, versions in sorted(grouped.items()):
         first = versions[0]
         if any(version != first for version in versions[1:]):
-            conflicts.append({"source_key":key, "reason":"conflicting_source_versions",
+            differences = [field for field in ("stage", "category", "jurisdiction",
+                "provisional_city", "review_candidate", "review_flags")
+                if any(row[field] != first[field] for row in versions[1:])]
+            conflicts.append({"source_key":key, "differences":differences, "reason":"conflicting_source_versions",
                               "publication_allowed":False})
             continue
         duplicates += len(versions)-1

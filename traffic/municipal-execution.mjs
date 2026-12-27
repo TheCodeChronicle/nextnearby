@@ -44,11 +44,35 @@ export async function executeMunicipalCheck({write=false}={}){
       if(d.mode!==(write?'write':'dry-run')||d.publication_allowed!==false||
        !Number.isSafeInteger(d.candidates)||d.candidates<1||d.candidates>20000||
        (write&&d.confirmed!==d.candidates))return finish({status:502});
-      finish({status:200,result:{mode:d.mode,candidates:d.candidates,confirmed:write?d.confirmed:null,publication_allowed:false}});
+      finish({status:200,result:{...municipalCounts(d),mode:d.mode,candidates:d.candidates,confirmed:write?d.confirmed:null,publication_allowed:false}});
      }catch{finish({status:502})}
     });
    }catch{finish({status:503})}
   });
   return result;
  }finally{active=false}
+}
+
+export function municipalCounts(d){
+ const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=40000;
+ const fields=['stage','category','jurisdiction','provisional_city','review_candidate','review_flags'];
+ const seen=new Set();
+ if(!valid(d.conflicts)||!valid(d.duplicate_groups)||!Array.isArray(d.conflict_summary)||d.conflict_summary.length>2)return {};
+ const summary=[];
+ let total=0;
+ for(const item of d.conflict_summary){
+  if(!['cumberland-energov-plans','cumberland-energov-permits'].includes(item?.source)||
+    seen.has(item.source)||!valid(item.count)||!item.count||!item.fields||typeof item.fields!=='object'||Array.isArray(item.fields))return {};
+  seen.add(item.source);
+  const counts={};
+  for(const key of fields){
+   if(!Object.hasOwn(item.fields,key))continue;
+   const n=item.fields[key];
+   if(!valid(n)||n>item.count)return {};
+   counts[key]=n;
+  }
+  summary.push({source:item.source,count:item.count,fields:counts});
+  total+=item.count;
+ }
+ return total===d.conflicts?{conflicts:total,duplicate_rows:d.duplicate_groups,conflict_summary:summary}:{};
 }
