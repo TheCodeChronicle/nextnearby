@@ -9,6 +9,22 @@ on:
       - docs/premium.css
       - qa_public_ui3.py
       - .github/workflows/public-ui3.yml
+  push:
+    branches: [main]
+    paths:
+      - 'render.py'
+      - 'publish_search.py'
+      - 'build-static.mjs'
+      - 'evidence-intelligence.mjs'
+      - 'es-ui.json'
+      - 'es-stages.json'
+      - 'language.js'
+      - 'bilingual*.mjs'
+      - 'docs/nn-navigation.js'
+      - 'docs/nn-theme.css'
+      - 'docs/premium*.css'
+      - 'qa_public_ui3.py'
+      - '.github/workflows/public-ui3.yml'
 permissions:
   contents: read
 jobs:
@@ -27,6 +43,7 @@ jobs:
         with:
           node-version: '22'
       - run: node build-static.mjs
+      - run: node --test bilingual.test.mjs
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

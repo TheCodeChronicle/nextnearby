@@ -59,7 +59,7 @@ test('every published Spanish route has a source, reciprocal alternates and cano
   if(/^\/(businesses|project)\//.test(source)){
    const name=h=>h.match(/<h1[^>]*>(.*?)<\/h1>/)[1];
    assert.equal(name(es),name(en),path);
-   const status=h=>h.match(/(?:<h2>Recorded status<\/h2><p>|<h2>Estado registrado<\/h2><p>|<p class="nn-project-stage">)<strong>([^<]+)<\/strong>/)?.[1];
+   const status=h=>h.match(/(?:<h2>(?:Latest recorded status|Recorded status)<\/h2><p>|<h2>(?:Último estado registrado|Estado registrado)<\/h2><p>|<p class="nn-project-stage">)<strong>([^<]+)<\/strong>/)?.[1];
    assert.ok(status(en),path);
    assert.equal(status(es),ui[status(en)]||stages[status(en)],path);
   }
@@ -79,4 +79,9 @@ test('location formatting never consumes project narrative ending in County',asy
  assert.equal(formatSpanish('Wilson County'),'Condado de Wilson');
  assert.equal(formatSpanish('The project is outside the jurisdiction of Lee County'),undefined);
  assert.equal(formatSpanish('Explore New Hanover County'),'Explora el condado de New Hanover');
+});
+
+
+test('plain-language search, status guide and navigation labels have Spanish translations',()=>{
+ for(const key of ['Latest local updates','Local insights','What do project statuses mean?','Possible business type','How we know','Latest recorded status','Discover your community','Stay informed','Directories and resources','Real estate resources'])assert.ok(ui[key],key);
 });

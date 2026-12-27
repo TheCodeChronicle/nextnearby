@@ -30,6 +30,11 @@ try:
                 more.click()
                 dialog=page.get_by_role("dialog",name="More NextNearby tools")
                 assert dialog.is_visible()
+                assert dialog.locator('.nn-more-group').count()==4
+                assert dialog.get_by_role("heading",name="Discover your community",exact=True).is_visible()
+                assert dialog.get_by_role("heading",name="Stay informed",exact=True).is_visible()
+                assert dialog.evaluate("(el)=>el.scrollWidth<=el.clientWidth+1"),(width,path)
+
                 assert dialog.get_by_role("link",name="My Towns",exact=True).is_visible()
                 assert dialog.get_by_role("link",name="Opening calendar",exact=True).is_visible()
                 dialog.get_by_role("button",name="Close",exact=True).click()
