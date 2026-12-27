@@ -1,3 +1,4 @@
+import {checkCountyPages} from './county-parity.mjs';
 import {publishWilson,connectWilson} from './wilson-leads.mjs';
 import {publishWayne,connectWayne} from './wayne-leads.mjs';
 import {publishSpanish} from "./spanish-pages.mjs";
@@ -729,6 +730,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  publishSpanish({base,urls,esc,records,projects:projectRows});
  connectWilson();
  connectWayne();
+ console.log('Bilingual county roster',checkCountyPages());
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};

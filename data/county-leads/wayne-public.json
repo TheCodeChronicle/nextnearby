@@ -76,6 +76,63 @@
         "https://northcarolinarecord.org/goldsboro/development/generation-village-conditional-zoning"
       ],
       "manual_review": true
+    },
+    {
+      "id": "pilot-station-phase-ii",
+      "name": "Pilot Station Phase II",
+      "place": "Goldsboro",
+      "category": "residential",
+      "status": [
+        "Developer report · completion unconfirmed",
+        "Informe del promotor · finalización sin confirmar"
+      ],
+      "description": [
+        "FJPB Holdings described six duplex buildings with 12 homes. Its October 2026 estimate has passed. Completion and availability remain unverified.",
+        "FJPB Holdings anunció seis edificios dúplex con 12 viviendas. La fecha prevista de octubre de 2026 ya pasó. La finalización y la disponibilidad siguen sin confirmarse."
+      ],
+      "sources": [
+        "https://fjpbholdings.com/?property=pilot-station-place"
+      ],
+      "manual_review": true,
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "new-hope-plaza",
+      "name": "New Hope Plaza",
+      "place": "Goldsboro",
+      "category": "commercial",
+      "status": [
+        "Land marketed for development",
+        "Terrenos en oferta para desarrollo"
+      ],
+      "description": [
+        "ShopOne lists 1.18 acres off Central Heights Road and 1.22 acres fronting New Hope Road. No new tenant has been confirmed for these parcels.",
+        "ShopOne anuncia 1.18 acres cerca de Central Heights Road y 1.22 acres frente a New Hope Road. No se han confirmado nuevos inquilinos para estos terrenos."
+      ],
+      "sources": [
+        "https://shopone.propertycapsule.com/web/property/c05d22911eb81383af3a4398827941cc-12ca94203c03ad1845e6b865dba40339"
+      ],
+      "manual_review": true,
+      "checked": "2026-12-27"
+    },
+    {
+      "id": "select-genetics",
+      "name": "Select Genetics",
+      "place": "Goldsboro",
+      "category": "industrial",
+      "status": [
+        "Historical announcement · current status unknown",
+        "Anuncio histórico · estado actual desconocido"
+      ],
+      "description": [
+        "In April 2023, North Carolina announced plans for a hatchery and farms in Goldsboro. The announcement does not confirm when operations began.",
+        "En abril de 2023, Carolina del Norte anunció planes para una planta de incubación y granjas en Goldsboro. El anuncio no confirma el inicio de las operaciones."
+      ],
+      "sources": [
+        "https://governor.nc.gov/news/press-releases/2023/04/27/turkey-breeder-build-hatchery-58-million-investment-goldsboro"
+      ],
+      "manual_review": true,
+      "checked": "2026-12-27"
     }
   ]
 }
