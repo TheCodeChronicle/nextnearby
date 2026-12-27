@@ -42,7 +42,8 @@ try:
             reconnect=page.locator("#googleConnect")
             assert reconnect.is_visible() and reconnect.is_enabled()
             assert reconnect.inner_text()=="Reconnect Google"
-            assert reconnect.bounding_box()["y"] < page.locator("#seoRefresh").bounding_box()["y"]
+            assert page.locator("#seoRefresh").is_hidden()
+            assert page.locator("#ownerTaskHeading").inner_text()=="Connect Google"
             assert reconnect.bounding_box()["x"]+reconnect.bounding_box()["width"] <= width+1
             page.evaluate("googleControls(true,true,false)")
             assert not reconnect.is_enabled()
@@ -55,7 +56,14 @@ try:
                 assert page.locator('#workspaceSelect').input_value()==name
                 assert page.locator('#ownerMore').is_hidden()
                 visible=page.locator('[data-workspace]:visible').count()
-                assert visible==(0 if name=='overview' else 1),(width,name,visible)
+                nested=name in ('business','quality','security','seo','traffic','recovery','speed')
+                assert visible==(0 if name=='overview' or nested else 1),(width,name,visible)
+                if nested:
+                    assert page.locator('#ownerTaskList').is_visible()
+                    page.locator('#ownerTaskList button').first.click()
+                    assert page.locator('[data-workspace]:visible').count()==1
+                    page.locator('#ownerTaskBack').click()
+                    assert page.locator('#ownerTaskList').is_visible()
             page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('#commandDirectory').is_visible()
             if width<=600:
@@ -96,6 +104,7 @@ try:
             assert page.locator('#overviewMetrics strong').all_text_contents()==['12','5','2','≥ 0m 35s']
             assert '8 recorded views' in page.locator('#overviewCompare').inner_text()
             assert page.locator('#overviewTrend .trend-line').count()==7
+            page.locator('#overviewTraffic details').first.locator('summary').click()
             assert page.locator('#overviewTrend .trend-line b').last.inner_text()=='12'
             assert 'Stored report' in page.locator('#overviewFresh').inner_text()
             details=page.locator('#overviewTraffic details').nth(1)
@@ -113,6 +122,7 @@ try:
             # Exercise actual page-performance rendering at every viewport.
             page.evaluate("""()=>{
                 chooseWorkspace('traffic');
+                ownerShowTask(2);
                 performanceRows([
                     ['2026-12-24','view','/example-long-page','direct',12],
                     ['2026-12-24','entry','/example-long-page','direct',3],
@@ -134,6 +144,12 @@ try:
                 assert row.evaluate("n=>getComputedStyle(n).display")=="table-row"
             page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('.command-grid a[href="#speedPanel"]').is_visible()
+            page.locator('#ownerGlobalSearch').fill('Connect Google')
+            assert page.locator('#ownerSearchResults').is_visible()
+            page.locator('#ownerSearchResults button').filter(has_text='Connect Google').click()
+            assert page.locator('#ownerTaskHeading').inner_text()=='Connect Google'
+            page.locator('[data-owner-tab="overview"]').click()
+            page.locator('#ownerGlobalSearch').fill('')
             # Render tall fixtures into actual CSS containers, without logging in
             # or requesting owner APIs. Never change authentication in the app.
             page.evaluate("""()=>{
