@@ -97,6 +97,9 @@ def main():
             parts += [name + ": " + status for name, status in coverage.get("boards", {}).items()]
             manual += '<p class="sub">Durham index coverage · '+render.esc("; ".join(parts))+'</p>'
             manual += '<p class="sub">Minutes: '+render.esc(LABELS.get(coverage.get("minutes"),"Not verified"))+' · Cached minutes: '+str(int(coverage.get("cached_minutes",0)))+'</p>'
+            if coverage.get("council") == "available" and any(v == "unavailable" for v in coverage.get("boards", {}).values()):
+                manual += '<p class="sub">Partial coverage: City Council remains available; some planning board indexes could not be checked. Existing records are retained.</p>'
+            manual += '<p class="sub"><a href="https://www.durhamnc.gov/AgendaCenter">Official agenda and minutes archive (manual review)</a> · <a href="https://www.durhamnc.gov/411/Planning-Public-Notification-Service">Official planning notifications</a>. These links do not establish automated access or complete coverage.</p>'
         if r.get("indexes"):
             manual += '<p class="sub">Unavailable indexes · '+render.esc(", ".join(r["indexes"]))+'</p>'
         for gap in r.get("archive_gaps",[]):
