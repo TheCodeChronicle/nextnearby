@@ -14,6 +14,9 @@ on:
       - docs/business-verification/index.html
       - bilingual.mjs
       - wilson-leads.mjs
+      - wayne-leads.mjs
+      - docs/wayne-leads.js
+      - data/county-leads/wayne-public.json
       - docs/wilson-leads.js
       - data/county-leads/wilson.json
       - test_wilson.py
@@ -39,6 +42,9 @@ on:
       - docs/business-verification/index.html
       - bilingual.mjs
       - wilson-leads.mjs
+      - wayne-leads.mjs
+      - docs/wayne-leads.js
+      - data/county-leads/wayne-public.json
       - docs/wilson-leads.js
       - data/county-leads/wilson.json
       - test_wilson.py
