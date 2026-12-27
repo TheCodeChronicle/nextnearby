@@ -24,7 +24,7 @@ try:
                     a,b=[page.locator(s).bounding_box() for s in (".nn-project-main",".nn-project-sidebar")]
                     assert a and b
                     assert (a["x"]+a["width"]<=b["x"]+1 if width>=1100 else b["y"]+b["height"]<=a["y"]+1),(width,a,b)
-                    assert page.locator('.nn-project-sidebar a:text("Original record source")').count()==1
+                    assert page.locator('.nn-project-sidebar a:text("Original public record")').count()==1
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1
                 page.close()
         index=root/"project-index"/"fuquay-varina"/"index.html"
@@ -37,7 +37,7 @@ try:
         assert card.locator(".nn-development-status").inner_text().strip()
         assert card.locator(".nn-development-evidence").evaluate("e=>!e.open")
         card.locator("summary").click()
-        assert card.get_by_role("link",name="Original record source",exact=True).is_visible()
+        assert card.get_by_role("link",name="Original public record",exact=True).is_visible()
         assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+2")
         page.close()
         browser.close()
