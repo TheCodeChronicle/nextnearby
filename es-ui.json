@@ -916,5 +916,22 @@
   "Under review: Local officials are reviewing the plans.": "En revisión: Las autoridades locales están revisando los planes.",
   "Approved: An approval has been granted, but construction may not have started.": "Aprobado: Se ha concedido una aprobación, pero es posible que las obras no hayan comenzado.",
   "Under construction: Construction has been reported as underway.": "En construcción: Se ha informado que las obras están en curso.",
-  "Completed: The recorded project is complete. Individual businesses may not be open.": "Terminado: El proyecto registrado ha finalizado. Es posible que los negocios aún no estén abiertos."
+  "Completed: The recorded project is complete. Individual businesses may not be open.": "Terminado: El proyecto registrado ha finalizado. Es posible que los negocios aún no estén abiertos.",
+  "How we know": "Cómo lo sabemos",
+  "We do not have a matching verification record. Check the original listing and its source.": "No tenemos un registro de verificación coincidente. Consulta el listado original y su fuente.",
+  "Type of information": "Tipo de información",
+  "Source website": "Sitio web de la fuente",
+  "Last source check": "Última consulta de la fuente",
+  "Checked within the last 90 days": "Consultado en los últimos 90 días",
+  "Information can change after we check it. A review date does not guarantee accuracy or tell us whether a business will open.": "La información puede cambiar después de consultarla. La fecha de revisión no garantiza su exactitud ni indica si un negocio abrirá.",
+  "Type of information: town or county project record.": "Tipo de información: registro de un proyecto local.",
+  "This project record does not say when its source was checked. Planning or construction does not confirm a business opening.": "Este registro no indica cuándo se consultó la fuente. La planificación o construcción no confirma la apertura de un negocio.",
+  "Latest recorded project update": "Última novedad registrada del proyecto",
+  "Latest recorded status": "Último estado registrado",
+  "Original business listing": "Listado original del negocio",
+  "Original public record": "Registro público original",
+  "Reported project progress": "Avance reportado del proyecto",
+  "Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.": "Los registros públicos pueden cambiar o describir el mismo proyecto. La aprobación no significa que hayan comenzado las obras ni que un negocio haya abierto.",
+  "Business mentioned in the record (connection not confirmed): ": "Negocio mencionado en el registro (relación no confirmada): ",
+  "Source for this address": "Fuente de esta dirección"
 }

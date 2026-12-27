@@ -347,7 +347,7 @@ def dev_card(p, today):
     if names:
         facts.append("Business named in project title: " + esc(", ".join(names)))
     if references:
-        facts.append("Business mentioned in description (relationship unverified): " + esc(", ".join(references)))
+        facts.append("Business mentioned in the record (connection not confirmed): " + esc(", ".join(references)))
     if p.get("lots"):
         facts.append(f"Lots: {esc(p['lots'])}")
     if p.get("mf_units"):
@@ -363,7 +363,7 @@ def dev_card(p, today):
     if (p.get("coordinate_source") or "").startswith("https://"):
         links.append(f'<a href="{esc(p["coordinate_source"])}" target="_blank" rel="noopener">AddressNC location</a>')
     if (p.get("address_source") or "").startswith("https://"):
-        links.append(f'<a href="{esc(p["address_source"])}" target="_blank" rel="noopener">Address evidence</a>')
+        links.append(f'<a href="{esc(p["address_source"])}" target="_blank" rel="noopener">Source for this address</a>')
     official = public_url(T.get("name"), p)
     if official:
         caption = (p.get("link_label") or "Town project page") if official == p.get("link") else "Official data record"

@@ -8,19 +8,19 @@ export function evidenceRecord(row,asOf){
  const validDate=v=>typeof v==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v+"T00:00:00Z"))&&new Date(v+"T00:00:00Z").toISOString().slice(0,10)===v;
  const checked=validDate(row.verified)&&validDate(asOf)&&row.verified<=asOf?row.verified:null;
  const age=checked?(Date.parse(asOf)-Date.parse(checked))/86400000:null;
- return {host,checked,age,review:row.review_due||age===null||age>90,match:row.match||"Evidence classification unavailable",claim:claims[row.status]||"Review the cited source for the recorded claim.",supporting:Boolean(row.supporting_source)};
+ return {host,checked,age,review:row.review_due||age===null||age>90,match:row.match||"Type of information unavailable",claim:claims[row.status]||"Review the cited source for the recorded claim.",supporting:Boolean(row.supporting_source)};
 }
 export function businessEvidence(row,asOf,esc){
  const e=evidenceRecord(row,asOf);
- if(!e)return '<section aria-label="Evidence details"><h2>Evidence details</h2><p>No matching structured evidence record was found. Review the original directory and cited source.</p></section>';
- const pairs=[["Evidence classification",e.match],["Source host",e.host],["Last recorded source check",e.checked||"Unavailable"],["Review status",e.review?"Review needed":"Within 90-day review window"],["Supporting source",e.supporting?"Additional source listed":"No additional source listed"]];
+ if(!e)return '<section aria-label="How we know"><h2>How we know</h2><p>We do not have a matching verification record. Check the original listing and its source.</p></section>';
+ const pairs=[["Type of information",e.match],["Source website",e.host],["Last source check",e.checked||"Unavailable"],["Review status",e.review?"Review needed":"Checked within the last 90 days"],["Supporting source",e.supporting?"Additional source listed":"No additional source listed"]];
  const check=tenantCheck(row,asOf);
  if(check)pairs.push(['Tenant evidence · '+check.checked,check.note]);
- return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><dl>'+pairs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl>'+(check?.operator?'<p><a href="'+esc(check.operator)+'" rel="noopener noreferrer">Business location and hours</a></p>':'')+'<p>'+esc(e.claim)+'</p><p>A review date is not a guarantee of accuracy or current status. No probability of opening is calculated.</p></section>';
+ return '<section class="nn-evidence" aria-label="How we know"><h2>How we know</h2><dl>'+pairs.map(([k,v])=>'<dt>'+esc(k)+'</dt><dd>'+esc(v)+'</dd>').join("")+'</dl>'+(check?.operator?'<p><a href="'+esc(check.operator)+'" rel="noopener noreferrer">Business location and hours</a></p>':'')+'<p>'+esc(e.claim)+'</p><p>Information can change after we check it. A review date does not guarantee accuracy or tell us whether a business will open.</p></section>';
 }
 export function projectEvidence(r,esc){
  let host="Source unavailable";try{const u=new URL(r.record_source);if(u.protocol==="https:"&&!u.username&&!u.password)host=u.hostname;}catch{}
- return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><p>Evidence classification: municipal development record.</p><p>Source host: '+esc(host)+'</p><p>Source check date is not provided in this published project record. A reported planning or construction stage is not evidence of a business opening.</p>'+durhamAgendaLinks(r)+'</section>';
+ return '<section class="nn-evidence" aria-label="How we know"><h2>How we know</h2><p>Type of information: town or county project record.</p><p>Source website: '+esc(host)+'</p><p>This project record does not say when its source was checked. Planning or construction does not confirm a business opening.</p>'+durhamAgendaLinks(r)+'</section>';
 }
 
 // Verified agenda references only. A shared name is not a case identifier.
