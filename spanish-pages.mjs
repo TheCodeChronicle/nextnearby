@@ -70,6 +70,19 @@ export function publishSpanish({base,urls,esc,records,projects}){
   writeFileSync('docs/es/'+path+'/index.html',html);
   urls.add(es);
  }
+ // The local directory is one click from home. Give every Spanish index
+ // a direct path from it, including locations outside the featured towns.
+ const directory='docs/local/index.html';
+ const indexes=[...urls].map(url=>new URL(url).pathname)
+  .filter(path=>path.startsWith('/es/project-index/')).sort();
+ const entries=indexes.map(path=>{
+  const html=readFileSync('docs'+path+'index.html','utf8');
+  const label=html.match(/<h1>Proyectos de desarrollo en ([^<]+)<\/h1>/)?.[1];
+  if(!label)throw Error('Missing locality heading '+path);
+  return '<li><a href="'+path+'">'+label+'</a></li>';
+ });
+ const section='<details lang="es" translate="no"><summary>Proyectos por localidad en español</summary><ul>'+entries.join('')+'</ul></details>';
+ writeFileSync(directory,readFileSync(directory,'utf8').replace('</main>',()=>section+'</main>'));
  // Keep detail paths discoverable without sending crawlers to untranslated aliases.
  for(const url of urls){
   const path=new URL(url).pathname;

@@ -49,7 +49,7 @@ export function formatSpanish(text){
   [/^New Commercial — Completed\. City map status only\.$/, 'Nueva construcción comercial terminada según el mapa municipal únicamente.'],
   [/^New Industrial — Under Construction\. City map status only\.$/, 'Nuevo proyecto industrial en construcción según el mapa municipal únicamente.'],
 
-  [/^(?!Explore )(.+) County$/, 'Condado de $1'],
+  [/^(?!Explore )([A-Z][a-zA-Z'-]+(?: [A-Z][a-zA-Z'-]+){0,2}) County$/, 'Condado de $1'],
   [/^Explore (.+) County transportation projects$/, 'Explora los proyectos de transporte del condado de $1'],
   [/^Explore (.+) County$/, 'Explora el condado de $1'],
   [/^Browse (\d+) transportation program listings$/, 'Consultar registros del programa de transporte ($1)'],

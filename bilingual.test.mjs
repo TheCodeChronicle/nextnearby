@@ -73,3 +73,10 @@ test('legal section order and Wilson directory are preserved',()=>{
  assert.deepEqual(cards(read('counties/wilson/index.html')),cards(read('es/counties/wilson/index.html')));
  assert.match(read('es/counties/wilson/index.html'),/<h1>Condado de Wilson<\/h1>/);
 });
+
+test('location formatting never consumes project narrative ending in County',async()=>{
+ const {formatSpanish}=await import('./locale-patterns.mjs');
+ assert.equal(formatSpanish('Wilson County'),'Condado de Wilson');
+ assert.equal(formatSpanish('The project is outside the jurisdiction of Lee County'),undefined);
+ assert.equal(formatSpanish('Explore New Hanover County'),'Explora el condado de New Hanover');
+});
