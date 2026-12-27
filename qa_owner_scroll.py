@@ -35,7 +35,7 @@ try:
                 el('workspaceNav').hidden=false;
                 // Model successful panel loaders, which independently reveal their
                 // own content after authorization. The workspace wrapper is separate.
-                for(const id of ['office','tipsPanel','dataHealthPanel','securityPanel','seoPanel','filters','visitorGeography'])el(id).hidden=false;
+                for(const id of ['office','tipsPanel','dataHealthPanel','securityPanel','seoPanel','filters','visitorGeography','municipalSyncPanel','developmentReviewPanel','trafficFreshness','monthlyHistory'])el(id).hidden=false;
                 chooseWorkspace('overview');
             }""")
             page.evaluate("googleControls(true,true,true)")
@@ -61,8 +61,9 @@ try:
                 assert visible==(0 if name=='overview' or nested else 1),(width,name,visible)
                 if nested:
                     assert page.locator('#ownerTaskList').is_visible()
+                    assert page.locator('#ownerTaskList button .owner-task-label').first.evaluate('n=>parseFloat(getComputedStyle(n).fontSize)<=16')
                     page.locator('#ownerTaskList button').first.click()
-                    assert page.locator('[data-workspace]:visible').count()==1
+                    assert page.locator('[data-workspace]:visible').count()==1,(width,name)
                     page.locator('#ownerTaskBack').click()
                     assert page.locator('#ownerTaskList').is_visible()
             page.locator('[data-owner-tab="overview"]').click()
