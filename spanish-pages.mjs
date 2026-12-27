@@ -1,8 +1,31 @@
-import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {existsSync,readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {formatSpanish} from './locale-patterns.mjs';
 import {ui,stages} from './bilingual.mjs';
 
 export function publishSpanish({base,urls,esc,records,projects}){
+ // These legacy pages acquire a complete head and navigation during theme installation.
+ for(const [slug,description] of [
+  ['privacy','Manage optional analytics and learn how NextNearby handles privacy preferences, local storage and public records.'],
+  ['advertise','Explore local sponsorship options, request a free listing correction or read a NextNearby campaign report.']
+ ]){
+  const file='docs/'+slug+'/index.html',url=base+'/'+slug+'/';
+  if(!existsSync(file))continue;
+  const source=readFileSync(file,'utf8');
+  if(/<meta[^>]+noindex/i.test(source))continue;
+  if(!source.includes('</head>')||!source.includes('nn-language.js'))throw Error('Missing shared theme on '+slug);
+  const name=source.match(/<title>(.*?)<\/title>/i)?.[1];
+  if(!name)throw Error('Missing page title on '+slug);
+  const graph={'@context':'https://schema.org','@type':'WebPage',name,description,url,inLanguage:'en-US'};
+  let tags='';
+  if(!/<link[^>]+rel="canonical"/i.test(source))tags+='<link rel="canonical" href="'+url+'">';
+  if(!/<meta[^>]+name="description"/i.test(source))tags+='<meta name="description" content="'+esc(description)+'">';
+  for(const [key,value] of Object.entries({title:name,description,url})){
+   if(!source.includes('property="og:'+key+'"'))tags+='<meta property="og:'+key+'" content="'+esc(value)+'">';
+  }
+  if(!source.includes('application/ld+json'))tags+='<script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script>';
+  if(tags)writeFileSync(file,source.replace('</head>',()=>tags+'</head>'));
+  urls.add(url);
+ }
  const details=new Map();
  for(const {id,label,place,state} of records){
   if(!Object.hasOwn(ui,state))continue;

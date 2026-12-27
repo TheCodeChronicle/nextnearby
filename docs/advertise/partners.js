@@ -40,13 +40,29 @@ $('inquiry').onsubmit=e=>{
 $('correction').onsubmit=e=>{
  e.preventDefault();draft(()=>[t('NextNearby listing review'),$('listing').value.trim()+'\n'+$('change').value.trim()],e.target);
 };
+let report=null,readVersion=0,failed=false;
+function showReport(){
+ const x=report;
+ if(!x){
+  $('stats').textContent=failed?t('Choose a NextNearby campaign report.'):t('Waiting for a report.');
+  return;
+ }
+ const rate=x.displays?(100*x.clicks/x.displays).toFixed(1)+' '+t('clicks per 100 displays'):t('No display rate available');
+ $('stats').textContent=[x.name,x.period,x.displays+' '+t(x.displays===1?'display':'displays'),x.clicks+' '+t(x.clicks===1?'click':'clicks'),rate].join(' · ');
+}
+$('stats').setAttribute('translate','no');
+window.addEventListener('nn-language-change',showReport);
+document.addEventListener('DOMContentLoaded',showReport);
 $('file').onchange=async e=>{
+ const current=++readVersion;
+ report=null;failed=false;showReport();
  const f=e.target.files[0];if(!f)return;
  try{
  if(f.size>50000)throw Error();
  const x=JSON.parse(await f.text());
  if(x.format!=='nextnearby-partner-1'||![x.displays,x.clicks].every(n=>Number.isSafeInteger(n)&&n>=0)||![x.name,x.period].every(v=>typeof v==='string'))throw Error();
- $('stats').textContent=[x.name,x.period,x.displays+' displays',x.clicks+' clicks',x.displays?(100*x.clicks/x.displays).toFixed(1)+' clicks per 100 displays':'No display rate available'].join(' · ');
- }catch{$('stats').textContent='Choose a NextNearby campaign report.'}
+ if(current!==readVersion)return;
+ report=x;showReport();
+ }catch{if(current===readVersion){failed=true;showReport()}}
 };
 })();
