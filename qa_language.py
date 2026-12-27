@@ -1,0 +1,40 @@
+"""Run against a built copy of docs served over HTTP."""
+import sys
+from playwright.sync_api import sync_playwright
+
+base = sys.argv[1].rstrip('/')
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path='/usr/bin/chromium', args=['--no-sandbox'])
+    for width, theme in [(320,'light'), (390,'dark'), (1440,'light'), (1280,'dark')]:
+        page = browser.new_page(viewport=dict(width=width,height=860),locale='es-MX')
+        page.set_default_timeout(5000)
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        page.add_init_script(f"localStorage.setItem('nextnearby-theme','{theme}')")
+        def check(lang):
+            assert page.locator('html').get_attribute('lang') == lang
+            assert page.locator('html').get_attribute('data-nn-appearance') == theme
+            assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (page.url,width,lang)
+            assert not errors, errors
+        def switch(lang):
+            page.locator(f'.nn-languages button[lang="{lang}"]').click()
+            check(lang)
+        page.goto(base+'/')
+        check('en')
+        switch('es')
+        assert 'Descubre' in page.locator('h1').first.inner_text()
+        page.goto(base+'/search/?q=restaurantes&category=business')
+        page.wait_for_selector('[data-project]')
+        check('es')
+        ids = page.locator('[data-project]').evaluate_all('els=>els.map(e=>e.dataset.project)')
+        switch('en')
+        assert page.locator('#project-query').input_value() == 'restaurantes'
+        assert page.locator('#category').input_value() == 'business'
+        assert ids == page.locator('[data-project]').evaluate_all('els=>els.map(e=>e.dataset.project)')
+        page.goto(base+'/project-index/apex/?a=1#test')
+        switch('es')
+        assert page.url.endswith('/es/project-index/apex/?a=1#test')
+        switch('en')
+        print(width,theme,len(ids),'passed',flush=True)
+        page.close()
+    browser.close()

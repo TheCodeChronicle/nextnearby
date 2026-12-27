@@ -11,6 +11,11 @@ on:
       - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
+      - bilingual.mjs
+      - bilingual.test.mjs
+      - es-*.json
+      - language.js
+      - install-design.mjs
       - .github/workflows/seo-metadata.yml
   push:
     branches: [main]
@@ -24,6 +29,11 @@ on:
       - business-search-content.test.mjs
       - test-seo-head.mjs
       - build-static.mjs
+      - bilingual.mjs
+      - bilingual.test.mjs
+      - es-*.json
+      - language.js
+      - install-design.mjs
       - .github/workflows/seo-metadata.yml
 permissions:
   contents: read
@@ -41,6 +51,7 @@ jobs:
       - run: node --test test-seo-head.mjs business-search-content.test.mjs seo-content-review.test.mjs seo-structured.test.mjs
       - run: node --check build-static.mjs
       - run: node build-static.mjs
+      - run: node --test bilingual.test.mjs
       - name: Report actionable public SEO audit
         run: |
           node --input-type=module <<'EOF'

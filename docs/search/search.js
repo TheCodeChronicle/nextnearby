@@ -1,5 +1,12 @@
 "use strict";
 (async () => {
+ const fold=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const keywords={
+  homes:"housing vivienda viviendas casas residencial", business:"commercial negocio negocios comercio comercial",
+  restaurants:"restaurants restaurante restaurantes",coffee:"coffee cafe cafeteria panaderia",grocery:"grocery supermercado abarrotes",
+  retail:"retail tiendas compras",health:"healthcare salud clinica",fitness:"fitness gimnasio",entertainment:"entertainment entretenimiento",
+  auto:"automotive automotriz autos",hotels:"hotels hoteles",services:"services servicios",industrial:"industrial industria oficinas"
+ };
  const q=document.getElementById("project-query"),cat=document.getElementById("category"),town=document.getElementById("town"),out=document.getElementById("results"),count=document.getElementById("result-count"),more=document.getElementById("more");
  const type=document.getElementById("business-category");
  const categoryLabels=new Map(Array.from(type?.options||[],o=>[o.value,o.textContent]));
@@ -251,7 +258,7 @@
    type:type?.value||"",stage:stage?.value||"",following:!!following?.checked,opening:!!opening?.checked};
  }
  function selectRecords(f,ignoreTown=false){
-  const query=f.query.toLowerCase(),terms=query.split(/\s+/).filter(Boolean),township=/ township$/.test(query);
+  const query=fold(f.query),terms=query.split(/\s+/).filter(Boolean),township=/ township$/.test(query);
   const followed=new Set(f.following&&window.NextNearbyTowns?NextNearbyTowns.read().map(t=>t.slug):[]);
   return rows.filter((r,i)=>(ignoreTown||!f.location||r.town===f.location)
    &&(!f.opening||!!r.opening_source)&&(!f.stage||r.stage===f.stage)&&(!f.following||followed.has(r.slug))
@@ -511,7 +518,7 @@
   target.replaceChildren();
   target.hidden=true;
   if((f.category&&f.category!=="business")||f.opening||f.stage||f.type)return;
-  const terms=f.query.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms=fold(f.query).split(/\s+/).filter(Boolean);
   if(!terms.length&&!f.location&&f.category!=="business")return;
   if(independentState!=="ready"){
    target.hidden=false;
@@ -529,7 +536,7 @@
   const filterKey=JSON.stringify(f);
   if(filterKey!==independentFilterKey){independentLimit=40;independentFilterKey=filterKey;}
   const found=independent.filter(b=>(!f.location||b.town===f.location)&&(!f.following||towns.has(b.town))&&
-   terms.every(t=>[b.name,b.town,b.location,b.center].join(" ").toLowerCase().includes(t)));
+   terms.every(t=>fold([b.name,b.town,b.location,b.center].join(" ")).includes(t)));
   if(!found.length)return;
   target.hidden=false;
   node("h2","Independent business listings ("+found.length+")",target);
@@ -596,7 +603,7 @@
   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
   rows=await res.json();
   for(const row of rows)row.stage=normalizeStage(row.stage);
-  index=rows.map(r=>[r.name,r.description,r.town,r.county,r.stage,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ").toLowerCase());
+  index=rows.map(r=>fold([keywords[r.group],...(r.business_categories||[]).map(k=>keywords[k]),window.nnStageLabels?.[r.stage],r.name,r.description,r.town,r.county,r.stage,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ")));
   byId("intel")?.addEventListener("toggle",insights);
   updates();
   for(const name of [...new Set(rows.map(r=>r.town))].sort()){const o=node("option",name,town);o.value=name;}
