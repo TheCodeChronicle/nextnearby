@@ -10,7 +10,7 @@ permissions:
   contents: read
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
@@ -19,9 +19,9 @@ jobs:
       - run: python3 -m unittest -v test_zebulon_agendas
       - run: python3 -m pip install playwright==1.56.0 && python3 -m playwright install chromium
       - run: python3 zebulon_agendas.py --render > zebulon.json
-      - if: always()
+      - if: always() && hashFiles('zebulon.json') != ''
         run: python3 -c "import json; d=json.load(open('zebulon.json')); print(d['status'],d.get('error'),len(d['documents']))"
-      - if: always()
+      - if: always() && hashFiles('zebulon.json') != ''
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: zebulon-review
