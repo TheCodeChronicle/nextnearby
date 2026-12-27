@@ -189,6 +189,30 @@ def main():
             verify_cards(browser,base)
             if verify_release_requested():
                 verify_cards(browser,"https://nextnearby.onrender.com")
+            for width in (320,390,1440):
+                for theme in ("light","dark"):
+                    page=browser.new_page(viewport={"width":width,"height":844},color_scheme=theme)
+                    page.add_init_script(f"localStorage.setItem('nextnearby-theme', '{theme}')")
+                    page.route("**/*",lambda route: route.continue_() if route.request.url.startswith(base+"/") else route.abort())
+                    for slug in ("privacy","advertise"):
+                        response=page.goto(base+"/es/"+slug+"/")
+                        assert response.ok and page.locator("html").get_attribute("lang")=="es"
+                        assert page.locator("link[rel=canonical]").get_attribute("href").endswith("/es/"+slug+"/")
+                        assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(width,slug,theme)
+                        if slug=="privacy":
+                            page.locator("#off").click()
+                            assert "desactivado" in page.locator("#result").inner_text()
+                        else:
+                            assert page.locator("#town option").count()>1
+                            page.locator("#file").set_input_files({"name":"test.json","mimeType":"application/json",
+                                "buffer":b'{"format":"nextnearby-partner-1","name":"Home","period":"Test","displays":4,"clicks":1}'})
+                            page.wait_for_function("document.querySelector('#stats').textContent.includes('4 visualizaciones')")
+                            assert page.locator("#stats").inner_text().startswith("Home")
+                        page.locator(".nn-languages button[lang=en]").click()
+                        page.wait_for_url(base+"/"+slug+"/")
+                        assert page.evaluate("localStorage.getItem('nn-analytics-v1')")=="0"
+                    page.close()
+                print(f"PASS Spanish privacy and sponsor tools at {width}px in both themes")
             browser.close()
     finally:
         server.shutdown()
