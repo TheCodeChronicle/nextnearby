@@ -25,5 +25,30 @@ class SnapshotTests(unittest.TestCase):
         raw=b'<tr>12/14/2026<a href="https://example.org/docview.aspx?id=1">Agenda</a></tr>'
         self.assertEqual(review_snapshot("aberdeen-town",raw)["records"],[])
 
+    def test_durham_notice(self):
+        raw=b'<p>Durham Planning Commission will hold public hearings on December 15, 2026</p><p>Example rezoning (Z2600001)</p>'
+        url="https://www.durhamnc.gov/CivicSend/ViewMessage/message/123"
+        report=review_snapshot("durham-notice",raw,url,"2026-12-01")
+        self.assertFalse(report["publication_allowed"])
+        self.assertEqual(report["snapshot_sha256"],hashlib.sha256(raw).hexdigest())
+        self.assertEqual(len(report["records"]),1)
+        row=report["records"][0]
+        self.assertEqual(row["case_number"],"Z2600001")
+        self.assertEqual(row["hearing_date"],"2026-12-15")
+        self.assertEqual(row["status"],"scheduled_hearing_only")
+        self.assertTrue(row["manual_review"])
+        self.assertFalse(row["claim_verified"])
+        self.assertFalse(row["publish"])
+    def test_durham_reject_invalid_metadata(self):
+        for url,issued in [(None,None),("https://example.org/CivicSend/ViewMessage/message/123","2026-12-01"),("https://www.durhamnc.gov/CivicSend/ViewMessage/message/123","invalid")]:
+            with self.subTest(url=url,issued=issued):
+                with self.assertRaises(ValueError):
+                    review_snapshot("durham-notice",b"<p>Notice</p>",url,issued)
+    def test_durham_outside_notice_window(self):
+        raw=b'<p>Durham Planning Commission will hold public hearings on December 15, 2026</p><p>Example rezoning (Z2600001)</p>'
+        report=review_snapshot("durham-notice",raw,"https://www.durhamnc.gov/CivicSend/ViewMessage/message/123","2026-01-01")
+        self.assertEqual(report["records"],[])
+        self.assertTrue(report["warnings"])
+
 if __name__=="__main__":
     unittest.main()
