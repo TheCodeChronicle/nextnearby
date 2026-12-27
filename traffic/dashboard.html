@@ -1475,6 +1475,23 @@ function drawContentAssessment(root){
  }
  node('small','Showing up to 15 candidates. Short content alone is not a defect; add only relevant, verified information. Audit examples and Google samples may be incomplete.',panel);
 }
+function periodMetrics(rows){
+ const clicks=rows.reduce((s,r)=>s+r.clicks,0),impressions=rows.reduce((s,r)=>s+r.impressions,0);
+ return {clicks,impressions,ctr:impressions?100*clicks/impressions:null,position:impressions?rows.reduce((s,r)=>s+r.position*r.impressions,0)/impressions:null};
+}
+function drawPeriodComparison(root,rows,previous,start,end,n){
+ const panel=node('section','',root);node('h2','SEO progress compared with previous period',panel);
+ const valid=r=>Number.isFinite(r.clicks)&&Number.isFinite(r.impressions)&&Number.isFinite(r.position)&&r.clicks>=0&&r.impressions>=r.clicks&&r.position>=0;
+ if(!Number.isInteger(n)||n<1||n>366||rows.length!==n||previous.length!==n||new Set(rows.map(r=>r.name)).size!==n||new Set(previous.map(r=>r.name)).size!==n||![...rows,...previous].every(valid)){node('p','Comparison unavailable: both equal-length periods need complete reported daily data. Missing days are not counted as zero.',panel);return}
+ const a=periodMetrics(rows),b=periodMetrics(previous),fmt=v=>v===null?'Not measured':v.toLocaleString(undefined,{maximumFractionDigits:2}),delta=v=>(v>0?'+':'')+fmt(v);
+ node('p',start+' – '+end+' compared with '+shift(start,-n)+' – '+shift(start,-1),panel);
+ const cards=node('div','',panel);cards.className='indexCards';
+ for(const [key,label,suffix,unit] of [['clicks','Google clicks','',''],['impressions','Search appearances','',''],['ctr','Click-through rate','%',' percentage points'],['position','Average ranking','',' positions']]){
+  const card=node('article','',cards);node('h3',label,card);node('p','Current: '+fmt(a[key])+(a[key]===null?'':suffix),card);node('p','Previous: '+fmt(b[key])+(b[key]===null?'':suffix),card);
+  if(a[key]!==null&&b[key]!==null){const change=a[key]-b[key];node('b','Change: '+delta(change)+unit,card);if(key==='position')node('small','Lower ranking number is better.',card);}
+ }
+ node('small','Comparisons use reported Search Console dates and impression-weighted ranking. Recent data can change. Differences do not establish that a particular SEO edit caused the change.',panel);
+}
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
  drawSeoActions();
@@ -1493,8 +1510,7 @@ function seoDraw(){
  const n=1+(Date.parse(end)-Date.parse(start))/86400000;
  drawSearchTrend(series,start,end,trend);
  const previous=seoData.dates.filter(r=>r.name>=shift(start,-n)&&r.name<start);
- if(n>0&&n<=366&&rows.length===n&&previous.length===n){const pc=previous.reduce((a,r)=>a+r.clicks,0);node('p','Previous equal period: '+pc.toLocaleString()+' clicks · change '+(clicks-pc),tables)}
- else node('p','Previous-period comparison needs complete daily rows for both periods.',tables);
+ drawPeriodComparison(tables,rows,previous,start,end,n);
  }
  drawKeywordOpportunities(tables);
  drawPageSearchOpportunities(tables);
