@@ -22,6 +22,126 @@
       "description": "The company reported the start of a $140 million expansion and plans for 330 additional jobs.",
       "description_es": "La empresa anunció el inicio de una ampliación de 140 millones de dólares y planes para crear 330 empleos adicionales.",
       "opening_verified": false
+    },
+    {
+      "name": "Wawa SU-02-26",
+      "jurisdiction": "Goldsboro",
+      "category": "commercial",
+      "reported_stage": "Permit approval reported; site orientation conflict and construction unverified",
+      "event_date": "2026-03-02",
+      "source": "https://northcarolinarecord.org/goldsboro/meetings/2026-03-02-city-council-mar-2-2026-81ad7bd9-bc32-459d-a5f1-52b2c96d4358",
+      "description": "Convenience store with fuel sales near US 70 and NC 111; reconcile site orientation with official permit.",
+      "description_es": "Tienda de conveniencia con venta de combustible cerca de US 70 y NC 111; verificar la ubicación exacta con el permiso oficial.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "Generation Village CZ-04-26",
+      "jurisdiction": "Goldsboro",
+      "category": "residential",
+      "reported_stage": "Conditional zoning approval reported; construction unverified",
+      "event_date": "2026-11-02",
+      "source": "https://northcarolinarecord.org/goldsboro/development",
+      "description": "Proposal includes 155 apartments in two four-story buildings.",
+      "description_es": "La propuesta incluye 155 apartamentos en dos edificios de cuatro pisos.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "The Fallon CZ-05-26",
+      "jurisdiction": "Goldsboro",
+      "category": "residential",
+      "reported_stage": "Public hearing advertised; decision unverified",
+      "event_date": "2026-12-14",
+      "source": "https://newoldnorth.com/2026/12/06/public-notices-dec-6-2026/",
+      "description": "Proposed 80 apartments near East Ash Street; hearing notice is not approval.",
+      "description_es": "Se proponen 80 apartamentos cerca de East Ash Street; el aviso de audiencia no constituye aprobación.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "403 North Apartments",
+      "jurisdiction": "Goldsboro",
+      "category": "residential",
+      "reported_stage": "Advertised coming soon; availability unverified",
+      "event_date": null,
+      "source": "https://www.apartments.com/403-north-goldsboro-nc/8dyf9w1/",
+      "description": "Listing advertises new apartments at 403 N Oak Forest Drive.",
+      "description_es": "El anuncio promociona nuevos apartamentos en 403 N Oak Forest Drive.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "Pilot Station Place Phase II",
+      "jurisdiction": "Goldsboro",
+      "category": "residential",
+      "reported_stage": "Construction reported by listing; completion unverified",
+      "event_date": null,
+      "source": "https://www.apartments.com/100-106-pilot-station-dr-goldsboro-nc/pzk0y3r/",
+      "description": "Listing describes six duplex buildings in phase two.",
+      "description_es": "El anuncio describe seis edificios dúplex en la segunda fase.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "Goshen Engineering expansion",
+      "jurisdiction": "Mount Olive",
+      "category": "industrial",
+      "reported_stage": "Incentive approval reported; implementation unverified",
+      "event_date": "2026-02-17",
+      "source": "https://northcarolinarecord.org/waynecounty/meetings/2026-02-17-board-of-commissioners-feb-17-2026-e8cdc8e8-8600-4a00-94cb-c20177100366",
+      "description": "Reported incentive agreement supports approximately $3.9 million in investment and 25 jobs.",
+      "description_es": "El acuerdo de incentivos reportado contempla aproximadamente 3,9 millones de dólares de inversión y 25 empleos.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "ParkEast Lot 6 shell building",
+      "jurisdiction": "Wayne County",
+      "category": "industrial",
+      "reported_stage": "Public hearing proposed; construction unverified",
+      "event_date": null,
+      "source": "https://northcarolinarecord.org/waynecounty/meetings/2026-02-17-board-of-commissioners-feb-17-2026-e8cdc8e8-8600-4a00-94cb-c20177100366",
+      "description": "A 50,000-square-foot industrial shell was described in a proposed agreement.",
+      "description_es": "Un acuerdo propuesto describe una nave industrial de 50.000 pies cuadrados.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "New Hope Plaza outparcels",
+      "jurisdiction": "Goldsboro",
+      "category": "commercial",
+      "reported_stage": "Marketed development sites; no tenants confirmed",
+      "event_date": null,
+      "source": "https://shopone.propertycapsule.com/web/property/c05d22911eb81383af3a4398827941cc-12ca94203c03ad1845e6b865dba40339",
+      "description": "Leasing information identifies two outparcels for potential development.",
+      "description_es": "La información comercial identifica dos parcelas para posible desarrollo.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "Project Pioneer",
+      "jurisdiction": "Wayne County",
+      "category": "industrial",
+      "reported_stage": "Incentive agreement approval reported; site and implementation unverified",
+      "event_date": "2026-10-20",
+      "source": "https://northcarolinarecord.org/waynecounty/meetings/2d196c32-b214-48ba-b2a7-4b781101b0a8",
+      "description": "Reported agreement contemplates up to $756 million in investment; project type and location require confirmation.",
+      "description_es": "El acuerdo reportado contempla hasta 756 millones de dólares de inversión; falta confirmar el tipo de proyecto y su ubicación.",
+      "opening_verified": false,
+      "manual_review": true
+    },
+    {
+      "name": "Pat Thai",
+      "jurisdiction": "Goldsboro",
+      "category": "business",
+      "reported_stage": "Grand-opening event announced; current operations unverified",
+      "event_date": "2026-09-15",
+      "source": "https://waynecountychamberofcommerce.growthzoneapp.com/community-events-calendar/Details/2026-ribbon-cutting-celebration-pat-thai-1917875?sourceTypeId=Hub",
+      "description": "Chamber announced a celebration for the remodeled restaurant.",
+      "description_es": "La cámara de comercio anunció una celebración por la apertura del restaurante remodelado.",
+      "opening_verified": false,
+      "manual_review": true
     }
   ]
 }
