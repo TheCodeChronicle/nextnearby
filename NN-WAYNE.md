@@ -6,9 +6,7 @@ Remaining: community roster verification, comprehensive retail/housing/municipal
 
 ## NN-WAYNE-SYNC-02: secretless sync client (2026-12-27)
 
-Implemented: `wayne_research_sync.py` sends the archive with a short-lived GitHub OIDC token (audience `nextnearby-research-sync`), checks integrity first, retries transient failures and requires a matching readback. The `sync` job is skipped until the repository variable `NN_SYNC_URL` (an address, not a secret) exists. Nothing is synchronized yet.
-
-Receiver still required: verify the token signature, issuer, audience, expiry, repository, `ref` = `refs/heads/main` and workflow; hash the raw request body; insert idempotently into `nn_research.archives`; read back; record history. It depends on inspecting the live Supabase schema.
+Implemented: `wayne_research_sync.py` sends the archive with a short-lived GitHub OIDC token (audience `nextnearby-research-sync`), checks integrity first, retries transient failures and requires a matching readback. The receiver and production endpoint are configured. See verification below.
 
 Run 52064525224 reported: 7 PDFs, 31 evidence rows, 12 indexed projects, 0 possible matches, 16,993-byte archive (collection status `partial`). The previously stored archive is 15,927 bytes; the database was not rechecked.
 
@@ -23,3 +21,7 @@ Commit d6b318e5 and workflow 52111769150 stored an archive with publication disa
 The existing OIDC job uses the production receiver directly. Set NN_WAYNE_SYNC_DISABLED=true in repository variables to pause it.
 The latest artifact passed an isolated encrypted round trip and duplicate restore into SQLite. Independent PostgreSQL recovery and durable key custody remain unverified.
 The Quality workspace reads only archive totals and latest successful sync counts through a current owner session. No dashboard publishing controls.
+
+## Evidence triage and recovery drill
+Reviewed the 31 unmatched excerpts from run 52111769150. DocumentCenter 510 contributes 18 planning excerpts, 8926 contributes 12 solar ordinance excerpts and 8927 contributes one ordinance excerpt. None establishes a specific project. The owner summary counts exact document, page and excerpt matches without rewriting historical records.
+The recovery job uses only the workflow artifact, a temporary key and a network-isolated PostgreSQL 17 container. It checks duplicate replay, modified ciphertext rejection and exact payload recovery. This tests archive portability only. Production database disaster recovery, durable independent key custody and live owner acceptance remain separate checks.

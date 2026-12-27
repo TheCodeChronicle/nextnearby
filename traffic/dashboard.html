@@ -1572,7 +1572,7 @@ async function loadWayneArchive(){
   const when=d.lastSync?new Date(d.lastSync).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'}):null;
   status.textContent=d.archives+' saved archives ('+d.bytes.toLocaleString('en-US')+' bytes). '+(when?
    'Last successful sync on '+when+' ET. '+(d.outcome==='duplicate'?'Already stored. ':'New archive stored. ')+
-   'Latest archive has '+d.review+' records for manual review, including '+d.unmatched+' unmatched.':'No successful sync recorded.');
+   'Latest archive has '+d.review+' excerpts. '+d.policy+' reviewed as policy or ordinance context. '+(d.unmatched-d.policy)+' other unmatched excerpts. '+(d.review-d.unmatched)+' remaining for review.':'No successful sync recorded.');
  }catch{if(!locking&&token===current&&id===wayneRequest)status.textContent='Archive status unavailable. Refresh to retry.'}
 }
 el('wayneRefresh').onclick=loadWayneArchive;

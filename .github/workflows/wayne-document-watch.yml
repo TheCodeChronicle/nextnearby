@@ -11,6 +11,7 @@ on:
       - 'wayne_evidence_match.py'
       - 'wayne_research_archive.py'
       - 'test_wayne_research_archive.py'
+      - 'wayne_restore_drill.py'
       - 'wayne_research_sync.py'
       - 'test_wayne_research_sync.py'
       - 'tools/research-review.html'
@@ -135,3 +136,29 @@ jobs:
         env:
           NN_SYNC_URL: https://nextnearby-traffic.onrender.com/research-sync/wayne
         run: python3 wayne_research_sync.py --archive "$RUNNER_TEMP/research/wayne-research-archive.json"
+  recovery:
+    needs: monitor
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: wayne-document-watch-${{ github.run_id }}
+          path: ${{ runner.temp }}/restore-input
+      - name: Test isolated PostgreSQL 17 recovery
+        run: |
+          set -eu
+          python3 -m venv "$RUNNER_TEMP/drill"
+          "$RUNNER_TEMP/drill/bin/pip" install 'cryptography>=44,<50'
+          docker run -d --name nn-restore --network none --tmpfs /var/lib/postgresql/data:rw -e POSTGRES_HOST_AUTH_METHOD=trust postgres:17
+          trap 'docker rm -fv nn-restore >/dev/null' EXIT
+          for i in $(seq 1 60); do
+            docker exec nn-restore pg_isready -h 127.0.0.1 -U postgres && break
+            sleep 1
+          done
+          "$RUNNER_TEMP/drill/bin/python" wayne_restore_drill.py "$RUNNER_TEMP/restore-input/wayne-research-archive.json"
