@@ -18,7 +18,9 @@ try:
         for width in (320,390,430,874,1440):
             page=browser.new_page(viewport={"width":width,"height":844},has_touch=width<900,is_mobile=width<900)
             page.route("**/*",lambda route:route.continue_() if route.request.url==base+"/dashboard.html" else route.abort())
-            page.goto(base+"/dashboard.html")
+            page.goto(base+"/dashboard.html#googleControls")
+            assert page.evaluate("workspace")=="seo"
+            assert page.locator("#googleConnect").is_hidden()
             assert page.locator('#workspaceNav').is_hidden()
             assert page.locator('#office').is_hidden()
             page.locator('#lockedImport summary').click()
@@ -35,6 +37,17 @@ try:
                 for(const id of ['office','tipsPanel','dataHealthPanel','securityPanel','seoPanel','filters','visitorGeography'])el(id).hidden=false;
                 chooseWorkspace('overview');
             }""")
+            page.evaluate("googleControls(true,true,true)")
+            page.locator("#overviewIssues button").filter(has_text="Reconnect Google in Search").click()
+            reconnect=page.locator("#googleConnect")
+            assert reconnect.is_visible() and reconnect.is_enabled()
+            assert reconnect.inner_text()=="Reconnect Google"
+            assert reconnect.bounding_box()["y"] < page.locator("#seoRefresh").bounding_box()["y"]
+            assert reconnect.bounding_box()["x"]+reconnect.bounding_box()["width"] <= width+1
+            page.evaluate("googleControls(true,true,false)")
+            assert not reconnect.is_enabled()
+            assert page.locator("#overviewIssues button").filter(has_text="Reconnect Google in Search").count()==0
+            page.evaluate("chooseWorkspace('overview')")
             for name in ('business','moderation','quality','security','seo','traffic','geography','recovery','overview'):
                 if name not in ('overview','traffic','quality','seo'):
                     page.locator('#ownerMoreToggle').click()
