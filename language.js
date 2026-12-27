@@ -34,7 +34,7 @@
  const protectedArea='.nn-languages,[translate=no],.wordmark,script,style,noscript,textarea,code,pre,[contenteditable=true],#town option:not([value=""]),#compare-a option:not([value=""]),#compare-b option:not([value=""]),.nn-development-town,.nn-town,.nn-development-card h2,[data-search] h2,.nn-business-name,.nn-head strong,.nn-card .nn-head b,.nn-card h3,#watch-list h3';
  const attributes=new WeakMap();
  const hrefs=new WeakMap();
- const canPair=/^\/(?:project-index\/[\w-]+|counties(?:\/[\w-]+)?|faq|terms|contact|about|accessibility|disclaimer|editorial-standards|data-sources)\/$/;
+ const canPair=/^\/(?:county-leads\/wilson|project-index\/[\w-]+|counties(?:\/[\w-]+)?|faq|terms|contact|about|accessibility|disclaimer|editorial-standards|data-sources)\/$/;
  function link(el){
   if(el.tagName!=='A'||!el.hasAttribute('href')||el.origin!==location.origin||el.getAttribute('href').startsWith('#'))return;
   if(!canPair.test(el.pathname)&&!hrefs.has(el))return;

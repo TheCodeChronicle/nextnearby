@@ -41,3 +41,14 @@ This increment builds on 121b5d5. Release commit is the commit introducing this 
 |07–09|es-ui.json, language.js, spanish-pages.mjs|Expanded alert, consent, advertising, contact, privacy, FAQ, accessibility, editorial and terms text. No payment or consent behavior changes intended. Legal and delivery reviews pending.|
 |10–11|bilingual.test.mjs, qa_language.py, .github/workflows/seo-metadata.yml|19 combined tests plus Chromium desktop and mobile checks including filter retention, consent text and county navigation. Have not exercised all signed-in workflows.|
 |12|Release via main|Production details recorded separately after deployment.|
+
+## Wilson County research integration
+
+Base 3a3258b. Commit references are available with git log -- wilson-leads.mjs. Deployment and external verification are recorded in the release package.
+
+|NN-WILSON-ES|Implementation|Evidence and limits|
+|---|---|---|
+|01–04|Reviewed the source patch and integrated data/county-leads/wilson.json. The private master stays outside Git. The public subset preserves 42 source IDs, reported statuses and English/Spanish descriptions.|All nine directory municipalities retained. Thirty reports assigned to the City of Wilson, one each to Lucama and Sharpsburg, ten unassigned. Possible duplicates remain separate with warnings.|
+|05–08|wilson-leads.mjs, docs/wilson-leads.js, publish_wilson_leads.py, build-static.mjs, render.py, docs/search/search.js, es-ui.json and language.js provide linked bilingual pages, filters, saved leads and a stale-translation check.|Unverified reports have noindex and stay out of the sitemap, confirmed directories, alerts, maps and opening calendars. The ArcGIS reader is unscheduled. No automated factual verification or automatic translation of new records.|
+|09–10|test_wilson.py, qa_wilson.py and the SEO workflow cover review flags, translation parity, publication controls and browser checks.|28 local Python and 19 Node tests passed. All 2,709 sitemap targets reachable within three clicks. Live source access and independent verification remain incomplete.|
+|11–12|Private package contains the bilingual master, Spanish exports, review queue, tests and integration patch.|Publication requires passing checks on the proposed merge. No new service or subscription.|

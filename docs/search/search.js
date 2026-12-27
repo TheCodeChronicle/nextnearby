@@ -555,8 +555,18 @@
    moreIndependent.onclick=()=>{independentLimit+=40;showIndependent(currentFilters());};
   }
  }
+ const wilson=byId('wilson-results');
+ const wilsonIndex=JSON.parse(byId('wilson-lookup')?.textContent||'[]').map(t=>fold('Wilson County Condado de Wilson '+t));
+ if(wilson)wilson.querySelector('a').addEventListener('click',()=>{
+  try{sessionStorage.setItem('nn-wilson-query',q.value.trim())}catch{}
+ });
  function show(){
   const filters=currentFilters();
+  if(wilson){
+   const terms=fold(filters.query).split(/\s+/).filter(Boolean);
+   wilson.hidden=!terms.length||!!(filters.location||filters.opening||filters.following||filters.type||filters.stage||filters.category)
+    ||!wilsonIndex.some(line=>terms.every(t=>line.includes(t)));
+  }
   showIndependent(filters);
   if(opening)byId("opening-note").hidden=!opening.checked;
   cohort=selectRecords(filters,true);
