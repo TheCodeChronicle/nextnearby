@@ -232,6 +232,14 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 #ownerFinder{margin:16px 0}#ownerGlobalSearch{width:100%;font-size:16px;min-height:44px;background:#0b1524;color:#f2f7fc} .owner-finder-row{display:grid;grid-template-columns:minmax(0,1fr) 48px;gap:6px;margin:6px 0}.owner-finder-row button{min-height:44px;white-space:normal;text-align:left;background:#203449}.owner-finder-row button:last-child{text-align:center;color:#40d9b0;font-size:20px}#ownerFavorites:not([hidden]):before{content:'Your favorites';display:block;margin-top:10px;font-weight:650}#ownerTaskList button strong{font-size:15px;line-height:1.35}#ownerSubnav{display:block}#ownerSubnav[hidden]{display:none!important}
 #ownerFinder h3{margin-bottom:6px}#ownerSubnav p{margin:6px 0 12px;font-size:14px}#ownerTaskList button span{font-size:22px}#ownerSubnav :focus-visible,#ownerFinder :focus-visible{outline:2px solid #40d9b0;outline-offset:3px}#ownerTaskList button:hover{background:#203449}@media(max-width:600px){#ownerSubnav h3{font-size:19px}#ownerTaskList button{min-height:68px}#ownerTaskBack{width:100%;text-align:left}}
 #overviewAttention{margin:12px 0}#overviewAttention h3,#ownerFinder h3{font-size:18px}#overviewAttention button{width:100%;text-align:left;min-height:44px}#commandDirectory .command-grid strong{font-size:16px;line-height:1.3}#commandDirectory .command-grid a{min-height:65px}#ownerFinder{padding:12px;border:1px solid #304256;border-radius:12px;background:#132337}#trafficDefinitions{margin-top:12px}
+/* Compact settings-style rows, independent of numeric metric typography. */
+#ownerTaskList{gap:0;border:1px solid #304256;border-radius:12px;overflow:hidden;background:#0b1524}
+#ownerTaskList button{width:100%;min-width:0;min-height:54px;padding:9px 11px;gap:2px 10px;border:0;border-radius:0;border-bottom:1px solid #304256;box-shadow:none;align-content:center}
+#ownerTaskList button:last-child{border-bottom:0}
+#ownerTaskList button .owner-task-label{grid-column:1;grid-row:1;display:block;align-self:auto;font-size:15px;line-height:1.3;font-weight:650;color:#f2f7fc;overflow-wrap:anywhere}
+#ownerTaskList button small{grid-column:1;grid-row:2;font-size:12px;line-height:1.35}
+#ownerTaskList button .owner-task-arrow{grid-column:2;grid-row:1/3;font-size:19px;line-height:1;color:#40d9b0}
+@media(max-width:600px){#ownerSubnav{padding:10px 0;border:0;background:transparent}#ownerTaskList button{min-height:54px;padding:9px 12px}#ownerTaskList button .owner-task-label{font-size:15px}#ownerTaskList button small{font-size:12px}#ownerTaskSearch{margin:5px 0 10px}#workspaceTitle{font-size:20px;line-height:1.3}}
 </style>
 <section id="authCard" aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
@@ -385,7 +393,7 @@ function ownerRenderTasks(next,focus){
  if(nav.hidden){ownerTaskWorkspace='';ownerTaskIndex=-1;return;}
  const keep=!focus&&ownerTaskWorkspace===next?ownerTaskIndex:-1;
  ownerTaskWorkspace=next;const list=el('ownerTaskList');list.replaceChildren();el('ownerTaskSearch').value='';
- tasks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';const label=document.createElement('strong');label.textContent=t[0];const desc=document.createElement('small');desc.textContent=t[1];const arrow=document.createElement('span');arrow.textContent='›';arrow.setAttribute('aria-hidden','true');b.append(label,desc,arrow);b.onclick=()=>ownerShowTask(i,true);list.append(b);});
+ tasks.forEach((t,i)=>{const b=document.createElement('button');b.type='button';const label=document.createElement('span');label.className='owner-task-label';label.textContent=t[0];const desc=document.createElement('small');desc.textContent=t[1];const arrow=document.createElement('span');arrow.className='owner-task-arrow';arrow.textContent='›';arrow.setAttribute('aria-hidden','true');b.append(label,desc,arrow);b.onclick=()=>ownerShowTask(i,true);list.append(b);});
  ownerShowTask(keep);
 }
 const ownerFavoritesKey='nn-owner-favorite-tools';
