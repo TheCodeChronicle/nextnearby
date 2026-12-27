@@ -3,6 +3,14 @@ export function formatSpanish(text){
  const month=text.match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/);
  if(month)return ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][new Date(month[1]+' 1, 2000 UTC').getUTCMonth()]+' de '+month[2];
  const rules=[
+  [/^Location checked ([\d-]+)$/, 'Ubicación revisada el $1'],
+  [/^(.+) — Announced tenant — opening not confirmed$/, '$1 — Inquilino anunciado · Apertura sin confirmar'],
+  [/^(.+) — Announced · opening not confirmed$/, '$1 — Anunciado · Apertura sin confirmar'],
+  [/^(.+) — Proposal submitted · approval and opening unconfirmed$/, '$1 — Propuesta presentada · Aprobación y apertura sin confirmar'],
+  [/^(.+) — Under review · opening unconfirmed$/, '$1 — En revisión · Apertura sin confirmar'],
+  [/^(.+) — Site plan under review · opening unconfirmed$/, '$1 — Plano del sitio en revisión · Apertura sin confirmar'],
+  [/^(.+) — Site plan approved · opening unconfirmed$/, '$1 — Plano del sitio aprobado · Apertura sin confirmar'],
+  [/^(.+) — Coming soon — opening date TBD$/, '$1 — Próximamente · Fecha de apertura por determinar'],
   [/^Showing (\d+) of (\d+) featured towns$/, 'Se muestran $1 de $2 localidades destacadas'],
   [/^Show all (\d+) counties with results$/, 'Ver los $1 condados con resultados'],
   [/^Last checked (.+)\. Public records may be incomplete; verify with the relevant authority\.$/, 'Última consulta: $1. Los registros públicos pueden estar incompletos. Confirma los datos con la autoridad correspondiente.'],
