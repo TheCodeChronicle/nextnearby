@@ -3,12 +3,25 @@ import argparse
 import json
 import re
 from pathlib import Path
-from research_queue import normalize, area, identifiers, CASE_FIELDS, PARCEL_FIELDS
+from research_queue import normalize, area, identifiers, aliases, CASE_FIELDS, PARCEL_FIELDS
 from wayne_source_health import safe
 
 CASE = re.compile(r"\b(?:SU|CZ|RZ|SUP|ZMA)[ -]\d{1,4}[ -]\d{2,4}\b", re.I)
 def case_tokens(value):
     return {re.sub(r"[^a-z0-9]", "", m.group().casefold()) for m in CASE.finditer(str(value or ""))}
+
+PARCEL = re.compile(r"\b(?:parcel(?:\s+(?:id|number|no\.?))?|PIN)\s*[:#]?\s*([0-9][0-9A-Z-]{5,29})\b", re.I)
+def parcel_tokens(value):
+    return {re.sub(r"[^a-z0-9]", "", m.group(1).casefold()) for m in PARCEL.finditer(str(value or ""))}
+
+def name_variants(row):
+    name = row.get("name", "")
+    values = set(aliases(name))
+    values.add(normalize(CASE.sub("", name)))
+    extra = row.get("aliases", [])
+    if isinstance(extra, list):
+        values.update(normalize(x) for x in extra if isinstance(x, str))
+    return sorted(v for v in values if len(v) >= 8 and len(v.split()) >= 2 and v != normalize(name))
 
 def project_index(root):
     catalog = json.loads((root / "regions.json").read_text(encoding="utf-8"))
@@ -24,7 +37,7 @@ def project_index(root):
             return
         result.append({"name":name, "jurisdiction":jurisdiction, "key":key, "origin":origin,
                        "cases": sorted(identifiers(row, CASE_FIELDS) | case_tokens(name)),
-                       "parcels": sorted(identifiers(row, PARCEL_FIELDS))})
+                       "parcels": sorted(identifiers(row, PARCEL_FIELDS)), "aliases": name_variants(dict(row, name=name))})
     for i, row in enumerate(staged["records"]):
         add(row, row["jurisdiction"], str(i), "research")
     for path in sorted((root / "data").glob("*/projects.json")):
@@ -38,19 +51,26 @@ def project_index(root):
                 add(row, path.parent.name, key, "existing_project")
     return result
 
-def match(excerpt, projects):
+def match(excerpt, projects, jurisdiction=None):
     normalized = normalize(excerpt)
     cases = case_tokens(excerpt)
+    parcels = parcel_tokens(excerpt)
     matches = []
     for p in projects:
+        if jurisdiction and area(p['jurisdiction']) != area(jurisdiction):
+            continue
         reasons = []
         name = normalize(p["name"])
         if len(name) >= 8 and len(name.split()) >= 2 and (" " + name + " ") in (" " + normalized + " "):
             reasons.append("exact_name_phrase")
         if cases.intersection(p["cases"]):
             reasons.append("explicit_case_reference")
+        if parcels.intersection(p.get("parcels", [])):
+            reasons.append("explicit_parcel_reference")
+        if any((" " + a + " ") in (" " + normalized + " ") for a in p.get("aliases", [])):
+            reasons.append("project_alias_phrase")
         if reasons:
-            matches.append({k:p[k] for k in ("name","jurisdiction","key","origin")} | {"reasons":reasons})
+            matches.append({k:p[k] for k in ("name","jurisdiction","key","origin")} | {"reasons":reasons,"jurisdiction_confirmed":False})
     return matches
 
 def build(report, projects):
@@ -65,6 +85,7 @@ def build(report, projects):
             for evidence in group.get("evidence", []):
                 excerpt = evidence["excerpt"]
                 matches = match(excerpt, projects)
+                # Source pages may cover multiple towns; never infer jurisdiction from host alone.
                 rows.append({"sha256":group["sha256"],"urls":urls,"page":evidence["page"],
                     "excerpt":excerpt,"categories":evidence["categories"],"freshness":freshness,
                     "matches":matches,"review_status":"possible_match" if matches else "unmatched",
