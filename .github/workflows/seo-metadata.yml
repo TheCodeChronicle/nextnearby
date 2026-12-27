@@ -12,6 +12,10 @@ on:
       - test-seo-head.mjs
       - build-static.mjs
       - bilingual.mjs
+      - wilson-leads.mjs
+      - docs/wilson-leads.js
+      - data/county-leads/wilson.json
+      - test_wilson.py
       - locale-patterns.mjs
       - spanish-pages.mjs
       - bilingual.test.mjs
@@ -32,6 +36,10 @@ on:
       - test-seo-head.mjs
       - build-static.mjs
       - bilingual.mjs
+      - wilson-leads.mjs
+      - docs/wilson-leads.js
+      - data/county-leads/wilson.json
+      - test_wilson.py
       - locale-patterns.mjs
       - spanish-pages.mjs
       - bilingual.test.mjs
@@ -56,6 +64,7 @@ jobs:
       - run: node --check build-static.mjs
       - run: node build-static.mjs
       - run: node --test bilingual.test.mjs
+      - run: python3 -m unittest test_wilson
       - name: Report actionable public SEO audit
         run: |
           node --input-type=module <<'EOF'

@@ -1,0 +1,2311 @@
+{
+  "checked": "2026-12-26",
+  "coverage": "manual_research",
+  "last_success": "2026-12-26",
+  "projects": {
+    "wilson:abec": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Ribbon-cutting reported; 251 jobs cited. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:abec",
+      "kind": "County research lead",
+      "link": "https://businessnc.com/medical-biomedical-corridor/",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "ABEC Wilson operation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:abec",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Ribbon-cutting date not captured"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Ribbon-cutting reported; 251 jobs cited.",
+      "es": {
+        "description": "Se informó de una ceremonia de inauguración y se mencionaron 251 empleos.",
+        "discrepancies": [
+          "No se obtuvo la fecha de la ceremonia de inauguración."
+        ],
+        "status_es": "Apertura reportada",
+        "category_es": "Industria",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Ribbon-cutting reported; 251 jobs cited.",
+        "industrial",
+        "Reported open",
+        [
+          "Ribbon-cutting date not captured"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:barnes-street-rehab": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Two downtown properties to become visitor center, maker space, offices and whirligig maintenance space; $850,000 state grant awarded February 2025. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:barnes-street-rehab",
+      "kind": "County research lead",
+      "link": "https://www.commerce.nc.gov/news/press-releases/2026/05/20/governor-stein-announces-states-new-first-opportunity-strategic-economic-development-plan",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Barnes Street rehabilitation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:barnes-street-rehab",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [
+        "Construction status unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Two downtown properties to become visitor center, maker space, offices and whirligig maintenance space; $850,000 state grant awarded February 2025.",
+      "es": {
+        "description": "Se prevé convertir dos propiedades del centro en un centro de visitantes, un taller de creación, oficinas y un área de mantenimiento de esculturas cinéticas. En febrero de 2025 se otorgó una subvención estatal de $850,000.",
+        "discrepancies": [
+          "No se verificó el estado de la construcción."
+        ],
+        "status_es": "Aprobado",
+        "category_es": "Comercio",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Two downtown properties to become visitor center, maker space, offices and whirligig maintenance space; $850,000 state grant awarded February 2025.",
+        "commercial",
+        "Approved",
+        [
+          "Construction status unverified"
+        ],
+        "search_excerpt_of_official_release",
+        "medium"
+      ]
+    },
+    "wilson:bread-and-bottle": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Restaurant and arcade planned for summer 2026 in the former The Hub space. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:bread-and-bottle",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/bread-bottle-coming-to-downtown-wilson-ae9fc17b",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Bread & Bottle",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:bread-and-bottle",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "211 South St",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Summer 2026 target passed; opening unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Restaurant and arcade planned for summer 2026 in the former The Hub space.",
+      "es": {
+        "description": "Se proyectó un restaurante con sala de juegos para el verano de 2026 en el antiguo local de The Hub.",
+        "discrepancies": [
+          "Ya pasó el verano de 2026, plazo previsto para la apertura. Esta sigue sin verificarse."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Negocios",
+        "subcategory_es": "Restaurante",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Restaurant and arcade planned for summer 2026 in the former The Hub space.",
+        "business",
+        "Announced",
+        [
+          "Summer 2026 target passed; opening unverified"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:collins": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Plant expansion with jobs expected by end of 2026. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:collins",
+      "kind": "County research lead",
+      "link": "https://www.bizjournals.com/triangle/news/2026/03/09/collins-aerospace-wilson-nc-factory-expansion.html",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Collins Aerospace expansion",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:collins",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Announcement year/date should be confirmed against a primary release"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Plant expansion with jobs expected by end of 2026.",
+      "es": {
+        "description": "Ampliación de la planta con empleos previstos para finales de 2026.",
+        "discrepancies": [
+          "Se debe confirmar la fecha del anuncio con un comunicado original."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Industria",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media",
+        "estimated_completion_es": "2026"
+      },
+      "translation_source": [
+        "Plant expansion with jobs expected by end of 2026.",
+        "industrial",
+        "Announced",
+        [
+          "Announcement year/date should be confirmed against a primary release"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:daves-hot-chicken": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Shown on the landlord’s current tenant roster (2,519 sq ft). Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:daves-hot-chicken",
+      "kind": "County research lead",
+      "link": "https://iires.propertycapsule.com/p/commercial-real-estate-listings/Wilson-NC-27896/10075058",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Dave’s Hot Chicken at Wilson Marketplace",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:daves-hot-chicken",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "3401 Raleigh Road Parkway W",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "leasing_roster_fetched",
+      "discrepancies": [
+        "Roster is undated; opening date and prior occupant unknown"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Shown on the landlord’s current tenant roster (2,519 sq ft).",
+      "es": {
+        "description": "Figura en la lista actual de inquilinos del arrendador con un local de 2,519 pies cuadrados.",
+        "discrepancies": [
+          "La lista no tiene fecha. Se desconocen la fecha de apertura y el ocupante anterior."
+        ],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Lista de inquilinos consultada",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Shown on the landlord’s current tenant roster (2,519 sq ft).",
+        "business",
+        "Reported open",
+        [
+          "Roster is undated; opening date and prior occupant unknown"
+        ],
+        "leasing_roster_fetched",
+        "medium"
+      ]
+    },
+    "wilson:desco-homes": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "About 350 single-family homes and townhomes; no site plan at time of review. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:desco-homes",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/planning-board-approves-new-housing-projects-9dcd19be",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Desco residential development",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:desco-homes",
+      "status": "Recommended for approval",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Sources link ~350 homes to London Church/Van Slyke Rd (74.18 ac) and Heritage Drive West annexation (113.63 ac); confirm which parcel and council outcome"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.wilsontimes.com/news/council-approves-zoning-requests-other-actions-5e375852"
+      ],
+      "summary": "About 350 single-family homes and townhomes; no site plan at time of review.",
+      "es": {
+        "description": "Unas 350 viviendas unifamiliares y casas adosadas. En el momento de la revisión no había un plano del sitio.",
+        "discrepancies": [
+          "Las fuentes vinculan unas 350 viviendas con London Church/Van Slyke Rd (74.18 acres) y la anexión de Heritage Drive West (113.63 acres). Falta confirmar la parcela y la decisión del concejo."
+        ],
+        "status_es": "Se recomendó la aprobación",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "About 350 single-family homes and townhomes; no site plan at time of review.",
+        "residential",
+        "Recommended for approval",
+        [
+          "Sources link ~350 homes to London Church/Van Slyke Rd (74.18 ac) and Heritage Drive West annexation (113.63 ac); confirm which parcel and council outcome"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:dutch-bros-2901": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Broker offering memorandum shows a 2026 building with rent starting Aug. 26, 2026. Rent start is not an opening. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:dutch-bros-2901",
+      "kind": "County research lead",
+      "link": "https://cms.matthews.com/wp-content/uploads/2026/09/Dutch-Bros-2901-Raleigh-Road-Pkwy-W-Wilson-NC-OM-PP.pdf",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Dutch Bros, 2901 Raleigh Road Parkway W",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:dutch-bros-2901",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "2901 Raleigh Road Parkway W",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_broker_document",
+      "discrepancies": [
+        "Opening unconfirmed",
+        "Memorandum also says a national QSR is coming soon; identity not stated there"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Broker offering memorandum shows a 2026 building with rent starting Aug. 26, 2026. Rent start is not an opening.",
+      "es": {
+        "description": "El memorando de oferta del corredor indica un edificio de 2026 y el inicio del pago de alquiler el 26 de agosto de 2026. El inicio del alquiler no confirma la apertura.",
+        "discrepancies": [
+          "Apertura sin confirmar.",
+          "El memorando también menciona la próxima llegada de una cadena nacional de comida rápida sin identificarla."
+        ],
+        "status_es": "Estado desconocido",
+        "category_es": "Negocios",
+        "subcategory_es": "Cafetería con servicio al auto",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de documento del corredor en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Broker offering memorandum shows a 2026 building with rent starting Aug. 26, 2026. Rent start is not an opening.",
+        "business",
+        "Status unknown",
+        [
+          "Opening unconfirmed",
+          "Memorandum also says a national QSR is coming soon; identity not stated there"
+        ],
+        "search_excerpt_of_broker_document",
+        "medium"
+      ]
+    },
+    "wilson:evansdale-67": {
+      "baseline": true,
+      "dates": {
+        "approved": "2026-10-05",
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Commissioners approved conditional rezoning 6-1 on Oct. 5, 2026. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:evansdale-67",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/commissioners-approve-67-lot-subdivision-62b02fe6",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Evansdale Road 67-lot subdivision",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:evansdale-67",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Possibly the Knollwood Subdivision (CREZ-26-02); not merged"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Commissioners approved conditional rezoning 6-1 on Oct. 5, 2026.",
+      "es": {
+        "description": "El 5 de octubre de 2026, los comisionados aprobaron por 6 votos a 1 un cambio de zonificación condicional.",
+        "discrepancies": [
+          "Podría tratarse de Knollwood Subdivision (CREZ-26-02). Los registros se mantienen separados."
+        ],
+        "status_es": "Aprobado",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Commissioners approved conditional rezoning 6-1 on Oct. 5, 2026.",
+        "residential",
+        "Approved",
+        [
+          "Possibly the Knollwood Subdivision (CREZ-26-02); not merged"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:gill-apartments": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Rezoning sought for an 18-building apartment complex. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:gill-apartments",
+      "kind": "County research lead",
+      "link": "https://www.bizjournals.com/triangle/news/2026/02/05/wilson-rezoning-new-apartments-development.html",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Gill Development apartments",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:gill-apartments",
+      "status": "Proposed",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Outcome unknown"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Rezoning sought for an 18-building apartment complex.",
+      "es": {
+        "description": "Se solicitó un cambio de zonificación para un complejo de apartamentos de 18 edificios.",
+        "discrepancies": [
+          "Resultado desconocido."
+        ],
+        "status_es": "Propuesto",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Rezoning sought for an 18-building apartment complex.",
+        "residential",
+        "Proposed",
+        [
+          "Outcome unknown"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:ginos-gelatos": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Reported as opening downtown during 2025. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:ginos-gelatos",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/down-to-business-new-year-brings-business-and-baseball-7d513d09",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Gino’s Gelatos",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:ginos-gelatos",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Reported as opening downtown during 2025.",
+      "es": {
+        "description": "Según los informes, abrió en el centro durante 2025.",
+        "discrepancies": [],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "site_type_es": "Ubicación nueva",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Reported as opening downtown during 2025.",
+        "business",
+        "Reported open",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:healthcare-foundation-office": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Foundation bought the former Home Builders Supply downtown property to build a new office. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:healthcare-foundation-office",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/down-to-business-home-builders-supply-opens-new-store-c9c05d74",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Healthcare Foundation of Wilson office",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:healthcare-foundation-office",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Foundation bought the former Home Builders Supply downtown property to build a new office.",
+      "es": {
+        "description": "La fundación compró la antigua propiedad de Home Builders Supply en el centro para construir una oficina nueva.",
+        "discrepancies": [],
+        "status_es": "Anunciado",
+        "category_es": "Comercio",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Foundation bought the former Home Builders Supply downtown property to build a new office.",
+        "commercial",
+        "Announced",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:heritage-corner": {
+      "baseline": true,
+      "dates": {
+        "approved": "2026-07-07",
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Design review approval July 7, 2026 for two anchors plus a small shop building. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:heritage-corner",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/planning-board-approves-heritage-corner-80d26424",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Heritage Corner: Food Lion and Academy Sports",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:heritage-corner",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Academy building reported as 50,000 sq ft; total area not captured"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.wilsontimes.com/news/planning-board-to-hear-heritage-corner-development-5248d7a7"
+      ],
+      "summary": "Design review approval July 7, 2026 for two anchors plus a small shop building.",
+      "es": {
+        "description": "El 7 de julio de 2026 se aprobó el diseño de dos tiendas principales y un edificio para locales pequeños.",
+        "discrepancies": [
+          "Se informó que el edificio de Academy tendría 50,000 pies cuadrados. No se obtuvo la superficie total."
+        ],
+        "status_es": "Aprobado",
+        "category_es": "Comercio",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media",
+        "unconfirmed_tenant_leads_es": [
+          "HomeGoods, Michaels, Petco y Burlington figuraban en un plan anterior."
+        ]
+      },
+      "translation_source": [
+        "Design review approval July 7, 2026 for two anchors plus a small shop building.",
+        "commercial",
+        "Approved",
+        [
+          "Academy building reported as 50,000 sq ft; total area not captured"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:home-builders-supply": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Moved from its downtown site near the ballpark to a new facility. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:home-builders-supply",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/down-to-business-home-builders-supply-opens-new-store-c9c05d74",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Home Builders Supply relocation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:home-builders-supply",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "2750 Forest Hills Road SW",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Moved from its downtown site near the ballpark to a new facility.",
+      "es": {
+        "description": "Se trasladó de su sede del centro, cerca del estadio de béisbol, a unas instalaciones nuevas.",
+        "discrepancies": [],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "site_type_es": "Traslado",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Moved from its downtown site near the ballpark to a new facility.",
+        "business",
+        "Reported open",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:i95-bridges": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Federal grant application; construction scheduled FY2027-2031. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:i95-bridges",
+      "kind": "County research lead",
+      "link": "https://connect.ncdot.gov/resources/BIP2026-Div04/Documents/BIP%20I-95Bridges%20Project%20Narrative.pdf",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "I-95 / US 301 bridge replacements",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:i95-bridges",
+      "status": "Proposed",
+      "status_changed": null,
+      "type": "Infrastructure development",
+      "category": "infrastructure",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_document",
+      "discrepancies": [
+        "Which bridges fall inside Wilson County must be confirmed"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Federal grant application; construction scheduled FY2027-2031.",
+      "es": {
+        "description": "Solicitud de subvención federal. La construcción se programó para los años fiscales 2027 a 2031.",
+        "discrepancies": [
+          "Falta confirmar qué puentes se encuentran en el condado de Wilson."
+        ],
+        "status_es": "Propuesto",
+        "category_es": "Infraestructura",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de documento oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Federal grant application; construction scheduled FY2027-2031.",
+        "infrastructure",
+        "Proposed",
+        [
+          "Which bridges fall inside Wilson County must be confirmed"
+        ],
+        "search_excerpt_of_official_document",
+        "medium"
+      ]
+    },
+    "wilson:idexx": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Announced 2024 for Wilson industrial parks. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:idexx",
+      "kind": "County research lead",
+      "link": "https://www.wilsoncountync.gov/Home/Components/News/News/617/16",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "IDEXX Laboratories facility",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:idexx",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Announced 2024 for Wilson industrial parks.",
+      "es": {
+        "description": "Proyecto anunciado en 2024 para los parques industriales de Wilson.",
+        "discrepancies": [],
+        "status_es": "Estado desconocido",
+        "category_es": "Industria",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Announced 2024 for Wilson industrial parks.",
+        "industrial",
+        "Status unknown",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:jnj-drug-product": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Second facility; multibillion-dollar investment, up to 500 jobs. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:jnj-drug-product",
+      "kind": "County research lead",
+      "link": "https://governor.nc.gov/news/press-releases/2026/01/09/governor-stein-announces-johnson-johnson-will-build-second-major-facility-wilson-county",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Johnson & Johnson drug product facility",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:jnj-drug-product",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "high",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Second facility; multibillion-dollar investment, up to 500 jobs.",
+      "es": {
+        "description": "Segunda instalación. Se anunció una inversión de varios miles de millones de dólares y hasta 500 empleos.",
+        "discrepancies": [],
+        "status_es": "Anunciado",
+        "category_es": "Industria",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Alta"
+      },
+      "translation_source": [
+        "Second facility; multibillion-dollar investment, up to 500 jobs.",
+        "industrial",
+        "Announced",
+        [],
+        "search_excerpt_of_official_release",
+        "high"
+      ]
+    },
+    "wilson:knollwood": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Conditional rezoning CREZ-26-02 on the June 15, 2026 county Planning Board agenda. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:knollwood",
+      "kind": "County research lead",
+      "link": "https://d3n9y02raazwpg.cloudfront.net/wilson-co/5e8a124f-6345-11f1-9b4d-005056a89546-c9f09c72-26d2-487a-80f0-3a06a6486920-1781550428.pdf",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Knollwood Subdivision",
+      "number": "CREZ-26-02",
+      "previous_status": null,
+      "source_id": "wilson:knollwood",
+      "status": "Under review",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": "Evansdale Rd",
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_agenda",
+      "discrepancies": [
+        "Possible duplicate of Evansdale Road 67-lot approval"
+      ],
+      "project_number": "CREZ-26-02",
+      "supporting_source_urls": [],
+      "summary": "Conditional rezoning CREZ-26-02 on the June 15, 2026 county Planning Board agenda.",
+      "es": {
+        "description": "La solicitud de cambio de zonificación condicional CREZ-26-02 figuraba en el orden del día de la junta de planificación del condado del 15 de junio de 2026.",
+        "discrepancies": [
+          "Posible duplicado de la aprobación de 67 lotes en Evansdale Road."
+        ],
+        "status_es": "En revisión",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto del orden del día oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Conditional rezoning CREZ-26-02 on the June 15, 2026 county Planning Board agenda.",
+        "residential",
+        "Under review",
+        [
+          "Possible duplicate of Evansdale Road 67-lot approval"
+        ],
+        "search_excerpt_of_official_agenda",
+        "medium"
+      ]
+    },
+    "wilson:lloyd-road": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Conditional rezoning CREZ-26-01 on the June 15, 2026 county Planning Board agenda. Outcome not verified. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:lloyd-road",
+      "kind": "County research lead",
+      "link": "https://d3n9y02raazwpg.cloudfront.net/wilson-co/5e8a124f-6345-11f1-9b4d-005056a89546-c9f09c72-26d2-487a-80f0-3a06a6486920-1781550428.pdf",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Lloyd Road Subdivision",
+      "number": "CREZ-26-01",
+      "previous_status": null,
+      "source_id": "wilson:lloyd-road",
+      "status": "Under review",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": "Lloyd Road",
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_agenda",
+      "discrepancies": [],
+      "project_number": "CREZ-26-01",
+      "supporting_source_urls": [],
+      "summary": "Conditional rezoning CREZ-26-01 on the June 15, 2026 county Planning Board agenda. Outcome not verified.",
+      "es": {
+        "description": "La solicitud de cambio de zonificación condicional CREZ-26-01 figuraba en el orden del día de la junta de planificación del condado del 15 de junio de 2026. El resultado no se ha verificado.",
+        "discrepancies": [],
+        "status_es": "En revisión",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto del orden del día oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Conditional rezoning CREZ-26-01 on the June 15, 2026 county Planning Board agenda. Outcome not verified.",
+        "residential",
+        "Under review",
+        [],
+        "search_excerpt_of_official_agenda",
+        "medium"
+      ]
+    },
+    "wilson:lucama-lift-stations": {
+      "baseline": true,
+      "dates": {
+        "approved": "2026-11-02",
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Town board accepted state funding for four wastewater lift stations on Nov. 2, 2026. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:lucama-lift-stations",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/board-agrees-to-33-million-sewer-project-64ebf552",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Lucama lift station rehabilitation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:lucama-lift-stations",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Infrastructure development",
+      "category": "infrastructure",
+      "street_address": null,
+      "municipality": "Lucama",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Article also cites a $3.8M arrangement"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Town board accepted state funding for four wastewater lift stations on Nov. 2, 2026.",
+      "es": {
+        "description": "El 2 de noviembre de 2026, la junta municipal aceptó fondos estatales para cuatro estaciones de bombeo de aguas residuales.",
+        "discrepancies": [
+          "El artículo también menciona un acuerdo de $3.8 millones."
+        ],
+        "status_es": "Aprobado",
+        "category_es": "Infraestructura",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Town board accepted state funding for four wastewater lift stations on Nov. 2, 2026.",
+        "infrastructure",
+        "Approved",
+        [
+          "Article also cites a $3.8M arrangement"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:market-at-214": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Downtown market selling local goods and groceries. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:market-at-214",
+      "kind": "County research lead",
+      "link": "https://www.newsbreak.com/the-wilson-times-1590433/5081230392992-down-to-business-the-market-at-214-opens-downtown",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "The Market at 214",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:market-at-214",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "214 Goldsboro St S",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Downtown market selling local goods and groceries.",
+      "es": {
+        "description": "Mercado del centro que vende productos locales y comestibles.",
+        "discrepancies": [],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "subcategory_es": "Mercado",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Downtown market selling local goods and groceries.",
+        "business",
+        "Reported open",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:millstone-creek": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Planning board backed conditional rezoning for 300+ detached homes in the city ETJ (about late 2025). Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:millstone-creek",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/planning-board-approves-two-rezonings-for-residential-projects-05aaaeac",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Millstone Creek",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:millstone-creek",
+      "status": "Recommended for approval",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Unit count reported as more than 300",
+        "Council outcome not found"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Planning board backed conditional rezoning for 300+ detached homes in the city ETJ (about late 2025).",
+      "es": {
+        "description": "Hacia finales de 2025, la junta de planificación respaldó un cambio de zonificación condicional para más de 300 viviendas independientes en la jurisdicción extraterritorial de la ciudad.",
+        "discrepancies": [
+          "Según los informes, son más de 300 viviendas.",
+          "No se encontró la decisión del concejo."
+        ],
+        "status_es": "Se recomendó la aprobación",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Planning board backed conditional rezoning for 300+ detached homes in the city ETJ (about late 2025).",
+        "residential",
+        "Recommended for approval",
+        [
+          "Unit count reported as more than 300",
+          "Council outcome not found"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:nc42-bridge": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "$1.7M preservation contract; completion was expected by fall 2026. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:nc42-bridge",
+      "kind": "County research lead",
+      "link": "https://www.ncdot.gov/news/press-releases/Pages/2026/2026-01-02-wilson-county-bridge-work.aspx",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "NC 42 bridge over US 301 preservation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:nc42-bridge",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Infrastructure development",
+      "category": "infrastructure",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "$1.7M preservation contract; completion was expected by fall 2026.",
+      "es": {
+        "description": "Contrato de conservación por $1.7 millones. Se esperaba que las obras terminaran para el otoño de 2026.",
+        "discrepancies": [],
+        "status_es": "Estado desconocido",
+        "category_es": "Infraestructura",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "$1.7M preservation contract; completion was expected by fall 2026.",
+        "infrastructure",
+        "Status unknown",
+        [],
+        "search_excerpt_of_official_release",
+        "medium"
+      ]
+    },
+    "wilson:neider-airport-blvd": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Council approved conditional rezoning (April 2026). Not a construction permit. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:neider-airport-blvd",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/council-approves-zoning-requests-other-actions-5e375852",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Neider income-restricted apartments",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:neider-airport-blvd",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": "3351 and 3357 Airport Blvd",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Council approved conditional rezoning (April 2026). Not a construction permit.",
+      "es": {
+        "description": "En abril de 2026, el concejo aprobó un cambio de zonificación condicional. Esa aprobación no equivale a un permiso de construcción.",
+        "discrepancies": [],
+        "status_es": "Aprobado",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Council approved conditional rezoning (April 2026). Not a construction permit.",
+        "residential",
+        "Approved",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:neopac": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Packaging line expansion; county incentive on 2026 commissioners packet. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:neopac",
+      "kind": "County research lead",
+      "link": "https://www.wilsonnc.org/Home/Components/News/News/736/16",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Neopac expansion",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:neopac",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [
+        "Construction/completion status unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Packaging line expansion; county incentive on 2026 commissioners packet.",
+      "es": {
+        "description": "Ampliación de la línea de envasado. La documentación de los comisionados de 2026 incluye un incentivo del condado.",
+        "discrepancies": [
+          "No se verificaron el estado de la obra ni su finalización."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Industria",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Packaging line expansion; county incentive on 2026 commissioners packet.",
+        "industrial",
+        "Announced",
+        [
+          "Construction/completion status unverified"
+        ],
+        "search_excerpt_of_official_release",
+        "medium"
+      ]
+    },
+    "wilson:north-state-consulting": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Grant-supported rehabilitation of a long-vacant historic building as the company expanded. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:north-state-consulting",
+      "kind": "County research lead",
+      "link": "https://www.commerce.nc.gov/news/press-releases/2026/05/20/governor-stein-announces-states-new-first-opportunity-strategic-economic-development-plan",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "North State Consulting downtown building reuse",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:north-state-consulting",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Grant-supported rehabilitation of a long-vacant historic building as the company expanded.",
+      "es": {
+        "description": "Rehabilitación con apoyo de una subvención de un edificio histórico desocupado desde hacía tiempo, en el marco de la expansión de la empresa.",
+        "discrepancies": [],
+        "status_es": "Estado desconocido",
+        "category_es": "Comercio",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Grant-supported rehabilitation of a long-vacant historic building as the company expanded.",
+        "commercial",
+        "Status unknown",
+        [],
+        "search_excerpt_of_official_release",
+        "medium"
+      ]
+    },
+    "wilson:once-upon-a-child": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Resale children’s store planned to open July 21, 2025. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:once-upon-a-child",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/down-to-business-once-upon-a-child-coming-to-wilson-8be3f157",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Once Upon a Child",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:once-upon-a-child",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "2101 Tarboro St, Unit B7",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Current operating status unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Resale children’s store planned to open July 21, 2025.",
+      "es": {
+        "description": "La apertura de la tienda de reventa de artículos infantiles estaba prevista para el 21 de julio de 2025.",
+        "discrepancies": [
+          "No se verificó si el negocio sigue en funcionamiento."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Negocios",
+        "site_type_es": "Ubicación nueva",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Resale children’s store planned to open July 21, 2025.",
+        "business",
+        "Announced",
+        [
+          "Current operating status unverified"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:reckitt": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Original investment announced 2024; $200M addition reported September 2026; opening expected 2027. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:reckitt",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/reckitt-adding-200-million-in-wilson-investment-102c9ac3",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Reckitt manufacturing facility",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:reckitt",
+      "status": "Under construction",
+      "status_changed": null,
+      "type": "Industrial development",
+      "category": "industrial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Total investment about $345.6M to $400M depending on source; job count 289 to 300"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.wilsonnc.org/Home/Components/News/News/736/16",
+        "https://www.bizjournals.com/triangle/news/2026/09/21/reckitt-mucinex-wilson-manufacturing-expansion.html"
+      ],
+      "summary": "Original investment announced 2024; $200M addition reported September 2026; opening expected 2027.",
+      "es": {
+        "description": "La inversión inicial se anunció en 2024. En septiembre de 2026 se informó de una inversión adicional de $200 millones. La apertura se esperaba para 2027.",
+        "discrepancies": [
+          "Según la fuente, la inversión total ronda los $345.6 a $400 millones y se estiman entre 289 y 300 empleos."
+        ],
+        "status_es": "En construcción",
+        "category_es": "Industria",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media",
+        "estimated_completion_es": "2027"
+      },
+      "translation_source": [
+        "Original investment announced 2024; $200M addition reported September 2026; opening expected 2027.",
+        "industrial",
+        "Under construction",
+        [
+          "Total investment about $345.6M to $400M depending on source; job count 289 to 300"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:roses-fikewood": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Relocated from the former Wilson Mall to about 27,000 sq ft of sales floor at Fikewood Plaza. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:roses-fikewood",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/roses-opens-thursday-grand-opening-next-week-a4afd9b2",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Roses at Fikewood Plaza",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:roses-fikewood",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "700 US Highway 301 N",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Exact opening date not captured"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Relocated from the former Wilson Mall to about 27,000 sq ft of sales floor at Fikewood Plaza.",
+      "es": {
+        "description": "Se trasladó del antiguo Wilson Mall a Fikewood Plaza, con una superficie de ventas de unos 27,000 pies cuadrados.",
+        "discrepancies": [
+          "No se obtuvo la fecha exacta de apertura."
+        ],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "subcategory_es": "Comercio minorista",
+        "site_type_es": "Traslado",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Relocated from the former Wilson Mall to about 27,000 sq ft of sales floor at Fikewood Plaza.",
+        "business",
+        "Reported open",
+        [
+          "Exact opening date not captured"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:sayum-island-grill": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Announced replacement concept for SaYum Jamaican Restaurant. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:sayum-island-grill",
+      "kind": "County research lead",
+      "link": "https://www.businessdebut.com/6-new-restaurants-opening-across-north-carolina-april-23-2026/",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "SaYum Southern Island Grill",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:sayum-island-grill",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Address and opening unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Announced replacement concept for SaYum Jamaican Restaurant.",
+      "es": {
+        "description": "Se anunció un nuevo concepto para reemplazar a SaYum Jamaican Restaurant.",
+        "discrepancies": [
+          "Dirección y apertura sin verificar."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Negocios",
+        "subcategory_es": "Restaurante",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Announced replacement concept for SaYum Jamaican Restaurant.",
+        "business",
+        "Announced",
+        [
+          "Address and opening unverified"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:sharpsburg-sewer": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Federal community project funding advanced in January 2026; final enactment not checked. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:sharpsburg-sewer",
+      "kind": "County research lead",
+      "link": "https://dondavis.house.gov/media/press-releases/congressman-don-davis-votes-advance-536-million-eastern-north-carolina-water",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Sharpsburg sewer rehabilitation funding",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:sharpsburg-sewer",
+      "status": "Proposed",
+      "status_changed": null,
+      "type": "Infrastructure development",
+      "category": "infrastructure",
+      "street_address": null,
+      "municipality": "Sharpsburg",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [
+        "Town spans three counties; project parcel county unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Federal community project funding advanced in January 2026; final enactment not checked.",
+      "es": {
+        "description": "La propuesta de financiamiento federal para el proyecto comunitario avanzó en enero de 2026. No se verificó su promulgación definitiva.",
+        "discrepancies": [
+          "La localidad se extiende por tres condados. Falta verificar a qué condado pertenece la parcela del proyecto."
+        ],
+        "status_es": "Propuesto",
+        "category_es": "Infraestructura",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Federal community project funding advanced in January 2026; final enactment not checked.",
+        "infrastructure",
+        "Proposed",
+        [
+          "Town spans three counties; project parcel county unverified"
+        ],
+        "search_excerpt_of_official_release",
+        "medium"
+      ]
+    },
+    "wilson:sims-shopping-center": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "County Planning Board backed a conditional rezoning; retail, housing, restaurants, hotel and grocery proposed. Commissioner decision not found. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:sims-shopping-center",
+      "kind": "County research lead",
+      "link": "https://www.springhopeenterprise.com/news/board-makes-way-for-major-sims-development-caf336e7",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "US 264 Alternate shopping center near Sims",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:sims-shopping-center",
+      "status": "Recommended for approval",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Article reports board approval; commissioners decide rezonings. Jurisdiction and final vote unverified",
+        "Tenants not named"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "County Planning Board backed a conditional rezoning; retail, housing, restaurants, hotel and grocery proposed. Commissioner decision not found.",
+      "es": {
+        "description": "La junta de planificación del condado respaldó un cambio de zonificación condicional. Se proponen comercios, viviendas, restaurantes, un hotel y un supermercado. No se encontró la decisión de los comisionados.",
+        "discrepancies": [
+          "El artículo menciona la aprobación de la junta, pero los comisionados deciden los cambios de zonificación. No se verificaron la jurisdicción ni la votación final.",
+          "No se identificaron los inquilinos."
+        ],
+        "status_es": "Se recomendó la aprobación",
+        "category_es": "Comercio",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "County Planning Board backed a conditional rezoning; retail, housing, restaurants, hotel and grocery proposed. Commissioner decision not found.",
+        "commercial",
+        "Recommended for approval",
+        [
+          "Article reports board approval; commissioners decide rezonings. Jurisdiction and final vote unverified",
+          "Tenants not named"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:stadium-home2": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "116-room hotel built into the downtown ballpark, last reported on track for fall 2026. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:stadium-home2",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/stadium-hotel-on-pace-for-fall-opening-b3ce02d0",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Home2 Suites stadium hotel",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:stadium-home2",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Opening not confirmed"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.wilsonnc.org/residents/all-departments/communication-marketing/city-projects"
+      ],
+      "summary": "116-room hotel built into the downtown ballpark, last reported on track for fall 2026.",
+      "es": {
+        "description": "Hotel de 116 habitaciones integrado al estadio de béisbol del centro. Según el último informe, seguía en pie la meta para el otoño de 2026.",
+        "discrepancies": [
+          "Apertura sin confirmar."
+        ],
+        "status_es": "Estado desconocido",
+        "category_es": "Comercio",
+        "subcategory_es": "Hotel",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media",
+        "estimated_completion_es": "Otoño de 2026"
+      },
+      "translation_source": [
+        "116-room hotel built into the downtown ballpark, last reported on track for fall 2026.",
+        "commercial",
+        "Status unknown",
+        [
+          "Opening not confirmed"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:stadium-superblock": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Contractor describes future apartment buildings and mixed-use development in the outfield area. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:stadium-superblock",
+      "kind": "County research lead",
+      "link": "https://www.bartonmalow.com/projects/wilson-sports-entertainment-complex/",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Stadium superblock apartments and mixed use",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:stadium-superblock",
+      "status": "Proposed",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "No tenants or schedule"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Contractor describes future apartment buildings and mixed-use development in the outfield area.",
+      "es": {
+        "description": "El contratista describe futuros edificios de apartamentos y un proyecto de uso mixto en la zona de los jardines del estadio de béisbol.",
+        "discrepancies": [
+          "No hay información sobre inquilinos ni plazos."
+        ],
+        "status_es": "Propuesto",
+        "category_es": "Comercio",
+        "site_type_es": "Ubicación nueva",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Contractor describes future apartment buildings and mixed-use development in the outfield area.",
+        "commercial",
+        "Proposed",
+        [
+          "No tenants or schedule"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:taste-of-soul": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "First storefront; owner targeted April 2026 pending permits. Opening not confirmed. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:taste-of-soul",
+      "kind": "County research lead",
+      "link": "https://www.businessdebut.com/6-new-restaurants-opening-across-north-carolina-april-23-2026/",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Taste of Soul",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:taste-of-soul",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "205 Tarboro St SW",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "Target date passed; current operating status unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "First storefront; owner targeted April 2026 pending permits. Opening not confirmed.",
+      "es": {
+        "description": "Primer local comercial. El propietario tenía previsto abrir en abril de 2026, sujeto a la obtención de permisos. Apertura sin confirmar.",
+        "discrepancies": [
+          "La fecha prevista ya pasó. No se verificó si el negocio sigue en funcionamiento."
+        ],
+        "status_es": "Anunciado",
+        "category_es": "Negocios",
+        "subcategory_es": "Restaurante",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "First storefront; owner targeted April 2026 pending permits. Opening not confirmed.",
+        "business",
+        "Announced",
+        [
+          "Target date passed; current operating status unverified"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:the-harriss": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Downtown short-term rental, apartment and retail space; announced about early 2025. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:the-harriss",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/the-harriss-opening-its-doors-next-month-356365",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "The Harriss",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:the-harriss",
+      "status": "Announced",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Downtown short-term rental, apartment and retail space; announced about early 2025.",
+      "es": {
+        "description": "Proyecto en el centro con alquileres de corta estancia, apartamentos y locales comerciales. Se anunció aproximadamente a principios de 2025.",
+        "discrepancies": [],
+        "status_es": "Anunciado",
+        "category_es": "Comercio",
+        "subcategory_es": "Uso mixto en el centro",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Downtown short-term rental, apartment and retail space; announced about early 2025.",
+        "commercial",
+        "Announced",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:us264-pavement": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "About 4.5 miles from the Nash-Wilson line to I-95; contractor S.T. Wooten. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "other",
+      "key": "wilson:us264-pavement",
+      "kind": "County research lead",
+      "link": "https://www.ncdot.gov/news/press-releases/Pages/2026/2026-04-06-us-264-repaving-wilson.aspx",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "US 264 pavement rehabilitation",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:us264-pavement",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Infrastructure development",
+      "category": "infrastructure",
+      "street_address": null,
+      "municipality": null,
+      "evidence_confidence": "high",
+      "evidence_basis": "search_excerpt_of_official_release",
+      "discrepancies": [
+        "Field progress unverified"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "About 4.5 miles from the Nash-Wilson line to I-95; contractor S.T. Wooten.",
+      "es": {
+        "description": "Tramo de unas 4.5 millas desde el límite entre Nash y Wilson hasta la I-95. Contratista: S.T. Wooten.",
+        "discrepancies": [
+          "No se verificó el avance de las obras en el sitio."
+        ],
+        "status_es": "Aprobado",
+        "category_es": "Infraestructura",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de comunicado oficial en buscador",
+        "evidence_confidence_es": "Alta",
+        "estimated_completion_es": "Verano de 2027"
+      },
+      "translation_source": [
+        "About 4.5 miles from the Nash-Wilson line to I-95; contractor S.T. Wooten.",
+        "infrastructure",
+        "Approved",
+        [
+          "Field progress unverified"
+        ],
+        "search_excerpt_of_official_release",
+        "high"
+      ]
+    },
+    "wilson:variety-former-big-lots": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Listed among former Big Lots stores that Variety Wholesalers reopened in May and June 2025. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:variety-former-big-lots",
+      "kind": "County research lead",
+      "link": "https://www.pennlive.com/business/2025/06/4-companies-buy-up-former-big-lots-stores-in-north-carolina.html",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Variety Wholesalers store in former Big Lots",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:variety-former-big-lots",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "1700 Raleigh Road Parkway W",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.coastalequities.com/property/forest-hills"
+      ],
+      "summary": "Listed among former Big Lots stores that Variety Wholesalers reopened in May and June 2025.",
+      "es": {
+        "description": "Figura entre las antiguas tiendas de Big Lots que Variety Wholesalers reabrió en mayo y junio de 2025.",
+        "discrepancies": [],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Listed among former Big Lots stores that Variety Wholesalers reopened in May and June 2025.",
+        "business",
+        "Reported open",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:waverly-trace": {
+      "baseline": true,
+      "dates": {
+        "approved": "2026-07-07",
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Senior apartments near Fikewood Plaza. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:waverly-trace",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/planning-board-approves-heritage-corner-80d26424",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Waverly Trace senior apartments",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:waverly-trace",
+      "status": "Approved",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Senior apartments near Fikewood Plaza.",
+      "es": {
+        "description": "Apartamentos para adultos mayores cerca de Fikewood Plaza.",
+        "discrepancies": [],
+        "status_es": "Aprobado",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Senior apartments near Fikewood Plaza.",
+        "residential",
+        "Approved",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:westwood-23ac": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Planning board voted 3-1 on June 2, 2026 for residential mixed use. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "homes",
+      "key": "wilson:westwood-23ac",
+      "kind": "County research lead",
+      "link": "https://www.newsbreak.com/the-wilson-times-1590433/4691397936847-board-approves-rezoning-on-westwood-avenue",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Westwood Avenue 23-acre residential rezoning",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:westwood-23ac",
+      "status": "Recommended for approval",
+      "status_changed": null,
+      "type": "Residential development",
+      "category": "residential",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [
+        "May overlap another site under review.",
+        "Council outcome not found"
+      ],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Planning board voted 3-1 on June 2, 2026 for residential mixed use.",
+      "es": {
+        "description": "El 2 de junio de 2026, la junta de planificación votó 3 a 1 a favor del uso mixto residencial.",
+        "discrepancies": [
+          "Podría coincidir con otro terreno en revisión.",
+          "No se encontró la decisión del concejo."
+        ],
+        "status_es": "Se recomendó la aprobación",
+        "category_es": "Vivienda",
+        "site_type_es": "Desconocido",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Planning board voted 3-1 on June 2, 2026 for residential mixed use.",
+        "residential",
+        "Recommended for approval",
+        [
+          "May overlap another site under review.",
+          "Council outcome not found"
+        ],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:whataburger-raleigh-rd": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Site plan submitted to the city for a drive-thru restaurant at the former Texas Steakhouse property. No opening timeline. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:whataburger-raleigh-rd",
+      "kind": "County research lead",
+      "link": "https://www.wnct.com/news/new-whataburger-location-proposed-for-wilson-area/",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Whataburger, 2905 Raleigh Road Parkway",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:whataburger-raleigh-rd",
+      "status": "Application submitted",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "2905 Raleigh Road Parkway",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [
+        "https://www.newsbreak.com/the-wilson-times-1590433/5074625464023-whataburger-coming-to-wilson"
+      ],
+      "summary": "Site plan submitted to the city for a drive-thru restaurant at the former Texas Steakhouse property. No opening timeline.",
+      "es": {
+        "description": "Se presentó a la ciudad un plano para un restaurante con servicio al auto en el antiguo local de Texas Steakhouse. No hay un plazo de apertura.",
+        "discrepancies": [],
+        "status_es": "Solicitud presentada",
+        "category_es": "Negocios",
+        "subcategory_es": "Servicio al auto",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Site plan submitted to the city for a drive-thru restaurant at the former Texas Steakhouse property. No opening timeline.",
+        "business",
+        "Application submitted",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:whirligig-popcorn-owner": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Existing downtown shop bought by a new owner. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:whirligig-popcorn-owner",
+      "kind": "County research lead",
+      "link": "https://www.wilsontimes.com/news/down-to-business-whirligig-popcorn-shoppe-changes-ownership-3d6fe691",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Whirligig Popcorn Shoppe new ownership",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:whirligig-popcorn-owner",
+      "status": "Reported open",
+      "status_changed": null,
+      "type": "Business development",
+      "category": "business",
+      "street_address": "222 Tarboro St",
+      "municipality": "City of Wilson",
+      "evidence_confidence": "medium",
+      "evidence_basis": "search_excerpt_of_press_report",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Existing downtown shop bought by a new owner.",
+      "es": {
+        "description": "La tienda que ya funcionaba en el centro cambió de propietario.",
+        "discrepancies": [],
+        "status_es": "Apertura reportada",
+        "category_es": "Negocios",
+        "site_type_es": "Cambio de propietario",
+        "evidence_basis_es": "Extracto de prensa en buscador",
+        "evidence_confidence_es": "Media"
+      },
+      "translation_source": [
+        "Existing downtown shop bought by a new owner.",
+        "business",
+        "Reported open",
+        [],
+        "search_excerpt_of_press_report",
+        "medium"
+      ]
+    },
+    "wilson:wilson-mall-redevelopment": {
+      "baseline": true,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Demolition complete (city update April 16, 2026). City plans to market most of the site for private development, with a park on the northern portion. No tenant or developer named. Manual verification pending.",
+      "first_seen": "2026-12-26",
+      "group": "business",
+      "key": "wilson:wilson-mall-redevelopment",
+      "kind": "County research lead",
+      "link": "https://www.wilsonnc.org/residents/all-departments/communications-marketing/city-projects/wilson-mall",
+      "link_label": "Source found Dec 26, 2026",
+      "manual_review": true,
+      "name": "Former Wilson Mall redevelopment",
+      "number": null,
+      "previous_status": null,
+      "source_id": "wilson:wilson-mall-redevelopment",
+      "status": "Proposed",
+      "status_changed": null,
+      "type": "Commercial development",
+      "category": "commercial",
+      "street_address": null,
+      "municipality": "City of Wilson",
+      "evidence_confidence": "high",
+      "evidence_basis": "official_city_page_fetched",
+      "discrepancies": [],
+      "project_number": null,
+      "supporting_source_urls": [],
+      "summary": "Demolition complete (city update April 16, 2026). City plans to market most of the site for private development, with a park on the northern portion. No tenant or developer named.",
+      "es": {
+        "description": "La ciudad informó el 16 de abril de 2026 que terminó la demolición. Planea ofrecer la mayor parte del terreno para desarrollo privado y destinar la parte norte a un parque. No se identificó a ningún inquilino ni desarrollador.",
+        "discrepancies": [],
+        "status_es": "Propuesto",
+        "category_es": "Comercio",
+        "subcategory_es": "Reurbanización",
+        "site_type_es": "Ocupado anteriormente",
+        "evidence_basis_es": "Página municipal consultada",
+        "evidence_confidence_es": "Alta"
+      },
+      "translation_source": [
+        "Demolition complete (city update April 16, 2026). City plans to market most of the site for private development, with a park on the northern portion. No tenant or developer named.",
+        "commercial",
+        "Proposed",
+        [],
+        "official_city_page_fetched",
+        "high"
+      ]
+    }
+  },
+  "duplicates": [
+    [
+      "wilson:evansdale-67",
+      "wilson:knollwood"
+    ]
+  ]
+}
