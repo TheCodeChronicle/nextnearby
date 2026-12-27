@@ -1,0 +1,54 @@
+name: Wayne document watch
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '43 12 * * 1'
+  push:
+    branches: [main]
+    paths:
+      - 'wayne_document_watch.py'
+      - 'wayne_source_health.py'
+      - 'test_wayne_document_watch.py'
+      - 'research/wayne-source-inventory.json'
+      - '.github/workflows/wayne-document-watch.yml'
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: wayne-document-watch
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_wayne_document_watch
+      - name: Retrieve previous successful snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/wayne-previous"
+          run_id=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow wayne-document-watch.yml --branch main --status success --limit 1 --json databaseId --jq '.[0].databaseId // empty')
+          if [ -n "$run_id" ]; then
+            if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "wayne-document-watch-$run_id" --dir "$RUNNER_TEMP/wayne-previous"; then
+              echo "::warning::Previous snapshot unavailable; establishing a new baseline."
+              rm -f "$RUNNER_TEMP/wayne-previous/wayne-document-watch.json"
+            fi
+          fi
+      - name: Discover meeting documents
+        run: |
+          set -euo pipefail
+          previous="$RUNNER_TEMP/wayne-previous/wayne-document-watch.json"
+          args=()
+          if [ -f "$previous" ]; then args+=(--previous "$previous"); fi
+          python3 wayne_document_watch.py --output "$RUNNER_TEMP/wayne-document-watch.json" "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: wayne-document-watch-${{ github.run_id }}
+          path: ${{ runner.temp }}/wayne-document-watch.json
+          retention-days: 30
+          if-no-files-found: error
