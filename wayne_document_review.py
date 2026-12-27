@@ -6,12 +6,17 @@ import re
 import subprocess
 import tempfile
 from pathlib import Path
+from html.parser import HTMLParser
+from urllib.parse import urljoin, urldefrag, urlsplit
 from urllib.request import Request, build_opener
 from wayne_source_health import safe, SafeRedirect
 
 MAX_BYTES = 8 * 1024 * 1024
 MAX_DOCS = 12
 MAX_PAGES = 20
+MAX_HTML = 1024 * 1024
+MAX_CHILDREN = 20
+MAX_FETCHES = 24
 RULES = {
     "rezoning": r"\brezon(?:e|ing|ed)\b",
     "residential": r"\b(subdivision|apartments?|townhomes?)\b",
@@ -47,6 +52,44 @@ def classify(pages):
                     return matches
     return matches
 
+class ChildLinks(HTMLParser):
+    def __init__(self, base):
+        super().__init__(convert_charrefs=True)
+        self.base = base
+        self.links = {}
+        self.href = None
+        self.label = []
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.href = dict(attrs).get("href")
+            self.label = []
+
+    def handle_data(self, data):
+        if self.href:
+            self.label.append(data)
+
+    def handle_endtag(self, tag):
+        if tag != "a" or not self.href:
+            return
+        url = urldefrag(urljoin(self.base, self.href))[0]
+        label = " ".join(" ".join(self.label).split())
+        try:
+            path = urlsplit(url).path.lower()
+            direct = path.endswith(".pdf") or "/documentcenter/view/" in path or "/agendacenter/viewfile/" in path
+            relevant = re.search(r"\b(agenda|minutes|meeting packet|public hearing)\b", label, re.I)
+            if safe(url) and url != self.base and (direct or relevant) and len(self.links) < MAX_CHILDREN:
+                self.links[url] = direct
+        except ValueError:
+            pass
+        self.href = None
+        self.label = []
+
+def discover_children(data, base):
+    parser = ChildLinks(base)
+    parser.feed(data.decode("utf-8", errors="replace"))
+    return sorted(parser.links, key=lambda url: (not parser.links[url], url))
+
 def review(row, opener=None):
     result = dict(row, claim_verified=False, manual_review=True, status="unavailable")
     try:
@@ -56,7 +99,14 @@ def review(row, opener=None):
         with (opener or build_opener(SafeRedirect())).open(req, timeout=10) as response:
             if not safe(response.geturl()):
                 return dict(result, status="rejected")
-            if "application/pdf" not in response.headers.get("Content-Type", "").lower():
+            content_type = response.headers.get("Content-Type", "").lower()
+            if "text/html" in content_type:
+                raw = response.read(MAX_HTML + 1)
+                if len(raw) > MAX_HTML:
+                    return dict(result, status="html_too_large")
+                return dict(result, status="html_discovered",
+                            child_links=discover_children(raw, response.geturl()))
+            if "application/pdf" not in content_type:
                 return dict(result, status="not_pdf")
             data = response.read(MAX_BYTES + 1)
         if len(data) > MAX_BYTES:
@@ -78,9 +128,24 @@ def review(row, opener=None):
 
 def build(snapshot, fetch=review):
     rows = candidates(snapshot)
+    queue = [(row, 0) for row in rows]
+    seen = {row["url"] for row in rows}
+    documents = []
+    pdf_attempts = 0
+    while queue and len(documents) < MAX_FETCHES and pdf_attempts < MAX_DOCS:
+        row, depth = queue.pop(0)
+        result = fetch(row)
+        documents.append(result)
+        if result.get("status") != "html_discovered":
+            pdf_attempts += 1
+        if depth < 2:
+            for url in result.get("child_links", [])[:MAX_CHILDREN]:
+                if url not in seen and safe(url):
+                    seen.add(url)
+                    queue.append(({"url": url, "source_ids": row["source_ids"],
+                                   "discovered_from": row["url"]}, depth + 1))
     return {"publication_allowed": False, "candidate_count": len(rows),
-            "deferred_count": max(0, len(rows)-MAX_DOCS),
-            "documents": [fetch(row) for row in rows[:MAX_DOCS]]}
+            "deferred_count": len(queue), "documents": documents}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
