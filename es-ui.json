@@ -900,5 +900,21 @@
   "Latest local updates": "Últimas novedades locales",
   "New projects and changes found in public records.": "Nuevos proyectos y cambios encontrados en registros públicos.",
   "Possible projects by county. Not yet confirmed.": "Posibles proyectos por condado. Aún no confirmados.",
-  "More projects to explore": "Más proyectos por explorar"
+  "More projects to explore": "Más proyectos por explorar",
+  "Find planned and ongoing projects in the towns we cover. A finished project does not mean a business is open. Some records may refer to the same project.": "Busca proyectos planeados y en curso en las localidades que cubrimos. Un proyecto terminado no significa que un negocio esté abierto. Algunos registros pueden referirse al mismo proyecto.",
+  "Possible business type": "Posible tipo de negocio",
+  "These categories help you find projects. They do not confirm which businesses will open.": "Estas categorías te ayudan a encontrar proyectos. No confirman qué negocios abrirán.",
+  "Only show openings reported by a source": "Mostrar solo aperturas reportadas por una fuente",
+  "Local insights": "Información local",
+  "These totals match your search filters. Information varies by location, and some records may describe the same project.": "Estos totales corresponden a tus filtros. La información varía según la localidad y algunos registros pueden describir el mismo proyecto.",
+  "Open Local insights to see monthly activity.": "Abre Información local para ver la actividad mensual.",
+  "Project progress": "Avance del proyecto",
+  "Download comparison spreadsheet": "Descargar hoja de cálculo comparativa",
+  "Clear saved update history": "Borrar el historial guardado de novedades",
+  "What do project statuses mean?": "¿Qué significan los estados de los proyectos?",
+  "Proposed: A project has been suggested but may not be approved.": "Propuesto: Se ha presentado un proyecto, pero puede que aún no esté aprobado.",
+  "Under review: Local officials are reviewing the plans.": "En revisión: Las autoridades locales están revisando los planes.",
+  "Approved: An approval has been granted, but construction may not have started.": "Aprobado: Se ha concedido una aprobación, pero es posible que las obras no hayan comenzado.",
+  "Under construction: Construction has been reported as underway.": "En construcción: Se ha informado que las obras están en curso.",
+  "Completed: The recorded project is complete. Individual businesses may not be open.": "Terminado: El proyecto registrado ha finalizado. Es posible que los negocios aún no estén abiertos."
 }
