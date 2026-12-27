@@ -1390,6 +1390,17 @@ function drawCommunitySearch(){
  if(rows.length>30)node('p','Showing 30 communities in the selected order.',root);
 }
 el('communitySearchSort').onchange=drawCommunitySearch;
+function keywordOpportunities(rows){
+ return (Array.isArray(rows)?rows:[]).filter(r=>typeof r.name==='string'&&r.name.trim()&&Number.isFinite(r.impressions)&&r.impressions>=10&&Number.isFinite(r.clicks)&&r.clicks>=0&&r.clicks<=r.impressions&&Number.isFinite(r.position)&&r.position>=1&&r.position<=30).map(r=>({...r,ctr:r.clicks/r.impressions,kind:r.position>10?'Improve ranking':r.clicks/r.impressions<0.03?'Review search snippet':'Build on visibility'})).filter(r=>r.kind!=='Build on visibility').sort((a,b)=>b.impressions-a.impressions||a.name.localeCompare(b.name)).slice(0,10);
+}
+function drawKeywordOpportunities(root){
+ const panel=node('section','',root);node('h2','Keyword opportunities',panel);
+ node('p','Search terms already appearing in Google results. These suggestions use the entire loaded query report, not the selected daily date filter.',panel);
+ const rows=keywordOpportunities(seoData.queries);
+ if(!rows.length){node('p','Not enough qualifying search data yet. Opportunities appear when a query has at least 10 impressions and an average ranking within the top 30.',panel);return}
+ for(const r of rows){const item=node('article','',panel);node('h3',r.name,item);node('p',r.impressions.toLocaleString()+' appearances · '+r.clicks.toLocaleString()+' clicks · '+(100*r.ctr).toFixed(1)+'% click-through · average position '+r.position.toFixed(1),item);node('b',r.kind,item);node('p',r.kind==='Improve ranking'?'Review relevant existing pages for useful local information and contextual internal links.':'Review whether the relevant page title and description accurately match the search intent.',item)}
+ node('small','Screening heuristics, not guaranteed ranking gains. Query totals can omit anonymized searches; query-to-page attribution requires additional data.',panel);
+}
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
  drawSeoActions();
@@ -1411,6 +1422,7 @@ function seoDraw(){
  if(n>0&&n<=366&&rows.length===n&&previous.length===n){const pc=previous.reduce((a,r)=>a+r.clicks,0);node('p','Previous equal period: '+pc.toLocaleString()+' clicks · change '+(clicks-pc),tables)}
  else node('p','Previous-period comparison needs complete daily rows for both periods.',tables);
  }
+ drawKeywordOpportunities(tables);
  for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
