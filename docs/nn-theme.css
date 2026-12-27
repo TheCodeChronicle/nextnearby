@@ -126,3 +126,9 @@ body>.bottom-nav .nn-mobile-more[aria-current],body>.town-bottom .nn-mobile-more
 .nn-more-group h3{font-size:14px;line-height:1.4;margin:0 0 6px;color:var(--muted)}
 .nn-more-dialog .nn-more-group a{display:flex;align-items:center;min-height:44px;white-space:normal;overflow-wrap:anywhere;font-size:14px}
 @media(max-width:599px){.nn-more-dialog .nn-more-links{grid-template-columns:minmax(0,1fr)}.nn-more-dialog{max-block-size:calc(85dvh - env(safe-area-inset-bottom,0px))}}
+
+
+/* Allow the grouped navigation menu to use its intended desktop width. */
+.nn-more-dialog{width:min(94vw,760px)}
+@media(max-width:599px){.nn-more-dialog{width:min(94vw,440px);padding:16px}}
+.nn-more-dialog .nn-more-close{min-height:44px}

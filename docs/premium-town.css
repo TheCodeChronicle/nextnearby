@@ -107,3 +107,15 @@ body.premium-town[data-theme=light]{--rezoning:#1d4f9c;--rezoning-bg:#e5edfa;--a
 .premium-town .nn-municipal-development .links{border-top:1px solid var(--line);padding-top:8px;line-height:1.8}
 .premium-town .nn-municipal-development .links a{display:inline-block;min-height:44px;padding-block:10px;box-sizing:border-box}
 .premium-town .nn-municipal-development .more{min-height:44px}
+
+
+/* Size development cards to the content area, including the desktop sidebar. */
+@media(min-width:1100px){
+ .premium-town .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+ .premium-town .wrap{padding-inline:clamp(20px,3vw,40px)}
+ .premium-town .tools{top:0}
+}
+@media(max-width:699px){
+ .premium-town .search{min-width:0;max-width:100%}
+ .premium-town .card :is(h3,.facts,.desc){overflow-wrap:anywhere}
+}
