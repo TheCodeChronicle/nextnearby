@@ -156,7 +156,8 @@ export function inventoryHistory(summary,prior=[]){
  return [row,...previous.filter(x=>x.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,90);
 }
 export async function monitor(access,request,performance){
- const prior=await snapshot(request).catch(()=>null);
+ // Never replace durable inspection history when the previous snapshot cannot be read.
+ const prior=await snapshot(request);
  if(prior?.version===14&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
  const summary={version:14,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
  if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
@@ -169,6 +170,7 @@ export async function monitor(access,request,performance){
  const day=summary.checked.slice(0,10);
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);
  summary.inventoryHistory=inventoryHistory(summary,prior?.inventoryHistory);
+ if(!summary.urls?.some(x=>x.status===200&&x.verdict)){console.warn('NN_SEO no successful inspections; preserving durable history');return {...summary,unsaved:true}}
  try{await snapshot(request,summary);const saved=await snapshot(request);if(saved?.checked!==summary.checked)throw Error('monitor verification')}catch{console.warn('NN_SEO snapshot not verified');summary.unsaved=true}
  return summary;
 }
