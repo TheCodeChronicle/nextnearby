@@ -3,6 +3,18 @@ export function formatSpanish(text){
  const month=text.match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/);
  if(month)return ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][new Date(month[1]+' 1, 2000 UTC').getUTCMonth()]+' de '+month[2];
  const rules=[
+  [/^(\d+) of (\d+) businesses$/, '$1 de $2 negocios'],
+  [/^(.+) activity snapshot$/, 'Resumen de actividad de $1'],
+  [/^Browse (\d+) project pages?$/, 'Ver fichas de proyectos ($1)'],
+  [/^Browse (\d+) individual project records$/, 'Ver registros individuales de proyectos ($1)'],
+  [/^All individual project records in (.+)$/, 'Todos los registros individuales de proyectos de $1'],
+  [/^Business openings and development research in (.+)$/, 'Aperturas y proyectos en $1'],
+  [/^Published record activity as of ([\d-]+)\..*population growth or demand\.$/, 'Actividad de los registros publicados al $1. Los recuentos pueden coincidir y reflejan la cobertura de las fuentes. No miden la construcción, el crecimiento demográfico ni la demanda.'],
+  [/^Published tracker coverage as of ([\d-]+)\. These are recorded observations and listings, not a census of development activity or confirmed opening dates\.$/, 'Cobertura publicada al $1. Estas observaciones y fichas no constituyen un censo de proyectos ni confirman fechas de apertura.'],
+  [/^Latest action: TRC Approved \(([\d-]+)\)\.$/, 'Última actuación: aprobación del TRC ($1).'],
+  [/^· (\d+) projects? (?:lack|lacks) coordinates across all locations\.$/, '· Proyectos sin coordenadas en todas las localidades: $1.'],
+  [/^· (\d+) projects? (?:lack|lacks) coordinates in (.+)\.$/, '· Proyectos sin coordenadas en $2: $1.'],
+
   [/^Location checked ([\d-]+)$/, 'Ubicación revisada el $1'],
   [/^(.+) — Announced tenant — opening not confirmed$/, '$1 — Inquilino anunciado · Apertura sin confirmar'],
   [/^(.+) — Announced · opening not confirmed$/, '$1 — Anunciado · Apertura sin confirmar'],

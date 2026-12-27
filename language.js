@@ -2,6 +2,14 @@
 (()=>{
  const {ui,stages}=/*catalog*/{};
  window.nnStageLabels=stages;
+ const fold=value=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+ const keywords={
+  homes:"housing vivienda viviendas casas residencial", business:"commercial negocio negocios comercio comercial",
+  restaurants:"restaurants restaurante restaurantes",coffee:"coffee cafe cafeteria panaderia",grocery:"grocery supermercado abarrotes",
+  retail:"retail tiendas compras",health:"healthcare salud clinica",fitness:"fitness gimnasio",entertainment:"entertainment entretenimiento",
+  auto:"automotive automotriz autos",hotels:"hotels hoteles",services:"services servicios",industrial:"industrial industria oficinas"
+ };
+ window.nnSearchTerms={fold,keywords};
  const key="nextnearby-language";
  const native=document.documentElement.lang||'en';
  const recordPage=/^\/(?:es\/)?(?:project|businesses)\/[^/]+\/$/.test(location.pathname);
@@ -57,6 +65,14 @@
   const stage=text.toLowerCase();
   if(!translation&&Object.hasOwn(ui,text))translation=ui[text];
   if(!translation&&Object.hasOwn(stages,stage))translation=stages[stage];
+  if(!translation&&text.startsWith('Project type: ')){
+   translation='Tipo de proyecto: '+text.slice(14).split(', ').map(label=>ui[label]||label).join(', ');
+  }
+  if(!translation&&text.startsWith('· ')&&Object.hasOwn(ui,text.slice(2)))translation='· '+ui[text.slice(2)];
+  const quantity=text.match(/^(All|Proposed|Approved|Building now|Done) \((\d+)\)$/);
+  if(quantity)translation=(ui[quantity[1]]||stages[quantity[1].toLowerCase()])+' ('+quantity[2]+')';
+  const progress=text.match(/^(.+) — (\d+)$/);
+  if(progress&&Object.hasOwn(stages,progress[1]))translation=stages[progress[1]]+' — '+progress[2];
   if(!translation&&el.closest('.changes')){
    const added=text.match(/^was added \((.+)\)$/);
    const moved=text.match(/^moved from (.+) to (.+)$/);
@@ -71,7 +87,10 @@
   }
   if(!translation&&el.closest('[data-town-slug]')&&/^Explore .+/.test(text))translation='Explorar '+text.slice(8);
   if(!translation)return;
-  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.textContent;
+  if(el.tagName==='OPTION'){
+   if(!el.hasAttribute('value'))el.value=el.textContent;
+   el.dataset.nnOriginal=text;
+  }
   const output=raw.replace(text,()=>translation);
   original.set(n,{raw,output});
   if(n.data!==output)n.data=output;

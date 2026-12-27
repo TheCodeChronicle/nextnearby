@@ -37,7 +37,7 @@ This increment builds on 121b5d5. Release commit is the commit introducing this 
 |---|---|---|
 |01–03|language.js, install-design.mjs, bilingual.mjs, locale-patterns.mjs, es-ui.json|Expanded runtime text, attributes, dynamic labels and legacy templates. Some long-tail and third-party text remains in English.|
 |04|build-static.mjs, docs/search/search.js, locale-patterns.mjs|635 description matches in the current index. Mark remaining free-form descriptions in English. Additional translation and editorial checks needed.|
-|05–06|docs/premium-explore.js, spanish-pages.mjs, build-static.mjs|Accent-insensitive directory search and paired pages for all 100 counties, the directory, 247 businesses, 144 eligible projects and eight information pages. Unpaired detail pages and municipal guides remain.|
+|05–06|docs/map/map.js, docs/premium-explore.js, spanish-pages.mjs, build-static.mjs|Accent-insensitive directory search and paired pages for all 100 counties, the directory, 247 businesses, 144 eligible projects and eight information pages. Unpaired detail pages and municipal guides remain.|
 |07–09|es-ui.json, language.js, spanish-pages.mjs|Expanded alert, consent, advertising, contact, privacy, FAQ, accessibility, editorial and terms text. No payment or consent behavior changes intended. Legal and delivery reviews pending.|
 |10–11|bilingual.test.mjs, qa_language.py, .github/workflows/seo-metadata.yml|19 combined tests plus Chromium desktop and mobile checks including filter retention, consent text and county navigation. Have not exercised all signed-in workflows.|
 |12|Release via main|Production details recorded separately after deployment.|

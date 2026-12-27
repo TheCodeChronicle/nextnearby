@@ -9,7 +9,7 @@
  };
  const q=document.getElementById("project-query"),cat=document.getElementById("category"),town=document.getElementById("town"),out=document.getElementById("results"),count=document.getElementById("result-count"),more=document.getElementById("more");
  const type=document.getElementById("business-category");
- const categoryLabels=new Map(Array.from(type?.options||[],o=>[o.value,o.textContent]));
+ const categoryLabels=new Map(Array.from(type?.options||[],o=>[o.value,o.dataset.nnOriginal||o.textContent]));
  const opening=document.getElementById("opening-only");
  const following=document.getElementById("following-only");
  let rows=[],limit=40, index=[], filtered=[];
