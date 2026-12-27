@@ -1,6 +1,13 @@
 name: NextNearby browser regression
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'qa_value.py'
+      - 'docs/premium.js'
+      - 'docs/community-feed.js'
+      - 'docs/community-feed.css'
+      - '.github/workflows/nextnearby-browser.yml'
   push:
     branches: [main]
     paths:
@@ -54,7 +61,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: nextnearby-browser-main
+  group: nextnearby-browser-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   chromium:
