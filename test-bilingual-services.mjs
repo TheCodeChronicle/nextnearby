@@ -4,6 +4,7 @@ import {readFileSync,mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import vm from 'node:vm';
+import {canonicals,metaTags} from './seo-head.mjs';
 import {publishSpanish} from './spanish-pages.mjs';
 import {ui} from './bilingual.mjs';
 test('service pages have reciprocal links and use original scripts',()=>{
@@ -21,6 +22,11 @@ test('service pages have reciprocal links and use original scripts',()=>{
   for(const [slug,asset] of [['privacy','preferences.js'],['advertise','partners.js']]){
    const path='/'+slug+'/',es=readFileSync('docs/es'+path+'index.html','utf8');
    assert.ok(urls.has(base+path)&&urls.has(base+'/es'+path));
+   for(const prefix of ['','/es']){
+    const doc=readFileSync('docs'+prefix+path+'index.html','utf8');
+    assert.deepEqual(canonicals(doc).map(a=>a.href),[base+prefix+path]);
+    assert.equal(metaTags(doc,'name','description').length,1);
+   }
    assert.ok(es.includes('src="'+path+asset+'"'));
    assert.ok(es.includes('hreflang="en" href="'+base+path+'"'));
    assert.ok(es.includes('rel="canonical" href="'+base+'/es'+path+'"'));
