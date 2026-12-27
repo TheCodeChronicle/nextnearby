@@ -18,4 +18,36 @@ begin
  if has_table_privilege('anon','nn_municipal_evidence.reviews','SELECT') or has_table_privilege('authenticated','nn_municipal_evidence.reviews','INSERT') or has_table_privilege('service_role','nn_municipal_evidence.reviews','UPDATE') or has_table_privilege('service_role','nn_municipal_evidence.reviews','DELETE') then raise exception 'unexpected privilege'; end if;
  if not (select relrowsecurity from pg_class where oid='nn_municipal_evidence.reviews'::regclass) then raise exception 'RLS disabled'; end if;
 end $$;
+-- Exercise actual role boundaries, not only catalog privileges.
+set local role anon;
+do $access$ begin
+ begin
+  perform count(*) from nn_municipal_evidence.reviews;
+  raise exception 'anonymous read unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+end $access$;
+reset role;
+set local role authenticated;
+do $access$ begin
+ begin
+  perform count(*) from nn_municipal_evidence.reviews;
+  raise exception 'authenticated read unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+end $access$;
+reset role;
+set local role service_role;
+do $access$ begin
+ if not exists(select 1 from nn_municipal_evidence.reviews where document_sha256=repeat('a',64)) then
+  raise exception 'server readback failed';
+ end if;
+ begin
+  delete from nn_municipal_evidence.reviews where document_sha256=repeat('a',64);
+  raise exception 'server deletion unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+ begin
+  update nn_municipal_evidence.reviews set payload='{}'::jsonb where document_sha256=repeat('a',64);
+  raise exception 'server update unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+end $access$;
+reset role;
 rollback;
