@@ -11,3 +11,9 @@ Implemented: `wayne_research_sync.py` sends the archive with a short-lived GitHu
 Receiver still required: verify the token signature, issuer, audience, expiry, repository, `ref` = `refs/heads/main` and workflow; hash the raw request body; insert idempotently into `nn_research.archives`; read back; record history. It depends on inspecting the live Supabase schema.
 
 Run 52064525224 reported: 7 PDFs, 31 evidence rows, 12 indexed projects, 0 possible matches, 16,993-byte archive (collection status `partial`). The previously stored archive is 15,927 bytes; the database was not rechecked.
+
+## NN-WAYNE-SYNC-03: receiver (2026-12-27)
+
+Implemented: `POST /research-sync/wayne` on the traffic service verifies the GitHub OIDC token and archive, then calls `nn_store_research_archive`. It reuses the server's existing database secret. That secret is broad, so this is not least-privilege database access. The GitHub job holds no database credential.
+
+Outstanding: the database function and sync history (needs the column list of `nn_research.archives`), then set `NN_SYNC_URL`.

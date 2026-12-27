@@ -6,12 +6,14 @@ import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
 import {configured,vault} from './vault.mjs';
 import {infrastructureReadiness} from './infrastructure-readiness.mjs';
 import http from 'node:http';
+import {researchSync} from './research-sync.mjs';
 import {executeMunicipalCheck,municipalExecutionStatus,municipalImportsEnabled} from './municipal-execution.mjs';
 import {scheduledImport} from './municipal-schedule.mjs';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const owner=ownerAuth();
+const research=researchSync();
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
@@ -167,6 +169,13 @@ async function handle(req,res){
     res.setHeader('Cache-Control','public, max-age=3600');
     res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
     return res.end(req.method==='HEAD'?undefined:ownerIcon);
+  }
+  if(req.url==='/research-sync/wayne'){
+    if(req.method!=='POST')return end(404);
+    const result=await research(req);
+    if(result.status===401||result.status===403)securityEvent('denied');
+    if(result.body)res.setHeader('Content-Type','application/json');
+    return end(result.status,result.body?JSON.stringify(result.body):'');
   }
   if(req.url==='/municipal-sync/scheduled'){
     if(req.method!=='POST')return end(404);
