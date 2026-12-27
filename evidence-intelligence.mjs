@@ -20,5 +20,22 @@ export function businessEvidence(row,asOf,esc){
 }
 export function projectEvidence(r,esc){
  let host="Source unavailable";try{const u=new URL(r.record_source);if(u.protocol==="https:"&&!u.username&&!u.password)host=u.hostname;}catch{}
- return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><p>Evidence classification: municipal development record.</p><p>Source host: '+esc(host)+'</p><p>Source check date is not provided in this published project record. A reported planning or construction stage is not evidence of a business opening.</p></section>';
+ return '<section class="nn-evidence" aria-label="Evidence details"><h2>Evidence details</h2><p>Evidence classification: municipal development record.</p><p>Source host: '+esc(host)+'</p><p>Source check date is not provided in this published project record. A reported planning or construction stage is not evidence of a business opening.</p>'+durhamAgendaLinks(r)+'</section>';
+}
+
+// Verified agenda references only. A shared name is not a case identifier.
+const durhamAgendas=[["12082026-3639",["Z2500043","Z2600013","Z2500031","Z2600006","Z2600008","Z2500042A"]],["11102026-3605",["Z2600010","Z2600034","Z2600012","Z2500043"]],["10132026-3582",["Z2500026","Z2500024","Z2500047","Z2600011"]],["08112026-3526",["Z2400042","Z2500026"]],["07142026-3496",["Z2600003A","Z2500036","Z2500039"]],["06092026-3466",["Z2400035","Z2500034","Z2500035","Z2600009"]],["05122026-3452",["Z2500038","Z2500032","Z2600002"]],["04142026-3416",["Z2400042","Z2500041","Z2500028"]],["02102026-3355",["Z2500011","Z2400033","Z2500017","Z2400043"]]];
+export function durhamAgendaLinks(row){
+ if(row.slug!=='durham')return '';
+ let url;
+ try{url=new URL(row.record_source)}catch{return ''}
+ if(url.origin!=='https://services2.arcgis.com'||url.pathname!=='/G5vR3cOjh6g2Ed8E/arcgis/rest/services/Planning/FeatureServer/17/query'||url.searchParams.getAll('where').length!==1)return '';
+ const code=/^A_NUMBER='(Z\d{7}[A-Z]?)'$/.exec(url.searchParams.get('where'))?.[1];
+ if(!code)return '';
+ const links=durhamAgendas.filter(([,cases])=>cases.includes(code)).map(([file])=>{
+  const date=file.slice(4,8)+'-'+file.slice(0,2)+'-'+file.slice(2,4);
+  return '<li><a href="https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_'+file+'" rel="noopener noreferrer"><time datetime="'+date+'">'+date+'</time> · '+code+' (PDF)</a></li>';
+ });
+ if(!links.length)return '';
+ return '<h3>Durham Planning Commission agendas</h3><ul>'+links.join('')+'</ul><p>Agenda listings show scheduled items. They do not confirm a hearing, vote or approval.</p>';
 }
