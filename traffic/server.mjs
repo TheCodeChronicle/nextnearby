@@ -1,5 +1,8 @@
 import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
+import {municipalEvidenceUpload} from './municipal-evidence-upload.mjs';
+import {municipalEvidenceReceiver} from './municipal-evidence-receiver.mjs';
+import {municipalEvidenceRestStore} from './municipal-evidence-rest-store.mjs';
 import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
 import {liveHealth} from './live-seo-health.mjs';
@@ -14,6 +17,11 @@ import {createHash,timingSafeEqual} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 
 const owner=ownerAuth();
+const evidenceUpload=municipalEvidenceUpload({
+ authorize:req=>owner.validEvidenceSession(req),
+ receive:municipalEvidenceReceiver({store:municipalEvidenceRestStore()}),
+ enabled:()=>process.env.NN_EVIDENCE_UPLOADS==='enabled'&&configured(process.env)
+});
 const research=researchSync();
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
 const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
@@ -170,6 +178,14 @@ async function handle(req,res){
     res.setHeader('Cache-Control','public, max-age=3600');
     res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
     return res.end(req.method==='HEAD'?undefined:ownerIcon);
+  }
+  if(req.url==='/municipal-evidence/upload'){
+    const result=await evidenceUpload(req);
+    if(result.status===401)securityEvent('denied');
+    if(result.status===413)securityEvent('oversized');
+    if(result.status===429){securityEvent('throttled');res.setHeader('Retry-After','60')}
+    if(result.body)res.setHeader('Content-Type','application/json');
+    return end(result.status,result.body?JSON.stringify(result.body):'');
   }
   if(req.url==='/research-sync/wayne'){
     if(req.method!=='POST')return end(404);
