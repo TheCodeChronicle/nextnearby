@@ -31,6 +31,7 @@ try:
             # Use an isolated synthetic UI state to exercise view switching.
             page.evaluate("""()=>{
                 ownerWorkspaceReady=true;
+                offlineWorkspace=false;
                 el('workspaceNav').hidden=false;
                 // Model successful panel loaders, which independently reveal their
                 // own content after authorization. The workspace wrapper is separate.
