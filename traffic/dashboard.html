@@ -1405,6 +1405,27 @@ function drawKeywordOpportunities(root){
  node('p',r.kind==='Improve ranking'?'Review relevant existing pages for useful local information and contextual internal links.':'Review whether the relevant page title and description accurately match the search intent.',item)}
  node('small','Screening heuristics, not guaranteed ranking gains. Query totals can omit anonymized searches; Page matches use the bounded Google query/page report, which may omit some results.',panel);
 }
+function pageSearchOpportunities(rows){
+ const valid=(Array.isArray(rows)?rows:[]).filter(r=>{try{const u=new URL(r.name);return u.origin==='https://nextnearby.onrender.com'&&!u.username&&!u.password&&!u.search&&!u.hash&&Number.isFinite(r.impressions)&&r.impressions>=10&&Number.isFinite(r.clicks)&&r.clicks>=0&&r.clicks<=r.impressions&&Number.isFinite(r.position)&&r.position>=1&&r.position<=30}catch{return false}});
+ return valid.filter(r=>r.position>10||r.clicks/r.impressions<0.03).sort((a,b)=>b.impressions-a.impressions||a.name.localeCompare(b.name)).slice(0,15);
+}
+function drawPageSearchOpportunities(root){
+ const panel=node('section','',root);node('h2','Pages to improve',panel);
+ node('p','Prioritized by search appearances in the entire loaded page report, not the daily date filter.',panel);
+ const rows=pageSearchOpportunities(seoData.pages);
+ if(!rows.length){node('p','No qualifying page opportunities in the loaded report yet.',panel);return}
+ for(const r of rows){
+  const item=node('article','',panel),heading=node('h3','',item),link=node('a',new URL(r.name).pathname,heading);link.href=r.name;link.target='_blank';link.rel='noopener noreferrer';
+  node('p',r.impressions.toLocaleString()+' appearances · '+r.clicks.toLocaleString()+' clicks · '+(100*r.clicks/r.impressions).toFixed(1)+'% click-through · position '+r.position.toFixed(1),item);
+  const path=new URL(r.name).pathname,inspection=actionMonitor?.inventory?.find(x=>x.path===path);
+  if(inspection?.verdict)node('small','Last saved inspection: '+inspection.verdict,item);
+  node('b',r.position>10?'Improve page relevance and discovery':'Review search result title and description',item);
+  node('p',r.position>10?'Check that the page answers local search intent with current, source-backed information and links from relevant town or category hubs.':'Check whether the title and description clearly distinguish this page and accurately describe its content.',item);
+  const queries=seoData.queryPages.filter(x=>x.page===r.name&&typeof x.name==='string'&&Number.isFinite(x.impressions)&&x.impressions>0).sort((a,b)=>b.impressions-a.impressions).slice(0,3);
+  if(queries.length)node('small','Reported searches: '+queries.map(x=>x.name).join(' · '),item);
+ }
+ node('small','Heuristic screening, not a content quality score or prediction. A minimum of 10 appearances and average position within 30 is required; low click-through is below 3%.',panel);
+}
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
  drawSeoActions();
@@ -1427,6 +1448,7 @@ function seoDraw(){
  else node('p','Previous-period comparison needs complete daily rows for both periods.',tables);
  }
  drawKeywordOpportunities(tables);
+ drawPageSearchOpportunities(tables);
  for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
