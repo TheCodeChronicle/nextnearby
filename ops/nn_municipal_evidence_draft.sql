@@ -4,7 +4,7 @@ begin;
 create schema if not exists nn_municipal_evidence;
 revoke all on schema nn_municipal_evidence from public, anon, authenticated;
 create function nn_municipal_evidence.valid_records(records jsonb)
-returns boolean language sql immutable security invoker set search_path = '' as $
+returns boolean language sql immutable security invoker set search_path = '' as $evidence$
   select case when jsonb_typeof(records) = 'array' then
     jsonb_array_length(records) > 0 and not exists (
       select 1 from jsonb_array_elements(records) as r(value)
@@ -13,7 +13,7 @@ returns boolean language sql immutable security invoker set search_path = '' as 
       or r.value @> '{"publish":true}'
     )
   else false end
-$;
+$evidence$;
 revoke all on function nn_municipal_evidence.valid_records(jsonb) from public, anon, authenticated;
 grant execute on function nn_municipal_evidence.valid_records(jsonb) to service_role;
 create table nn_municipal_evidence.reviews (
