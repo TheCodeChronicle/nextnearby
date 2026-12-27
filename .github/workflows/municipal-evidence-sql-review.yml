@@ -6,6 +6,7 @@ on:
       - 'ops/nn_municipal_evidence_draft.sql'
       - 'ops/test_nn_municipal_evidence_draft.sql'
       - '.github/workflows/municipal-evidence-sql-review.yml'
+      - 'traffic/municipal-evidence-*.mjs'
 permissions:
   contents: read
 jobs:
@@ -31,6 +32,10 @@ jobs:
       PGDATABASE: evidence_test
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test traffic/municipal-evidence-validation.test.mjs traffic/municipal-evidence-receiver.test.mjs
       - run: sudo apt-get install -y postgresql-client
       - run: psql -v ON_ERROR_STOP=1 -c "CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;"
       - run: psql -v ON_ERROR_STOP=1 -f ops/nn_municipal_evidence_draft.sql
