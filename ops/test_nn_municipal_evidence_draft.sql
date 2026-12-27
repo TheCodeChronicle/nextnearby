@@ -50,4 +50,37 @@ do $access$ begin
  exception when insufficient_privilege then null; end;
 end $access$;
 reset role;
+-- Exercise the server-only RPC under real roles.
+set local role anon;
+do $rpc$ begin
+ begin
+  perform public.nn_store_municipal_evidence(repeat('b',64),'{}'::jsonb);
+  raise exception 'anonymous RPC unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+end $rpc$;
+reset role;
+set local role authenticated;
+do $rpc$ begin
+ begin
+  perform public.nn_store_municipal_evidence(repeat('b',64),'{}'::jsonb);
+  raise exception 'authenticated RPC unexpectedly succeeded';
+ exception when insufficient_privilege then null; end;
+end $rpc$;
+reset role;
+set local role service_role;
+do $rpc$
+declare d text:=repeat('b',64); p jsonb; response jsonb;
+begin
+ p:=jsonb_build_object('schema_version',1,'document_sha256',d,'document_kind','html','status','review_required','publication_allowed',false,'claim_verified',false,'manual_review',true,'records',jsonb_build_array(jsonb_build_object('claim_verified',false,'manual_review',true)));
+ response:=public.nn_store_municipal_evidence(d,p);
+ if (response->>'status') is distinct from 'stored' or (response->>'documentSha256') is distinct from d then raise exception 'storage response mismatch'; end if;
+ if (public.nn_store_municipal_evidence(d,p)->>'status') is distinct from 'duplicate' then raise exception 'duplicate not detected'; end if;
+ if (public.nn_store_municipal_evidence(d,p||'{"source":"changed"}'::jsonb)->>'status') is distinct from 'metadata_conflict' then raise exception 'conflict not detected'; end if;
+ if not exists(select 1 from nn_municipal_evidence.reviews where document_sha256=d and payload=p) then raise exception 'original evidence changed'; end if;
+ begin
+  perform public.nn_store_municipal_evidence(d,p||'{"publication_allowed":true}'::jsonb);
+  raise exception 'publishable evidence accepted' using errcode='XX000';
+ exception when raise_exception then null; end;
+end $rpc$;
+reset role;
 rollback;
