@@ -1,3 +1,4 @@
+import {installLanguages,spanishIndex} from './bilingual.mjs';
 import cards from './docs/business-cards.js';
 import {metaTags,canonicals,isNoindex} from './seo-head.mjs';
 import {performanceReport} from './performance-assets.mjs';
@@ -38,6 +39,7 @@ function build(dir){
  }
 }
 build('docs');
+installLanguages();
 // Install community feed after the municipal homepage has been regenerated.
 {
  const file='docs/index.html',html=readFileSync(file,'utf8');
@@ -432,6 +434,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const label=towns[id]||rows[0].town;
   const route='project-index/'+id;
   page(route,'Development records in '+label+', NC | NextNearby','Browse '+rows.length+' individual source-linked municipal development records for '+label+', North Carolina.','<section class="hero"><h1>Development records in '+esc(label)+'</h1><p>'+rows.length+' records with individual project pages.</p></section>'+projectCards(rows.filter(r=>validSource(r.record_source)))+((rows.some(r=>!validSource(r.record_source)))?'<ul>'+rows.filter(r=>!validSource(r.record_source)).map(r=>'<li><a href="/'+projectDetails.get(r.id)+'/">'+esc(r.name)+'</a> — '+esc(r.stage)+'</li>').join('')+'</ul>':'')+'<p><a href="/search/">Search all records</a></p>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[label,publicUrl(route+'/')]]);
+  spanishIndex({route,label,rows,page,base,esc,validSource});
+  extraRoutes.add('es/'+route);
   extraRoutes.add(route);projectIndexes.push([label,route,rows.length]);
  }
  // Neighbouring records in the same published location, never a geographic proximity claim.

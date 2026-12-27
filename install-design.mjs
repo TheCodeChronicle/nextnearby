@@ -31,6 +31,10 @@ import {join} from 'node:path';
     if(/<\/footer>/i.test(html))html=html.replace(/<\/footer>/i,footer+'</footer>');
     else if(/<\/body>/i.test(html))html=html.replace(/<\/body>/i,footer+'</body>');
    }
+   if(!html.includes('nn-language.js')){
+    const language='<script defer src="/nn-language.js"></script>';
+    html=html.replace(/<script\b|<\/head>/i,tag=>language+tag);
+   }
    if(!html.includes('nn-polish.js'))html=html.replace(/<\/head>/i,'<script defer src="/nn-polish.js"></script></head>');
    // Correct a known brand typo in visible generated pages without modifying source evidence.
    html=html.replaceAll('Stuarbucks','Starbucks');
