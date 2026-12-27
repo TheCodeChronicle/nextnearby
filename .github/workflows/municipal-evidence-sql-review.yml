@@ -1,0 +1,37 @@
+name: Municipal evidence SQL review
+on:
+  push:
+    branches: [nn-aberdeen-agenda-review]
+    paths:
+      - 'ops/nn_municipal_evidence_draft.sql'
+      - 'ops/test_nn_municipal_evidence_draft.sql'
+      - '.github/workflows/municipal-evidence-sql-review.yml'
+permissions:
+  contents: read
+jobs:
+  isolated-sql:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: disposable-ci
+          POSTGRES_DB: evidence_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: disposable-ci
+      PGDATABASE: evidence_test
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y postgresql-client
+      - run: psql -v ON_ERROR_STOP=1 -c "CREATE ROLE anon; CREATE ROLE authenticated; CREATE ROLE service_role BYPASSRLS;"
+      - run: psql -v ON_ERROR_STOP=1 -f ops/nn_municipal_evidence_draft.sql
+      - run: psql -v ON_ERROR_STOP=1 -f ops/test_nn_municipal_evidence_draft.sql
