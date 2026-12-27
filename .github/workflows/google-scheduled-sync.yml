@@ -1,0 +1,43 @@
+name: Google scheduled synchronization
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 */3 * * *'
+permissions: {}
+concurrency:
+  group: nextnearby-google-sync
+  cancel-in-progress: false
+jobs:
+  synchronize:
+    if: vars.NN_GOOGLE_SCHEDULER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Request authenticated Google synchronization
+        env:
+          SCHEDULER_KEY: ${{ secrets.NN_GOOGLE_SCHEDULER_KEY }}
+        run: |
+          set -eu
+          if [ "${#SCHEDULER_KEY}" -lt 32 ]; then
+            echo "Dedicated Google scheduler credential missing or invalid."
+            exit 1
+          fi
+          result="$RUNNER_TEMP/google-sync-result.json"
+          for attempt in 1 2 3; do
+            status=$(curl --silent --show-error --max-time 160 --proto '=https' --request POST --header "Authorization: Bearer $SCHEDULER_KEY" --output "$result" --write-out '%{http_code}' 'https://nextnearby-traffic.onrender.com/google/scheduled') || status=000
+            case "$status" in
+              200) break ;;
+              401|403|404) echo "Scheduler authorization or endpoint configuration failed."; exit 1 ;;
+              409|429|502|503|504|000) if [ "$attempt" = 3 ]; then echo "Synchronization not confirmed (HTTP $status)."; exit 1; fi; sleep 10 ;;
+              *) echo "Unexpected scheduler response (HTTP $status)."; exit 1 ;;
+            esac
+          done
+          python3 - "$result" <<'PY'
+          import json,sys
+          with open(sys.argv[1],encoding="utf-8") as f:
+              result=json.load(f)
+          status=result.get("status")
+          if status not in ("success","not_due"):
+              raise SystemExit("Google synchronization not confirmed")
+          print("Google synchronization outcome:",status)
+          PY
