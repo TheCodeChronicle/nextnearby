@@ -64,4 +64,17 @@ begin
 end $history$;
 revoke all on function public.nn_list_municipal_evidence(integer) from public,anon,authenticated;
 grant execute on function public.nn_list_municipal_evidence(integer) to service_role;
+-- Retrieve one retained report for owner inspection only.
+create function public.nn_get_municipal_evidence(p_document_sha256 text)
+returns jsonb language plpgsql security invoker set search_path='' as $detail$
+declare result jsonb;
+begin
+ if current_user <> 'service_role' then raise exception 'Forbidden' using errcode='42501'; end if;
+ if p_document_sha256 is null or p_document_sha256 !~ '^[a-f0-9]{64}$' then raise exception 'Invalid fingerprint'; end if;
+ select jsonb_build_object('document_sha256',document_sha256,'created_at',created_at,'report',payload,'publication_allowed',false) into result
+ from nn_municipal_evidence.reviews where document_sha256=p_document_sha256;
+ return result;
+end $detail$;
+revoke all on function public.nn_get_municipal_evidence(text) from public,anon,authenticated;
+grant execute on function public.nn_get_municipal_evidence(text) to service_role;
 commit;
