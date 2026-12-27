@@ -365,6 +365,7 @@ let ownerTaskIndex=-1,ownerTaskWorkspace='';
 function ownerTaskNodes(name){return [...new Set((ownerTasks[name]||[]).flatMap(t=>[...document.querySelectorAll(t[2])]))];}
 function ownerShowTask(index,focus=false){
  const tasks=ownerTasks[workspace];if(!tasks)return;
+ if(!ownerWorkspaceReady||offlineWorkspace||index < -1||index>=tasks.length)return;
  ownerTaskIndex=index;
  const root=document.querySelector('[data-workspace="'+workspace+'"]');
  root.classList.toggle('owner-task-hidden',index<0);
@@ -402,7 +403,7 @@ el('ownerTaskBack').onclick=()=>{el('ownerTaskSearch').value='';for(const b of e
 el('ownerTaskSearch').oninput=()=>{const q=el('ownerTaskSearch').value.trim().toLowerCase();for(const b of el('ownerTaskList').children)b.hidden=!b.textContent.toLowerCase().includes(q);};
 
 window.addEventListener('hashchange',()=>{
- if(location.hash==='#googleControls'&&ownerWorkspaceReady){chooseWorkspace('seo',true);ownerShowTask(0);}
+ if(location.hash==='#googleControls'&&ownerWorkspaceReady){chooseWorkspace('seo',true);ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}
 });
 function chooseWorkspace(next,focus=false){
  if(!Object.hasOwn(workspaceNames,next))return;
@@ -416,7 +417,7 @@ function chooseWorkspace(next,focus=false){
  el('commandDirectory').hidden=next!=='overview'||!ownerWorkspaceReady;
  for(const section of document.querySelectorAll('[data-workspace]'))section.hidden=section.dataset.workspace!==next;
  for(const link of document.querySelectorAll('.command-grid a')){if(workspaceLinks[link.hash.slice(1)]===next)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');}
- if(next==='recovery')el('storage').open=false;
+ if(next==='recovery'&&(focus||ownerTaskWorkspace!==next))el('storage').open=false;
  if(next==='speed')void loadSpeed();
  if(next==='traffic'&&ownerWorkspaceReady&&token)void monthlyLoad();
  ownerRenderTasks(next,focus);
@@ -1168,20 +1169,20 @@ function drawSeoActions(){
  const tasks=[];
  const add=(rank,label,detail,target)=>tasks.push({rank,label,detail,target});
  const d=seoAudit,m=actionMonitor;
- if(!d)add(0,'Load the technical audit','Technical health has not been checked in this view.','seoRefresh');
+ if(!d)add(0,'Check the website for search problems','Technical health has not been checked in this view.','seoRefresh');
  else{
-  if(d.issues?.length)add(1,'Review technical issues',d.issues.length+' build-audit issues. Review broken links, metadata and canonical problems.','seoIssues');
+  if(d.issues?.length)add(1,'Review website search problems',d.issues.length+' build-audit issues. Review broken links, metadata and canonical problems.','seoIssues');
   if(d.unlinked?.length)add(2,'Improve page discovery',d.unlinked.length+' sitemap pages have no recorded inbound link.','seoIssues');
   if(d.duplicateTitles?.length)add(3,'Review repeated page titles',d.duplicateTitles.length+' duplicate title groups. Preserve legitimate separate locations.','seoIssues');
   const n=d.contentOpportunities?.deepPages?.count;
   if(n>0)add(3,'Improve links to deep pages',n+' pages are more than three links from the homepage.','seoIssues');
  }
- if(!m)add(0,'Load Google indexing results','Connect or refresh Search Console to review actual inspection results.','googleControls');
+ if(!m)add(0,'Check which pages Google knows about','Connect or refresh Search Console to review actual inspection results.','googleControls');
  else{
   if(m.propertyStatus!==200||m.sitemapStatus!==200)add(1,'Check Google access','One or more Google property or sitemap checks are unavailable.','indexReport');
-  if(m.sitemap?.errors||m.sitemap?.warnings)add(1,'Review sitemap warnings and errors','Google returned sitemap diagnostics.','indexReport');
+  if(m.sitemap?.errors||m.sitemap?.warnings)add(1,'Review problems in your website page list','Google returned sitemap diagnostics.','indexReport');
   const bad=(m.urls||[]).filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS').length;
-  if(bad)add(2,'Review sampled indexing verdicts',bad+' sampled pages have non-PASS verdicts. Not a sitewide count.','indexReport');
+  if(bad)add(2,'Review checked pages that Google may not show',bad+' sampled pages have non-PASS verdicts. Not a sitewide count.','indexReport');
  }
  const queue=remediationQueue(d,m);
  if(queue.length){
@@ -1194,14 +1195,14 @@ function drawSeoActions(){
   }
  }
  const candidates=seoData.queries.filter(x=>x.impressions>=20&&x.position>=8&&x.position<=20).length;
- if(candidates)add(4,'Review promising search queries',candidates+' query rows meet the advisory review threshold.','organicGrowth');
- if(!seoData.pages.length&&!seoData.queries.length)add(0,'Load search performance','No page or query rows are loaded. Missing data does not establish zero demand.','googleControls');
+ if(candidates)add(4,'Review promising Google search terms',candidates+' query rows meet the advisory review threshold.','organicGrowth');
+ if(!seoData.pages.length&&!seoData.queries.length)add(0,'Load Google visitor reports','No page or query rows are loaded. Missing data does not establish zero demand.','googleControls');
  if(!tasks.length){node('p','No priorities flagged by the loaded checks. Continue periodic review; these checks are not exhaustive.',root);return}
  const list=node('div','',root);list.className='overview-grid';
  for(const t of tasks.sort((a,b)=>a.rank-b.rank)){
   const card=node('article','',list);node('small',t.rank===0?'Data needed':t.rank===1?'Fix first':t.rank===2?'Review next':'Optimization',card);
   node('h4',t.label,card);node('p',t.detail,card);
-  const a=node('a','View details',card);a.href='#'+t.target;
+  const a=node('a','View details',card);a.href='#'+t.target;a.onclick=e=>{e.preventDefault();if(!ownerWorkspaceReady)return;const index=({googleControls:0,seoRefresh:1,seoIssues:1,indexReport:5,organicGrowth:6})[t.target];if(index!==undefined){chooseWorkspace('seo',true);ownerShowTask(index,true);}};
  }
 }
 async function seoLoad(){
@@ -2185,7 +2186,7 @@ el('developmentReviewPrev').onclick=()=>{if(developmentReviewPage>1){development
 el('developmentReviewNext').onclick=()=>{if(developmentReviewPage<400){developmentReviewPage++;developmentReviewLoad()}};
 async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).';overviewIssue('tips',rows.length+' pending community reports (up to 100)','moderation');}catch{if(token===owner){el('tipsStatus').textContent='Queue unavailable.';overviewIssue('tips','Community review queue unavailable','moderation');}}}
 el('tipsRefresh').onclick=tipsLoad;
-async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0)ownerShowTask(0);el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad()}catch(e){el('notice').textContent=e.message}}
+async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0){ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad()}catch(e){el('notice').textContent=e.message}}
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
 const idle=15*60*1000;
 function authScreen(mode,heading,hint){
