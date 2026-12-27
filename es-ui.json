@@ -881,12 +881,19 @@
   "Saved Wilson County research leads": "Referencias guardadas del condado de Wilson",
   "Research leads by county. Verification is pending.": "Referencias por condado. Verificación pendiente.",
   "Durham Planning Commission agendas": "Órdenes del día de la Comisión de Planificación de Durham",
-  "Agenda listings show scheduled items. They do not confirm a hearing, vote or approval.": "El orden del día indica los temas programados. No confirma que se haya celebrado una audiencia, una votación o una aprobación.",
+  "Agenda listings show scheduled items. They do not confirm a hearing, vote or approval.": "Los órdenes del día enumeran asuntos previstos. No confirman audiencias, votaciones ni aprobaciones.",
   "displays": "visualizaciones",
   "clicks": "clics",
   "clicks per 100 displays": "clics por cada 100 visualizaciones",
   "No display rate available": "Tasa de clics no disponible",
   "Choose a NextNearby campaign report.": "Selecciona un informe de campaña de NextNearby.",
   "display": "visualización",
-  "click": "clic"
+  "click": "clic",
+  "Commission recommended approval.": "La comisión recomendó la aprobación.",
+  "Motion to recommend approval failed.": "No prosperó la moción para recomendar la aprobación.",
+  "Referred back to staff.": "El asunto se devolvió al personal para su revisión.",
+  "Continued to a later meeting.": "Se aplazó para una reunión posterior.",
+  "Case references in the minutes conflict. Outcome unverified.": "Las referencias a los expedientes en el acta se contradicen. El resultado no se ha verificado.",
+  "Planning Commission minutes (PDF)": "Acta de la Comisión de Planificación (PDF)",
+  "Commission recommendations are advisory. Final decisions require separate evidence.": "Las recomendaciones de la comisión son consultivas. Las decisiones finales requieren documentación aparte."
 }

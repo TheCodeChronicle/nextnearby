@@ -21,3 +21,16 @@ test('town case cards gain evidence once even without detail pages',()=>{
  assert.equal(durhamTownEvidence(first,[row]),first);
  assert.equal(durhamTownEvidence(first,[]),card);
 });
+
+test('minutes stay attached to the reviewed meeting and case',()=>{
+ const links=code=>durhamAgendaLinks({...row,record_source:record_source.replace('Z2500043',code)});
+ assert.match(links('Z2500043'),/Minutes\/_11102026-3605.*Referred back to staff/);
+ assert.doesNotMatch(links('Z2500043'),/Minutes\/_12082026/);
+ assert.doesNotMatch(links('Z2600013'),/Minutes\//);
+ assert.match(links('Z2500026'),/recommended approval.*Continued to a later meeting/);
+ assert.match(links('Z2600034'),/recommend approval failed/);
+ for(const id of ['Z2500024','Z2600011','Z2500035','Z2600009','Z2500017','Z2400033']){
+  assert.match(links(id),/Outcome unverified/);
+  assert.doesNotMatch(links(id),/Commission recommended approval/);
+ }
+});
