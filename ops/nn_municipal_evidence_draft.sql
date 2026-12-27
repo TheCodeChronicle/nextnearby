@@ -1,5 +1,5 @@
 -- Proposed schema for isolated testing only; not a production migration.
--- No public RPC or direct browser access is introduced.
+-- RPC is server-only; no direct browser access.
 begin;
 create schema if not exists nn_municipal_evidence;
 revoke all on schema nn_municipal_evidence from public, anon, authenticated;
@@ -30,5 +30,23 @@ alter table nn_municipal_evidence.reviews enable row level security;
 revoke all on nn_municipal_evidence.reviews from public, anon, authenticated, service_role;
 grant usage on schema nn_municipal_evidence to service_role;
 grant select, insert on nn_municipal_evidence.reviews to service_role;
--- Deliberately no update, delete, public API function or schema exposure.
+-- Server-only RPC in exposed schema, using caller privileges (not definer).
+create function public.nn_store_municipal_evidence(p_document_sha256 text,p_payload jsonb)
+returns jsonb language plpgsql security invoker set search_path='' as $store$
+declare inserted boolean; identical boolean;
+begin
+ if current_user <> 'service_role' then raise exception 'Forbidden' using errcode='42501'; end if;
+ if p_document_sha256 is null or p_document_sha256 !~ '^[a-f0-9]{64}
+commit;
+ or p_payload is null then raise exception 'Invalid evidence'; end if;
+ if (p_payload @> '{"schema_version":1,"publication_allowed":false,"claim_verified":false,"manual_review":true,"status":"review_required"}') is not true or (p_payload->>'document_sha256'=p_document_sha256) is not true or (p_payload->>'document_kind' in ('html','pdf')) is not true or not nn_municipal_evidence.valid_records(p_payload->'records') or octet_length(p_payload::text)>2000000 then raise exception 'Invalid evidence'; end if;
+ insert into nn_municipal_evidence.reviews(document_sha256,payload) values(p_document_sha256,p_payload) on conflict(document_sha256) do nothing;
+ inserted:=found;
+ select r.payload=p_payload into identical from nn_municipal_evidence.reviews r where r.document_sha256=p_document_sha256;
+ if identical is null or (inserted and not identical) then raise exception 'Evidence readback failed'; end if;
+ return jsonb_build_object('documentSha256',p_document_sha256,'status',case when inserted then 'stored' when identical then 'duplicate' else 'metadata_conflict' end);
+end $store$;
+revoke all on function public.nn_store_municipal_evidence(text,jsonb) from public,anon,authenticated;
+grant execute on function public.nn_store_municipal_evidence(text,jsonb) to service_role;
+-- Deliberately no update, delete or private schema exposure.
 commit;
