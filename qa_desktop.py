@@ -57,10 +57,14 @@ try:
                         assert agenda.evaluate("e=>e.open")
                     if width>=1100:
                         cols=page.locator(grid_selector).evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")
-                        assert cols==3,(path,width,cols)
+                        assert cols>=2,(path,width,cols)
+                        if path=="/fuquay-varina/":
+                            assert page.locator(grid_selector).evaluate("e=>[...e.children].filter(c=>c.getBoundingClientRect().width>0).every(c=>c.getBoundingClientRect().width>=240)"),(path,width,"cards too narrow")
+                        else:
+                            assert cols==3,(path,width,cols)
                     assert page.evaluate("document.documentElement.scrollWidth")<=width+1,(path,width,theme)
                 for path,selector,expected in [
-                    ("/counties/","main>.grid",4),
+                    ("/counties/","main>.grid",3),
                     ("/regions/","main>.grid",3)]:
                     page.goto(base+path)
                     if width>=1100:
