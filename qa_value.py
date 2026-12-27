@@ -124,37 +124,38 @@ def main():
                     assert section.locator(".nn-town-grid").evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==columns
                     assert section.evaluate("e=>e.scrollWidth<=e.clientWidth+2"),(width,theme)
             page.set_viewport_size({"width":390,"height":844})
-            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
-            if panel.count() and not panel.evaluate("e=>e.open"):
-                panel.locator(":scope > summary").click()
+            def community_control(selector):
+                # Wait for the responsive layout to finish moving the section.
+                page.wait_for_function("""() => {
+                    const feed=document.querySelector('#community-feed');
+                    const panel=feed?.closest('details.mobile-home-panel');
+                    return !matchMedia('(max-width:699px)').matches || (panel && !panel.hidden);
+                }""")
+                panel=page.locator("details.mobile-home-panel:has(#community-feed)")
+                if panel.count() and not panel.evaluate("e=>e.open"):
+                    panel.locator(":scope > summary").click()
+                control=page.locator(selector)
+                control.wait_for(state="visible",timeout=5000)
+                return control
+            community_control("#community-scope")
             page.wait_for_selector("#community-results article",state="visible")
             assert page.locator("#community-scope").input_value()=="following"
             assert page.locator("#community-results article").count()==3
             page.wait_for_selector(".community-spotlight a",state="attached")
-            page.locator("#community-reviewed").evaluate("e=>e.click()")
+            community_control("#community-reviewed").click()
             assert page.evaluate("JSON.parse(localStorage.getItem('nextnearby-community-reviewed-v1')).length")==3
-            if not page.locator("#community-activity").is_visible():
-                page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
-            page.locator("#community-activity").select_option("review")
+            community_control("#community-activity").select_option("review")
             assert page.locator("#community-results article").count()==3
-            page.locator("#community-activity").select_option("added")
-            page.locator("#community-expand").evaluate("e=>e.click()")
+            community_control("#community-activity").select_option("added")
+            community_control("#community-expand").click()
             assert page.locator("#community-results article").count()==6
-            # Responsive reparenting can close the details panel in WebKit.
-            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
-            if panel.count() and not panel.evaluate("e=>e.open"):
-                panel.locator(":scope > summary").click()
-            page.locator("#community-kind").select_option("business")
+            community_control("#community-kind").select_option("business")
             sample.append(dict(sample[0],event="Recorded status changed",stage="approved"))
             visit("/")
-            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
-            if panel.count() and not panel.evaluate("e=>e.open"):
-                panel.locator(":scope > summary").click()
+            community_control("#community-kind")
             page.wait_for_selector("#community-results article",state="visible")
             assert page.locator("#community-kind").input_value()=="business"
-            if not page.locator("#community-activity").is_visible():
-                page.locator("details.mobile-home-panel:has(#community-feed) > summary").click()
-            page.locator("#community-activity").select_option("visit")
+            community_control("#community-activity").select_option("visit")
             assert page.locator("#community-results article").count()==1
             assert "approved" in page.locator("#community-results").inner_text()
             assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
