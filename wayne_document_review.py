@@ -126,6 +126,23 @@ def review(row, opener=None):
     except (OSError, ValueError, subprocess.SubprocessError):
         return result
 
+def reconcile(documents):
+    """Group identical document bytes; retain every source URL for review."""
+    groups = {}
+    for row in documents:
+        digest = row.get("sha256")
+        if row.get("status") != "extracted" or not digest:
+            continue
+        group = groups.setdefault(digest, {"sha256": digest, "urls": set(),
+            "source_ids": set(), "evidence": {}, "claim_verified": False})
+        group["urls"].add(row["url"])
+        group["source_ids"].update(row.get("source_ids", []))
+        for hit in row.get("evidence", []):
+            key = (hit["page"], " ".join(hit["excerpt"].casefold().split()), tuple(sorted(hit["categories"])))
+            group["evidence"].setdefault(key, dict(hit, claim_verified=False))
+    return [dict(g, urls=sorted(g["urls"]), source_ids=sorted(g["source_ids"]),
+                 evidence=list(g["evidence"].values())) for g in groups.values()]
+
 def build(snapshot, fetch=review):
     rows = candidates(snapshot)
     queue = [(row, 0) for row in rows]
@@ -144,8 +161,12 @@ def build(snapshot, fetch=review):
                     seen.add(url)
                     queue.append(({"url": url, "source_ids": row["source_ids"],
                                    "discovered_from": row["url"]}, depth + 1))
+    unique = reconcile(documents)
     return {"publication_allowed": False, "candidate_count": len(rows),
-            "deferred_count": len(queue), "documents": documents}
+            "deferred_count": len(queue), "documents": documents,
+            "unique_pdf_count": len(unique),
+            "unique_evidence_count": sum(len(g["evidence"]) for g in unique),
+            "review_groups": unique}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -157,5 +178,7 @@ if __name__ == "__main__":
         raise SystemExit("Output must be outside repository")
     report = build(json.loads(args.snapshot.read_text()))
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print("Unique PDF documents:", report["unique_pdf_count"])
+    print("Unique evidence matches:", report["unique_evidence_count"])
     for row in report["documents"]:
         print(row["status"], len(row.get("evidence", [])))
