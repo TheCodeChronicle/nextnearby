@@ -1,6 +1,13 @@
 name: Research validation
 on:
   workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/**'
+      - 'test_wayne_research.py'
+      - 'regions.json'
+      - 'nc-municipalities.json'
+      - '.github/workflows/research-validation.yml'
   push:
     branches: [main]
     paths:
@@ -13,6 +20,9 @@ on:
       - 'tools/research-review.html'
       - 'publish_research.py'
       - 'test_research_queue.py'
+      - 'test_wayne_research.py'
+      - 'regions.json'
+      - 'nc-municipalities.json'
       - '.github/workflows/research-validation.yml'
 concurrency:
   group: research-validation-${{ github.ref }}
@@ -28,7 +38,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run verification tests
-        run: python3 -m unittest -v test_research_queue test_durham_notifications
+        run: python3 -m unittest -v test_research_queue test_durham_notifications test_wayne_research
       - name: Audit repository research inventory
         run: python3 research_queue.py --output "$RUNNER_TEMP/research-review.json"
       - name: Generate source inventory
