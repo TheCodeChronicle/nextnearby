@@ -1,0 +1,36 @@
+{
+  "checked": "2026-12-26",
+  "publication_allowed": false,
+  "sources": [
+    {
+      "id": "municipal_roster",
+      "url": "https://www.waynegov.com/585/Wayne-County-Communities",
+      "discovery": "public web search",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "county_planning",
+      "url": "https://www.waynegov.com/344/Planning-Department-Responsibilities",
+      "discovery": "public web search",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "planning_board",
+      "url": "https://www.waynegov.com/522/Planning-Board",
+      "discovery": "public web search",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "goldsboro_planning",
+      "url": "https://www.goldsboronc.gov/division/planning",
+      "discovery": "public web search",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "economic_development",
+      "url": "https://blog.ncgtpedr.com/ncgtpedr-news/qt-corporation-announces-major-manufacturing-expansion-in-wayne-county",
+      "discovery": "public web search",
+      "automated_retrieval": "not_validated"
+    }
+  ]
+}
