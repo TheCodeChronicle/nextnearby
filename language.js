@@ -18,6 +18,7 @@
  let pref;
  try{pref=localStorage.getItem(key)}catch{}
  let lang=paired?native:pref==="es"?"es":"en";
+ window.nnTranslate=text=>lang==="es"&&Object.hasOwn(ui,text)?ui[text]:text;
  const original=new WeakMap();
  const controls=[];
  const info=/^\/(faq|contact|advertise)\//.test(location.pathname);
@@ -25,7 +26,7 @@
   (location.pathname==='/advertise/'?'h1,h2,.cta,':'')+
   (document.querySelector('#project-query')?'h1,.hero p,p.muted,':'')+
   (document.querySelector('#global-query')?'.hero h1,.hero p,':'')+
-  '#result-count,.nn-more-dialog :is(a,h2),.location-line a,.hero :is(a,span),#community-feed :is(h2,p,button),#browse-categories :is(a,span,p),#explore-directory :is(h3,strong,small,a),.section-head a,footer p,nav a,nav button,footer a,footer strong,.premium-header button,.nn-header-advertise,label,button,summary,option[value],.nn-development-status,.nn-development-kind,.nn-development-cta,.section-head h2,.quick-grid a,.quick-grid span';
+  '#watch-note,#watch-list article > p,#watch-list > p,#result-count,.nn-more-dialog :is(a,h2),.location-line a,.hero :is(a,span),#community-feed :is(h2,p,button),#browse-categories :is(a,span,p),#explore-directory :is(h3,strong,small,a),.section-head a,footer p,nav a,nav button,footer a,footer strong,.premium-header button,.nn-header-advertise,label,button,summary,option[value],.nn-development-status,.nn-development-kind,.nn-development-cta,.section-head h2,.quick-grid a,.quick-grid span';
  function translate(el){
   if(el.closest('.nn-languages,[translate=no],#town,#compare-a,#compare-b,.wordmark,[data-town-slug]'))return;
   const dict=el.matches('.nn-development-status,#stage-filter option')?stages:ui;
@@ -35,8 +36,9 @@
    const raw=prior?.output===n.data?prior.raw:n.data;
    const text=raw.trim();
    const count=el.id==="result-count"&&text.match(/^(\d+) matching records · showing (\d+)$/);
-   if(!text||(!count&&!Object.hasOwn(dict,text)))continue;
-   const translation=count?count[1]+" registros encontrados · se muestran "+count[2]:dict[text];
+   const watch=el.matches('#watch-list article > p')&&text.match(/^(\d+) matching · (\d+) new or updated$/);
+   if(!text||(!watch&&!count&&!Object.hasOwn(dict,text)))continue;
+   const translation=watch?watch[1]+" coincidencias · "+watch[2]+" registros nuevos o actualizados":count?count[1]+" registros encontrados · se muestran "+count[2]:dict[text];
    const output=lang==="es"?raw.replace(text,translation):raw;
    original.set(n,{raw,output});
    if(n.data!==output)n.data=output;
@@ -77,7 +79,7 @@
     const url=new URL(document.querySelector('link[hreflang="'+code+'"]').href);
     location.assign(url.pathname+location.search+location.hash);return;
    }
-   lang=code;apply();
+   lang=code;apply();window.dispatchEvent(new Event("nn-language-change"));
   };
   controls.push(b);bar.append(b);
  }

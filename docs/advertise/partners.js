@@ -7,27 +7,38 @@ const chosen=location.hash.slice(1);
 if(Object.hasOwn(data.towns,chosen))town.value=chosen;
 const remaining=25-data.founders.length;
 $('slots').textContent=remaining+' of 25 founding places unassigned. Approval required.';
+const t=text=>window.nnTranslate?.(text)??text;
 function check(){
  const taken=data.placements.some(p=>p.town===town.value);
- $('status').textContent=taken?'Currently sponsored · waitlist only':'Open for review · proposed $'+(remaining?79:99)+' / month';
- $('inquiry').querySelector('button').textContent=taken?'Prepare waitlist request':'Prepare inquiry';
+ $('status').textContent=taken?t('Currently sponsored · waitlist only'):t('Open for review · proposed $')+(remaining?79:99)+' '+t('/ month');
+ $('inquiry').querySelector('button').textContent=taken?t('Prepare waitlist request'):t('Prepare inquiry');
 }
 town.onchange=check;check();
-function draft(subject,body,form){
+window.addEventListener('nn-language-change',()=>{
+ check();
+ if(!$('draft').hidden)refreshDraft?.();
+});
+document.addEventListener('DOMContentLoaded',check);
+let refreshDraft;
+function draft(content,form){
  const box=$('draft');form.after(box);box.hidden=false;
+ refreshDraft=()=>{
+ const [subject,body]=content();
  $('message').value=body;
  $('send').href='mailto:nextnearby.privacy@proton.me?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+ };
+ refreshDraft();
  box.scrollIntoView({block:'center'});
 }
 document.addEventListener('input',()=>$('draft').hidden=true);
 $('inquiry').onsubmit=e=>{
  e.preventDefault();const url=new URL($('site').value);
- if(url.protocol!=='https:'||url.username||url.password){$('status').textContent='Use a public HTTPS link without credentials.';return}
+ if(url.protocol!=='https:'||url.username||url.password){$('status').textContent=t('Use a public HTTPS link without credentials.');return}
  check();
- draft('NextNearby sponsorship · '+data.towns[town.value],['Town: '+data.towns[town.value],$('status').textContent,'Business: '+$('company').value.trim(),'Website: '+url.origin+url.pathname,'Please contact me about the town sponsor pilot.'].join('\n'),e.target);
+ draft(()=>[t('NextNearby sponsorship')+' · '+data.towns[town.value],[t('Town:')+' '+data.towns[town.value],$('status').textContent,t('Business:')+' '+$('company').value.trim(),t('Website:')+' '+url.origin+url.pathname,t('Please contact me about the town sponsor pilot.')].join('\n')],e.target);
 };
 $('correction').onsubmit=e=>{
- e.preventDefault();draft('NextNearby listing review',$('listing').value.trim()+'\n'+$('change').value.trim(),e.target);
+ e.preventDefault();draft(()=>[t('NextNearby listing review'),$('listing').value.trim()+'\n'+$('change').value.trim()],e.target);
 };
 $('file').onchange=async e=>{
  const f=e.target.files[0];if(!f)return;
