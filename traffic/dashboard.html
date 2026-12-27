@@ -2612,7 +2612,7 @@ async function requestOwnerRefresh(){
  if(hasDraft&&!window.confirm('Refreshing may reset unsaved review or business entries. Refresh anyway?'))return;
  await live();void checkOwnerVersion();
 }
-const ownerLoadedVersion=document.querySelector('meta[name="nn-owner-build"]')?.content;
+const ownerLoadedVersion=document.querySelector?.('meta[name="nn-owner-build"]')?.content;
 let ownerVersionChecking=false;
 async function checkOwnerVersion(){
  if(!ownerLoadedVersion||!token||locking||ownerVersionChecking||document.visibilityState==='hidden')return;
