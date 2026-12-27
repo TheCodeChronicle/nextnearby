@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-26T23:55:13.896268+00:00",
+  "generated": "2026-12-27T00:49:52.621845+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
@@ -12,8 +12,10 @@
       "manual_url": "https://members.fuquay-varina.com/events"
     },
     "Triangle Food Blog": {
-      "status": "empty_source",
-      "count": 0
+      "status": "source_error",
+      "count": 0,
+      "manual_url": "https://trianglefoodblog.com/",
+      "note": "Weekly article index accessible for manual review; RSS extraction failed."
     },
     "JoCo Report": {
       "status": "not_connected",
