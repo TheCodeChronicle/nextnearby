@@ -1981,9 +1981,9 @@ async function historyLoad(options){
   const missing=(d.gaps||[]).reduce((n,g)=>n+g.days,0);
   if(missing||d.empty?.length){
    const box=node('details','',root);
-   node('summary',missing+' of the last 90 days not saved'+(d.empty?.length?' · '+d.empty.length+' saved with no rows':''),box);
+   node('summary',missing+' of the last 90 days not saved'+(d.empty?.length?' · '+d.empty.length+' without query or page details':''),box);
    for(const g of d.gaps||[])node('p',(g.from===g.to?g.from:g.from+' to '+g.to)+' ('+g.days+'): '+g.reason,box);
-   if(d.empty?.length)node('p','Google reported no rows: '+d.empty.join(', '),box);
+   if(d.empty?.length)node('p','No query or page details returned. These dates may still have search activity. '+d.empty.join(', '),box);
   }
   if(d.current&&!el('historyFrom').value&&!el('historyTo').value){el('historyFrom').value=d.current.from;el('historyTo').value=d.current.to}
   if(!d.current){node('p','Choose a period. A comparison needs twice that many saved days, for example 60 for 30 days.',root);return}
@@ -2052,6 +2052,7 @@ function dataHealthDraw(){
  node('p',matches.length+' matching review tasks. Start with higher-priority issues; verify the original public source before updating any record.',repair);
  const list=node('div','',repair);list.classList.add('source-repair-list');
  for(const x of matches){const card=node('article','',list);node('h3',x.area+' · '+x.source,card);node('p','Priority '+x.priority+' · '+x.status.replaceAll('_',' ')+' · '+x.action,card);node('p','Last success: '+(x.lastSuccess||'unknown')+' · Last check: '+(x.checked||'unknown'),card);if(x.issues?.length)node('p','Review flagged records · '+x.issues.join(', '),card);
+ showReview(card,x);
  if(x.area==='Durham'&&x.status==='source_error'){
   const manual=node('a','Check the city Agenda Center ↗',card);
   manual.href='https://www.durhamnc.gov/AgendaCenter';manual.target='_blank';manual.rel='noopener noreferrer';
@@ -2068,9 +2069,9 @@ function dataHealthDraw(){
 // Records behind each tappable Information accuracy count.
 function metricRecords(d,label){
  const queue=Array.isArray(d.sourceQueue)?d.sourceQueue:[];
- const source=x=>({title:x.area+' · '+x.source,detail:x.action});
+ const source=x=>({title:x.area+' · '+x.source,detail:x.action,review:x.review,backups:x.backups});
  const pick=test=>queue.filter(test).map(source);
- const found=kind=>(d.quality?.findings||[]).filter(x=>x.kind===kind).map(x=>({title:x.label+' · '+x.town,detail:x.detail}));
+ const found=kind=>(d.quality?.findings||[]).filter(x=>x.kind===kind).map(x=>({title:x.label+' · '+x.town,detail:x.detail,review:x.review}));
  const lists={
   'Reported sources':()=>d.reported.map(x=>({title:x.area+' · '+x.source,detail:x.status.replaceAll('_',' ')})),
   'Areas in source reports':()=>[...new Set(d.reported.map(x=>x.area))].sort().map(area=>({title:area,detail:d.reported.filter(x=>x.area===area).map(x=>x.source).join(', ')})),
@@ -2089,6 +2090,19 @@ function metricRecords(d,label){
  };
  return Object.hasOwn(lists,label)?lists[label]():null;
 }
+function showReview(root,x){
+ for(const record of [x.review,...(x.backups||[])]){
+  if(!record)continue;
+  node('p',record.note,root);
+  if(!record.url)continue;
+  try{
+   const u=new URL(record.url);
+   if(u.protocol!=='https:'||u.username||u.password)continue;
+   const a=node('a',record===x.review?'Review reference ↗':'View county records ↗',root);
+   a.target='_blank';a.rel='noopener noreferrer';a.href=u.href;
+  }catch{}
+ }
+}
 function metricLink(root,d,label,count,detail){
  seoMetric(root,label,count.toLocaleString());
  if(!count||(!d.reported&&['Reported sources','Areas in source reports'].includes(label))||metricRecords(d,label)===null)return;
@@ -2098,7 +2112,7 @@ function metricLink(root,d,label,count,detail){
   const rows=metricRecords(d,label);
   node('h3',label+' ('+count.toLocaleString()+')',detail);
   if(rows.length<count)node('p','Showing '+rows.length+' of '+count+'. The rest are not in this report.',detail);
-  for(const row of rows){const item=node('article','',detail);node('h3',row.title,item);node('p',row.detail,item)}
+  for(const row of rows){const item=node('article','',detail);node('h3',row.title,item);node('p',row.detail,item);showReview(item,row)}
   const close=node('button','Close list',detail);close.type='button';close.onclick=()=>{detail.hidden=true;card.focus()};
   detail.tabIndex=-1;detail.setAttribute('role','region');detail.setAttribute('aria-label',label);
   detail.onkeydown=e=>{if(e.key==='Escape')close.click()};

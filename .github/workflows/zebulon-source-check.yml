@@ -18,7 +18,14 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest -v test_zebulon_agendas
       - run: python3 -m pip install playwright==1.56.0 && python3 -m playwright install chromium
-      - run: python3 zebulon_agendas.py --render > zebulon.json
+      - name: Check public access and collect only where permitted
+        run: |
+          python3 zebulon_agendas.py --render > zebulon.json || {
+            python3 -c "import json,sys; sys.exit(0 if json.load(open('zebulon.json'))['status']=='not_permitted' else 1)"
+            echo "::warning::Zebulon access not established. No documents imported."
+            echo "### Blocked — automated collection not authorized or policy unavailable" >> "$GITHUB_STEP_SUMMARY"
+            echo "[Review the town directory manually](https://townofzebulonnc.sites.thrillshare.com/documents/government/agendas-and-minutes/23313799). No source status changed." >> "$GITHUB_STEP_SUMMARY"
+          }
       - if: always() && hashFiles('zebulon.json') != ''
         run: python3 -c "import json; d=json.load(open('zebulon.json')); print(d['status'],d.get('error'),len(d['documents']))"
       - if: always() && hashFiles('zebulon.json') != ''

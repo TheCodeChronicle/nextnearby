@@ -1,0 +1,306 @@
+{
+  "reviewed": "2026-12-27",
+  "rows": [
+    {
+      "area": "Durham",
+      "source": "Meeting agendas",
+      "note": "Four board indexes unavailable. Agenda requests recorded HTTP 403. Keep council coverage separate and retain existing records.",
+      "url": "https://www.durhamnc.gov/AgendaCenter/Planning-Commission-PC-15"
+    },
+    {
+      "area": "Durham",
+      "source": "Meeting minutes index",
+      "note": "Minutes index failed without a recorded response code. Keep the 41 cached items. Verify board and meeting date separately.",
+      "url": "https://www.durhamnc.gov/AgendaCenter/Board-of-Adjustment-BOA-10"
+    },
+    {
+      "area": "Aberdeen",
+      "source": "Development map",
+      "note": "Zoning reference only. No project layer confirmed.",
+      "url": "https://www.townofaberdeen.net/files/documents/ZoningMap062722135045049062922PM.pdf#page=1"
+    },
+    {
+      "area": "Aberdeen",
+      "source": "Meeting agendas",
+      "note": "Town agenda packet sample. A recurring index needs validation.",
+      "url": "https://www.townofaberdeen.net/files/documents/AgendaPacketcalendar24793134092526-024902PMb.pdf#page=9"
+    },
+    {
+      "area": "Cameron",
+      "source": "Development map",
+      "note": "County map reference only.",
+      "url": "https://www.moorecountync.gov/DocumentCenter/View/9243/TOWN-OF-CAMERON#page=1"
+    },
+    {
+      "area": "Cameron",
+      "source": "Meeting agendas",
+      "note": "Town contact page. No meeting archive verified.",
+      "url": "https://townofcameron.com/contact-us/"
+    },
+    {
+      "area": "Candor",
+      "source": "Development map",
+      "note": "Town contact page. A public project map is still needed.",
+      "url": "https://www.townofcandornc.com/contact"
+    },
+    {
+      "area": "Candor",
+      "source": "Meeting agendas",
+      "note": "Town contact page. A posted notice does not establish a recurring agenda archive.",
+      "url": "https://www.townofcandornc.com/contact"
+    },
+    {
+      "area": "Carthage",
+      "source": "Development map",
+      "note": "Planning and permitting information. No active project layer verified.",
+      "url": "https://www.townofcarthage.org/Government/Town-Departments/Planning-Zoning-Permitting"
+    },
+    {
+      "area": "Eastover",
+      "source": "Development map",
+      "note": "Eastover land use plan. No live permit layer established.",
+      "url": "https://libraryapp.cumberlandcountync.gov/docs/default-source/planning-documents/comprensive-planning/adopted_eastoverarealanduseplan.pdf#page=58"
+    },
+    {
+      "area": "Falcon",
+      "source": "Development map",
+      "note": "County land use plan. Check town boundaries before using any parcel.",
+      "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/comprensive-planning/adopted-northeast-cumberland-lup---with-aoa---compressed.pdf#page=71"
+    },
+    {
+      "area": "Fayetteville",
+      "source": "Development map",
+      "note": "City GIS directory. Identify a dated development layer before connecting.",
+      "url": "https://www.fayettevillenc.gov/About-Fayetteville/Maps"
+    },
+    {
+      "area": "Foxfire",
+      "source": "Development map",
+      "note": "Village zoning maps. Zoning does not prove project approval.",
+      "url": "https://www.foxfirenc.gov/56440/zoning-maps"
+    },
+    {
+      "area": "Foxfire",
+      "source": "Meeting agendas",
+      "note": "Council meeting directory. Check packet links and yearly rollover.",
+      "url": "https://www.foxfirenc.gov/apps/boards/meetings/all.aspx?board=65&year=2026"
+    },
+    {
+      "area": "Godwin",
+      "source": "Development map",
+      "note": "Excluded a Falcon zoning notice returned for Godwin.",
+      "url": null
+    },
+    {
+      "area": "Godwin",
+      "source": "Meeting agendas",
+      "note": "County election results do not establish a town agenda.",
+      "url": null
+    },
+    {
+      "area": "Goldston",
+      "source": "Development map",
+      "note": "County rules for Goldston. Check for case-level records.",
+      "url": "https://www.chathamcountync.gov/government/departments-programs-i-z/planning/town-of-goldston/goldston-regulations"
+    },
+    {
+      "area": "Goldston",
+      "source": "Meeting agendas",
+      "note": "Town board page. Confirm packet links before automation.",
+      "url": "https://townofgoldston.gov/town-board/"
+    },
+    {
+      "area": "Hope Mills",
+      "source": "Development map",
+      "note": "Town planning department. Check for public plan identifiers.",
+      "url": "https://townofhopemills.com/302/Planning"
+    },
+    {
+      "area": "JoCo Report",
+      "source": "Announcement RSS",
+      "note": "Publisher homepage only. RSS format and reuse permission unresolved.",
+      "url": "https://jocoreport.com/"
+    },
+    {
+      "area": "Lee County",
+      "source": "Meeting agendas",
+      "note": "Commissioner meeting sample. Need a stable archive and meeting IDs.",
+      "url": "https://d3n9y02raazwpg.cloudfront.net/leecountync/f0d36cb2-e5b3-11f0-bb28-005056a89546-8b6ef028-4d21-4e38-8d68-9cde5571dead-1776705080.pdf#page=4"
+    },
+    {
+      "area": "Linden",
+      "source": "Development map",
+      "note": "Linden zoning ordinance. No project layer confirmed.",
+      "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/ordinances/linden/complete/linden-zoning-ordinance-adopted-11-16-21.pdf#page=28"
+    },
+    {
+      "area": "Linden",
+      "source": "Meeting agendas",
+      "note": "Excluded other states and county election notices.",
+      "url": null
+    },
+    {
+      "area": "Pinebluff",
+      "source": "Development map",
+      "note": "County reference map. No project layer confirmed.",
+      "url": "https://moorecountync.gov/DocumentCenter/View/3267/TOWN-OF-PINEBLUFF#page=1"
+    },
+    {
+      "area": "Pinehurst",
+      "source": "Development map",
+      "note": "Village GIS directory. A current project layer remains unverified.",
+      "url": "https://www.vopnc.org/our-community/visiting-pinehurst/village-maps-gis"
+    },
+    {
+      "area": "Princeton",
+      "source": "Meeting agendas",
+      "note": "Town meeting schedule. Confirm links to actual packets.",
+      "url": "https://www.myprincetonnc.com/meetingschedule"
+    },
+    {
+      "area": "Raeford",
+      "source": "Development map",
+      "note": "County planning page. City jurisdiction needs separate validation.",
+      "url": "https://www.hokecounty.net/241/Planning-Zoning"
+    },
+    {
+      "area": "Raeford",
+      "source": "Meeting agendas",
+      "note": "Excluded payments portal and code library. No agenda index established.",
+      "url": null
+    },
+    {
+      "area": "Red Springs",
+      "source": "Development map",
+      "note": "Town comprehensive plan. No live project layer confirmed.",
+      "url": "https://www.redsprings.org/vertical/sites/%7B554C75D5-A56C-447A-8853-DBFBDEF2285C%7D/uploads/RS_Comprenhensive_Plan%281%29.pdf#page=78"
+    },
+    {
+      "area": "Red Springs",
+      "source": "Meeting agendas",
+      "note": "Town agenda and minutes directory. Verify dated documents and permissions.",
+      "url": "https://www.redsprings.org/Agendas-Minutes"
+    },
+    {
+      "area": "Robbins",
+      "source": "Development map",
+      "note": "Zoning permit instructions. No development layer confirmed.",
+      "url": "https://www.townofrobbins.com/ZoningPermit"
+    },
+    {
+      "area": "Siler City",
+      "source": "Development map",
+      "note": "Town map directory. Verify data dates and project coverage.",
+      "url": "https://www.silercity.gov/191/Maps"
+    },
+    {
+      "area": "Southern Pines",
+      "source": "Development map",
+      "note": "Planning department. Check availability of a public project layer.",
+      "url": "https://www.southernpines.net/133/Planning"
+    },
+    {
+      "area": "Spring Lake",
+      "source": "Development map",
+      "note": "Adopted land use plan only.",
+      "url": "https://www.townofspringlake.com/about/spring-lake-land-use-plan-land-use-land-use-plan/"
+    },
+    {
+      "area": "Stedman",
+      "source": "Development map",
+      "note": "Town county-resource page. Confirm planning jurisdiction.",
+      "url": "https://www.townofstedman.com/cumberland-county/"
+    },
+    {
+      "area": "Stedman",
+      "source": "Meeting agendas",
+      "note": "Town board page. Verify agenda attachments separately.",
+      "url": "https://www.townofstedman.com/town-board-of-commissioners/"
+    },
+    {
+      "area": "Taylortown",
+      "source": "Development map",
+      "note": "County reference map. Not a project inventory.",
+      "url": "https://moorecountync.gov/DocumentCenter/View/3272/TOWN-OF-TAYLORTOWN#page=1"
+    },
+    {
+      "area": "Taylortown",
+      "source": "Meeting agendas",
+      "note": "No official meeting archive validated.",
+      "url": null
+    },
+    {
+      "area": "Vass",
+      "source": "Development map",
+      "note": "Planning and zoning page. Check for dated site plan records.",
+      "url": "https://vassnc.municipalone.com/37/planning-and-zoning"
+    },
+    {
+      "area": "Vass",
+      "source": "Meeting agendas",
+      "note": "Meeting directory. Verify board scope and packet coverage.",
+      "url": "https://www.townofvassnc.gov/apps/boards/meetings/all.aspx?year=2026"
+    },
+    {
+      "area": "Wade",
+      "source": "Development map",
+      "note": "County land use plan only. Verify municipal boundaries.",
+      "url": "https://www.cumberlandcountync.gov/docs/default-source/planning-documents/comprensive-planning/adopted-northeast-cumberland-lup---with-aoa---compressed.pdf#page=80"
+    },
+    {
+      "area": "Whispering Pines",
+      "source": "Development map",
+      "note": "Zoning and code page. No project layer confirmed.",
+      "url": "https://www.vwpnc.org/pview.aspx?catid=0&id=20696"
+    },
+    {
+      "area": "Whispering Pines",
+      "source": "Meeting agendas",
+      "note": "Village agenda page. Verify packet links separately.",
+      "url": "https://www.vwpnc.org/agenda.aspx"
+    },
+    {
+      "area": "Zebulon",
+      "source": "Meeting agendas",
+      "note": "Town-linked directory. Automated access unconfirmed. A packet is not proof a meeting occurred.",
+      "url": "https://townofzebulonnc.sites.thrillshare.com/documents/government/agendas-and-minutes/23313799"
+    }
+  ],
+  "timelines": [
+    {
+      "id": "9c1efd01878a3803e0bbfec30630f92f",
+      "note": "Cary lists 22-DP-7716 as in review. Confirm the filing version before treating either date as a final milestone.",
+      "url": "https://sitesubplans.townofcary.org/"
+    },
+    {
+      "id": "8ed0124840ffcc13984de70ea3be66ca",
+      "note": "Permit CBPR-173805-2026 needs the issue and completion history. The order alone cannot establish a reissue.",
+      "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0"
+    },
+    {
+      "id": "c13682a730c1f6c3cfd4a2684efb787d",
+      "note": "Raleigh signed the approval on April 14, 2022. The 2025 GIS date cannot establish the original submission date.",
+      "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/ASR-0059-2021_AA.pdf#page=1"
+    },
+    {
+      "id": "c92052408ae138e4a439c156d8b91c01",
+      "note": "The plan drawing dated September 20, 2022 predates the 2025 proposal field. A drawing date cannot establish a filing date.",
+      "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/SUB-0007-2022.pdf#page=3"
+    },
+    {
+      "id": "7dc348cd5cb7174351b8d38941ea1766",
+      "note": "Raleigh approved a revision on January 2, 2026. The original approval and later filing are separate events. The initial filing date remains unconfirmed.",
+      "url": "https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/ASR-0026-2022_AA.pdf#page=1"
+    },
+    {
+      "id": "e21d1686c64c6302c284202d53c891a6",
+      "note": "Confirm the permit associated with object 55. A similarly named care facility is insufficient evidence.",
+      "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=55&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
+    },
+    {
+      "id": "3114ec1523a660df61c7a0a9bc5d0fc1",
+      "note": "Confirm the permit associated with object 151. A Vinson Road rezoning notice alone cannot establish this filing date.",
+      "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=151&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
+    }
+  ]
+}

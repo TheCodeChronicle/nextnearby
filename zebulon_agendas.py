@@ -55,8 +55,12 @@ def fetch(url):
 def permitted(get=fetch):
     robots=RobotFileParser()
     try:robots.parse(get(urljoin(PAGE,"/robots.txt")).splitlines())
-    except Exception:return False
-    return robots.can_fetch(AGENT,PAGE)
+    except Exception as exc:
+        print("Robots policy unavailable",type(exc).__name__,getattr(exc,"code",""),file=sys.stderr)
+        return False
+    ok=robots.can_fetch(AGENT,PAGE)
+    if not ok:print("Robots policy disallows this request",file=sys.stderr)
+    return ok
 
 def collect(previous=(),get=fetch):
     """Never drops earlier rows: a failed or empty check keeps them."""

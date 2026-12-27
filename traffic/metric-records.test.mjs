@@ -21,3 +21,11 @@ test('each count opens the matching records',()=>{
  assert.equal(metricRecords(d,'Areas in source reports').length,c.reportedAreas);
  assert.equal(metricRecords(d,'Unknown'),null);
 });
+test('review notes never upgrade source health or replace conflicting dates',()=>{
+ const report=dataHealth({source:{sources:[{area:'Zebulon',source:'Meeting agendas',status:'not_connected'}]},town:{checks:[]},registry:{businesses:[]},
+ projects:[{id:'9c1efd01878a3803e0bbfec30630f92f',town:'Cary',name:'Walker Row',date_conflict:true}]},'2026-12-27T12:00:00Z');
+ assert.equal(report.counts.available,0);
+ assert.equal(report.coverageOverview.highPriorityTasks,1);
+ assert.match(metricRecords(report,'Urgent repair tasks')[0].review.url,/23313799$/);
+ assert.match(metricRecords(report,'Date conflicts')[0].review.note,/22-DP-7716/);
+});

@@ -1,4 +1,5 @@
 import {readFileSync} from 'node:fs';
+const review=JSON.parse(readFileSync(new URL('./municipal-review.json',import.meta.url),'utf8'));
 let releaseLedger='';
 try{releaseLedger=readFileSync(new URL('./BUILD-LEDGER.md',import.meta.url),'utf8')}catch{console.warn('Build ledger unavailable')}
 import {qualityReview} from './quality-review.mjs';
@@ -34,6 +35,8 @@ export function dataHealth({source,town,registry,projects},asOf){
   else if(days!==null&&days>7){priority=6;action="Recheck last successful extraction";}
   else return [];
   return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,
+   review:review.rows.find(x=>x.area===s.area&&x.source===s.source)||null,
+   backups:(Array.isArray(s.alternatives)?s.alternatives:[]).filter(x=>x.status==='available'&&/^\.\.\/county-leads\/[a-z-]+\/$/.test(x.url)).map(x=>({note:x.label,url:'https://nextnearby.onrender.com/'+x.url.slice(3)})),
    issues:Array.isArray(s.issues)?s.issues.filter(x=>typeof x==="string"&&x.length<=200).slice(0,100):[],
    pendingCaseIds:Array.isArray(s.pending_case_ids)?s.pending_case_ids.filter(v=>typeof v==="string"&&/^[A-Z0-9-]{3,40}$/.test(v)):[],lastSuccess:s.last_success||null,checked:s.checked||null}];
  }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
@@ -60,7 +63,9 @@ export function dataHealth({source,town,registry,projects},asOf){
   highPriorityTasks:sourceQueue.filter(s=>s.priority<=2).length,
   scope:"Published source reports only; not a complete municipal census or a live availability check."
  };
- return {reported:source.sources.map(s=>({area:String(s.area||"Unknown"),source:String(s.source||"Unknown"),status:String(s.status||"unknown")})),releaseLedger,audit,freshness,sourceQueue,coverageOverview,durhamCoverage,quality:qualityReview(projects,registry.businesses,areas,asOf),asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
+ const quality=qualityReview(projects,registry.businesses,areas,asOf);
+ for(const item of quality.findings)if(item.kind==='project_date_conflict')item.review=review.timelines.find(t=>item.ids.includes(t.id))||null;
+ return {reported:source.sources.map(s=>({area:String(s.area||"Unknown"),source:String(s.source||"Unknown"),status:String(s.status||"unknown")})),releaseLedger,audit,freshness,sourceQueue,coverageOverview,durhamCoverage,quality,asOf,sourceGenerated:source.generated||null,townBuilt:town.built||null,counts,summary:{countyBacked:areas.reduce((n,a)=>n+a.countyBacked,0),withoutAlternative:areas.reduce((n,a)=>n+a.withoutAlternative,0),projects:projects.length,businesses:registry.businesses.length,missingSources:areas.reduce((n,a)=>n+a.missingSources,0),dateConflicts:areas.reduce((n,a)=>n+a.dateConflicts,0),reviewDue:areas.reduce((n,a)=>n+a.reviewDue,0),staleTowns:towns.filter(t=>t.stale).length,brokenLinks:towns.reduce((n,t)=>n+t.broken,0)},areas,towns};
 }
 // Optional owner-side summary supplied by a trusted deployment configuration.
  // Never substitute zeros for a missing report or accept unverified publication flags.

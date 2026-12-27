@@ -45,12 +45,12 @@ test('rows are bounded and invalid values dropped',()=>{
  assert.equal(compact(rows).length,50);
  assert.equal(compact([{keys:['x'],clicks:5,impressions:1,position:1}]).length,0);
 });
-test('absent recent dates need a later final date and no contradictory date row',async()=>{
+test('empty detail arrays stay empty even if Google has property totals for that date',async()=>{
  const f=fake({rows:[]});
  f.db.set(daysBefore(now,3),{});
  const request=(url,o)=>url.includes('searchAnalytics')&&JSON.parse(o.body).dimensions[0]==='date'
    ?Response.json({rows:[3,5].map(i=>({keys:[daysBefore(now,i)]}))}):f.request(url,o);
  await collectHistory('t',request,now,env);
  assert.deepEqual(f.db.get(daysBefore(now,4)).pages,[]);
- assert(!f.db.has(daysBefore(now,5)));
+ assert.deepEqual(f.db.get(daysBefore(now,5)).queries,[]);
 });

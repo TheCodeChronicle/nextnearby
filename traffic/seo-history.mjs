@@ -28,7 +28,7 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
  let saved=0,failed=0,attempts=0,reason=null,finalDates;
  // Cross-check recent gaps against a separate, finalized date series.
  // Keep a gap pending unless Google returned a later reporting day.
- async function confirmedEmpty(day){
+ async function finalDetailCheck(day){
   if(!stored.some(d=>d>day))return false;
   if(!finalDates){
    const r=await request(endpoint,{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},
@@ -38,7 +38,9 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
    if(!Array.isArray(data.rows)||!data.rows.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x?.keys?.[0])))return false;
    finalDates=data.rows.map(x=>x.keys[0]);
   }
-  return !finalDates.includes(day)&&finalDates.some(d=>d>day&&d<=daysBefore(now,SETTLE_DAYS));
+  // A date-level property total can exist without any reportable queries or pages.
+  // Persist only the actual empty dimension arrays, never an inferred total.
+  return finalDates.some(d=>d>day&&d<=daysBefore(now,SETTLE_DAYS));
  }
  for(const day of missingDays(stored,now,BACKFILL_DAYS)){
   // A recent day with no figures yet must not stop older days being collected.
@@ -55,7 +57,7 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
     return rows;
    }));
    // Recent empty days may not be final yet. Older ones are recorded as having no reported rows.
-   if(!queries.length&&!pages.length&&day>daysBefore(now,EMPTY_FINAL_DAYS)&&!await confirmedEmpty(day))continue;
+   if(!queries.length&&!pages.length&&day>daysBefore(now,EMPTY_FINAL_DAYS)&&!await finalDetailCheck(day))continue;
    // ignore-duplicates: a stored day is never overwritten.
    const w=await request(table+'?on_conflict=day',{method:'POST',headers:{...headers,Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({day,queries,pages})});
    if(!w.ok)throw Error('storage write HTTP '+w.status);
