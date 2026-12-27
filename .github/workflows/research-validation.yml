@@ -5,6 +5,9 @@ on:
     paths:
       - 'research/**'
       - 'test_wayne_research.py'
+      - 'wayne_source_health.py'
+      - 'test_wayne_source_health.py'
+      - '.github/workflows/wayne-source-health.yml'
       - 'regions.json'
       - 'nc-municipalities.json'
       - '.github/workflows/research-validation.yml'
@@ -21,6 +24,9 @@ on:
       - 'publish_research.py'
       - 'test_research_queue.py'
       - 'test_wayne_research.py'
+      - 'wayne_source_health.py'
+      - 'test_wayne_source_health.py'
+      - '.github/workflows/wayne-source-health.yml'
       - 'regions.json'
       - 'nc-municipalities.json'
       - '.github/workflows/research-validation.yml'
@@ -38,7 +44,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run verification tests
-        run: python3 -m unittest -v test_research_queue test_durham_notifications test_wayne_research
+        run: python3 -m unittest -v test_research_queue test_durham_notifications test_wayne_research test_wayne_source_health
       - name: Audit repository research inventory
         run: python3 research_queue.py --output "$RUNNER_TEMP/research-review.json"
       - name: Generate source inventory
