@@ -86,7 +86,7 @@ async function report(){
 export async function checkSEO(){
  if(!ready()||busy||inflight)return;
  try{
- const previous=await snapshot(request);
+ const previous=await snapshot(request).catch(()=>null);
  if((previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)||busy||inflight)return;
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data}}).finally(()=>{inflight=null});
  await inflight;
@@ -119,7 +119,7 @@ export async function google(req,res){
  if(req.url==='/google/report'){
  if(busy)return reply(409,{});
  if(inflight)await inflight;
- if(!cached||Date.now()-cached.at>3600000){
+ if(!cached||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
  if(!inflight)inflight=report().then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  await inflight;
  }
