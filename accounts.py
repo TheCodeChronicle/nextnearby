@@ -41,7 +41,7 @@ def resolve(record, config, today):
     version, data=record
     data=dict(data)
     if data["until"] and data["until"] < today.isoformat():
-        data.update(plan="explorer" if data["temporary"] else data["plan"],offer="",until="",cents=0)
+        data.update(plan="explorer" if data["temporary"] else data["plan"],temporary=False,offer="",until="",cents=0)
     plan=preview(config,data["plan"])
     if not data["offer"]:
         data["cents"]=plan["monthly_cents"]
@@ -60,7 +60,9 @@ def assign(store, key, actor, version, plan, code, active, campaign, today):
     if (code,plan)==(old["offer"],old["plan"]):
         data.update(temporary=old["temporary"],until=old["until"],cents=old["cents"])
     elif code:
-        raw={o["id"]:o["record"] for o in store.list("offer")}[code]
+        raw={o["id"]:o["record"] for o in store.list("offer")}.get(code)
+        if raw is None:
+            raise ValueError("Offer unavailable")
         raw.pop("duration_days",None)
         q=quote(raw,config,today,old["active"] and old["plan"]!="explorer")
         if not q["eligible_preview"] or plan!=q["plan"]:

@@ -147,7 +147,11 @@ with sync_playwright() as p:
   probe.locator("#published-agendas > summary").click()
   assert probe.locator('#published-agendas[open] a[href*="other-agenda-files"]:visible').count()>0
   probe.locator(".town-bottom a").first.click()
+  # Wait for deferred county filtering before checking the two county memberships.
+  probe.locator(".area-county-grid").wait_for(state="attached")
   probe.locator("#town-search").fill("Hoke County")
+  probe.locator('.town[data-county="Robeson"][href="red-springs/"]').wait_for(state="hidden")
+  assert probe.locator('.town[data-county="Robeson"][href="red-springs/"]').count()==1
   assert probe.locator('.town[data-county="Hoke"]:visible').count()==2
   probe.locator('.town[href="red-springs/"]:visible').click()
   verify_record(probe,"Red Springs splash pad")
