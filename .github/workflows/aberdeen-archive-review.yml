@@ -1,0 +1,17 @@
+name: Aberdeen archive review
+on:
+  push:
+    branches: [nn-aberdeen-agenda-review]
+  pull_request:
+    paths: [aberdeen_archive.py, test_aberdeen_archive.py, .github/workflows/aberdeen-archive-review.yml]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_aberdeen_archive
