@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Readable} from 'node:stream';
+import {municipalEvidenceUpload} from './municipal-evidence-upload.mjs';
+const req=(body='{}',headers={},method='POST')=>Object.assign(Readable.from([Buffer.from(body)]),{method,headers:{'content-type':'application/json',...headers}});
+test('disabled and unauthorized uploads never reach receiver',async()=>{
+ let calls=0;
+ const receive=async()=>{calls++;return {status:200}};
+ assert.equal((await municipalEvidenceUpload({authorize:async()=>true,receive})(req())).status,503);
+ assert.equal((await municipalEvidenceUpload({authorize:async()=>false,receive,enabled:()=>true})(req())).status,401);
+ assert.equal(calls,0);
+});
+test('strict request format, size and authorization recheck',async()=>{
+ let calls=0,checks=0;
+ const receive=async raw=>{calls++;assert.equal(raw.toString(),'{}');return {status:200}};
+ const upload=municipalEvidenceUpload({authorize:async()=>{checks++;return true},receive,enabled:()=>true});
+ assert.equal((await upload(req('{}',{},'GET'))).status,405);
+ assert.equal((await upload(req('{}',{'content-type':'text/plain'}))).status,415);
+ assert.equal((await upload(req('{}',{'content-length':'2000001'}))).status,413);
+ assert.equal((await upload(req('x'.repeat(2000001)))).status,413);
+ assert.equal((await upload(req(''))).status,400);
+ const before=checks;
+ assert.equal((await upload(req())).status,200);
+ assert.equal(checks-before,2);
+ assert.equal(calls,1);
+ let auth=0;
+ const revoked=municipalEvidenceUpload({authorize:async()=>++auth===1,receive,enabled:()=>true});
+ assert.equal((await revoked(req())).status,401);
+ assert.equal(calls,1);
+});
