@@ -106,10 +106,13 @@ try:
             assert page.locator('#overviewMetrics strong').all_text_contents()==['12','5','2','≥ 0m 35s']
             assert '8 recorded views' in page.locator('#overviewCompare').inner_text()
             assert page.locator('#overviewTrend .trend-line').count()==7
-            page.locator('#overviewTraffic details').first.locator('summary').click()
+            extra=page.locator('#overviewTraffic .owner-extra-reports')
+            assert not extra.evaluate('n=>n.open')
+            extra.locator(':scope > summary').click()
+            extra.locator('details').first.locator(':scope > summary').click()
             assert page.locator('#overviewTrend .trend-line b').last.inner_text()=='12'
             assert 'Stored report' in page.locator('#overviewFresh').inner_text()
-            details=page.locator('#overviewTraffic details').nth(1)
+            details=extra.locator('details').nth(1)
             assert not details.evaluate('n=>n.open')
             details.locator('summary').click()
             assert 'Search' in page.locator('#overviewSources').inner_text()
@@ -146,6 +149,9 @@ try:
                 assert row.evaluate("n=>getComputedStyle(n).display")=="table-row"
             page.locator('[data-owner-tab="overview"]').click()
             assert page.locator('.command-grid a[href="#speedPanel"]').is_visible()
+            assert page.locator('.command-grid a').count()==9
+            assert page.locator('.command-grid').evaluate('n=>getComputedStyle(n).gridTemplateColumns.split(" ").length')==(3 if width<=900 else 9)
+            assert page.locator('#overviewMetrics').evaluate('n=>getComputedStyle(n).gridTemplateColumns.split(" ").length')==(2 if width<=900 else 4)
             page.locator('#ownerGlobalSearch').fill('Connect Google')
             assert page.locator('#ownerSearchResults').is_visible()
             page.locator('#ownerSearchResults button').filter(has_text='Connect Google').click()
