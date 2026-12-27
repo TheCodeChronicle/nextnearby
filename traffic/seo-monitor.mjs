@@ -63,21 +63,33 @@ export function sitemapPaths(xml){
 export function inventoryBatch(paths,prior,limit=48){
  const known=new Map((Array.isArray(prior)?prior:[]).map(x=>[x.path,x]));
  const priority=['/','/businesses/','/clayton/','/fuquay-varina/','/angier/','/local/','/business-discovery/','/opening-calendar/','/projects/','/apex/','/holly-springs/','/dunn/','/lillington/','/sanford/'];
- const fixed=priority.filter(p=>paths.includes(p)).slice(0,Math.max(1,Math.floor(limit/3)));
- const pool=paths.filter(p=>!fixed.includes(p));
+ const available=[...new Set(paths)];
+ const eligible=priority.filter(p=>available.includes(p));
+ const selected=[];
+ const add=p=>{if(selected.length<limit&&!selected.includes(p))selected.push(p)};
+ // Recheck at most four priority URLs each batch, oldest first.
+ const revisit=eligible.filter(p=>known.has(p)).sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||priority.indexOf(a)-priority.indexOf(b));
+ for(const p of revisit.slice(0,Math.min(4,Math.floor(limit/8))))add(p);
+ for(const p of eligible.filter(p=>!known.has(p)).slice(0,Math.min(8,Math.floor(limit/3))))add(p);
  const group=p=>p.split('/').filter(Boolean).length===1?'hubs':p.split('/')[1];
- const queues=new Map();
- for(const p of pool.sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b))){
-  const k=group(p);if(!queues.has(k))queues.set(k,[]);queues.get(k).push(p);
- }
- // Interleave route families so early scans do not spend nearly all slots on business URLs.
- const selected=[...fixed];
- while(selected.length<limit&&queues.size){
-  for(const [k,q] of queues){
-   if(selected.length>=limit)break;
-   selected.push(q.shift());if(!q.length)queues.delete(k);
+ function fill(candidates){
+  const queues=new Map();
+  for(const p of candidates){
+   const k=group(p);
+   if(!queues.has(k))queues.set(k,[]);
+   queues.get(k).push(p);
+  }
+  while(selected.length<limit&&queues.size){
+   for(const [k,q] of queues){
+    if(selected.length>=limit)break;
+    add(q.shift());
+    if(!q.length)queues.delete(k);
+   }
   }
  }
+ // Finish uninspected inventory before spending remaining slots on repeat checks.
+ fill(available.filter(p=>!known.has(p)&&!selected.includes(p)).sort());
+ fill(available.filter(p=>known.has(p)&&!selected.includes(p)).sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b)));
  return selected.map(p=>p.slice(1));
 }
 export function mergeInventory(paths,prior,rows,checked){
