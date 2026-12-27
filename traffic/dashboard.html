@@ -1426,6 +1426,31 @@ function drawPageSearchOpportunities(root){
  }
  node('small','Heuristic screening, not a content quality score or prediction. A minimum of 10 appearances and average position within 30 is required; low click-through is below 3%.',panel);
 }
+function overlappingSearchPages(rows){
+ const groups=new Map();
+ for(const r of Array.isArray(rows)?rows:[]){
+  if(typeof r.name!=='string'||!r.name.trim()||!Number.isFinite(r.impressions)||r.impressions<10)continue;
+  let u;try{u=new URL(r.page)}catch{continue}
+  if(u.origin!=='https://nextnearby.onrender.com'||u.username||u.password||u.search||u.hash)continue;
+  const key=r.name.trim(),pages=groups.get(key)||new Map();
+  const prev=pages.get(u.pathname);
+  if(!prev||prev.impressions<r.impressions)pages.set(u.pathname,{path:u.pathname,impressions:r.impressions});
+  groups.set(key,pages);
+ }
+ return [...groups].map(([query,pages])=>({query,pages:[...pages.values()].sort((a,b)=>b.impressions-a.impressions)})).filter(x=>x.pages.length>=2&&x.pages[1].impressions>=x.pages[0].impressions*0.25).sort((a,b)=>b.pages[1].impressions-a.pages[1].impressions||a.query.localeCompare(b.query)).slice(0,10);
+}
+function drawOverlappingSearchPages(root){
+ const panel=node('section','',root);node('h2','Search terms shared by multiple pages',panel);
+ node('p','Review possible overlap. Google may legitimately show different locations, languages or page types for the same search.',panel);
+ const groups=overlappingSearchPages(seoData.queryPages);
+ if(!groups.length){node('p','No qualifying overlap in the loaded query/page sample.',panel);return}
+ for(const g of groups){
+  const item=node('article','',panel);node('h3',g.query,item);
+  for(const p of g.pages.slice(0,5)){const row=node('p','',item),link=node('a',p.path,row);link.href='https://nextnearby.onrender.com'+p.path;link.target='_blank';link.rel='noopener noreferrer';node('small',' · '+p.impressions.toLocaleString()+' appearances',row)}
+  node('p','Review search intent, distinct local facts, page titles and contextual links. Preserve legitimate separate businesses and translated pages.',item);
+ }
+ node('small','Review candidates only, not confirmed duplicate content. Requires at least 10 impressions per page and a second page with at least 25% of the leading page’s appearances. No pages are modified.',panel);
+}
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
  drawSeoActions();
@@ -1449,6 +1474,7 @@ function seoDraw(){
  }
  drawKeywordOpportunities(tables);
  drawPageSearchOpportunities(tables);
+ drawOverlappingSearchPages(tables);
  for(const [key,title] of [['dates','Daily Google performance'],['queries','Top queries · entire report period'],['pages','Top pages · entire report period']]){
  const items=key==='dates'?rows:seoData[key];if(!items.length)continue;
  node('h2',title,tables);
