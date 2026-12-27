@@ -12,3 +12,12 @@ test('preserve repeat agenda dates, distinguish hearings from decisions',()=>{
 test('ignore other municipalities, annexations, unrelated hosts and ambiguous queries',()=>{
  for(const other of [{...row,slug:'apex'},...['BDG2500043','invalid'].map(k=>({...row,record_source:record_source.replace('Z2500043',k)})),{...row,record_source:record_source.replace('arcgis.com','example.org')},{...row,record_source:record_source+'&where=other'}])assert.equal(durhamAgendaLinks(other),'');
 });
+
+import {durhamTownEvidence} from './evidence-intelligence.mjs';
+test('town case cards gain evidence once even without detail pages',()=>{
+ const card='<article class="card nn-municipal-development"><div class="row"><span class="case">Z2500043</span></div><h3>902 Slater Road</h3>';
+ const first=durhamTownEvidence(card,[row]);
+ assert.match(first,/12082026-3639/);
+ assert.equal(durhamTownEvidence(first,[row]),first);
+ assert.equal(durhamTownEvidence(first,[]),card);
+});

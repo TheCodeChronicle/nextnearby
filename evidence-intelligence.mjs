@@ -39,3 +39,18 @@ export function durhamAgendaLinks(row){
  if(!links.length)return '';
  return '<h3>Durham Planning Commission agendas</h3><ul>'+links.join('')+'</ul><p>Agenda listings show scheduled items. They do not confirm a hearing, vote or approval.</p>';
 }
+
+export function durhamTownEvidence(html,rows){
+ const byCode=new Map();
+ for(const row of rows){
+  const links=durhamAgendaLinks(row);
+  if(!links)continue;
+  const code=new URL(row.record_source).searchParams.get('where').split("'")[1];
+  byCode.set(code,links);
+ }
+ return html.replace(/(<article class="card nn-municipal-development"[^>]*><div class="row">(?:(?!<\/div>)[^\n])*?<span class="case">(Z\d{7}[A-Z]?)<\/span><\/div><h3>[^<]*<\/h3>)(?:<details data-nn-durham-agenda>[\s\S]*?<\/details>)?/g,
+  (all,heading,code)=>{
+   const links=byCode.get(code);
+   return !links?heading:heading+'<details data-nn-durham-agenda><summary>Durham Planning Commission agendas</summary>'+links.slice(links.indexOf('<ul>'))+'</details>';
+  });
+}

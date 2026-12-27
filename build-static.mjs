@@ -15,13 +15,13 @@ import {discoveryRows,discoveryBody} from './business-discovery.mjs';
 import {transportationPages} from './transportation-seo.mjs';
 import {sharedProjects,sharedCard} from './regional-projects.mjs';
 import {localGuides} from './local-guides.mjs';
-import {businessEvidence,projectEvidence} from './evidence-intelligence.mjs';
+import {businessEvidence,projectEvidence,durhamTownEvidence} from './evidence-intelligence.mjs';
 import {businessSearchDescription,businessLocationContext} from './business-search-content.mjs';
 import {contentReview} from './seo-content-review.mjs';
 import {generatedGraph} from './seo-structured.mjs';
 import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
-import {readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {readFileSync,writeFileSync,readdirSync,existsSync as hasTownFile} from 'node:fs';
 import {join} from 'node:path';
 const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
 if(!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
@@ -335,6 +335,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
  // Static category landing pages from the same public index used by Search.
  const projectRows=JSON.parse(readFileSync('docs/search/projects.json','utf8'));
+ const durhamFile='docs/durham/index.html';
+ if(hasTownFile(durhamFile)){
+  const enrichedTown=durhamTownEvidence(readFileSync(durhamFile,'utf8'),projectRows);
+  writeFileSync(durhamFile,enrichedTown);
+  console.log('Durham agenda cards:',enrichedTown.split('data-nn-durham-agenda').length-1);
+ }
  const timelineData=JSON.parse(readFileSync('docs/search/milestones.json','utf8'));
  const observedHistory=JSON.parse(readFileSync('docs/updates/history.json','utf8'));
  const categories=[['housing','Housing developments','homes'],['commercial','Business and commercial developments','business'],['municipal','Other municipal developments','other'],['restaurants','Restaurant development records','restaurants'],['coffee','Coffee shops and bakeries','coffee'],['grocery','Grocery store development records','grocery'],['retail','Retail and shopping developments','retail'],['health','Healthcare developments','health'],['fitness','Fitness developments','fitness'],['hotels','Hotel developments','hotels'],['auto','Automotive developments','auto'],['services','Local service developments','services'],['industrial','Industrial and office developments','industrial'],['entertainment','Entertainment developments','entertainment']];
