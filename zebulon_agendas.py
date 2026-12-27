@@ -5,9 +5,9 @@ from html.parser import HTMLParser
 from urllib.parse import urljoin,urlsplit,unquote
 from urllib.robotparser import RobotFileParser
 
-PAGE="https://www.townofzebulon.org/agendas-minutes"
+PAGE="https://townofzebulonnc.sites.thrillshare.com/documents/government/agendas-and-minutes/23313799"
 AGENT="NextNearby-source-check"
-TOWN_HOSTS={"townofzebulon.org","www.townofzebulon.org"}
+TOWN_HOSTS={urlsplit(PAGE).hostname,"townofzebulon.org","www.townofzebulon.org"}
 FILE_HOST="files-backend.assets.thrillshare.com"
 DATE=re.compile(r"(?<!\d)(\d{1,2})[.\-_ ](\d{1,2})[.\-_ ](20\d\d)(?!\d)")
 
@@ -54,7 +54,7 @@ def fetch(url):
 
 def permitted(get=fetch):
     robots=RobotFileParser()
-    try:robots.parse(get("https://www.townofzebulon.org/robots.txt").splitlines())
+    try:robots.parse(get(urljoin(PAGE,"/robots.txt")).splitlines())
     except Exception:return False
     return robots.can_fetch(AGENT,PAGE)
 
@@ -68,6 +68,31 @@ def collect(previous=(),get=fetch):
     kept.update({r["url"]:r for r in found})
     return {"status":"available","documents":sorted(kept.values(),key=lambda r:r["date"],reverse=True)}
 
+def rendered(url):
+    if url!=PAGE:return fetch(url)
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as pw:
+        browser=pw.chromium.launch()
+        page=browser.new_page(service_workers="block",user_agent=AGENT)
+        def guard(route):
+            req=route.request
+            host=urlsplit(req.url).hostname
+            if (req.method=="GET" and req.url.startswith("https://") and
+                (host==urlsplit(PAGE).hostname or host=="apptegy.net" or
+                 (host or "").endswith((".apptegy.net",".thrillshare.com",".apptegy.us"))) and
+                req.resource_type in ("document","script","xhr","fetch") and
+                (req.resource_type!="document" or req.url==PAGE)):
+                return route.continue_()
+            return route.abort()
+        page.route("**/*",guard)
+        response=page.goto(PAGE,wait_until="domcontentloaded",timeout=30000)
+        if not response or not response.ok or page.url!=PAGE:raise ValueError("Document index unavailable")
+        page.wait_for_timeout(6000)
+        html=page.content()
+        print("Directory links",page.locator("a[href*='/documents/']").count(),"PDF links",page.locator("a[href*='.pdf']").count(),file=sys.stderr)
+        browser.close()
+        return html
+
 if __name__=="__main__":
-    result=collect();json.dump(result,sys.stdout,indent=1)
+    result=collect(get=rendered if "--render" in sys.argv else fetch);json.dump(result,sys.stdout,indent=1)
     sys.exit(0 if result["status"]=="available" else 1)

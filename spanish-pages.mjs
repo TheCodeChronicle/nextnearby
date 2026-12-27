@@ -77,7 +77,7 @@ export function publishSpanish({base,urls,esc,records,projects}){
    return text;
   };
   let inRecordHeading=false;
-  let html=source.replace(/<noscript>.*?<\/noscript>/gs,'').replace(/<title>.*?<\/title>|<meta\b[^>]*(?:name="description"|property="og:[^"]+")[^>]*>|<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">.*?<\/script>/gs,'')
+  let html=source.replace(/<noscript>.*?<\/noscript>/gs,'').replace(/<title>.*?<\/title>|<meta\b[^>]*(?:name="(?:description|twitter:(?:title|description|card))"|property="og:[^"]+")[^>]*>|<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">.*?<\/script>/gs,'')
    .replace(/<(script|style)\b[^>]*>.*?<\/\1>|<[^>]+>|[^<]+/gs,part=>{
     if(record&&/^<h1\b/i.test(part)){
      inRecordHeading=true;
@@ -89,7 +89,7 @@ export function publishSpanish({base,urls,esc,records,projects}){
     return rewrite(part).replace(/(aria-label|placeholder)="([^"]+)"/g,(_,k,v)=>k+'="'+translated(v)+'"');
    }).replace('lang="en"','lang="es"')
    .replace('</head>',()=>'<title>'+esc(meta)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+es+'">'+links+
-    '<meta property="og:title" content="'+esc(meta)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+es+'"><meta property="og:locale" content="es_US"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script></head>')
+    '<meta property="og:title" content="'+esc(meta)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+es+'"><meta property="og:locale" content="es_US"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(meta)+'"><meta name="twitter:description" content="'+esc(description)+'"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script></head>')
    .replace(/<body\b[^>]*>/i,tag=>tag+'<noscript><a lang="en" href="'+en+'">English</a></noscript>');
   if(record){
    html=html.replace('<p data-nn-description>','<p lang="es">').replace('<h1>','<h1 translate="no">').replace('<main>','<main><p lang="es">Se conservan los nombres, las direcciones y las fuentes originales. Algunos detalles solo están disponibles en inglés.</p>');

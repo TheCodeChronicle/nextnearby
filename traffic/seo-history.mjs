@@ -25,7 +25,21 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
  // Missing table or storage outage: spend no Google quota.
  if(!list.ok)return report({status:'storage_unavailable',reason:'storage read HTTP '+list.status,saved:0});
  const stored=(await list.json()).map(x=>x.day);
- let saved=0,failed=0,attempts=0,reason=null;
+ let saved=0,failed=0,attempts=0,reason=null,finalDates;
+ // Cross-check recent gaps against a separate, finalized date series.
+ // Keep a gap pending unless Google returned a later reporting day.
+ async function confirmedEmpty(day){
+  if(!stored.some(d=>d>day))return false;
+  if(!finalDates){
+   const r=await request(endpoint,{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},
+    body:JSON.stringify({startDate:daysBefore(now,EMPTY_FINAL_DAYS),endDate:daysBefore(now,SETTLE_DAYS),dimensions:['date'],dataState:'final',type:'web',rowLimit:100})});
+   if(!r.ok)throw Error('Google HTTP '+r.status);
+   const data=await r.json();
+   if(!Array.isArray(data.rows)||!data.rows.every(x=>/^\d{4}-\d{2}-\d{2}$/.test(x?.keys?.[0])))return false;
+   finalDates=data.rows.map(x=>x.keys[0]);
+  }
+  return !finalDates.includes(day)&&finalDates.some(d=>d>day&&d<=daysBefore(now,SETTLE_DAYS));
+ }
  for(const day of missingDays(stored,now,BACKFILL_DAYS)){
   // A recent day with no figures yet must not stop older days being collected.
   if(saved>=PER_RUN||attempts>=MAX_ATTEMPTS||failed>=2)break;
@@ -34,10 +48,14 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
    const [queries,pages]=await Promise.all(['query','page'].map(async dimension=>{
     const r=await request(endpoint,{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({startDate:day,endDate:day,dimensions:[dimension],rowLimit:250,type:'web',dataState:'final'})});
     if(!r.ok)throw Error('Google HTTP '+r.status);
-    return compact((await r.json()).rows);
+    const payload=await r.json();
+    if(!payload||typeof payload!=='object'||Array.isArray(payload)||('rows' in payload&&!Array.isArray(payload.rows)))throw Error('Invalid Google response');
+    const rows=compact(payload.rows);
+    if(payload.rows?.length&&!rows.length)throw Error('Invalid Google rows');
+    return rows;
    }));
    // Recent empty days may not be final yet. Older ones are recorded as having no reported rows.
-   if(!queries.length&&!pages.length&&day>daysBefore(now,EMPTY_FINAL_DAYS))continue;
+   if(!queries.length&&!pages.length&&day>daysBefore(now,EMPTY_FINAL_DAYS)&&!await confirmedEmpty(day))continue;
    // ignore-duplicates: a stored day is never overwritten.
    const w=await request(table+'?on_conflict=day',{method:'POST',headers:{...headers,Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({day,queries,pages})});
    if(!w.ok)throw Error('storage write HTTP '+w.status);

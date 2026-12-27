@@ -17,9 +17,10 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest -v test_zebulon_agendas
-      - run: python3 zebulon_agendas.py > zebulon.json
+      - run: python3 -m pip install playwright==1.56.0 && python3 -m playwright install chromium
+      - run: python3 zebulon_agendas.py --render > zebulon.json
       - if: always()
-        run: python3 -c "import json; d=json.load(open('zebulon.json')); print(d['status'],len(d['documents']))"
+        run: python3 -c "import json; d=json.load(open('zebulon.json')); print(d['status'],d.get('error'),len(d['documents']))"
       - if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
