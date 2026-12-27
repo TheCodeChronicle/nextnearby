@@ -4,7 +4,7 @@ import {publishWayne,connectWayne} from './wayne-leads.mjs';
 import {publishSpanish} from "./spanish-pages.mjs";
 import {installLanguages,spanishIndex} from './bilingual.mjs';
 import cards from './docs/business-cards.js';
-import {metaTags,canonicals,isNoindex} from './seo-head.mjs';
+import {headTags,metaTags,canonicals,isNoindex} from './seo-head.mjs';
 import {performanceReport} from './performance-assets.mjs';
 import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
@@ -738,6 +738,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const inbound=new Set(),edges=new Map(),parents=new Map();
  const known=new Set([...urls].map(x=>new URL(x).pathname));
  audit.canonicalCount=0;audit.structuredPages=0;
+ // Bilingual SEO checks cover published translations, not a claim of full translation.
+ const bilingual={english:0,spanish:0,paired:0,issueCount:0,issues:[],untranslatedEnglish:0};
+ const languageIssue=(route,issue)=>{bilingual.issueCount++;if(bilingual.issues.length<100)bilingual.issues.push({route,issue});};
+ const languageRoutes=new Set([...urls].map(h=>new URL(h).pathname));
+ for(const route of languageRoutes){
+  if(route==='/es/'||route.startsWith('/es/'))bilingual.spanish++;
+  else{bilingual.english++;if(!languageRoutes.has('/es'+route))bilingual.untranslatedEnglish++;}
+ }
+ audit.bilingual=bilingual;
  const descriptionRoutes=new Map();
  const contentRows=[];
  const contentOpportunities={shortTitles:[],longTitles:[],shortDescriptions:[],longDescriptions:[],duplicateDescriptions:[],deepPages:[]};
@@ -755,6 +764,27 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const html=readFileSync(file,'utf8');
   if(u.origin!==base||u.search||u.hash||!u.pathname.endsWith('/'))audit.issues.push({route:u.pathname,issue:'Unexpected sitemap URL'});
   if(isNoindex(html))audit.issues.push({route:u.pathname,issue:'Noindex in sitemap'});
+  const spanish=u.pathname==='/es/'||u.pathname.startsWith('/es/');
+  const enRoute=spanish?u.pathname.slice(3):u.pathname;
+  const esRoute='/es'+enRoute;
+  const hasPair=languageRoutes.has(enRoute)&&languageRoutes.has(esRoute);
+  const alternates=headTags(html,'link').filter(x=>x.rel?.toLowerCase().split(/\s+/).includes('alternate')&&x.hreflang);
+  if(spanish&&!languageRoutes.has(enRoute))languageIssue(u.pathname,'Spanish page has no English sitemap counterpart');
+  if(hasPair){
+   if(spanish)bilingual.paired++;
+   const lang=html.match(/<html\b[^>]*\blang\s*=\s*["']([^"']+)["']/i)?.[1]?.toLowerCase();
+   if(!lang||!(lang===(spanish?'es':'en')||lang.startsWith((spanish?'es':'en')+'-')))languageIssue(u.pathname,'Incorrect document language');
+   for(const [code,route] of [['en',enRoute],['es',esRoute],['x-default',enRoute]]){
+    const tags=alternates.filter(x=>x.hreflang.toLowerCase()===code);
+    if(tags.length!==1||tags[0].href!==base+route)languageIssue(u.pathname,'Missing, duplicate or incorrect '+code+' language alternate');
+   }
+   const langCanon=canonicals(html);
+   if(langCanon.length!==1||langCanon[0].href!==href)languageIssue(u.pathname,'Language canonical mismatch');
+  }
+  for(const tag of alternates){
+   try{const dest=new URL(tag.href);if(dest.origin!==base||dest.search||dest.hash||!languageRoutes.has(dest.pathname))languageIssue(u.pathname,'Language alternate absent from sitemap');}
+   catch{languageIssue(u.pathname,'Invalid language alternate URL');}
+  }
   for(const [,link] of html.matchAll(/<a\b[^>]*href=["']([^"']+)["']/gi)){
    try{
     const dest=new URL(link,href),p=dest.pathname.replace(/index\.html$/,'');
