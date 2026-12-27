@@ -178,6 +178,19 @@ async function handle(req,res){
     if(result.body)res.setHeader('Content-Type','application/json');
     return end(result.status,result.body?JSON.stringify(result.body):'');
   }
+  if(req.url==='/google/scheduled'){
+    if(req.method!=='POST')return end(404);
+    const secret=process.env.NN_GOOGLE_SCHEDULER_KEY||'';
+    const supplied=req.headers.authorization||'';
+    if(secret.length<32||typeof supplied!=='string'||supplied.length>512||
+       !timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update('Bearer '+secret).digest())){
+      securityEvent('denied');return end(401);
+    }
+    if(process.env.NN_GOOGLE_SCHEDULER!=='enabled')return end(503);
+    const result=await checkSEO();
+    res.setHeader('Content-Type','application/json');
+    return end(['success','not_due'].includes(result?.status)?200:result?.status==='busy'?409:502,JSON.stringify(result||{status:'failed'}));
+  }
   if(req.url==='/municipal-sync/scheduled'){
     if(req.method!=='POST')return end(404);
     const secret=process.env.NN_MUNICIPAL_SCHEDULER_KEY||'';
