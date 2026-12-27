@@ -31,6 +31,41 @@
       "url": "https://blog.ncgtpedr.com/ncgtpedr-news/qt-corporation-announces-major-manufacturing-expansion-in-wayne-county",
       "discovery": "public web search",
       "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "county_planning_department",
+      "url": "https://waynegov.com/333/Planning-Department",
+      "purpose": "planning",
+      "discovery": "official public source located 2026-12-26",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "mount_olive_planning",
+      "url": "https://www.waynegov.com/518/Mount-Olive-Planning-Board",
+      "purpose": "planning_board",
+      "discovery": "official public source located 2026-12-26",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "goldsboro_services",
+      "url": "https://www.goldsboronc.gov/services",
+      "purpose": "agenda_discovery",
+      "discovery": "official public source located 2026-12-26",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "goldsboro_planning_commission",
+      "url": "https://www.waynegov.com/516/Goldsboro-Planning-Commission",
+      "purpose": "planning_board",
+      "discovery": "official public source located 2026-12-26",
+      "automated_retrieval": "not_validated"
+    },
+    {
+      "id": "wayne_city_limits",
+      "url": "https://services5.arcgis.com/q2nSlChj7QgGTANO/arcgis/rest/services/City_Limits/FeatureServer",
+      "purpose": "boundary_reference",
+      "discovery": "official public source located 2026-12-26",
+      "automated_retrieval": "not_validated"
     }
   ]
 }
