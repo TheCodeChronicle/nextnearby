@@ -73,6 +73,14 @@ def match(excerpt, projects, jurisdiction=None):
             matches.append({k:p[k] for k in ("name","jurisdiction","key","origin")} | {"reasons":reasons,"jurisdiction_confirmed":False})
     return matches
 
+POLICY = re.compile(r"\b(?:shall|must|policy\s+\d|action\s+\d|sec\.\s*\d|ordinance|whenever possible|requirements of this article)\b", re.I)
+def relevance(excerpt, matches):
+    if matches or case_tokens(excerpt) or parcel_tokens(excerpt):
+        return "project_reference"
+    if POLICY.search(excerpt):
+        return "policy_context"
+    return "unresolved_context"
+
 def build(report, projects):
     if report.get("publication_allowed") is not False:
         raise ValueError("Publication boundary violated")
@@ -88,11 +96,12 @@ def build(report, projects):
                 # Source pages may cover multiple towns; never infer jurisdiction from host alone.
                 rows.append({"sha256":group["sha256"],"urls":urls,"page":evidence["page"],
                     "excerpt":excerpt,"categories":evidence["categories"],"freshness":freshness,
-                    "matches":matches,"review_status":"possible_match" if matches else "unmatched",
+                    "relevance":relevance(excerpt,matches),"matches":matches,"review_status":"possible_match" if matches else "unmatched",
                     "claim_verified":False,"manual_review":True})
     return {"publication_allowed":False,"collection_status":report.get("collection_status","unknown"),
         "indexed_projects":len(projects),"evidence_count":len(rows),
-        "matched_count":sum(bool(r["matches"]) for r in rows),"records":rows}
+        "matched_count":sum(bool(r["matches"]) for r in rows),
+        "relevance_counts":{k:sum(r["relevance"]==k for r in rows) for k in ("project_reference","policy_context","unresolved_context")},"records":rows}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
