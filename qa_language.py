@@ -31,6 +31,22 @@ with sync_playwright() as pw:
         assert page.locator('#project-query').input_value() == 'restaurantes'
         assert page.locator('#category').input_value() == 'business'
         assert ids == page.locator('[data-project]').evaluate_all('els=>els.map(e=>e.dataset.project)')
+        switch('es')
+        page.locator('#watches').evaluate('(el)=>el.open=true')
+        page.locator('#save-watch').click()
+        page.wait_for_function("document.querySelector('#watch-note').textContent.includes('guardada')")
+        switch('en')
+        assert 'Search saved' in page.locator('#watch-note').inner_text()
+        page.goto(base+'/advertise/')
+        page.locator('#company').fill('Example & Co')
+        page.locator('#site').fill('https://example.org/path?private=1')
+        page.locator('#inquiry button').click()
+        switch('es')
+        message = page.locator('#message').input_value()
+        assert 'Negocio: Example & Co' in message and 'private' not in message, message
+        assert 'Patrocinio' in page.locator('#send').get_attribute('href')
+        switch('en')
+        assert 'Business: Example & Co' in page.locator('#message').input_value()
         page.goto(base+'/project-index/apex/?a=1#test')
         switch('es')
         assert page.url.endswith('/es/project-index/apex/?a=1#test')
