@@ -1080,6 +1080,18 @@ async function seoLoad(){
  for(const [label,value] of [['Sitemap targets',d.total],['Generated pages',d.generated],['Matching canonicals',d.canonicalCount??'—'],['Structured pages',d.structuredPages??'—'],['No inbound links',d.unlinked?.length??'—'],['Technical issues',d.issues.length],['Duplicate title groups',d.duplicateTitles.length]])seoMetric(cards,label,value.toLocaleString());
  el('seoStatus').textContent='Build audit · '+new Date(d.built).toLocaleString()+' · not Google indexing data.';
  const issues=el('seoIssues');issues.replaceChildren();
+ if(d.bilingual){
+  const b=d.bilingual,panel=node('section','',issues);node('h3','English and Spanish search coverage',panel);
+  const grid=node('div','',panel);grid.className='indexCards';
+  for(const [label,value] of [['English sitemap pages',b.english],['Spanish sitemap pages',b.spanish],['Published language pairs',b.paired],['English pages without Spanish counterpart',b.untranslatedEnglish],['Language SEO findings',b.issueCount]])if(Number.isSafeInteger(value)&&value>=0)seoMetric(grid,label,value);
+  node('p','Published language pairs are not a guarantee of complete translation. Missing translations are coverage gaps, not automatically Google indexing errors.',panel);
+  const findings=node('details','',panel);node('summary','Language metadata and alternate-link findings',findings);
+  for(const x of (Array.isArray(b.issues)?b.issues:[]).slice(0,30)){
+   if(typeof x.route!=='string'||!/^\\/(?:[a-z0-9-]+\\/)*$/.test(x.route))continue;
+   const row=node('p','',findings),link=node('a',x.route,row);link.href='https://nextnearby.onrender.com'+x.route;link.target='_blank';link.rel='noopener noreferrer';node('small',' · '+String(x.issue||''),row);
+  }
+  if(!b.issueCount)node('p','No findings in the published bilingual audit.',findings);
+ }
  const gaps=node('section','',issues);node('h3','Content and discovery review',gaps);
  node('p','These build-audit signals identify pages to review, not confirmed missing content or Google ranking problems.',gaps);
  const opportunities=d.contentOpportunities;
@@ -1217,6 +1229,11 @@ function presentMonitor(data){
  const inv=monitor.inventory,checked=inv.length,indexed=inv.filter(x=>x.verdict==='PASS').length;
  const knownOther=inv.filter(x=>x.verdict&&x.verdict!=='PASS').length,unresolved=checked-indexed-knownOther;
  const total=Number(monitor.inventoryTotal),remaining=Math.max(0,total-checked);
+ const languageCounts=['English','Spanish'].map(label=>{const rows=inv.filter(x=>typeof x.path==='string'&&(x.path.startsWith('/es/')===(label==='Spanish')));return {label,checked:rows.length,indexed:rows.filter(x=>x.verdict==='PASS').length};});
+ const languages=node('details','',box);node('summary','Google inspections by language',languages);
+ for(const x of languageCounts)node('p',x.label+': '+x.indexed+' last-known indexed / '+x.checked+' inspected',languages);
+ node('small','These are saved inspection results, not complete language-specific Google index totals.',languages);
+
  node('h3','Website-wide indexing inventory',box);
  node('p',checked+' of '+monitor.inventoryTotal+' sitemap URLs have a saved inspection result'+(monitor.inventoryStale?' · sitemap retrieval unavailable; showing last saved inventory.':'.'),box);
  const totals=node('div','',box);totals.className='indexCards';
