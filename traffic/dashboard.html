@@ -448,13 +448,13 @@ function ownerShowTask(index,focus=false){
  for(const n of ownerTaskNodes(workspace))n.classList.toggle('owner-task-hidden',index>=0&&!active.includes(n));
  el('ownerTaskList').hidden=index>=0;el('ownerTaskSearch').hidden=index>=0;el('ownerTaskBack').hidden=index<0;
  el('ownerTaskHeading').textContent=index<0?'Choose what you want to do':tasks[index][0];
- el('ownerTaskDescription').textContent=index<0?'':tasks[index][1];el('ownerTaskDescription').hidden=index>=0;el('ownerReportNav').hidden=index<0;el('ownerReportPager').hidden=index<0;el('ownerReportSelect').value=String(index);el('ownerPrevReport').disabled=index<=0;el('ownerNextReport').disabled=index>=tasks.length-1;document.body.classList.toggle('owner-report-active',index>=0);
+ el('ownerTaskDescription').textContent=index<0?'':tasks[index][1];el('ownerTaskDescription').hidden=index>=0;el('ownerReportNav').hidden=index<0;el('ownerReportPager').hidden=index<0;el('ownerReportSelect').value=String(index);el('ownerPrevReport').disabled=index<=0;el('ownerNextReport').disabled=index>=tasks.length-1;document.body?.classList.toggle('owner-report-active',index>=0);
  if(index>=0)for(const n of active)if(n.tagName==='DETAILS')n.open=true;
  if(focus){el('ownerTaskHeading').focus({preventScroll:true});window.scrollTo(0,0);}
 }
 function ownerRenderTasks(next,focus){
  for(const n of document.querySelectorAll('.owner-task-hidden'))n.classList.remove('owner-task-hidden');
- document.body.classList.remove('owner-report-active');const tasks=ownerTasks[next],nav=el('ownerSubnav');
+ document.body?.classList.remove('owner-report-active');const tasks=ownerTasks[next],nav=el('ownerSubnav');
  nav.hidden=!tasks||!ownerWorkspaceReady||offlineWorkspace;
  if(nav.hidden){ownerTaskWorkspace='';ownerTaskIndex=-1;return;}
  const keep=!focus&&ownerTaskWorkspace===next?ownerTaskIndex:-1;
@@ -2316,7 +2316,7 @@ async function monthlyLoad(){
 }
 el('monthlyRefresh').onclick=monthlyLoad;el('monthlyPeriod').onchange=monthlyDraw;
 async function lockOwner(reason){
- el('ownerSubnav').hidden=true;document.body.classList.remove('owner-report-active');ownerTaskWorkspace='';ownerTaskIndex=-1;for(const n of document.querySelectorAll('.owner-task-hidden'))n.classList.remove('owner-task-hidden');
+ el('ownerSubnav').hidden=true;document.body?.classList.remove('owner-report-active');ownerTaskWorkspace='';ownerTaskIndex=-1;for(const n of document.querySelectorAll('.owner-task-hidden'))n.classList.remove('owner-task-hidden');
  if(locking)return;
  locking=true;
  monthlyRequest++;monthlyData.clear();el('monthlyMetrics').replaceChildren();el('monthlyRows').replaceChildren();el('monthlyPeriod').replaceChildren();el('monthlyHistory').hidden=true;
