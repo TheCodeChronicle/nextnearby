@@ -440,12 +440,25 @@ function ownerHistoryDays(root,records,getTime){
  const today=key(Date.now()),previous=new Date(today+'T12:00:00Z');previous.setUTCDate(previous.getUTCDate()-1);
  const yesterday=previous.toISOString().slice(0,10);
  const buckets=new Map();
- for(const record of [...records].sort((a,b)=>(Date.parse(getTime(b))||0)-(Date.parse(getTime(a))||0))){const day=key(getTime(record));if(!buckets.has(day))buckets.set(day,[]);buckets.get(day).push(record);}
+ for(const record of [...records].sort((a,b)=>(new Date(getTime(b)).getTime()||0)-(new Date(getTime(a)).getTime()||0))){const day=key(getTime(record));if(!buckets.has(day))buckets.set(day,[]);buckets.get(day).push(record);}
  const groups=[];
  for(const [day,items] of buckets){const group=node('details','',root);group.className='owner-history-day';group.open=day===today||groups.length===0;const heading=node('summary','',group);
  const label=day==='unknown'?'Date unavailable':(day===today?'Today · ':day===yesterday?'Yesterday · ':'')+new Intl.DateTimeFormat('en-US',{timeZone:'UTC',weekday:'short',month:'short',day:'numeric',...(day.slice(0,4)!==today.slice(0,4)?{year:'numeric'}:{})}).format(new Date(day+'T12:00:00Z'));
  node('span',label,heading);node('small',items.length+' '+(items.length===1?'record':'records'),heading);groups.push({group,items});}
  return groups;
+}
+
+
+// Group calendar-only reporting dates without shifting their source day or timezone.
+function ownerHistoryMonths(root,records,getDay){
+ const months=new Map();
+ for(const item of [...records].sort((a,b)=>String(getDay(b)).localeCompare(String(getDay(a))))){
+ const day=String(getDay(item)||'');const month=/^\d{4}-(0[1-9]|1[0-2])-\d{2}$/.test(day)?day.slice(0,7):'unknown';
+ if(!months.has(month))months.set(month,[]);months.get(month).push(item);}
+ const groups=[];
+ for(const [month,items] of months){const group=node('details','',root);group.className='owner-history-day';group.open=groups.length===0;
+ const title=month==='unknown'?'Date unavailable':new Intl.DateTimeFormat('en-US',{timeZone:'UTC',month:'long',year:'numeric'}).format(new Date(month+'-01T12:00:00Z'));
+ const heading=node('summary','',group);node('span',title,heading);node('small',items.length+' '+(items.length===1?'day':'days'),heading);groups.push({group,items});}return groups;
 }
 
 let report,token='';
@@ -658,9 +671,9 @@ function drawSpeedTrend(){
  el('speedTrendNote').textContent=measured.length+' measured reports · '+(rows.length-measured.length)+' missing measurements. Lower is better. Synthetic tests, not actual visitor speeds.';
  if(!measured.length)return;
  const max=Math.max(...measured.map(r=>r.value),0.001);
- for(const row of rows){
-  const block=node('div','',target);block.style.cssText='margin:12px 0;min-width:0';
-  node('p',ownerEasternStamp(row.time)+' · '+(row.value===null?'Not measured':format(row.value)),block);
+ for(const {group,items} of ownerHistoryDays(target,rows,r=>r.time))for(const row of items){
+  const block=node('div','',group);block.className='owner-history-entry';
+  node('p',ownerEasternStamp(row.time,true)+' · '+(row.value===null?'Not measured':format(row.value)),block);
   if(row.value!==null){const track=node('div','',block);track.style.cssText='height:10px;background:#304256;border-radius:8px;overflow:hidden';const bar=node('div','',track);bar.style.cssText='height:100%;background:#40d9b0;width:'+Math.max(1,row.value/max*100)+'%';track.setAttribute('aria-hidden','true');}
  }
  if(measured.length>1){const first=measured[0].value,last=measured[measured.length-1].value;node('p','Latest vs earliest: '+(last===first?'unchanged':last<first?'lower (improved)':'higher (review needed)')+' · '+format(first)+' → '+format(last),target);}
@@ -1450,7 +1463,7 @@ async function seoLoad(){
  for(const day of d.live.daily)node('p',day.day+' · '+day.checks+' checks · '+day.availability+'% successful · '+(day.meanMs??'—')+' ms average successful response',details);
  }
  for(const x of d.live.incidents||[])node('p',x.kind==='recovered'?'Recovered: '+x.path:'New incident: '+x.path,issues);
- if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const h of d.live.history)node('p',ownerEasternStamp(h.checked)+' · '+h.available+' available · '+h.slow+' slow',log);}
+ if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const {group,items} of ownerHistoryDays(log,d.live.history,h=>h.checked))for(const h of items){const row=node('div','',group);row.className='owner-history-entry';node('b',h.available+' available · '+h.slow+' slow',row);node('small',ownerEasternStamp(h.checked,true),row);}}
  }
  const probes=d.live.pages||[];if(probes.length){const detail=node('details','',issues);node('summary',probes.filter(p=>p.status===200&&p.valid!==false).length+' of '+probes.length+' page checks passed — details',detail);const list=node('div','',detail);list.id='seoProbeRows';for(const p of probes){const r=node('div','',list);r.className='nn-probe';node('strong',p.path,r);node('span',p.status===200&&p.valid!==false?'Passed':'Check needed',r);node('small',(p.status?'HTTP '+p.status:'Unavailable')+' · '+p.responseMs+' ms'+(p.valid===false?' · content check failed':'')+(p.responseMs>2000?' · slow response':''),r);}}
  }
@@ -1514,7 +1527,7 @@ function presentMonitor(data){
  if(monitor.history?.length){
  const log=node('details','',box);node('summary','Daily inspection history · up to 14 days',log);
  node('small','UTC days. The sample changes daily. These are counts for each sample, not sitewide trends.',log);
- for(const h of monitor.history)node('p',h.day+' · '+h.indexed+' indexed out of '+h.checked+' checked · '+h.unavailable+' unavailable',log);
+ for(const {group,items} of ownerHistoryMonths(log,monitor.history,h=>h.day))for(const h of items){const row=node('div','',group);row.className='owner-history-entry';node('b',h.day,row);node('small',h.indexed+' indexed / '+h.checked+' checked · '+h.unavailable+' unavailable',row);}
  }
  if(Array.isArray(monitor.inventory)&&monitor.inventoryTotal){
  const inv=monitor.inventory,checked=inv.length,indexed=inv.filter(x=>x.verdict==='PASS').length;
@@ -1548,7 +1561,7 @@ function presentMonitor(data){
  if(history.length>1)node('p','Compared with '+first.day+': '+(latest.checked-first.checked).toLocaleString()+' change in saved inspections; '+(latest.indexed-first.indexed).toLocaleString()+' change in last-known indexed pages.',panel);
  else node('p','First saved baseline. Additional successful daily checks are needed for a comparison.',panel);
  const details=node('details','',panel);node('summary','Daily discovery history',details);
- for(const x of history){const row=node('article','',details);node('b',x.day,row);node('p',x.checked+' / '+x.total+' inspected · '+x.indexed+' last known indexed',row);const meter=node('meter','',row);meter.min=0;meter.max=x.total;meter.value=x.checked;meter.style.width='100%';meter.setAttribute('aria-label','Saved inspection coverage on '+x.day);}
+ for(const {group,items} of ownerHistoryMonths(details,history,x=>x.day))for(const x of items){const row=node('article','',group);node('b',x.day,row);node('p',x.checked+' / '+x.total+' inspected · '+x.indexed+' last known indexed',row);const meter=node('meter','',row);meter.min=0;meter.max=x.total;meter.value=x.checked;meter.style.width='100%';meter.setAttribute('aria-label','Saved inspection coverage on '+x.day);}
  }
  }
  // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
