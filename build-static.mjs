@@ -1,4 +1,5 @@
 import {publishWilson,connectWilson} from './wilson-leads.mjs';
+import {publishWayne,connectWayne} from './wayne-leads.mjs';
 import {publishSpanish} from "./spanish-pages.mjs";
 import {installLanguages,spanishIndex} from './bilingual.mjs';
 import cards from './docs/business-cards.js';
@@ -43,6 +44,7 @@ function build(dir){
 build('docs');
 installLanguages();
 publishWilson();
+publishWayne();
 // Install community feed after the municipal homepage has been regenerated.
 {
  const file='docs/index.html',html=readFileSync(file,'utf8');
@@ -720,6 +722,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   '<p>Selected future business records from the published directory. Reported stages are not confirmed opening dates.</p>'+linkList(directoryHighlights.map(r=>['businesses/'+r.id,r.label+' in '+r.place+' — '+r.state]))+'<p><a href="/opening-calendar/">Review source-supported opening dates</a></p>');
  publishSpanish({base,urls,esc,records,projects:projectRows});
  connectWilson();
+ connectWayne();
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};

@@ -14,6 +14,10 @@ on:
       - docs/business-verification/index.html
       - bilingual.mjs
       - wilson-leads.mjs
+      - wayne-leads.mjs
+      - wayne-leads.test.mjs
+      - docs/wayne-leads.js
+      - data/county-leads/wayne-public.json
       - docs/wilson-leads.js
       - data/county-leads/wilson.json
       - test_wilson.py
@@ -39,6 +43,10 @@ on:
       - docs/business-verification/index.html
       - bilingual.mjs
       - wilson-leads.mjs
+      - wayne-leads.mjs
+      - wayne-leads.test.mjs
+      - docs/wayne-leads.js
+      - data/county-leads/wayne-public.json
       - docs/wilson-leads.js
       - data/county-leads/wilson.json
       - test_wilson.py
@@ -65,7 +73,7 @@ jobs:
       - run: node --test test-seo-head.mjs business-search-content.test.mjs seo-content-review.test.mjs seo-structured.test.mjs
       - run: node --check build-static.mjs
       - run: node build-static.mjs
-      - run: node --test bilingual.test.mjs
+      - run: node --test bilingual.test.mjs wayne-leads.test.mjs
       - run: python3 -m unittest test_wilson
       - name: Report actionable public SEO audit
         run: |

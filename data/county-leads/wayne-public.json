@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-26",
+  "confirmed_openings": false,
+  "records": [
+    {
+      "id": "prolec-expansion",
+      "name": "Prolec GE Waukesha expansion",
+      "place": "Goldsboro",
+      "category": "industrial",
+      "status": [
+        "Groundbreaking reported",
+        "Inicio de obras reportado"
+      ],
+      "description": [
+        "The company announced a groundbreaking on March 17, 2026 for a $140 million expansion projected to create 330 jobs. Current progress is not independently confirmed.",
+        "La empresa anunció el inicio de obras el 17 de marzo de 2026 para una ampliación de 140 millones de dólares que prevé crear 330 empleos. El avance actual no está confirmado de forma independiente."
+      ],
+      "sources": [
+        "https://www.prolec.energy/news/prolec-ge-waukesha-breaks-ground-on-major-expansion-in-wayne-county/",
+        "https://www.commerce.nc.gov/news/press-releases/2025/05/14/governor-stein-announces-additional-330-new-jobs-coming-wayne-county-production-facility"
+      ],
+      "manual_review": true
+    },
+    {
+      "id": "qt-manufacturing",
+      "name": "QT Corporation manufacturing facility",
+      "place": "Goldsboro",
+      "category": "industrial",
+      "status": [
+        "Announced",
+        "Anunciado"
+      ],
+      "description": [
+        "An October 2026 report describes a planned $49.2 million facility at Park East Industrial Park with 188 projected jobs. Construction and opening remain unverified.",
+        "Un informe de octubre de 2026 describe una planta prevista de 49,2 millones de dólares en Park East Industrial Park con 188 empleos proyectados. La construcción y apertura siguen sin verificarse."
+      ],
+      "sources": [
+        "https://www.areadevelopment.com/newsItems/10-19-2026/qt-corporation-goldsboro-north-carolina.shtml"
+      ],
+      "manual_review": true
+    },
+    {
+      "id": "wawa-su-02-26",
+      "name": "Wawa SU-02-26",
+      "place": "Goldsboro",
+      "category": "commercial",
+      "status": [
+        "Permit approval reported",
+        "Aprobación del permiso reportada"
+      ],
+      "description": [
+        "Local reporting describes a special-use permit approved in March 2026 for a convenience store with fuel sales. Construction and opening are not confirmed.",
+        "Los medios locales informan de la aprobación de un permiso de uso especial en marzo de 2026 para una tienda de conveniencia con venta de combustible. La construcción y apertura no están confirmadas."
+      ],
+      "sources": [
+        "https://www.goldsborodailynews.com/2026/03/04/council-approves-wawa-special-use-permit-despite-traffic-concerns/",
+        "https://northcarolinarecord.org/goldsboro/development/convenience-store-with-fuel-sales"
+      ],
+      "manual_review": true
+    },
+    {
+      "id": "generation-village",
+      "name": "Generation Village CZ-04-26",
+      "place": "Goldsboro",
+      "category": "residential",
+      "status": [
+        "Rezoning approval reported",
+        "Aprobación de rezonificación reportada"
+      ],
+      "description": [
+        "A published hearing notice describes two four-story apartment buildings; a subsequent meeting report describes approval for 155 units on November 2, 2026. Construction is unverified.",
+        "Un aviso de audiencia describe dos edificios de apartamentos de cuatro pisos; un informe posterior de la reunión indica la aprobación de 155 viviendas el 2 de noviembre de 2026. La construcción no está verificada."
+      ],
+      "sources": [
+        "https://newoldnorth.com/2026/10/23/public-notices-oct-23-25-2026/",
+        "https://northcarolinarecord.org/goldsboro/development/generation-village-conditional-zoning"
+      ],
+      "manual_review": true
+    }
+  ]
+}
