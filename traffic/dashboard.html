@@ -369,6 +369,15 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <details id="trafficDefinitions"><summary>How visitor numbers are measured</summary><p>Daily browser estimates count the first observed page per browser each Eastern day. Only the last date is stored locally. Clearing storage can inflate first-time counts. Filtering by page shows the first page of that day. Country codes come from the hosting network when available and may be inaccurate. Weekly groups begin Monday. Days without data are omitted. Live counts reset when the server restarts. Dates and hours use Eastern time. Older daily exports retain their UTC date. Counts are events, not unique people. Town selections count dropdown changes. Listing clicks count external links on business cards. Views count loads and history restores. Entries exclude reloads and internal referrals. Direct includes unknown sources. Departures measure page hides, including internal moves. They can be missed when a tab closes. Clicks do not confirm arrival. Counts include repeat visits and may include bots.</p></details></section><section class="owner-workspace" data-workspace="geography" hidden><article id="visitorGeography" hidden aria-label="Visitor geography"></article></section>
 <script>
 const el=id=>document.getElementById(id);
+// Display timestamps in North Carolina local time, including seasonal zone names.
+// Calendar-only source dates and aggregate reporting buckets retain their source timezone.
+function ownerEasternStamp(value=Date.now(),timeOnly=false){
+ const d=value instanceof Date?value:new Date(value);
+ if(!Number.isFinite(d.getTime()))return 'Not available';
+ const time={hour:'numeric',minute:'2-digit',hour12:true,timeZoneName:'short'};
+ return new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',...(timeOnly?{}:{month:'short',day:'numeric',year:'numeric'}),...time}).format(d);
+}
+
 let report,token='';
 let workspace=location.hash==='#googleControls'?'seo':'overview',ownerWorkspaceReady=false,offlineWorkspace=false;
 const workspaceNames={overview:'Overview',business:'Business & revenue',moderation:'Community reports',quality:'Data accuracy',security:'Account security',seo:'Google search visibility',speed:'Website speed & experience',traffic:'Website visits',geography:'Visitor locations',recovery:'Backup & recovery'};
@@ -551,7 +560,7 @@ async function loadSpeed(){
   const latest=data.reports[data.reports.length-1];
   const time=new Date(latest.recordedAt);
   if(!Number.isFinite(time.getTime()))throw Error('Invalid report timestamp.');
-  renderSpeed(latest.report,'Production benchmark · '+time.toLocaleString());
+  renderSpeed(latest.report,'Production benchmark · '+ownerEasternStamp(time));
   speedHistory=data.reports;drawSpeedTrend();
  }catch(err){if(token===proof&&request===speedRequest)el('speedStatus').textContent=err.message+' Manual import is available.';}
 }
@@ -579,7 +588,7 @@ function drawSpeedTrend(){
  const max=Math.max(...measured.map(r=>r.value),0.001);
  for(const row of rows){
   const block=node('div','',target);block.style.cssText='margin:12px 0;min-width:0';
-  node('p',new Date(row.time).toLocaleString()+' · '+(row.value===null?'Not measured':format(row.value)),block);
+  node('p',ownerEasternStamp(row.time)+' · '+(row.value===null?'Not measured':format(row.value)),block);
   if(row.value!==null){const track=node('div','',block);track.style.cssText='height:10px;background:#304256;border-radius:8px;overflow:hidden';const bar=node('div','',track);bar.style.cssText='height:100%;background:#40d9b0;width:'+Math.max(1,row.value/max*100)+'%';track.setAttribute('aria-hidden','true');}
  }
  if(measured.length>1){const first=measured[0].value,last=measured[measured.length-1].value;node('p','Latest vs earliest: '+(last===first?'unchanged':last<first?'lower (improved)':'higher (review needed)')+' · '+format(first)+' → '+format(last),target);}
@@ -643,7 +652,7 @@ function updateOverview(data,info){
  for(const [label,value] of [['Page views',views?fmt(views):'—'],['Estimated browsers',browsers?fmt(browsers):'—'],['Returning browsers',browsers?fmt(returning):'—'],['Min. average page time',n?'≥ '+Math.floor(seconds/n/60)+'m '+Math.floor(seconds/n%60)+'s':'—']]){
   const card=node('article','',root);node('small',label,card);node('strong',value,card);
  }
- el('overviewDate').textContent=today+' · Eastern time · today so far';el('overviewFresh').textContent=(info.persistence==='durable'?'Stored report':'Temporary report')+' · checked '+new Date(checkedAt||Date.now()).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';
+ el('overviewDate').textContent=today+' · Eastern time · today so far';el('overviewFresh').textContent=(info.persistence==='durable'?'Stored report':'Temporary report')+' · checked '+ownerEasternStamp(checkedAt||Date.now());
  el('overviewCompare').textContent='Yesterday: '+(prev?fmt(prev)+' recorded views':'no recorded views');
  const trend=el('overviewTrend');trend.replaceChildren();
  const dates=Array.from({length:7},(_,i)=>shift(today,i-6));
@@ -674,10 +683,10 @@ function show(data,label,labels={},liveInfo=null){
     ? 'Basic counts require a US country match. Visits without a match require opt-in. Basic counts exclude screen size and referral details.'
     : 'Basic collection settings unavailable.';
   el('trafficDay').textContent='Today · '+today+' ET · '+(views?views.toLocaleString()+' recorded views':'No views recorded yet');
-  el('trafficLatest').textContent=(latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+new Date(checkedAt).toLocaleTimeString('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'})+' ET';
+  el('trafficLatest').textContent=(latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+ownerEasternStamp(checkedAt,true);
   el('trafficNote').textContent=(liveInfo.persistence==='durable'?'':'Temporary data only. Stored totals could not be loaded. ')+'Missing events do not mean zero visits.';
   const w=liveInfo.writes;
-  const writeTime=t=>new Date(t).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET';
+  const writeTime=t=>ownerEasternStamp(t);
   el('trafficWrites').textContent=!w?'Storage diagnostics unavailable.':
    'Since server start · '+w.stored+' confirmed writes · '+w.unconfirmed+' unconfirmed · '+w.temporary+' memory only.'+
    (w.lastStored?' Last confirmed '+writeTime(w.lastStored)+'.':'')+
@@ -1017,7 +1026,7 @@ const office=(()=>{
  for(const name of categories){const b=button(tabs,name,()=>{tab=name;say('');setup();drawOffice()});b.dataset.officeTab=name;b.setAttribute('aria-pressed',String(tab===name));}
  $('editor').hidden=!Object.hasOwn(allowed,tab);
  if(tab==='History'){
- for(const h of state.history)node('p',new Date(h.time).toLocaleString()+' · '+h.action,rows)
+ for(const h of state.history)node('p',ownerEasternStamp(h.time)+' · '+h.action,rows)
  }else if(tab==='Health'){
  node('p','Collector responded at last sign-in or refresh. Check the latest build for missing internal links and town pages last checked over 7 days ago.',rows);
  button(rows,'Check town pages',async()=>{
@@ -1025,7 +1034,7 @@ const office=(()=>{
  if(!r.ok)throw Error();
  const data=await r.json();if(tab!=='Health')return;
  rows.replaceChildren();const problems=data.checks.filter(x=>x.broken.length||!x.checked||Date.parse(x.checked+' UTC')<Date.parse(shift(day(),-7)));
- node('p',data.checks.length+' towns · '+data.checks.reduce((a,c)=>a+c.links,0)+' link checks · '+problems.length+' towns to review · build '+new Date(data.built).toLocaleString(),rows);
+ node('p',data.checks.length+' towns · '+data.checks.reduce((a,c)=>a+c.links,0)+' link checks · '+problems.length+' towns to review · build '+ownerEasternStamp(data.built),rows);
  for(const x of problems){const a=node('article','',rows);link(a,inventory.towns[x.town],'https://nextnearby.onrender.com/'+x.town+'/');node('p','Last checked '+(x.checked||'unknown')+' · '+x.broken.length+' missing links '+x.broken.join(', '),a)}
  }catch{say('Could not retrieve the current town audit. Try again after deployment.')}
  });
@@ -1145,7 +1154,7 @@ const office=(()=>{
  conflict=remote.payload;$('cloudCopy').hidden=!conflict;
  throw Error('Versions differ. Nothing overwritten. Save both encrypted copies for review before reconciling manually.');
  }
- assertCurrent();remember();syncState.textContent=action+' · '+new Date().toLocaleString();
+ assertCurrent();remember();syncState.textContent=action+' · '+ownerEasternStamp();
  }catch(err){syncState.textContent=err.name==='OperationError'?'Cannot unlock cloud records with this key. Local records preserved.':err.message||'Sync incomplete. Check your backups.'}
  finally{busy=false;$('syncNow').disabled=false}
  };
@@ -1281,7 +1290,7 @@ async function seoLoad(){
  drawSeoActions();
  const cards=el('seoCards');cards.replaceChildren();
  for(const [label,value] of [['Sitemap targets',d.total],['Generated pages',d.generated],['Matching canonicals',d.canonicalCount??'—'],['Structured pages',d.structuredPages??'—'],['No inbound links',d.unlinked?.length??'—'],['Technical issues',d.issues.length],['Duplicate title groups',d.duplicateTitles.length]])seoMetric(cards,label,value.toLocaleString());
- el('seoStatus').textContent='Build audit · '+new Date(d.built).toLocaleString()+' · not Google indexing data.';
+ el('seoStatus').textContent='Build audit · '+ownerEasternStamp(d.built)+' · not Google indexing data.';
  const issues=el('seoIssues');issues.replaceChildren();
  if(d.bilingual){
   const b=d.bilingual,panel=node('section','',issues);node('h3','English and Spanish search coverage',panel);
@@ -1321,7 +1330,7 @@ async function seoLoad(){
 
  if(d.live){
  node('h3','Live website checks',issues);
- node('small',d.live.scope+' Checked '+new Date(d.live.checked).toLocaleString(),issues);
+ node('small',d.live.scope+' Checked '+ownerEasternStamp(d.live.checked),issues);
  if(Array.isArray(d.live.alerts)){
  node('h3','Performance alerts',issues);
  if(!d.live.alerts.length)node('p','No alerts in the latest check.',issues);
@@ -1369,7 +1378,7 @@ async function seoLoad(){
  for(const day of d.live.daily)node('p',day.day+' · '+day.checks+' checks · '+day.availability+'% successful · '+(day.meanMs??'—')+' ms average successful response',details);
  }
  for(const x of d.live.incidents||[])node('p',x.kind==='recovered'?'Recovered: '+x.path:'New incident: '+x.path,issues);
- if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const h of d.live.history)node('p',new Date(h.checked).toLocaleString()+' · '+h.available+' available · '+h.slow+' slow',log);}
+ if(d.live.history?.length){const log=node('details','',issues);node('summary','Recent availability and response history',log);for(const h of d.live.history)node('p',ownerEasternStamp(h.checked)+' · '+h.available+' available · '+h.slow+' slow',log);}
  }
  const probes=d.live.pages||[];if(probes.length){const detail=node('details','',issues);node('summary',probes.filter(p=>p.status===200&&p.valid!==false).length+' of '+probes.length+' page checks passed — details',detail);const list=node('div','',detail);list.id='seoProbeRows';for(const p of probes){const r=node('div','',list);r.className='nn-probe';node('strong',p.path,r);node('span',p.status===200&&p.valid!==false?'Passed':'Check needed',r);node('small',(p.status?'HTTP '+p.status:'Unavailable')+' · '+p.responseMs+' ms'+(p.valid===false?' · content check failed':'')+(p.responseMs>2000?' · slow response':''),r);}}
  }
@@ -1412,7 +1421,7 @@ function presentMonitor(data){
  if(data.incomplete)node('p','Preliminary data from '+data.incomplete+' · Pacific time.',box);
  if(!monitor){node('p','Index checks unavailable. Performance retrieval is separate.',box);return}
  const m=monitor.sitemap,urls=monitor.urls||[],failed=urls.filter(x=>x.status!==200||!x.verdict),ok=urls.filter(x=>x.status===200&&x.verdict==='PASS'),unknown=urls.filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS'&&/unknown to google/i.test(x.coverage||''));
- const when=s=>s?new Date(s).toLocaleString():'not reported';
+ const when=s=>s?ownerEasternStamp(s):'not reported';
  node('h3','Can people find your pages on Google?',box);
  const checkedAt=Date.parse(monitor.checked),validCheck=Number.isFinite(checkedAt),due=validCheck?checkedAt+21600000:null;
  const sync=node('article','',box);
@@ -1776,11 +1785,11 @@ async function googleLoad(report=true){
  for(const k of Object.keys(seoData))seoData[k]=Array.isArray(data[k])?data[k]:[];
  googleReportReady=true;presentMonitor(data);el('searchRange').value=seoMode==='simple'?'28':'180';
  el('seoFrom').value=seoMode==='simple'&&data.end?shift(data.end,-27):data.start;el('seoTo').value=data.end;
- reportStatus.textContent=data.start+' – '+data.end+' · Pacific time';reportStatus.title='Updated '+new Date(data.updated).toLocaleString()+'. Recent figures may change. Date filters affect daily metrics only; top lists cover the full loaded period.';seoDraw();
+ reportStatus.textContent='Updated '+ownerEasternStamp(data.updated)+' · Google dates: Pacific time';reportStatus.title=data.start+' – '+data.end+' (Google reporting dates). Recent figures may change. Date filters affect daily metrics only; top lists cover the full loaded period.';seoDraw();
  }catch(e){if(token!==owner)return;if(e.renew)renew=true;
  status.dataset.connected='false';
  status.textContent=renew?'Google reconnection required.':connected?'Google refresh unavailable.':e.message;
- reportStatus.textContent=e.message+(e.lastCheck?' Last saved indexing check '+new Date(e.lastCheck).toLocaleString()+'.':'')+(googleReportReady?' Previously loaded data remains visible.':'');seoDraw()}
+ reportStatus.textContent=e.message+(e.lastCheck?' Last saved indexing check '+ownerEasternStamp(e.lastCheck)+'.':'')+(googleReportReady?' Previously loaded data remains visible.':'');seoDraw()}
  finally{googleLoading=false;if(token===owner){googleControls(configured,connected,renew);el('googleCheck').disabled=false}}
 }
 el('googleConnect').onclick=async()=>{try{const d=await googleCall('connect');const u=new URL(d.url);if(u.origin!=='https://accounts.google.com')throw Error('Invalid authorization URL');location.assign(u.href)}catch(e){el('googleStatus').textContent=e.message}};
@@ -1799,7 +1808,7 @@ async function historyLoad(options){
   for(const n of [7,14,30,60,90])el('historyD'+n).disabled=!d.available.includes(n);
   const c=d.collection,note=c?'Collection: '+c.status+', '+c.saved+' day(s) added'+(c.reason?' ('+c.reason+')':'')+'. ':'';
   if(!d.stored){status.textContent=note+'No days saved yet. Select Collect now.';return}
-  status.textContent=note+d.stored+' Google days saved, '+d.first+' to '+d.last+'. Last collected '+new Date(d.collected).toLocaleString()+'.';
+  status.textContent=note+d.stored+' Google days saved, '+d.first+' to '+d.last+'. Last collected '+ownerEasternStamp(d.collected)+'.';
   if(!d.current){node('p','Choose a period. Unavailable ones need more saved days.',root);return}
   node('p','Showing '+d.current.from+' to '+d.current.to+' ('+d.current.stored+' of '+d.current.length+' days saved). '+(d.comparable?'Compared with '+d.previous.from+' to '+d.previous.to+'.':'No comparison: the earlier period is not fully saved.'),root);
   node('p','Only the top 50 searches and pages per day are kept. An item not listed may still have had traffic.',root);
@@ -1909,7 +1918,7 @@ async function dataHealthLoad(){
  const recoveryPanel=node('article','',root);
  node('h3','Source Recovery Intelligence',recoveryPanel);
  if(recovery?.status==='available'){
-  node('p','Last report: '+new Date(recovery.checkedAt).toLocaleString()+(recovery.stale?' · Outdated report':''),recoveryPanel);
+  node('p','Last report: '+ownerEasternStamp(recovery.checkedAt)+(recovery.stale?' · Outdated report':''),recoveryPanel);
   node('p',recovery.observedSources.toLocaleString()+' observed sources · '+recovery.recoveredInBatch.toLocaleString()+' recovered in latest batch',recoveryPanel);
   const labels={reachable:'Responding',not_found:'Missing document',redirect_review:'Replacement needs review',restricted_or_rate_limited:'Restricted or rate limited',server_error:'Server error',network_error:'Network error',method_unsupported:'Check method unsupported',http_error:'Other HTTP error'};
   for(const [key,label] of Object.entries(labels))node('p',label+': '+(recovery.statuses[key]??0).toLocaleString(),recoveryPanel);
@@ -1927,7 +1936,7 @@ async function dataHealthLoad(){
  const result=node('div','',panel);function draw(){result.replaceChildren();for(const item of quality.findings.filter(x=>!filter.value||x.kind===filter.value).slice(0,100)){const a=node('article','',result);node('h3',item.label+' · '+item.town,a);node('p',item.detail,a);if(item.ids.length)node('p','Record IDs: '+item.ids.join(', '),a);for(const [i,source] of (item.sources||[]).entries()){try{const url=new URL(source);if(!['http:','https:'].includes(url.protocol)||url.username||url.password)continue;const link=node('a','Review evidence '+(i+1),node('p','',a));link.href=url.href;link.target='_blank';link.rel='noopener noreferrer'}catch{}}}}
  filter.onchange=draw;draw();if(quality.truncated)node('p','Queue limited to first 500 signals; totals include all.',panel);
  }
- el('dataHealthStatus').textContent='Source report '+(d.sourceGenerated||'unknown')+' · town audit '+(d.townBuilt||'unknown')+' · retrieved '+new Date(d.asOf).toLocaleString()+'. Counts do not prove completeness.';dataHealthDraw();
+ el('dataHealthStatus').textContent='Source report '+(d.sourceGenerated||'unknown')+' · town audit '+(d.townBuilt||'unknown')+' · retrieved '+ownerEasternStamp(d.asOf)+'. Counts do not prove completeness.';dataHealthDraw();
  }catch{if(token===owner){el('sourceWarning').hidden=false;el('ownerSourceDetail').hidden=false;el('sourceWarning').textContent='Town information checks could not be refreshed.';overviewIssue('quality','Data accuracy report unavailable','quality');el('dataHealthStatus').textContent='Data health unavailable. Try refresh. Previous results, if any, remain visible.'}}
 }
 el('dataHealthRefresh').onclick=dataHealthLoad;el('dataHealthQuery').oninput=dataHealthDraw;
@@ -1943,7 +1952,7 @@ async function securityLoad(){
  const root=el('securityMetrics');root.replaceChildren();
  for(const [label,key] of [['Sign-in requests rejected','loginRejected'],['Verification requests rejected','codeRejected'],['Authentication requests limited','authThrottled'],['Authentication service unavailable','authUnavailable'],['Other protected requests rejected','denied'],['Other request limits','throttled'],['Oversized event requests','oversized'],['Server request errors','errors']])seoMetric(root,label,Number.isSafeInteger(d.counts?.[key])?d.counts[key].toLocaleString():'—');
  const note=node('p','These are request counts, not confirmed intrusions or distinct people. Counts reset when the server restarts.',root);note.style.gridColumn='1/-1';
- el('securityStatus').textContent='Current server process since '+new Date(d.started).toLocaleString()+'. '+(d.controls?.legacyLogin===true?'Temporary key login is enabled.':d.controls?.legacyLogin===false?'Temporary key login is disabled.':'Login mode unavailable.');
+ el('securityStatus').textContent='Current server process since '+ownerEasternStamp(d.started)+'. '+(d.controls?.legacyLogin===true?'Temporary key login is enabled.':d.controls?.legacyLogin===false?'Temporary key login is disabled.':'Login mode unavailable.');
  }catch{el('securityStatus').textContent='Security activity could not be loaded. Try refreshing.'}
 }
 el('securityRefresh').onclick=securityLoad;
@@ -1969,14 +1978,14 @@ async function infrastructureLoad(){
   seoMetric(root,'Regional eligibility',d.privacy?.edgeEligibility==='not_required_for_consent_only'?'Not used to enable collection':'Unknown');
   if(d.privacy?.legacySettingIgnored)seoMetric(root,'Legacy analytics setting','Ignored — consent still required');
   const backup=d.recovery?.snapshot;
-  const snapshotDate=v=>v?new Date(v).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'})+' ET':'Unavailable';
+  const snapshotDate=v=>v?ownerEasternStamp(v):'Unavailable';
   seoMetric(root,'Daily encrypted snapshot',snapshotDate(backup?.daily));
   seoMetric(root,'Monthly totals snapshot',snapshotDate(backup?.monthly));
   seoMetric(root,'Local restore check',({passed:'Passed · '+snapshotDate(backup?.verified),stale:'Snapshot over 26 hours old',missing:'Snapshot missing',disabled:'Schedule inactive',pending:'Latest snapshots not yet verified'})[backup?.status]||'Unavailable');
   seoMetric(root,'Independent recovery drill',states[d.recovery?.independentRestore]||'Unknown');
   seoMetric(root,'Session storage',d.session?.status==='reachable'?'Database reachable — MFA only':d.session?.status==='disabled'?'Process memory':states[d.session?.status]||'Unknown');
   seoMetric(root,'Server restart',d.session?.restartRequiresLogin===true?'Sign-in required':d.session?.restartRequiresLogin===false?'Configured for same-tab MFA — live test pending':'Unknown');
-  status.textContent='Checked '+new Date(d.checkedAt).toLocaleString()+'. Write counters cover the current process only.';
+  status.textContent='Checked '+ownerEasternStamp(d.checkedAt)+'. Write counters cover the current process only.';
  }catch{if(!locking&&token===proof&&id===infraRequest)status.textContent='Infrastructure check unavailable. No readiness conclusion can be drawn.'}
  finally{if(!locking&&token===proof&&id===infraRequest)el('infraRefresh').disabled=false}
 }
@@ -1994,9 +2003,9 @@ async function loadWayneArchive(){
   if(!r.ok)throw Error();
   const d=await r.json();
   if(locking||token!==current||id!==wayneRequest)return;
-  const when=d.lastSync?new Date(d.lastSync).toLocaleString('en-US',{timeZone:'America/New_York',dateStyle:'medium',timeStyle:'short'}):null;
+  const when=d.lastSync?ownerEasternStamp(d.lastSync):null;
   status.textContent=d.archives+' saved archives ('+d.bytes.toLocaleString('en-US')+' bytes). '+(when?
-   'Last successful sync on '+when+' ET. '+(d.outcome==='duplicate'?'Already stored. ':'New archive stored. ')+
+   'Last successful sync on '+when+'. '+(d.outcome==='duplicate'?'Already stored. ':'New archive stored. ')+
    'Latest archive has '+d.review+' excerpts. '+d.policy+' reviewed as policy or ordinance context. '+(d.unmatched-d.policy)+' other unmatched excerpts. '+(d.review-d.unmatched)+' remaining for review.':'No successful sync recorded.');
  }catch{if(!locking&&token===current&&id===wayneRequest)status.textContent='Archive status unavailable. Refresh to retry.'}
 }
@@ -2014,11 +2023,11 @@ async function municipalSyncLoad(){
   if(locking||token!==owner||requestId!==municipalSyncRequest)return;
   if(!Array.isArray(data.runs)||data.runs.length>30)throw Error();
   const lastWrite=data.runs.find(x=>x.mode==='write'&&x.status==='success');
-  status.textContent=lastWrite?'Last successful production sync among displayed runs: '+new Date(lastWrite.finished_at).toLocaleString():data.runs.length?'No successful production sync among the latest recorded runs.':'No synchronization runs recorded yet.';
+  status.textContent=lastWrite?'Last successful production sync among displayed runs: '+ownerEasternStamp(lastWrite.finished_at):data.runs.length?'No successful production sync among the latest recorded runs.':'No synchronization runs recorded yet.';
   for(const run of data.runs){
    const a=node('article','',root);
    node('h3',(run.mode==='write'?'Production sync':'Dry run')+' — '+(run.status==='success'?'Successful':'Failed'),a);
-   node('p','Finished: '+new Date(run.finished_at).toLocaleString(),a);
+   node('p','Finished: '+ownerEasternStamp(run.finished_at),a);
    const seconds=(Date.parse(run.finished_at)-Date.parse(run.started_at))/1000;
    if(Number.isFinite(seconds)&&seconds>=0)node('p','Duration: '+Math.round(seconds)+' seconds',a);
    for(const [key,label] of [['candidates','Candidates found'],['confirmed','Import confirmations (includes existing records)'],['conflicts','Conflicts isolated'],['duplicate_groups','Equivalent extra rows (Cumberland)'],['new_candidates','New candidates'],['changed_candidates','Changed candidates (review required)'],['unchanged_candidates','Unchanged candidates'],['not_observed_candidates','Not observed in current source scope (not proof of cancellation)']]){
@@ -2045,7 +2054,7 @@ async function municipalAlertsLoad(){
   for(const alert of d.alerts){
    const item=node('article','',root);node('h3','Municipal record changed',item);
    node('p',String(alert.source_key),item);
-   node('p','Detected: '+new Date(alert.detected_at).toLocaleString(),item);
+   node('p','Detected: '+ownerEasternStamp(alert.detected_at),item);
    if(Array.isArray(alert.changed_fields))for(const field of alert.changed_fields){
     if(!Object.hasOwn(labels,field))continue;
     node('h4',labels[field],item);
@@ -2088,7 +2097,7 @@ async function municipalAlertsLoad(){
       }catch{if(!locking&&token===owner&&requestId===municipalAlertRequest){message.textContent='Review not confirmed. Reopen the panel before retrying.';}}
      };
      node('h4','Recent review history',details);
-     for(const event of d.events){node('p',format(event.decision)+' — '+new Date(event.created_at).toLocaleString(),details);node('p',String(event.note),details);}
+     for(const event of d.events){node('p',format(event.decision)+' — '+ownerEasternStamp(event.created_at),details);node('p',String(event.note),details);}
     }catch{if(!locking&&token===owner&&requestId===municipalAlertRequest)details.textContent='Review history unavailable.';}
     finally{if(!locking&&token===owner&&requestId===municipalAlertRequest)manage.disabled=false;}
    };
@@ -2233,7 +2242,7 @@ async function developmentReviewLoad(){
      if(!data.events.length)node('p','No recorded review decisions.',timeline);
      for(const event of data.events){
       const entry=node('div','',timeline);
-      node('p',String(event.decision).replaceAll('_',' ')+' · '+new Date(event.created_at).toLocaleString(),entry);
+      node('p',String(event.decision).replaceAll('_',' ')+' · '+ownerEasternStamp(event.created_at),entry);
       node('p',String(event.note),entry);
      }
     }catch{if(current()){timeline.replaceChildren();node('p','Review history unavailable.',timeline);}}
@@ -2250,9 +2259,9 @@ el('developmentReviewRefresh').onclick=()=>{developmentReviewPage=1;developmentR
 el('developmentReviewCategory').onchange=el('developmentReviewFilter').onchange=el('developmentReviewRefresh').onclick;
 el('developmentReviewPrev').onclick=()=>{if(developmentReviewPage>1){developmentReviewPage--;developmentReviewLoad()}};
 el('developmentReviewNext').onclick=()=>{if(developmentReviewPage<400){developmentReviewPage++;developmentReviewLoad()}};
-async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+String(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).';overviewIssue('tips',rows.length?rows.length+' community reports to review':'','moderation');}catch{if(token===owner){el('tipsStatus').textContent='Queue unavailable.';overviewIssue('tips','Community review queue unavailable','moderation');}}}
+async function tipsLoad(){if(!token)return;const owner=token;el('tipsPanel').hidden=false;el('tipsStatus').textContent='Loading…';try{const r=await ownerFetch('/tips/list',{method:'POST',headers:{Authorization:'Bearer '+owner},cache:'no-store'});if(!r.ok)throw Error();const rows=await r.json();if(token!==owner||!Array.isArray(rows))return;const root=el('tipsRows');root.replaceChildren();for(const item of rows){const a=node('article','',root);node('h3',String(item.subject),a);node('p',String(item.town)+' · '+String(item.kind)+' · '+ownerEasternStamp(item.created_at),a);node('p',String(item.source),a);for(const decision of ['reviewed','rejected']){const b=node('button',decision==='reviewed'?'Mark reviewed':'Reject',a);b.type='button';b.onclick=async()=>{b.disabled=true;try{const response=await ownerFetch('/tips/review',{method:'POST',headers:{Authorization:'Bearer '+owner,'Content-Type':'application/json'},body:JSON.stringify({id:item.id,status:decision})});if(!response.ok)throw Error();await tipsLoad()}catch{el('tipsStatus').textContent='Review could not be saved.';b.disabled=false}}}}el('tipsStatus').textContent=rows.length+' pending reports (up to 100).';overviewIssue('tips',rows.length?rows.length+' community reports to review':'','moderation');}catch{if(token===owner){el('tipsStatus').textContent='Queue unavailable.';overviewIssue('tips','Community review queue unavailable','moderation');}}}
 el('tipsRefresh').onclick=tipsLoad;
-async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+new Date(d.started).toLocaleString()+' · refreshed '+new Date().toLocaleTimeString(),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0){ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+new Date().toLocaleString()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad()}catch(e){el('notice').textContent=e.message}}
+async function live(){try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();show(d.rows,'Live totals since '+ownerEasternStamp(d.started)+' · refreshed '+ownerEasternStamp(Date.now(),true),d.listings,d);await office(d.partners,d.cloud);ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0){ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+ownerEasternStamp()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad()}catch(e){el('notice').textContent=e.message}}
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
 const idle=15*60*1000;
 function authScreen(mode,heading,hint){
