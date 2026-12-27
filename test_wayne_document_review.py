@@ -1,6 +1,6 @@
 import unittest
 from unittest.mock import MagicMock, patch
-from wayne_document_review import candidates, classify, build, review, MAX_BYTES, discover_children
+from wayne_document_review import candidates, classify, build, review, MAX_BYTES, discover_children, reconcile
 URL = "https://www.waynegov.com/agenda.pdf"
 
 class ReviewTests(unittest.TestCase):
@@ -48,6 +48,18 @@ class ReviewTests(unittest.TestCase):
         result = build(snapshot, fake)
         self.assertEqual(len(result["documents"]), 3)
         self.assertFalse(result["publication_allowed"])
+
+    def test_reconcile(self):
+        hit = {"page": 1, "excerpt": "Proposed subdivision", "categories": ["residential"], "claim_verified": True}
+        a = {"url": URL, "source_ids": ["a"], "status": "extracted", "sha256": "same", "evidence": [hit]}
+        b = dict(a, url=URL+"?copy=1", source_ids=["b"])
+        c = dict(a, sha256="different")
+        groups = reconcile([a, b, c])
+        self.assertEqual(len(groups), 2)
+        self.assertEqual(groups[0]["source_ids"], ["a", "b"])
+        self.assertEqual(len(groups[0]["urls"]), 2)
+        self.assertEqual(len(groups[0]["evidence"]), 1)
+        self.assertFalse(groups[0]["evidence"][0]["claim_verified"])
 
     def test_size(self):
         opener = MagicMock()
