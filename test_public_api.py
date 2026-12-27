@@ -26,7 +26,9 @@ class PublicApiTests(unittest.TestCase):
                 return {"fields":[{"name":n} for n in public_api.LEE_FIELDS.split(",")]}
             return {"features":[{"attributes":{"OBJECTID":1,"Name":"Example retail","Type":"Commercial","Status":"Approved","Jurisdicti":"City of Sanford"}},{"attributes":{"OBJECTID":2,"Name":"Example office","Type":"Commercial","Status":"Approved","Jurisdicti":"Broadway"}},{"attributes":{"OBJECTID":3,"Name":"Example homes","Type":"Residential","Status":"Approved","Jurisdicti":"Sanford"}}]}
         self.assertEqual([p["name"] for p in public_api.fetch_lee("sanford",fetch)],["Example retail"])
-        self.assertEqual([p["name"] for p in public_api.fetch_lee("broadway",fetch)],["Example office"])
+        counts = {}
+        self.assertEqual([p["name"] for p in public_api.fetch_lee("broadway",fetch,diagnostics=counts)],["Example office"])
+        self.assertEqual(counts, {"rows_received":3,"other_jurisdiction":2,"accepted":1})
         self.assertEqual(public_api.fetch_lee("lee-county",fetch),[])
 
     def test_raleigh_permit_dedup_and_no_construction_inference(self):
@@ -60,7 +62,9 @@ class PublicApiTests(unittest.TestCase):
                 return {"features":[{"attributes":{"DISTRICT":"Fuquay-Varina"}},{"attributes":{"DISTRICT":"Fuquay Varina ETJ"}}]}
             seen.append(q["where"][0])
             return {"features":[{"attributes":{"OBJECTID":1,"DISTRICT":"Fuquay-Varina","PERMIT_NUMBER":"TEST-FV","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building","PROPOSED_USE":"Retail"}},{"attributes":{"OBJECTID":2,"DISTRICT":"Fuquay Varina ETJ","PERMIT_NUMBER":"TEST-ETJ","PERMIT_TYPE":"Commercial Building","WORK_CLASS":"New Building","PROPOSED_USE":"Retail"}}]}
-        rows=public_api.fetch_wake_permits("fuquay-varina",date(2026,12,20),fetch)
+        counts = {}
+        rows=public_api.fetch_wake_permits("fuquay-varina",date(2026,12,20),fetch,diagnostics=counts)
+        self.assertEqual(counts, {"rows_received":2,"district_or_permit_type_mismatch":1,"accepted":1})
         self.assertEqual([r["number"] for r in rows],["TEST-FV"])
         self.assertIn("2025-12-20",seen[0])
         with self.assertRaises(RuntimeError):

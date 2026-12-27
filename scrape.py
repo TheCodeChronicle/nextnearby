@@ -891,9 +891,10 @@ def run_town(slug, today):
         if pj == "none":  # this town has no machine-readable development map
             raise StopIteration
         import mebane
+        filter_counts = {}
         current = {"mebane_api": lambda: mebane.projects(today),
                    "morrisville_api": lambda: public_api.fetch_projects(checked=today),
-                   "lee_api": lambda: public_api.fetch_lee(slug, checked=today),
+                   "lee_api": lambda: public_api.fetch_lee(slug, checked=today, diagnostics=filter_counts),
                    "pittsboro_api": lambda: public_api.fetch_pittsboro(today, all_cases=True),
                    "fuquay_arcgis": lambda: devmap.fetch_projects(),
                    "apex_arcgis": lambda: apexmap.fetch_projects(),
@@ -917,6 +918,8 @@ def run_town(slug, today):
                 state["project_coverage"] = "review"
                 print(f"::warning::{len(issues)} Morrisville project names need source reconciliation. Retaining existing records.")
         merged, changes = (public_api.merge_preserving(prev, current, today) if pj in ('morrisville_api', 'lee_api', 'pittsboro_api') else devmap.merge(prev, current, today))
+        if pj == "lee_api":
+            print(f"Development map filtering totals: {filter_counts}")
         from collections import Counter
         print(f"development map: {len(current)} projects; groups={dict(Counter(p.get('group') for p in current))}; "
               f"statuses={dict(Counter(p['status'] for p in current))}")
@@ -948,7 +951,9 @@ def run_town(slug, today):
         old_permits = {k:v for k,v in prev.items() if v.get("source_adapter") == "wake_permits"}
         merged = {**old_permits, **merged}
         try:
-            permits = public_api.fetch_wake_permits(slug, today)
+            filter_counts = {}
+            permits = public_api.fetch_wake_permits(slug, today, diagnostics=filter_counts)
+            print(f"Permit filtering totals: {filter_counts}")
             fresh, _ = devmap.merge(old_permits, permits, today)
             merged.update(fresh)
             state["permit_coverage"] = "available" if permits else "empty_source"

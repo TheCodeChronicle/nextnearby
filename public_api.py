@@ -153,7 +153,12 @@ LEE_STATUS = {
     "completed":"completed", "complete":"completed", "construction":"under construction",
 }
 
-def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
+def _diagnostic_count(diagnostics, reason):
+    if diagnostics is not None:
+        diagnostics[reason] = diagnostics.get(reason, 0) + 1
+
+
+def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None, diagnostics=None):
     meta = fetch_fn(LEE + "?f=json")
     if not set(LEE_FIELDS.split(",")).issubset({f["name"] for f in meta.get("fields", [])}):
         raise RuntimeError("Lee development schema unavailable")
@@ -172,8 +177,10 @@ def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
             if oid is None or oid in seen:
                 raise RuntimeError("Invalid or repeated Lee record")
             seen.add(oid)
+            _diagnostic_count(diagnostics, "rows_received")
             jurisdiction = str(a.get("Jurisdicti") or "").strip().lower()
             if jurisdiction not in LEE_JURISDICTIONS[slug]:
+                _diagnostic_count(diagnostics, "other_jurisdiction")
                 continue
             name = str(a.get("Name") or "").strip()
             desc = str(a.get("Descriptio") or "").strip()
@@ -181,8 +188,16 @@ def fetch_lee(slug, fetch_fn=fetch_json, *, checked=None):
             status = LEE_STATUS.get(str(a.get("Status") or "").strip().lower(), "Status unknown")
             expanded = bool(checked and str(a.get("Project_Nu") or "").strip() and typ.lower() in
                             {"major subdivision","multi-family development","rezoning","mixed use"})
-            if not name or not (expanded or COMMERCIAL.search(name+" "+desc+" "+typ)) or EXCLUDED.search(name+" "+desc+" "+typ):
+            if not name:
+                _diagnostic_count(diagnostics, "missing_name")
                 continue
+            if not (expanded or COMMERCIAL.search(name+" "+desc+" "+typ)):
+                _diagnostic_count(diagnostics, "nonqualifying_use")
+                continue
+            if EXCLUDED.search(name+" "+desc+" "+typ):
+                _diagnostic_count(diagnostics, "excluded_use")
+                continue
+            _diagnostic_count(diagnostics, "accepted")
             group = use_group(name,desc,typ) if expanded else "business"
             if expanded and str(a.get("Status") or "").strip().lower() in {"under review","in review"}:
                 status = "under review"
@@ -281,7 +296,7 @@ def fetch_wake_county(today, fetch_fn=fetch_json):
     return [row for district in matches for row in _wake_district(district,today,fetch_fn)]
 
 
-def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
+def fetch_wake_permits(slug, today, fetch_fn=fetch_json, *, diagnostics=None):
     # Resolve only exact normalized official district labels, never postal cities.
     expected = WAKE_DISTRICTS[slug]
     norm = lambda value: re.sub(r"[^a-z0-9]", "", value.casefold())
@@ -296,12 +311,12 @@ def fetch_wake_permits(slug, today, fetch_fn=fetch_json):
         raise RuntimeError("Configured municipal permit district not present in county inventory")
     rows = {}
     for district in matches:
-        for row in _wake_district(district,today,fetch_fn):
+        for row in _wake_district(district,today,fetch_fn, diagnostics=diagnostics):
             rows[row["key"]] = row
     return list(rows.values())
 
 
-def _wake_district(district, today, fetch_fn):
+def _wake_district(district, today, fetch_fn, *, diagnostics=None):
     from datetime import timedelta
     from devmap import _day
     meta = fetch_fn(WAKE + "?f=json")
@@ -323,14 +338,27 @@ def _wake_district(district, today, fetch_fn):
             if oid is None or oid in seen:
                 raise RuntimeError("Wake permit pagination repeated")
             seen.add(oid)
+            _diagnostic_count(diagnostics, "rows_received")
             if a.get("DISTRICT") != district or a.get("PERMIT_TYPE") != "Commercial Building":
+                _diagnostic_count(diagnostics, "district_or_permit_type_mismatch")
                 continue
             num = str(a.get("PERMIT_NUMBER") or "").strip()
             use = str(a.get("PROPOSED_USE") or "").strip()
             work = str(a.get("WORK_CLASS") or "")
             raw = str(a.get("PERMIT_STATUS") or "").lower()
-            if not num or not COMMERCIAL.search(use) or EXCLUDED.search(use) or not re.search(r"new|addition|alteration|renovation",work,re.I) or re.search(r"void|cancel|withdraw|denied|expired",raw):
+            for excluded, reason in ((not num, "missing_permit_number"),
+                                     (not COMMERCIAL.search(use), "nonqualifying_use"),
+                                     (bool(EXCLUDED.search(use)), "excluded_use"),
+                                     (not re.search(r"new|addition|alteration|renovation",work,re.I), "nonqualifying_work"),
+                                     (bool(re.search(r"void|cancel|withdraw|denied|expired",raw)), "inactive_permit")):
+                if excluded:
+                    _diagnostic_count(diagnostics, reason)
+                    break
+            else:
+                reason = None
+            if reason is not None:
                 continue
+            _diagnostic_count(diagnostics, "accepted")
             issued, final = _day(a.get("ISSUE_DATE")), _day(a.get("FINALED_DATE"))
             status = "completed" if final else "approved" if issued else "proposed"
             key = "permit:wake:"+num.lower()
