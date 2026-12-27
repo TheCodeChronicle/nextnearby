@@ -1734,6 +1734,43 @@ el('municipalImport').onclick=async()=>{
  finally{municipalCheckActive=false;}
 };
 let evidenceHistoryRequest=0;
+async function inspectMunicipalEvidence(item,root,button,revision){
+ const proof=token;
+ if(!proof||locking||revision!==evidenceHistoryRequest)return;
+ if(!root.hidden){root.hidden=true;root.replaceChildren();button.textContent='View evidence';return}
+ root.hidden=false;root.replaceChildren();button.disabled=true;button.textContent='Loading evidence…';
+ try{
+  const r=await ownerFetch('/municipal-evidence/detail',{method:'POST',headers:{Authorization:'Bearer '+proof,'Content-Type':'application/json'},body:JSON.stringify({document_sha256:item.document_sha256}),cache:'no-store'});
+  if(!r.ok)throw Error('Evidence unavailable');
+  const d=await r.json();
+  if(locking||token!==proof||revision!==evidenceHistoryRequest||!root.isConnected)return;
+  const report=d.report;
+  if(d.publication_allowed!==false||d.document_sha256!==item.document_sha256||report?.document_sha256!==item.document_sha256||report.publication_allowed!==false||report.manual_review!==true||report.claim_verified!==false||!Array.isArray(report.records)||report.records.some(row=>!row||typeof row!=='object'||Array.isArray(row)||row.manual_review!==true||row.claim_verified!==false||row.publish===true))throw Error('Invalid evidence');
+  node('p','Full fingerprint: '+item.document_sha256,root).style.overflowWrap='anywhere';
+  node('p','Owner-supplied evidence. No claim has been independently verified.',root);
+  let offset=0;
+  const rows=node('div','',root),more=node('button','Show next 20 records',root);
+  more.type='button';
+  const fields=['name','town','jurisdiction','board','case_number','hearing_date','notice_date','date','kind','category','status','page','source_url','url','archive_source'];
+  function show(){
+   if(locking||token!==proof||revision!==evidenceHistoryRequest||!root.isConnected)return;
+   for(const row of report.records.slice(offset,offset+20)){
+    const details=document.createElement('details');rows.appendChild(details);
+    const heading=document.createElement('summary');heading.textContent=typeof row.name==='string'?row.name.slice(0,160):'Evidence record '+(offset+1);details.appendChild(heading);
+    for(const field of fields)if(typeof row[field]==='string'||typeof row[field]==='number'){
+     const value=node('p',field.replaceAll('_',' ')+': '+String(row[field]).slice(0,1000),details);value.style.overflowWrap='anywhere';
+    }
+    const pre=node('pre',JSON.stringify(row,null,2),details);pre.style.whiteSpace='pre-wrap';pre.style.overflowWrap='anywhere';pre.style.maxHeight='22rem';pre.style.overflow='auto';
+    offset++;
+   }
+   more.hidden=offset>=report.records.length;
+  }
+  more.onclick=show;show();
+  button.textContent='Hide evidence';
+ }catch{if(!locking&&token===proof&&revision===evidenceHistoryRequest&&root.isConnected){root.replaceChildren();node('p','Evidence could not be loaded. Close and retry.',root);button.textContent='Hide evidence';}}
+ finally{if(!locking&&token===proof&&revision===evidenceHistoryRequest&&root.isConnected)button.disabled=false;}
+}
+
 async function evidenceHistoryLoad(){
  const proof=token,revision=++evidenceHistoryRequest,root=el('evidenceHistoryRows'),status=el('evidenceHistoryStatus'),button=el('evidenceHistoryRefresh');
  root.replaceChildren();if(!proof||locking)return;
@@ -1754,6 +1791,9 @@ async function evidenceHistoryLoad(){
    node('p','Imported '+new Date(item.created_at).toLocaleString(),card);
    node('p','Fingerprint: '+item.document_sha256.slice(0,16)+'…',card);
    node('p','Private · Manual review required',card);
+   const view=node('button','View evidence',card);view.type='button';
+   const details=node('div','',card);details.hidden=true;
+   view.onclick=()=>inspectMunicipalEvidence(item,details,view,revision);
   }
   status.textContent=d.records.length?d.records.length+' retained reports displayed. Nothing published.':'No retained evidence reports yet.';
  }catch{if(!locking&&token===proof&&revision===evidenceHistoryRequest){root.replaceChildren();status.textContent='Evidence history could not be confirmed.';}}
