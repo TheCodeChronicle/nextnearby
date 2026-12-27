@@ -36,9 +36,7 @@ returns jsonb language plpgsql security invoker set search_path='' as $store$
 declare inserted boolean; identical boolean;
 begin
  if current_user <> 'service_role' then raise exception 'Forbidden' using errcode='42501'; end if;
- if p_document_sha256 is null or p_document_sha256 !~ '^[a-f0-9]{64}
-commit;
- or p_payload is null then raise exception 'Invalid evidence'; end if;
+ if p_document_sha256 is null or p_document_sha256 !~ '^[a-f0-9]{64}$' or p_payload is null then raise exception 'Invalid evidence'; end if;
  if (p_payload @> '{"schema_version":1,"publication_allowed":false,"claim_verified":false,"manual_review":true,"status":"review_required"}') is not true or (p_payload->>'document_sha256'=p_document_sha256) is not true or (p_payload->>'document_kind' in ('html','pdf')) is not true or not nn_municipal_evidence.valid_records(p_payload->'records') or octet_length(p_payload::text)>2000000 then raise exception 'Invalid evidence'; end if;
  insert into nn_municipal_evidence.reviews(document_sha256,payload) values(p_document_sha256,p_payload) on conflict(document_sha256) do nothing;
  inserted:=found;
