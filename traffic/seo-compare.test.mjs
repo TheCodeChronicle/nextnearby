@@ -28,3 +28,24 @@ test('small samples and conflicting signals',()=>{
  assert.equal(status({impressions:50,position:9},{impressions:20,position:4}),'mixed');
  assert.match(advice('pages',{impressions:100,position:14,ctr:0},'steady'),/first page/);
 });
+
+import {gaps} from './seo-compare.mjs';
+import {missingDays,daysBefore} from './seo-history.mjs';
+const now=Date.parse('2026-12-27T20:00:00Z');
+const saved=n=>Array.from({length:n},(_,i)=>({day:daysBefore(now,3+i),queries:[],pages:[]}));
+test('backfill window holds 90 days',()=>{
+ assert.equal(missingDays([],now,200).length,90);
+ assert(compare(saved(90),{days:90}).available.includes(90));
+});
+test('7, 14 and 30 day comparisons need both periods',()=>{
+ for(const n of [7,14,30]){
+  assert.equal(compare(saved(n*2),{days:n}).comparable,true);
+  assert.equal(compare(saved(n*2-1),{days:n}).comparable,false);
+ }
+});
+test('gaps are grouped and explained',()=>{
+ assert.deepEqual(gaps(saved(90),now),[]);
+ const out=gaps(saved(30),now);
+ assert.equal(out.length,1);assert.equal(out[0].days,60);assert.equal(out[0].reason,'not collected yet');
+ assert.match(gaps([],now).at(-1).reason,/^recent/);
+});

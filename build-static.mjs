@@ -692,7 +692,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    linkList([[id,r.place+' town guide'],['businesses/locations/'+id,'Business records in '+r.place],['project-index/'+id,'Municipal project records in '+r.place],...related.map(x=>['businesses/'+x.id,x.label+' — '+x.state])]));
  }
  // Source-backed discovery improvements: use actual published records, never inferred openings.
- const localPriority=priority.filter(id=>towns[id]&&urls.has(publicUrl(id+'/')));
+ const localPriority=[...new Set([...priority,'cary','chapel-hill'])].filter(id=>towns[id]&&urls.has(publicUrl(id+'/')));
  const localHighlights=localPriority.map(id=>{
   const business=recordGroups.get(id)||[],projects=byLocation.get(id)||[];
   const featured=business.find(r=>['coming_soon','announced','approved','under_review','proposed'].includes(r.status))||business[0];
@@ -756,6 +756,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   else{bilingual.english++;if(!languageRoutes.has('/es'+route))bilingual.untranslatedEnglish++;}
  }
  audit.bilingual=bilingual;
+ bilingual.metadata=[];
+ const descriptionIssue=(route,issue)=>{
+  languageIssue(route,issue);
+  if(bilingual.metadata.length<100)bilingual.metadata.push({route,issue});
+ };
  const descriptionRoutes=new Map();
  const contentRows=[];
  const contentOpportunities={shortTitles:[],longTitles:[],shortDescriptions:[],longDescriptions:[],duplicateDescriptions:[],deepPages:[]};
@@ -786,6 +791,12 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    for(const [code,route] of [['en',enRoute],['es',esRoute],['x-default',enRoute]]){
     const tags=alternates.filter(x=>x.hreflang.toLowerCase()===code);
     if(tags.length!==1||tags[0].href!==base+route)languageIssue(u.pathname,'Missing, duplicate or incorrect '+code+' language alternate');
+   }
+   if(spanish){
+    const text=h=>(metaTags(h,'name','description')[0]?.content||'').trim();
+    const english=fileFor(new URL(base+enRoute)),es=text(html);
+    if(!es)descriptionIssue(u.pathname,'Spanish description missing');
+    else if(english&&fs.existsSync(english)&&es===text(readFileSync(english,'utf8')))descriptionIssue(u.pathname,'Spanish description is the same as English');
    }
    const langCanon=canonicals(html);
    if(langCanon.length!==1||langCanon[0].href!==href)languageIssue(u.pathname,'Language canonical mismatch');

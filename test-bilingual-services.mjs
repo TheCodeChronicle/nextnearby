@@ -38,7 +38,7 @@ test('localized campaign report preserves names and clears stale counts',async()
  const nodes={},events={};
  const get=id=>nodes[id]??={add(){},setAttribute(){},querySelector:()=>({})};
  const window={nnTranslate:v=>ui[v]??v,addEventListener:(k,f)=>events[k]=f};
- vm.runInNewContext(readFileSync('docs/advertise/partners.js','utf8').replace('/*CONFIG*/null','{"towns":{},"founders":[],"placements":[]}'),{document:{getElementById:get,addEventListener(){}},window,location:{hash:''}});
+ vm.runInNewContext(readFileSync('docs/advertise/partners.js','utf8').replace('/*CONFIG*/null','{"towns":{},"founders":[],"placements":[]}'),{document:{getElementById:get,addEventListener(){}},window,location:{hash:''},Option:class{constructor(text,value){this.text=text;this.value=value}}});
  const open=value=>get('file').onchange({target:{files:[{size:100,text:async()=>JSON.stringify(value)}]}});
  await open({format:'nextnearby-partner-1',name:'Home',period:'Test',displays:10,clicks:1});
  assert.match(get('stats').textContent,/^Home · Test · 10 visualizaciones · 1 clic/);

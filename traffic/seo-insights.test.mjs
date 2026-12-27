@@ -24,3 +24,11 @@ test('lost verdicts persist until the page passes again',()=>{
  assert.equal(lostPages({lost},[{path:'/a/',status:429}],'t2').length,1);
  assert.equal(lostPages({lost},[{path:'/a/',status:200,verdict:'PASS'}],'t3').length,0);
 });
+
+test('metadata alerts cover both languages',()=>{
+ const audit={issues:[{route:'/a/',issue:'Missing title'}],bilingual:{english:10,untranslatedEnglish:4,issues:[],metadata:[{route:'/es/a/',issue:'Spanish description missing'}]}};
+ const ids=insights({snapshot:null,history:[],audit}).alerts.map(a=>a.id);
+ for(const id of ['metadata','spanish','untranslated'])assert(ids.includes(id));
+ assert(!ids.includes('language'));
+ assert(insights({snapshot:null,history:[],audit:null}).alerts.some(a=>a.id==='audit'));
+});

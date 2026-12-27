@@ -1,6 +1,6 @@
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
 import {collectHistory,readHistory} from './seo-history.mjs';
-import {compare} from './seo-compare.mjs';
+import {compare,gaps} from './seo-compare.mjs';
 import {insights} from './seo-insights.mjs';
 import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
@@ -128,13 +128,16 @@ export async function google(req,res){
  if(req.url==='/google/history'){
   const options=await body(req);
   const collection=options.collect===true?await history():undefined;
-  return reply(200,{collection,...compare(await readHistory(request),options)});
+  const rows=await readHistory(request);
+  const empty=rows.filter(r=>!r.queries?.length&&!r.pages?.length).map(r=>r.day).sort();
+  return reply(200,{collection,gaps:gaps(rows),empty,...compare(rows,options)});
  }
  if(req.url==='/google/insights'){
   const options=await body(req);
   // A failed read is itself reported as an alert.
-  const [saved,summary,rows]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null)]);
-  return reply(200,insights({snapshot:summary,history:rows,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
+  const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null),
+   request(property+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){
  if(busy||inflight)return reply(409,{});

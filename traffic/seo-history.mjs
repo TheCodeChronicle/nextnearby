@@ -10,7 +10,7 @@ export function daysBefore(now,n){
 // Newest first. Recent days are skipped until Google's figures have settled.
 export function missingDays(stored,now,limit=PER_RUN){
  const have=new Set(stored),out=[];
- for(let n=SETTLE_DAYS;n<=BACKFILL_DAYS&&out.length<limit;n++){const d=daysBefore(now,n);if(!have.has(d))out.push(d)}
+ for(let n=SETTLE_DAYS;n<SETTLE_DAYS+BACKFILL_DAYS&&out.length<limit;n++){const d=daysBefore(now,n);if(!have.has(d))out.push(d)}
  return out;
 }
 export function compact(rows){

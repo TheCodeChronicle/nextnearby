@@ -18,7 +18,7 @@ function sum(rows,from,to){
  for(const r of rows)if(r.day>=from&&r.day<=to)for(const x of r.pages||[]){clicks+=x.clicks;impressions+=x.impressions;weighted+=x.position*x.impressions}
  return {clicks,impressions,ctr:impressions?100*clicks/impressions:null,position:impressions?weighted/impressions:null};
 }
-export function insights({snapshot,history,renew=false,scheduled=false,now=Date.now()},options={}){
+export function insights({snapshot,history,renew=false,scheduled=false,audit,now=Date.now()},options={}){
  const days=[1,7,30].includes(options.days)?options.days:7;
  const drop=bound(options.drop,10,90,30),minimum=bound(options.minimum,20,100000,100);
  const alerts=[],add=(id,severity,title,detail)=>alerts.push({id,severity,title,detail});
@@ -36,6 +36,7 @@ export function insights({snapshot,history,renew=false,scheduled=false,now=Date.
    if(kind==='canonical')add('canonical:'+x.path,'medium','Canonical address differs',x.path);
   }
  }
+ metadataAlerts(audit,add);
  const report={days,current:null,previous:null,pages:[],keywords:[]};
  if(!history)add('history','high','Search history unavailable','The history table could not be read.');
  else if(!history.length)add('history','high','No search history saved','Use Collect now in the history section.');
@@ -68,6 +69,17 @@ export function insights({snapshot,history,renew=false,scheduled=false,now=Date.
  const order={high:0,medium:1,low:2};
  alerts.sort((a,b)=>order[a.severity]-order[b.severity]);
  return {alerts:alerts.slice(0,50),total:alerts.length,report,text:markdown(report,alerts)};
+}
+// Metadata findings from the published build audit. undefined means not requested; null means unreadable.
+function metadataAlerts(audit,add){
+ if(audit===undefined)return;
+ if(!Array.isArray(audit?.issues)||!audit.bilingual){add('audit','low','Metadata audit unavailable','The published page audit could not be read.');return}
+ const group=(id,title,rows)=>{if(rows.length)add(id,'medium',title,rows.length+' finding(s), including '+rows.slice(0,3).map(x=>x.route+' ('+x.issue+')').join('; ')+'.')};
+ group('metadata','Titles or descriptions are missing',audit.issues.filter(x=>/^Missing (title|description)$/.test(x.issue)));
+ group('language','Language tags need fixing',audit.bilingual.issues||[]);
+ group('spanish','Spanish descriptions need attention',audit.bilingual.metadata||[]);
+ const untranslated=audit.bilingual.untranslatedEnglish;
+ if(untranslated>0)add('untranslated','low','English pages without a Spanish page',untranslated+' of '+audit.bilingual.english+' English sitemap pages.');
 }
 function markdown(r,alerts){
  const figures=x=>x?x.from+' to '+x.to+': '+x.clicks+' clicks, '+x.impressions+' impressions, '+(x.ctr===null?'no':x.ctr.toFixed(1)+'%')+' CTR, average position '+(x.position===null?'unavailable':x.position.toFixed(1)):'Not enough saved days';

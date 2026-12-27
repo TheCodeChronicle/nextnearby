@@ -17,6 +17,19 @@ function totals(rows,key){
  for(const t of out.values()){t.ctr=t.impressions?100*t.clicks/t.impressions:null;t.position=t.impressions?t.weighted/t.impressions:null;delete t.weighted;t.best??=0;t.latest??=0}
  return out;
 }
+import {daysBefore,BACKFILL_DAYS,SETTLE_DAYS,EMPTY_FINAL_DAYS} from './seo-history.mjs';
+// Why dates in the 90-day window have no saved row, grouped into consecutive ranges.
+export function gaps(stored,now=Date.now()){
+ const have=new Set((Array.isArray(stored)?stored:[]).map(r=>r?.day)),out=[];
+ for(let n=SETTLE_DAYS+BACKFILL_DAYS-1;n>=SETTLE_DAYS;n--){
+  const day=daysBefore(now,n);if(have.has(day))continue;
+  const reason=n<=EMPTY_FINAL_DAYS?'recent: not collected yet, or Google has no final figures':'not collected yet';
+  const prior=out.at(-1);
+  if(prior&&prior.reason===reason&&shift(prior.to,1)===day){prior.to=day;prior.days++}
+  else out.push({from:day,to:day,days:1,reason});
+ }
+ return out;
+}
 export function status(now,before){
  if(!before)return 'new';
  if(!now)return 'missing';
