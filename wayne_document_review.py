@@ -143,7 +143,7 @@ def reconcile(documents):
     return [dict(g, urls=sorted(g["urls"]), source_ids=sorted(g["source_ids"]),
                  evidence=list(g["evidence"].values())) for g in groups.values()]
 
-def build(snapshot, fetch=review):
+def build(snapshot, fetch=review, previous=None):
     rows = candidates(snapshot)
     queue = [(row, 0) for row in rows]
     seen = {row["url"] for row in rows}
@@ -162,22 +162,45 @@ def build(snapshot, fetch=review):
                     queue.append(({"url": url, "source_ids": row["source_ids"],
                                    "discovered_from": row["url"]}, depth + 1))
     unique = reconcile(documents)
+    previous = previous or {}
+    if previous and previous.get("publication_allowed") is not False:
+        raise ValueError("Invalid previous review")
+    prior_rows = previous.get("review_groups")
+    if prior_rows is None:
+        prior_rows = reconcile(previous.get("documents", []))
+    failed = {s["id"] for s in snapshot["sources"] if s.get("status") not in ("scanned", "excluded")}
+    incomplete = bool(failed or queue or any(r.get("status") not in ("extracted", "html_discovered") for r in documents))
+    current_hashes = {g["sha256"] for g in unique}
+    retained = {}
+    if incomplete or not unique:
+        for g in prior_rows + previous.get("retained_review_groups", []):
+            if g["sha256"] not in current_hashes:
+                retained[g["sha256"]] = dict(g, evidence_freshness="stale", claim_verified=False,
+                    evidence=[dict(h, claim_verified=False) for h in g["evidence"]])
     return {"publication_allowed": False, "candidate_count": len(rows),
             "deferred_count": len(queue), "documents": documents,
             "unique_pdf_count": len(unique),
             "unique_evidence_count": sum(len(g["evidence"]) for g in unique),
-            "review_groups": unique}
+            "review_groups": unique,
+            "collection_status": "partial" if incomplete else ("empty" if not unique else "current"),
+            "failed_source_ids": sorted(failed),
+            "retained_review_groups": list(retained.values()),
+            "retained_pdf_count": len(retained)}
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--snapshot", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--previous", type=Path)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     if args.output.resolve() == root or root in args.output.resolve().parents:
         raise SystemExit("Output must be outside repository")
-    report = build(json.loads(args.snapshot.read_text()))
+    report = build(json.loads(args.snapshot.read_text()), previous=json.loads(args.previous.read_text()) if args.previous else None)
     args.output.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    print("Collection status:", report["collection_status"])
+    print("Retained stale PDFs:", report["retained_pdf_count"])
+    print("Failed sources:", len(report["failed_source_ids"]))
     print("Unique PDF documents:", report["unique_pdf_count"])
     print("Unique evidence matches:", report["unique_evidence_count"])
     for row in report["documents"]:
