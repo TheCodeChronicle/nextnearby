@@ -117,6 +117,8 @@ try:
             page.locator("#ownerTaskList button").filter(has=page.get_by_text(name, exact=True)).click()
             assert page.locator("#ownerTaskHeading").inner_text()==name
             assert page.locator("#ownerTaskList").is_hidden()
+            assert page.locator("#ownerTaskHeading svg.owner-menu-icon").count()==1
+            assert page.locator("#ownerReportNav").is_visible()
         open_workspace("traffic")
         open_task("Daily visitor activity")
         assert page.locator("#range").input_value()=="1"
@@ -145,6 +147,9 @@ try:
         print("PASS Eastern today, yesterday, missing data and chart contrast layout")
         assert not page.locator("#manualSetup").text_content()
         assert page.evaluate("!Object.keys(localStorage).some(k=>localStorage[k].includes(token))")
+        assert page.locator("#lock").is_hidden()
+        page.locator("#ownerActionsMenu > summary").click()
+        assert page.locator("#lock").is_visible()
         page.locator("#lock").click()
         page.locator("#ownerEmail").wait_for()
         page.locator("#forgot").click()
