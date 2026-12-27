@@ -1,9 +1,10 @@
 name: Aberdeen archive review
 on:
+  workflow_dispatch:
   push:
     branches: [nn-aberdeen-agenda-review]
   pull_request:
-    paths: [aberdeen_archive.py, test_aberdeen_archive.py, .github/workflows/aberdeen-archive-review.yml]
+    paths: [aberdeen_archive.py, test_aberdeen_archive.py, municipal_snapshot_import.py, test_municipal_snapshot_import.py, .github/workflows/aberdeen-archive-review.yml]
 permissions:
   contents: read
 jobs:
@@ -14,9 +15,9 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m unittest -v test_aberdeen_archive
+      - run: python3 -m unittest -v test_aberdeen_archive test_municipal_snapshot_import
       - name: Validate official archives (review only)
-        if: github.event_name == 'push'
+        if: github.event_name == 'workflow_dispatch'
         run: |
           python3 - <<'PY'
           from urllib.request import Request, build_opener, HTTPRedirectHandler
