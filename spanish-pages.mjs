@@ -44,7 +44,7 @@ export function publishSpanish({base,urls,esc,records,projects}){
   });
   const translated=text=>{
    const key=text.trim().replaceAll('&amp;','&').replaceAll('&rarr;','→').replaceAll('&rsaquo;','›').replaceAll('&rsquo;','’').replaceAll('&middot;','·').replaceAll('&#39;',"'");
-   if(record&&key===record.name)return text;
+   if(record&&(text.trim()===esc(record.name)||key===record.name))return text;
    const value=Object.hasOwn(ui,key)?ui[key]:Object.hasOwn(stages,key)?stages[key]:formatSpanish(key);
    if(value)return text.replace(text.trim(),()=>esc(value));
    if(key.includes(' · ')){
@@ -53,9 +53,15 @@ export function publishSpanish({base,urls,esc,records,projects}){
    }
    return text;
   };
+  let inRecordHeading=false;
   let html=source.replace(/<noscript>.*?<\/noscript>/gs,'').replace(/<title>.*?<\/title>|<meta\b[^>]*(?:name="description"|property="og:[^"]+")[^>]*>|<link\b[^>]*rel="(?:canonical|alternate)"[^>]*>|<script type="application\/ld\+json">.*?<\/script>/gs,'')
    .replace(/<(script|style)\b[^>]*>.*?<\/\1>|<[^>]+>|[^<]+/gs,part=>{
-    if(!part.startsWith('<'))return translated(part);
+    if(record&&/^<h1\b/i.test(part)){
+     inRecordHeading=true;
+     return /\btranslate=/.test(part)?part:part.replace(/^<h1/i,'<h1 translate="no"');
+    }
+    if(/^<\/h1>/i.test(part))inRecordHeading=false;
+    if(!part.startsWith('<'))return inRecordHeading?part:translated(part);
     if(part.startsWith('<style'))return part;
     return rewrite(part).replace(/(aria-label|placeholder)="([^"]+)"/g,(_,k,v)=>k+'="'+translated(v)+'"');
    }).replace('lang="en"','lang="es"')

@@ -31,6 +31,14 @@
  const original=new WeakMap();
  const controls=[];
  /*patterns*/
+ // Preserve the supplied spelling in both site and browser translation.
+ const nameSelector='.nn-business-name,.nn-head strong,.nn-card .nn-head b,.nn-card h3,#watch-list h3,[data-business-name],[itemprop="name"],.nn-development-card h2,[data-search] h2,.nn-head a[href*="/businesses/"]'+(recordPage?',main h1':'');
+ function preserveName(el){
+  const name=el?.closest(nameSelector);
+  if(!name)return false;
+  if(name.getAttribute('translate')!=='no')name.setAttribute('translate','no');
+  return true;
+ }
  const protectedArea='.nn-languages,[translate=no],.wordmark,script,style,noscript,textarea,code,pre,[contenteditable=true],#town option:not([value=""]),#compare-a option:not([value=""]),#compare-b option:not([value=""]),.nn-development-town,.nn-town,.nn-development-card h2,[data-search] h2,.nn-business-name,.nn-head strong,.nn-card .nn-head b,.nn-card h3,#watch-list h3';
  const attributes=new WeakMap();
  const hrefs=new WeakMap();
@@ -44,6 +52,7 @@
  }
  function translate(n){
   const el=n.parentElement;
+  if(preserveName(el))return;
   if(recordPage&&el?.closest('h1,nav[aria-label="Breadcrumb"] a:last-child,nav[aria-label="Ruta de navegación"] a:last-child'))return;
   if(el?.matches('a[href^="/businesses/"]')&&el.closest('.nn-head'))return;
   if(!el||!n.data.trim()||el.closest(protectedArea))return;
@@ -97,6 +106,7 @@
  }
  function decorate(el){
   link(el);
+  if(preserveName(el))return;
   for(const key of ['aria-label','placeholder','title','alt']){
    if(!el.hasAttribute(key))continue;
    if(!attributes.has(el))attributes.set(el,{});

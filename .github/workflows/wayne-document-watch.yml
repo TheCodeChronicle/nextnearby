@@ -117,7 +117,7 @@ jobs:
   # Separate job: only this one can mint an identity token, and it never parses PDFs.
   sync:
     needs: monitor
-    if: github.ref == 'refs/heads/main' && vars.NN_SYNC_URL != ''
+    if: github.ref == 'refs/heads/main' && vars.NN_WAYNE_SYNC_DISABLED != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -133,5 +133,5 @@ jobs:
           path: ${{ runner.temp }}/research
       - name: Synchronize verified archive
         env:
-          NN_SYNC_URL: ${{ vars.NN_SYNC_URL }}
+          NN_SYNC_URL: https://nextnearby-traffic.onrender.com/research-sync/wayne
         run: python3 wayne_research_sync.py --archive "$RUNNER_TEMP/research/wayne-research-archive.json"
