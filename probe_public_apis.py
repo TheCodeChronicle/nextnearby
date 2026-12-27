@@ -76,7 +76,46 @@ def harnett_planning():
     except Exception as e:
         print(json.dumps({"harnett_planning_error":type(e).__name__}))
 
+def wake_fuquay_use_probe(fetch_fn=fetch_json, today=None):
+    """Inspect only official use categories and aggregate counts; no permit identities."""
+    from datetime import date, timedelta
+    from collections import Counter
+    today = today or date.today()
+    since = (today - timedelta(days=365)).isoformat()
+    where = ("DISTRICT = 'Fuquay Varina' AND PERMIT_TYPE = 'Commercial Building' "
+             f"AND APPLICATION_DATE >= TIMESTAMP '{since} 00:00:00'")
+    categories = Counter()
+    for offset in range(0, 20000, 250):
+        q = urlencode({"where":where,"outFields":"PROPOSED_USE,WORK_CLASS",
+                       "returnGeometry":"false","orderByFields":"OBJECTID ASC",
+                       "resultOffset":offset,"resultRecordCount":250,"f":"json"})
+        data = fetch_fn(SOURCES["wake"]+"/query?"+q)
+        if "error" in data or not isinstance(data.get("features"),list):
+            raise RuntimeError("Fuquay permit category query unavailable")
+        features = data["features"]
+        for feature in features:
+            a = feature.get("attributes") or {}
+            # Classify rather than print arbitrary upstream text.
+            from public_api import COMMERCIAL, EXCLUDED
+            use = str(a.get("PROPOSED_USE") or "").strip()
+            work = str(a.get("WORK_CLASS") or "").strip()
+            import re
+            label = ("missing_use" if not use else "excluded_use" if EXCLUDED.search(use)
+                     else "recognized_use" if COMMERCIAL.search(use) else "unrecognized_use")
+            work_group = "qualifying_work" if re.search(r"new|addition|alteration|renovation",work,re.I) else "other_work"
+            categories[label+" / "+work_group] += 1
+        if not data.get("exceededTransferLimit") and len(features)<250:
+            return dict(categories)
+        if not features:
+            raise RuntimeError("Incomplete Fuquay permit category query")
+    raise RuntimeError("Fuquay permit category query safety limit")
+
+
 def main():
+    try:
+        print(json.dumps({"fuquay_permit_use_diagnostic":wake_fuquay_use_probe()}))
+    except Exception as e:
+        print(json.dumps({"fuquay_permit_use_error":type(e).__name__}))
     harnett_planning()
     dashboard_layers()
     for name, url in SOURCES.items():
