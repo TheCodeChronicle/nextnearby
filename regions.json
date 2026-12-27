@@ -413,6 +413,30 @@
         "Randolph",
         "Wake"
       ]
+    },
+    {
+      "id": "nc-wayne",
+      "name": "Goldsboro / Wayne County",
+      "state": "NC",
+      "country": "US",
+      "status": "planned",
+      "priority": "high",
+      "coverage_note": "Directory and research staging; live municipal feeds not yet verified.",
+      "coverage_counties": [
+        "Wayne"
+      ],
+      "place_ids": [
+        "nc-eureka",
+        "nc-fremont",
+        "nc-goldsboro",
+        "nc-mount-olive",
+        "nc-pikeville",
+        "nc-seven-springs",
+        "nc-walnut-creek"
+      ],
+      "additional_boundary_counties": [
+        "Duplin"
+      ]
     }
   ],
   "geography_sources": [
@@ -3118,6 +3142,112 @@
       "regions": [
         "nc-charlotte"
       ]
+    },
+    "nc-eureka": {
+      "name": "Eureka",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-fremont": {
+      "name": "Fremont",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-goldsboro": {
+      "name": "Goldsboro",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-mount-olive": {
+      "name": "Mount Olive",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne",
+        "Duplin"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-pikeville": {
+      "name": "Pikeville",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-seven-springs": {
+      "name": "Seven Springs",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
+    },
+    "nc-walnut-creek": {
+      "name": "Walnut Creek",
+      "type": "municipality",
+      "primary_county": "Wayne",
+      "counties": [
+        "Wayne"
+      ],
+      "regions": [
+        "nc-wayne"
+      ],
+      "county_evidence": {
+        "source": "https://www.waynegov.com/585/Wayne-County-Communities",
+        "basis": "County roster and existing statewide municipal dataset"
+      }
     }
   }
 }

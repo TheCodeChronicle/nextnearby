@@ -1,0 +1,27 @@
+{
+  "as_of": "2026-12-26",
+  "publication_allowed": false,
+  "records": [
+    {
+      "name": "QT Corporation manufacturing facility",
+      "jurisdiction": "Goldsboro",
+      "category": "industrial",
+      "reported_stage": "Announced; construction and opening require verification",
+      "source": "https://blog.ncgtpedr.com/ncgtpedr-news/qt-corporation-announces-major-manufacturing-expansion-in-wayne-county",
+      "description": "Regional economic development announcement describes a new facility at Park East Industrial Park and 188 projected jobs.",
+      "description_es": "El anuncio regional de desarrollo económico describe una nueva planta en Park East Industrial Park y 188 empleos previstos.",
+      "opening_verified": false
+    },
+    {
+      "name": "Prolec GE Waukesha expansion",
+      "jurisdiction": "Goldsboro",
+      "category": "industrial",
+      "reported_stage": "Groundbreaking reported; current construction status requires verification",
+      "event_date": "2026-03-17",
+      "source": "https://www.prolec.energy/news/prolec-ge-waukesha-breaks-ground-on-major-expansion-in-wayne-county/",
+      "description": "The company reported the start of a $140 million expansion and plans for 330 additional jobs.",
+      "description_es": "La empresa anunció el inicio de una ampliación de 140 millones de dólares y planes para crear 330 empleos adicionales.",
+      "opening_verified": false
+    }
+  ]
+}
