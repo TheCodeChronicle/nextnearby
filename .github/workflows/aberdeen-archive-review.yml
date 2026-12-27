@@ -4,7 +4,7 @@ on:
   push:
     branches: [nn-aberdeen-agenda-review]
   pull_request:
-    paths: [aberdeen_archive.py, test_aberdeen_archive.py, municipal_snapshot_import.py, test_municipal_snapshot_import.py, municipal_pdf_import.py, test_municipal_pdf_import.py, .github/workflows/aberdeen-archive-review.yml]
+    paths: [aberdeen_archive.py, test_aberdeen_archive.py, municipal_snapshot_import.py, test_municipal_snapshot_import.py, municipal_pdf_import.py, test_municipal_pdf_import.py, municipal_document_import.py, test_municipal_document_import.py, .github/workflows/aberdeen-archive-review.yml]
 permissions:
   contents: read
 jobs:
@@ -17,7 +17,7 @@ jobs:
           persist-credentials: false
       - name: Install PDF extraction engine
         run: sudo apt-get install -y poppler-utils
-      - run: python3 -m unittest -v test_aberdeen_archive test_municipal_snapshot_import test_municipal_pdf_import
+      - run: python3 -m unittest -v test_aberdeen_archive test_municipal_snapshot_import test_municipal_pdf_import test_municipal_document_import
       - name: Validate official archives (review only)
         if: github.event_name == 'workflow_dispatch'
         run: |
