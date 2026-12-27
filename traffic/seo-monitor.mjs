@@ -132,7 +132,7 @@ export async function snapshot(request,summary){
  const url=process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_seo_monitor';
  const headers={apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};
  const r=await request(url+(summary?'?on_conflict=id':'?id=eq.1&select=summary'),{headers,method:summary?'POST':'GET',...(summary?{body:JSON.stringify({id:1,checked_at:summary.checked,summary})}:{})});
- if(!r.ok)throw Error('monitor storage');
+ if(!r.ok){console.warn('NN_SEO snapshot storage '+(summary?'write':'read')+' HTTP '+r.status);throw Error('monitor storage')}
  if(!summary)return (await r.json())[0]?.summary;
 }
 // Historical last-known inventory, not a live or sitewide Google index count.
@@ -157,6 +157,6 @@ export async function monitor(access,request,performance){
  const day=summary.checked.slice(0,10);
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);
  summary.inventoryHistory=inventoryHistory(summary,prior?.inventoryHistory);
- try{await snapshot(request,summary)}catch{summary.unsaved=true}
+ try{await snapshot(request,summary);const saved=await snapshot(request);if(saved?.checked!==summary.checked)throw Error('monitor verification')}catch{console.warn('NN_SEO snapshot not verified');summary.unsaved=true}
  return summary;
 }
