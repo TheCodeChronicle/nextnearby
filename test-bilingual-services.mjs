@@ -46,11 +46,15 @@ test('localized campaign report preserves names and clears stale counts',async()
  assert.equal(get('stats').textContent,ui['Choose a NextNearby campaign report.']);
 });
 test('opt-out is stored with a translated status and privacy signals take priority',()=>{
- const nodes={on:{},off:{},result:{}},values=new Map(),navigator={globalPrivacyControl:true};
+ const nodes={on:{},off:{},result:{}},values=new Map(),navigator={globalPrivacyControl:false},events={};
  vm.runInNewContext(readFileSync('docs/privacy/preferences.js','utf8'),{
-  document:{getElementById:id=>nodes[id]},window:{addEventListener(){}},navigator,
+  document:{getElementById:id=>nodes[id]},window:{addEventListener:(k,f)=>events[k]=f},navigator,
   localStorage:{getItem:k=>values.get(k)??null,setItem:(k,v)=>values.set(k,v),removeItem:k=>values.delete(k)}
  });
+ assert.equal(nodes.result.textContent,'All analytics are off.');
+ assert.equal(values.size,0);
+ navigator.globalPrivacyControl=true;
+ events.pageshow();
  assert.equal(nodes.on.disabled,true);
  nodes.on.onclick();
  assert.equal(values.size,0);
