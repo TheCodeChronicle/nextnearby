@@ -84,13 +84,19 @@ async function report(){
  return result;
 }
 export async function checkSEO(){
- if(!ready()||busy||inflight)return;
+ if(!ready())return {status:'unconfigured'};
+ if(busy||inflight)return {status:'busy'};
  try{
  const previous=await snapshot(request).catch(()=>null);
- if((previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)||busy||inflight)return;
- inflight=report().then(data=>{if(data)cached={at:Date.now(),data}}).finally(()=>{inflight=null});
- await inflight;
- }catch(e){console.warn('NN_SEO scheduled check unavailable '+(['renew','client','authorization','storage'].includes(e.message)?e.message:'temporary'))}
+ if(busy||inflight)return {status:'busy'};
+ if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked};
+ inflight=report().then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
+ const data=await inflight;
+ if(!data)return {status:'disconnected'};
+ const m=data.monitor;
+ if(!m||m.unsaved||!m.urls?.some(x=>x.status===200&&x.verdict))return {status:'failed'};
+ return {status:'success',lastCheck:m.checked};
+ }catch(e){const code=['renew','client','authorization','storage'].includes(e.message)?e.message:'temporary';console.warn('NN_SEO scheduled check unavailable '+code);return {status:code==='renew'?'renew':'failed'}}
 }
 export async function google(req,res){
  const reply=(s,d)=>{res.writeHead(s,{'Content-Type':'application/json'});res.end(JSON.stringify(d))};
