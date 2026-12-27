@@ -51,6 +51,7 @@ class WilsonTests(unittest.TestCase):
         for prefix in ('docs', 'docs/es'):
             page = (ROOT / prefix / 'county-leads/wilson/index.html').read_text()
             self.assertIn('name="robots" content="noindex,follow"',page)
+            self.assertIn('<a href="/">Home</a>', page)
             self.assertCountEqual(re.findall('data-lead="([^"]+)"',page), leads)
             self.assertIn('Se recomendó la aprobación',page)
             self.assertIn('Apertura reportada',page)

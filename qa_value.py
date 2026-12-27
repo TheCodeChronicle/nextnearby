@@ -140,6 +140,10 @@ def main():
             page.locator("#community-activity").select_option("added")
             page.locator("#community-expand").evaluate("e=>e.click()")
             assert page.locator("#community-results article").count()==6
+            # Responsive reparenting can close the details panel in WebKit.
+            panel=page.locator("details.mobile-home-panel:has(#community-feed)")
+            if panel.count() and not panel.evaluate("e=>e.open"):
+                panel.locator(":scope > summary").click()
             page.locator("#community-kind").select_option("business")
             sample.append(dict(sample[0],event="Recorded status changed",stage="approved"))
             visit("/")
