@@ -1211,7 +1211,14 @@ function presentMonitor(data){
  const m=monitor.sitemap,urls=monitor.urls||[],failed=urls.filter(x=>x.status!==200||!x.verdict),ok=urls.filter(x=>x.status===200&&x.verdict==='PASS'),unknown=urls.filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS'&&/unknown to google/i.test(x.coverage||''));
  const when=s=>s?new Date(s).toLocaleString():'not reported';
  node('h3','Can people find your pages on Google?',box);
- node('p','Checked '+when(monitor.checked)+' · '+(monitor.permission||'property check unavailable')+(monitor.unsaved?' · snapshot could not be saved':'')+' · up to 6 hours between checks while running. Sleep may delay updates.',box);
+ const checkedAt=Date.parse(monitor.checked),validCheck=Number.isFinite(checkedAt),due=validCheck?checkedAt+21600000:null;
+ const sync=node('article','',box);
+ node('h3','Google synchronization',sync);
+ node('p',monitor.unsaved?'Latest attempt was not saved':!validCheck?'Last successful check unavailable':Date.now()>=due?'A new check is due':'Saved report is up to date',sync);
+ node('p',(monitor.unsaved?'Attempted check: ':'Last saved check: ')+when(monitor.checked),sync);
+ if(!monitor.unsaved&&validCheck)node('p','Next eligible check: '+when(due),sync);
+ node('small','Checks are eligible every six hours. Hosting inactivity or service failures may delay them. Eligibility is not a guaranteed execution time.',sync);
+ node('small','Google property permission: '+(monitor.permission||'not reported'),sync);
  const cards=node('div','',box);cards.className='indexCards';
  for(const [k,v] of [['Indexed',ok.length],['Unknown to Google',unknown.length],['Other verdicts',urls.length-ok.length-unknown.length-failed.length],['Unavailable',failed.length]])seoMetric(cards,k,v);
  node('p',ok.length+' of '+urls.length+' sampled pages are indexed. This is not the total for your entire website.',box);
