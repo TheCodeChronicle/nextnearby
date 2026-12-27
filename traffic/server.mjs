@@ -179,6 +179,23 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
     return res.end(req.method==='HEAD'?undefined:ownerIcon);
   }
+  if(req.url==='/municipal-evidence/detail'){
+    if(req.method!=='POST')return end(405);
+    if(!await owner.validEvidenceSession(req)){securityEvent('denied');return end(401)}
+    if(process.env.NN_EVIDENCE_UPLOADS!=='enabled'||!configured(process.env))return end(503);
+    try{
+      const x=await boundedJson(req,1024);
+      if(!x||typeof x.document_sha256!=='string'||!/^[a-f0-9]{64}$/.test(x.document_sha256)||Object.keys(x).length!==1)return end(400);
+      const r=await fetch(dbBase()+'rpc/nn_get_municipal_evidence',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_document_sha256:x.document_sha256}),redirect:'error',signal:AbortSignal.timeout(8000)});
+      if(!r.ok)return end(502);
+      const data=await r.json();
+      if(!await owner.validEvidenceSession(req))return end(401);
+      if(data===null)return end(404);
+      if(data?.publication_allowed!==false||data.document_sha256!==x.document_sha256||data.report?.document_sha256!==x.document_sha256||data.report?.publication_allowed!==false||data.report?.manual_review!==true||data.report?.claim_verified!==false||!Array.isArray(data.report.records))return end(502);
+      res.setHeader('Content-Type','application/json');
+      return end(200,JSON.stringify({document_sha256:data.document_sha256,created_at:data.created_at,report:data.report,publication_allowed:false}));
+    }catch{return end(503)}
+  }
   if(req.url==='/municipal-evidence/history'){
     if(req.method!=='POST')return end(405);
     if(!await owner.validEvidenceSession(req)){securityEvent('denied');return end(401)}
