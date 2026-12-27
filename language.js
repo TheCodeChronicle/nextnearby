@@ -14,7 +14,7 @@
  const native=document.documentElement.lang||'en';
  const recordPage=/^\/(?:es\/)?(?:project|businesses)\/[^/]+\/$/.test(location.pathname);
  const paired=document.querySelector('link[hreflang="es"]');
- const host=document.querySelector('main')||document.body;
+ const host=/^\/(es\/)?advertise\/$/.test(location.pathname)?document.body:document.querySelector('main')||document.body;
  const bar=document.createElement('div');
  bar.className="nn-languages";
  bar.setAttribute("role","group");
