@@ -80,7 +80,7 @@ async function report(){
  }catch{result.failures[key]='unavailable'}
  }));
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
- result.monitor=await monitor(d.access_token,request,counts).catch(()=>null);
+ result.monitor=await monitor(d.access_token,request,counts,result).catch(()=>null);
  return result;
 }
 export async function checkSEO(){
