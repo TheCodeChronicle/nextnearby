@@ -74,5 +74,5 @@ export function municipalCounts(d){
   summary.push({source:item.source,count:item.count,fields:counts});
   total+=item.count;
  }
- return total===d.conflicts?{conflicts:total,duplicate_rows:d.duplicate_groups,conflict_summary:summary}:{};
+ return total===d.conflicts?{...(valid(d.postal_review)?{postal_review:d.postal_review}:{}),conflicts:total,duplicate_rows:d.duplicate_groups,conflict_summary:summary}:{};
 }

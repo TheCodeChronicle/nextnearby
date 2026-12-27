@@ -98,6 +98,7 @@ def stage_energov(rows, source_id):
     identities are deliberately kept separate pending corroborating evidence.
     """
     grouped = {}
+    evidence = {}
     rejected = 0
     duplicates = 0
     conflicts = []
@@ -108,6 +109,17 @@ def stage_energov(rows, source_id):
             rejected += 1
             continue
         grouped.setdefault(key, []).append(result)
+        # A mailing city cannot establish a municipal boundary. Compare raw
+        # source labels too, so two unmapped jurisdictions cannot look equal.
+        def label(value):
+            if value is None:
+                return ""
+            if not isinstance(value, str):
+                return None
+            return " ".join(value.casefold().split())
+        signature = tuple(label(attributes.get(field)) for field in
+                          ("TYPE","STATUS","WORKCLASS","WORK_CLASS","JURISDICTION"))
+        evidence.setdefault(key, set()).add(signature)
     candidates = []
     for key, versions in sorted(grouped.items()):
         first = versions[0]
@@ -115,6 +127,17 @@ def stage_energov(rows, source_id):
             differences = [field for field in ("stage", "category", "jurisdiction",
                 "provisional_city", "review_candidate", "review_flags")
                 if any(row[field] != first[field] for row in versions[1:])]
+            if ("provisional_city" in differences and
+                    set(differences) <= {"provisional_city", "review_flags"} and
+                    len(evidence[key]) == 1 and None not in next(iter(evidence[key])) and
+                    all(row["review_candidate"] for row in versions)):
+                location_flags = {"city_only_boundary_unverified", "city_jurisdiction_difference"}
+                common = [f for f in first["review_flags"] if f not in location_flags]
+                if all([f for f in row["review_flags"] if f not in location_flags] == common
+                       for row in versions):
+                    candidates.append({**first, "provisional_city":None,
+                        "review_flags":common + ["postal_city_conflict_manual_review"]})
+                    continue
             conflicts.append({"source_key":key, "differences":differences, "reason":"conflicting_source_versions",
                               "publication_allowed":False})
             continue

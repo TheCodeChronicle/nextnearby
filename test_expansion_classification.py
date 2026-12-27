@@ -47,6 +47,25 @@ class ClassificationTests(unittest.TestCase):
         self.assertEqual(len(r["conflicts"]), 1)
         self.assertFalse(r["publication_allowed"])
 
+    def test_postal_city_disagreement_is_not_a_location(self):
+        source = "cumberland-energov-permits"
+        a = self.permit(CITY="Wade", JURISDICTION="")
+        b = self.permit(CITY="Falcon", JURISDICTION="")
+        for rows in ([a,b],[b,a],[a,b,a]):
+            result = stage_energov(rows, source)
+            self.assertEqual(len(result["candidates"]),1)
+            row = result["candidates"][0]
+            self.assertIsNone(row["provisional_city"])
+            self.assertIsNone(row["jurisdiction"])
+            self.assertFalse(row["publication_allowed"])
+            self.assertFalse(row["opening_verified"])
+            self.assertIn("postal_city_conflict_manual_review",row["review_flags"])
+            self.assertEqual(result["duplicate_count"],0)
+        for change in (dict(STATUS="Complete"),dict(JURISDICTION="Wade"),
+                       dict(WORKCLASS="Expansion"),dict(STATUS="Denied")):
+            self.assertTrue(stage_energov([a,{**b,**change}], source)["conflicts"])
+        self.assertTrue(stage_energov([dict(a,JURISDICTION="A"),dict(b,JURISDICTION="B")],source)["conflicts"])
+
     def test_missing_id(self):
         r = stage_energov([self.permit(PERMITNUMBER=None)], "cumberland-energov-permits")
         self.assertEqual(r["rejected_count"], 1)

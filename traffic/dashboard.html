@@ -1700,6 +1700,7 @@ function municipalBreakdown(d){
  if(!Array.isArray(d.conflict_summary))return ' Conflict breakdown unavailable.';
  const labels={stage:'stage',category:'category',jurisdiction:'jurisdiction',provisional_city:'postal city',review_candidate:'review eligibility',review_flags:'review flags'};
  const lines=['Cumberland County · '+d.duplicate_rows.toLocaleString()+' equivalent extra rows removed. '+d.conflicts+' conflicting IDs held for review.'];
+ if(d.postal_review)lines.push(d.postal_review+' candidates need a postal city check. Disputed city names were left blank. Verify the boundary before assigning a town.');
  for(const item of d.conflict_summary){
   const area=item.source==='cumberland-energov-plans'?'Plans':'Permits';
   const reasons=Object.entries(labels).filter(([key])=>item.fields[key]).map(([key,name])=>name+' ('+item.fields[key]+')');

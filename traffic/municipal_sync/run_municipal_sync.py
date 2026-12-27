@@ -63,6 +63,8 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
         "publication_allowed":False,
         "conflicts":sum(p["staging_summary"].get("conflicts",0) for p in profiles),
         "duplicate_groups":sum(p["staging_summary"].get("duplicates",0) for p in profiles)}
+    result["postal_review"] = sum("postal_city_conflict_manual_review" in row["review_flags"]
+                                  for row in rows if row["source_id"] in SOURCES)
     # Summary only. Never return identifiers, addresses or raw source values.
     result["conflict_summary"] = [
         {"source":p["id"], "count":len(p["staging"]["conflicts"]),
