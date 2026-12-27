@@ -8,7 +8,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urljoin, urldefrag
 from urllib.request import Request, build_opener
-from urllib.error import URLError
+from urllib.error import URLError, HTTPError
+from time import sleep
 from wayne_source_health import safe, SafeRedirect
 
 LIMIT = 1024 * 1024
@@ -65,23 +66,47 @@ def scan(source, opener=None):
             links, fingerprint = extract(raw.decode("utf-8", errors="replace"), response.geturl())
             return dict(row, status="scanned", links=links, link_fingerprint=fingerprint,
                         content_fingerprint=hashlib.sha256(raw).hexdigest())
-    except (URLError, OSError, ValueError):
-        return row
+    except HTTPError as exc:
+        return dict(row, http_status=exc.code, failure_kind="http_error")
+    except (URLError, OSError, ValueError) as exc:
+        return dict(row, failure_kind=type(exc).__name__)
+
+def retry_scan(source, fetch=scan, pause=sleep):
+    result = fetch(source)
+    if result["status"] == "unavailable" and result.get("http_status") in (None, 408, 429, 500, 502, 503, 504):
+        pause(2)
+        result = fetch(source)
+        return dict(result, attempts=2)
+    return dict(result, attempts=1)
 
 def compare(current, previous):
-    old = {r["id"]:r for r in previous.get("sources", []) if r.get("status") == "scanned"}
+    if previous and previous.get("publication_allowed") is not False:
+        # Older test fixtures may lack the flag; reject explicitly enabled publication.
+        if previous.get("publication_allowed") is True:
+            raise ValueError("Invalid previous snapshot")
+    old = {r["id"]:r for r in previous.get("sources", []) if r.get("status") == "scanned" or r.get("last_success")}
     for row in current["sources"]:
         prior = old.get(row["id"])
+        if prior and prior.get("url") != row.get("url"):
+            prior = None
+        if prior and prior.get("status") != "scanned":
+            prior = prior.get("last_success")
         if row["status"] != "scanned":
             row["change"] = "unknown"
+            if prior and row["status"] != "excluded":
+                row["last_success"] = {k: prior[k] for k in ("links", "link_fingerprint", "content_fingerprint") if k in prior}
+                row["last_success"]["checked_at"] = prior.get("checked_at") or previous.get("checked_at")
+                row["evidence_freshness"] = "stale"
             continue
+        row["checked_at"] = current.get("checked_at")
+        row["evidence_freshness"] = "current"
         row["change"] = "baseline" if not prior else ("changed" if row["link_fingerprint"] != prior["link_fingerprint"] else "unchanged")
         row["page_bytes_changed"] = None if not prior else row["content_fingerprint"] != prior["content_fingerprint"]
         known = {link["url"] for link in prior.get("links", [])} if prior else set()
         row["new_links"] = [link for link in row["links"] if link["url"] not in known] if prior else []
     return current
 
-def build(inventory, previous=None, fetch=scan):
+def build(inventory, previous=None, fetch=retry_scan):
     if inventory.get("publication_allowed") is not False or len(inventory["sources"]) > 30:
         raise ValueError("Invalid research inventory")
     return compare({"checked_at":datetime.now(timezone.utc).isoformat(), "publication_allowed":False,

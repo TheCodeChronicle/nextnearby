@@ -38,7 +38,7 @@ jobs:
           if [ -n "$run_id" ]; then
             if ! gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "wayne-document-watch-$run_id" --dir "$RUNNER_TEMP/wayne-previous"; then
               echo "::warning::Previous snapshot unavailable; establishing a new baseline."
-              rm -f "$RUNNER_TEMP/wayne-previous/wayne-document-watch.json"
+              rm -f "$RUNNER_TEMP/wayne-previous/wayne-document-watch.json" "$RUNNER_TEMP/wayne-previous/wayne-document-review.json"
             fi
           fi
       - name: Discover meeting documents
@@ -53,7 +53,10 @@ jobs:
           set -euo pipefail
           command -v pdftotext || (sudo apt-get update && sudo apt-get install -y poppler-utils)
           python3 -m unittest -v test_wayne_document_review
-          python3 wayne_document_review.py --snapshot "$RUNNER_TEMP/wayne-document-watch.json" --output "$RUNNER_TEMP/wayne-document-review.json"
+          args=()
+          previous="$RUNNER_TEMP/wayne-previous/wayne-document-review.json"
+          if [ -f "$previous" ]; then args+=(--previous "$previous"); fi
+          python3 wayne_document_review.py --snapshot "$RUNNER_TEMP/wayne-document-watch.json" --output "$RUNNER_TEMP/wayne-document-review.json" "${args[@]}"
       - uses: actions/upload-artifact@v4
         with:
           name: wayne-document-watch-${{ github.run_id }}

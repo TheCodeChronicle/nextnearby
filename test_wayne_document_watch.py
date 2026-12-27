@@ -1,5 +1,5 @@
 import unittest
-from wayne_document_watch import extract, compare, build, scan, LIMIT
+from wayne_document_watch import extract, compare, build, scan, LIMIT, retry_scan
 from unittest.mock import MagicMock
 
 BASE = "https://www.waynegov.com/522/Planning-Board"
@@ -25,6 +25,25 @@ class DocumentWatchTests(unittest.TestCase):
         self.assertEqual(compare(current, {})["sources"][0]["change"],"baseline")
     def test_failed_source(self):
         self.assertEqual(compare({"sources":[{"id":"board","status":"unavailable"}]}, {})["sources"][0]["change"],"unknown")
+    def test_stale_recovery(self):
+        old = {"checked_at": "2026-12-26", "publication_allowed": False, "sources": [
+            {"id":"board", "url":BASE, "status":"scanned", "links":[], "link_fingerprint":"a", "content_fingerprint":"b"}]}
+        failed = {"checked_at":"2026-12-27", "sources":[{"id":"board","url":BASE,"status":"unavailable"}]}
+        first = compare(failed, old)
+        self.assertEqual(first["sources"][0]["last_success"]["checked_at"], "2026-12-26")
+        second = compare({"checked_at":"2026-12-28","sources":[{"id":"board","url":BASE,"status":"unavailable"}]}, first)
+        self.assertEqual(second["sources"][0]["evidence_freshness"], "stale")
+        restored = compare({"sources":[dict(old["sources"][0])]}, second)
+        self.assertEqual(restored["sources"][0]["change"], "unchanged")
+
+    def test_retry(self):
+        fetch = MagicMock(side_effect=[{"status":"unavailable","http_status":503},{"status":"scanned"}])
+        pause = MagicMock()
+        self.assertEqual(retry_scan({}, fetch, pause)["attempts"], 2)
+        pause.assert_called_once_with(2)
+        fetch = MagicMock(return_value={"status":"unavailable","http_status":403})
+        self.assertEqual(retry_scan({}, fetch, pause)["attempts"], 1)
+
     def test_size(self):
         opener=MagicMock()
         response=opener.open.return_value.__enter__.return_value

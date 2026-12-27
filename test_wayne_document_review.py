@@ -61,6 +61,17 @@ class ReviewTests(unittest.TestCase):
         self.assertEqual(len(groups[0]["evidence"]), 1)
         self.assertFalse(groups[0]["evidence"][0]["claim_verified"])
 
+    def test_retain_stale_evidence(self):
+        previous = {"publication_allowed": False, "review_groups": [{"sha256":"abc", "urls":[URL], "source_ids":["a"], "evidence":[{"page":1,"excerpt":"Subdivision","categories":["residential"]}]}]}
+        snapshot = {"publication_allowed":False,"sources":[{"id":"a","status":"unavailable"}]}
+        result = build(snapshot, previous=previous)
+        self.assertEqual(result["collection_status"], "partial")
+        self.assertEqual(result["unique_pdf_count"], 0)
+        self.assertEqual(result["retained_pdf_count"], 1)
+        self.assertEqual(result["retained_review_groups"][0]["evidence_freshness"], "stale")
+        self.assertFalse(result["retained_review_groups"][0]["evidence"][0]["claim_verified"])
+        self.assertEqual(build(snapshot, previous=result)["retained_pdf_count"], 1)
+
     def test_size(self):
         opener = MagicMock()
         response = opener.open.return_value.__enter__.return_value
