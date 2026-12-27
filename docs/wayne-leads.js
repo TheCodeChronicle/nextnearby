@@ -13,5 +13,6 @@
   document.getElementById('wayne-count').textContent=es?count+' de '+cards.length+' informes · verificación pendiente':count+' of '+cards.length+' reports · verification pending';
  }
  document.getElementById('wayne-controls').hidden=false;
+ for(const link of document.querySelectorAll('[data-wayne-language]'))link.addEventListener('click',()=>{try{localStorage.setItem('nextnearby-language',link.dataset.wayneLanguage)}catch{}});
  query.addEventListener('input',render);category.addEventListener('change',render);window.addEventListener('nn-language-change',render);render();
 })();
