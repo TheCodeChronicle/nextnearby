@@ -1,3 +1,4 @@
+import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
 import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
@@ -232,7 +233,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import'].includes(req.url)){
+  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import','/research-sync/summary'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -279,6 +280,14 @@ async function handle(req,res){
         const changed=await r.json();
         return end(changed===true?204:changed===false?409:502);
       }catch{return end(502)}
+    }
+    if(req.url==='/research-sync/summary'){
+      if(recovery)return end(401);
+      try{
+        const data=await wayneSummary(process.env);
+        res.setHeader('Content-Type','application/json');
+        return end(200,JSON.stringify(data));
+      }catch{return end(503)}
     }
     if(req.url==='/municipal-sync/import'){
       if(recovery)return end(401);

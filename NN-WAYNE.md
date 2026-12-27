@@ -16,4 +16,10 @@ Run 52064525224 reported: 7 PDFs, 31 evidence rows, 12 indexed projects, 0 possi
 
 Implemented: `POST /research-sync/wayne` on the traffic service verifies the GitHub OIDC token and archive, then calls `nn_store_research_archive`. It reuses the server's existing database secret. That secret is broad, so this is not least-privilege database access. The GitHub job holds no database credential.
 
-Outstanding: the database function and sync history (needs the column list of `nn_research.archives`), then set `NN_SYNC_URL`.
+
+## Private archive verification (2026-12-27)
+
+Commit d6b318e5 and workflow 52111769150 stored an archive with publication disabled.
+The existing OIDC job uses the production receiver directly. Set NN_WAYNE_SYNC_DISABLED=true in repository variables to pause it.
+The latest artifact passed an isolated encrypted round trip and duplicate restore into SQLite. Independent PostgreSQL recovery and durable key custody remain unverified.
+The Quality workspace reads only archive totals and latest successful sync counts through a current owner session. No dashboard publishing controls.
