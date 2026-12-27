@@ -3,3 +3,11 @@
 Foundation: seven incorporated municipalities registered as a planned market; Mount Olive retains Duplin membership. Two source-backed industrial leads staged for manual review with English and Spanish summaries. Five official or regional source entry points inventoried. No verified opening or automated feed claimed.
 
 Remaining: community roster verification, comprehensive retail/housing/municipal research, API validation, public lead pages, bilingual acceptance, monitoring, owner dashboard, SEO review, deployment and independent verification.
+
+## NN-WAYNE-SYNC-02: secretless sync client (2026-12-27)
+
+Implemented: `wayne_research_sync.py` sends the archive with a short-lived GitHub OIDC token (audience `nextnearby-research-sync`), checks integrity first, retries transient failures and requires a matching readback. The `sync` job is skipped until the repository variable `NN_SYNC_URL` (an address, not a secret) exists. Nothing is synchronized yet.
+
+Receiver still required: verify the token signature, issuer, audience, expiry, repository, `ref` = `refs/heads/main` and workflow; hash the raw request body; insert idempotently into `nn_research.archives`; read back; record history. It depends on inspecting the live Supabase schema.
+
+Run 52064525224 reported: 7 PDFs, 31 evidence rows, 12 indexed projects, 0 possible matches, 16,993-byte archive (collection status `partial`). The previously stored archive is 15,927 bytes; the database was not rechecked.

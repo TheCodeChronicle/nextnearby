@@ -11,6 +11,8 @@ on:
       - 'wayne_evidence_match.py'
       - 'wayne_research_archive.py'
       - 'test_wayne_research_archive.py'
+      - 'wayne_research_sync.py'
+      - 'test_wayne_research_sync.py'
       - 'tools/research-review.html'
       - 'test_wayne_evidence_match.py'
       - 'test_wayne_document_review.py'
@@ -99,7 +101,7 @@ jobs:
         run: cp tools/research-review.html "$RUNNER_TEMP/wayne-review-desk.html"
       - name: Generate integrity-checked research archive
         run: |
-          python3 -m unittest -v test_wayne_research_archive
+          python3 -m unittest -v test_wayne_research_archive test_wayne_research_sync
           python3 wayne_research_archive.py --report "$RUNNER_TEMP/wayne-evidence-match.json" --output "$RUNNER_TEMP/wayne-research-archive.json"
       - uses: actions/upload-artifact@v4
         with:
@@ -112,3 +114,24 @@ jobs:
             ${{ runner.temp }}/wayne-review-desk.html
           retention-days: 30
           if-no-files-found: error
+  # Separate job: only this one can mint an identity token, and it never parses PDFs.
+  sync:
+    needs: monitor
+    if: github.ref == 'refs/heads/main' && vars.NN_SYNC_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: wayne-document-watch-${{ github.run_id }}
+          path: ${{ runner.temp }}/research
+      - name: Synchronize verified archive
+        env:
+          NN_SYNC_URL: ${{ vars.NN_SYNC_URL }}
+        run: python3 wayne_research_sync.py --archive "$RUNNER_TEMP/research/wayne-research-archive.json"
