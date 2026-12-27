@@ -8,6 +8,8 @@ on:
     paths:
       - 'wayne_document_watch.py'
       - 'wayne_document_review.py'
+      - 'wayne_evidence_match.py'
+      - 'test_wayne_evidence_match.py'
       - 'test_wayne_document_review.py'
       - 'wayne_source_health.py'
       - 'test_wayne_document_watch.py'
@@ -86,11 +88,16 @@ jobs:
           previous="$RUNNER_TEMP/wayne-previous/wayne-document-review.json"
           if [ -f "$previous" ]; then args+=(--previous "$previous"); fi
           python3 wayne_document_review.py --snapshot "$RUNNER_TEMP/wayne-document-watch.json" --output "$RUNNER_TEMP/wayne-document-review.json" "${args[@]}"
+      - name: Match evidence against project inventory
+        run: |
+          python3 -m unittest -v test_wayne_evidence_match
+          python3 wayne_evidence_match.py --review "$RUNNER_TEMP/wayne-document-review.json" --output "$RUNNER_TEMP/wayne-evidence-match.json"
       - uses: actions/upload-artifact@v4
         with:
           name: wayne-document-watch-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/wayne-document-watch.json
             ${{ runner.temp }}/wayne-document-review.json
+            ${{ runner.temp }}/wayne-evidence-match.json
           retention-days: 30
           if-no-files-found: error
