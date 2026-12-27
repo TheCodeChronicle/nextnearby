@@ -1,10 +1,11 @@
+import {formatSpanish} from './locale-patterns.mjs';
 import {readFileSync,writeFileSync} from 'node:fs';
 export const stages=JSON.parse(readFileSync('es-stages.json'));
 export const ui=JSON.parse(readFileSync('es-ui.json'));
 
 export function installLanguages(){
  const source=readFileSync('language.js','utf8');
- writeFileSync('docs/nn-language.js',source.replace('/*catalog*/{}',()=>JSON.stringify({ui,stages})));
+ writeFileSync('docs/nn-language.js',source.replace('/*patterns*/',()=>formatSpanish.toString()).replace('/*catalog*/{}',()=>JSON.stringify({ui,stages})));
 }
 
 export function spanishIndex({route,label,rows,page,base,esc,validSource}){

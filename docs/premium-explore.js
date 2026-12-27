@@ -3,7 +3,7 @@
   const input=document.getElementById("query");
   if(!input)return;
   const cards=[...document.querySelectorAll("[data-search]")];
-  const normalize=text=>text.toLowerCase().replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
+  const normalize=text=>text.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/^condado de +/,'').replace(/['’.]/g,"").replace(/[- ]+/g," ").trim();
   const coverage=document.getElementById("county-coverage");
   if(coverage)coverage.closest(".nn-county-filter").hidden=false;
   const filter=()=>{
