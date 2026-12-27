@@ -179,6 +179,20 @@ async function handle(req,res){
     res.writeHead(200,{'Content-Type':'image/png','Content-Length':ownerIcon.length});
     return res.end(req.method==='HEAD'?undefined:ownerIcon);
   }
+  if(req.url==='/municipal-evidence/history'){
+    if(req.method!=='POST')return end(405);
+    if(!await owner.validEvidenceSession(req)){securityEvent('denied');return end(401)}
+    if(process.env.NN_EVIDENCE_UPLOADS!=='enabled'||!configured(process.env))return end(503);
+    try{
+      const r=await fetch(dbBase()+'rpc/nn_list_municipal_evidence',{method:'POST',headers:dbHeaders(),body:JSON.stringify({p_limit:50}),redirect:'error',signal:AbortSignal.timeout(8000)});
+      if(!r.ok)return end(502);
+      const data=await r.json();
+      if(!await owner.validEvidenceSession(req))return end(401);
+      if(data?.publication_allowed!==false||data.limit!==50||!Array.isArray(data.records)||data.records.length>50||data.records.some(row=>!row||typeof row.document_sha256!=='string'||!/^[a-f0-9]{64}$/.test(row.document_sha256)||!['html','pdf'].includes(row.document_kind)||typeof row.source!=='string'||row.source.length>120||!Number.isSafeInteger(row.record_count)||row.record_count<1||typeof row.created_at!=='string'||!Number.isFinite(Date.parse(row.created_at))))return end(502);
+      res.setHeader('Content-Type','application/json');
+      return end(200,JSON.stringify({publication_allowed:false,limit:50,records:data.records.map(({document_sha256,created_at,document_kind,source,record_count})=>({document_sha256,created_at,document_kind,source,record_count}))}));
+    }catch{return end(503)}
+  }
   if(req.url==='/municipal-evidence/upload'){
     const result=await evidenceUpload(req);
     if(result.status===401)securityEvent('denied');
