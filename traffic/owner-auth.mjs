@@ -106,6 +106,16 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    return sessions.get(id)===s;
   }catch{return false}
  }
+ // Sensitive evidence operations require a normal, MFA-complete owner session.
+ async function validEvidenceSession(req){
+  try{
+   const id=current(req),before=await session(req);
+   if(!before||before.stage!=='active'||before.mfa!==true||before.recovery!==false||!before.access||!before.factor)return false;
+   if(!await valid(req))return false;
+   const after=await session(req);
+   return current(req)===id&&!!after&&after.stage==='active'&&after.mfa===true&&after.recovery===false&&!!after.factor&&equal(after.csrf,before.csrf)&&equal(after.access,before.access);
+  }catch{return false}
+ }
  async function route(req,res,end){
   res.setHeader('Content-Type','application/json');
   const reply=(status,body={})=>end(status,JSON.stringify(body));
@@ -220,6 +230,6 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const data=await api('admin/users?page=1&per_page=100');
   return data.users?.some(owner)===true;
  }
- return {route,valid,legacyEnabled,readiness};
+ return {route,valid,validEvidenceSession,legacyEnabled,readiness};
 }
 
