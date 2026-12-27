@@ -3,7 +3,8 @@
  const {ui,stages}=/*catalog*/{};
  window.nnStageLabels=stages;
  const key="nextnearby-language";
- const native=document.documentElement.lang;
+ const native=document.documentElement.lang||'en';
+ const recordPage=/^\/(?:es\/)?(?:project|businesses)\/[^/]+\/$/.test(location.pathname);
  const paired=document.querySelector('link[hreflang="es"]');
  const host=document.querySelector('main')||document.body;
  const bar=document.createElement('div');
@@ -17,47 +18,89 @@
  const save=lang=>{try{localStorage.setItem(key,lang)}catch{}};
  let pref;
  try{pref=localStorage.getItem(key)}catch{}
- let lang=paired?native:pref==="es"?"es":"en";
+ let lang=native==='es'?native:pref==="es"?"es":"en";
  window.nnTranslate=text=>lang==="es"&&Object.hasOwn(ui,text)?ui[text]:text;
  const original=new WeakMap();
  const controls=[];
- const info=/^\/(faq|contact|advertise)\//.test(location.pathname);
- const selector=(info?'main :is(p,h1,h2,a,li,summary),':'')+
-  (location.pathname==='/advertise/'?'h1,h2,.cta,':'')+
-  (document.querySelector('#project-query')?'h1,.hero p,p.muted,':'')+
-  (document.querySelector('#global-query')?'.hero h1,.hero p,':'')+
-  '#watch-note,#watch-list article > p,#watch-list > p,#result-count,.nn-more-dialog :is(a,h2),.location-line a,.hero :is(a,span),#community-feed :is(h2,p,button),#browse-categories :is(a,span,p),#explore-directory :is(h3,strong,small,a),.section-head a,footer p,nav a,nav button,footer a,footer strong,.premium-header button,.nn-header-advertise,label,button,summary,option[value],.nn-development-status,.nn-development-kind,.nn-development-cta,.section-head h2,.quick-grid a,.quick-grid span';
- function translate(el){
-  if(el.closest('.nn-languages,[translate=no],#town,#compare-a,#compare-b,.wordmark,[data-town-slug]'))return;
-  const dict=el.matches('.nn-development-status,#stage-filter option')?stages:ui;
-  for(const n of el.childNodes){
-   if(n.nodeType!==3)continue;
-   const prior=original.get(n);
-   const raw=prior?.output===n.data?prior.raw:n.data;
-   const text=raw.trim();
-   const count=el.id==="result-count"&&text.match(/^(\d+) matching records · showing (\d+)$/);
-   const watch=el.matches('#watch-list article > p')&&text.match(/^(\d+) matching · (\d+) new or updated$/);
-   if(!text||(!watch&&!count&&!Object.hasOwn(dict,text)))continue;
-   const translation=watch?watch[1]+" coincidencias · "+watch[2]+" registros nuevos o actualizados":count?count[1]+" registros encontrados · se muestran "+count[2]:dict[text];
-   const output=lang==="es"?raw.replace(text,translation):raw;
-   original.set(n,{raw,output});
-   if(n.data!==output)n.data=output;
+ /*patterns*/
+ const protectedArea='.nn-languages,[translate=no],.wordmark,script,style,noscript,textarea,code,pre,[contenteditable=true],#town option:not([value=""]),#compare-a option:not([value=""]),#compare-b option:not([value=""]),.nn-development-town,.nn-town,.nn-development-card h2,[data-search] h2,.nn-business-name,.nn-head strong,.nn-card .nn-head b,.nn-card h3,#watch-list h3';
+ const attributes=new WeakMap();
+ const hrefs=new WeakMap();
+ const canPair=/^\/(?:project-index\/[\w-]+|counties(?:\/[\w-]+)?|faq|terms|contact|about|accessibility|disclaimer|editorial-standards|data-sources)\/$/;
+ function link(el){
+  if(el.tagName!=='A'||!el.hasAttribute('href')||el.origin!==location.origin||el.getAttribute('href').startsWith('#'))return;
+  if(!canPair.test(el.pathname)&&!hrefs.has(el))return;
+  if(!hrefs.has(el))hrefs.set(el,el.getAttribute('href'));
+  if(lang==='es'&&canPair.test(el.pathname))el.setAttribute('href','/es'+el.pathname+el.search+el.hash);
+  else if(lang==='en'&&el.getAttribute('href')!==hrefs.get(el))el.setAttribute('href',hrefs.get(el));
+ }
+ function translate(n){
+  const el=n.parentElement;
+  if(recordPage&&el?.closest('h1,nav[aria-label="Breadcrumb"] a:last-child,nav[aria-label="Ruta de navegación"] a:last-child'))return;
+  if(el?.matches('a[href^="/businesses/"]')&&el.closest('.nn-head'))return;
+  if(!el||!n.data.trim()||el.closest(protectedArea))return;
+  const prior=original.get(n);
+  const raw=prior?.output===n.data?prior.raw:n.data;
+  if(el.hasAttribute('data-nn-description')){
+   const pending=lang==='es'&&!Object.hasOwn(ui,raw.trim())&&!formatSpanish(raw.trim());
+   el.lang=pending?'en':lang;
+   el.classList.toggle('nn-original-en',pending);
+  }
+  if(lang==='en'){
+   if(prior)n.data=raw;
+   return;
+  }
+  const text=raw.trim();
+  const count=el.id==="result-count"&&text.match(/^(\d+) matching records · showing (\d+)$/);
+  const watch=el.matches('#watch-list article > p')&&text.match(/^(\d+) matching · (\d+) new or updated$/);
+  let translation=watch?watch[1]+" coincidencias · "+watch[2]+" registros nuevos o actualizados":count?count[1]+" registros encontrados · se muestran "+count[2]:null;
+  const stage=text.toLowerCase();
+  if(!translation&&Object.hasOwn(ui,text))translation=ui[text];
+  if(!translation&&Object.hasOwn(stages,stage))translation=stages[stage];
+  if(!translation&&el.closest('.changes')){
+   const added=text.match(/^was added \((.+)\)$/);
+   const moved=text.match(/^moved from (.+) to (.+)$/);
+   const name=s=>stages[s.toLowerCase().replace(/^propsoed$/,'proposed')];
+   if(added&&name(added[1]))translation='se agregó ('+name(added[1])+')';
+   if(moved&&name(moved[1])&&name(moved[2]))translation='cambió de «'+name(moved[1])+'» a «'+name(moved[2])+'»';
+  }
+  if(!translation&&text.length<600)translation=formatSpanish(text);
+  if(!translation&&text.includes(' · ')&&text.length<300){
+   const parts=text.split(' · ').map(x=>Object.hasOwn(ui,x)?ui[x]:Object.hasOwn(stages,x)?stages[x]:formatSpanish(x)||x);
+   if(parts.join(' · ')!==text)translation=parts.join(' · ');
+  }
+  if(!translation&&el.closest('[data-town-slug]')&&/^Explore .+/.test(text))translation='Explorar '+text.slice(8);
+  if(!translation)return;
+  if(el.tagName==='OPTION'&&!el.hasAttribute('value'))el.value=el.textContent;
+  const output=raw.replace(text,()=>translation);
+  original.set(n,{raw,output});
+  if(n.data!==output)n.data=output;
+ }
+ function decorate(el){
+  link(el);
+  for(const key of ['aria-label','placeholder','title','alt']){
+   if(!el.hasAttribute(key))continue;
+   if(!attributes.has(el))attributes.set(el,{});
+   const cache=attributes.get(el);
+   const value=el.getAttribute(key);
+   const text=cache[key]?.output===value?cache[key].text:value;
+   if(!Object.hasOwn(ui,text))continue;
+   const output=lang==='es'?ui[text]:text;
+   cache[key]={text,output};
+   if(value!==output)el.setAttribute(key,output);
   }
  }
  function render(root){
-  if(root.matches?.(selector))translate(root);
-  root.querySelectorAll(selector).forEach(translate);
-  for(const el of root.querySelectorAll('input[placeholder],nav[aria-label]')){
-   const attr=el.matches('input')?'placeholder':'aria-label';
-   if(!original.has(el))original.set(el,el.getAttribute(attr));
-   const text=original.get(el);
-   if(Object.hasOwn(ui,text))el.setAttribute(attr,lang==='es'?ui[text]:text);
-  }
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  while(walker.nextNode())translate(walker.currentNode);
+  const fields='a[href],[placeholder],[aria-label],[title],[alt]';
+  if(root.matches?.(fields))decorate(root);
+  root.querySelectorAll(fields).forEach(decorate);
  }
  function apply(){
   document.documentElement.lang=lang;
   bar.setAttribute('aria-label',lang==='es'?'Idioma':'Language');
-  note.textContent=lang==='es'?'Traducción parcial. El contenido sin traducir aparece en inglés.':
+  note.textContent=lang==='es'&&native==='es'?'':lang==='es'?'Traducción parcial. El contenido sin traducir aparece en inglés.':
    !pref&&/^es\b/i.test(navigator.language)?'También disponible en español':'';
   note.hidden=!note.textContent;
   for(const b of controls){
@@ -65,7 +108,7 @@
    b.style.background=b.lang===lang?'#12645c':'transparent';
    b.style.color=b.lang===lang?'white':'inherit';
   }
-  render(document);
+  render(document.body);
  }
  if(paired)host.querySelector(':scope > a[lang]')?.remove();
  for(const code of ['en','es']){
@@ -75,7 +118,9 @@
   b.style.cssText='font:inherit;border:1px solid currentColor;border-radius:24px;min-width:48px;min-height:44px;padding:4px 10px;cursor:pointer';
   b.onclick=()=>{
    save(code);pref=code;
-   if(paired&&code!==native){
+   if(paired&&code!==native&&code!==lang){
+    const query=document.querySelector('#query');
+    if(query)try{sessionStorage.setItem('nn-directory-switch',JSON.stringify([location.pathname.replace(/^\/es\//,'/'),query.value,document.querySelector('#county-coverage')?.value]))}catch{}
     const url=new URL(document.querySelector('link[hreflang="'+code+'"]').href);
     location.assign(url.pathname+location.search+location.hash);return;
    }
@@ -83,13 +128,27 @@
   };
   controls.push(b);bar.append(b);
  }
+ const style=document.createElement('style');
+ style.textContent='.nn-original-en::before{content:"Original en inglés · Traducción pendiente";display:block;font-weight:600;font-size:.85em;margin-bottom:.4em}html[lang=es] .nn-languages button{white-space:nowrap}html[lang=es] :is(.nn-development-card,.nn-directory-group,.hero){overflow-wrap:anywhere}';
+ document.head.append(style);
  host.prepend(bar);
+ if(paired&&document.querySelector('#query'))document.addEventListener('DOMContentLoaded',()=>{
+  try{
+   const [path,value,coverage]=JSON.parse(sessionStorage.getItem('nn-directory-switch')||'[]');
+   sessionStorage.removeItem('nn-directory-switch');
+   if(path!==location.pathname.replace(/^\/es\//,'/'))return;
+   const query=document.querySelector('#query');
+   query.value=value;
+   if(coverage)document.querySelector('#county-coverage').value=coverage;
+   query.dispatchEvent(new Event('input'));
+  }catch{}
+ });
  apply();
  new MutationObserver(changes=>{
   if(lang!=='es')return;
   for(const change of changes){
-   if(change.target.matches?.(selector))translate(change.target);
-   for(const n of change.addedNodes)if(n.nodeType===1)render(n);
+   if(change.type==='characterData')translate(change.target);
+   for(const n of change.addedNodes)if(n.nodeType===1)render(n);else if(n.nodeType===3)translate(n);
   }
- }).observe(document.body,{childList:true,subtree:true});
+ }).observe(document.body,{childList:true,subtree:true,characterData:true});
 })();

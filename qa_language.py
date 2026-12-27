@@ -12,6 +12,7 @@ with sync_playwright() as pw:
         page.on('pageerror', lambda error: errors.append(str(error)))
         page.add_init_script(f"localStorage.setItem('nextnearby-theme','{theme}')")
         def check(lang):
+            page.wait_for_function("lang => document.documentElement.lang===lang && document.documentElement.dataset.nnAppearance && document.querySelector('.nn-languages')",arg=lang)
             assert page.locator('html').get_attribute('lang') == lang
             assert page.locator('html').get_attribute('data-nn-appearance') == theme
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth'), (page.url,width,lang)
@@ -51,6 +52,30 @@ with sync_playwright() as pw:
         switch('es')
         assert page.url.endswith('/es/project-index/apex/?a=1#test')
         switch('en')
+        page.goto(base+'/counties/wilson/')
+        page.locator('#query').fill('Kenly')
+        switch('es')
+        page.wait_for_load_state('domcontentloaded')
+        assert page.url.endswith('/es/counties/wilson/')
+        assert page.locator('#query').input_value() == 'Kenly'
+        assert page.locator('[data-search]:visible').count() == 1
+        assert page.locator('h1').inner_text() == 'Condado de Wilson'
+        switch('en')
+        assert page.locator('#query').input_value() == 'Kenly'
+        page.goto(base+'/counties/')
+        page.locator('#query').fill('Wake')
+        page.locator('#county-coverage').select_option('active')
+        switch('es')
+        assert page.locator('#county-coverage').input_value() == 'active'
+        assert page.locator('#query').input_value() == 'Wake'
+        page.goto(base+'/privacy/')
+        check('es')
+        assert page.locator('#off').inner_text() == 'Desactivar todo análisis'
+        switch('en')
+        assert page.locator('#off').inner_text() == 'Turn all analytics off'
+        for path in ['es/terms','es/faq','es/contact','es/businesses/biscuit-belly-wake-forest']:
+            page.goto(base+'/'+path+'/')
+            check('es')
         print(width,theme,len(ids),'passed',flush=True)
         page.close()
     browser.close()

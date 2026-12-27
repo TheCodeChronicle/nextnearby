@@ -12,6 +12,8 @@ on:
       - test-seo-head.mjs
       - build-static.mjs
       - bilingual.mjs
+      - locale-patterns.mjs
+      - spanish-pages.mjs
       - bilingual.test.mjs
       - es-*.json
       - language.js
@@ -30,6 +32,8 @@ on:
       - test-seo-head.mjs
       - build-static.mjs
       - bilingual.mjs
+      - locale-patterns.mjs
+      - spanish-pages.mjs
       - bilingual.test.mjs
       - es-*.json
       - language.js

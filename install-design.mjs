@@ -20,7 +20,13 @@ import {join} from 'node:path';
      if(!html.includes('class="nn-legacy-theme"'))html=html.replace(/<body\b[^>]*>/i,'<body class="nn-legacy-theme">');
     }
     report.converted.push(file);
-   }else{report.legacy.push(file);continue}
+   }else{
+    report.legacy.push(file);
+    if(file!=='docs/traffic-check.html'&&!html.includes('nn-language.js')&&html.includes('</head>')){
+     writeFileSync(file,html.replace('</head>','<script defer src="/nn-language.js"></script></head>'));
+    }
+    continue;
+   }
    // Generated public business pages do not load premium.js or premium-town.js.
    if(/^docs\/(?:business-discovery|opening-calendar|businesses|radar|centers|progress|community-digest|project|local-events|replacements|developments|projects|project-index|market|local|regional-projects|transportation|commercial-properties|real-estate)\//.test(file)&&!html.includes('src="/traffic.js"')){
     html=html.replace(/<\/head>/i,'<script defer src="/traffic.js" referrerpolicy="no-referrer"></script></head>');
