@@ -1008,6 +1008,25 @@ el('seoMode').value=seoMode;el('seoPanel').dataset.mode=seoMode;
 el('seoMode').onchange=()=>{seoMode=el('seoMode').value;el('seoPanel').dataset.mode=seoMode;try{localStorage.setItem('nn-seo-mode',seoMode)}catch{}seoDraw()};
 function seoMetric(root,label,value){const a=node('article','',root);const glossary={'Google clicks':['Clicks from Google','Times someone clicked a Google result for your site.'],'Impressions':['Search appearances','Times your site appeared in Google results.'],'CTR':['Click-through rate','Clicks divided by appearances.'],'Average position':['Average Google ranking','Lower numbers are better; position varies by search.'],'Indexed':['In Google’s index','Google reported this sampled page is indexed.'],'Unknown to Google':['Not discovered yet','Google does not recognize this sampled URL.'],'Other verdicts':['Needs review','Other indexing results; open the inspection details.'],'Unavailable':['Could not check','No inspection result; not an indexing failure.']};const help=glossary[label];node('small',help&&seoMode==='simple'?help[0]:label,a);node('strong',value,a);if(help){const tip=node('small',help[1],a);tip.className='seo-explanation'}}
 let actionMonitor=null;
+function remediationQueue(audit,monitor){
+ const rows=new Map();
+ const valid=p=>typeof p==='string'&&/^\/(?:[a-z0-9-]+\/)*$/.test(p)&&p.length<=180;
+ const add=(p,rank,label,action)=>{if(!valid(p))return;let x=rows.get(p);if(!x){x={path:p,rank,reasons:[],actions:[]};rows.set(p,x)}x.rank=Math.min(x.rank,rank);if(!x.reasons.includes(label))x.reasons.push(label);if(!x.actions.includes(action))x.actions.push(action)};
+ const list=x=>Array.isArray(x)?x:[];
+ for(const x of list(monitor?.inventory)){
+  if(!x?.verdict||x.verdict==='PASS')continue;
+  if(x.kind==='discovery')add(x.path,3,'Discovery issue','Check crawlable links from relevant town, county or directory hubs.');
+  else if(x.kind==='quality')add(x.path,3,'Crawled, not indexed','Review distinct useful facts, source citations and duplicate content.');
+  else if(['blocked','fetch','canonical'].includes(x.kind))add(x.path,1,'Google technical verdict: '+x.kind,'Review the live response and indexing settings.');
+  else add(x.path,4,'Other Google verdict','Review URL Inspection in Search Console.');
+ }
+ for(const x of list(audit?.issues))if(x&&typeof x.issue==='string')add(x.route,1,'Build audit: '+x.issue.slice(0,120),'Resolve the verified build-audit finding and rerun validation.');
+ for(const p of new Set([...list(audit?.unlinked),...list(audit?.discovery?.unreachable)]))add(p,2,'Missing crawlable path','Add a relevant contextual link from an accessible hub.');
+ for(const x of list(audit?.contentOpportunities?.deepPages?.examples))add(x?.route,4,'Deep page','Review whether a closer contextual link is useful.');
+ for(const x of list(audit?.contentOpportunities?.shortMain?.examples))add(x?.route,4,'Short main content (advisory)','Add useful verified information where appropriate; avoid filler.');
+ const core=new Set(['/','/businesses/','/clayton/','/fuquay-varina/','/angier/','/local/']);
+ return [...rows.values()].sort((a,b)=>a.rank-b.rank||Number(core.has(b.path))-Number(core.has(a.path))||b.reasons.length-a.reasons.length||a.path.localeCompare(b.path));
+}
 function drawSeoActions(){
  const root=el('seoActionRows');root.replaceChildren();
  const tasks=[];
@@ -1027,6 +1046,16 @@ function drawSeoActions(){
   if(m.sitemap?.errors||m.sitemap?.warnings)add(1,'Review sitemap warnings and errors','Google returned sitemap diagnostics.','indexReport');
   const bad=(m.urls||[]).filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS').length;
   if(bad)add(2,'Review sampled indexing verdicts',bad+' sampled pages have non-PASS verdicts. Not a sitewide count.','indexReport');
+ }
+ const queue=remediationQueue(d,m);
+ if(queue.length){
+  const panel=node('details','',root);node('summary','Page-specific SEO repair queue · '+queue.length+' pages',panel);
+  node('p','Combines last-known Google verdicts with build-audit findings. Advisory signals are not proof of ranking problems. Showing up to 30 priorities.',panel);
+  for(const x of queue.slice(0,30)){
+   const card=node('article','',panel);node('h4',x.path==='/'?'Homepage':x.path,card);
+   node('p',x.reasons.join(' · '),card);for(const action of x.actions)node('p',action,card);
+   const a=node('a','Open public page',card);a.href='https://nextnearby.onrender.com'+x.path;a.target='_blank';a.rel='noopener noreferrer';
+  }
  }
  const candidates=seoData.queries.filter(x=>x.impressions>=20&&x.position>=8&&x.position<=20).length;
  if(candidates)add(4,'Review promising search queries',candidates+' query rows meet the advisory review threshold.','organicGrowth');
