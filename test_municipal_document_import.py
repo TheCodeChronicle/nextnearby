@@ -1,6 +1,8 @@
 import unittest
 from unittest.mock import patch
-from municipal_document_import import review_document
+from municipal_document_import import review_document, import_to_ledger
+import tempfile
+from pathlib import Path
 
 class UnifiedImportTests(unittest.TestCase):
     def test_html(self):
@@ -26,6 +28,25 @@ class UnifiedImportTests(unittest.TestCase):
         with patch("municipal_document_import.review_pdf",return_value={"publication_allowed":True,"sha256":"a"*64}):
             with self.assertRaises(ValueError):
                 review_document(b"fixture",kind="pdf")
+
+    def test_end_to_end_ledger(self):
+        raw=b'<tr><td>12/14/2026</td><a href="/docview.aspx?id=1">Agenda</a></tr>'
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"review.sqlite"
+            first=import_to_ledger(raw,ledger_path=path,kind="html",source="aberdeen-town")
+            self.assertEqual(first["ledger"]["status"],"stored")
+            self.assertFalse(first["report"]["publication_allowed"])
+            second=import_to_ledger(raw,ledger_path=path,kind="html",source="aberdeen-town")
+            self.assertEqual(second["ledger"]["status"],"duplicate")
+            conflict=import_to_ledger(raw,ledger_path=path,kind="html",source="aberdeen-planning")
+            self.assertEqual(conflict["ledger"]["status"],"metadata_conflict")
+            self.assertEqual(import_to_ledger(raw,ledger_path=path,kind="html",source="aberdeen-town")["ledger"]["status"],"duplicate")
+    def test_empty_review_not_retained(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"review.sqlite"
+            result=import_to_ledger(b"<html>Empty</html>",ledger_path=path,kind="html",source="aberdeen-town")
+            self.assertEqual(result["ledger"]["status"],"not_stored")
+            self.assertFalse(path.exists())
 
 if __name__=="__main__":
     unittest.main()
