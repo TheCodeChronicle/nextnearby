@@ -1001,7 +1001,7 @@ const office=(()=>{
  };
 })();
 let seoAudit=null;
-const seoData={dates:[],queries:[],pages:[]};
+const seoData={dates:[],queries:[],pages:[],queryPages:[]};
 let googleReportReady=false,googleLoading=false;
 let seoMode='simple';try{if(localStorage.getItem('nn-seo-mode')==='advanced')seoMode='advanced'}catch{}
 el('seoMode').value=seoMode;el('seoPanel').dataset.mode=seoMode;
@@ -1398,8 +1398,12 @@ function drawKeywordOpportunities(root){
  node('p','Search terms already appearing in Google results. These suggestions use the entire loaded query report, not the selected daily date filter.',panel);
  const rows=keywordOpportunities(seoData.queries);
  if(!rows.length){node('p','Not enough qualifying search data yet. Opportunities appear when a query has at least 10 impressions and an average ranking within the top 30.',panel);return}
- for(const r of rows){const item=node('article','',panel);node('h3',r.name,item);node('p',r.impressions.toLocaleString()+' appearances · '+r.clicks.toLocaleString()+' clicks · '+(100*r.ctr).toFixed(1)+'% click-through · average position '+r.position.toFixed(1),item);node('b',r.kind,item);node('p',r.kind==='Improve ranking'?'Review relevant existing pages for useful local information and contextual internal links.':'Review whether the relevant page title and description accurately match the search intent.',item)}
- node('small','Screening heuristics, not guaranteed ranking gains. Query totals can omit anonymized searches; query-to-page attribution requires additional data.',panel);
+ for(const r of rows){const item=node('article','',panel);node('h3',r.name,item);node('p',r.impressions.toLocaleString()+' appearances · '+r.clicks.toLocaleString()+' clicks · '+(100*r.ctr).toFixed(1)+'% click-through · average position '+r.position.toFixed(1),item);node('b',r.kind,item);
+ const matches=seoData.queryPages.filter(x=>x.name===r.name&&Number.isFinite(x.impressions)&&x.impressions>0&&typeof x.page==='string').sort((a,b)=>b.impressions-a.impressions).filter(x=>{try{const u=new URL(x.page);return u.origin==='https://nextnearby.onrender.com'&&!u.username&&!u.password&&!u.search&&!u.hash}catch{return false}}).slice(0,3);
+ if(matches.length){node('p','Pages Google reported for this query:',item);for(const x of matches){const row=node('p','',item);const link=node('a',new URL(x.page).pathname,row);link.href=x.page;link.target='_blank';link.rel='noopener noreferrer';node('small',' · '+x.impressions.toLocaleString()+' appearances',row)}}
+ else node('small','No matching page in the loaded attribution sample.',item);
+ node('p',r.kind==='Improve ranking'?'Review relevant existing pages for useful local information and contextual internal links.':'Review whether the relevant page title and description accurately match the search intent.',item)}
+ node('small','Screening heuristics, not guaranteed ranking gains. Query totals can omit anonymized searches; Page matches use the bounded Google query/page report, which may omit some results.',panel);
 }
 function seoDraw(){
  drawOrganicGrowth();drawCommunitySearch();
