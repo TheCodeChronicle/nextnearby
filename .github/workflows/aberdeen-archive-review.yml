@@ -15,3 +15,44 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest -v test_aberdeen_archive
+      - name: Validate official archives (review only)
+        if: github.event_name == 'push'
+        run: |
+          python3 - <<'PY'
+          from urllib.request import Request, build_opener, HTTPRedirectHandler
+          from urllib.error import HTTPError
+          from collections import Counter
+          from aberdeen_archive import extract
+          class NoRedirect(HTTPRedirectHandler):
+              def redirect_request(self, *args, **kwargs):
+                  return None
+          opener = build_opener(NoRedirect())
+          sources = {
+              "Town Board": "https://www.townofaberdeen.net/agendalist.aspx?categoryid=850&id=20824",
+              "Planning Board": "https://www.townofaberdeen.net/agendalist.aspx?categoryid=913&id=20824",
+          }
+          failures = []
+          for board, url in sources.items():
+              try:
+                  with opener.open(Request(url, headers={"User-Agent": "NextNearby municipal archive validation"}), timeout=20) as response:
+                      if response.headers.get_content_type() != "text/html":
+                          raise ValueError("Unexpected content type")
+                      body = response.read(2_000_001)
+                      if len(body) > 2_000_000:
+                          raise ValueError("Archive exceeds size limit")
+                      report = extract(body.decode(response.headers.get_content_charset() or "utf-8", errors="replace"), board)
+                  assert report["publication_allowed"] is False
+                  assert all(r["manual_review"] and not r["claim_verified"] for r in report["records"])
+                  counts = Counter(r["kind"] for r in report["records"])
+                  print(board, dict(counts), flush=True)
+                  if not counts["agenda"]:
+                      failures.append(board + ": no labeled agendas extracted")
+              except HTTPError as exc:
+                  failures.append(board + ": HTTP " + str(exc.code))
+                  if exc.code in (401, 403, 429):
+                      break
+              except (OSError, ValueError) as exc:
+                  failures.append(board + ": " + type(exc).__name__)
+          if failures:
+              raise SystemExit("; ".join(failures))
+          PY
