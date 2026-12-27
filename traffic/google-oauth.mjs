@@ -69,14 +69,14 @@ async function report(){
   throw e;
  }
  const result={...windowPT(),property,updated:new Date().toISOString(),failures:{}};
- await Promise.all([['dates','date'],['queries','query'],['pages','page']].map(async ([key,dim])=>{
+ await Promise.all([['dates',['date']],['queries',['query']],['pages',['page']],['queryPages',['query','page']]].map(async ([key,dimensions])=>{
  result[key]=[];
  try{
- const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions:[dim],rowLimit:dim==='date'?180:250,dataState:'all',type:'web'})});
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions,rowLimit:key==='dates'?180:key==='queryPages'?500:250,dataState:'all',type:'web'})});
  if(!r.ok){result.failures[key]=r.status;return}
  const data=await r.json();
- if(dim==='date')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
- result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
+ if(key==='dates')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
+ result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),...(key==='queryPages'?{page:String(x.keys[1]||'')}:{}),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
  }catch{result.failures[key]='unavailable'}
  }));
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
