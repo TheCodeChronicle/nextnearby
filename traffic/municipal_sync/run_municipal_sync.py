@@ -68,6 +68,8 @@ def run(write=False, fetch_profile=profile, writer=None, snapshot_reader=None, a
     # Summary only. Never return identifiers, addresses or raw source values.
     result["conflict_summary"] = [
         {"source":p["id"], "count":len(p["staging"]["conflicts"]),
+         "holds":dict(Counter(reason for item in p["staging"]["conflicts"]
+                              for reason in item.get("holds", []))),
          "fields":dict(Counter(field for item in p["staging"]["conflicts"]
                                for field in item.get("differences", [])))}
         for p in profiles if p["staging"]["conflicts"]]

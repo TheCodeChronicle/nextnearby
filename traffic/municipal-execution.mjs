@@ -71,7 +71,12 @@ export function municipalCounts(d){
    if(!valid(n)||n>item.count)return {};
    counts[key]=n;
   }
-  summary.push({source:item.source,count:item.count,fields:counts});
+  const holds={};
+  for(const key of ['source_labels_disagree_or_invalid','ineligible_version','excluded_source_status','unmapped_source_status','outside_priority_categories']){
+   const n=item.holds?.[key];
+   if(valid(n)&&n>0&&n<=item.count)holds[key]=n;
+  }
+  summary.push({source:item.source,count:item.count,fields:counts,holds});
   total+=item.count;
  }
  return total===d.conflicts?{...(valid(d.postal_review)?{postal_review:d.postal_review}:{}),conflicts:total,duplicate_rows:d.duplicate_groups,conflict_summary:summary}:{};

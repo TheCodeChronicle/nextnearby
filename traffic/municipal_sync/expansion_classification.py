@@ -138,7 +138,15 @@ def stage_energov(rows, source_id):
                     candidates.append({**first, "provisional_city":None,
                         "review_flags":common + ["postal_city_conflict_manual_review"]})
                     continue
-            conflicts.append({"source_key":key, "differences":differences, "reason":"conflicting_source_versions",
+            holds = []
+            if len(evidence[key]) != 1 or None in next(iter(evidence[key])):
+                holds.append("source_labels_disagree_or_invalid")
+            if not all(row["review_candidate"] for row in versions):
+                holds.append("ineligible_version")
+                for flag in ("excluded_source_status","unmapped_source_status","outside_priority_categories"):
+                    if any(flag in row["review_flags"] for row in versions):
+                        holds.append(flag)
+            conflicts.append({"source_key":key, "differences":differences, "holds":holds, "reason":"conflicting_source_versions",
                               "publication_allowed":False})
             continue
         duplicates += len(versions)-1

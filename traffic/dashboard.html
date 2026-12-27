@@ -1704,6 +1704,8 @@ function municipalBreakdown(d){
  for(const item of d.conflict_summary){
   const area=item.source==='cumberland-energov-plans'?'Plans':'Permits';
   const reasons=Object.entries(labels).filter(([key])=>item.fields[key]).map(([key,name])=>name+' ('+item.fields[key]+')');
+  const holds={source_labels_disagree_or_invalid:'source labels differ or are invalid',ineligible_version:'ineligible version',excluded_source_status:'excluded status',unmapped_source_status:'unrecognized status',outside_priority_categories:'outside tracked categories'};
+  for(const [key,label] of Object.entries(holds))if(item.holds?.[key])reasons.push(label+' ('+item.holds[key]+')');
   lines.push(area+' · '+item.count+' held'+(reasons.length?' — '+reasons.join(', '):'')+'.');
  }
  if(d.conflicts)lines.push('One ID can differ in several fields. Check the county records before using a disputed stage or location.');

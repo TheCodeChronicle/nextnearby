@@ -66,6 +66,14 @@ class ClassificationTests(unittest.TestCase):
             self.assertTrue(stage_energov([a,{**b,**change}], source)["conflicts"])
         self.assertTrue(stage_energov([dict(a,JURISDICTION="A"),dict(b,JURISDICTION="B")],source)["conflicts"])
 
+    def test_hold_reasons_are_distinct_from_changed_fields(self):
+        source = "cumberland-energov-permits"
+        rows = [self.permit(CITY=city, TYPE="Other") for city in ("Wade","Falcon")]
+        conflict=stage_energov(rows,source)["conflicts"][0]
+        self.assertEqual(conflict["holds"],["ineligible_version","outside_priority_categories"])
+        self.assertEqual(conflict["differences"],["provisional_city"])
+        self.assertFalse(conflict["publication_allowed"])
+
     def test_missing_id(self):
         r = stage_energov([self.permit(PERMITNUMBER=None)], "cumberland-energov-permits")
         self.assertEqual(r["rejected_count"], 1)
