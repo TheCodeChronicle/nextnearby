@@ -65,6 +65,7 @@ export function publishWilson(){
  #wilson :is(input:not([type=checkbox]),select){display:block;width:100%;margin:5px 0}#wilson option{background:Canvas;color:CanvasText}
  #wilson summary,#wilson button{cursor:pointer;padding-block:12px}#wilson button[aria-pressed=true]{background:#11665c;color:white}
  </style></head><body class="premium-explore"><div class="premium-shell"><header class="premium-header"><a class="wordmark" href="/">Next<span>Nearby</span>.</a><button id="appearance" type="button">System</button></header><main>
+ <nav aria-label="Home"><a href="/">Home</a></nav>
  <div id="wilson" translate="no">
  <a href="/counties/wilson/">${label('Wilson County directory','Directorio del condado de Wilson')}</a>
  <section class="hero"><p class="eyebrow">${label('RESEARCH · '+data.checked,'INVESTIGACIÓN · '+data.checked)}</p><h1>${label(...heading)}</h1>
