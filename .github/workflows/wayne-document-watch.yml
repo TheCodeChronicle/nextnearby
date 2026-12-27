@@ -9,6 +9,8 @@ on:
       - 'wayne_document_watch.py'
       - 'wayne_document_review.py'
       - 'wayne_evidence_match.py'
+      - 'wayne_research_archive.py'
+      - 'test_wayne_research_archive.py'
       - 'tools/research-review.html'
       - 'test_wayne_evidence_match.py'
       - 'test_wayne_document_review.py'
@@ -95,6 +97,10 @@ jobs:
           python3 wayne_evidence_match.py --review "$RUNNER_TEMP/wayne-document-review.json" --output "$RUNNER_TEMP/wayne-evidence-match.json"
       - name: Package offline evidence review desk
         run: cp tools/research-review.html "$RUNNER_TEMP/wayne-review-desk.html"
+      - name: Generate integrity-checked research archive
+        run: |
+          python3 -m unittest -v test_wayne_research_archive
+          python3 wayne_research_archive.py --report "$RUNNER_TEMP/wayne-evidence-match.json" --output "$RUNNER_TEMP/wayne-research-archive.json"
       - uses: actions/upload-artifact@v4
         with:
           name: wayne-document-watch-${{ github.run_id }}
@@ -102,6 +108,7 @@ jobs:
             ${{ runner.temp }}/wayne-document-watch.json
             ${{ runner.temp }}/wayne-document-review.json
             ${{ runner.temp }}/wayne-evidence-match.json
+            ${{ runner.temp }}/wayne-research-archive.json
             ${{ runner.temp }}/wayne-review-desk.html
           retention-days: 30
           if-no-files-found: error
