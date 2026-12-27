@@ -1,5 +1,6 @@
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
-import {collectHistory} from './seo-history.mjs';
+import {collectHistory,readHistory} from './seo-history.mjs';
+import {compare} from './seo-compare.mjs';
 import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
 import {configured} from './vault.mjs';
@@ -86,13 +87,27 @@ async function report(){
  result.history=await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0}));
  return result;
 }
+let collecting=null;
+// Runs on its own token exchange, so history does not wait for the inspection snapshot to expire.
+function history(){
+ if(!collecting)collecting=(async()=>{
+  const payload=await db();if(!payload)return {status:'disconnected',saved:0};
+  try{return await collectHistory((await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token,request)}
+  catch(e){if(e.message==='renew'){rejectedIV=payload.iv;cached=null}return {status:e.message==='renew'?'renew':'unavailable',saved:0}}
+ })().catch(()=>({status:'unavailable',saved:0})).finally(()=>{collecting=null});
+ return collecting;
+}
+async function body(req){
+ let text='';for await(const chunk of req){text+=chunk;if(text.length>500)throw Error('input')}
+ const x=JSON.parse(text||'{}');if(!x||typeof x!=='object')throw Error('input');return x;
+}
 export async function checkSEO(){
  if(!ready())return {status:'unconfigured'};
  if(busy||inflight)return {status:'busy'};
  try{
  const previous=await snapshot(request).catch(()=>null);
  if(busy||inflight)return {status:'busy'};
- if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked};
+ if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history()).status};
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  const data=await inflight;
  if(!data)return {status:'disconnected'};
@@ -108,6 +123,11 @@ export async function google(req,res){
  if(req.url==='/google/status'){
   const saved=await db();
   return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property});
+ }
+ if(req.url==='/google/history'){
+  const options=await body(req);
+  const collection=options.collect===true?await history():undefined;
+  return reply(200,{collection,...compare(await readHistory(request),options)});
  }
  if(req.url==='/google/connect'){
  if(busy||inflight)return reply(409,{});

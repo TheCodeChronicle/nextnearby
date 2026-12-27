@@ -2,7 +2,7 @@
 // Stores bounded aggregate query/page rows only; no visitor identifiers.
 const property=encodeURIComponent('https://nextnearby.onrender.com/');
 const endpoint='https://www.googleapis.com/webmasters/v3/sites/'+property+'/searchAnalytics/query';
-export const RETAIN_DAYS=180,BACKFILL_DAYS=90,PER_RUN=5,TOP_ROWS=50,SETTLE_DAYS=3;
+export const RETAIN_DAYS=180,BACKFILL_DAYS=90,PER_RUN=5,TOP_ROWS=50,SETTLE_DAYS=3,EMPTY_FINAL_DAYS=10,MAX_ATTEMPTS=10;
 export function daysBefore(now,n){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date(now));
  return new Date(Date.parse(today)-n*86400000).toISOString().slice(0,10);
@@ -23,26 +23,37 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
  const headers={apikey:env.NN_SUPABASE_SECRET,'Content-Type':'application/json'};
  const list=await request(table+'?select=day&order=day.desc&limit='+RETAIN_DAYS,{headers});
  // Missing table or storage outage: spend no Google quota.
- if(!list.ok)return {status:'storage_unavailable',saved:0};
+ if(!list.ok)return report({status:'storage_unavailable',reason:'storage read HTTP '+list.status,saved:0});
  const stored=(await list.json()).map(x=>x.day);
- let saved=0,failed=0;
- for(const day of missingDays(stored,now)){
+ let saved=0,failed=0,attempts=0,reason=null;
+ for(const day of missingDays(stored,now,BACKFILL_DAYS)){
+  // A recent day with no figures yet must not stop older days being collected.
+  if(saved>=PER_RUN||attempts>=MAX_ATTEMPTS||failed>=2)break;
+  attempts++;
   try{
    const [queries,pages]=await Promise.all(['query','page'].map(async dimension=>{
     const r=await request(endpoint,{method:'POST',headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},body:JSON.stringify({startDate:day,endDate:day,dimensions:[dimension],rowLimit:250,type:'web',dataState:'final'})});
-    if(!r.ok)throw Error('google');
+    if(!r.ok)throw Error('Google HTTP '+r.status);
     return compact((await r.json()).rows);
    }));
-   // An entirely empty response may mean the day is not final yet; leave it for a later run.
-   if(!queries.length&&!pages.length)continue;
+   // Recent empty days may not be final yet. Older ones are recorded as having no reported rows.
+   if(!queries.length&&!pages.length&&day>daysBefore(now,EMPTY_FINAL_DAYS))continue;
    // ignore-duplicates: a stored day is never overwritten.
    const w=await request(table+'?on_conflict=day',{method:'POST',headers:{...headers,Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify({day,queries,pages})});
-   if(!w.ok)throw Error('storage');
+   if(!w.ok)throw Error('storage write HTTP '+w.status);
    const check=await request(table+'?select=day&day=eq.'+day,{headers});
-   if(!check.ok||(await check.json())[0]?.day!==day)throw Error('verification');
+   if(!check.ok||(await check.json())[0]?.day!==day)throw Error('saved row could not be read back');
    saved++;
-  }catch{failed++}
+  }catch(e){failed++;reason=/^(Google HTTP|storage write HTTP|saved row)/.test(e.message)?e.message:'request failed'}
  }
  await request(table+'?day=lt.'+daysBefore(now,RETAIN_DAYS),{method:'DELETE',headers}).catch(()=>{});
- return {status:failed?'partial':'ok',saved,failed,stored:stored.length+saved};
+ return report({status:failed?'partial':'ok',reason,saved,failed,stored:stored.length+saved});
+}
+// Status codes and counts only: never tokens, queries or response bodies.
+function report(result){console.warn('NN_SEO_HISTORY '+JSON.stringify(result));return result}
+export async function readHistory(request,env=process.env){
+ const url=env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_seo_daily?select=day,collected_at,queries,pages&order=day.desc&limit='+RETAIN_DAYS;
+ const r=await request(url,{headers:{apikey:env.NN_SUPABASE_SECRET}});
+ if(!r.ok)throw Error('storage');
+ return r.json();
 }

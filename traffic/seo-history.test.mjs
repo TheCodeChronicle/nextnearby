@@ -25,7 +25,12 @@ test('saves one row per day, verifies it and never duplicates',async()=>{
  assert.equal(f.db.size,PER_RUN*2);
 });
 test('failed or empty Google reports store nothing',async()=>{
- for(const options of [{google:500},{rows:[]}]){const f=fake(options);await collectHistory('t',f.request,now,env);assert.equal(f.db.size,0)}
+ const f=fake({google:500});const r=await collectHistory('t',f.request,now,env);assert.equal(f.db.size,0);assert.equal(r.reason,'Google HTTP 500');assert(f.calls<=4);
+});
+test('empty recent days wait, while older empty days are recorded so backfill advances',async()=>{
+ const f=fake({rows:[]});await collectHistory('t',f.request,now,env);
+ assert.equal(f.db.size,3);assert(!f.db.has(daysBefore(now,3)));assert(f.db.has(daysBefore(now,10)));assert.equal(f.calls,20);
+ await collectHistory('t',f.request,now,env);assert.equal(f.db.size,6);
 });
 test('unverified writes are not reported as saved',async()=>{
  const r=await collectHistory('t',fake({persist:false}).request,now,env);

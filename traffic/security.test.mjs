@@ -28,7 +28,7 @@ test('private API authorization and response security',async t=>{
  const hash=createHash('sha256').update(script.replace(/\r\n?/g,'\n')).digest('base64');
  assert.ok(root.headers.get('content-security-policy').includes("script-src 'sha256-"+hash+"'"));
  new Function(script);
- for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import']){
+ for(const path of ['/report','/sandbox','/vault','/seo-health','/town-health','/security-health','/google/status','/google/connect','/google/disconnect','/google/report','/google/history','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import']){
  const r=await fetch(base+path,{method:'POST'});assert.equal(r.status,401,path);
  }
  const r=await fetch(base+'/security-health',{method:'POST',headers:{Authorization:'Bearer '+key}});

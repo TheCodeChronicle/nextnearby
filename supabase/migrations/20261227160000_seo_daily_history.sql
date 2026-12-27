@@ -12,5 +12,5 @@ grant select,insert,delete on public.nn_seo_daily to service_role;
 -- The original 50,000 byte limit cannot hold inspections for about 2,700 sitemap URLs.
 alter table public.nn_seo_monitor drop constraint if exists nn_seo_monitor_summary_check;
 alter table public.nn_seo_monitor add constraint nn_seo_monitor_summary_check
- check(jsonb_typeof(summary)='object' and octet_length(summary::text)<1000000);
+ check(jsonb_typeof(summary)='object' and octet_length(summary::text)<4000000);
 commit;
