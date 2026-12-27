@@ -47,7 +47,7 @@ function harness(opts={}){
   assert.ok(!JSON.stringify(data).includes(key)&&!JSON.stringify(data).includes(password));
   return {status,...data};
  }
- return {send,calls,headers,valid:(h=headers())=>service.valid({headers:h}),tick:x=>{t+=x},
+ return {send,calls,headers,valid:(h=headers())=>service.valid({headers:h}),validEvidence:(h=headers())=>service.validEvidenceSession({headers:h}),tick:x=>{t+=x},
   login:()=>send('login',{email,password}),verify:()=>send('verify',{code:'123456'})};
 }
 test('password and enrollment alone do not authorize. AAL2 rotates the challenge and enforces cookie, proof and origin',async()=>{
@@ -161,4 +161,25 @@ test('expired verification challenge cannot grant access',async()=>{
  assert.equal(await h.valid(),false);
  assert.equal((await h.login()).stage,'challenge');
  assert.equal((await h.verify()).stage,'active');
+});
+
+test('evidence operations require normal MFA, never legacy or recovery sessions',async()=>{
+ const h=harness({enrolled:true});
+ assert.equal(await h.validEvidence(),false);
+ assert.equal((await h.send('legacy',{key})).stage,'active');
+ assert.equal(await h.valid(),true);
+ assert.equal(await h.validEvidence(),false);
+ await h.login();
+ assert.equal(await h.validEvidence(),false);
+ await h.verify();
+ assert.equal(await h.validEvidence(),true);
+ for(const change of [{cookie:''},{authorization:''},{origin:'https://example.org'}])
+  assert.equal(await h.validEvidence({...h.headers(),...change}),false);
+ const old=h.headers();await h.send('logout');
+ assert.equal(await h.validEvidence(old),false);
+ const recovery=harness({enrolled:true});
+ await recovery.send('recover',{email,key});await recovery.verify();
+ assert.equal(await recovery.validEvidence(),false);
+ const expired=harness({enrolled:true});await expired.login();await expired.verify();expired.tick(900001);
+ assert.equal(await expired.validEvidence(),false);
 });
