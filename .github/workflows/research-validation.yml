@@ -9,6 +9,8 @@ on:
       - 'wayne_document_watch.py'
       - 'wayne_document_review.py'
       - 'wayne_evidence_match.py'
+      - 'wayne_research_archive.py'
+      - 'test_wayne_research_archive.py'
       - 'test_wayne_evidence_match.py'
       - 'test_wayne_document_review.py'
       - 'test_wayne_document_watch.py'
@@ -35,6 +37,8 @@ on:
       - 'wayne_document_watch.py'
       - 'wayne_document_review.py'
       - 'wayne_evidence_match.py'
+      - 'wayne_research_archive.py'
+      - 'test_wayne_research_archive.py'
       - 'test_wayne_evidence_match.py'
       - 'test_wayne_document_review.py'
       - 'test_wayne_document_watch.py'
@@ -58,7 +62,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Run verification tests
-        run: python3 -m unittest -v test_research_queue test_durham_notifications test_wayne_research test_wayne_source_health test_wayne_document_watch test_wayne_document_review test_wayne_evidence_match
+        run: python3 -m unittest -v test_research_queue test_durham_notifications test_wayne_research test_wayne_source_health test_wayne_document_watch test_wayne_document_review test_wayne_evidence_match test_wayne_research_archive
       - name: Audit repository research inventory
         run: python3 research_queue.py --output "$RUNNER_TEMP/research-review.json"
       - name: Generate source inventory
