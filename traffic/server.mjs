@@ -16,7 +16,9 @@ import {readFileSync} from 'node:fs';
 const owner=ownerAuth();
 const research=researchSync();
 const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
-const dashboard=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+const dashboardSource=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+const ownerBuild=createHash('sha256').update(dashboardSource).digest('hex').slice(0,20);
+const dashboard=Buffer.from(dashboardSource.toString().replace('</head>','<meta name="nn-owner-build" content="'+ownerBuild+'"></head>'));
 const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
 const scriptHash=createHash('sha256').update(dashboard.toString().split('<script>')[1].split('</script>')[0].replace(/\r\n?/g,'\n')).digest('base64');
 const key=Buffer.from(process.env.REPORT_KEY||'');
@@ -228,7 +230,7 @@ async function handle(req,res){
   if(req.method==='GET'&&req.url.split('?')[0]==='/google/callback')return googleCallback(req,res);
   if(req.method==='GET'&&req.url==='/health')return end(200,'ok');
   if((req.method==='GET'||req.method==='HEAD')&&['/','/dashboard.html','/dashboard'].includes(req.url.split('?')[0])){
-    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length});
+    res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Disposition':'inline','Content-Length':dashboard.length,'X-Owner-Build':ownerBuild,'Cache-Control':'no-store'});
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
   if(req.method==='POST'&&req.url==='/community-tip'){
