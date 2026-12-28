@@ -120,6 +120,29 @@ try:
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
             page.locator('#overviewIssues button').first.click()
             assert page.locator('#workspaceSelect').input_value()=='quality'
+            # Use the real dashboard components, with no credentials or network data.
+            page.evaluate("""()=>{
+              ownerShowTask(4);
+              const root=el('dataHealthCards');
+              const detail=document.createElement('div');
+              detail.hidden=true;detail.style.gridColumn='1/-1';
+              metricLink(root,{sourceQueue:[{area:'Test town',source:'Meeting agendas',priority:1,action:'Check access',review:{note:'Reference only',url:'https://example.org/agenda'}}]},'Urgent repair tasks',1,detail);
+              root.append(detail);
+            }""")
+            metric=page.locator('#dataHealthCards [role="button"]').first
+            if width<900: metric.tap()
+            else: metric.click()
+            opened=page.locator('#dataHealthCards [role="region"]')
+            assert opened.is_visible() and opened.locator('article').count()==1
+            assert opened.locator('a').get_attribute('href')=='https://example.org/agenda'
+            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'),width
+            page.keyboard.press('Escape')
+            assert opened.is_hidden() and metric.evaluate('(e)=>e===document.activeElement')
+            metric.press('Enter')
+            opened.get_by_role('button',name='Close list').click()
+            assert opened.is_hidden()
+            page.evaluate("el('dataHealthCards').replaceChildren()")
+            print('Accuracy controls passed',width)
             page.locator('[data-owner-tab="overview"]').click()
             page.locator('#overviewOpenTraffic').click()
             assert page.locator('#workspaceSelect').input_value()=='traffic'
