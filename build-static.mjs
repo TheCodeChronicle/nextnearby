@@ -84,6 +84,7 @@ function patch(path,needle,content){
  if(!html.includes(needle))throw Error(path);
  writeFileSync(path,html.replace(needle,()=>content+needle));
 }
+patch('docs/index.html','</footer>','<p data-nn-tagline-notice>Community taglines are original NextNearby creations, not official municipal slogans or endorsements.</p>');
 patch('docs/index.html','</footer>','<p data-nn-partner><a href="advertise/">Advertise with us</a> · <a href="advertise/#claim">Claim a listing</a></p>');
 patch('docs/business-verification/index.html','</main>','<p data-nn-partner><a href="../advertise/#claim">Claim or correct a business listing for free</a></p>');
 for(const [id,name] of Object.entries(towns)){
@@ -316,8 +317,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const identity=townIdentity[id];
   html=html.replace(/<!-- nn-town-identity-start -->[\s\S]*?<!-- nn-town-identity-end -->/g,'');
   if(identity){
-   const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p><small class="nn-town-tagline-credit">Created by NextNearby · Not an official town slogan or endorsement</small>':'';
-   const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a></details>':'';
+   const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p>':'';
+   const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a><small class="nn-town-tagline-credit">An original NextNearby tagline, not an official municipal slogan or endorsement.</small></details>':'';
    const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a>':''].filter(Boolean).join(' · ');
    const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+history+(resources?'<p class="nn-town-resources">'+resources+'</p>':'')+'</div><!-- nn-town-identity-end -->';
    html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
