@@ -24,6 +24,7 @@ import {marketRows,marketPage} from './market-explorer.mjs';
 import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync,existsSync as hasTownFile} from 'node:fs';
 import {join} from 'node:path';
+import {execFileSync} from 'node:child_process';
 const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
 if(!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
 const base='https://'+host;
@@ -41,6 +42,11 @@ function build(dir){
     .replace(/\/\* legacy-start \*\/[\s\S]*?\/\* legacy-end \*\//g,'');
   if(after!==before)writeFileSync(path,after);
  }
+}
+// Regenerate the homepage from cached records if the publication snapshot predates NN-UI-03.
+if(!readFileSync('docs/index.html','utf8').includes('id="nn-home-town-count"')){
+ execFileSync('python3',['rebuild_cached.py'],{stdio:'inherit'});
+ if(!readFileSync('docs/index.html','utf8').includes('id="nn-home-town-count"'))throw Error('Community homepage generation failed');
 }
 build('docs');
 installLanguages();
