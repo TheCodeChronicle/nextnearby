@@ -29,11 +29,15 @@ class MunicipalDirectory(unittest.TestCase):
 
     def test_all_county_members_in_regions_and_compact_home(self):
         home = render_index([], date(2026,12,18))
+        marker = '<details class="nn-home-directory"><summary>Browse towns and categories</summary>'
+        self.assertEqual(home.count(marker), 1)
+        visible_home, directory = home.split(marker, 1)
+        self.assertIn('class="region-county"', directory)
         for region in self.catalog["regions"]:
             for county in region["coverage_counties"]:
                 members = {pid for pid, v in self.places.items() if county in v[3]}
                 self.assertTrue(members)
-                self.assertNotIn(f'data-county="{county}"', home)
+                self.assertNotIn(f'data-county="{county}"', visible_home)
                 for pid in members:
                     self.assertIn(pid, region["place_ids"])
                     place = self.catalog["places"][pid]
