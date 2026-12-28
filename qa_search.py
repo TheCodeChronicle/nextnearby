@@ -48,7 +48,9 @@ with sync_playwright() as p:
   a.on("pageerror",lambda e: errors.append(str(e)))
   a.goto(f'http://127.0.0.1:{srv.server_port}/')
   assert a.locator("#home-updates").is_hidden()
-  assert not a.evaluate("performance.getEntriesByType('resource').some(r=>/\/(projects|tracking)\.json$/.test(r.name))")
+  a.locator("#nn-list .nn-home-card").first.wait_for(state="visible",timeout=30000)
+  assert a.evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.endsWith('/search/projects.json')).length") == 1
+  assert a.evaluate("document.documentElement.scrollWidth") <= width+1
   base=f"http://127.0.0.1:{srv.server_port}"
   probe=b.new_page(viewport={"width":width,"height":820})
   probe.set_default_timeout(10000)
