@@ -80,6 +80,103 @@
       "highlightSource": "https://www.wilsonwhirligigpark.org/",
       "editorialTagline": "Where Whirligigs Spin and Ideas Take Flight.",
       "editorialTaglineEs": "Donde giran los molinetes y las ideas alzan vuelo."
+    },
+    "raleigh": {
+      "history": "Established as North Carolina's capital in 1792, Raleigh is closely associated with its oak trees and public green spaces.",
+      "historyEs": "Fundada como capital de Carolina del Norte en 1792, Raleigh se identifica con sus robles y espacios verdes públicos.",
+      "historySource": "https://www.visitraleigh.com/plan-a-trip/cities-and-towns/raleigh/",
+      "website": "https://raleighnc.gov/",
+      "highlight": "Historic Oakwood",
+      "highlightSource": "https://www.visitraleigh.com/plan-a-trip/fast-facts/",
+      "editorialTagline": "Beneath the Oaks, Beyond Tomorrow.",
+      "editorialTaglineEs": "Bajo los robles, más allá del mañana."
+    },
+    "cary": {
+      "history": "Cary's greenway network connects neighborhoods with community destinations, including its downtown park and arts center.",
+      "historyEs": "La red de senderos de Cary conecta vecindarios con espacios comunitarios, entre ellos el parque y el centro de artes del centro urbano.",
+      "historySource": "https://www.carync.gov/recreation-enjoyment/parks-greenways-environment/greenways/higgins-greenway",
+      "website": "https://www.carync.gov/",
+      "highlight": "Higgins Greenway",
+      "highlightSource": "https://www.carync.gov/recreation-enjoyment/parks-greenways-environment/greenways/higgins-greenway",
+      "editorialTagline": "Greenway Days, Downtown Nights.",
+      "editorialTaglineEs": "Días entre senderos, noches en el centro."
+    },
+    "lillington": {
+      "history": "The Harnett County seat sits beside the Cape Fear River, a defining feature of its landscape and development.",
+      "historyEs": "La sede del condado de Harnett se encuentra junto al río Cape Fear, elemento fundamental de su paisaje y desarrollo.",
+      "historySource": "https://lillingtonnc.org/about-lillington.asp",
+      "website": "https://lillingtonnc.org/",
+      "highlight": "Cape Fear River",
+      "highlightSource": "https://lillingtonnc.org/about-lillington.asp",
+      "editorialTagline": "Along the Cape Fear, A New Chapter Flows.",
+      "editorialTaglineEs": "Junto al Cape Fear, fluye un nuevo capítulo."
+    },
+    "dunn": {
+      "history": "Rail connections helped Dunn develop as an agricultural and industrial center. Its annual cotton festival celebrates that heritage.",
+      "historyEs": "El ferrocarril impulsó el desarrollo agrícola e industrial de Dunn. Su festival anual del algodón celebra esa herencia.",
+      "historySource": "https://discoverdunn.com/about/",
+      "highlight": "NC Cotton Festival",
+      "highlightSource": "https://www.thecottonfestival.com/history",
+      "editorialTagline": "Cotton Fields, Railroad Tracks, Hometown Heart.",
+      "editorialTaglineEs": "Campos de algodón, vías de tren y corazón local."
+    },
+    "sanford": {
+      "history": "Railroads and the local brick and pottery industries helped shape Sanford after its incorporation in 1874.",
+      "historyEs": "El ferrocarril y las industrias del ladrillo y la cerámica marcaron el desarrollo de Sanford tras su incorporación en 1874.",
+      "historySource": "https://www.sanfordnc.net/436/City-Profile",
+      "website": "https://www.sanfordnc.net/",
+      "highlight": "Depot Park",
+      "highlightSource": "https://visitsanfordnc.com/about/",
+      "editorialTagline": "Built on Brick, Looking Beyond.",
+      "editorialTaglineEs": "Cimientos de ladrillo, mirada al futuro."
+    },
+    "pittsboro": {
+      "history": "Pittsboro's historic courthouse, built in 1881, anchors its distinctive downtown street pattern.",
+      "historyEs": "El juzgado histórico de Pittsboro, construido en 1881, ocupa el centro de su singular trazado urbano.",
+      "historySource": "https://www.explorepittsboro.com/about",
+      "highlight": "Historic Chatham County Courthouse",
+      "highlightSource": "https://www.explorepittsboro.com/about",
+      "editorialTagline": "Around the Courthouse, A New Story Unfolds.",
+      "editorialTaglineEs": "Alrededor del juzgado, nace una nueva historia."
+    },
+    "wake-forest": {
+      "history": "The original Wake Forest College campus helped establish the town's identity and remains part of its historic district.",
+      "historyEs": "El campus original de Wake Forest College contribuyó a forjar la identidad del pueblo y sigue formando parte de su distrito histórico.",
+      "historySource": "https://www.wakeforestnc.gov/planning/long-range-planning/historic-preservation/history-wake-forest",
+      "website": "https://www.wakeforestnc.gov/",
+      "highlight": "Wake Forest Historic District",
+      "highlightSource": "https://www.wakeforestnc.gov/planning/long-range-planning/historic-preservation/historic-districts",
+      "editorialTagline": "College Roots, Hometown Soul.",
+      "editorialTaglineEs": "Raíces universitarias, alma de pueblo."
+    },
+    "knightdale": {
+      "history": "Knightdale's early crossroads community grew with the arrival of the railroad, which helped establish its downtown.",
+      "historyEs": "La comunidad de Knightdale creció con la llegada del ferrocarril, que contribuyó a establecer su centro histórico.",
+      "historySource": "https://www.knightdalenc.gov/about/history",
+      "website": "https://www.knightdalenc.gov/",
+      "highlight": "Historic downtown",
+      "highlightSource": "https://www.knightdalenc.gov/about/history",
+      "editorialTagline": "From Railroad Crossings to New Beginnings.",
+      "editorialTaglineEs": "De los cruces ferroviarios a nuevos comienzos."
+    },
+    "smithfield": {
+      "history": "Smithfield combines Neuse River scenery with a connection to Hollywood history through the downtown Ava Gardner Museum.",
+      "historyEs": "Smithfield combina el paisaje del río Neuse con la historia del cine a través del Museo Ava Gardner, situado en el centro.",
+      "historySource": "https://www.johnstoncountync.org/ava-gardner/visit-the-museum/explore-downtown-smithfield/",
+      "highlight": "Ava Gardner Museum",
+      "highlightSource": "https://www.johnstoncountync.org/ava-gardner/visit-the-museum/",
+      "editorialTagline": "Riverside Streets, Silver-Screen Dreams.",
+      "editorialTaglineEs": "Calles junto al río, sueños de cine."
+    },
+    "goldsboro": {
+      "history": "Goldsboro developed as a railway junction and has a longstanding connection to aviation.",
+      "historyEs": "Goldsboro se desarrolló como un cruce ferroviario y mantiene una larga conexión con la aviación.",
+      "historySource": "https://www.visitgoldsboronc.com/About",
+      "website": "https://www.goldsboronc.gov/",
+      "highlight": "Historic Union Station",
+      "highlightSource": "https://visitgoldsboro.com/",
+      "editorialTagline": "Railroad Roots, Runway Horizons.",
+      "editorialTaglineEs": "Raíces ferroviarias, horizontes de aviación."
     }
   },
   "editorialCandidates": {
@@ -116,7 +213,7 @@
     "raleigh": {
       "en": "Beneath the Oaks, Beyond Tomorrow.",
       "es": "Bajo los robles, más allá del mañana.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "durham": {
       "en": "Brick Walls, Bold Ideas.",
@@ -126,37 +223,37 @@
     "cary": {
       "en": "Greenway Days, Downtown Nights.",
       "es": "Días entre senderos, noches en el centro.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "lillington": {
       "en": "Along the Cape Fear, A New Chapter Flows.",
       "es": "Junto al Cape Fear, fluye un nuevo capítulo.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "dunn": {
       "en": "Cotton Fields, Railroad Tracks, Hometown Heart.",
       "es": "Campos de algodón, vías de tren y corazón local.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "sanford": {
       "en": "Built on Brick, Looking Beyond.",
       "es": "Cimientos de ladrillo, mirada al futuro.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "pittsboro": {
       "en": "Around the Courthouse, A New Story Unfolds.",
       "es": "Alrededor del juzgado, nace una nueva historia.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "wake-forest": {
       "en": "College Roots, Hometown Soul.",
       "es": "Raíces universitarias, alma de pueblo.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "knightdale": {
       "en": "From Railroad Crossings to New Beginnings.",
       "es": "De los cruces ferroviarios a nuevos comienzos.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "wilson": {
       "en": "Where Whirligigs Spin and Ideas Take Flight.",
@@ -166,12 +263,12 @@
     "smithfield": {
       "en": "Riverside Streets, Silver-Screen Dreams.",
       "es": "Calles junto al río, sueños de cine.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "goldsboro": {
       "en": "Railroad Roots, Runway Horizons.",
       "es": "Raíces ferroviarias, horizontes de aviación.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     }
   }
 }
