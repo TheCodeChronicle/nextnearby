@@ -61,13 +61,14 @@ def quality_indicators(*, records, missing_links, conflicts, mapped, coordinate_
         return round(100 * max(0, min(numerator, denominator)) / denominator) if denominator else None
 
     known = [s for s in source_states if s in ("available", "source_error")]
+    health = ratio(known.count("available"), len(known)) if len(known) == len(source_states) else None
     try:
         age = (as_of - date.fromisoformat(last_success)).days
         freshness = 100 if 0 <= age <= 7 else 75 if 7 < age <= 30 else 40 if 30 < age <= 90 else 0 if age > 90 else None
     except (ValueError, TypeError):
         freshness = None
     metrics = {
-        "source_health": ratio(known.count("available"), len(known)),
+        "source_health": health,
         "freshness": freshness,
         "source_links": ratio(records - missing_links, records),
         "timeline_consistency": ratio(records - conflicts, records),
@@ -82,7 +83,9 @@ def quality_indicators(*, records, missing_links, conflicts, mapped, coordinate_
     return dict(score=score, measured_weight=measured, indicators=metrics)
 
 
-def audit(root=ROOT):
+def audit(root=ROOT, *, as_of=None):
+    from datetime import date
+    as_of = as_of or date.today()
     catalog = read(root / "regions.json")
     project_counts = Counter(p["slug"] for p in map_inventory(root)["records"])
     places = {k.removeprefix("nc-"): v for k, v in catalog["places"].items()}
@@ -154,11 +157,15 @@ def audit(root=ROOT):
             if key+"_coverage" in state:
                 label = "Harnett GIS" if county=="Harnett" and key=="supplement" else key
                 sources.append(label+" "+state[key+"_coverage"])
+        source_states = [state.get(k+"_coverage", "unknown") for k in ("project", "permit", "supplement") if k+"_coverage" in state or (k=="project" and town and town.get("projects", {}).get("type") not in (None, "none"))]
+        if town and town.get("agendas", {}).get("type") not in (None, "none"):
+            source_states.append("source_error" if state.get("agenda_errors") else "available" if state.get("agenda_success") else "unknown")
         success = max((v for k,v in state.items() if k.endswith("_success") and isinstance(v,str)), default="—")
         if slug.endswith("-county"):
             for path in sorted((root / "data" / "county-leads").glob(slug[:-7]+"*.json")):
                 lead = read(path)
                 sources.append(path.stem+" leads "+lead.get("coverage","unknown"))
+                source_states.append(lead.get("coverage", "unknown"))
                 if lead.get("coverage") == "source_error":
                     failures.append(path.stem)
                 if lead.get("last_success"):
@@ -170,14 +177,19 @@ def audit(root=ROOT):
         if name == "Cumberland County":
             tasks.append("Review staged cases before publication")
         grade = "Partial" if not town and sources else "Unconnected" if not town else "Critical" if failures or len(records)<5 else "Partial" if tasks else "Monitor"
+        quality = quality_indicators(records=len(records), missing_links=no_link, conflicts=conflicts,
+            mapped=project_counts[slug], coordinate_conflicts=0, source_states=source_states,
+            last_success=success, groups=groups, as_of=as_of)
+        display = lambda v: "—" if v is None else str(v)
         rows.append([name, area(name,county), ", ".join(place.get("regions",[])), grade, len(records),
                      groups["business"], groups["homes"], len(state.get("agendas",{})),
                      ", ".join(sources), state.get("project_coverage","—"), success, max(checked,default="—"),
-                     ", ".join(failures), len(records)-missing_points, missing_points, " · ".join(tasks)])
+                     ", ".join(failures), len(records)-missing_points, missing_points, " · ".join(tasks), display(quality["score"]),
+                     quality["measured_weight"], *[display(v) for v in quality["indicators"].values()]])
     return sorted(rows,key=lambda r: (["Critical","Partial","Monitor","Unconnected"].index(r[3]),r[4],r[0]))
 
 
-HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Mapped|Unmapped|Research".split("|")
+HEAD = "Location|Area|Regions|Priority|Records|Business|Homes|Agendas|Configured|Project feed|Last source success|Latest manual check|Errors|Mapped|Unmapped|Research|Quality score (internal)|Measured weight (%)|Source health|Freshness|Source links|Timeline consistency|Category representation|Map coverage".split("|")
 
 
 def candidate_review(root=ROOT):
@@ -215,7 +227,11 @@ def generate():
     summary += "\n\nBusiness directory by town — " + ", ".join(f"{k} ({n})" for k,n in sorted(business_totals.items()))
     note = ("Direct project caches only. County leads and unassigned candidates excluded. "
             "Shared locations count once. A dash means unknown. Success means a nonempty extraction. "
-            "Critical means fewer than five projects or a source error. Counts do not prove completeness.")
+            "Critical means fewer than five projects or a source error. Counts do not prove completeness. "
+            "Quality indicators describe cached records only, not completeness or factual accuracy. "
+            "Source links do not establish independent verification. Timeline consistency measures detected conflicts only. "
+            "Freshness reflects the latest recorded success, not every feed. Category representation measures presence only. "
+            "Map coverage measures mapped records, not coordinate precision. A composite is withheld when any component is unknown.")
     note += "\n\nResearch queue — " + summary + ". Names are screening matches only."
     table = lambda row: "| " + " | ".join(map(str,row)) + " |"
     Path("COVERAGE.md").write_text("# Coverage ledger\n\n"+note+"\n\n"+table(HEAD)+"\n"+
@@ -224,7 +240,7 @@ def generate():
     <style>body{font:15px system-ui;color:#132943;margin:2rem}input,select{padding:.7rem}
     table{border-collapse:collapse;font-size:14px}td,th{padding:.7rem;text-align:left;min-width:85px}
     th{position:sticky;top:0;background:#163653;color:white}tr:nth-child(even){background:#edf5fa}
-    td:last-child{min-width:260px}td:first-child{position:sticky;left:0;background:#daf1ee}</style>
+    td:nth-child(16){min-width:260px}td:first-child{position:sticky;left:0;background:#daf1ee}</style>
     <h1>NextNearby · Coverage review</h1><p>""" + note + """</p>
     <input aria-label="Filter locations and tasks" placeholder="Town, region or task">
     <select aria-label="Priority"><option value="">All priorities</option><option>Critical</option>
