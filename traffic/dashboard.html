@@ -2149,6 +2149,28 @@ async function dataHealthLoad(){
   audit.append(heading,areas);
  }
  if(!audit.childElementCount)audit.textContent='No connection audit entries available.';const root=el('dataHealthCards');root.replaceChildren();
+ const raleigh=d.raleighCoverage;
+ if(raleigh&&Array.isArray(raleigh.records)){
+  const panel=node('details','',root);panel.id='raleighOwnerCoverage';panel.className='owner-source-recovery';panel.style.gridColumn='1/-1';
+  node('summary','Raleigh · Flagship market',panel);
+  node('p','Published development records · '+ownerEasternStamp(raleigh.asOf),panel);
+  node('p','Records may overlap. These counts do not measure complete city coverage.',panel);
+  const rows=raleigh.records;
+  const groups=[['All developments',rows],['Residential',rows.filter(p=>p.group==='homes')],['Commercial',rows.filter(p=>p.group==='business')],['Other developments',rows.filter(p=>p.group!=='homes'&&p.group!=='business')]];
+  const stages=[...new Set(rows.map(p=>p.stage))].sort();
+  const metrics=node('div','',panel);metrics.className='owner-recovery-counts';
+  for(const [label,items] of [...groups,...stages.map(stage=>[stage,rows.filter(p=>p.stage===stage)])]){
+   const section=node('details','',metrics);
+   const summary=node('summary',label+' · '+items.length.toLocaleString(),section);summary.style.minHeight='44px';
+   section.addEventListener('toggle',()=>{if(!section.open||section.dataset.loaded)return;section.dataset.loaded='1';
+    for(const p of items){const row=node('p',p.name+' · '+p.stage,section);row.style.overflowWrap='anywhere';try{const u=new URL(p.source);if(u.protocol==='https:'&&!u.username&&!u.password){const a=node('a',' Source',row);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';}}catch{}}
+    if(!items.length)node('p','No matching published records.',section);
+   });
+  }
+  node('p','Registered business entries: '+Number(raleigh.businesses||0).toLocaleString(),panel);
+  const sources=node('details','',panel);node('summary','Raleigh information sources · '+(raleigh.sourceRows||[]).length,sources).style.minHeight='44px';
+  for(const s of raleigh.sourceRows||[]){const row=node('p',s.source+' · '+s.status.replaceAll('_',' ')+' · Last checked: '+(s.checked||'Unavailable'),sources);row.style.overflowWrap='anywhere';}
+ }
  const recovery=d.recovery;
  const recoveryPanel=node('details','',root);recoveryPanel.className='owner-source-recovery';
  node('summary','Source recovery report',recoveryPanel);

@@ -15,13 +15,33 @@ PLAN_STATUS_SQL = ",".join(f"'{s.title() if s != 'submitted - online' else 'Subm
 EG_SEARCH = "https://raleighnc-energovpub.tylerhost.net/apps/selfservice#/search?m=1&fm=1&ps=10&pn=1&em=true&st="
 
 
+WINDOW_YEARS = 3
+PAGE = 2000
+
+
 def query(service, where, fetch_fn=devmap.fetch_json, fields="*"):
-    q = urllib.parse.urlencode({"where": where, "outFields": fields, "returnGeometry": "true", "outSR": "4326",
-                                "resultRecordCount": "2000", "f": "json"})
-    data = fetch_fn(f"{BASE}/{service}/FeatureServer/0/query?{q}")
-    if "features" not in data:
-        raise RuntimeError(f"{service}: unexpected response {str(data)[:160]}")
-    return data["features"]
+    out, seen, offset = [], set(), 0
+    for _ in range(100):
+        q = urllib.parse.urlencode({"where": where, "outFields": fields, "returnGeometry": "true",
+                                    "outSR": "4326", "orderByFields": "OBJECTID ASC",
+                                    "resultOffset": offset, "resultRecordCount": PAGE, "f": "json"})
+        data = fetch_fn(f"{BASE}/{service}/FeatureServer/0/query?{q}")
+        if not isinstance(data.get("features"), list):
+            raise RuntimeError(f"{service}: invalid feature response")
+        features = data["features"]
+        for feature in features:
+            oid = (feature.get("attributes") or {}).get("OBJECTID")
+            if oid is not None:
+                if oid in seen:
+                    raise RuntimeError(f"{service}: repeated pagination record")
+                seen.add(oid)
+        out.extend(features)
+        if not data.get("exceededTransferLimit") and len(features) < PAGE:
+            return out
+        if not features:
+            raise RuntimeError(f"{service}: incomplete pagination")
+        offset += len(features)
+    raise RuntimeError(f"{service}: pagination safety limit")
 
 
 def plan_record(f):
@@ -89,12 +109,21 @@ def rezoning_record(f, since_iso):
     }
 
 
-def fetch_projects(today, fetch_fn=devmap.fetch_json):
+def fetch_projects(today, fetch_fn=devmap.fetch_json, hearings_fn=None):
     plans = query("Development_Plans",
-                  f"submitted_yr >= {today.year - 1} AND status IN ({PLAN_STATUS_SQL})", fetch_fn)
+                  f"submitted_yr >= {today.year - WINDOW_YEARS} AND status IN ({PLAN_STATUS_SQL})", fetch_fn)
     rez = query("Rezoning_Case_Boundaries_View",
-                f"ZN_CASE_YEAR >= {today.year - 1} AND STATUS IN ('In Process','Approved')", fetch_fn)
+                f"ZN_CASE_YEAR >= {today.year - WINDOW_YEARS} AND STATUS IN ('In Process','Approved')", fetch_fn)
     since = (today - timedelta(days=120)).isoformat()
     out = [p for p in (plan_record(f) for f in plans) if p]
     out += [p for p in (rezoning_record(f, since) for f in rez) if p]
+    if hearings_fn:
+        try:
+            hearings = hearings_fn()
+            for project in out:
+                when = hearings.get((project.get("number") or "").upper())
+                if when and project["status"] == "Proposed" and when >= today.isoformat():
+                    project["hearing_date"] = when
+        except Exception as exc:
+            print(f"! Raleigh hearing source unavailable: {exc}")
     return out

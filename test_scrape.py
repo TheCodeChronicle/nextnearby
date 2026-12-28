@@ -670,6 +670,35 @@ class RaleighMap(unittest.TestCase):
         self.assertEqual((ps["Z-41-2026"]["group"], ps["Z-41-2026"]["status"]), ("other", "Proposed"))
         self.assertIn("from CX-20-CU to CX-30-CU", ps["Z-41-2026"]["description"])
 
+    def test_raleigh_pagination_short_page(self):
+        def fetch(url):
+            from urllib.parse import urlparse, parse_qs
+            offset = int(parse_qs(urlparse(url).query)["resultOffset"][0])
+            return {"features": [{"attributes": {"OBJECTID": offset + 1}}],
+                    "exceededTransferLimit": offset == 0}
+        self.assertEqual(len(raleighmap.query("test", "1=1", fetch)), 2)
+
+    def test_raleigh_pagination_repeated_record(self):
+        with self.assertRaises(RuntimeError):
+            raleighmap.query("test", "1=1", lambda _: {
+                "features": [{"attributes": {"OBJECTID": 1}}],
+                "exceededTransferLimit": True})
+
+    def test_raleigh_window_and_live_hearings(self):
+        urls = []
+        row = {"attributes": {"OBJECTID": 1, "ZONE_CASE": "Z-25-2026",
+                              "STATUS": "In Process", "Location": "Ashe Ave"}}
+        def fetch(url):
+            urls.append(url)
+            return {"features": [row] if "Rezoning" in url else []}
+        day = date(2027, 1, 2)
+        projects = raleighmap.fetch_projects(day, fetch, lambda: {"Z-25-2026": "2027-01-05"})
+        self.assertEqual(projects[0]["hearing_date"], "2027-01-05")
+        self.assertTrue(all("2024" in url for url in urls))
+        self.assertIsNone(raleighmap.fetch_projects(day, fetch)[0]["hearing_date"])
+        self.assertIsNone(raleighmap.fetch_projects(date(2027, 1, 6), fetch,
+                         lambda: {"Z-25-2026": "2027-01-05"})[0]["hearing_date"])
+
     def test_raleigh_case_numbers(self):
         text = "7. Public Hearings\n  a. Z-41-2026 1010 St. Albans Dr rezoning\n  b. TCZ-38-2026 Trailwood Dr\n"
         self.assertEqual(sorted(i["case"] for i in scrape.extract_items(text)), ["TCZ-38-2026", "Z-41-2026"])
