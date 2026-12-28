@@ -130,3 +130,5 @@ body.premium-town[data-theme=light]{--rezoning:#1d4f9c;--rezoning-bg:#e5edfa;--a
 .premium-town .nn-town-section-nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
 .premium-town :is(#upcoming-businesses,#recent-town-updates){scroll-margin-top:20px}
 .premium-town .nn-town-actions :is(a,button):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+.premium-town .nn-town-local{margin:24px 0;scroll-margin-top:16px}.premium-town .nn-town-local-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}.premium-town .nn-town-local-card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;min-width:0;overflow-wrap:anywhere}.premium-town .nn-town-local-card h3{margin:0 0 8px;font-size:1.05rem}.premium-town .nn-town-local-card p{color:var(--mute)}.premium-town .nn-town-local-card ul{padding-inline-start:20px}.premium-town .nn-town-local-card a{color:var(--brand)}
