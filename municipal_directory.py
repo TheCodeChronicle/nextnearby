@@ -94,7 +94,8 @@ def active_hubs(root):
 
 def hub_fallback(root, name, counties, base):
     """Prefer active hubs sharing a county or region; do not claim measured proximity."""
-    catalog = json.loads((root / "regions.json").read_text())
+    catalog_path = root / "regions.json"
+    catalog = json.loads(catalog_path.read_text()) if catalog_path.is_file() else {"regions": []}
     nearby = set(counties)
     for region in catalog["regions"]:
         if set(counties).intersection(region["coverage_counties"]):
