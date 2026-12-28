@@ -8,7 +8,7 @@
       "website": "https://www.fuquay-varina.org/",
       "highlight": "Fuquay Mineral Spring Park",
       "highlightSource": "https://www.fuquay-varina.org/facilities/facility/details/fuquaymineralspringpark-11",
-      "editorialTagline": "Two downtowns, new possibilities.",
+      "editorialTagline": "Two Downtowns, New Possibilities.",
       "editorialTaglineEs": "Dos centros históricos, nuevas posibilidades."
     },
     "apex": {
@@ -18,8 +18,8 @@
       "website": "https://www.apexnc.org/",
       "highlight": "PeakFest",
       "highlightSource": "https://www.apexnc.org/537/PeakFest",
-      "editorialTagline": "Railroad roots, new destinations.",
-      "editorialTaglineEs": "Raíces ferroviarias, nuevos destinos."
+      "editorialTagline": "Old Railroad Tracks, New Adventures.",
+      "editorialTaglineEs": "Antiguas vías, nuevas aventuras."
     },
     "holly-springs": {
       "history": "Holly Springs was incorporated on January 26, 1877.",
@@ -30,6 +30,98 @@
       "highlightSource": "https://hollyspringsnc.gov/9/New-Residents",
       "editorialTagline": "Local roots, tomorrow’s possibilities.",
       "editorialTaglineEs": "Raíces locales, posibilidades del mañana."
+    }
+  },
+  "editorialCandidates": {
+    "fuquay-varina": {
+      "en": "Two Downtowns, New Possibilities.",
+      "es": "Dos centros históricos, nuevas posibilidades.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "apex": {
+      "en": "Old Railroad Tracks, New Adventures.",
+      "es": "Antiguas vías, nuevas aventuras.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "holly-springs": {
+      "en": "From Bass Lake to Big Ideas.",
+      "es": "Del lago Bass a grandes ideas.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "angier": {
+      "en": "Where Crepe Myrtles Bloom and New Dreams Grow.",
+      "es": "Donde florecen los crespones y crecen nuevos sueños.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "clayton": {
+      "en": "From Cotton Fields to Creative Streets.",
+      "es": "De los campos de algodón a las calles creativas.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "garner": {
+      "en": "Railroad Roots, Right Outside Raleigh.",
+      "es": "Raíces ferroviarias, a las puertas de Raleigh.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "raleigh": {
+      "en": "Beneath the Oaks, Beyond Tomorrow.",
+      "es": "Bajo los robles, más allá del mañana.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "durham": {
+      "en": "Brick Walls, Bold Ideas.",
+      "es": "Muros de ladrillo, ideas audaces.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "cary": {
+      "en": "Greenway Days, Downtown Nights.",
+      "es": "Días entre senderos, noches en el centro.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "lillington": {
+      "en": "Along the Cape Fear, A New Chapter Flows.",
+      "es": "Junto al Cape Fear, fluye un nuevo capítulo.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "dunn": {
+      "en": "Cotton Fields, Railroad Tracks, Hometown Heart.",
+      "es": "Campos de algodón, vías de tren y corazón local.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "sanford": {
+      "en": "Built on Brick, Looking Beyond.",
+      "es": "Cimientos de ladrillo, mirada al futuro.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "pittsboro": {
+      "en": "Around the Courthouse, A New Story Unfolds.",
+      "es": "Alrededor del juzgado, nace una nueva historia.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "wake-forest": {
+      "en": "College Roots, Hometown Soul.",
+      "es": "Raíces universitarias, alma de pueblo.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "knightdale": {
+      "en": "From Railroad Crossings to New Beginnings.",
+      "es": "De los cruces ferroviarios a nuevos comienzos.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "wilson": {
+      "en": "Where Whirligigs Spin and Ideas Take Flight.",
+      "es": "Donde giran los molinetes y las ideas alzan vuelo.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "smithfield": {
+      "en": "Riverside Streets, Silver-Screen Dreams.",
+      "es": "Calles junto al río, sueños de cine.",
+      "review": "pending_local_source_and_brand_review"
+    },
+    "goldsboro": {
+      "en": "Railroad Roots, Runway Horizons.",
+      "es": "Raíces ferroviarias, horizontes de aviación.",
+      "review": "pending_local_source_and_brand_review"
     }
   }
 }
