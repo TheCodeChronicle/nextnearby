@@ -40,7 +40,10 @@ jobs:
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 raleigh_source_check.py > raleigh-source-health.json
+      - if: github.event_name == 'pull_request'
+        run: python3 raleigh_source_check.py --primary-gate > raleigh-source-health.json
+      - if: github.event_name != 'pull_request'
+        run: python3 raleigh_source_check.py > raleigh-source-health.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
