@@ -32,6 +32,18 @@ def verify(live=False):
         pages = list(pool.map(home, sorted(DOCS.rglob("index.html"))))
         paths = ["search/projects.json","map/projects.json","updates/events.json","business-verification/registry.json"]
         search, geo, feed, registry = [json.loads(s) for s in pool.map(read,paths)]
+    from county_permit_summary import TOWNS
+    summary_route="county-leads/cumberland/"
+    if summary_route not in pages:
+        raise ValueError("Missing county summary")
+    summary=read(summary_route if live else summary_route+"index.html")
+    for town in TOWNS:
+        route=town.lower().replace(" ","-")+"/"
+        guide=read(route if live else route+"index.html")
+        if f'href="/{route}"' not in summary or not any(
+            urljoin(BASE+route,link)==BASE+summary_route for link in re.findall(r'<a href="([^"]+)"',guide)
+        ):
+            raise ValueError("Missing county summary navigation for "+town)
     keys = set()
     for town in (ROOT/"towns").glob("*.json"):
         slug = town.stem

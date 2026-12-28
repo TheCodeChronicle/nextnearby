@@ -14,7 +14,7 @@
 - Timeline review · fe7334a2. Seven conflicting records retain the source dates and an explanation. Verify the original filing or amendment before correcting dates.
 - Restricted sources · Durham board agendas and minutes share the same blocked indexes. City Council coverage is separate. Zebulon disallows automated checks of its document directory. Retain cached records.
 - Owner acceptance · All ten Information Accuracy controls matched their lists in the signed-in dashboard. Google refresh retained 90 dates, including 85 without detail rows. Keep billing disabled and preserve account recovery access.
-- Cumberland · 810bd06d, run 52195922941 returned 446 applications for eight exact jurisdictions. Verify publication separately. Direct municipal maps and advance Stedman agendas remain open.
+- Cumberland · 810bd06d, run 52195922941 returned 446 applications for eight exact jurisdictions. Publication 649e2c13, run 52196761711, indexed 10 Stedman documents and 8 county totals. All six workflows for 7a54eb25 passed. A separate check found missing links from town guides back to the summary. Verify both directions before closing. Direct municipal maps and advance Stedman agendas remain open.
 
 ## Earlier release history
 
