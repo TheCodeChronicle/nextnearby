@@ -49,6 +49,7 @@ import civicplusrss
 import legistar
 import durhammap
 import opencities
+import raleigh_hearings
 import raleighmap
 import iqm2
 import carymap
@@ -924,7 +925,7 @@ def run_town(slug, today):
                    "apex_arcgis": lambda: apexmap.fetch_projects(),
                    "garner_arcgis": lambda: garnermap.fetch_projects(),
                    "cary_open_data": lambda: carymap.fetch_projects(today),
-                   "raleigh_arcgis": lambda: raleighmap.fetch_projects(today),
+                   "raleigh_arcgis": lambda: raleighmap.fetch_projects(today, hearings_fn=raleigh_hearings.fetch),
                    "wakeforest_arcgis": lambda: wakeforest.fetch_projects(),
                    "wendell_arcgis": lambda: wendellmap.fetch_projects(),
                    "knightdale_arcgis": lambda: knightdalemap.fetch_projects(),
