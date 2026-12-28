@@ -1,0 +1,32 @@
+name: Community homepage acceptance
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'community_home.py'
+      - 'render.py'
+      - 'docs/community-home*'
+      - 'build-static.mjs'
+      - 'seo-head.mjs'
+      - 'municipal_directory.py'
+      - 'publish_regions.py'
+      - 'test_premium_home.py'
+      - '.github/workflows/community-home-check.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python3 -m unittest test_premium_home test_municipal_directory test_premium_explore test_my_towns test_business_registry
+      - run: python3 rebuild_cached.py
+      - run: python3 publish_regions.py
+      - run: node --check docs/community-home.js && node --check docs/submit-lead/lead.js && node --check seo-head.mjs && node --check build-static.mjs
+      - run: node build-static.mjs
+      - run: python3 -m unittest test_publish_seo
