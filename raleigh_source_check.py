@@ -85,4 +85,11 @@ if __name__ == "__main__":
     rows = [check_layer(service, fields) for service, fields in PRIMARY_LAYERS.items()]
     rows += [{**check(*s), "role": "supplementary"} for s in SOURCES]
     json.dump(rows, sys.stdout, indent=1)
-    sys.exit(any(r["status"] != "healthy" for r in rows))
+    supplementary = [r for r in rows if r["role"] == "supplementary" and r["status"] != "healthy"]
+    for row in supplementary:
+        print(f"::warning::Supplementary Raleigh source {row['status']}: {row['url']}", file=sys.stderr)
+    # A missing supplementary source remains a coverage gap, not a collector outage.
+    # Only review/PR runs may use the primary-only gate; scheduled audits stay strict.
+    primary_only = "--primary-gate" in sys.argv
+    sys.exit(any(r["status"] != "healthy" for r in rows
+                 if not primary_only or r["role"] == "primary_collector"))
