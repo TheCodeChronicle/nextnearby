@@ -84,6 +84,7 @@ function patch(path,needle,content){
  if(!html.includes(needle))throw Error(path);
  writeFileSync(path,html.replace(needle,()=>content+needle));
 }
+patch('docs/index.html','</footer>','<p data-nn-tagline-notice>Community taglines are original NextNearby creations, not official municipal slogans or endorsements.</p>');
 patch('docs/index.html','</footer>','<p data-nn-partner><a href="advertise/">Advertise with us</a> · <a href="advertise/#claim">Claim a listing</a></p>');
 patch('docs/business-verification/index.html','</main>','<p data-nn-partner><a href="../advertise/#claim">Claim or correct a business listing for free</a></p>');
 for(const [id,name] of Object.entries(towns)){
@@ -284,6 +285,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!html.includes(marker))throw Error('Missing center navigation target '+file);
   writeFileSync(file,html.replace(marker,()=>block+marker));
  }
+ const townIdentity=JSON.parse(readFileSync('town-identity.json','utf8')).towns;
+ const municipalSnapshot=JSON.parse(readFileSync('nc-municipalities.json','utf8'));
+ const municipalByName=new Map(Object.values(municipalSnapshot.municipalities).map(row=>[row[0],row]));
  const centersByBusiness=new Map();
  for(const center of centerGroups){
   if(!centersByTown.has(center.town))centersByTown.set(center.town,[]);
@@ -299,7 +303,35 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  for(const [id,name] of Object.entries(towns)){
   const links=centersByTown.get(name),file=join('docs',id,'index.html');
-  if(links?.length&&fs.existsSync(file))addCenterLinks(file,links,'Shopping centers and business parks in '+name);
+  if(!fs.existsSync(file))continue;
+  let html=readFileSync(file,'utf8');
+  if(!/class="premium-town"/.test(html))continue;
+  html=html.replace(/<!-- nn-town-local-start -->[\s\S]*?<!-- nn-town-local-end -->/g,'');
+  const local=calendar.filter(r=>r.town===name);
+  const centerCards=(links||[]).map(c=>{
+   const tenants=c.ids.map(id=>views.get(id)).filter(Boolean);
+   return '<article class="nn-town-local-card"><h3><a href="/'+esc(c.route)+'/">'+esc(c.label)+'</a></h3><p>'+tenants.length+' recorded businesses · '+tenants.filter(r=>r.status==='open').length+' listed as open</p><ul>'+tenants.slice(0,5).map(r=>'<li class="nn-town-tenant"><a href="/businesses/'+esc(r.id)+'/">'+esc(r.name)+'</a> · '+esc(r.state||r.status)+'</li>').join('')+'</ul><a href="/'+esc(c.route)+'/">All recorded tenants</a></article>';
+  }).join('');
+  const dateCards=local.slice(0,8).map(r=>'<article class="nn-town-local-card"><h3><a href="/businesses/'+esc(r.id)+'/">'+esc(r.name)+'</a></h3><p>'+esc(r.target?(r.group==='past'?'Past target — confirm: ':'Reported target: ')+r.target:'Opening date not published')+'</p><a href="'+esc(r.targetSource||r.source)+'">View source</a></article>').join('');
+  const section='<!-- nn-town-local-start --><section id="town-centers" class="nn-town-local"><h2>Shopping centers &amp; business parks</h2><p>Recorded tenants only; missing listings do not establish vacancies.</p><div class="nn-town-local-grid">'+(centerCards||'<p>No associated centers in this snapshot.</p>')+'</div><p><a href="/centers/">Browse all centers</a></p></section><section id="town-calendar" class="nn-town-local"><h2>Upcoming business openings</h2><p>Reported targets may change. A past target is not proof of opening.</p><div class="nn-town-local-grid">'+(dateCards||'<p>No qualifying opening announcements in this snapshot.</p>')+'</div><p><a href="/opening-calendar/?town='+encodeURIComponent(name)+'">Full town opening calendar</a></p></section><!-- nn-town-local-end -->';
+  const identity=townIdentity[id];
+  html=html.replace(/<!-- nn-town-identity-start -->[\s\S]*?<!-- nn-town-identity-end -->/g,'');
+  if(identity){
+   const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p>':'';
+   const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a><small class="nn-town-tagline-credit">An original NextNearby tagline, not an official municipal slogan or endorsement.</small></details>':'';
+   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a>':''].filter(Boolean).join(' · ');
+   const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+history+(resources?'<p class="nn-town-resources">'+resources+'</p>':'')+'</div><!-- nn-town-identity-end -->';
+   html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
+  }
+  const municipal=municipalByName.get(name);
+  let about='';
+  if(municipal){
+   const [municipalName,,population,counties]=municipal;
+   const countyLinks=counties.map(county=>'<a href="/counties/'+esc(county.toLowerCase().replaceAll(' ','-'))+'/">'+esc(county)+'</a>').join(' · ');
+   const related=Object.entries(towns).filter(([otherId,otherName])=>otherId!==id&&municipalByName.get(otherName)?.[3].some(c=>counties.includes(c))&&fs.existsSync(join('docs',otherId,'index.html'))).sort((a,b)=>a[1].localeCompare(b[1]));
+   about='<section id="town-about" class="nn-town-local"><h2>About '+esc(municipalName)+'</h2><div class="nn-town-local-grid"><article class="nn-town-local-card"><h3>Population estimate</h3><p><strong>'+Number(population).toLocaleString('en-US')+'</strong> residents · '+esc(municipalSnapshot.vintage)+'</p><a href="'+esc(municipalSnapshot.source)+'">NC state population estimate</a></article><article class="nn-town-local-card"><h3>County coverage</h3><p>'+countyLinks+'</p><a href="'+esc(municipalSnapshot.primary_source)+'">County association source</a></article></div><h3>Other communities in the same counties</h3><p>'+ (related.length?related.map(([slug,label])=>'<a href="/'+esc(slug)+'/">'+esc(label)+'</a>').join(' · '):'No other supported town pages in this snapshot.')+'</p><p>Development records may be incomplete. <a href="/source-health/">Source coverage</a> · <a href="/report-update/">Report a correction</a></p></section>';
+  }
+  if(html.includes('<footer'))writeFileSync(file,html.replace('<footer',()=>section.replace('<!-- nn-town-local-end -->',()=>about+'<!-- nn-town-local-end -->')+'<footer'));
  }
  if(developments.length){
   page('developments','North Carolina Development Updates | NextNearby','Explore source-linked updates on housing, commercial and public development projects in North Carolina.','<section class="hero"><h1>Development updates</h1><p>Browse recorded updates and review the original sources.</p></section><ul>'+developments.map(r=>'<li><a href="/'+r.route+'/">'+esc(r.label)+'</a> — '+esc(r.place)+'</li>').join('')+'</ul>',[['Home',base+'/'],['Developments',publicUrl('developments/')]]);
