@@ -3,6 +3,7 @@ Writes JSON to stdout (the interface for AutoCare). Exit code 1 if any source ne
 import json
 import sys
 import urllib.request
+import urllib.error
 from datetime import date
 
 R = "https://raleighnc.gov/"
@@ -41,6 +42,11 @@ def check(url, needle, get_fn=get):
             final, body = get_fn(url)
             ok = needle.lower() in body.lower()
             return {**row, "final_url": final, "status": "healthy" if ok else "content_missing"}
+        except urllib.error.HTTPError as e:
+            if e.code in (401, 403, 429):
+                return {**row, "status": "restricted_or_rate_limited", "http_status": e.code,
+                        "error": str(e)[:160]}
+            error = str(e)[:160]
         except Exception as e:
             error = str(e)[:160]
     return {**row, "status": "failed", "error": error}
