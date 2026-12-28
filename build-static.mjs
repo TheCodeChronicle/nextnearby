@@ -317,7 +317,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   html=html.replace(/<!-- nn-town-identity-start -->[\s\S]*?<!-- nn-town-identity-end -->/g,'');
   if(identity){
    const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p><small class="nn-town-tagline-credit">NextNearby community tagline · Not an official town slogan</small>':'';
-   const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+'<p>'+esc(identity.history)+' <a href="'+esc(identity.historySource)+'">Town history</a></p><p><a href="'+esc(identity.website)+'">Official town website</a> · <a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a></p></div><!-- nn-town-identity-end -->';
+   const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a></details>':'';
+   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a>':''].filter(Boolean).join(' · ');
+   const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+history+(resources?'<p class="nn-town-resources">'+resources+'</p>':'')+'</div><!-- nn-town-identity-end -->';
    html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
   }
   const municipal=municipalByName.get(name);
