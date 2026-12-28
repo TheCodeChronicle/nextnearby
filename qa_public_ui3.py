@@ -20,8 +20,9 @@ try:
                 nav=page.locator("body > nav[data-mobile-ready]")
                 nav.wait_for()
                 buttons=nav.locator(":scope > a:visible,:scope > button:visible")
-                assert [s.strip() for s in buttons.all_inner_texts()]==["Home","Explore","Map","Saved","More"],(width,path,buttons.all_inner_texts())
+                assert [s.strip() for s in buttons.all_inner_texts()]==(["Home","Explore","Map","My Towns","More"] if path=="/" else ["Home","Explore","Map","Saved","More"]),(width,path,buttons.all_inner_texts())
                 assert buttons.locator("svg.nn-nav-icon").count()==5
+                assert nav.get_by_role("link",name="Map",exact=True).get_attribute("href").endswith("map/")
                 assert page.evaluate("document.documentElement.scrollWidth<=innerWidth+1"),(width,path)
                 if width>=1100:
                     box=nav.bounding_box()

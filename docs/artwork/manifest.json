@@ -1,0 +1,114 @@
+{
+  "apartment": {
+    "file": "apartment.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 15966
+  },
+  "construction": {
+    "file": "construction.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 14394
+  },
+  "general": {
+    "file": "general.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 7234
+  },
+  "grocery": {
+    "file": "grocery.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 8644
+  },
+  "gym": {
+    "file": "gym.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 15578
+  },
+  "hotel": {
+    "file": "hotel.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 12606
+  },
+  "industrial": {
+    "file": "industrial.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 8322
+  },
+  "medical": {
+    "file": "medical.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 9798
+  },
+  "mixed-use": {
+    "file": "mixed-use.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 10856
+  },
+  "park": {
+    "file": "park.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 17134
+  },
+  "restaurant": {
+    "file": "restaurant.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 14198
+  },
+  "retail": {
+    "file": "retail.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 12686
+  },
+  "roadwork": {
+    "file": "roadwork.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 12392
+  },
+  "school": {
+    "file": "school.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 11564
+  },
+  "single-family": {
+    "file": "single-family.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 12554
+  },
+  "townhome": {
+    "file": "townhome.webp",
+    "type": "illustration",
+    "width": 320,
+    "height": 180,
+    "bytes": 14852
+  }
+}

@@ -5,7 +5,11 @@
  if(!nav||nav.querySelector(".nn-mobile-more")||typeof HTMLDialogElement==="undefined")return;
  const links=[...nav.querySelectorAll(":scope > a")];
  if(links.length!==5)return;
- const [home,map,search,saved,regions]=links;
+ const byPath=path=>links.find(a=>new URL(a.href).pathname.replace(/\/$/,"")===path);
+ const home=byPath(""),map=byPath("/map"),search=byPath("/search"),saved=byPath("/saved"),regions=byPath("/regions");
+ if(!home||!map||!search||!saved||!regions)return;
+ const premiumHome=!!document.querySelector('main[data-design="premium-v5"]');
+ if(premiumHome){saved.replaceChildren(document.createTextNode("My Towns"));saved.href="/saved/#followed-towns";}
  const root=new URL(home.href);
  const media=matchMedia("(max-width:699px)");
  const label=[...search.childNodes].find(n=>n.nodeType===3&&n.textContent.trim());
