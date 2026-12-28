@@ -31,7 +31,13 @@ class PremiumHomeTests(unittest.TestCase):
         page = render_index([town],date(2026,12,15))
         self.assertIn('href="counties/"', page)
         self.assertIn('href="regions/"', page)
-        self.assertNotIn('class="region-county"', page)
+        marker = '<details class="nn-home-directory"><summary>Browse towns and categories</summary>'
+        self.assertEqual(page.count(marker), 1)
+        visible, directory = page.split(marker, 1)
+        self.assertNotIn('class="region-county"', visible)
+        self.assertIn('class="region-county"', directory)
+        self.assertIn('href="durham-county/"', directory)
+        self.assertIn('href="search/?type=restaurants"', directory)
         self.assertIn('id="nn-town-filter"', page)
 
 if __name__=="__main__":
