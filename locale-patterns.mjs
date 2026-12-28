@@ -100,6 +100,7 @@ export function formatSpanish(text){
   [/^Last checked (.+)\. Scheduled daily refresh\.$/, 'Última consulta: $1. Actualización diaria programada.'],
   [/^(.+) · (.+) County, North Carolina$/, '$1 · Condado de $2, Carolina del Norte'],
   [/^(.+), North Carolina$/, '$1, Carolina del Norte'],
+  [/^The (.+) tracker covers (\d+) projects \((\d+) commercial and (\d+) housing\)\.$/, "En $1 se siguen $2 proyectos ($3 comerciales y $4 de vivienda)."],
   [/^The (.+) tracker covers (\d+) projects \((\d+) commercial, (\d+) housing and (\d+) other\)\.$/, 'En $1 se siguen $2 proyectos ($3 comerciales, $4 de vivienda y $5 de otros tipos).'],
   [/^(.+) is listed as coming soon\.$/, '$1 figura como próxima apertura.']
  ];
