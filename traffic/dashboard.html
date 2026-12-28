@@ -885,7 +885,7 @@ function updateOverview(data,info){
  for(const r of rows.filter(r=>r[1]==='entry')){const k=channel(r[3]);groups.set(k,(groups.get(k)||0)+Number(r[4]));}
  for(const [k,v] of [...groups].sort((a,b)=>b[1]-a[1])){const line=node('div','',sources);line.className='row';node('span',k,line);node('b',fmt(v),line);}
  if(!groups.size)node('p','No entry-source measurements today.',sources);
- el('overviewCaveat').textContent=(info.persistence==='durable'?'':'Temporary data only. ')+'A dash means no measurement, not necessarily zero. Browser counts are estimates; page time is a lower bound, not session duration.';
+ el('overviewCaveat').textContent=(info.persistence==='durable'?'':'Temporary data only. ')+(info.truncated?'Older records are left out: report row limit reached. ':'')+'Consenting page views only. A dash means no measurement, not necessarily zero. Browser counts are estimates; page time is a lower bound, not session duration.';
  el('overviewTraffic').hidden=false;
 }
 el('overviewOpenTraffic').onclick=()=>{chooseWorkspace('traffic',true);ownerShowTask(0);selectDay('1');};
@@ -904,7 +904,7 @@ function show(data,label,labels={},liveInfo=null){
     : 'Basic collection settings unavailable.';
   el('trafficDay').textContent='Today · '+today+' ET · '+(views?views.toLocaleString()+' recorded views':'No views recorded yet');
   el('trafficLatest').textContent=(latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+ownerEasternStamp(checkedAt,true);
-  el('trafficNote').textContent=(liveInfo.persistence==='durable'?'':'Temporary data only. Stored totals could not be loaded. ')+'Missing events do not mean zero visits.';
+  el('trafficNote').textContent=(liveInfo.persistence==='durable'?'':'Temporary data only. Stored totals could not be loaded. ')+(liveInfo.truncated?'Older records are left out: report row limit reached. ':'')+'Consenting page views only. Missing events do not mean zero visits.';
   const w=liveInfo.writes;
   const writeTime=t=>ownerEasternStamp(t);
   el('trafficWrites').textContent=!w?'Storage diagnostics unavailable.':
