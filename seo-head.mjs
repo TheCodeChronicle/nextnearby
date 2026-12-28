@@ -26,3 +26,22 @@ export function validatePreferred(html,href){
  const tags=canonicals(html);
  if(tags.length!==1||tags[0].href!==href||isNoindex(html))throw Error('Invalid preferred URL '+href);
 }
+
+/** Record previews are generated at build time for social crawlers. */
+export function recordSocial({name,town,stage,summary,checked,url,image}){
+ const esc=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+ const clean=v=>String(v||'').replace(/\s+/g,' ').trim();
+ const state=clean(stage)||'Status recorded';
+ const place=clean(town);
+ const subject=clean(name);
+ const title=subject+' ('+place+', NC) — '+state+' | NextNearby';
+ const date=/^\d{4}-\d{2}-\d{2}$/.test(checked||'')?checked:null;
+ const body=clean(summary)||'Read the original public record for details.';
+ const description=body+(date?' Source checked '+date+'.':' Source-check date unavailable.');
+ const socialTitle=state+': '+subject+' in '+place+', NC';
+ const socialDescription=body+(date?' (Source checked '+date+')':' (Source-check date unavailable)');
+ for(const u of [url,image]){const parsed=new URL(u);if(parsed.protocol!=='https:'||parsed.username||parsed.password)throw Error('Invalid social URL')}
+ const meta=(key,k,v)=>'<meta '+key+'="'+k+'" content="'+esc(v)+'">';
+ const tags=meta('property','og:type','article')+meta('property','og:site_name','NextNearby')+meta('property','og:title',socialTitle)+meta('property','og:description',socialDescription)+meta('property','og:url',url)+meta('property','og:image',image)+meta('name','twitter:card','summary_large_image')+meta('name','twitter:title',socialTitle)+meta('name','twitter:description',socialDescription)+meta('name','twitter:image',image);
+ return {title,description,tags};
+}
