@@ -2138,6 +2138,7 @@ async function showCare(action='read',id='',revision){
       const a=node('a',link,card);a.href=link;a.target='_blank';a.rel='noreferrer noopener';
      }
      if(x.changes)for(const c of x.changes)node('p',c.id+' · '+(c.before?.value||'—')+' → '+(c.after?.value||'—'),card);
+     for(const c of x.sourceChanges||[])node('p',c.id+' · '+label(c.before.kind)+' → '+label(c.after.kind)+' · '+(c.after.last||'—'),card);
      if(mode)button(card,mode==='approve'?t('Approve suggestion','Aprobar sugerencia'):t('Roll back','Revertir'),()=>showCare(mode,x.id,d.revision));
     }
     if(focus)out.focus();
@@ -2153,6 +2154,7 @@ async function showCare(action='read',id='',revision){
   list(t('Review suggestions','Revisar sugerencias'),suggestions,'clipboard','approve');
   list(t('Eligible for rollback','Se pueden revertir'),fixes,'history','rollback');
   list(t('Source health','Estado de fuentes'),d.sources,'globe');
+  list(t('Coverage to research','Cobertura por investigar'),d.gaps||[],'map');
   list(t('Status changes','Cambios de estado'),d.recent||[],'changes');
   list(t('Recent history','Historial reciente'),d.log.map(x=>({...x.event,id:x.event.id||date(x.recorded_at),detail:x.event.after?.value||x.event.before?.value})),'history');
   list(t('7 AM Eastern reports','Informes de las 7 a. m. ET'),d.log.filter(x=>x.event.summary).map(x=>({at:x.recorded_at,detail:x.event.summary.issues+t(' issues · ',' problemas · ')+x.event.summary.repairs+t(' fixes',' correcciones')})),'clipboard');

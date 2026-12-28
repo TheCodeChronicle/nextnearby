@@ -1,24 +1,45 @@
 name: NextNearby AutoCare
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/autocare.yml', 'tools/autocare_readonly.mjs']
   schedule:
     - cron: '0 * * * *'
-permissions: {}
+permissions:
+  contents: read
 concurrency:
   group: nextnearby-autocare
   cancel-in-progress: false
 jobs:
   check:
-    if: github.ref == 'refs/heads/main' && vars.NN_MUNICIPAL_SCHEDULER_ENABLED == 'true'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
-      - name: Check published sources and run due Eastern reports
+      - name: Request due maintenance when the owner release is available
+        id: worker
+        if: vars.NN_MUNICIPAL_SCHEDULER_ENABLED == 'true'
         env:
           KEY: ${{ secrets.NN_MUNICIPAL_SCHEDULER_KEY }}
         run: |
           set -eu
-          test "${#KEY}" -ge 32
-          curl --fail --silent --show-error --max-time 135 --proto '=https' \
-            -H "Authorization: Bearer $KEY" -X POST \
-            'https://nextnearby-traffic.onrender.com/autocare/scheduled'
+          host=https://nextnearby-traffic.onrender.com
+          if [ "${#KEY}" -ge 32 ] && curl -fsS --max-time 75 "$host/dashboard.html" -o "$RUNNER_TEMP/owner.html" && grep -q 'id="autoCare"' "$RUNNER_TEMP/owner.html"; then
+            if curl -fsS --max-time 135 --proto '=https' -H "Authorization: Bearer $KEY" -X POST "$host/autocare/scheduled" -o "$RUNNER_TEMP/result.json" && grep -Eq '"status":"(saved|already_checked)"' "$RUNNER_TEMP/result.json"; then
+              echo "confirmed=yes" >> "$GITHUB_OUTPUT"
+              echo "Maintenance confirmed. See AutoCare for the private report." >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::Maintenance unconfirmed. Running public checks only."
+            fi
+          fi
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        if: steps.worker.outputs.confirmed != 'yes'
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            tools
+            traffic
+      - name: Check production reports without private access
+        if: steps.worker.outputs.confirmed != 'yes'
+        run: node tools/autocare_readonly.mjs

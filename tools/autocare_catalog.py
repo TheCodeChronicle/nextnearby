@@ -21,6 +21,9 @@ def generate():
         if not url:
             continue
         parts = urlsplit(url)
+        # Pinehurst denied access during the December source review.
+        if parts.hostname in ('www.vopnc.org','vopnc.org','www.durhamnc.gov','durhamnc.gov'):
+            continue
         if parts.scheme!='https' or parts.hostname.removeprefix('www.') != urlsplit(town['base']).hostname.removeprefix('www.') or parts.username or parts.port or parts.path.lower().endswith('.pdf'):
             continue
         refs.append(dict(area=r['area'],source=r['source'],url=url))

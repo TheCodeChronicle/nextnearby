@@ -159,12 +159,12 @@ async function sweep(state,db,manual,now){
   if(['coverage_gap','tenant_evidence_checked'].includes(x.kind))continue;
   issues.push({id:x.town+' · '+x.label+' · '+x.ids.join(', '),kind:x.kind,detail:x.review?.note||x.detail,links:x.review?[x.review.url]:x.sources});
  }
- for(const b of raw.registry.businesses){
-  if(b.review_due||!Date.parse(b.verified)||now-Date.parse(b.verified)>91*24*hour)issues.push({kind:'business',id:b.name+' · '+b.id,detail:'Source check overdue'});
- }
  for(const t of report.towns)if(t.stale||t.broken)issues.push({kind:'coverage',id:t.slug,detail:t.broken?'Broken links':'Town check overdue'});
  if(report.freshness.sourceReportStale)issues.push({id:'Source report',kind:'coverage',detail:'Overdue'});
+ if(report.quality.truncated)issues.push({id:'Review limit',kind:'coverage',detail:'Additional findings in the full review'});
+ state.gaps=report.quality.findings.filter(x=>x.kind==='coverage_gap').map(x=>({id:x.town,kind:'coverage',detail:x.detail}));
  if(!state.paused)await discover(state,report,at);
+ else state.candidates=(state.candidates||[]).filter(c=>now-Date.parse(c.evidence)<7*24*hour);
  const changes=reconcile(state,raw.source,at);
  for(const [id,old] of Object.entries(state.repairs)){
   if(old.field==='reference'&&!state.candidates.some(c=>c.id===id&&c.value===old.value)){
@@ -187,6 +187,7 @@ async function sweep(state,db,manual,now){
   const diff=compare(raw,state);state.snapshot=diff.snapshot;transitions=diff.changes;
   if(transitions.length)state.recent=[...transitions,...(state.recent||[])].slice(0,100);
  }
+ const previous=new Map((state.sources||[]).map(s=>[s.id,s]));
  state.sources=raw.source.sources.map(s=>{
   const evidence=state.repairs[key(s)];
   const date=s.checked||(evidence?.field==='confirmedCheck'?evidence.value:null);
@@ -198,6 +199,10 @@ async function sweep(state,db,manual,now){
   const approved=state.repairs[item.id];
   if(approved?.field==='reference')item.links=[...new Set([approved.value,...(item.links||[])])];
  }
+ const sourceChanges=state.sources.flatMap(row=>{
+  const prior=previous.get(row.id);
+  return prior&&Object.keys(row).some(k=>row[k]!==prior[k])?[{id:row.id,before:prior,after:row}]:[];
+ });
  const open=[...issues,...state.search,...state.coverage];
  state.issues=[...new Map(open.map(x=>[x.kind+':'+x.id,x])).values()];
  state.overview=report.coverageOverview;
@@ -205,7 +210,7 @@ async function sweep(state,db,manual,now){
  if(due.daily){
   state.daily=due.date;state.summary={at,issues:state.issues.length,repairs:changes.filter(c=>c.after).length,changes:transitions.length};
  }
- return {action:manual?'manual':'scheduled',at,full,daily,issues:state.issues.length,changes,transitions,summary:due.daily?state.summary:null};
+ return {action:manual?'manual':'scheduled',at,full,daily,issues:state.issues.length,changes,transitions,sourceChanges,summary:due.daily?state.summary:null};
 }
 export function autoCare(db){
  let busy=false;
