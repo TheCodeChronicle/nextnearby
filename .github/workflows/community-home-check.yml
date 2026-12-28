@@ -6,6 +6,9 @@ on:
       - 'community_home.py'
       - 'render.py'
       - 'docs/community-home*'
+      - 'docs/home-updates.js'
+      - 'docs/my-towns.js'
+      - 'community-home.spec.mjs'
       - 'build-static.mjs'
       - 'seo-head.mjs'
       - 'municipal_directory.py'
@@ -31,3 +34,9 @@ jobs:
       - run: node --check docs/community-home.js && node --check docs/submit-lead/lead.js && node --check seo-head.mjs && node --check build-static.mjs
       - run: node build-static.mjs
       - run: python3 -m unittest test_publish_seo
+      - run: npm install --no-save --package-lock=false @playwright/test@1.58.2
+      - run: npx playwright install --with-deps chromium
+      - name: Mobile browser acceptance
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory docs > /tmp/nn-http.log 2>&1 &
+          npx playwright test community-home.spec.mjs --workers=1 --reporter=line
