@@ -10,7 +10,7 @@
     {
       "area": "Durham",
       "source": "Meeting minutes index",
-      "note": "Minutes index failed without a recorded response code. Keep the 41 cached items. Verify board and meeting date separately.",
+      "note": "The minutes index depends on the same board pages as the agenda check. When those pages are blocked, retain cached minutes and review each board separately.",
       "url": "https://www.durhamnc.gov/AgendaCenter/Board-of-Adjustment-BOA-10"
     },
     {
@@ -274,8 +274,8 @@
     },
     {
       "id": "8ed0124840ffcc13984de70ea3be66ca",
-      "note": "Permit CBPR-173805-2026 needs the issue and completion history. The order alone cannot establish a reissue.",
-      "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0"
+      "note": "Wake County reports a June 24 final date before the July 7 issue date. Neither date confirms a business opening.",
+      "url": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0/query?where=PERMIT_NUMBER%3D%27CBPR-173805-2026%27&outFields=PERMIT_NUMBER%2CAPPLICATION_DATE%2CISSUE_DATE%2CFINALED_DATE%2CPERMIT_STATUS&returnGeometry=false&f=html"
     },
     {
       "id": "c13682a730c1f6c3cfd4a2684efb787d",
@@ -294,12 +294,12 @@
     },
     {
       "id": "e21d1686c64c6302c284202d53c891a6",
-      "note": "Confirm the permit associated with object 55. A similarly named care facility is insufficient evidence.",
+      "note": "Clayton lists site plan 2024-114-SP_CD for the expansion at 195 Springbrook Ave. The reported approval predates the submission. The original filing is unconfirmed.",
       "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=55&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
     },
     {
       "id": "3114ec1523a660df61c7a0a9bc5d0fc1",
-      "note": "Confirm the permit associated with object 151. A Vinson Road rezoning notice alone cannot establish this filing date.",
+      "note": "Clayton lists zoning case 2022-195-CZM. The later subdivision application 2026-130-SC_CD is a separate record. Its dates cannot establish the original zoning timeline.",
       "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=151&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
     }
   ]

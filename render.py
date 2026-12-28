@@ -339,7 +339,7 @@ def dev_card(p, today):
             facts.append(esc(f"{labels[pair['earlier_field']]} {pair['earlier_date']} follows "
                              f"{labels[pair['later_field']]} {pair['later_date']}"))
     if action := action_context(T.get("name"), p):
-        facts.append(f'{esc(action[0])} <a href="{esc(action[1])}">City decision</a>')
+        facts.append(f'{esc(action[0])} <a href="{esc(action[1])}">Review source</a>')
     if evidence := date_evidence(T.get("name"), p):
         facts.append(f'<a href="{esc(evidence)}">Town submission report</a>')
     if grp == 'business' and not businesses:

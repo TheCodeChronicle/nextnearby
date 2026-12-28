@@ -41,6 +41,11 @@ def main():
             if key=="supplement_coverage" and town.get("county")=="Harnett":
                 kind="County application status and boundaries"
             row={"area":town["name"],"source":kind,"status":state.get(key,"unknown"),"url":"../"+slug+"/"}
+            if slug=="durham" and key=="minutes_coverage" and row["status"]=="source_error":
+                # Board pages carry both agenda and minutes links. Report the shared dependency.
+                row["issues"]=["One or more board indexes unavailable. Saved minutes retained."]
+                if state.get("minutes_checked")==state.get("agenda_checked") and state.get("agenda_access_denials"):
+                    row["access_denials"]=state["agenda_access_denials"]
             if key=="project_coverage" and state.get("project_conflicts"):
                 row["issues"]=state["project_conflicts"]
             prefix=key.removesuffix("_coverage")

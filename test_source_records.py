@@ -33,3 +33,18 @@ class DateConflictTests(unittest.TestCase):
         self.assertIsNone(action_context("Cary",row))
         row["dates"]["approved"]="2026-01-02"
         self.assertIsNone(action_context("Raleigh",row))
+
+    def test_unconfirmed_source_notes_never_replace_milestones(self):
+        from source_records import action_context
+        for town,key,num,submitted,approved,final in [
+                ("Cary","an:22-dp-7716","22-DP-7716","2025-07-11","2023-09-12",None),
+                ("Raleigh","pl:sub-0007-2022","SUB-0007-2022","2025-08-12","2023-03-09",None),
+                ("Clayton","oid:55","2024-114-SP_CD","2024-10-04","2024-08-21",None),
+                ("Clayton","oid:151","2022-195-CZM","2025-11-05","2024-03-18",None),
+                ("Wendell","permit:wake:cbpr-173805-2026","CBPR-173805-2026","2026-06-17","2026-07-07","2026-06-24")]:
+            row=dict(key=key,number=num,dates=dict(proposed=submitted,approved=approved,completed=final))
+            original=row['dates'].copy()
+            self.assertTrue(action_context(town,row)[1].startswith('https://'))
+            self.assertEqual(row['dates'],original)
+            self.assertIsNone(action_context(town,dict(row,number='different')))
+            self.assertIsNone(action_context(town,dict(row,dates=dict(original,approved=None))))

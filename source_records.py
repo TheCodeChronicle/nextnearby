@@ -38,7 +38,29 @@ def link(town, record):
 
 
 def action_context(town, record):
-    """Only annotate the exact GIS versions checked against signed city actions."""
+    """Explain only the precise record and milestone versions reviewed."""
+    dates = record.get("dates") or {}
+    context = {
+        ('Cary', 'an:22-dp-7716', '22-DP-7716', '2025-07-11', '2023-09-12', None):
+            ('The Cary plan index listed case 22-DP-7716 in review on December 27, 2026. The application and approval fields may describe different versions.',
+             'https://sitesubplans.townofcary.org/'),
+        ('Wendell', 'permit:wake:cbpr-173805-2026', 'CBPR-173805-2026', '2026-06-17', '2026-07-07', '2026-06-24'):
+            ('Wake County reports a June 24 final date before the July 7 issue date. Neither date confirms a business opening.',
+             'https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0/query?where=PERMIT_NUMBER%3D%27CBPR-173805-2026%27&outFields=PERMIT_NUMBER%2CAPPLICATION_DATE%2CISSUE_DATE%2CFINALED_DATE%2CPERMIT_STATUS&returnGeometry=false&f=html'),
+        ('Raleigh', 'pl:sub-0007-2022', 'SUB-0007-2022', '2025-08-12', '2023-03-09', None):
+            ('The plan drawing dated September 20, 2022 predates the 2025 proposal field. A drawing date cannot establish a filing date.',
+             'https://cityofraleigh0drupal.blob.core.usgovcloudapi.net/drupal-prod/COR15/SUB-0007-2022.pdf#page=3'),
+        ('Clayton', 'oid:55', '2024-114-SP_CD', '2024-10-04', '2024-08-21', None):
+            ('Clayton lists site plan 2024-114-SP_CD for the expansion at 195 Springbrook Ave. The reported approval predates the submission. The original filing is unconfirmed.',
+             'https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=55&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html'),
+        ('Clayton', 'oid:151', '2022-195-CZM', '2025-11-05', '2024-03-18', None):
+            ('Clayton lists zoning case 2022-195-CZM. The later subdivision application 2026-130-SC_CD is a separate record. Its dates cannot establish the original zoning timeline.',
+             'https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=151&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html'),
+    }
+    identity = (town, record.get("key"), record.get("number"), dates.get("proposed"),
+                dates.get("approved"), dates.get("completed"))
+    if identity in context:
+        return context[identity]
     if town != "Raleigh":
         return None
     dates = record.get("dates") or {}
