@@ -59,6 +59,14 @@ def verify_cards(browser,base):
         if path=="/nearby/":
             page.locator("#place option[value=clayton]").wait_for(state="attached")
             page.locator("#place").select_option("clayton")
+        if path=="/" and page.locator("#nn-fallback").count():
+            # Healthy homepages display live highlights. Exercise the saved card layout
+            # on the real fallback path by simulating a temporary dataset outage.
+            page.locator("#nn-list .nn-home-card").first.wait_for()
+            page.route("**/search/projects.json",lambda route:route.fulfill(status=503,body="Unavailable"))
+            visit("/")
+            page.locator("#nn-fallback .nn-card").first.wait_for()
+            page.unroute("**/search/projects.json")
         card=page.locator(".nn-card:visible").first
         card.wait_for()
         if path=="/saved/":

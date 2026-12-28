@@ -1,7 +1,7 @@
 "use strict";
 (()=>{
  const link=document.getElementById("home-updates");
- const nav=document.querySelector('.bottom-nav a[href="saved/"], .bottom-nav a[href="saved/#followed-towns"]');
+ const nav=[...document.querySelectorAll('.bottom-nav a')].find(a=>a.pathname==='/saved/');
  if(!link||!nav)return;
  const badge=document.createElement("b");
  badge.className="update-badge";
