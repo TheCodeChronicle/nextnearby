@@ -1,3 +1,22 @@
+# Release checks · December 27, 2026 Eastern
+
+## Verified
+
+- Google searches · 37c8dd7d. September 26 to December 24 has 90 saved reporting dates. Five dates returned query or page details. Missing details do not mean zero searches.
+- Information accuracy · 6c23bf89. Run 52192249887 tested tap, keyboard, list and focus controls at 320, 390, 430, 874 and 1440 pixels in Chromium and WebKit. These tests used sample records.
+- Coverage · 37c8dd7d. English and Spanish directories matched 550 municipalities, 614 county memberships and 100 counties. Municipal data availability varies.
+- Apex · 85d183f1. Run 52191996440 checked PDF headers for 22 exact project links. Eight other links already used the reviewed destinations. Status and date fields were preserved.
+- Recovery · December 27. A new encrypted snapshot restored 13 tables in temporary storage, including 90 search dates. Both older 12-table snapshots also passed. Independent recovery and separate key custody are still unverified.
+
+## Follow-up
+
+- Official agenda indexes · f3019bb1. Run 52192977609 found 96 dated links across Aberdeen, Foxfire, Red Springs, Vass and Whispering Pines. Check the current source report for publication status. A posted agenda does not confirm a meeting or an approval.
+- Timeline review · fe7334a2. Seven conflicting records retain the source dates and an explanation. Verify the original filing or amendment before correcting dates.
+- Restricted sources · Durham board agendas and minutes share the same blocked indexes. City Council coverage is separate. Zebulon disallows automated checks of its document directory. Retain cached records.
+- Verify the owner controls after a private sign-in. Keep billing disabled and preserve account recovery access.
+
+## Earlier release history
+
 # NextNearby release ledger · 2026-12-21 ET
 
 This is a dated release review. Live counts below the ledger can change.
