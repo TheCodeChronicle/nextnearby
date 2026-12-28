@@ -370,3 +370,40 @@ Dunn now lists 132 dated agenda records, including 22 metadata-only links. The C
 - Local verification passed 324 tests, saved-record regression checks, 187 Home destinations and reconciliation of search, map, registry and discovery records.
 - Chromium and WebKit run 50449136957 and refresh 50449136932 passed. Release aff3cc2 went live through Pages 50449442311. All 218 files matched GitHub. Live checks verified all 46 new records in search and discovery, every AddressNC point and all new county links. The site returned 2,793 search records, 2,574 mapped records, 87 business listings and 433 events. Durham case D2400290 dated December 18, 2024 rolled out of the 730-day window and was preserved in data/durham/project-archive.json on December 19. No cancellation was inferred.
 - All four new municipal integrations and AddressNC reported success on the production runner. Existing agenda checks for Durham, Fayetteville and Kenly reported errors despite partial results. The Fuquay-Varina Chamber RSS feed also requires review.
+
+## 2026-12-27 • NN-GROWTH-01 — Growth and Intelligence roadmap
+
+Owner-approved strategic direction: one shared platform supporting Discover (free public discovery), Realty (property/community reports), Intelligence (professional development information), Connect (sponsors and partnerships), and Brief (personalized digests). Keep existing public access free, prices provisional, billing and entitlement enforcement disabled until separately authorized and validated.
+
+Audit baseline: ff5ea03fe51527eeb7615acdacc5b0d582f46045. Source inspection, not production acceptance:
+- property-finder.mjs lists sourced commercial development candidates, not verified listings or residential radius reports.
+- project-timeline.mjs distinguishes reported milestone months from tracker observations; expand evidence per milestone and reviewed cross-source identity.
+- coverage_audit.py identifies source failures, missing links/coordinates, conflicting dates, repeated names and coverage gaps. Add transparent quality indicators without implying complete municipal coverage.
+- community-intelligence.mjs aggregates published records and dated activity, not demand or population growth.
+- community-digest.mjs provides printable 7/30-day local digests; outbound personalized delivery is not established by this module.
+- center-pages.mjs uses explicit tenant associations; absence is not vacancy evidence.
+- monetization.json is test mode with billing and enforcement disabled. Existing catalog remains unchanged.
+- traffic/BUILD-LEDGER.md contains unresolved UI and regression verification items; reconcile against newer CI evidence before closing.
+
+| Build | Priority | Acceptance target | State |
+| --- | --- | --- | --- |
+| NN-GROWTH-01 | P1 | Consolidate roadmap and audit existing features | Initial source audit; detailed verification pending |
+| NN-QUALITY-01 | P1 | Transparent town coverage indicators, missing-data handling, source freshness and internal review queue | Planned extension |
+| NN-QUALITY-02 | P1 | Resolve conflicting source dates, duplicate identities and opening evidence | Existing foundations; reconcile |
+| NN-UI-03 | P1 | Simplified homepage, navigation, My Towns, maps, mobile and bilingual acceptance | Existing work; verify |
+| NN-INTEL-01 | P1 | Evidence-linked project lifecycle, no inferred missing stages | Existing timeline; extend |
+| NN-INTEL-02 | P2 | Early filings, dated alerts and explicit proposal/approval distinctions | Planned extension |
+| NN-INTEL-03 / NN-REALTY-01 | P1 | Address/radius discovery and printable source-linked community reports, no retention of private addresses by default | Planned extension |
+| NN-INTEL-04 | P2 | Comparable regional record analytics with coverage caveats | Existing metrics; extend |
+| NN-REALTY-02 | P2 | Accessible embeddable widgets with canonical attribution | Verify existing badge work; extend |
+| NN-REALTY-03 | P3 | Brokerage tools with tenant isolation and permission checks | Planned |
+| NN-BRIEF-01 | P1 | Personalized digest preferences, opt-in delivery and unsubscribe | Existing local digest; delivery pending |
+| NN-COMMERCE-01/02 | P2 | Evidence-backed tenant changes, vacancies and commercial opportunities | Existing center/property pages; extend |
+| NN-COMPETE-01 | P2 | Dated competitor register, public evidence, feature/pricing changes and owner-only summary | Planned |
+| NN-MONETIZE-01/02 | P3 | Validate founding-member and sponsorship demand before live billing | Existing test infrastructure; no activation |
+| NN-PARTNER-01 | P3 | Opt-in partner introductions and clearly labeled sponsorships | Existing infrastructure; extend |
+| NN-API-01 | P3 | Licensed data access, source reuse review, quotas and security | Existing API; commercial release gated |
+
+Release rules: preserve records, SEO, bilingual support, light/dark modes, existing owner authentication and privacy controls. Use free-tier infrastructure where practical; do not promise unlimited capacity. Keep public source links and basic facts free. No pay-to-verify, undisclosed sponsorship, inferred vacancy or inferred business opening. No private addresses or customer interests in public logs. Every implementation must record modified files, tests actually executed, commit, deployment and independent production checks. Do not mark planned or source-inspected features as production verified. Prefer batching compatible changes without bypassing release gates.
+
+This entry records strategy and initial source audit only; no application behavior, data, prices, billing, permissions or deployment configuration changed.
