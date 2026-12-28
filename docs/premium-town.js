@@ -80,3 +80,33 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
  });
  sync();reveal();
 })();
+
+
+/* Town discovery actions; retain original sections and source links. */
+;(()=>{
+ if(!document.body.classList.contains('premium-town'))return;
+ const header=document.querySelector('.wrap > header'),nav=header?.querySelector('nav.nav');
+ if(!header||!nav||header.querySelector('.nn-town-actions'))return;
+ const es=document.documentElement.lang.toLowerCase().startsWith('es');
+ const t=(en,sp)=>es?sp:en;
+ const root=new URL('../',new URL(location.pathname,location.origin));
+ const actions=document.createElement('div');actions.className='nn-town-actions';
+ const town=decodeURIComponent(location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'').split('/').pop()||'');
+ const name=town.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
+ const link=(label,path,params)=>{const a=document.createElement('a');const u=new URL(path,root);if(params)u.searchParams.set('town',name);a.href=u.href;a.textContent=label;actions.append(a);};
+ link(t('Explore map','Explorar mapa'),'map/',true);
+ link(t('Opening calendar','Calendario de aperturas'),'opening-calendar/',true);
+ const share=document.createElement('button');share.type='button';share.textContent=t('Share town','Compartir municipio');
+ const feedback=document.createElement('span');feedback.setAttribute('role','status');feedback.className='nn-town-feedback';
+ share.addEventListener('click',async()=>{
+  const url=document.querySelector('link[rel=canonical]')?.href||location.origin+location.pathname;
+  try{if(navigator.share){await navigator.share({title:document.title,url});return;}if(!navigator.clipboard)throw Error();await navigator.clipboard.writeText(url);feedback.textContent=t('Link copied','Enlace copiado');}
+  catch(e){if(e.name==='AbortError')return;feedback.textContent=t('Copy this link: ','Copia este enlace: ')+url;}
+ });
+ actions.append(share,feedback);nav.before(actions);
+ const preview=document.querySelector('.business-preview');
+ if(preview&&!preview.id){preview.id='upcoming-businesses';const a=document.createElement('a');a.href='#upcoming-businesses';a.textContent=t('New businesses','Nuevos negocios');nav.prepend(a);}
+ nav.classList.add('nn-town-section-nav');
+ const changes=header.querySelector('.changes');
+ if(changes&&!changes.id){changes.id='recent-town-updates';const a=document.createElement('a');a.href='#recent-town-updates';a.textContent=t('Recent changes','Cambios recientes');nav.append(a);}
+})();
