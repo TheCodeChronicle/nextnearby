@@ -21,3 +21,48 @@
 .nn-home-map{position:relative;min-height:180px;background:var(--panel,transparent);border:1px solid var(--line,#68788b);border-radius:14px;overflow:hidden}
 .nn-home-map button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;padding:4px}
 @media(max-width:600px){.nn-home-regions,.nn-home-footer{grid-template-columns:repeat(2,minmax(0,1fr))}.nn-home-header .nn-home-nav{width:100%;gap:2px}.nn-home-nav a{font-size:13px;padding:4px 7px}.nn-home .global-search{min-width:0}.nn-home .global-search input{min-width:0}.nn-home-footer{overflow-wrap:anywhere}}
+
+/* NN-UI-04: mobile-first home, one primary navigation and compact discovery. */
+@media(max-width:699px){
+ .premium-shell:has(>.nn-home){padding:10px 14px calc(92px + env(safe-area-inset-bottom,0px))}
+ .nn-home-header{position:relative;gap:8px;padding:4px 0 10px;border-bottom:1px solid var(--line)}
+ .nn-home-header .wordmark{font-size:25px;line-height:1.2}
+ .nn-home-header .nn-home-nav{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:none;gap:6px;padding:4px 0}
+ .nn-home-header .nn-home-nav::-webkit-scrollbar{display:none}
+ .nn-home-nav a{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);border-radius:999px;padding:0 13px;font-size:13px;color:var(--ink);background:var(--panel)}
+ .nn-home .hero{padding:18px 14px;border-radius:18px}
+ .nn-home .hero h1{font-size:clamp(27px,7vw,34px);line-height:1.1;margin:8px 0}
+ .nn-home .hero p:not(.eyebrow){font-size:14px;margin:8px 0 14px}
+ .nn-home .hero .global-search button{background:#40d9b0;color:#0b1524;font-weight:750;border:0}
+ .nn-home .hero .nn-home-actions{gap:6px;margin-top:10px}
+ .nn-home .hero .nn-home-actions button,.nn-home .hero .nn-home-actions select{background:#172f40;color:#fff;border-color:#547080}
+ .nn-home .hero .nn-home-actions button[aria-pressed=true]{background:#40d9b0;color:#0b1524;border-color:#40d9b0}
+ .nn-home #nn-intent,.nn-home #nn-stages{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:3px 0;overscroll-behavior-inline:contain}
+ .nn-home #nn-intent button,.nn-home #nn-stages button{flex:0 0 auto;white-space:nowrap;border-radius:999px;font-size:13px}
+ .nn-home #nn-stages button[aria-pressed=true]{background:var(--brand);color:var(--bg)}
+ .nn-home section{margin:18px 0}
+ .nn-home .section-head{margin:0 0 10px;align-items:center;flex-wrap:nowrap}
+ .nn-home h2{font-size:19px;line-height:1.25;letter-spacing:-.35px}
+ .nn-home .section-head a{flex:0 0 auto;display:flex;align-items:center;min-height:44px;font-size:12px;max-width:105px;text-align:right}
+ .nn-home-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .nn-home-card{padding:13px;border-radius:16px}
+ .nn-home-card h3{font-size:17px;line-height:1.3;margin:5px 0}
+ .nn-home-card p{font-size:14px;line-height:1.45;margin:5px 0}
+ .nn-home-card>small:first-child{display:inline-flex;align-items:center;font-size:11px;font-weight:700;color:var(--brand);background:var(--bg);border-radius:7px;padding:4px 8px}
+ .nn-home-card .nn-home-actions{gap:6px;margin-top:8px}
+ .nn-home-card .nn-home-actions button,.nn-home-card .nn-home-actions a{font-size:13px;padding:5px 9px}
+ .nn-home-card .nn-home-actions button:first-child{background:var(--brand);color:var(--bg);font-weight:700;border-color:transparent}
+ .nn-home #nn-list-status{font-size:12px;color:var(--muted);margin:7px 0}
+ .nn-home #nn-starters{gap:6px}
+ .nn-home #nn-starters button,.nn-home #nn-starters select{font-size:13px}
+ .nn-home #followed-home{grid-template-columns:minmax(0,1fr)}
+ .nn-home #nn-map{min-height:160px}
+ .nn-home-regions{gap:8px}
+ .nn-home-regions a{display:flex;align-items:center;min-height:64px;font-size:13px;font-weight:650}
+ .nn-home-footer{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .nn-home-footer a,.nn-home-footer button{font-size:13px}
+ .nn-home-dialog{margin:auto;max-height:calc(100dvh - 32px);padding:16px;border-radius:20px}
+ .nn-home-dialog input,.nn-home-dialog textarea,.nn-home select{font-size:16px}
+ .nn-home #nn-skeleton,.nn-home #nn-default{display:none}
+ .nn-home-directory>summary{min-height:48px;align-content:center}
+}
