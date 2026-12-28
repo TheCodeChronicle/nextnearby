@@ -26,3 +26,6 @@ class AgendaChecks(unittest.TestCase):
             self.assertFalse(parse(label+link.replace('agendaDoc','minutesDoc'),slug,DAY))
             self.assertFalse(parse('Cancelled '+label+link,slug,DAY))
             self.assertFalse(parse(link,slug,DAY))
+            reverse=link.replace('docid=11981&amp;doctype=agendaDoc','doctype=agendaDoc&amp;docid=11981')
+            self.assertEqual(parse(label+reverse,slug,DAY)[0]['meeting_date'],day)
+            self.assertFalse(parse(label+link.replace('agendaDoc','agendaDoc&amp;next=1'),slug,DAY))

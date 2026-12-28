@@ -82,27 +82,3 @@ def main():
     for item in json.loads(Path('apex-references.json').read_text()):
         print('APEX',item['id'],status(item['target'],True),flush=True)
 if __name__=='__main__':main()
-
-def inspect_formats():
-    """Report only public link structure and date formats. Do not print raw HTML."""
-    from town_agenda_links import Index,BASE,BOARDS
-    for slug in ('red-springs','aberdeen','whispering-pines'):
-        base=BASE[slug]
-        try:
-            page=base+('/Agendas-Minutes' if slug=='red-springs' else BOARDS[slug][0])
-            text=checked(page)[0].decode('utf8','replace')
-            parser=Index()
-            parser.feed(text)
-            matched=0
-            for href,label in parser.links:
-                if not re.search(r'agendadoc|agenda.*minutes|2026 agendas|agenda.pdf',href+' '+label,re.I):continue
-                if matched>=4:break
-                u=urlsplit(urljoin(base,href))
-                if u.netloc!=urlsplit(base).netloc:continue
-                from urllib.parse import parse_qsl
-                shape=[(k[:12],len(v),v=='agendaDoc') for k,v in parse_qsl(u.query) if k.lower() in ('de','sec','docid','doctype','id')]
-                print(slug,re.sub(r'[^a-zA-Z./-]','',u.path)[:45],shape,
-                      ' '.join(re.findall(r'(?i)\b(?:agenda|minutes|meeting|work|session|january|february|march|april|may|june|july|august|september|october|november|december|[0-9/,]+)\b',label))[:90])
-                matched+=1
-            print(slug,'doc markers',text.lower().count('agendadoc'),'links',len(parser.links))
-        except Exception as e:print(slug,type(e).__name__)

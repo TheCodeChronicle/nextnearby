@@ -16,6 +16,5 @@ jobs:
           persist-credentials: false
       - run: python3 -m unittest test_town_agenda_links
       - run: python3 town_agenda_links.py
-      - run: python3 -c "from municipal_check import inspect_formats; inspect_formats()"
       - if: github.event_name == 'workflow_dispatch'
         run: python3 municipal_check.py

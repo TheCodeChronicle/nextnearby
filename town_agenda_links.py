@@ -45,7 +45,7 @@ def parse(page,slug,today):
         path=unquote(u.path)
         if re.search('cancel|reschedul|postpon',path+' '+label,re.I):continue
         if slug in BOARDS:
-            if path.lower()!='/docview.aspx' or not re.fullmatch(r'docid=\d{1,10}&doctype=agendaDoc',u.query,re.I):continue
+            if path.lower()!='/docview.aspx' or not re.fullmatch(r'(?:docid=\d{1,10}&doctype=agendaDoc|doctype=agendaDoc&docid=\d{1,10})',u.query,re.I):continue
             stamp=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d{2}|\d{1,2}/\d{1,2}/(?:20)?\d{2})\b',label)
             if not stamp or not re.search('meeting|session|retreat|hearing',label,re.I):continue
             value=stamp[1]
@@ -87,8 +87,8 @@ def collect(slug,today,get=checked):
     elif slug=='red-springs':
         url=base+'/Agendas-Minutes'
         pages=[u.geturl() for u,label in links(read(url),url) if u.path.lower()=='/index.asp'
-               and re.fullmatch(r'DE=[0-9A-F-]{36}&SEC=[0-9A-F-]{36}',u.query,re.I)
-               and re.fullmatch(str(today.year)+r' Agendas and Minutes',label,re.I)]
+               and re.fullmatch(r'(?:DE=[0-9A-F-]{36}&SEC=[0-9A-F-]{36}|SEC=[0-9A-F-]{36}&DE=[0-9A-F-]{36})',u.query,re.I)
+               and re.fullmatch(str(today.year)+r' Agendas (?:and|&) Minutes',label,re.I)]
         if len(set(pages))!=1:raise ValueError('Annual index not identified')
         page=read(pages[0])
     else:
