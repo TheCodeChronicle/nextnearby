@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['town_agenda_links.py','municipal_check.py','apex-references.json','.github/workflows/municipal-reference-check.yml']
+    paths: ['county_permit_summary.py','review_milestones.py','test_county_permit_summary.py','town_agenda_links.py','municipal_check.py','apex-references.json','.github/workflows/municipal-reference-check.yml']
 permissions:
   contents: read
 jobs:
@@ -14,7 +14,9 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
           persist-credentials: false
-      - run: python3 -m unittest test_town_agenda_links
+      - run: python3 -m unittest test_town_agenda_links test_county_permit_summary
       - run: python3 town_agenda_links.py
+      - run: python3 review_milestones.py
+      - run: python3 county_permit_summary.py
       - if: github.event_name == 'workflow_dispatch'
         run: python3 municipal_check.py
