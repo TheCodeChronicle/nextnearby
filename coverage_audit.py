@@ -53,6 +53,35 @@ def area(name, county):
     return "Greater Raleigh"
 
 
+def quality_indicators(*, records, missing_links, conflicts, mapped, coordinate_conflicts,
+                       source_states, last_success, groups, as_of):
+    """Measure observable cache quality, not completeness of municipal activity."""
+    from datetime import date
+    def ratio(numerator, denominator):
+        return round(100 * max(0, min(numerator, denominator)) / denominator) if denominator else None
+
+    known = [s for s in source_states if s in ("available", "source_error")]
+    try:
+        age = (as_of - date.fromisoformat(last_success)).days
+        freshness = 100 if 0 <= age <= 7 else 75 if 7 < age <= 30 else 40 if 30 < age <= 90 else 0 if age > 90 else None
+    except (ValueError, TypeError):
+        freshness = None
+    metrics = {
+        "source_health": ratio(known.count("available"), len(known)),
+        "freshness": freshness,
+        "source_links": ratio(records - missing_links, records),
+        "timeline_consistency": ratio(records - conflicts, records),
+        "category_representation": ratio(sum(bool(groups.get(k)) for k in ("business", "homes", "other")), 3) if records else None,
+        "map_coverage": ratio(max(0, mapped - coordinate_conflicts), records),
+    }
+    weights = dict(source_health=25, freshness=20, source_links=20,
+                   timeline_consistency=15, category_representation=10, map_coverage=10)
+    measured = sum(weights[k] for k, v in metrics.items() if v is not None)
+    # Suppress the composite if any component is unknown rather than rewarding missing evidence.
+    score = round(sum(weights[k] * v for k, v in metrics.items() if v is not None) / 100) if measured == 100 else None
+    return dict(score=score, measured_weight=measured, indicators=metrics)
+
+
 def audit(root=ROOT):
     catalog = read(root / "regions.json")
     project_counts = Counter(p["slug"] for p in map_inventory(root)["records"])
