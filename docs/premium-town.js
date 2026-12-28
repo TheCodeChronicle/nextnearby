@@ -106,6 +106,16 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
  actions.append(share,feedback);nav.before(actions);
  const preview=document.querySelector('.business-preview');
  if(preview&&!preview.id){preview.id='upcoming-businesses';const a=document.createElement('a');a.href='#upcoming-businesses';a.textContent=t('New businesses','Nuevos negocios');nav.prepend(a);}
+ for(const [id,label] of [['town-centers',t('Shopping centers','Centros comerciales')],['town-calendar',t('Opening calendar','Calendario de aperturas')]]){
+  if(!document.getElementById(id))continue;
+  const a=document.createElement('a');a.href='#'+id;a.textContent=label;nav.append(a);
+ }
+ const townName=document.querySelector('.kicker')?.textContent.split(',')[0]?.trim();
+ if(townName){
+  for(const a of actions.querySelectorAll('a')){
+   const url=new URL(a.href);if(url.searchParams.has('town')){url.searchParams.set('town',townName);a.href=url.href;}
+  }
+ }
  nav.classList.add('nn-town-section-nav');
  const changes=header.querySelector('.changes');
  if(changes&&!changes.id){changes.id='recent-town-updates';const a=document.createElement('a');a.href='#recent-town-updates';a.textContent=t('Recent changes','Cambios recientes');nav.append(a);}
