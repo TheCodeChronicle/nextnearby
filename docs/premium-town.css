@@ -119,3 +119,14 @@ body.premium-town[data-theme=light]{--rezoning:#1d4f9c;--rezoning-bg:#e5edfa;--a
  .premium-town .search{min-width:0;max-width:100%}
  .premium-town .card :is(h3,.facts,.desc){overflow-wrap:anywhere}
 }
+
+
+/* Compact town discovery controls, with existing theme tokens. */
+.premium-town .nn-town-actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.premium-town .nn-town-actions :is(a,button){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--brand);font:inherit;font-weight:700;text-decoration:none;box-sizing:border-box;cursor:pointer}
+.premium-town .nn-town-feedback{flex-basis:100%;overflow-wrap:anywhere;color:var(--mute);font-size:.85rem}
+.premium-town .nn-town-feedback:empty{display:none}
+.premium-town .nn-town-section-nav{display:flex;flex-wrap:nowrap;overflow-x:auto;max-width:100%;gap:8px;padding:8px 0;scrollbar-width:thin}
+.premium-town .nn-town-section-nav a{flex:none;white-space:nowrap;min-height:44px;display:inline-flex;align-items:center}
+.premium-town :is(#upcoming-businesses,#recent-town-updates){scroll-margin-top:20px}
+.premium-town .nn-town-actions :is(a,button):focus-visible{outline:2px solid var(--brand);outline-offset:2px}
