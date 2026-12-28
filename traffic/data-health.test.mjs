@@ -1,4 +1,4 @@
-import {test} from 'node:test';import assert from 'node:assert/strict';import {dataHealth,recoveryOverview} from './data-health.mjs';
+import {test} from 'node:test';import assert from 'node:assert/strict';import {dataHealth,recoveryOverview,townQuality} from './data-health.mjs';
 test('counts source failures, review dates and project issues without inferring absence',()=>{const d=dataHealth({source:{sources:[{area:'Apex',status:'source_error'},{area:'Cary',status:'not_connected'}]},town:{checks:[{town:'apex',checked:'2026-12-01',broken:['/x']}]},registry:{businesses:[{town:'Apex',verified:'2026-08-01'}]},projects:[{town:'Apex',group:'homes',date_conflict:true},{town:'Cary',record_source:'https://example.org'}]},'2026-12-20T12:00:00Z');assert.equal(d.counts.source_error,1);assert.equal(d.summary.reviewDue,1);assert.equal(d.summary.missingSources,1);assert.equal(d.summary.dateConflicts,1);assert.equal(d.summary.staleTowns,1);assert.equal(d.summary.brokenLinks,1);assert.equal(d.areas[0].name,'Apex');});
 test('invalid inputs fail rather than display fabricated zeros',()=>assert.throws(()=>dataHealth({source:{},town:{},registry:{},projects:[]},'2026-12-20')));
 
@@ -50,4 +50,29 @@ test('county totals leave the direct map open and separate from meeting coverage
  assert.deepEqual(result.sourceQueue.map(x=>x.priority),[2,4]);
  assert.match(result.sourceQueue[1].action,/totals only/);
  assert.equal(result.sourceQueue[1].backups[0].url,'https://nextnearby.onrender.com/county-leads/cumberland/');
+});
+
+test('townQuality handles complete evidence and unavailable map data',()=>{
+ const asOf='2026-12-27T12:00:00Z';
+ const projects=['business','homes','other'].map((group,i)=>({id:'p'+i,group,record_source:'https://example.org/'+i}));
+ const sources=[{status:'available',last_success:'2026-12-26'}];
+ const mapRecords=projects.map(p=>({id:p.id,coordinates:[35,-78]}));
+ const full=townQuality(projects,sources,mapRecords,asOf);
+ assert.equal(full.score,100);assert.equal(full.measured_weight,100);
+ const missing=townQuality(projects,sources,null,asOf);
+ assert.equal(missing.score,null);assert.equal(missing.measured_weight,90);assert.equal(missing.indicators.map_coverage,null);
+ const unknown=townQuality(projects,[...sources,{status:'not_connected'}],mapRecords,asOf);
+ assert.equal(unknown.score,null);assert.equal(unknown.indicators.source_health,null);
+ const invalid=townQuality(projects,sources,[{id:'p0',coordinates:[100,-78]},{id:'p1',coordinates:[35,-78]},{id:'p1',coordinates:[35,-78]},{id:'unrelated',coordinates:[35,-78]}],asOf);
+ assert.equal(invalid.indicators.map_coverage,33);
+ assert.equal(townQuality([],[],[],asOf).score,null);
+ assert.equal(townQuality(projects,[{status:'available',last_success:'2027-01-01'}],mapRecords,asOf).indicators.freshness,null);
+});
+test('data health attaches town-specific indicators without mixing municipal records',()=>{
+ const projects=[{id:'one',town:'A',group:'homes',record_source:'https://example.org'},{id:'two',town:'B',group:'business',record_source:'invalid',date_conflict:true}];
+ const d=dataHealth({source:{sources:[{area:'A',status:'available',last_success:'2026-12-26'},{area:'B',status:'source_error',last_success:'2026-11-01'}]},town:{checks:[]},registry:{businesses:[]},projects,mapRecords:[{id:'one',town:'A',coordinates:[35,-78]}]},'2026-12-27');
+ const a=d.areas.find(x=>x.name==='A').coverageQuality,b=d.areas.find(x=>x.name==='B').coverageQuality;
+ assert.equal(a.indicators.map_coverage,100);assert.equal(b.indicators.map_coverage,0);
+ assert.equal(a.indicators.source_links,100);assert.equal(b.indicators.source_links,0);
+ assert.equal(b.indicators.timeline_consistency,0);
 });
