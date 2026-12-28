@@ -316,7 +316,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const identity=townIdentity[id];
   html=html.replace(/<!-- nn-town-identity-start -->[\s\S]*?<!-- nn-town-identity-end -->/g,'');
   if(identity){
-   const slogan=identity.tagline?'<p class="nn-town-tagline">Town tagline: <a href="'+esc(identity.taglineSource)+'">'+esc(identity.tagline)+'</a></p>':'';
+   const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p><small class="nn-town-tagline-credit">NextNearby community tagline · Not an official town slogan</small>':'';
    const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+'<p>'+esc(identity.history)+' <a href="'+esc(identity.historySource)+'">Town history</a></p><p><a href="'+esc(identity.website)+'">Official town website</a> · <a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a></p></div><!-- nn-town-identity-end -->';
    html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
   }
