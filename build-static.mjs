@@ -84,7 +84,7 @@ function patch(path,needle,content){
  if(!html.includes(needle))throw Error(path);
  writeFileSync(path,html.replace(needle,()=>content+needle));
 }
-patch('docs/index.html','</footer>','<p data-nn-partner><a href="advertise/">Advertise with us</a> · <a href="advertise/#claim">Claim a listing</a></p>');
+patch('docs/index.html','</footer>','<p data-nn-partner><a href="advertise/#claim">Claim a listing</a></p>');
 patch('docs/business-verification/index.html','</main>','<p data-nn-partner><a href="../advertise/#claim">Claim or correct a business listing for free</a></p>');
 for(const [id,name] of Object.entries(towns)){
  const p=placements.find(x=>x.town===id);

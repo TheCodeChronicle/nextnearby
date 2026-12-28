@@ -1,3 +1,10 @@
+def search_town(page, query):
+    directory = page.locator("details.nn-home-directory:not([open])").filter(has=page.locator("#town-search"))
+    if directory.count():
+        directory.locator(":scope > summary").click()
+    page.locator("#town-search").fill(query)
+
+
 def verify_record(page, name):
     # Open collapsed sections through their visible summaries, then check rendered text.
     if name not in page.locator("body").inner_text():
@@ -99,7 +106,7 @@ with sync_playwright() as p:
   probe.locator('#map-list a:text("Dutch Bros Coffee")').first.wait_for()
   assert "Adams Crossing" in probe.locator("#map-list").inner_text()
   probe.goto(base+"/")
-  probe.locator("#town-search").fill("Cumberland")
+  search_town(probe, "Cumberland")
   assert probe.locator('.town[data-county="Cumberland"]:visible').count()==9
   probe.locator('.town[href="hope-mills/"]').click()
   verify_record(probe,"Camden Commons")
@@ -137,11 +144,11 @@ with sync_playwright() as p:
   probe.locator(".county-guide a[href='../erwin/']").click()
   verify_record(probe,"Matthews Property")
   probe.locator(".town-bottom a").first.click()
-  probe.locator("#town-search").fill("Harnett")
+  search_town(probe, "Harnett")
   assert probe.locator('.town[data-county="Harnett"]:visible').count()==9
-  probe.locator("#town-search").fill("Johnston County")
+  search_town(probe, "Johnston County")
   assert probe.locator('.town[data-county="Johnston"]:visible').count()==12
-  probe.locator("#town-search").fill("Wilsons Mills")
+  search_town(probe, "Wilsons Mills")
   probe.locator('.town[href="wilsons-mills/"]:visible').click()
   verify_record(probe,"Merus industrial warehouse")
   assert probe.evaluate("document.documentElement.scrollWidth")<=width
@@ -151,14 +158,14 @@ with sync_playwright() as p:
   probe.locator(".town-bottom a").first.click()
   # Wait for deferred county filtering before checking the two county memberships.
   probe.locator(".area-county-grid").wait_for(state="attached")
-  probe.locator("#town-search").fill("Hoke County")
+  search_town(probe, "Hoke County")
   probe.locator('.town[data-county="Robeson"][href="red-springs/"]').wait_for(state="hidden")
   assert probe.locator('.town[data-county="Robeson"][href="red-springs/"]').count()==1
   assert probe.locator('.town[data-county="Hoke"]:visible').count()==2
   probe.locator('.town[href="red-springs/"]:visible').click()
   verify_record(probe,"Red Springs splash pad")
   probe.locator(".town-bottom a").first.click()
-  probe.locator("#town-search").fill("Moore County")
+  search_town(probe, "Moore County")
   assert probe.locator('.town[data-county="Moore"]:visible').count()==12
   probe.locator('.town[data-town="Vass"]:visible').click()
   verify_record(probe,"Longleaf Commons")
@@ -170,7 +177,7 @@ with sync_playwright() as p:
   probe.locator("#published-agendas > summary").click()
   assert probe.locator('#published-agendas[open] a[href*="img1.wsimg.com"]:visible').count()>=9
   probe.locator(".town-bottom a").first.click()
-  probe.locator("#town-search").fill("Montgomery County")
+  search_town(probe, "Montgomery County")
   # Counties without active results remain accessible through the statewide directory.
   candor=probe.locator('.town[data-town="Candor"]:visible')
   if candor.count():
@@ -197,7 +204,7 @@ with sync_playwright() as p:
   assert probe.url==base+"/"
   probe.close()
   def follow(slug):
-   a.locator("#town-search").fill(slug)
+   search_town(a, slug)
    assert a.locator(".follow-town:visible").count()==1
    a.locator(f'.follow-wrapper:has(a[href="{slug}/"]) button:visible').click()
   follow("cary")

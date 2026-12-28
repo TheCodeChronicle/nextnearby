@@ -47,7 +47,7 @@ def main():
                 for theme in ("light","dark"):
                     page.evaluate("(theme)=>document.body.dataset.theme=theme",theme)
                     page.locator("#nn-list .nn-home-card").first.wait_for(state="visible",timeout=30000)
-                    assert page.locator(".nn-home-nav a").count()==6
+                    assert page.locator(".nn-home-nav a").evaluate_all("els=>els.map(e=>e.getAttribute('href'))")==["#nn-explore","business-verification/","search/","regions/","#my-towns","map/","submit-lead/"]
                     assert page.locator("#nn-intent button").count()==4
                     assert page.locator("#nn-intent button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44)")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,theme)
@@ -65,14 +65,20 @@ def main():
             page.locator("#nn-footer-badge").click()
             assert page.get_by_role("dialog",name="Verified Opening Badge").is_visible()
             page.get_by_role("dialog",name="Verified Opening Badge").get_by_role("button",name="Close",exact=True).click()
-            page.locator("#nn-home-town-count").click()
+            page.locator("#nn-radar").get_by_role("button",name="Find towns",exact=True).click()
+            assert page.locator("#town-search").is_visible()
+            toggle=page.locator("#nn-town-count")
+            if toggle.get_attribute("aria-expanded")=="true":
+                toggle.click()
+                assert page.locator("#my-towns").is_hidden()
+            toggle.click()
             assert page.locator("#my-towns").is_visible()
             page.locator("#nn-starters select").select_option("clayton")
             page.get_by_role("button",name="Follow town",exact=True).click()
-            assert "(1)" in page.locator("#nn-home-town-count").inner_text()
+            assert "(1)" in page.locator("#nn-town-count").inner_text()
             visit("/")
             page.locator("#nn-starters select").wait_for()
-            assert "(1)" in page.locator("#nn-home-town-count").inner_text()
+            assert "(1)" in page.locator("#nn-town-count").inner_text()
             # NN-UI-06: isolated device-local town dashboard acceptance.
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'},{name:'Angier',slug:'angier'}]))""")
             visit("/saved/")

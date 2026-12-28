@@ -1,7 +1,7 @@
 "use strict";
 (()=>{
  const link=document.getElementById("home-updates");
- const nav=document.querySelector('.bottom-nav a[href="saved/"]');
+ const nav=document.querySelector('.bottom-nav a[href="saved/"], .bottom-nav a[href="saved/#followed-towns"]');
  if(!link||!nav)return;
  const badge=document.createElement("b");
  badge.className="update-badge";
@@ -17,7 +17,7 @@
   const label=count===1?"1 project changed":count.toLocaleString()+" projects changed";
   document.getElementById("home-update-count").textContent=label;
   badge.textContent=count>99?"99+":String(count);
-  nav.setAttribute("aria-label","Saved · "+label);
+  nav.setAttribute("aria-label",(nav.hash?"My Towns":"Saved")+" · "+label);
  }
  function recordsForHome(){
    if(request)return request;

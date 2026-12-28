@@ -24,7 +24,7 @@ const title=node(radar,'h2'),intro=node(radar,'span'),choose=node(radar,'button'
 const my=$('#my-towns');radar.after(my);
 pill.onclick=()=>{my.hidden=!my.hidden;pill.setAttribute('aria-expanded',String(!my.hidden));(my.hidden?radar:my).scrollIntoView({block:'center'})};
 pill.setAttribute('aria-controls','my-towns');
-choose.onclick=()=>{location.hash='areas';$('#town-search').focus()};
+choose.onclick=()=>{const input=$('#town-search'),group=input.closest('details');if(group)group.open=true;location.hash='areas';input.focus();input.scrollIntoView({block:'center'})};
 let activity;
 window.addEventListener('nn-activity',e=>{activity=e.detail;labelActivity()});
 function labelActivity(){
