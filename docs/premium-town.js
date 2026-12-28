@@ -116,6 +116,31 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
    const url=new URL(a.href);if(url.searchParams.has('town')){url.searchParams.set('town',townName);a.href=url.href;}
   }
  }
+
+// Link existing recorded totals to the relevant evidence, without changing counts.
+ const stats=header.querySelector('.stats');
+ if(stats){
+  const businessSection=document.getElementById('businesses');
+  for(const stat of stats.querySelectorAll('.stat')){
+   const label=stat.querySelector('span')?.textContent||'';
+   const target=/housing|homes|residential|viviendas/i.test(label)?'homes':/business|construction|negocio|construcci/i.test(label)&&businessSection?'businesses':null;
+   if(!target||!document.getElementById(target)||stat.querySelector('a'))continue;
+   const a=document.createElement('a');a.href='#'+target;a.className='nn-stat-link';a.textContent=t('View records','Ver registros');stat.append(a);
+  }
+ }
+ // Filter the existing business preview by its published status.
+ if(preview){
+  const cards=[...preview.querySelectorAll('.listing-grid > a')];
+  const groups=[...new Set(cards.map(a=>a.querySelector('small')?.textContent.trim()).filter(Boolean))];
+  if(groups.length>1&&!preview.querySelector('.nn-town-status-filter')){
+   const label=document.createElement('label');label.className='nn-town-status-filter';label.textContent=t('Business status','Estado del negocio');
+   const select=document.createElement('select');
+   for(const value of ['',...groups]){const opt=document.createElement('option');opt.value=value;opt.textContent=value||t('All statuses','Todos los estados');select.append(opt);}
+   const count=document.createElement('span');count.setAttribute('role','status');
+   function filter(){let n=0;for(const card of cards){card.hidden=!!select.value&&card.querySelector('small')?.textContent.trim()!==select.value;if(!card.hidden)n++;}count.textContent=n+' '+t('shown','mostrados');}
+   select.addEventListener('change',filter);label.append(select,count);preview.querySelector('.listing-grid').before(label);filter();
+  }
+ }
  nav.classList.add('nn-town-section-nav');
  const changes=header.querySelector('.changes');
  if(changes&&!changes.id){changes.id='recent-town-updates';const a=document.createElement('a');a.href='#recent-town-updates';a.textContent=t('Recent changes','Cambios recientes');nav.append(a);}
