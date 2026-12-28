@@ -284,6 +284,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(!html.includes(marker))throw Error('Missing center navigation target '+file);
   writeFileSync(file,html.replace(marker,()=>block+marker));
  }
+ const townIdentity=JSON.parse(readFileSync('town-identity.json','utf8')).towns;
  const municipalSnapshot=JSON.parse(readFileSync('nc-municipalities.json','utf8'));
  const municipalByName=new Map(Object.values(municipalSnapshot.municipalities).map(row=>[row[0],row]));
  const centersByBusiness=new Map();
@@ -312,6 +313,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   }).join('');
   const dateCards=local.slice(0,8).map(r=>'<article class="nn-town-local-card"><h3><a href="/businesses/'+esc(r.id)+'/">'+esc(r.name)+'</a></h3><p>'+esc(r.target?(r.group==='past'?'Past target — confirm: ':'Reported target: ')+r.target:'Opening date not published')+'</p><a href="'+esc(r.targetSource||r.source)+'">View source</a></article>').join('');
   const section='<!-- nn-town-local-start --><section id="town-centers" class="nn-town-local"><h2>Shopping centers &amp; business parks</h2><p>Recorded tenants only; missing listings do not establish vacancies.</p><div class="nn-town-local-grid">'+(centerCards||'<p>No associated centers in this snapshot.</p>')+'</div><p><a href="/centers/">Browse all centers</a></p></section><section id="town-calendar" class="nn-town-local"><h2>Upcoming business openings</h2><p>Reported targets may change. A past target is not proof of opening.</p><div class="nn-town-local-grid">'+(dateCards||'<p>No qualifying opening announcements in this snapshot.</p>')+'</div><p><a href="/opening-calendar/?town='+encodeURIComponent(name)+'">Full town opening calendar</a></p></section><!-- nn-town-local-end -->';
+  const identity=townIdentity[id];
+  html=html.replace(/<!-- nn-town-identity-start -->[\s\S]*?<!-- nn-town-identity-end -->/g,'');
+  if(identity){
+   const slogan=identity.tagline?'<p class="nn-town-tagline">Town tagline: <a href="'+esc(identity.taglineSource)+'">'+esc(identity.tagline)+'</a></p>':'';
+   const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+'<p>'+esc(identity.history)+' <a href="'+esc(identity.historySource)+'">Town history</a></p><p><a href="'+esc(identity.website)+'">Official town website</a> · <a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a></p></div><!-- nn-town-identity-end -->';
+   html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
+  }
   const municipal=municipalByName.get(name);
   let about='';
   if(municipal){
