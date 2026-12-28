@@ -1,0 +1,17 @@
+name: Municipal reference check
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['municipal_check.py','apex-references.json','.github/workflows/municipal-reference-check.yml']
+permissions:
+  contents: read
+jobs:
+  review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python3 municipal_check.py
