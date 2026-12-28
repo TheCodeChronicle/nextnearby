@@ -76,7 +76,7 @@ def main():
     for slug,name in (("wake","Wake County permits"),("harnett","Harnett County permits"),("harnett-projects","Harnett County planning projects"),("orange","Orange County"),("durham-region","Durham City and County"),("johnston","Johnston County")):
         path = ROOT/"data"/"county-leads"/(slug+".json")
         d = json.loads(path.read_text()) if path.exists() else {}
-        rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})
+        rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"checked":d.get("checked"),"last_success":d.get("last_success"),"url":"../county-leads/"+slug+"/"})
     permit_file=ROOT/"data/county-leads/cumberland.json"
     if permit_file.exists():
         permit=json.loads(permit_file.read_text())

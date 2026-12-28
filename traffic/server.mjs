@@ -1,3 +1,4 @@
+import {autoCare} from './autocare.mjs';
 import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
 import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
@@ -52,6 +53,13 @@ let minute=0,used=0;
 const rows=new Map();
 let pending=0;
 const dbHeaders=()=>({apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json'});
+const maintenance=autoCare(async(path,body)=>{
+ if(!configured(process.env))throw Error('Storage unavailable');
+ const response=await fetch(dbBase()+path,{method:body?'POST':'GET',headers:dbHeaders(),body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(12000)});
+ if(!response.ok)throw Error('Maintenance storage unavailable');
+ return response.json();
+});
+
 const dbBase=()=>process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/';
 // Process counters only. Only accepted events reach this point.
 const writes={stored:0,unconfirmed:0,temporary:0,duplicates:0,lastStored:null,lastUnconfirmed:null};
@@ -195,7 +203,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     return end(['success','not_due'].includes(result?.status)?200:result?.status==='busy'?409:502,JSON.stringify(result||{status:'failed'}));
   }
-  if(req.url==='/municipal-sync/scheduled'){
+  if(['/municipal-sync/scheduled','/autocare/scheduled'].includes(req.url)){
     if(req.method!=='POST')return end(404);
     const secret=process.env.NN_MUNICIPAL_SCHEDULER_KEY||'';
     const supplied=req.headers.authorization||'';
@@ -205,6 +213,10 @@ async function handle(req,res){
       securityEvent('denied');return end(401);
     }
     if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!municipalImportsEnabled()||!configured(process.env))return end(503);
+    if(req.url==='/autocare/scheduled'){
+      const result=await maintenance('scheduled');
+      return end(result.status,JSON.stringify(result.body||{}));
+    }
     if(municipalExecutionStatus().active)return end(409);
     try{
       const rpc=async(name,body)=>{
@@ -250,7 +262,7 @@ async function handle(req,res){
       return end(503);
     }catch{return end(503)}finally{tipPending--}
   }
-  if(req.method==='POST'&&['/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/google/history','/google/insights','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import','/research-sync/summary'].includes(req.url)){
+  if(req.method==='POST'&&['/autocare','/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/google/history','/google/insights','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import','/research-sync/summary'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
     if(!recovery&&!await owner.valid(req)){
@@ -259,6 +271,14 @@ async function handle(req,res){
       securityEvent('denied');
       if(++authFailures>30){securityEvent('throttled');res.setHeader('Retry-After','60');return end(429)}
       return end(401);
+    }
+    if(req.url==='/autocare'){
+      if(recovery)return end(401);
+      const input=await boundedJson(req,1024);
+      if(!input||typeof input.action!=='string'||input.action==='scheduled')return end(400);
+      const result=await maintenance(input.action,input);
+      res.setHeader('Content-Type','application/json');
+      return end(result.status,JSON.stringify(result.body||{}));
     }
     if(req.url==='/tips/list'||req.url==='/tips/review'){
       if(!configured(process.env))return end(503);
@@ -519,3 +539,10 @@ const checkLiveSEO=()=>liveHealth().catch(()=>console.warn('NN_SEO_PERFORMANCE p
 setTimeout(checkLiveSEO,20000).unref();
 setInterval(checkLiveSEO,1800000).unref();
 
+
+// Catch up on a cold start, including delayed Eastern reports. No keep-alive requests.
+if(configured(process.env)&&process.env.NN_MUNICIPAL_SCHEDULER==='enabled'){
+ const tick=()=>maintenance('scheduled').then(r=>{if(r.status>=500)console.warn('AutoCare check unavailable')});
+ setTimeout(tick,15000).unref();
+ setInterval(tick,15*60000).unref();
+}

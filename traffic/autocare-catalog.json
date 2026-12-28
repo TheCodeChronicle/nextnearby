@@ -1,0 +1,368 @@
+{
+  "towns": [
+    "mebane",
+    "apex",
+    "cary",
+    "goldston",
+    "pittsboro",
+    "siler-city",
+    "eastover",
+    "falcon",
+    "fayetteville",
+    "godwin",
+    "hope-mills",
+    "linden",
+    "spring-lake",
+    "stedman",
+    "wade",
+    "chapel-hill",
+    "durham",
+    "morrisville",
+    "raleigh",
+    "angier",
+    "benson",
+    "broadway",
+    "coats",
+    "dunn",
+    "erwin",
+    "fuquay-varina",
+    "lillington",
+    "raeford",
+    "red-springs",
+    "archer-lodge",
+    "clayton",
+    "four-oaks",
+    "kenly",
+    "micro",
+    "pine-level",
+    "princeton",
+    "selma",
+    "smithfield",
+    "wilsons-mills",
+    "zebulon",
+    "sanford",
+    "candor",
+    "aberdeen",
+    "cameron",
+    "carthage",
+    "foxfire",
+    "pinebluff",
+    "pinehurst",
+    "robbins",
+    "southern-pines",
+    "taylortown",
+    "vass",
+    "whispering-pines",
+    "carrboro",
+    "hillsborough",
+    "garner",
+    "holly-springs",
+    "knightdale",
+    "rolesville",
+    "wake-forest",
+    "wendell"
+  ],
+  "counties": [
+    "alamance",
+    "alexander",
+    "alleghany",
+    "anson",
+    "ashe",
+    "avery",
+    "beaufort",
+    "bertie",
+    "bladen",
+    "brunswick",
+    "buncombe",
+    "burke",
+    "cabarrus",
+    "caldwell",
+    "camden",
+    "carteret",
+    "caswell",
+    "catawba",
+    "chatham",
+    "cherokee",
+    "chowan",
+    "clay",
+    "cleveland",
+    "columbus",
+    "craven",
+    "cumberland",
+    "currituck",
+    "dare",
+    "davidson",
+    "davie",
+    "duplin",
+    "durham",
+    "edgecombe",
+    "forsyth",
+    "franklin",
+    "gaston",
+    "gates",
+    "graham",
+    "granville",
+    "greene",
+    "guilford",
+    "halifax",
+    "harnett",
+    "haywood",
+    "henderson",
+    "hertford",
+    "hoke",
+    "hyde",
+    "iredell",
+    "jackson",
+    "johnston",
+    "jones",
+    "lee",
+    "lenoir",
+    "lincoln",
+    "macon",
+    "madison",
+    "martin",
+    "mcdowell",
+    "mecklenburg",
+    "mitchell",
+    "montgomery",
+    "moore",
+    "nash",
+    "new-hanover",
+    "northampton",
+    "onslow",
+    "orange",
+    "pamlico",
+    "pasquotank",
+    "pender",
+    "perquimans",
+    "person",
+    "pitt",
+    "polk",
+    "randolph",
+    "richmond",
+    "robeson",
+    "rockingham",
+    "rowan",
+    "rutherford",
+    "sampson",
+    "scotland",
+    "stanly",
+    "stokes",
+    "surry",
+    "swain",
+    "transylvania",
+    "tyrrell",
+    "union",
+    "vance",
+    "wake",
+    "warren",
+    "washington",
+    "watauga",
+    "wayne",
+    "wilkes",
+    "wilson",
+    "yadkin",
+    "yancey"
+  ],
+  "regions": [
+    "nc-triangle",
+    "nc-fayetteville"
+  ],
+  "refs": [
+    {
+      "area": "Aberdeen",
+      "source": "Development map",
+      "url": "https://www.townofaberdeen.net/pview.aspx?catid=29&id=2091"
+    },
+    {
+      "area": "Angier",
+      "source": "Development map",
+      "url": "https://www.angier.org/1284/Planning-Board"
+    },
+    {
+      "area": "Archer Lodge",
+      "source": "Development map",
+      "url": "https://www.archerlodgenc.gov/meetings"
+    },
+    {
+      "area": "Benson",
+      "source": "Development map",
+      "url": "https://townofbenson.com/"
+    },
+    {
+      "area": "Cameron",
+      "source": "Meeting agendas",
+      "url": "https://www.townofcameron.com/meetings/"
+    },
+    {
+      "area": "Cameron",
+      "source": "Development map",
+      "url": "https://www.townofcameron.com/"
+    },
+    {
+      "area": "Candor",
+      "source": "Meeting agendas",
+      "url": "https://www.townofcandornc.com/contact"
+    },
+    {
+      "area": "Carthage",
+      "source": "Development map",
+      "url": "https://www.townofcarthage.org/Government/Town-Departments/Planning-Zoning-Permitting"
+    },
+    {
+      "area": "Coats",
+      "source": "Development map",
+      "url": "https://www.coatsnc.org/"
+    },
+    {
+      "area": "Dunn",
+      "source": "Development map",
+      "url": "https://www.cityofdunn.org/"
+    },
+    {
+      "area": "Fayetteville",
+      "source": "Development map",
+      "url": "https://www.fayettevillenc.gov/City-Departments/Development-Services/Permitting-Inspections"
+    },
+    {
+      "area": "Four Oaks",
+      "source": "Development map",
+      "url": "https://fouroaks-nc.com/"
+    },
+    {
+      "area": "Godwin",
+      "source": "Meeting agendas",
+      "url": "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities"
+    },
+    {
+      "area": "Godwin",
+      "source": "Development map",
+      "url": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar"
+    },
+    {
+      "area": "Goldston",
+      "source": "Meeting agendas",
+      "url": "https://townofgoldston.gov/meetings/"
+    },
+    {
+      "area": "Hillsborough",
+      "source": "Development map",
+      "url": "https://www.hillsboroughnc.gov/community/development-projects"
+    },
+    {
+      "area": "Kenly",
+      "source": "Development map",
+      "url": "https://townofkenly.com/"
+    },
+    {
+      "area": "Lillington",
+      "source": "Development map",
+      "url": "https://lillingtonnc.org/"
+    },
+    {
+      "area": "Linden",
+      "source": "Meeting agendas",
+      "url": "https://www.cumberlandcountync.gov/departments/non-departmental-group/Municipalities"
+    },
+    {
+      "area": "Linden",
+      "source": "Development map",
+      "url": "https://www.cumberlandcountync.gov/departments/planning-group/planning-and-inspections/boards/planning-board/joint-planning-board-calendar"
+    },
+    {
+      "area": "Micro",
+      "source": "Development map",
+      "url": "https://www.townofmicro.net/"
+    },
+    {
+      "area": "Pine Level",
+      "source": "Development map",
+      "url": "https://pinelevel.org/departments/planning-zoning/"
+    },
+    {
+      "area": "Pinebluff",
+      "source": "Development map",
+      "url": "https://townofpinebluffnc.org/pinebluff-water-system"
+    },
+    {
+      "area": "Pinehurst",
+      "source": "Development map",
+      "url": "https://www.vopnc.org/our-government/departments/administration/hot-topics/given-memorial-library-construction-updates"
+    },
+    {
+      "area": "Princeton",
+      "source": "Meeting agendas",
+      "url": "https://www.myprincetonnc.com/meetingschedule"
+    },
+    {
+      "area": "Princeton",
+      "source": "Development map",
+      "url": "https://www.myprincetonnc.com/planzone"
+    },
+    {
+      "area": "Raeford",
+      "source": "Meeting agendas",
+      "url": "https://www.raefordcity.org/"
+    },
+    {
+      "area": "Red Springs",
+      "source": "Development map",
+      "url": "https://www.redsprings.org/boards-commissions"
+    },
+    {
+      "area": "Robbins",
+      "source": "Development map",
+      "url": "https://www.townofrobbins.com/meetingschedule"
+    },
+    {
+      "area": "Selma",
+      "source": "Development map",
+      "url": "https://selma-nc.com/economic-development/unified-development-ordinance"
+    },
+    {
+      "area": "Siler City",
+      "source": "Development map",
+      "url": "https://www.silercity.gov"
+    },
+    {
+      "area": "Smithfield",
+      "source": "Development map",
+      "url": "https://www.smithfield-nc.com/page/planning_department"
+    },
+    {
+      "area": "Southern Pines",
+      "source": "Development map",
+      "url": "https://www.southernpines.net/143/Planning-Board"
+    },
+    {
+      "area": "Stedman",
+      "source": "Meeting agendas",
+      "url": "https://www.townofstedman.com/meetings-minutes/"
+    },
+    {
+      "area": "Taylortown",
+      "source": "Meeting agendas",
+      "url": "https://moorecountync.gov/198/Municipalities"
+    },
+    {
+      "area": "Taylortown",
+      "source": "Development map",
+      "url": "https://www.moorecountync.gov/DocumentCenter/View/3272/TOWN-OF-TAYLORTOWN"
+    },
+    {
+      "area": "Vass",
+      "source": "Development map",
+      "url": "https://www.townofvassnc.gov/calendar/2772/public-hearing-rz-26-02-at-board-meeting"
+    },
+    {
+      "area": "Wilson's Mills",
+      "source": "Development map",
+      "url": "https://www.wilsonsmillsnc.org/development"
+    },
+    {
+      "area": "Zebulon",
+      "source": "Meeting agendas",
+      "url": "https://www.townofzebulon.org/documents/government/agendas-and-minutes/23313799"
+    }
+  ]
+}

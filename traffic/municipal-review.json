@@ -301,6 +301,7 @@
       "id": "3114ec1523a660df61c7a0a9bc5d0fc1",
       "note": "Clayton lists zoning case 2022-195-CZM. The later subdivision application 2026-130-SC_CD is a separate record. Its dates cannot establish the original zoning timeline.",
       "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=151&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
-    }
+    },
+    {"id": "634f82e79250ac41d86d4eaa2bc7c067", "note": "Raleigh GIS object 53789, SUB-S-46-2017, reports approval on 2017-10-25 and submission on 2023-07-11. Verify the filing version with the original approval. Keep all three similarly named records distinct.", "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Development_Plans/FeatureServer/0/query?objectIds=53789&outFields=plan_number,submitted,approved&returnGeometry=false&f=html"}
   ]
 }

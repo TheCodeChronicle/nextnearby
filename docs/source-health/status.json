@@ -1765,36 +1765,48 @@
       "area": "Wake County permits",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/wake/"
     },
     {
       "area": "Harnett County permits",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/harnett-projects/"
     },
     {
       "area": "Orange County",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/orange/"
     },
     {
       "area": "Durham City and County",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/durham-region/"
     },
     {
       "area": "Johnston County",
       "source": "County development leads",
       "status": "available",
+      "checked": "2026-12-28",
+      "last_success": "2026-12-28",
       "url": "../county-leads/johnston/"
     },
     {

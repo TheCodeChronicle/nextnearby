@@ -1,0 +1,24 @@
+name: NextNearby AutoCare
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 * * * *'
+permissions: {}
+concurrency:
+  group: nextnearby-autocare
+  cancel-in-progress: false
+jobs:
+  check:
+    if: github.ref == 'refs/heads/main' && vars.NN_MUNICIPAL_SCHEDULER_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check published sources and run due Eastern reports
+        env:
+          KEY: ${{ secrets.NN_MUNICIPAL_SCHEDULER_KEY }}
+        run: |
+          set -eu
+          test "${#KEY}" -ge 32
+          curl --fail --silent --show-error --max-time 135 --proto '=https' \
+            -H "Authorization: Bearer $KEY" -X POST \
+            'https://nextnearby-traffic.onrender.com/autocare/scheduled'

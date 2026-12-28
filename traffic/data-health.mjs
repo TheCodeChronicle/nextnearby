@@ -112,10 +112,12 @@ export function recoveryOverview(raw,now=Date.now()){
  }catch{return {status:"unavailable"}}
 }
 const origin="https://nextnearby.onrender.com";
+const inputs=new WeakMap();
+export const healthInputs=report=>inputs.get(report);
 let cached=null,pending=null;
 export async function loadDataHealth(fetcher=fetch){
  if(cached&&Date.now()-cached.at<300000)return cached.data;
  if(pending)return pending;
- pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));let mapRecords=null;try{const response=await fetcher(origin+'/map/projects.json',{signal:AbortSignal.timeout(10000),redirect:'error'});if(response.ok){const m=await response.json();if(Array.isArray(m.records))mapRecords=m.records}}catch{}const data=dataHealth({...Object.fromEntries(entries),mapRecords},new Date().toISOString());let recoveryRaw;try{recoveryRaw=readFileSync(new URL('./research-recovery-summary.json',import.meta.url),'utf8')}catch{}data.recovery=recoveryOverview(recoveryRaw??process.env.NN_RESEARCH_RECOVERY_SUMMARY);cached={at:Date.now(),data};return data;})();
+ pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));let mapRecords=null;try{const response=await fetcher(origin+'/map/projects.json',{signal:AbortSignal.timeout(10000),redirect:'error'});if(response.ok){const m=await response.json();if(Array.isArray(m.records))mapRecords=m.records}}catch{}const data=dataHealth({...Object.fromEntries(entries),mapRecords},new Date().toISOString());inputs.set(data,Object.fromEntries(entries));let recoveryRaw;try{recoveryRaw=readFileSync(new URL('./research-recovery-summary.json',import.meta.url),'utf8')}catch{}data.recovery=recoveryOverview(recoveryRaw??process.env.NN_RESEARCH_RECOVERY_SUMMARY);cached={at:Date.now(),data};return data;})();
  try{return await pending}finally{pending=null}
 }
