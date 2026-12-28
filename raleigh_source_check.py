@@ -8,6 +8,12 @@ from datetime import date
 
 R = "https://raleighnc.gov/"
 A = "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/"
+PRIMARY_LAYERS = {
+    "Development_Plans": {"OBJECTID", "plan_name", "status", "submitted_yr"},
+    "Rezoning_Case_Boundaries_View": {"OBJECTID", "ZONE_CASE", "STATUS", "ZN_CASE_YEAR"},
+    "Building_Permits_Pending": {"OBJECTID", "permitnum", "permitclassmapped", "applieddate"},
+    "Building_Permits_Issued_Past_180_Days": {"OBJECTID", "permitnum", "permitclassmapped", "issueddate"},
+}
 SOURCES = [
     (R + "planning/services/current-development-activity", "Rezoning"),
     (R + "planning/services/rezoning-process/rezoning-cases", "Case Number"),
@@ -52,7 +58,31 @@ def check(url, needle, get_fn=get):
     return {**row, "status": "failed", "error": error}
 
 
+def check_layer(service, required, get_fn=get):
+    url = A + service + "/FeatureServer/0?f=json"
+    row = check(url, '"fields"', get_fn)
+    row["role"] = "primary_collector"
+    row["service"] = service
+    if row["status"] != "healthy":
+        return row
+    try:
+        _, body = get_fn(url)
+        data = json.loads(body)
+        fields = {f["name"] for f in data.get("fields", [])}
+        missing = sorted(required - fields)
+        if missing or data.get("error"):
+            return {**row, "status": "schema_mismatch", "missing_fields": missing}
+        _, body = get_fn(A + service + "/FeatureServer/0/query?where=1%3D1&returnCountOnly=true&f=json")
+        data = json.loads(body)
+        if type(data.get("count")) is not int or data["count"] < 0 or data.get("error"):
+            return {**row, "status": "query_failed"}
+        return {**row, "record_count": data["count"]}
+    except Exception as exc:
+        return {**row, "status": "query_failed", "error": str(exc)[:160]}
+
+
 if __name__ == "__main__":
-    rows = [check(*s) for s in SOURCES]
+    rows = [check_layer(service, fields) for service, fields in PRIMARY_LAYERS.items()]
+    rows += [{**check(*s), "role": "supplementary"} for s in SOURCES]
     json.dump(rows, sys.stdout, indent=1)
     sys.exit(any(r["status"] != "healthy" for r in rows))
