@@ -3,6 +3,13 @@ export function formatSpanish(text){
  const month=text.match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})$/);
  if(month)return ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'][new Date(month[1]+' 1, 2000 UTC').getUTCMonth()]+' de '+month[2];
  const rules=[
+  [/^My Towns \((\d+)\)$/, 'Mis municipios ($1)'],
+  [/^(\d+) matching records · showing up to (\d+)$/, '$1 registros encontrados · se muestran hasta $2'],
+  [/^(\d+) recorded tenants$/, '$1 negocios registrados'],
+  [/^(.+) added to My Towns\.$/, 'Se agregó $1 a Mis municipios.'],
+  [/^Scheduled construction: (.+)$/, 'Construcción programada: $1'],
+  [/^NC source records synced (.+)$/, 'Registros de fuentes de NC sincronizados el $1'],
+  [/^NC source health checked (.+)$/, 'Fuentes de NC revisadas el $1'],
   [/^(\d+) of (\d+) businesses$/, '$1 de $2 negocios'],
   [/^(.+) activity snapshot$/, 'Resumen de actividad de $1'],
   [/^Browse (\d+) project pages?$/, 'Ver fichas de proyectos ($1)'],
