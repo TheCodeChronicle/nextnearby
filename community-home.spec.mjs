@@ -25,3 +25,23 @@ test('community homepage loads and remains usable at 360px',async({page})=>{
  await page.getByRole('dialog',{name:'Record Details'}).getByRole('button',{name:'Close',exact:true}).click();
  expect(errors).toEqual([]);
 });
+
+test('Spanish homepage controls, dynamic counts and English restoration',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/');
+ await expect(page.locator('#nn-list .nn-home-card').first()).toBeVisible({timeout:30000});
+ await page.getByRole('button',{name:'Español',exact:true}).click();
+ await expect(page.locator('html')).toHaveAttribute('lang','es');
+ await expect(page.locator('#nn-overview')).toHaveText('Resumen');
+ await expect(page.locator('#nn-technical')).toHaveText('Detalles técnicos');
+ await expect(page.locator('#nn-list-status')).toContainText('registros encontrados');
+ await page.locator('#nn-starters select').selectOption('apex');
+ await page.getByRole('button',{name:'Seguir municipio',exact:true}).click();
+ await expect(page.locator('#nn-home-town-count')).toHaveText('Mis municipios (1)');
+ await page.reload();
+ await expect(page.locator('html')).toHaveAttribute('lang','es');
+ await expect(page.locator('#nn-home-town-count')).toHaveText('Mis municipios (1)');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);
+ await page.getByRole('button',{name:'English',exact:true}).click();
+ await expect(page.locator('#nn-overview')).toHaveText('Overview');
+ await expect(page.locator('#nn-home-town-count')).toHaveText('My Towns (1)');
+});
