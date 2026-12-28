@@ -3,8 +3,30 @@ const review=JSON.parse(readFileSync(new URL('./municipal-review.json',import.me
 let releaseLedger='';
 try{releaseLedger=readFileSync(new URL('./BUILD-LEDGER.md',import.meta.url),'utf8')}catch{console.warn('Build ledger unavailable')}
 import {qualityReview} from './quality-review.mjs';
+// Published-snapshot indicators: not a census or a guarantee of accuracy.
+export function townQuality(projects,sources,mapRecords,asOf){
+ const ratio=(n,d)=>d?Math.round(100*n/d):null;
+ const validLink=v=>{try{const u=new URL(v);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password}catch{return false}};
+ const known=sources.every(s=>['available','source_error'].includes(s.status));
+ const dates=sources.map(s=>Date.parse(s.last_success)).filter(Number.isFinite);
+ const days=dates.length?Math.floor((Date.parse(asOf)-Math.max(...dates))/86400000):null;
+ const mapped=Array.isArray(mapRecords)?new Set(mapRecords.filter(r=>typeof r.id==='string'&&Array.isArray(r.coordinates)&&r.coordinates.length===2&&r.coordinates.every(Number.isFinite)&&Math.abs(r.coordinates[0])<=90&&Math.abs(r.coordinates[1])<=180).map(r=>r.id)):null;
+ const n=projects.length;
+ const indicators={
+  source_health:known?ratio(sources.filter(s=>s.status==='available').length,sources.length):null,
+  freshness:days===null||days<0?null:days<=7?100:days<=30?75:days<=90?40:0,
+  source_links:ratio(projects.filter(p=>validLink(p.record_source)).length,n),
+  timeline_consistency:ratio(projects.filter(p=>!p.date_conflict).length,n),
+  category_representation:n?ratio(['business','homes','other'].filter(g=>projects.some(p=>p.group===g)).length,3):null,
+  map_coverage:mapped?ratio(projects.filter(p=>typeof p.id==='string'&&mapped.has(p.id)).length,n):null
+ };
+ const weights={source_health:25,freshness:20,source_links:20,timeline_consistency:15,category_representation:10,map_coverage:10};
+ const measured_weight=Object.keys(weights).reduce((sum,k)=>sum+(indicators[k]===null?0:weights[k]),0);
+ const score=measured_weight===100?Math.round(Object.keys(weights).reduce((sum,k)=>sum+weights[k]*indicators[k],0)/100):null;
+ return {score,measured_weight,indicators};
+}
 // Aggregate only published datasets. Never interpret missing records as no development.
-export function dataHealth({source,town,registry,projects},asOf){
+export function dataHealth({source,town,registry,projects,mapRecords=null},asOf){
  if(!Array.isArray(source.sources)||!Array.isArray(town.checks)||!Array.isArray(registry.businesses)||!Array.isArray(projects))throw Error("Invalid public health inputs");
  const age=d=>{if(typeof d!=="string")return null;const n=Date.parse(d);return Number.isFinite(n)&&n<=Date.parse(asOf)?Math.floor((Date.parse(asOf)-n)/86400000):null};
  const counts={available:0,source_error:0,not_connected:0,empty_source:0,review:0,unknown:0};
@@ -48,6 +70,7 @@ export function dataHealth({source,town,registry,projects},asOf){
  const durhamCoverage=rawDurham?{checked:typeof rawDurham.checked==="string"?rawDurham.checked:null,council:validStatus(rawDurham.council),boards:Object.fromEntries(["board of adjustment","historic preservation commission","joint city-county planning committee","planning commission"].map(name=>[name,validStatus(rawDurham.boards?.[name])])),minutes:validStatus(rawDurham.minutes),cachedMinutes:Number.isSafeInteger(rawDurham.cached_minutes)&&rawDurham.cached_minutes>=0?rawDurham.cached_minutes:0}:null;
  const towns=town.checks.map(x=>({slug:x.town,checked:x.checked||null,broken:Array.isArray(x.broken)?x.broken.length:0,stale:age(x.checked)===null||age(x.checked)>7}));
  const areas=[...map.values()].sort((a,b)=>b.sourceErrors-a.sourceErrors||b.withoutAlternative-a.withoutAlternative||b.reviewDue-a.reviewDue||b.missingSources-a.missingSources||a.records-b.records||a.name.localeCompare(b.name));
+ for(const a of areas)a.coverageQuality=townQuality(projects.filter(p=>p.town===a.name),source.sources.filter(s=>s.area===a.name),Array.isArray(mapRecords)?mapRecords.filter(p=>p.town===a.name):null,asOf);
  const gaps=new Map();
  for(const s of source.sources){
   if(!['not_connected','source_error'].includes(s.status))continue;
@@ -93,6 +116,6 @@ let cached=null,pending=null;
 export async function loadDataHealth(fetcher=fetch){
  if(cached&&Date.now()-cached.at<300000)return cached.data;
  if(pending)return pending;
- pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));const data=dataHealth(Object.fromEntries(entries),new Date().toISOString());let recoveryRaw;try{recoveryRaw=readFileSync(new URL('./research-recovery-summary.json',import.meta.url),'utf8')}catch{}data.recovery=recoveryOverview(recoveryRaw??process.env.NN_RESEARCH_RECOVERY_SUMMARY);cached={at:Date.now(),data};return data;})();
+ pending=(async()=>{const entries=await Promise.all(Object.entries({source:"/source-health/status.json",town:"/town-health.json",registry:"/business-verification/registry.json",projects:"/search/projects.json"}).map(async([k,path])=>{const r=await fetcher(origin+path,{signal:AbortSignal.timeout(10000),redirect:"error"});if(!r.ok)throw Error("Public report unavailable");return [k,await r.json()]}));let mapRecords=null;try{const response=await fetcher(origin+'/map/projects.json',{signal:AbortSignal.timeout(10000),redirect:'error'});if(response.ok){const m=await response.json();if(Array.isArray(m.records))mapRecords=m.records}}catch{}const data=dataHealth({...Object.fromEntries(entries),mapRecords},new Date().toISOString());let recoveryRaw;try{recoveryRaw=readFileSync(new URL('./research-recovery-summary.json',import.meta.url),'utf8')}catch{}data.recovery=recoveryOverview(recoveryRaw??process.env.NN_RESEARCH_RECOVERY_SUMMARY);cached={at:Date.now(),data};return data;})();
  try{return await pending}finally{pending=null}
 }
