@@ -62,6 +62,11 @@ def main():
                     "Orange":[("orange","County development leads")]
                 }
                 row["alternatives"]=[]
+                if town.get("county")=="Cumberland":
+                    from county_permit_summary import covers
+                    county_cache=ROOT/"data/county-leads/cumberland.json"
+                    if county_cache.exists() and covers(json.loads(county_cache.read_text()),town["name"],today):
+                        row["alternatives"].append({"label":"County permit application counts by jurisdiction","url":"../county-leads/cumberland/","status":"available"})
                 for county_slug,label in supplements.get(town.get("county"),[]):
                     cache=ROOT/"data"/"county-leads"/(county_slug+".json")
                     if cache.exists():
@@ -72,6 +77,10 @@ def main():
         path = ROOT/"data"/"county-leads"/(slug+".json")
         d = json.loads(path.read_text()) if path.exists() else {}
         rows.append({"area":name,"source":"County development leads","status":d.get("coverage","unknown"),"url":"../county-leads/"+slug+"/"})
+    permit_file=ROOT/"data/county-leads/cumberland.json"
+    if permit_file.exists():
+        permit=json.loads(permit_file.read_text())
+        rows.append(dict(area="Cumberland County",source="Permit application counts",status=permit["coverage"] if permit.get("checked")==today.isoformat() else "review",url="../county-leads/cumberland/",checked=permit.get("checked"),last_success=permit.get("last_success")))
     announcement_path = ROOT/"data"/"announcement-leads.json"
     if announcement_path.exists():
         announcement = json.loads(announcement_path.read_text())

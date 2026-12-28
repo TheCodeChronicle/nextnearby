@@ -635,6 +635,9 @@ def render_page(state, today):
         coverage_html = '<p class="sub">Selected records from local sources. A full development feed is not connected. Check the linked sources for other applications and meeting dates.</p>'
     if T["name"] in ("Angier","Coats","Dunn","Erwin","Lillington","Harnett County"):
         coverage_html = '<p class="sub">Selected planning records and verified research. See <a href="../source-health/">source coverage</a> for gaps and refresh results.</p>'
+    from county_permit_summary import TOWNS as permit_towns
+    if T.get("county")=="Cumberland" and T["name"] in permit_towns:
+        coverage_html += '<p><a href="../county-leads/cumberland/">County permit applications by town</a></p>'
     from business_evidence import evidence_groups
     evidence = [g for g in evidence_groups(biz) if len(g) > 1]
     evidence_html = (

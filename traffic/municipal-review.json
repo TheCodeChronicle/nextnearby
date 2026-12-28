@@ -118,7 +118,7 @@
     {
       "area": "JoCo Report",
       "source": "Announcement RSS",
-      "note": "Publisher homepage only. RSS format and reuse permission unresolved.",
+      "note": "Publisher policy disallows automated feed retrieval. Manual review only.",
       "url": "https://jocoreport.com/"
     },
     {
@@ -214,8 +214,8 @@
     {
       "area": "Stedman",
       "source": "Meeting agendas",
-      "note": "Town board page. Verify agenda attachments separately.",
-      "url": "https://www.townofstedman.com/town-board-of-commissioners/"
+      "note": "Past meeting documents only. An advance agenda index remains unverified.",
+      "url": "https://www.townofstedman.com/meetings-minutes/"
     },
     {
       "area": "Taylortown",

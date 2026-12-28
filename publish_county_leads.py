@@ -13,6 +13,8 @@ SOURCES = {"wake": ("Wake County", public_api.fetch_wake_county), "harnett-proje
 
 def main():
     today = datetime.now(ZoneInfo("America/New_York")).date()
+    import county_permit_summary
+    county_permit_summary.publish(ROOT,today,render.CSS)
     for slug, (name, fetch) in SOURCES.items():
         path = ROOT / "data" / "county-leads" / (slug+".json")
         path.parent.mkdir(parents=True,exist_ok=True)

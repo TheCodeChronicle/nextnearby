@@ -834,6 +834,22 @@ def run_town(slug, today):
         except Exception as e:
             state["agenda_errors"] += 1
             print(f"! opencities failed: {e}", file=sys.stderr)
+    if slug=="stedman":
+        from municipal_check import checked
+        state["minutes_checked"]=today.isoformat()
+        try:
+            raw,mime=checked("https://www.townofstedman.com/meetings-minutes/")
+            if mime!="text/html" or len(raw)>=2000000:raise ValueError("Unexpected minutes page")
+            docs=pdflist.minutes_archive(raw.decode("utf8","replace"),town["base"],slug,today)
+            if docs:
+                known={r["url"]:r for r in state.get("minutes",[])+docs}
+                state["minutes"]=sorted(known.values(),key=lambda r:r["date"],reverse=True)
+                state["minutes_success"]=today.isoformat()
+            state["minutes_coverage"]="available" if docs else "empty_source"
+            print("Stedman board archive",len(docs))
+        except Exception as exc:
+            state["minutes_coverage"]="source_error"
+            print("Stedman board archive unavailable",type(exc).__name__)
     global IGNORE_CASES, TITLE_ITEMS
     TITLE_ITEMS = town.get("title_items", True)
     IGNORE_CASES = re.compile(town["ignore_cases"]) if town.get("ignore_cases") else None

@@ -137,6 +137,10 @@ def minutes_archive(page, base, town, today):
                 stamp = date(*map(int,match.groups())).isoformat() if match else None
             except ValueError:
                 continue
+        elif town == "stedman" and path.startswith("/wp-content/uploads/") and not parsed.query and not parsed.fragment:
+            if not re.fullmatch(r"[a-zA-Z0-9_. -]+\.pdf",name) or ".." in name:continue
+            if not re.search(r"minutes|regular-meeting|all-documents",name,re.I) or re.search(r"cancel|notice|rescheduled",name,re.I):continue
+            stamp=name_date(name)
         elif town == "wade" and "/meeting minutes/" in path.lower():
             stamp = name_date(name)
         elif town == "falcon" and name.lower().startswith("board-meeting-"):
@@ -145,6 +149,7 @@ def minutes_archive(page, base, town, today):
             continue
         if stamp and stamp <= today.isoformat():
             label = "Work session" if "work-session" in name.lower() else "Board minutes"
+            if town=="stedman":label="Board meeting documents"
             found[url] = dict(date=stamp,label=label,url=url)
     return sorted(found.values(),key=lambda r:(r["date"],r["url"]),reverse=True)
 
