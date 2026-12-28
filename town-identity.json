@@ -22,14 +22,64 @@
       "editorialTaglineEs": "Antiguas vías, nuevas aventuras."
     },
     "holly-springs": {
-      "history": "Holly Springs was incorporated on January 26, 1877.",
-      "historyEs": "Holly Springs se incorporó el 26 de enero de 1877.",
-      "historySource": "https://hollyspringsnc.gov/27/Government",
+      "history": "Bass Lake Park offers shoreline trails and opportunities to explore local wildlife.",
+      "historyEs": "El parque Bass Lake ofrece senderos junto al lago y oportunidades para observar la fauna local.",
+      "historySource": "https://hollyspringsnc.gov/320/Bass-Lake-Park",
       "website": "https://www.hollyspringsnc.gov/",
+      "highlight": "Bass Lake Park",
+      "highlightSource": "https://hollyspringsnc.gov/320/Bass-Lake-Park",
+      "editorialTagline": "From Bass Lake to Big Ideas.",
+      "editorialTaglineEs": "Del lago Bass a grandes ideas."
+    },
+    "angier": {
+      "history": "Angier celebrates its flowering crepe myrtles with an annual downtown festival.",
+      "historyEs": "Angier celebra sus árboles de crespón con un festival anual en el centro.",
+      "historySource": "https://www.angier.org/1208/Community-Development",
+      "website": "https://www.angier.org/",
+      "highlight": "Crepe Myrtle Festival",
+      "highlightSource": "https://www.angier.org/1208/Community-Development",
+      "editorialTagline": "Where Crepe Myrtles Bloom and New Dreams Grow.",
+      "editorialTaglineEs": "Donde florecen los crespones y crecen nuevos sueños."
+    },
+    "clayton": {
+      "history": "Cotton markets and mills helped shape Clayton's historic downtown economy.",
+      "historyEs": "Los mercados y las fábricas de algodón contribuyeron a la economía histórica del centro de Clayton.",
+      "historySource": "https://www.townofclaytonnc.org/DocumentCenter/View/5128/Town-of-Clayton-Downtown-Plan",
+      "website": "https://www.townofclaytonnc.org/",
       "highlight": "Historic downtown",
-      "highlightSource": "https://hollyspringsnc.gov/9/New-Residents",
-      "editorialTagline": "Local roots, tomorrow’s possibilities.",
-      "editorialTaglineEs": "Raíces locales, posibilidades del mañana."
+      "highlightSource": "https://www.townofclaytonnc.org/DocumentCenter/View/5128/Town-of-Clayton-Downtown-Plan",
+      "editorialTagline": "From Cotton Fields to Creative Streets.",
+      "editorialTaglineEs": "De los campos de algodón a las calles creativas."
+    },
+    "garner": {
+      "history": "Garner grew around a North Carolina Railroad station near Raleigh.",
+      "historyEs": "Garner creció alrededor de una estación del ferrocarril de Carolina del Norte, cerca de Raleigh.",
+      "historySource": "https://www.garnernc.gov/about-us/overview-of-town-history",
+      "website": "https://www.garnernc.gov/",
+      "highlight": "Garner Performing Arts Center",
+      "highlightSource": "https://www.garnernc.gov/about-us/overview-of-town-history",
+      "editorialTagline": "Railroad Roots, Right Outside Raleigh.",
+      "editorialTaglineEs": "Raíces ferroviarias, a las puertas de Raleigh."
+    },
+    "durham": {
+      "history": "Former brick industrial buildings have found new uses as offices, homes and commercial spaces.",
+      "historyEs": "Antiguos edificios industriales de ladrillo se han transformado en oficinas, viviendas y espacios comerciales.",
+      "historySource": "https://exhibits.library.duke.edu/exhibits/show/tobaccoland/tobaccoanddurham",
+      "website": "https://www.durhamnc.gov/",
+      "highlight": "American Tobacco Campus",
+      "highlightSource": "https://exhibits.library.duke.edu/exhibits/show/tobaccoland/tobaccoanddurham",
+      "editorialTagline": "Brick Walls, Bold Ideas.",
+      "editorialTaglineEs": "Muros de ladrillo, ideas audaces."
+    },
+    "wilson": {
+      "history": "Downtown Wilson showcases Vollis Simpson's wind-powered sculptures, preserved through a community effort.",
+      "historyEs": "El centro de Wilson exhibe las esculturas de Vollis Simpson, movidas por el viento y conservadas gracias a un esfuerzo comunitario.",
+      "historySource": "https://www.wilsonwhirligigpark.org/",
+      "website": "https://www.wilsonnc.org/",
+      "highlight": "Vollis Simpson Whirligig Park",
+      "highlightSource": "https://www.wilsonwhirligigpark.org/",
+      "editorialTagline": "Where Whirligigs Spin and Ideas Take Flight.",
+      "editorialTaglineEs": "Donde giran los molinetes y las ideas alzan vuelo."
     }
   },
   "editorialCandidates": {
@@ -46,22 +96,22 @@
     "holly-springs": {
       "en": "From Bass Lake to Big Ideas.",
       "es": "Del lago Bass a grandes ideas.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "angier": {
       "en": "Where Crepe Myrtles Bloom and New Dreams Grow.",
       "es": "Donde florecen los crespones y crecen nuevos sueños.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "clayton": {
       "en": "From Cotton Fields to Creative Streets.",
       "es": "De los campos de algodón a las calles creativas.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "garner": {
       "en": "Railroad Roots, Right Outside Raleigh.",
       "es": "Raíces ferroviarias, a las puertas de Raleigh.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "raleigh": {
       "en": "Beneath the Oaks, Beyond Tomorrow.",
@@ -71,7 +121,7 @@
     "durham": {
       "en": "Brick Walls, Bold Ideas.",
       "es": "Muros de ladrillo, ideas audaces.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "cary": {
       "en": "Greenway Days, Downtown Nights.",
@@ -111,7 +161,7 @@
     "wilson": {
       "en": "Where Whirligigs Spin and Ideas Take Flight.",
       "es": "Donde giran los molinetes y las ideas alzan vuelo.",
-      "review": "pending_local_source_and_brand_review"
+      "review": "local_inspiration_verified_brand_review_pending"
     },
     "smithfield": {
       "en": "Riverside Streets, Silver-Screen Dreams.",
