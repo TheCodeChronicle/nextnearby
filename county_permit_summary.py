@@ -75,7 +75,7 @@ def page(report,css):
 <meta name="description" content="Explore county permit application totals for eight Cumberland County towns by reported jurisdiction.">
 <style>{css}
 .wrap{{max-width:760px}}.permits{{padding:0;list-style:none}}.permits li{{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #8197ad66}}.permits strong{{font-variant-numeric:tabular-nums}}
-</style></head><body><div class="wrap"><header><a href="/">NextNearby</a> · <a href="/counties/">All counties</a><h1>Permit applications by town</h1><p>{window}</p>{alert}</header>
+</style></head><body><div class="wrap"><header><a href="../../">Home</a> · <a href="/counties/">All counties</a><h1>Permit applications by town</h1><p>{window}</p>{alert}</header>
 <main><p>Applications recorded by Cumberland County over 365 days, grouped by the county’s jurisdiction field. One project may need several permits. These figures do not establish approval, construction or opening dates. A dash means no matching count was available.</p>
 <details lang="es"><summary>Solicitudes de permisos por municipio</summary><p>El condado de Cumberland clasifica las solicitudes por jurisdicción durante 365 días. Un proyecto puede requerir varios permisos. Las cifras no confirman aprobaciones, obras ni aperturas. Una raya indica que no hay una cifra disponible.</p></details>
 <ul class="permits">{rows}</ul><p>Last successful check · {escape(report.get('last_success','—'))}</p>

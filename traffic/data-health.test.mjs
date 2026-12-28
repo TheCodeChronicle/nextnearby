@@ -39,3 +39,15 @@ test('recovery reports distinguish missing, invalid, fresh and stale observation
   assert.equal(read({...report,...invalid}).status,'unavailable');
  }
 });
+test('county totals leave the direct map open and separate from meeting coverage',()=>{
+ const source={sources:[
+  {area:'Stedman',source:'Development map',status:'not_connected',alternatives:[{status:'available',url:'../county-leads/cumberland/',label:'Permit totals'}]},
+  {area:'Stedman',source:'Meeting agendas',status:'not_connected'},
+  {area:'Stedman',source:'Meeting minutes index',status:'available'}
+ ]};
+ const result=dataHealth({source,town:{checks:[]},registry:{businesses:[]},projects:[]},'2026-12-27');
+ assert.equal(result.counts.not_connected,2);
+ assert.deepEqual(result.sourceQueue.map(x=>x.priority),[2,4]);
+ assert.match(result.sourceQueue[1].action,/totals only/);
+ assert.equal(result.sourceQueue[1].backups[0].url,'https://nextnearby.onrender.com/county-leads/cumberland/');
+});

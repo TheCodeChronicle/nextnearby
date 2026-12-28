@@ -34,6 +34,9 @@ export function dataHealth({source,town,registry,projects},asOf){
   else if(status==="unknown"||status==="review"){priority=5;action="Review source configuration and evidence";}
   else if(days!==null&&days>7){priority=6;action="Recheck last successful extraction";}
   else return [];
+  if(priority===4&&s.alternatives.some(x=>x.status==='available'&&x.url==='../county-leads/cumberland/')){
+   action="County totals only. Find a direct town map for individual projects.";
+  }
   return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,
    review:review.rows.find(x=>x.area===s.area&&x.source===s.source)||null,
    backups:(Array.isArray(s.alternatives)?s.alternatives:[]).filter(x=>x.status==='available'&&/^\.\.\/county-leads\/[a-z-]+\/$/.test(x.url)).map(x=>({note:x.label,url:'https://nextnearby.onrender.com/'+x.url.slice(3)})),

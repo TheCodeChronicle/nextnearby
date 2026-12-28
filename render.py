@@ -684,7 +684,8 @@ def render_page(state, today):
     minutes_html = ""
     if minutes:
         links = "".join(f'<li><a href="{esc(m["url"])}">{esc(m["date"])} · {esc(m["label"])}</a></li>' for m in minutes[:12])
-        minutes_html = f'<section><h2>Published meeting minutes</h2><p class="sub">Latest indexed PDFs. The archive may have gaps.</p><ul>{links}</ul></section>'
+        minutes_title = "Published meeting documents" if T["name"]=="Stedman" else "Published meeting minutes"
+        minutes_html = f'<section><h2>{minutes_title}</h2><p class="sub">Latest indexed PDFs. The archive may have gaps.</p><ul>{links}</ul></section>'
     for gap in state.get("agenda_archive_gaps",[]):
         minutes_html += f'<p class="sub">Original agenda unavailable for {esc(gap["date"])}. <a href="{esc(gap["minutes"])}">Read the meeting minutes</a></p>'
     return f"""<!doctype html>

@@ -23,6 +23,7 @@ class Summary(unittest.TestCase):
         self.assertTrue(covers(data,'Wade',now))
         self.assertFalse(covers(data,'Fayetteville',now))
         self.assertFalse(covers(data,'Wade',date(2026,12,28)))
+        self.assertIn('<a href="../../">Home</a>',page(data,''))
         self.assertEqual(data['end'],'2026-12-26')
         for response in (result(),dict(error=True)):
             failed=refresh(now,data,lambda _:response)

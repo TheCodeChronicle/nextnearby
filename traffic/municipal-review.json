@@ -34,8 +34,8 @@
     {
       "area": "Cameron",
       "source": "Meeting agendas",
-      "note": "Town contact page. No meeting archive verified.",
-      "url": "https://townofcameron.com/contact-us/"
+      "note": "Search the town archive by date. Automated packet retrieval is unverified.",
+      "url": "https://www.townofcameron.com/meetings/"
     },
     {
       "area": "Candor",
@@ -58,7 +58,7 @@
     {
       "area": "Eastover",
       "source": "Development map",
-      "note": "Eastover land use plan. No live permit layer established.",
+      "note": "Eastover land use plan. County application totals have no parcel details.",
       "url": "https://libraryapp.cumberlandcountync.gov/docs/default-source/planning-documents/comprensive-planning/adopted_eastoverarealanduseplan.pdf#page=58"
     },
     {
@@ -106,8 +106,8 @@
     {
       "area": "Goldston",
       "source": "Meeting agendas",
-      "note": "Town board page. Confirm packet links before automation.",
-      "url": "https://townofgoldston.gov/town-board/"
+      "note": "Search the official archive by date. Verify individual agenda attachments.",
+      "url": "https://townofgoldston.gov/meetings/"
     },
     {
       "area": "Hope Mills",
@@ -154,7 +154,7 @@
     {
       "area": "Princeton",
       "source": "Meeting agendas",
-      "note": "Town meeting schedule. Confirm links to actual packets.",
+      "note": "The town posts meeting dates and directs readers to request agendas and packets from Town Hall.",
       "url": "https://www.myprincetonnc.com/meetingschedule"
     },
     {
@@ -208,7 +208,7 @@
     {
       "area": "Stedman",
       "source": "Development map",
-      "note": "Town county-resource page. Confirm planning jurisdiction.",
+      "note": "County applications identify Stedman by jurisdiction. Direct map coverage remains unverified.",
       "url": "https://www.townofstedman.com/cumberland-county/"
     },
     {
@@ -262,7 +262,7 @@
     {
       "area": "Zebulon",
       "source": "Meeting agendas",
-      "note": "Town-linked directory. Automated access unconfirmed. A packet is not proof a meeting occurred.",
+      "note": "The directory disallows automated retrieval. Review documents manually.",
       "url": "https://townofzebulonnc.sites.thrillshare.com/documents/government/agendas-and-minutes/23313799"
     }
   ],
