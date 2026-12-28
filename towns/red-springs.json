@@ -4,7 +4,7 @@
   "county": "Robeson",
   "base": "https://www.redsprings.org",
   "agendas": {
-    "type": "none"
+    "type": "dated_municipal_links"
   },
   "meetings": {
     "type": "none"
@@ -63,7 +63,7 @@
       ]
     ],
     "meeting_label": "Meetings and minutes",
-    "agenda_links_only": false,
+    "agenda_links_only": true,
     "curated": true
   }
 }

@@ -615,7 +615,15 @@ def run_town(slug, today):
     ag, events, listings = town["agendas"], None, []
     state["agenda_checked"] = today.isoformat()
     state["agenda_errors"] = 0
-    if ag["type"] == "mebane_council":
+    if ag["type"] == "dated_municipal_links":
+        from town_agenda_links import collect
+        try:
+            listings=collect(slug,today)
+            print(f"{slug}: {len(listings)} dated public agenda links")
+        except Exception as exc:
+            state["agenda_errors"] += 1
+            print(f"{slug}: agenda index unavailable ({type(exc).__name__})",file=sys.stderr)
+    elif ag["type"] == "mebane_council":
         import mebane
         try:
             listings = mebane.agendas(fetch,state["agendas"])

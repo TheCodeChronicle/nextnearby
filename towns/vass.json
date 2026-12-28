@@ -4,7 +4,7 @@
   "county": "Moore",
   "base": "https://www.townofvassnc.gov",
   "agendas": {
-    "type": "none"
+    "type": "dated_municipal_links"
   },
   "meetings": {
     "type": "none"
@@ -80,6 +80,6 @@
     ],
     "meeting_label": "Meetings and agendas",
     "moore": true,
-    "agenda_links_only": false
+    "agenda_links_only": true
   }
 }

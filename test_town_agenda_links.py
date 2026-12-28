@@ -1,0 +1,28 @@
+import unittest
+from town_agenda_links import collect,parse,date,FOLDER
+DAY=date(2026,12,27)
+class AgendaChecks(unittest.TestCase):
+    def test_board(self):
+        a='<a href="/apps/boards/meetings/viewdoc/agenda.ashx?meetingid=8194" title="download Agenda (PDF) - February 9, 2026 6:00 PM Town Council Regular Meeting">PDF</a>'
+        for slug in ('vass','foxfire'):
+            rows=parse(a+a+a.replace('agenda.ashx','minutes.ashx')+a.replace('/apps','https://example.org/apps'),slug,DAY)
+            self.assertEqual(len(rows),1)
+            self.assertTrue(rows[0]['metadata_only'])
+            self.assertEqual(rows[0]['meeting_date'],'2026-02-09')
+            for change in ('February 31','Cancelled February 9','May 41'):
+                self.assertFalse(parse(a.replace('February 9',change),slug,DAY))
+    def test_annual(self):
+        def get(url):
+            if 'index.asp' in url:
+                return (f'<a href="{FOLDER}Boc_Agenda_3-3-2026.docx">file</a><a href="{FOLDER}Minutes_1-2-2026.pdf">x</a>').encode(),'text/html'
+            return b'<a href="/index.asp?DE=8E771B75-C5DB-46DE-8F87-9BB83DFD546C&amp;SEC=FEA03E57-6599-476A-96D7-CA29DEFDA259">2026 Agendas and Minutes</a>','text/html'
+        self.assertEqual([r['meeting_date'] for r in collect('red-springs',DAY,get)],['2026-03-03'])
+        with self.assertRaises(ValueError):collect('red-springs',date(2027,1,1),get)
+    def test_board_document_type_and_date(self):
+        link='<a href="docview.aspx?docid=11981&amp;doctype=agendaDoc">Agenda</a>'
+        for slug,label,day in [('aberdeen','Board Meeting - December 14, 2026','2026-12-14'),('whispering-pines','8/17/26 Special Council Meeting','2026-08-17')]:
+            rows=parse('<h3>'+label+'</h3>'+link,slug,DAY)
+            self.assertEqual([x['meeting_date'] for x in rows],[day])
+            self.assertFalse(parse(label+link.replace('agendaDoc','minutesDoc'),slug,DAY))
+            self.assertFalse(parse('Cancelled '+label+link,slug,DAY))
+            self.assertFalse(parse(link,slug,DAY))

@@ -1,0 +1,104 @@
+"""Index dated, public links only. This does not confirm proceedings or decisions."""
+from datetime import date,datetime
+import hashlib
+from urllib.parse import urljoin,urlsplit,unquote
+import re
+from municipal_check import Links,checked
+from municipal_packets import agenda
+
+BOARDS={'aberdeen':('/agendalist.aspx?categoryid=850&id=20824','Town Board'),
+        'whispering-pines':('/agendalist.aspx?categoryid=9941','Village Council')}
+BASE={'aberdeen':'https://www.townofaberdeen.net','whispering-pines':'https://www.vwpnc.org','vass':'https://www.townofvassnc.gov','foxfire':'https://www.foxfirenc.gov','red-springs':'https://www.redsprings.org'}
+FOLDER='/vertical/sites/{554C75D5-A56C-447A-8853-DBFBDEF2285C}/uploads/'
+
+class Index(Links):
+    context=''
+    def handle_data(self,data):
+        super().handle_data(data)
+        if not self.active and data.strip():
+            self.context=' '.join(data.split())[-150:]
+
+    def handle_starttag(self,tag,attrs):
+        super().handle_starttag(tag,attrs)
+        if self.active:
+            if '/docview.aspx?' in self.active[0].lower() or self.active[0].lower().startswith('docview.aspx?'):
+                self.active[1]=self.context+' '
+                self.context=''
+            a=dict(attrs)
+            for field in ('title','aria-label','alt'):
+                if a.get(field):self.active[1]+=' '+a[field]
+
+def links(page,url):
+    p=Index()
+    p.feed(page)
+    for href,label in p.links:
+        if not href:continue
+        try:u=urlsplit(urljoin(url,href))
+        except ValueError:continue
+        if u.scheme!='https' or u.netloc!=urlsplit(url).netloc or u.fragment:continue
+        yield u,' '.join(label.split())
+
+def parse(page,slug,today):
+    base=BASE[slug]
+    rows={}
+    for u,label in links(page,base):
+        path=unquote(u.path)
+        if re.search('cancel|reschedul|postpon',path+' '+label,re.I):continue
+        if slug in BOARDS:
+            if path.lower()!='/docview.aspx' or not re.fullmatch(r'docid=\d{1,10}&doctype=agendaDoc',u.query,re.I):continue
+            stamp=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d{2}|\d{1,2}/\d{1,2}/(?:20)?\d{2})\b',label)
+            if not stamp or not re.search('meeting|session|retreat|hearing',label,re.I):continue
+            value=stamp[1]
+            fmt='%B %d, %Y' if '/' not in value else ('%m/%d/%Y' if len(value.split('/')[-1])==4 else '%m/%d/%y')
+            try:day=datetime.strptime(value,fmt).date()
+            except ValueError:continue
+            board=BOARDS[slug][1]
+        elif slug=='red-springs':
+            if u.query or not path.startswith(FOLDER):continue
+            name=path[len(FOLDER):]
+            if not re.fullmatch(r'[a-z0-9_ .()-]+\.(?:pdf|docx)',name,re.I) or '..' in name:continue
+            if not re.search('agenda',name,re.I) or re.search('notice|minut',name,re.I):continue
+            stamp=re.search(r'(?<!\d)(\d{1,2})-(\d{1,2})-(20\d\d)(?!\d)',name)
+            if not stamp:continue
+            try:day=date(int(stamp[3]),int(stamp[1]),int(stamp[2]))
+            except ValueError:continue
+            board='Town meeting'
+        else:
+            if path.lower()!='/apps/boards/meetings/viewdoc/agenda.ashx' or not re.fullmatch(r'meetingid=\d{1,10}',u.query,re.I):continue
+            stamp=re.search(r'([A-Z][a-z]+ \d{1,2}, 20\d\d)\b',label)
+            if not stamp:continue
+            try:day=datetime.strptime(stamp[1],'%B %d, %Y').date()
+            except ValueError:continue
+            board=next((b for b in ['Village Council','Town Council','Planning and Zoning Board','Planning Board','Board of Adjustment'] if b.lower() in label.lower()),'Municipal meeting')
+        if not -60<=(today-day).days<=365:continue
+        row=agenda(board,day.isoformat(),u.geturl())
+        row['id']=slug+'-'+hashlib.sha256(row['url'].encode()).hexdigest()[:20]
+        rows[row['id']]=row
+    return sorted(rows.values(),key=lambda r:r['meeting_date'],reverse=True)
+
+def collect(slug,today,get=checked):
+    base=BASE[slug]
+    def read(url):
+        raw,mime=get(url)
+        if mime!='text/html' or len(raw)>=2000000:raise ValueError('Unexpected index')
+        return raw.decode('utf8','replace')
+    if slug in BOARDS:
+        page=read(base+BOARDS[slug][0])
+    elif slug=='red-springs':
+        url=base+'/Agendas-Minutes'
+        pages=[u.geturl() for u,label in links(read(url),url) if u.path.lower()=='/index.asp'
+               and re.fullmatch(r'DE=[0-9A-F-]{36}&SEC=[0-9A-F-]{36}',u.query,re.I)
+               and re.fullmatch(str(today.year)+r' Agendas and Minutes',label,re.I)]
+        if len(set(pages))!=1:raise ValueError('Annual index not identified')
+        page=read(pages[0])
+    else:
+        param='board=65&' if slug=='foxfire' else ''
+        page=read(base+'/apps/boards/meetings/all.aspx?'+param+'year='+str(today.year))
+    return parse(page,slug,today)
+
+if __name__=='__main__':
+    for slug in BASE:
+        try:
+            results=collect(slug,date.today())
+            print(slug,len(results),results[0]['meeting_date'] if results else 'no dated links')
+        except Exception as err:print(slug,type(err).__name__,getattr(err,'code',None))

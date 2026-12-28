@@ -6,13 +6,13 @@ from apex_source_links import REPAIRS, preserve_links
 
 class ApexSourceLinkTests(unittest.TestCase):
     def test_all_reviewed_urls_preserved_without_other_changes(self):
-        self.assertEqual(len(REPAIRS), 8)
+        self.assertEqual(len(REPAIRS), 30)
         projects = {key: {"link": old, "status": "Proposed", "dates": {"approved": None}, "name": key}
                     for key, (old, new) in REPAIRS.items()}
         expected = copy.deepcopy(projects)
         for key, (_, new) in REPAIRS.items():
             expected[key]["link"] = new
-        self.assertEqual(preserve_links(projects), 8)
+        self.assertEqual(preserve_links(projects), 30)
         self.assertEqual(projects, expected)
         self.assertEqual(preserve_links(projects), 0)
         self.assertEqual(projects, expected)
