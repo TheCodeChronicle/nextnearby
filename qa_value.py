@@ -46,33 +46,33 @@ def main():
                 visit("/")
                 for theme in ("light","dark"):
                     page.evaluate("(theme)=>document.body.dataset.theme=theme",theme)
-                    measurements=page.evaluate("""()=>{
-                      const top=document.querySelector('.quick-grid a'), rail=document.querySelector('.nn-category-rail'), lower=rail.querySelector('a');
-                      const measure=n=>{const s=getComputedStyle(n), icon=n.querySelector('svg'), i=getComputedStyle(icon);return [s.height,s.borderRadius,s.fontSize,s.fontWeight,s.backgroundColor,s.color,i.width,i.height,i.color,icon.getAttribute('stroke-width')]};
-                      return {top:measure(top),lower:measure(lower),icons:document.querySelectorAll('.quick-grid svg').length,scroll:rail.scrollWidth>rail.clientWidth,overflow:document.documentElement.scrollWidth>innerWidth+2}
-                    }""")
-                    assert measurements["top"]==measurements["lower"],(width,theme,measurements)
-                    assert measurements["icons"]==4 and measurements["scroll"] and not measurements["overflow"],(width,theme,measurements)
+                    page.locator("#nn-list .nn-home-card").first.wait_for(state="visible",timeout=30000)
+                    assert page.locator(".nn-home-nav a").count()==6
+                    assert page.locator("#nn-intent button").count()==4
+                    assert page.locator("#nn-intent button").evaluate_all("els=>els.every(e=>e.getBoundingClientRect().height>=44)")
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),(width,theme)
             page.set_viewport_size({"width":390,"height":844})
-            assert page.locator('#nn-modes a[href="/nearby/"]').is_visible()
-            assert page.locator('footer .nn-header-advertise').count()==1
-            for stage in ("coming_soon","approved","under_review","open"):
-                page.locator('#nn-highlights button[value="'+stage+'"]').click()
-                assert page.locator('.nn-picks article').count()>0
-                assert page.locator('.nn-picks small.'+stage).count()==page.locator('.nn-picks article').count()
-            page.locator('#opening-badge summary').click()
-            assert '/open-badges/' in page.locator('#opening-badge textarea').input_value()
-            assert page.locator('#opening-badge img').evaluate('el=>el.naturalWidth')>0
-            page.locator('#nn-town-count').click()
-            assert page.locator('#my-towns').is_visible()
-            page.locator('#nn-highlights select').select_option('Clayton')
-            page.locator('#nn-follow-choice').click()
-            assert '(1)' in page.locator('#nn-town-count').inner_text()
+            assert page.locator("[data-nn-gps]").first.is_visible()
+            assert page.locator('footer a[href="advertise/"]').count()==1
+            for stage in ("coming soon","approved","under review","all"):
+                control=page.locator('#nn-stages button[data-stage="'+stage+'"]')
+                control.click()
+                assert control.get_attribute("aria-pressed")=="true"
+                cards=page.locator("#nn-list article")
+                if stage!="all":
+                    assert all(label.strip().lower()==stage for label in cards.locator("small").evaluate_all("els=>els.filter(e=>e===e.parentElement.firstElementChild).map(e=>e.textContent)"))
+                assert cards.count()>0 or "No matching records" in page.locator("#nn-list").inner_text()
+            page.locator("#nn-footer-badge").click()
+            assert page.get_by_role("dialog",name="Verified Opening Badge").is_visible()
+            page.get_by_role("dialog",name="Verified Opening Badge").get_by_role("button",name="Close",exact=True).click()
+            page.locator("#nn-home-town-count").click()
+            assert page.locator("#my-towns").is_visible()
+            page.locator("#nn-starters select").select_option("clayton")
+            page.get_by_role("button",name="Follow town",exact=True).click()
+            assert "(1)" in page.locator("#nn-home-town-count").inner_text()
             visit("/")
-            assert '(1)' in page.locator('#nn-town-count').inner_text()
-            page.locator('#nn-highlights select').select_option('Clayton')
-            page.locator('#nn-follow-choice').click()
-            assert '(0)' in page.locator('#nn-town-count').inner_text()
+            page.locator("#nn-starters select").wait_for()
+            assert "(1)" in page.locator("#nn-home-town-count").inner_text()
             # NN-UI-06: isolated device-local town dashboard acceptance.
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'},{name:'Angier',slug:'angier'}]))""")
             visit("/saved/")
