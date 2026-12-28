@@ -1,0 +1,33 @@
+{
+  "checked": "2026-12-28",
+  "towns": {
+    "fuquay-varina": {
+      "tagline": "A Dash More",
+      "taglineSource": "https://www.fuquay-varina.org/416/Fuquay-Varina---A-Dash-More",
+      "history": "Fuquay Springs incorporated in 1909 and joined Varina in 1963. The community retains two historic downtown districts.",
+      "historyEs": "Fuquay Springs se incorporó en 1909 y se unió a Varina en 1963. La comunidad conserva dos distritos históricos.",
+      "historySource": "https://www.fuquay-varina.org/423/History-of-Fuquay-Varina",
+      "website": "https://www.fuquay-varina.org/",
+      "highlight": "Fuquay Mineral Spring Park",
+      "highlightSource": "https://www.fuquay-varina.org/facilities/facility/details/fuquaymineralspringpark-11"
+    },
+    "apex": {
+      "tagline": "The Peak of Good Living",
+      "taglineSource": "https://www.apexnc.org/1346/Branding-Study",
+      "history": "Apex developed around a railroad station. Its historic downtown preserves buildings from its early railroad era.",
+      "historyEs": "Apex se desarrolló alrededor de una estación ferroviaria. Su centro histórico conserva edificios de esa época.",
+      "historySource": "https://www.apexnc.org/2054/Historic-District-and-Properties",
+      "website": "https://www.apexnc.org/",
+      "highlight": "PeakFest",
+      "highlightSource": "https://www.apexnc.org/537/PeakFest"
+    },
+    "holly-springs": {
+      "history": "Holly Springs was incorporated on January 26, 1877.",
+      "historyEs": "Holly Springs se incorporó el 26 de enero de 1877.",
+      "historySource": "https://hollyspringsnc.gov/27/Government",
+      "website": "https://www.hollyspringsnc.gov/",
+      "highlight": "Historic downtown",
+      "highlightSource": "https://hollyspringsnc.gov/9/New-Residents"
+    }
+  }
+}
