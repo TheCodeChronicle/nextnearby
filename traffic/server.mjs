@@ -1,6 +1,7 @@
 import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
-import {normalizeTip,boundedJson,validDecision} from './community-tips.mjs';
+import {serveBadge} from './public-badge.mjs';
+import {observation,boundedJson,validDecision} from './community-tips.mjs';
 import {loadDataHealth} from './data-health.mjs';
 import {liveHealth} from './live-seo-health.mjs';
 import {checkSEO,google,callback as googleCallback} from './google-oauth.mjs';
@@ -219,6 +220,7 @@ async function handle(req,res){
       return end(result.status==='failed'?502:200,JSON.stringify(result));
     }catch{return end(502)}
   }
+  if(req.url.startsWith('/badge/'))return serveBadge(req,res,end);
   if(req.url.startsWith('/auth/'))return owner.route(req,res,(status,body)=>{
     const path=req.url.slice(6);
     if(status===429)securityEvent('authThrottled');
@@ -240,7 +242,8 @@ async function handle(req,res){
     if(++tipUsed>12||tipPending>=3){res.setHeader('Retry-After','60');return end(429)}
     if(!configured(process.env))return end(503);
     tipPending++;try{
-      const tip=normalizeTip(await boundedJson(req),partners.towns);if(!tip)return end(400);
+      const photos=process.env.NN_TIP_PHOTOS==='1';
+      const tip=observation(await boundedJson(req,photos?80000:4096),partners.towns,photos);if(!tip)return end(400);
       const r=await fetch(dbBase()+'nn_community_tips?on_conflict=fingerprint',{method:'POST',headers:{...dbHeaders(),Prefer:'resolution=ignore-duplicates,return=minimal'},body:JSON.stringify(tip),redirect:'error',signal:AbortSignal.timeout(5000)});
       if(r.ok)return end(202);
       const failure=await r.json().catch(()=>null);
@@ -262,13 +265,13 @@ async function handle(req,res){
       if(!configured(process.env))return end(503);
       try{
        if(req.url==='/tips/list'){
-        const r=await fetch(dbBase()+'nn_community_tips?select=id,created_at,town,kind,subject,source,status&status=eq.pending&order=created_at.asc&limit=100',{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(5000)});
+        const r=await fetch(dbBase()+'nn_community_tips?select=id,created_at,town,kind,subject,source,status'+(process.env.NN_TIP_PHOTOS==='1'?',photo_rgb':'')+'&status=eq.pending&order=created_at.asc&limit=100',{headers:dbHeaders(),redirect:'error',signal:AbortSignal.timeout(5000)});
         if(!r.ok)return end(502);const data=await r.json();if(!Array.isArray(data))return end(502);
         res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));
        }
        const x=await boundedJson(req);if(!validDecision(x))return end(400);
        const q=new URLSearchParams({id:'eq.'+x.id,status:'eq.pending'});
-       const r=await fetch(dbBase()+'nn_community_tips?'+q,{method:'PATCH',headers:{...dbHeaders(),Prefer:'return=representation'},body:JSON.stringify({status:x.status,reviewed_at:new Date().toISOString()}),redirect:'error',signal:AbortSignal.timeout(5000)});
+       const r=await fetch(dbBase()+'nn_community_tips?'+q,{method:'PATCH',headers:{...dbHeaders(),Prefer:'return=representation'},body:JSON.stringify({...(process.env.NN_TIP_PHOTOS==='1'?{photo_rgb:null}:{}),status:x.status,reviewed_at:new Date().toISOString()}),redirect:'error',signal:AbortSignal.timeout(5000)});
        if(!r.ok)return end(502);const data=await r.json();return end(Array.isArray(data)&&data.length===1?204:409);
       }catch{return end(502)}
     }

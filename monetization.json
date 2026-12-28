@@ -34,7 +34,9 @@
       "features": [
         "advanced_filters",
         "activity_reports",
-        "commercial_intelligence"
+        "commercial_intelligence",
+        "filing_email_preview",
+        "filing_webhook_preview"
       ],
       "saved_limit": null,
       "town_limit": null
