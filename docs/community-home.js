@@ -1,10 +1,12 @@
 "use strict";
 (()=>{
  const $=id=>document.getElementById(id),root=document.querySelector(".nn-home");if(!root)return;
- const LAST_SYNCED=$("nn-freshness")?.dataset.synced||"Date unavailable";
+ const freshness=$("nn-freshness");
+ const LAST_SYNCED=getJSON("source-health/status.json").then(data=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(data.generated))throw Error("Invalid sync date");return new Intl.DateTimeFormat("en-US",{month:"short",day:"numeric",year:"numeric",timeZone:"UTC"}).format(new Date(data.generated+"T00:00:00Z"))}).catch(()=>null);
+ LAST_SYNCED.then(date=>{freshness.textContent=date?"NC source records synced "+date:"NC records sync date unavailable";});
  const state={rows:[],businesses:[],map:[],stage:"all",intent:"all",technical:false,gps:null,token:0,skeleton:false};
  const add=(p,tag,t="",cls)=>{const n=document.createElement(tag);n.textContent=t;if(cls)n.className=cls;p.append(n);return n};
- const safeUrl=v=>{try{const u=new URL(v,location.origin);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}};
+ const safeUrl=v=>{if(typeof v!=="string"||!v.trim())return null;try{const u=new URL(v,location.origin);return u.protocol==="https:"&&!u.username&&!u.password?u.href:null}catch{return null}};
  const link=(p,t,url)=>{const u=safeUrl(url);if(!u)return;const a=add(p,"a",t);a.href=u;return a};
  const button=(p,t,fn)=>{const b=add(p,"button",t);b.type="button";b.addEventListener("click",fn);return b};
  const label=s=>String(s||"Unknown").replaceAll("_"," ").replace(/^./,c=>c.toUpperCase());
@@ -12,7 +14,7 @@
  const distance=(a,b)=>{if(!coord(a)||!coord(b))return Infinity;const r=Math.PI/180,dlat=(b[0]-a[0])*r,dlon=(b[1]-a[1])*r,h=Math.sin(dlat/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dlon/2)**2;return 3958.8*2*Math.asin(Math.sqrt(Math.min(1,h)))};
  const terms={"Rezoning":"A request to change what can be built on a piece of land—for example, from rural residential to retail shops or townhomes.","Public Hearing":"An official town meeting where the applicant presents the plan and residents can speak before the board votes.","TRC":"Town staff reviewing the proposed layout, driveways, utilities, and traffic impact before the project moves forward.","Site Plan Under Review":"Detailed drawings showing building placement, parking, and landscaping are being reviewed. Construction has not started.","Approved":"The town approved the plan. Construction and opening timelines still depend on remaining permits.","Certificate of Occupancy (CO)":"Final town inspection confirming the building is safe and cleared to open to the public.","TIP/STIP":"North Carolina's multi-year funding and construction schedule for state road and transit projects.","CIP":"A town's multi-year budget plan for public projects like parks, schools, and fire stations."};
  const glossary=add(root.querySelector(".hero"),"details");add(glossary,"summary","Planning terms");for(const [k,v] of Object.entries(terms)){const a=add(glossary,"p",k+": "+v);a.title=v}
- const getJSON=async url=>{const r=await fetch(url);if(!r.ok)throw Error("Data unavailable");return r.json()};
+ async function getJSON(url){const r=await fetch(url);if(!r.ok)throw Error("Data unavailable");return r.json()}
  function dialog(title){const d=add(document.body,"dialog","","nn-home-dialog");d.setAttribute("aria-label",title);add(d,"h2",title);button(d,"Close",()=>d.close());d.addEventListener("close",()=>d.remove(),{once:true});return d}
  function details(p,r){const d=add(p,"details");d.dataset.nnTechnical="1";d.open=state.technical;add(d,"summary","Zoning & Filing Details");const fields=r.filing_details||r.technical_details||{};for(const [k,v] of Object.entries(fields)){if(v==null||v==="")continue;if(k.endsWith("_url"))link(d,label(k),v);else add(d,"p",label(k)+": "+(Array.isArray(v)?v.join(", "):String(v)))}if(!Object.values(fields).some(v=>v!=null&&v!==""))add(d,"p","Additional filing details not published.");if(r.source)link(d,"Official source",r.source);return d}
  function nextStep(r){return r.next_step||({approved:"Check remaining permits before assuming construction or opening.",proposed:"Watch for a review or hearing update.","under review":"Watch for a decision from the local authority.","reported open":"Confirm current hours with the business.","coming soon":"Watch for a confirmed opening date."}[r.stage]||"Check the linked source for the next update.")}
