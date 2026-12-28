@@ -362,6 +362,9 @@ with sync_playwright() as p:
   a.locator("#saved-view").select_option("missing")
   assert a.locator("#saved-results article").count()==1
   assert "does not confirm a closure" in a.locator("#saved-results").inner_text()
+  # Keep layout checks independent of the external tile service.
+  a.route("https://tile.openstreetmap.org/**", lambda route: route.fulfill(
+      content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#cde"/></svg>'))
   # Exercise actual Leaflet layout before testing its network-failure fallback.
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#development-map .leaflet-tile-pane img.leaflet-tile",timeout=20000)
@@ -374,7 +377,7 @@ with sync_playwright() as p:
   a.wait_for_selector("#development-map .leaflet-popup")
   if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
-  a.route("https://unpkg.com/**",lambda route:route.abort())
+  a.route("**/vendor/leaflet-*/leaflet.js",lambda route:route.abort())
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#map-list button")
   assert a.locator('#map-list a:text("Project source")').first.get_attribute("href").startswith("https://")

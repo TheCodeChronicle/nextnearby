@@ -17,6 +17,9 @@ try:
             page = context.new_page()
             errors = []
             page.on("pageerror", lambda error: errors.append(str(error)))
+            # Keep layout checks independent of the external tile service.
+            page.route("https://tile.openstreetmap.org/**", lambda route: route.fulfill(
+                content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#cde"/></svg>'))
             page.goto(url)
             pane = page.locator("#development-map .leaflet-tile-pane")
             pane.locator("img.leaflet-tile").first.wait_for(timeout=25000)
@@ -34,7 +37,7 @@ try:
             page.locator("#map-list button").first.click()
             page.locator("#development-map .leaflet-popup").wait_for()
             assert not errors, errors
-            page.route("https://unpkg.com/**", lambda route: route.abort())
+            page.route("**/vendor/leaflet-*/leaflet.js", lambda route: route.abort())
             page.reload()
             page.locator("#map-list button").first.wait_for()
             assert page.locator("#development-map").is_hidden()
