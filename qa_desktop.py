@@ -23,7 +23,7 @@ try:
                 # Exercise layout without relying on third-party tile/CDN availability.
                 page.route("**/*",lambda route: route.continue_() if route.request.url.startswith(base+"/") else route.abort())
                 for path,selector,left,right in [
-                    ("/","main:has(>.business-preview)",".business-preview",".business-discovery"),
+                    ("/","main.nn-home","#nn-highlights","#nn-explore"),
                     ("/search/",".desktop-search-workspace",".desktop-search-filters",".desktop-search-results"),
                     ("/map/",".desktop-map-workspace","#development-map",".desktop-map-results")]:
                     page.goto(base+path)
@@ -34,11 +34,18 @@ try:
                     assert page.locator(selector).count()==1,(path,"missing generated workspace")
                     nav=page.locator(".bottom-nav").bounding_box()
                     assert nav and (nav["y"]<2 if width>=1100 else nav["y"]+nav["height"]>=899),(path,width,nav)
-                    if path=="/" and width<700:
-                        page.locator(".mobile-home-panel:has(.business-discovery)>summary").click()
+                    if path=="/":
+                        page.locator("#nn-list .nn-home-card").first.wait_for(state="visible", timeout=30000)
+                        assert page.locator("#my-towns").is_visible()
+                        assert page.locator(".nn-home-nav").is_visible()
+                        directory=page.locator(".nn-home-directory")
+                        assert directory.count()==1
+                        if not directory.evaluate("e=>e.open"):
+                            directory.locator("summary").first.click()
+                        assert directory.evaluate("e=>e.open")
                     a,b=[page.locator(s).bounding_box() for s in (left,right)]
                     assert a and b,(path,width)
-                    if width>=1100:
+                    if width>=1100 and path!="/":
                         assert a["x"]+a["width"]<=b["x"]+1,(path,width,a,b)
                     else:
                         assert a["y"]+a["height"]<=b["y"]+1,(path,width,a,b)
