@@ -246,6 +246,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  extraRoutes.add('business-discovery');
  {const file='docs/business-discovery/index.html',html=readFileSync(file,'utf8');if(!html.includes('href="/report-update/"'))writeFileSync(file,html.replace('</main>','<p><a href="/report-update/">Report a local update</a></p></main>'));}
  const replacements=replacementRows(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')),records,developments);
+ writeFileSync('docs/community-replacements.json',JSON.stringify(replacements));
  page('replacements','What’s Replacing It? North Carolina Business Changes | NextNearby','Explore reviewed tenant transitions, announced replacements and unconfirmed redevelopment leads.',replacementBody(replacements,esc),[['Home',base+'/'],['Replacement tracker',publicUrl('replacements/')]]);
  extraRoutes.add('replacements');
  const digest=digestRows(JSON.parse(readFileSync('docs/updates/events.json','utf8')),evidenceAsOf,30);
@@ -371,6 +372,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p data-nn-description>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported project progress</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original public record</a></li>'+openingLink+'</ul><p>Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town,stage:r.stage,summary:r.plain_summary||r.description,checked:r.checked_date});
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
+ writeFileSync('docs/community-record-links.json',JSON.stringify({projects:Object.fromEntries(projectDetails),businesses:Object.fromEntries(records.map(r=>[r.id,'businesses/'+r.id]))}));
  // Enrich only the deployment copy, leaving the observation archive unchanged.
  const updateFile='docs/updates/events.json';
  const updateProjects=new Map(projectRows.map(p=>[p.id,p]));
