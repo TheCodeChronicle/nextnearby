@@ -12,10 +12,10 @@ test('community homepage loads and remains usable at 360px',async({page})=>{
  await page.locator('#nn-overview').click();
  await page.locator('#nn-starters select').selectOption('apex');
  await page.getByRole('button',{name:'Follow town',exact:true}).click();
- await expect(page.locator('#nn-town-count')).toContainText('(1)');
+ await expect(page.locator('#nn-home-town-count')).toContainText('(1)');
  await expect(page.locator('#followed-home')).toContainText('Apex');
  await page.reload();
- await expect(page.locator('#nn-town-count')).toContainText('(1)');
+ await expect(page.locator('#nn-home-town-count')).toContainText('(1)');
  await page.locator('[data-nn-gps]').first().click();
  await expect(page.locator('#nn-gps-status')).toContainText('Location active');
  await page.locator('#nn-clear-gps').click();
