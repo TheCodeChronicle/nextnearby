@@ -5,6 +5,44 @@ from business_evidence import opening_label
 
 
 class CoverageTests(unittest.TestCase):
+    def test_quality_indicators_complete(self):
+        from coverage_audit import quality_indicators
+        from datetime import date
+        q = quality_indicators(records=10, missing_links=2, conflicts=1,
+            mapped=8, coordinate_conflicts=1, source_states=["available", "source_error"],
+            last_success="2026-12-20", groups={"business": 3, "homes": 4, "other": 3},
+            as_of=date(2026, 12, 27))
+        self.assertEqual(q["indicators"], dict(source_health=50, freshness=100,
+            source_links=80, timeline_consistency=90, category_representation=100,
+            map_coverage=70))
+        self.assertEqual(q["measured_weight"], 100)
+        self.assertEqual(q["score"], 79)
+
+    def test_quality_indicators_unknown(self):
+        from coverage_audit import quality_indicators
+        from datetime import date
+        q = quality_indicators(records=0, missing_links=0, conflicts=0,
+            mapped=0, coordinate_conflicts=0, source_states=["unknown"],
+            last_success="—", groups={}, as_of=date(2026, 12, 27))
+        self.assertIsNone(q["score"])
+        self.assertEqual(q["measured_weight"], 0)
+        self.assertTrue(all(v is None for v in q["indicators"].values()))
+
+    def test_quality_indicators_freshness_and_bounds(self):
+        from coverage_audit import quality_indicators
+        from datetime import date
+        for stamp, expected in [("2026-12-19", 75), ("2026-11-26", 40),
+                                ("2026-09-27", 0), ("2026-12-28", None),
+                                ("bad", None)]:
+            q = quality_indicators(records=1, missing_links=2, conflicts=2,
+                mapped=0, coordinate_conflicts=1, source_states=["available"],
+                last_success=stamp, groups={"business": 1}, as_of=date(2026, 12, 27))
+            self.assertEqual(q["indicators"]["freshness"], expected)
+            self.assertEqual(q["indicators"]["source_links"], 0)
+            self.assertEqual(q["indicators"]["map_coverage"], 0)
+            if expected is None:
+                self.assertIsNone(q["score"])
+
     def test_dated_pdf(self):
         page = """<a href='Agenda010826.pdf?t=2026'><a href="2024-07-22%20BPB%20Agenda.pdf">
         <a href="Agenda023126.pdf"><a href="Minutes010826.pdf">"""
