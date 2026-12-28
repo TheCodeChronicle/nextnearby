@@ -106,7 +106,7 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
  actions.append(share,feedback);nav.before(actions);
  const preview=document.querySelector('.business-preview');
  if(preview&&!preview.id){preview.id='upcoming-businesses';const a=document.createElement('a');a.href='#upcoming-businesses';a.textContent=t('New businesses','Nuevos negocios');nav.prepend(a);}
- for(const [id,label] of [['town-centers',t('Shopping centers','Centros comerciales')],['town-calendar',t('Opening calendar','Calendario de aperturas')]]){
+ for(const [id,label] of [['town-centers',t('Shopping centers','Centros comerciales')],['town-calendar',t('Opening calendar','Calendario de aperturas')],['town-about',t('About this town','Sobre el municipio')]]){
   if(!document.getElementById(id))continue;
   const a=document.createElement('a');a.href='#'+id;a.textContent=label;nav.append(a);
  }
