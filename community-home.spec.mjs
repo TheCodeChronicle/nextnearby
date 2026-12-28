@@ -45,3 +45,21 @@ test('Spanish homepage controls, dynamic counts and English restoration',async({
  await expect(page.locator('#nn-overview')).toHaveText('Overview');
  await expect(page.locator('#nn-home-town-count')).toHaveText('My Towns (1)');
 });
+
+test('illustrations load and card layouts adapt to phone, tablet and desktop',async({page})=>{
+ await page.goto('http://127.0.0.1:8765/');
+ const first=page.locator('#nn-list .nn-illustrated-card').first();
+ await expect(first).toBeVisible({timeout:30000});
+ await first.scrollIntoViewIfNeeded();
+ const image=first.locator('figure img');
+ await expect(first.locator('figcaption')).toHaveText('Illustrative image');
+ await expect(image).toHaveAttribute('loading','lazy');
+ await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth===320)).toBe(true);
+ for(const [width,cols] of [[360,1],[768,2],[1440,3]]){
+  await page.setViewportSize({width,height:900});
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(width+1);
+  expect(await page.locator('#nn-list').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length)).toBe(cols);
+ }
+ await first.getByRole('button',{name:'Record details'}).click();
+ await expect(page.getByRole('dialog').locator('figcaption')).toHaveText('Illustrative image');
+});

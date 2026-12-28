@@ -6,6 +6,8 @@ on:
       - 'community_home.py'
       - 'render.py'
       - 'docs/community-home*'
+      - 'docs/artwork/**'
+      - 'artwork.test.cjs'
       - 'docs/home-updates.js'
       - 'docs/my-towns.js'
       - 'community-home.spec.mjs'
@@ -22,6 +24,8 @@ on:
       - 'community_home.py'
       - 'community-home.spec.mjs'
       - 'docs/community-home*'
+      - 'docs/artwork/**'
+      - 'artwork.test.cjs'
       - 'es-ui.json'
       - 'locale-patterns.mjs'
       - 'language.js'
@@ -42,6 +46,7 @@ jobs:
       - run: python3 -m unittest test_premium_home test_municipal_directory test_premium_explore test_my_towns test_business_registry
       - run: python3 rebuild_cached.py
       - run: python3 publish_regions.py
+      - run: node --test artwork.test.cjs
       - run: node --check docs/community-home.js && node --check docs/submit-lead/lead.js && node --check seo-head.mjs && node --check build-static.mjs
       - run: node build-static.mjs
       - run: python3 -m unittest test_publish_seo

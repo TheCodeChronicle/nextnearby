@@ -44,9 +44,9 @@ function build(dir){
  }
 }
 // Regenerate the homepage from cached records if the publication snapshot predates NN-UI-03.
-if(!readFileSync('docs/index.html','utf8').includes('id="nn-home-town-count"')){
+if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"')){
  execFileSync('python3',['rebuild_cached.py'],{stdio:'inherit'});
- if(!readFileSync('docs/index.html','utf8').includes('id="nn-home-town-count"'))throw Error('Community homepage generation failed');
+ if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"'))throw Error('Community homepage generation failed');
 }
 build('docs');
 installLanguages();
