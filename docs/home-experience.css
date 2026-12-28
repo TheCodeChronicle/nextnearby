@@ -48,3 +48,9 @@
 .nn-home #nn-explore a{padding:10px 7px;font-size:13px}
 .nn-home #nn-highlights select{width:100%;font-size:16px}
 }
+.nn-home .nn-picks details{order:5;font-size:14px;color:var(--muted)}
+.nn-home .nn-picks summary,.nn-home #nn-meetings summary,.nn-home #opening-badge summary{display:list-item;padding:12px 0;color:var(--brand)}
+.nn-home .nn-picks details[open] span{display:block;padding-bottom:8px}
+.nn-home #nn-meetings a{background:var(--panel);margin:4px;border-radius:12px}
+.nn-home #nn-meetings[hidden]{display:none}
+.nn-home #nn-follow-choice[hidden]{display:none!important}

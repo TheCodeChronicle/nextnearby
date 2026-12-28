@@ -65,6 +65,14 @@ def main():
             assert page.locator('#opening-badge img').evaluate('el=>el.naturalWidth')>0
             page.locator('#nn-town-count').click()
             assert page.locator('#my-towns').is_visible()
+            page.locator('#nn-highlights select').select_option('Clayton')
+            page.locator('#nn-follow-choice').click()
+            assert '(1)' in page.locator('#nn-town-count').inner_text()
+            visit("/")
+            assert '(1)' in page.locator('#nn-town-count').inner_text()
+            page.locator('#nn-highlights select').select_option('Clayton')
+            page.locator('#nn-follow-choice').click()
+            assert '(0)' in page.locator('#nn-town-count').inner_text()
             # NN-UI-06: isolated device-local town dashboard acceptance.
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'},{name:'Angier',slug:'angier'}]))""")
             visit("/saved/")

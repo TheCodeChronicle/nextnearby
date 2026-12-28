@@ -20,10 +20,13 @@ for(const r of rows){
   if(!page.includes('data-open-proof'))writeFileSync(detail,page.replace('</main>','<p data-open-proof><a href="/#opening-badge">✓ Verified open · '+r.verified+'</a></p></main>'));
  }
 }
-for(const e of read('updates/events.json')){
+const seen=new Set();
+for(const e of read('updates/events.json').sort((a,b)=>b.date.localeCompare(a.date))){
+ if(seen.has(e.id)||e.date>today)continue;
+ seen.add(e.id);
  const status=String(e.stage).toLowerCase().replaceAll(' ','_');
  if(!['approved','under_review'].includes(status)||!/^\w{32}$/.test(e.id)||picks.some(x=>x.key===e.id))continue;
- picks.push({name:e.name,town:e.town,status,date:e.date,key:e.id,url:'/search/#project='+e.id});
+ picks.push({name:e.name,town:e.town,status,date:e.date,key:e.id,url:e.detail?'/project/'+e.id+'/':'/search/#project='+e.id});
 }
 writeFileSync('docs/home-picks.json',JSON.stringify(picks.sort((a,b)=>String(b.date).localeCompare(String(a.date)))));
 if(!html.includes('/home-experience.js')){
