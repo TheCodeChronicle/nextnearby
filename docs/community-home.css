@@ -66,3 +66,82 @@
  .nn-home #nn-skeleton,.nn-home #nn-default{display:none}
  .nn-home-directory>summary{min-height:48px;align-content:center}
 }
+
+/* Premium responsive discovery: one compact mobile nav; expanded tablet and desktop. */
+[data-design="premium-v5"]{--nn-radius:18px}
+.nn-home-header{position:relative;display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.nn-home-header .nn-home-nav{flex:1;justify-content:center;gap:4px}
+.nn-home-header .nn-home-nav a{font-size:14px;white-space:nowrap}
+.nn-account-actions{display:flex;gap:6px;align-items:center}
+.nn-account-actions button{min-height:44px;padding:8px 13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;font-size:13px;font-weight:650;cursor:pointer}
+#nn-plus-preview{background:#f5d66d;color:#182333;border-color:transparent}
+.nn-home .hero{background:radial-gradient(ellipse at 100% 0%,#245b70 0%,transparent 65%),linear-gradient(135deg,#0b1524,#102e40);padding:clamp(24px,4vw,52px);border-radius:24px;overflow:hidden}
+.nn-home .hero h1{font-size:clamp(30px,4vw,58px);line-height:1.08;letter-spacing:-.045em;max-width:760px}
+.nn-accent{color:#40d9b0}
+.nn-home .hero .global-search{max-width:720px}
+.nn-home .hero .global-search input{background:#fff;color:#12243a}
+.nn-home .hero .global-search button{background:#40d9b0;color:#0b1524;font-weight:750;border:0}
+.nn-home .hero .nn-home-actions button,.nn-home .hero .nn-home-actions select{background:#19384b;color:#fff;border-color:#557084}
+.nn-home .hero .nn-home-actions button[aria-pressed=true]{background:#40d9b0;color:#0b1524;border-color:#40d9b0}
+.nn-home .hero details{margin-top:8px;font-size:13px;color:#d5e4eb}
+.location-line:has(#nn-region-filter){display:flex;align-items:center;gap:8px;justify-content:flex-start;flex-wrap:wrap}
+#nn-region-filter{max-width:100%;min-height:44px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px;font:inherit;font-weight:650;padding:7px 10px}
+.location-line:has(#nn-region-filter)>a{margin-left:auto;font-size:13px}
+.nn-premium-shortcuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:16px 0}
+.nn-premium-shortcuts a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:84px;gap:7px;padding:10px 4px;border:1px solid var(--line);border-radius:15px;background:var(--panel);color:var(--ink);font-weight:650;font-size:13px;text-align:center;text-decoration:none;overflow-wrap:normal}
+.nn-shortcut-icon{width:24px;height:24px;color:var(--brand);display:grid;place-items:center}
+.nn-shortcut-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.nn-discovery-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nn-discovery-shortcuts a{display:flex;flex-direction:column;justify-content:center;padding:14px 16px;min-height:74px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.nn-discovery-shortcuts strong{color:var(--brand);font-size:15px}
+.nn-discovery-shortcuts small{color:var(--muted);font-size:12px}
+.nn-home .nn-home-card{border-radius:18px;padding:15px}
+.nn-home .nn-home-card h3{font-size:17px;line-height:1.25}
+.nn-home .nn-home-card p{font-size:14px;line-height:1.4}
+.nn-home .nn-home-card>small:first-child{display:inline-flex;padding:4px 9px;border-radius:999px;color:var(--brand);background:var(--bg);font-size:11px;font-weight:700}
+.nn-home .nn-home-card[data-stage="approved"]>small:first-child{color:#a96c08;background:#fff4d4}
+.nn-home .nn-home-card[data-stage="reported open"]>small:first-child{color:#08745f;background:#d9f6e8}
+.nn-home .nn-home-card[data-stage="under construction"]>small:first-child{color:#165bb8;background:#e1edff}
+.nn-home .nn-home-card[data-stage="coming soon"]>small:first-child{color:#864c03;background:#ffebca}
+.nn-home .nn-home-card .nn-card-secondary{display:none}
+.nn-home .nn-home-card:has(details[open]) .nn-card-secondary{display:flex}
+.nn-home .nn-home-card .nn-card-summary{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nn-home .nn-home-card .nn-card-next{display:none}
+.nn-home .nn-home-card:has(details[open]) .nn-card-next{display:block}
+.nn-home #nn-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+.nn-home #nn-skeleton,.nn-home #nn-default{display:none}
+.nn-home #nn-map{display:none!important}
+.nn-home .nn-home-dialog,.nn-home-dialog{color:var(--ink);background:var(--panel)}
+.nn-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nn-plan-grid article{padding:14px;border:1px solid var(--line);border-radius:14px}
+.nn-plan-grid article:last-child{border-color:#c5a34c}
+.nn-home-dialog button{min-height:44px}
+.nn-home-dialog .nn-theme-options{display:flex;gap:8px;flex-wrap:wrap}
+.nn-home-dialog .nn-theme-options button[aria-pressed=true]{border-color:var(--brand);font-weight:750;color:var(--brand)}
+@media(max-width:699px){
+ .nn-home-header{gap:6px;flex-wrap:nowrap}
+ .nn-home-header .nn-home-nav{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+ .nn-home-header .nn-home-nav:focus-within{position:static;width:100%;height:auto;clip-path:none}
+ .nn-home-header .wordmark{font-size:22px;white-space:nowrap;margin-right:auto}
+ .nn-home-header #appearance{padding:6px;font-size:12px;min-width:44px}
+ .nn-account-actions button{padding:7px 9px;font-size:12px}
+ .nn-account-actions #nn-plus-preview{display:none}
+ .nn-home .hero{padding:18px 15px;border-radius:18px}
+ .nn-home .hero h1{font-size:clamp(28px,7vw,36px)}
+ .nn-home .hero .nn-home-actions{margin-top:8px}
+ .nn-premium-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:10px 0}
+ .nn-premium-shortcuts a{min-height:66px;font-size:12px;padding:8px 3px}
+ .nn-discovery-shortcuts{gap:7px}
+ .nn-discovery-shortcuts a{min-height:64px;padding:10px}
+ .nn-discovery-shortcuts small{font-size:11px}
+ .nn-home #nn-list{grid-template-columns:minmax(0,1fr)}
+ .nn-home .nn-home-card{padding:12px}
+ .nn-home .nn-home-card .nn-home-actions button{font-size:13px}
+ .nn-plan-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(min-width:700px) and (max-width:1099px){
+ .nn-home-header .nn-home-nav{order:3;flex-basis:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto}
+ .nn-home #nn-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nn-home .nn-premium-shortcuts a{font-size:12px}
+}
+@media(min-width:1100px){.nn-home .hero{min-height:260px}.nn-home-header{gap:16px}}
