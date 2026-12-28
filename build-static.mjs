@@ -299,7 +299,18 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  for(const [id,name] of Object.entries(towns)){
   const links=centersByTown.get(name),file=join('docs',id,'index.html');
-  if(links?.length&&fs.existsSync(file))addCenterLinks(file,links,'Shopping centers and business parks in '+name);
+  if(!fs.existsSync(file))continue;
+  let html=readFileSync(file,'utf8');
+  if(!/class="premium-town"/.test(html))continue;
+  html=html.replace(/<!-- nn-town-local-start -->[\s\S]*?<!-- nn-town-local-end -->/g,'');
+  const local=calendar.filter(r=>r.town===name);
+  const centerCards=(links||[]).map(c=>{
+   const tenants=c.ids.map(id=>views.get(id)).filter(Boolean);
+   return '<article class="nn-town-local-card"><h3><a href="/'+esc(c.route)+'/">'+esc(c.label)+'</a></h3><p>'+tenants.length+' recorded businesses · '+tenants.filter(r=>r.status==='open').length+' listed as open</p><ul>'+tenants.slice(0,5).map(r=>'<li><a href="/businesses/'+esc(r.id)+'/">'+esc(r.name)+'</a> · '+esc(r.state||r.status)+'</li>').join('')+'</ul><a href="/'+esc(c.route)+'/">All recorded tenants</a></article>';
+  }).join('');
+  const dateCards=local.slice(0,8).map(r=>'<article class="nn-town-local-card"><h3><a href="/businesses/'+esc(r.id)+'/">'+esc(r.name)+'</a></h3><p>'+esc(r.target?(r.group==='past'?'Past target — confirm: ':'Reported target: ')+r.target:'Opening date not published')+'</p><a href="'+esc(r.targetSource||r.source)+'">View source</a></article>').join('');
+  const section='<!-- nn-town-local-start --><section id="town-centers" class="nn-town-local"><h2>Shopping centers &amp; business parks</h2><p>Recorded tenants only; missing listings do not establish vacancies.</p><div class="nn-town-local-grid">'+(centerCards||'<p>No associated centers in this snapshot.</p>')+'</div><p><a href="/centers/">Browse all centers</a></p></section><section id="town-calendar" class="nn-town-local"><h2>Upcoming business openings</h2><p>Reported targets may change. A past target is not proof of opening.</p><div class="nn-town-local-grid">'+(dateCards||'<p>No qualifying opening announcements in this snapshot.</p>')+'</div><p><a href="/opening-calendar/?town='+encodeURIComponent(name)+'">Full town opening calendar</a></p></section><!-- nn-town-local-end -->';
+  if(html.includes('<footer'))writeFileSync(file,html.replace('<footer',()=>section+'<footer'));
  }
  if(developments.length){
   page('developments','North Carolina Development Updates | NextNearby','Explore source-linked updates on housing, commercial and public development projects in North Carolina.','<section class="hero"><h1>Development updates</h1><p>Browse recorded updates and review the original sources.</p></section><ul>'+developments.map(r=>'<li><a href="/'+r.route+'/">'+esc(r.label)+'</a> — '+esc(r.place)+'</li>').join('')+'</ul>',[['Home',base+'/'],['Developments',publicUrl('developments/')]]);
