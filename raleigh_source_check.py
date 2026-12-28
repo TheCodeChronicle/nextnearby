@@ -1,0 +1,52 @@
+"""Source health: a source is healthy only if the page holds the expected content, not merely HTTP 200.
+Writes JSON to stdout (the interface for AutoCare). Exit code 1 if any source needs attention."""
+import json
+import sys
+import urllib.request
+from datetime import date
+
+R = "https://raleighnc.gov/"
+A = "https://services.arcgis.com/v400IkDOw1ad7Yad/arcgis/rest/services/"
+SOURCES = [
+    (R + "planning/services/current-development-activity", "Rezoning"),
+    (R + "planning/services/rezoning-process/rezoning-cases", "Case Number"),
+    (R + "planning/services/development-approvals", "Approval"),
+    (R + "development-records", "Development"),
+    (R + "planning/services/current-development-activity/annexation-cases", "Annexation"),
+    (R + "planning-and-development/planning-commission", "Planning Commission"),
+    (R + "government/services/city-council-meetings", "Council"),
+    (R + "public-hearings-city-council", "Hearing"),
+    (R + "planning/services/recorded-map-cases", "Recorded Map"),
+    (R + "apps-maps-and-open-data/services/gis-and-open-data", "GIS"),
+    (R + "downtown", "Downtown"),
+    (R + "planning/services/redevelopment-plans", "Redevelopment"),
+    (R + "projects/northern-brt-design-and-construction", "BRT"),
+    (R + "projects/wake-brt-southern-design-and-construction", "BRT"),
+    ("https://downtownraleigh.org/do-business/developments", "Development"),
+    (A + "Building_Permits/FeatureServer/0?f=json", '"fields"'),
+    (A + "Building_Permits_Past_31_Days/FeatureServer/0?f=json", '"fields"'),
+]
+
+
+def get(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "NextNearby (https://nextnearby.onrender.com)"})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.geturl(), r.read(3_000_000).decode("utf-8", "replace")
+
+
+def check(url, needle, get_fn=get):
+    row = {"url": url, "checked": date.today().isoformat()}
+    for attempt in (1, 2):
+        try:
+            final, body = get_fn(url)
+            ok = needle.lower() in body.lower()
+            return {**row, "final_url": final, "status": "healthy" if ok else "content_missing"}
+        except Exception as e:
+            error = str(e)[:160]
+    return {**row, "status": "failed", "error": error}
+
+
+if __name__ == "__main__":
+    rows = [check(*s) for s in SOURCES]
+    json.dump(rows, sys.stdout, indent=1)
+    sys.exit(any(r["status"] != "healthy" for r in rows))
