@@ -15,3 +15,14 @@ export function headTags(html, tag){
 export const metaTags=(html,key,value)=>headTags(html,'meta').filter(a=>a[key]?.trim().toLowerCase()===value);
 export const canonicals=html=>headTags(html,'link').filter(a=>a.rel?.toLowerCase().split(/\s+/).includes('canonical'));
 export const isNoindex=html=>headTags(html,'meta').some(a=>['robots','googlebot'].includes(a.name?.trim().toLowerCase())&&/(?:^|[\s,])(?:noindex|none)(?:$|[\s,])/i.test(a.content||''));
+
+// Supplementary pages stay outside the sitemap. Respect intentional exclusions and aliases.
+export function supplementalHead(html,href){
+ if(isNoindex(html)||canonicals(html).length)return html;
+ if(!/^https:\/\/[a-z0-9.-]+\/[a-z0-9/-]*\/$/.test(href))throw Error('Invalid supplementary URL');
+ return html.replace(/<\/head\s*>/i,'<link rel="canonical" href="'+href+'"></head>');
+}
+export function validatePreferred(html,href){
+ const tags=canonicals(html);
+ if(tags.length!==1||tags[0].href!==href||isNoindex(html))throw Error('Invalid preferred URL '+href);
+}

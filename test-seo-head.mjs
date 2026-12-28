@@ -33,3 +33,20 @@ test('attribute name boundaries are respected',()=>{
 test('first attribute wins',()=>{
  assert.equal(headTags(page('<meta name=description NAME=robots>'),'meta')[0].name,'description');
 });
+import {supplementalHead,validatePreferred} from './seo-head.mjs';
+test('distinct locations and translations cannot canonicalize to another page',()=>{
+ const base='https://nextnearby.onrender.com/';
+ for(const route of ['businesses/shop-apex/','businesses/shop-cary/','es/about/','regions/nc-wayne/']){
+  const h=supplementalHead(page(''),base+route);
+  validatePreferred(h,base+route);
+  assert.equal(supplementalHead(h,base+route),h);
+  for(const wrong of [base,base+'about/',base+'businesses/shop/'])assert.throws(()=>validatePreferred(h,wrong));
+ }
+});
+test('respect existing exclusions and aliases outside sitemap',()=>{
+ const u='https://nextnearby.onrender.com/about/';
+ for(const h of [page('<meta name="robots" content="noindex,follow">'),page('<link rel="canonical" href="/">')]){
+  assert.equal(supplementalHead(h,u),h);
+  assert.throws(()=>validatePreferred(h,u));
+ }
+});

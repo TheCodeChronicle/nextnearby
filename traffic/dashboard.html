@@ -1651,6 +1651,9 @@ function presentMonitor(data){
  // Prioritize reviewed public pages; unavailable checks are never labeled non-indexed.
  const priority=node('section','',box);node('h3','Priority indexing review',priority);
  node('p','Review the most important sampled pages with a reported non-PASS verdict first. This queue does not request indexing automatically.',priority);
+ node('h4','Why Google may skip a copy',priority);
+ node('p','A canonical is the preferred address for a page. Declared is our choice. Google is the address Google picked at its last check. A dash means no data.',priority);
+ node('p','“Alternate page with proper canonical tag” is expected for a copy such as /apex/index.html pointing to /apex/. Leave the copy alone. If a distinct location or translation points to the homepage or another page, compare both addresses in URL Inspection. After a fix, test the live preferred page before requesting indexing there.',priority);
  const score=x=>x.path==='/'?100:/^\/(?:businesses|projects|business-discovery|opening-calendar)\/$/.test(x.path)?90:/^\/[a-z0-9-]+\/$/.test(x.path)?80:/^\/businesses\/locations\/[a-z0-9-]+\/$/.test(x.path)?75:50;
  const review=urls.filter(x=>x.status===200&&x.verdict&&x.verdict!=='PASS'&&/^\/[a-z0-9/-]*$/.test(x.path)).sort((a,b)=>score(b)-score(a)||a.path.localeCompare(b.path));
  node('p',review.length+' sampled pages with a reported non-PASS verdict · '+failed.length+' unavailable inspections (separate).',priority);

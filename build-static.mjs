@@ -4,7 +4,7 @@ import {publishWayne,connectWayne} from './wayne-leads.mjs';
 import {publishSpanish} from "./spanish-pages.mjs";
 import {installLanguages,spanishIndex} from './bilingual.mjs';
 import cards from './docs/business-cards.js';
-import {headTags,metaTags,canonicals,isNoindex} from './seo-head.mjs';
+import {supplementalHead,validatePreferred,headTags,metaTags,canonicals,isNoindex} from './seo-head.mjs';
 import {performanceReport} from './performance-assets.mjs';
 import {activeLocal,localEventsBody} from './local-events.mjs';
 import {propertyRows,propertyBody} from './property-finder.mjs';
@@ -743,6 +743,19 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  writeFileSync('docs/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+[...urls].sort().map(u=>'<url><loc>'+esc(u)+'</loc></url>').join('\n')+'\n</urlset>\n');
  // Public SEO audit contains only route-level technical information, never visitor data.
  const audit={guides,built:new Date().toISOString(),host:base,total:urls.size,generated:0,issues:[],warnings:[],duplicateTitles:[]};
+ const supplemental=[];
+ for(const path of readdirSync('docs',{recursive:true})){
+  if(!/^(regions|county-leads|source-health|research-leads|announcement-leads|saved)\/.*index\.html$/.test(path))continue;
+  const href=base+'/'+path.slice(0,-10);
+  if(urls.has(href))continue;
+  const file=join('docs',path),html=readFileSync(file,'utf8');
+  if(isNoindex(html))continue;
+  const updated=supplementalHead(html,href);
+  if(updated!==html)writeFileSync(file,updated);
+  if(!canonicals(html).length)validatePreferred(updated,href);
+  supplemental.push(new URL(href).pathname);
+ }
+ audit.supplementalRoutes=supplemental.sort();
  const titleRoutes=new Map();
  const inbound=new Set(),edges=new Map(),parents=new Map();
  const known=new Set([...urls].map(x=>new URL(x).pathname));
@@ -819,8 +832,8 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(html.includes('application/ld+json'))audit.structuredPages++;
   const generated=html.includes('data-nn-seo-generated');
   if(generated){audit.generated++;contentRows.push({route:u.pathname,html});}
-  const canon=canonicals(html);
-  if(canon.length!==1||canon[0].href!==href)audit.issues.push({route:u.pathname,issue:'Canonical mismatch'});else audit.canonicalCount++;
+  validatePreferred(html,href);
+  audit.canonicalCount++;
   const title=plain(html.match(/<title>([\s\S]*?)<\/title>/i)?.[1]||'');
   if(!title)audit.issues.push({route:u.pathname,issue:'Missing title'});
   else{if(!titleRoutes.has(title))titleRoutes.set(title,[]);titleRoutes.get(title).push(u.pathname)}
@@ -870,6 +883,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  console.log('SEO audit: '+audit.total+' sitemap targets; '+audit.generated+' generated pages; '+audit.issues.length+' issues; '+audit.duplicateTitles.length+' duplicate title groups');
  // Generated page regressions should fail deployment; pre-existing issues are reported for review.
  const generatedIssues=audit.issues.filter(x=>/^\/(?:businesses|developments|projects|project|project-index)\//.test(x.route));
+ if(bilingual.issueCount)throw Error('Invalid language links '+JSON.stringify(bilingual.issues.slice(0,5)));
  if(generatedIssues.length)throw Error('Generated SEO validation failed: '+JSON.stringify(generatedIssues.slice(0,8)));
  console.log('SEO expansion: '+developments.length+' development records, '+(extraRoutes.size-developments.length)+' hubs; generated route canonical checks passed');
  console.log('SEO build: '+records.length+' business detail pages, '+metadata+' metadata updates, '+urls.size+' sitemap URLs');
