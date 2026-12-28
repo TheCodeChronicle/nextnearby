@@ -304,3 +304,9 @@ body[data-nn-seo-generated] nav[data-nn-discovery] ul{padding-left:20px}
 
 /* Keep county directory cards at three columns on desktop. */
 @media(min-width:1100px){.premium-explore main:has(>#query)>.nn-county-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Active hub alternatives for directory-only communities. */
+.nn-hub-fallback{margin:12px 0;padding:12px;border:1px solid var(--line,#68788b);border-radius:12px;min-width:0;overflow-wrap:anywhere}
+.nn-hub-chips{display:flex;flex-wrap:wrap;gap:8px}
+.nn-hub-chips a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;padding:6px 10px;box-sizing:border-box;border:1px solid var(--line,#68788b);border-radius:10px;text-decoration:none}
+.nn-hub-chips a:focus-visible{outline:2px solid var(--brand,currentColor);outline-offset:2px}
