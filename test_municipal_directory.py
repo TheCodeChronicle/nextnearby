@@ -27,20 +27,21 @@ class MunicipalDirectory(unittest.TestCase):
             self.assertEqual(len(parts), len(set(parts)))
         self.assertEqual(counties - {c for v in self.places.values() for c in v[3]}, {"Hyde","Currituck"})
 
-    def test_all_county_members_in_regions_and_home(self):
+    def test_all_county_members_in_regions_and_compact_home(self):
         home = render_index([], date(2026,12,18))
         for region in self.catalog["regions"]:
             for county in region["coverage_counties"]:
                 members = {pid for pid, v in self.places.items() if county in v[3]}
                 self.assertTrue(members)
-                self.assertEqual(home.count(f'data-county="{county}"'), len(members))
+                self.assertNotIn(f'data-county="{county}"', home)
                 for pid in members:
                     self.assertIn(pid, region["place_ids"])
                     place = self.catalog["places"][pid]
                     self.assertEqual(place["counties"], self.places[pid][3])
                     self.assertEqual(place["name"], self.places[pid][0])
                     self.assertEqual(place["primary_county"],place["counties"][0])
-                    self.assertIn(county_path(county)+"#"+pid+'"',home)
+        self.assertIn('href="counties/"', home)
+        self.assertIn('href="regions/"', home)
 
     def test_published_counties(self):
         with TemporaryDirectory() as tmp:
@@ -60,6 +61,8 @@ class MunicipalDirectory(unittest.TestCase):
                 self.assertEqual(html.count('<article id="nc-'), len(members))
                 for pid in members:
                     self.assertEqual(html.count(f'id="{pid}"'), 1)
+                if members:
+                    self.assertIn("Submit a local lead", html)
                 if county in ("Orange","Alamance"):
                     self.assertIn('href="../../mebane/"',html)
                 if not members:

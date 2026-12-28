@@ -1,6 +1,6 @@
 """Generate public regional directories from the validated catalog."""
 import html
-from municipal_directory import county_link, county_path, publish
+from municipal_directory import county_link, county_path, publish, hub_fallback
 import json
 from pathlib import Path
 from validate_regions import validate, unique_object
@@ -77,6 +77,8 @@ def generate(root=ROOT):
             if place["type"] == "unincorporated_community":
                 coverage = "Unincorporated community"
                 link = ""
+            if not slug and place["type"] != "unincorporated_community":
+                link += hub_fallback(root, place["name"], place["counties"], "../../")
             cards.append(f'<article class="nn-county-card nn-region-community" data-coverage="{"available" if slug else "directory"}" data-search="{esc(place["name"] + " " + ", ".join(place["counties"]))}"><h2>{label}</h2><p class="nn-region-counties">{counties}</p><p class="nn-county-coverage">{coverage}</p>{link}</article>')
         folder = output / rid
         folder.mkdir(exist_ok=True)

@@ -39,11 +39,12 @@
    const seen=JSON.parse(localStorage.getItem("nextnearby-reviewed-v1")||"{}");
    const alerts=JSON.parse(localStorage.getItem("nextnearby-searches-v1")||"[]");
    const tracking=localStorage.getItem("nextnearby-snapshot-v1")&&NextNearbyTowns.read().length;
-   if(!ids.some(id=>seen[id])&&!alerts.length&&!tracking){display(0);return;}
+   if(!ids.some(id=>seen[id])&&!alerts.length&&!tracking){display(0);window.dispatchEvent(new CustomEvent("nextnearby-tracking-ready"));return;}
    const records=await recordsForHome();
    if(turn!==generation)return;
    const saved=NextNearbyUpdates.saved(records,ids,seen);
    display(NextNearbyUpdates.collect(records,saved).length);
+   window.dispatchEvent(new CustomEvent("nextnearby-tracking-ready"));
   }catch{
    if(turn===generation){cache=null;display(0);}
   }

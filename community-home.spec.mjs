@@ -1,0 +1,27 @@
+import {test,expect} from '@playwright/test';
+test.use({viewport:{width:360,height:800},geolocation:{latitude:35.5843,longitude:-78.8},permissions:['geolocation']});
+test('community homepage loads and remains usable at 360px',async({page})=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.goto('http://127.0.0.1:8765/');
+ await expect(page.locator('#nn-list .nn-home-card').first()).toBeVisible({timeout:30000});
+ await expect(page.locator('#nn-freshness')).toContainText('source records synced');
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(361);
+ await page.locator('#nn-technical').click();
+ await expect(page.locator('#nn-technical')).toHaveAttribute('aria-pressed','true');
+ await expect(page.locator('#nn-list details').first()).toHaveAttribute('open','');
+ await page.locator('#nn-overview').click();
+ await page.locator('#nn-starters select').selectOption('apex');
+ await page.getByRole('button',{name:'Follow town',exact:true}).click();
+ await expect(page.locator('#nn-home-town-count')).toContainText('(1)');
+ await expect(page.locator('#followed-home')).toContainText('Apex');
+ await page.reload();
+ await expect(page.locator('#nn-home-town-count')).toContainText('(1)');
+ await page.locator('[data-nn-gps]').first().click();
+ await expect(page.locator('#nn-gps-status')).toContainText('Location active');
+ await page.locator('#nn-clear-gps').click();
+ await expect(page.locator('#nn-gps-status')).toBeHidden();
+ await page.locator('#nn-list button').filter({hasText:'Record details'}).first().click();
+ await expect(page.getByRole('dialog',{name:'Record Details'})).toBeVisible();
+ await page.getByRole('dialog',{name:'Record Details'}).getByRole('button',{name:'Close',exact:true}).click();
+ expect(errors).toEqual([]);
+});

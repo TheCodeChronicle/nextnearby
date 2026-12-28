@@ -76,6 +76,39 @@ def regional_groups(towns):
     return groups
 
 
+@lru_cache
+def active_hubs(root):
+    from render import effective_status
+    stages = {"proposed", "approved", "under review", "under construction", "planned", "announced", "coming soon"}
+    result = []
+    for path in (root / "towns").glob("*.json"):
+        town = json.loads(path.read_text())
+        slug = town["slug"]
+        records = root / "data" / slug / "projects.json"
+        if slug.endswith("-county") or not records.is_file() or not (root / "docs" / slug / "index.html").is_file():
+            continue
+        count = sum(effective_status(p) in stages for p in json.loads(records.read_text()).values())
+        if count >= 10:
+            result.append((town.get("county"), count, town["name"], slug))
+    return result
+
+def hub_fallback(root, name, counties, base):
+    """Prefer active hubs sharing a county or region; do not claim measured proximity."""
+    catalog_path = root / "regions.json"
+    catalog = json.loads(catalog_path.read_text()) if catalog_path.is_file() else {"regions": []}
+    nearby = set(counties)
+    for region in catalog["regions"]:
+        if set(counties).intersection(region["coverage_counties"]):
+            nearby.update(region["coverage_counties"])
+    candidates = [(0 if county in counties else 1 if county in nearby else 2, -count, town, slug)
+                  for county, count, town, slug in active_hubs(root) if town != name]
+    hubs = sorted(candidates)[:3]
+    links = "".join(f'<a href="{base}{escape(slug)}/">{escape(town)}</a>' for _, _, town, slug in hubs)
+    return (f'<div class="nn-hub-fallback"><p><strong>No active municipal filings tracked for {escape(name)} yet.</strong></p>'
+            '<p>Browse active hubs for recent openings, permits, and rezonings. Hubs are selected by shared county or regional coverage, not measured distance.</p>'
+            f'<div class="nn-hub-chips">{links}<a href="{base}submit-lead/">Submit a local lead</a></div></div>')
+
+
 def publish(root, catalog, towns, page):
     data = roster(root)
     places = data["municipalities"]
@@ -98,7 +131,7 @@ def publish(root, catalog, towns, page):
         for pid, name, pop, parts in members:
             slug = towns.get(name.casefold())
             action = (f'<a href="../../{escape(slug)}/">View town records &rarr;</a>' if slug else
-                      '<p>Directory only · Municipal records pending</p>')
+                      hub_fallback(root, name, parts, "../../"))
             shared = [county_link(c, "../../") for c in parts if c != county]
             more = '<p>Also in ' + ' · '.join(shared) + '</p>' if shared else ''
             if name in data["additional_counties"]:

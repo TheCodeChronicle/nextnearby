@@ -1,0 +1,23 @@
+/* Homepage additions reuse existing theme variables. */
+.nn-home-nav,.nn-home-actions,.nn-home-chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.nn-home-header{position:sticky;top:0;z-index:20;background:var(--bg,#0c192b);flex-wrap:wrap}
+.nn-home-nav a,.nn-home button,.nn-home select,.nn-home summary,.nn-home-chips a,.nn-home-dialog button,.nn-home-dialog input,.nn-home-dialog label{min-height:44px}
+.nn-home button,.nn-home select,.nn-home-dialog button{font:inherit;color:inherit;background:var(--panel,transparent);border:1px solid var(--line,#68788b);border-radius:10px;padding:8px 12px;cursor:pointer}
+.nn-home button[aria-pressed=true]{border-color:var(--brand,#40d9b0);font-weight:700}
+.nn-home-nav a,.nn-home-chips a{display:inline-flex;align-items:center;padding:6px 10px}
+.nn-home section{margin:22px 0;min-width:0}
+.nn-home-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.nn-home-card{min-width:0;padding:16px;border:1px solid var(--line,#68788b);border-radius:14px;background:var(--panel,transparent);overflow-wrap:anywhere}
+.nn-home-card h3{margin:6px 0}.nn-home-card p{margin:8px 0}
+.nn-home-card summary{cursor:pointer;padding:8px 0}.nn-home-card a{display:inline-flex;align-items:center;min-height:44px}
+.nn-home-regions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.nn-home-footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nn-home-footer a,.nn-home-footer button{display:block;min-height:44px}
+.nn-home-dialog{max-width:min(520px,calc(100% - 24px));width:100%;max-height:85dvh;overflow:auto;color:inherit;background:var(--panel,#17273a);border:1px solid var(--line,#68788b);border-radius:16px;padding:20px;box-sizing:border-box}
+.nn-home-dialog::backdrop{background:#0009}.nn-home-dialog input:not([type=radio]),.nn-home-dialog textarea{display:block;width:100%;box-sizing:border-box;font:inherit}
+.nn-home-dialog label{display:flex;align-items:center;gap:8px}.nn-home-dialog textarea{min-height:90px}
+.nn-home-skeleton{height:150px;border-radius:14px;background:var(--panel,transparent);border:1px solid var(--line,#68788b)}
+.nn-home [hidden],.nn-home-header [hidden]{display:none!important}
+.nn-home-map{position:relative;min-height:180px;background:var(--panel,transparent);border:1px solid var(--line,#68788b);border-radius:14px;overflow:hidden}
+.nn-home-map button{position:absolute;transform:translate(-50%,-50%);border-radius:50%;min-width:44px;padding:4px}
+@media(max-width:600px){.nn-home-regions,.nn-home-footer{grid-template-columns:repeat(2,minmax(0,1fr))}.nn-home-header .nn-home-nav{width:100%;gap:2px}.nn-home-nav a{font-size:13px;padding:4px 7px}.nn-home .global-search{min-width:0}.nn-home .global-search input{min-width:0}.nn-home-footer{overflow-wrap:anywhere}}

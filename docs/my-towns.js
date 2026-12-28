@@ -65,6 +65,7 @@ window.NextNearbyTowns=(()=>{
   }
  }
  window.addEventListener("storage",e=>{if(!e.key||e.key==="nextnearby-followed-towns-v1")render();});
+ window.addEventListener("nextnearby-town",render);
  window.addEventListener("pageshow",e=>{if(e.persisted)render();});
  if(home){for(const card of document.querySelectorAll(".town[data-town]")){const href=card.getAttribute("href")||"",slug=href.replace(/\/$/,"");if(!/^[a-z0-9-]{1,100}$/.test(slug)||slug.endsWith("-county")||/ county$/i.test(card.dataset.town))continue;const t={slug,name:card.dataset.town},button=document.createElement("button");button.type="button";button.className="follow-town";const wrap=document.createElement("div");wrap.className="follow-wrapper";card.before(wrap);wrap.append(card,button);buttons.push([button,t]);button.addEventListener("click",()=>change(t));}}
  render();
