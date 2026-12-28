@@ -39,7 +39,7 @@ try{
  for(const ctx of [{localStorage:{getItem:()=> '0'}},{localStorage:{getItem:()=> '1'}},{navigator:{doNotTrack:'1'}},{navigator:{globalPrivacyControl:true}},{location:{href:origin+'/wake-watch/saved/'}}])vm.runInNewContext(script,{...context,window:{addEventListener:on},...ctx});
  assert.equal(events.length,6);
  // Fresh visitors receive a floating choice; saved choices never show it.
- for(const hasFooter of [false,true])for(const saved of [null,'0','9999999999999']){
+ for(const hasFooter of [false,true])for(const saved of [null,'0','1','9999999999999']){
   const appended=[],created=[];
   function element(tag){const el={tag,style:{},childNodes:[],append(...items){this.childNodes.push(...items)},setAttribute(){},remove(){this.removed=true}};created.push(el);return el}
   const dom={...context.document,createElement:element,
@@ -49,7 +49,7 @@ try{
   vm.runInNewContext(script,{...context,document:dom,window:{addEventListener:on},
     localStorage:{getItem:k=>k==='nn-analytics-v1'?preference:null,setItem(k,val){if(k==='nn-analytics-v1')preference=val},removeItem(){}},fetch:async(u,o)=>payloads.push(JSON.parse(o.body))});
   const banner=appended.find(n=>n.className==='nn-cookie-banner');
-  assert.equal(!!banner,saved===null);
+  assert.equal(!!banner,saved===null||saved==='1');
   if(!hasFooter)assert(appended[0].childNodes[0].href.endsWith('privacy/#preferences'));
   if(banner){
    assert.deepEqual(payloads,[]);
@@ -120,7 +120,7 @@ try{
  assert.equal(report.writes.unconfirmed,0);
  assert.equal(report.writes.temporary,report.rows.reduce((n,r)=>n+r[4],0));
  assert(report.rows.some(r=>r[1]==='browser'&&r[7]==='US'));
- for(const [path,page] of [['radar','radar'],['centers/hidden-center','center-detail'],['project/'+'a'.repeat(32),'project-detail'],['community-digest','community-digest'],['developments','developments'],['developments/private-name','development-detail'],['projects','projects'],['projects/retail/angier','project-category'],['project-index/angier','project-index'],['market','market'],['local','local'],['regional-projects','regional-projects'],['transportation','transportation'],['transportation/private-name','transportation-detail'],['commercial-properties','commercial-properties'],['real-estate','real-estate'],['nearby',null],['privacy',null],['project/private',null],['projects/one/two/three',null]]){
+ for(const [path,page] of [['radar','radar'],['centers/hidden-center','center-detail'],['project/'+'a'.repeat(32),'project-detail'],['community-digest','community-digest'],['developments','developments'],['developments/private-name','development-detail'],['projects','projects'],['projects/retail/angier','project-category'],['project-index/angier','project-index'],['market','market'],['local','local'],['regional-projects','regional-projects'],['transportation','transportation'],['transportation/private-name','transportation-detail'],['commercial-properties','commercial-properties'],['real-estate','real-estate'],['advertise','advertise'],['announcement-leads','announcement-leads'],['county-leads/cumberland','county-leads/cumberland'],['county-leads/durham-region','county-leads/durham-region'],['county-leads/harnett-projects','county-leads/harnett-projects'],['county-leads/harnett','county-leads/harnett'],['county-leads/johnston','county-leads/johnston'],['county-leads/orange','county-leads/orange'],['county-leads/wake','county-leads/wake'],['county-leads/wilson','county-leads/wilson'],['nearby','nearby'],['regions/nc-asheville','regions/nc-asheville'],['regions/nc-charlotte','regions/nc-charlotte'],['regions/nc-mebane','regions/nc-mebane'],['regions/nc-triad','regions/nc-triad'],['regions/nc-wayne','regions/nc-wayne'],['regions/nc-wilmington','regions/nc-wilmington'],['research-leads','research-leads'],['source-health','source-health'],['saved',null],['submit-lead',null],['privacy',null],['project/private',null],['projects/one/two/three',null]]){
   const sent=[];
   const run=storage=>vm.runInNewContext(script,{...basicContext,window:{addEventListener:on},localStorage:storage,location:{href:'https://nextnearby.onrender.com/'+path+'/?private=query#secret'},fetch:async(u,o)=>sent.push(JSON.parse(o.body))});
   run({getItem:()=> '0'});
