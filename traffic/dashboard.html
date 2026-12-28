@@ -384,6 +384,36 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 #dataHealthStatus{font-size:12px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:760px){#dataHealthCards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:350px){#dataHealthCards>article{padding:8px}#dataHealthCards>article strong{font-size:21px}}
+
+/* Compact town coverage report: single page scroll, expandable evidence. */
+#dataHealthAreas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px;max-height:none!important;overflow:visible!important;min-width:0}
+#dataHealthAreas>.town-coverage-count{grid-column:1/-1;margin:0;font-size:12px;color:#a8bbcf}
+#dataHealthAreas>.town-coverage-card{margin:0;padding:14px;border:1px solid #304256;border-radius:14px;background:#17273a;min-width:0;align-self:start}
+.town-coverage-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.town-coverage-heading h3{font-size:18px;line-height:1.25;margin:0 0 5px;overflow-wrap:anywhere}
+.town-coverage-status{font-size:12px;font-weight:600;color:#9fb4c8}
+.town-coverage-status.needs-review{color:#f2bd79}
+.town-coverage-status.no-flags{color:#40d9b0}
+.town-coverage-score{display:grid;text-align:right;gap:3px;flex-shrink:0}
+.town-coverage-score strong{font-size:19px;color:#40d9b0;line-height:1.15}
+.town-coverage-score small,.town-coverage-metrics small{font-size:11px;color:#afc0d1;line-height:1.3}
+.town-coverage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.town-coverage-metrics>div{background:#0b1524;border-radius:9px;padding:10px 4px;display:grid;gap:4px;text-align:center;min-width:0}
+.town-coverage-metrics strong{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.15}
+#dataHealthAreas .town-coverage-issues{font-size:12px;line-height:1.45;margin:10px 0;color:#bdcbd9}
+.town-coverage-details{border-top:1px solid #304256;margin:0;padding:0}
+.town-coverage-details summary{min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;font-size:13px;font-weight:600;color:#40d9b0;list-style:none}
+.town-coverage-details summary::-webkit-details-marker{display:none}
+.town-coverage-details summary::after{content:'›';font-size:20px}
+.town-coverage-details[open] summary::after{content:'⌄'}
+.town-coverage-details p{font-size:12px;line-height:1.5;margin:0 0 8px}
+.town-coverage-indicators{display:grid;gap:0;padding-bottom:8px}
+.town-coverage-indicators>div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;font-size:12px;border-bottom:1px solid #304256}
+.town-coverage-indicators strong{text-align:right;white-space:nowrap}
+#townCoverageControls{margin-bottom:10px}
+#townCoverageControls button{width:100%;min-height:44px}
+#townCoverageStatus{font-size:12px;margin:6px 0 0;color:#afc0d1}
+@media(max-width:400px){#dataHealthAreas{grid-template-columns:minmax(0,1fr)}#dataHealthAreas>.town-coverage-card{padding:12px}.town-coverage-metrics strong{font-size:19px}}
 </style>
 <section id="authCard" aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
@@ -2063,19 +2093,36 @@ function dataHealthDraw(){
  if(x.pendingCaseIds?.length)node('p','Public case references awaiting review: '+x.pendingCaseIds.join(', '),card);}
  const root=el('dataHealthAreas');root.replaceChildren();
  const q=el('dataHealthQuery').value.trim().toLowerCase();
- for(const a of d.areas.filter(x=>x.name.toLowerCase().includes(q))){
-  const card=node('article','',root);node('h3',a.name,card);
-  node('p',a.records+' project records · '+a.businesses+' business listings · '+a.homes+' housing records',card);
-  {
-   const quality=a.coverageQuality;
-   node('p',!quality?'Data quality: not loaded':Number.isInteger(quality.score)?'Data quality: '+quality.score+'/100':'Data quality: insufficient information',card);
-   node('small',quality?'Measured indicators: '+quality.measured_weight+'% of scoring weight. Published records only; not proof of complete coverage.':'Quality indicators unavailable in this response. Use Refresh town coverage above.',card);
-   const detail=node('details','',card);node('summary','See quality indicators',detail);
-   for(const [key,label] of Object.entries({source_health:'Source availability',freshness:'Source freshness',source_links:'Supporting links',timeline_consistency:'Timeline consistency',category_representation:'Category coverage',map_coverage:'Map coverage'})){
-    const value=quality?.indicators?.[key];node('p',label+': '+(Number.isInteger(value)?value+'%':'Unknown'),detail);
-   }
+ const rows=d.areas.filter(x=>x.name.toLowerCase().includes(q));
+ node('p',rows.length+' communities'+(q?' found':''),root).className='town-coverage-count';
+ if(!rows.length)node('p','No matching communities.',root);
+ for(const a of rows){
+  const card=node('article','',root);card.className='town-coverage-card';
+  const quality=a.coverageQuality;
+  const issues=a.sourceErrors+a.unconnected+a.missingSources+a.dateConflicts+a.reviewDue;
+  const heading=node('div','',card);heading.className='town-coverage-heading';
+  const title=node('div','',heading);node('h3',a.name,title);
+  const status=node('span',issues?'Needs review':'No flagged issues',title);status.className='town-coverage-status '+(issues?'needs-review':'no-flags');
+  const score=node('div','',heading);score.className='town-coverage-score';
+  node('strong',Number.isInteger(quality?.score)?quality.score+'/100':'—',score);
+  node('small','Data quality',score);
+  const metrics=node('div','',card);metrics.className='town-coverage-metrics';
+  for(const [label,value] of [['Projects',a.records],['Businesses',a.businesses],['Housing',a.homes]]){
+   const item=node('div','',metrics);node('strong',value.toLocaleString('en-US'),item);node('small',label,item);
   }
-  node('p',a.sourceErrors+' source errors · '+a.unconnected+' unconnected sources ('+a.countyBacked+' with available county alternatives) · '+a.missingSources+' missing project links · '+a.dateConflicts+' date conflicts · '+a.reviewDue+' business reviews due',card);
+  const summary=node('p',issues?[a.sourceErrors&&a.sourceErrors+' source errors',a.unconnected&&a.unconnected+' unconnected sources',a.missingSources&&a.missingSources+' missing links',a.dateConflicts&&a.dateConflicts+' date conflicts',a.reviewDue&&a.reviewDue+' business reviews due'].filter(Boolean).join(' · '):'No issues flagged in the latest checks.',card);summary.className='town-coverage-issues';
+  const detail=node('details','',card);detail.className='town-coverage-details';node('summary','See quality indicators',detail);
+  node('p',quality?'Measured indicators: '+quality.measured_weight+'% of scoring weight. Scores describe published records, not complete coverage.':'Quality indicators unavailable. Refresh town coverage above.',detail);
+  const indicators=node('div','',detail);indicators.className='town-coverage-indicators';
+  for(const [key,label] of Object.entries({source_health:'Source availability',freshness:'Source freshness',source_links:'Supporting links',timeline_consistency:'Timeline consistency',category_representation:'Category coverage',map_coverage:'Map coverage'})){
+   const value=quality?.indicators?.[key],line=node('div','',indicators);
+   node('span',label,line);node('strong',Number.isInteger(value)?value+'%':'Unknown',line);
+  }
+  const breakdown=node('details','',card);breakdown.className='town-coverage-details';node('summary','Source & record checks',breakdown);
+  const checks=node('div','',breakdown);checks.className='town-coverage-indicators';
+  for(const [label,value] of [['Source errors',a.sourceErrors],['Unconnected sources',a.unconnected],['County alternatives available',a.countyBacked],['Missing project links',a.missingSources],['Date conflicts',a.dateConflicts],['Business reviews due',a.reviewDue]]){
+   const line=node('div','',checks);node('span',label,line);node('strong',String(value),line);
+  }
  }
 }
 // Records behind each tappable Information accuracy count.
