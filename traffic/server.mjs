@@ -86,7 +86,9 @@ async function reportRows(){
  for(const x of data)result.push([new Date(x.hour).toISOString().slice(0,13),x.event,x.page,x.via,Number(x.total),x.screen,x.item,x.country]);
  if(data.length<500)return result;
  }
- throw Error('report exceeds bounded row limit');
+ // Newest hours come first: keep them and flag incomplete history.
+ result.truncated=true;
+ return result;
 }
 function localRows(){return Array.from(rows,([s,n])=>{const [hour,event,page,via,screen,item,country]=JSON.parse(s);return [hour,event,page,via,n,screen,item,country]})}
 // Global consent-only policy. Legacy configuration cannot enable basic counts.
@@ -465,7 +467,7 @@ async function handle(req,res){
     res.setHeader('Content-Type','application/json');
     let data,persistence;
     try{data=await reportRows();persistence='durable'}catch{data=localRows();persistence='temporary'}
-    return end(200,JSON.stringify({started,basicMode:'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,writes,rows:data}));
+    return end(200,JSON.stringify({started,basicMode:'off',checkedAt:new Date().toISOString(),listings,partners,cloud:configured(process.env),persistence,truncated:data.truncated===true,writes,rows:data}));
   }
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
