@@ -1,0 +1,46 @@
+name: Raleigh source and regression checks
+on:
+  pull_request:
+    paths:
+      - 'raleigh*.py'
+      - 'test_raleigh*.py'
+      - 'scrape.py'
+      - 'test_scrape.py'
+      - '.github/workflows/raleigh-source-check.yml'
+  push:
+    branches: [nn-raleigh-flagship-integration]
+  workflow_dispatch:
+  schedule:
+    - cron: '50 13 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: raleigh-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TZ: America/New_York
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y poppler-utils tesseract-ocr
+      - run: python3 -m unittest test_raleigh_coverage test_scrape.RaleighMap
+      - run: python3 raleigh_coverage.py > raleigh-coverage.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: raleigh-coverage
+          path: raleigh-coverage.json
+  sources:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 raleigh_source_check.py > raleigh-source-health.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: raleigh-source-health
+          path: raleigh-source-health.json
