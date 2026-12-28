@@ -7,7 +7,7 @@ class PremiumHomeTests(unittest.TestCase):
         self.page = render_index([], date(2026,12,15))
 
     def test_navigation_and_assets(self):
-        for fragment in ('href="premium.css"', 'src="premium.js"', 'src="community-home.js"', 'href="community-home.css"', 'action="search/"', 'name="q"', 'href="map/"', 'href="regions/"', 'aria-label="Main navigation"', 'id="appearance"', 'id="nn-town-count"', 'href="submit-lead/"'):
+        for fragment in ('href="premium.css"', 'src="premium.js"', 'src="community-home.js"', 'href="community-home.css"', 'action="search/"', 'name="q"', 'href="map/"', 'href="regions/"', 'aria-label="Main navigation"', 'id="appearance"', 'id="nn-home-town-count"', 'href="submit-lead/"'):
             self.assertIn(fragment, self.page)
 
     def test_advertising_only_in_footer(self):
