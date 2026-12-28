@@ -11,6 +11,7 @@ on:
       - 'municipal_directory.py'
       - 'publish_regions.py'
       - 'test_premium_home.py'
+      - 'test_municipal_directory.py'
       - '.github/workflows/community-home-check.yml'
   workflow_dispatch:
 permissions:
