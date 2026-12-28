@@ -264,6 +264,66 @@
       "source": "Meeting agendas",
       "note": "The directory disallows automated retrieval. Review documents manually.",
       "url": "https://townofzebulonnc.sites.thrillshare.com/documents/government/agendas-and-minutes/23313799"
+    },
+    {
+      "area": "Archer Lodge",
+      "source": "Development map",
+      "note": "Planning Board and Board of Adjustment reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://www.archerlodgenc.gov/departments/PB-BOA"
+    },
+    {
+      "area": "Benson",
+      "source": "Development map",
+      "note": "Planning and zoning reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://townofbenson.com/2159/Planning-Zoning"
+    },
+    {
+      "area": "Four Oaks",
+      "source": "Development map",
+      "note": "Planning, zoning and inspections reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://fouroaks-nc.com/planning-zoning-and-inspections"
+    },
+    {
+      "area": "Kenly",
+      "source": "Development map",
+      "note": "Planning and zoning reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://townofkenly.com/business/planning-and-zoning/"
+    },
+    {
+      "area": "Lillington",
+      "source": "Development map",
+      "note": "Planning and inspections reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://lillingtonnc.org/planning/"
+    },
+    {
+      "area": "Pine Level",
+      "source": "Development map",
+      "note": "Planning and zoning reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://pinelevel.org/departments/planning-zoning/"
+    },
+    {
+      "area": "Selma",
+      "source": "Development map",
+      "note": "Permits reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://selma-nc.com/economic-development/permits/"
+    },
+    {
+      "area": "Smithfield",
+      "source": "Development map",
+      "note": "Planning department reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://www.smithfield-nc.com/page/planning_home"
+    },
+    {
+      "area": "Wilson's Mills",
+      "source": "Development map",
+      "note": "Planning, zoning and code enforcement reference checked December 28, 2026. No automated project feed verified. Keep municipal coverage separate from county records.",
+      "url": "https://www.wilsonsmillsnc.org/planning-zoning-code-enforcement"
+    },
+    {
+      "area": "Harnett County",
+      "source": "Development map",
+      "note": "County planning GIS layer metadata verified December 28, 2026. Review only. Layer availability does not confirm town boundaries, construction or business openings.",
+      "url": "https://gis.harnett.org/arcgis/rest/services/Planning/Projects/MapServer/0"
     }
   ],
   "timelines": [
@@ -302,6 +362,10 @@
       "note": "Clayton lists zoning case 2022-195-CZM. The later subdivision application 2026-130-SC_CD is a separate record. Its dates cannot establish the original zoning timeline.",
       "url": "https://services2.arcgis.com/3BS2TRsNO0kjX2cV/arcgis/rest/services/Development_Projects_view/FeatureServer/0/query?objectIds=151&returnGeometry=false&outFields=OBJECTID%2CDevelopment_Name%2CPermit_ID%2CStatus%2CSubmittal_Date%2CApproved_Date&f=html"
     },
-    {"id": "634f82e79250ac41d86d4eaa2bc7c067", "note": "Raleigh GIS object 53789, SUB-S-46-2017, reports approval on 2017-10-25 and submission on 2023-07-11. Verify the filing version with the original approval. Keep all three similarly named records distinct.", "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Development_Plans/FeatureServer/0/query?objectIds=53789&outFields=plan_number,submitted,approved&returnGeometry=false&f=html"}
+    {
+      "id": "634f82e79250ac41d86d4eaa2bc7c067",
+      "note": "Raleigh GIS object 53789, SUB-S-46-2017, reports approval on 2017-10-25 and submission on 2023-07-11. Verify the filing version with the original approval. Keep all three similarly named records distinct.",
+      "url": "https://services.arcgis.com/v400IkDOw1ad7Yad/ArcGIS/rest/services/Development_Plans/FeatureServer/0/query?objectIds=53789&outFields=plan_number,submitted,approved&returnGeometry=false&f=html"
+    }
   ]
 }

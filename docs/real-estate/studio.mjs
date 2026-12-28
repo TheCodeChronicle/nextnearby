@@ -10,6 +10,11 @@ export function studio(rows){
  const byId=id=>document.getElementById(id);
  const town=byId('re-town'),select=byId('studio-record'),canvas=byId('studio-image');
  const save=byId('studio-save'),share=byId('studio-share'),link=byId('studio-source');
+ const layout=document.createElement('select');
+ const label=document.createElement('label');
+ layout.id='studio-layout';label.htmlFor=layout.id;label.textContent='Image format';
+ layout.add(new Option('Square','1080'));layout.add(new Option('Portrait','1350'));
+ select.after(label,layout);layout.onchange=draw;
  const ctx=canvas.getContext('2d');
  const tr=(en,es)=>document.documentElement.lang==='es'?es:en;
  let businesses=[],records=[],version=0,file;
@@ -28,14 +33,20 @@ export function studio(rows){
   canvas.hidden=save.hidden=share.hidden=link.hidden=true;
   file=null;
   const r=records[select.value];if(!r)return;
+  canvas.height=Number(layout.value);
+  const offset=canvas.height-1080;
   const src=new URL(r.record_source);
   link.href=src.href;link.hidden=false;
   const img=new Image();
   img.src=NextNearbyArtwork.path(NextNearbyArtwork.category(r));
   await img.decode().catch(()=>{});
   if(run!==version)return;
-  ctx.fillStyle='#092e39';ctx.fillRect(0,0,1080,1080);
-  if(img.naturalWidth)ctx.drawImage(img,0,0,1080,608);
+  ctx.fillStyle='#092e39';ctx.fillRect(0,0,1080,canvas.height);
+  if(img.naturalWidth){
+   const width=(608+offset)*img.naturalWidth/img.naturalHeight;
+   ctx.drawImage(img,(1080-width)/2,0,width,608+offset);
+  }
+  ctx.translate(0,offset);
   const fade=ctx.createLinearGradient(0,160,0,608);
   fade.addColorStop(0,'#092e3911');fade.addColorStop(1,'#092e39');
   ctx.fillStyle=fade;ctx.fillRect(0,0,1080,608);

@@ -24,3 +24,18 @@ export async function boundedJson(req,max=4096){
  if(size>max)return null;try{return JSON.parse(Buffer.concat(chunks).toString('utf8'))}catch{return null}
 }
 export function validDecision(x){return !!(x&&typeof x.id==='string'&&/^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(x.id)&&['reviewed','rejected'].includes(x.status)&&Object.keys(x).length===2)}
+
+export const observationCounties={'wake-county':'Wake County','lee-county':'Lee County','durham-county':'Durham County','harnett-county':'Harnett County'};
+// Only accept 160 x 120 raw RGB pixels. No file containers, metadata or executable formats.
+export function observation(raw,towns,photos=false,day=new Date().toISOString().slice(0,10)){
+ if(!raw||!Object.hasOwn(raw,'observation'))return normalizeTip(raw,towns);
+ const {town,observation,route,photo_rgb}=raw;
+ const labels={opening:'Looks open',construction:'Still under construction',closure:'Closed / Cancelled'};
+ if(Object.keys(raw).some(k=>!['town','observation','route','photo_rgb'].includes(k))||
+    typeof observation!=='string'||!Object.hasOwn(labels,observation)||typeof route!=='string'||
+    !/^\/(businesses|project|developments)\/[a-z0-9-]{1,120}\/$/.test(route))return null;
+ if(photo_rgb!==undefined&&(!photos||typeof photo_rgb!=='string'||photo_rgb.length!==76800||!/^[A-Za-z0-9+/]+$/.test(photo_rgb)))return null;
+ const tip=normalizeTip({town,kind:observation,subject:'Unverified sighting · '+labels[observation]+' · '+day,source:'https://nextnearby.onrender.com'+route},{...towns,...observationCounties});
+ if(tip&&photo_rgb)tip.photo_rgb=photo_rgb;
+ return tip;
+}

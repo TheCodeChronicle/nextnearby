@@ -57,7 +57,7 @@ with sync_playwright() as p:
   assert a.locator("#home-updates").is_hidden()
   a.locator("#nn-list .nn-home-card").first.wait_for(state="visible",timeout=30000)
   assert a.evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.endsWith('/search/projects.json')).length") == 0
-  assert a.evaluate("performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith('/search/tracking.json'))")
+  assert a.evaluate("performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith(document.documentElement.dataset.homeFeed?'/home-feed.bin':'/search/tracking.json'))")
   assert a.evaluate("document.documentElement.scrollWidth") <= width+1
   base=f"http://127.0.0.1:{srv.server_port}"
   probe=b.new_page(viewport={"width":width,"height":820})

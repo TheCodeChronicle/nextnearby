@@ -62,6 +62,9 @@ with sync_playwright() as pw:
         assert data.startswith(b'\x89PNG') and len(data)>10000
         if os.getenv('NN_SAMPLES'):
             download.value.save_as(Path(os.environ['NN_SAMPLES'])/f'aberdeen-{lang}.png')
+        p.select_option('#studio-layout','1350')
+        p.wait_for_selector('#studio-save')
+        assert p.locator('#studio-image').evaluate('c=>c.height') == 1350
         assert not errors, errors
         p.close()
 server.shutdown()

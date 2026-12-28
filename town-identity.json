@@ -229,10 +229,12 @@
     "godwin": {
       "editorialTagline": "A Quiet Corner of Cumberland.",
       "editorialTaglineEs": "Un rincón tranquilo de Cumberland.",
-      "history": "Broadell Historic District (Fayetteville, Cumberland County) entered the National Register of Historic Places in 2026.",
-      "historyEs": "En 2026, Broadell Historic District (Fayetteville, condado de Cumberland) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Broadell Historic District (Fayetteville) CD1521 9/8/2026"
+      "history": "The U.S. Census Bureau estimated 154 residents in Godwin in July 2020 and 156 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Godwin tenía 154 habitantes en julio de 2020 y 156 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Broadell Historic District (Fayetteville) CD1521 9/8/2026",
+      "highlight": "Broadell Historic District (Fayetteville)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "hope-mills": {
       "editorialTagline": "Old Mill Roots, Fresh Currents.",
@@ -301,18 +303,22 @@
     "broadway": {
       "editorialTagline": "A Small Stage in Lee County.",
       "editorialTaglineEs": "Un pequeño escenario en el condado de Lee.",
-      "history": "Lee Avenue Historic District (Sanford, Lee County) entered the National Register of Historic Places in 2002.",
-      "historyEs": "En 2002, Lee Avenue Historic District (Sanford, condado de Lee) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Lee Avenue Historic District (Sanford) LE0794 9/6/2002"
+      "history": "The U.S. Census Bureau estimated 1,275 residents in Broadway in July 2020 and 1,362 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Broadway tenía 1,275 habitantes en julio de 2020 y 1,362 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Lee Avenue Historic District (Sanford) LE0794 9/6/2002",
+      "highlight": "Lee Avenue Historic District (Sanford)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "coats": {
       "editorialTagline": "A Harnett Town with Layers.",
       "editorialTaglineEs": "Un pueblo de Harnett con muchas capas.",
-      "history": "Erwin Commercial Historic District (Erwin, Harnett County) entered the National Register of Historic Places in 2015.",
-      "historyEs": "En 2015, Erwin Commercial Historic District (Erwin, condado de Harnett) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Erwin Commercial Historic District (Erwin) HT1169 4/27/2015"
+      "history": "The U.S. Census Bureau estimated 2,145 residents in Coats in July 2020 and 2,317 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Coats tenía 2,145 habitantes en julio de 2020 y 2,317 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Erwin Commercial Historic District (Erwin) HT1169 4/27/2015",
+      "highlight": "Erwin Commercial Historic District (Erwin)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "erwin": {
       "editorialTagline": "New Threads on Familiar Streets.",
@@ -341,10 +347,12 @@
     "archer-lodge": {
       "editorialTagline": "A Place to Land in Johnston.",
       "editorialTaglineEs": "Un lugar para quedarse en Johnston.",
-      "history": "Brooklyn Historic District (Smithfield, Johnston County) entered the National Register of Historic Places in 2000.",
-      "historyEs": "En 2000, Brooklyn Historic District (Smithfield, condado de Johnston) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000"
+      "history": "Archer Lodge incorporated on November 3, 2009. The town celebrated its first decade in November 2019.",
+      "historyEs": "Archer Lodge se constituyó como municipio el 3 de noviembre de 2009. En noviembre de 2019 celebró su primera década.",
+      "historySource": "https://www.archerlodgenc.gov/history",
+      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
+      "highlight": "Brooklyn Historic District (Smithfield)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "four-oaks": {
       "editorialTagline": "Four Oaks, Many Storefronts.",
@@ -365,18 +373,22 @@
     "micro": {
       "editorialTagline": "Small Name, Big Hello.",
       "editorialTaglineEs": "Nombre pequeño, gran bienvenida.",
-      "history": "Brooklyn Historic District (Smithfield, Johnston County) entered the National Register of Historic Places in 2000.",
-      "historyEs": "En 2000, Brooklyn Historic District (Smithfield, condado de Johnston) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000"
+      "history": "The U.S. Census Bureau estimated 463 residents in Micro in July 2020 and 530 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Micro tenía 463 habitantes en julio de 2020 y 530 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
+      "highlight": "Brooklyn Historic District (Smithfield)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "pine-level": {
       "editorialTagline": "Pine Country at Eye Level.",
       "editorialTaglineEs": "Tierra de pinos a la vista.",
-      "history": "Brooklyn Historic District (Smithfield, Johnston County) entered the National Register of Historic Places in 2000.",
-      "historyEs": "En 2000, Brooklyn Historic District (Smithfield, condado de Johnston) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000"
+      "history": "Pine Level’s town history dates the completion of the North Carolina Railroad through town to 1854.",
+      "historyEs": "La historia municipal de Pine Level sitúa en 1854 la finalización del ferrocarril de Carolina del Norte que pasa por el pueblo.",
+      "historySource": "https://pinelevel.org/town-history/",
+      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
+      "highlight": "Brooklyn Historic District (Smithfield)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "princeton": {
       "editorialTagline": "A House, a Street, a Story.",
@@ -397,10 +409,12 @@
     "wilsons-mills": {
       "editorialTagline": "A Name That Keeps Turning.",
       "editorialTaglineEs": "Un nombre que sigue girando.",
-      "history": "Brooklyn Historic District (Smithfield, Johnston County) entered the National Register of Historic Places in 2000.",
-      "historyEs": "En 2000, Brooklyn Historic District (Smithfield, condado de Johnston) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000"
+      "history": "The U.S. Census Bureau estimated 2,554 residents in Wilson's Mills in July 2020 and 2,913 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Wilson's Mills tenía 2,554 habitantes en julio de 2020 y 2,913 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
+      "highlight": "Brooklyn Historic District (Smithfield)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "zebulon": {
       "editorialTagline": "Wake’s Eastern Welcome.",
@@ -413,10 +427,12 @@
     "candor": {
       "editorialTagline": "A Sweet Spot in Montgomery.",
       "editorialTaglineEs": "Un rincón dulce de Montgomery.",
-      "history": "Troy Residential Historic District (Troy, Montgomery County) entered the National Register of Historic Places in 2006.",
-      "historyEs": "En 2006, Troy Residential Historic District (Troy, condado de Montgomery) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Troy Residential Historic District (Troy) MG0059 8/23/2006"
+      "history": "The U.S. Census Bureau estimated 812 residents in Candor in July 2020 and 823 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Candor tenía 812 habitantes en julio de 2020 y 823 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Troy Residential Historic District (Troy) MG0059 8/23/2006",
+      "highlight": "Troy Residential Historic District (Troy)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "aberdeen": {
       "editorialTagline": "A Sandhills Story in Every Block.",
@@ -445,10 +461,12 @@
     "foxfire": {
       "editorialTagline": "A Little Spark in the Sandhills.",
       "editorialTaglineEs": "Una pequeña chispa en las Sandhills.",
-      "history": "Carthage Historic District (Carthage, Moore County) entered the National Register of Historic Places in 1992.",
-      "historyEs": "En 1992, Carthage Historic District (Carthage, condado de Moore) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992"
+      "history": "Foxfire’s village history traces the Smith family’s home on Richmond Road to the 1920s, near the present Foxfire Villas.",
+      "historyEs": "La historia de Foxfire sitúa la casa de la familia Smith en Richmond Road en los años veinte, cerca de las actuales Foxfire Villas.",
+      "historySource": "https://www.foxfirenc.gov/56436/village-history",
+      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
+      "highlight": "Carthage Historic District (Carthage)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "pinebluff": {
       "editorialTagline": "Lessons Among the Pines.",
@@ -469,10 +487,12 @@
     "robbins": {
       "editorialTagline": "A Northern Corner of Moore.",
       "editorialTaglineEs": "Un rincón del norte de Moore.",
-      "history": "Carthage Historic District (Carthage, Moore County) entered the National Register of Historic Places in 1992.",
-      "historyEs": "En 1992, Carthage Historic District (Carthage, condado de Moore) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992"
+      "history": "The railroad reached the community then known as Mechanics Hill around 1899, according to the town of Robbins.",
+      "historyEs": "Según el municipio de Robbins, el ferrocarril llegó hacia 1899 a la comunidad entonces conocida como Mechanics Hill.",
+      "historySource": "https://www.townofrobbins.com/history",
+      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
+      "highlight": "Carthage Historic District (Carthage)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "southern-pines": {
       "editorialTagline": "Southern Roots, Pine Canopies.",
@@ -485,10 +505,12 @@
     "taylortown": {
       "editorialTagline": "A Town of Its Own in the Sandhills.",
       "editorialTaglineEs": "Un pueblo con identidad en las Sandhills.",
-      "history": "Carthage Historic District (Carthage, Moore County) entered the National Register of Historic Places in 1992.",
-      "historyEs": "En 1992, Carthage Historic District (Carthage, condado de Moore) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992"
+      "history": "The U.S. Census Bureau estimated 634 residents in Taylortown in July 2020 and 687 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Taylortown tenía 634 habitantes en julio de 2020 y 687 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
+      "highlight": "Carthage Historic District (Carthage)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "vass": {
       "editorialTagline": "Cotton Threads, Local Ties.",
@@ -501,10 +523,12 @@
     "whispering-pines": {
       "editorialTagline": "Where the Pines Speak Softly.",
       "editorialTaglineEs": "Donde los pinos susurran.",
-      "history": "Carthage Historic District (Carthage, Moore County) entered the National Register of Historic Places in 1992.",
-      "historyEs": "En 1992, Carthage Historic District (Carthage, condado de Moore) se incorporó al Registro Nacional de Lugares Históricos.",
-      "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992"
+      "history": "The U.S. Census Bureau estimated 5,000 residents in Whispering Pines in July 2020 and 5,416 in July 2024.",
+      "historyEs": "La Oficina del Censo de EE. UU. estimó que Whispering Pines tenía 5,000 habitantes en julio de 2020 y 5,416 en julio de 2024.",
+      "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
+      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
+      "highlight": "Carthage Historic District (Carthage)",
+      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
     },
     "carrboro": {
       "editorialTagline": "Local Rhythm, Historic Streets.",

@@ -1,3 +1,5 @@
+import {observationCounties} from './traffic/community-tips.mjs';
+import {ground,badge,launches,enrich,lead,weekly,digestPanel} from './signals.mjs';
 import {checkCountyPages} from './county-parity.mjs';
 import {publishWilson,connectWilson} from './wilson-leads.mjs';
 import {publishWayne,connectWayne} from './wayne-leads.mjs';
@@ -132,8 +134,15 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const publicUrl=p=>base+'/'+p;
  const dir='docs/business-verification/index.html';
  let source=readFileSync(dir,'utf8');
+ const reportingAreas={...towns,...observationCounties};
+ const confirm=(town,route)=>ground(Object.keys(reportingAreas).find(k=>reportingAreas[k]===town),route,esc,process.env.NN_TIP_PHOTOS==='1');
  const records=[],extraRoutes=new Set(),developments=[];
- const evidenceRegistry=new Map(JSON.parse(readFileSync('docs/business-verification/registry.json','utf8')).businesses.map(r=>[r.id,r]));
+ const registryPath='docs/business-verification/registry.json';
+ const registry=JSON.parse(readFileSync(registryPath,'utf8'));
+ for(const row of [...registry.businesses,...registry.developments])row.status_history??=[];
+ writeFileSync(registryPath,JSON.stringify(registry));
+ const evidenceRegistry=new Map(registry.businesses.map(r=>[r.id,r]));
+ const transitions=row=>row?.status_history.length?'<h2>Recorded status changes</h2><ul>'+row.status_history.slice(-10).reverse().map(e=>'<li>'+esc(e.previous_stage.replaceAll('_',' '))+' → '+esc(e.stage.replaceAll('_',' '))+' · '+esc(e.date)+'</li>').join('')+'</ul>':'';
  const evidenceDate=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
  const datePart=k=>evidenceDate.find(p=>p.type===k).value;
  const evidenceAsOf=datePart('year')+'-'+datePart('month')+'-'+datePart('day');
@@ -160,7 +169,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    const paragraphs=[...body.matchAll(/<p\b[^>]*>([\s\S]*?)<\/p>/gi)].map(m=>'<p>'+esc(plain(m[1]))+'</p>').join('');
    const links=[...body.matchAll(/<a\b[^>]*href="(https:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/a>/gi)].map(m=>'<li><a href="'+esc(m[1].replaceAll('&amp;','&'))+'" rel="noopener noreferrer">'+esc(plain(m[2]))+'</a></li>').join('');
    if(!paragraphs||!links)return whole;
-   page(route,label+' — '+place+', NC | NextNearby','Read the sourced development update for '+label+' in '+place+', North Carolina.','<section class="hero"><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Latest recorded project update</h2>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the cited source for current status.</p></article><p><a href="/business-verification/#development-updates">Original development directory</a></p>',[['Home',base+'/'],['Developments',publicUrl('developments/')],[label,publicUrl(route+'/')]],{name:label,town:place});
+   page(route,label+' — '+place+', NC | NextNearby','Read the sourced development update for '+label+' in '+place+', North Carolina.','<section class="hero"><h1>'+esc(label)+'</h1><p>'+esc(place)+', North Carolina</p></section><article><h2>Latest recorded project update</h2>'+paragraphs+'<h2>Sources</h2><ul>'+links+'</ul><p>Check the cited source for current status.</p></article><p><a href="/business-verification/#development-updates">Original development directory</a></p>'+transitions(registry.developments.find(d=>d.name===label&&d.town===place))+confirm(place,route),[['Home',base+'/'],['Developments',publicUrl('developments/')],[label,publicUrl(route+'/')]],{name:label,town:place});
    extraRoutes.add(route);developments.push({route,label,place});
    return whole.replace('</article>','<p><a href="/'+route+'/">Full development update &rarr;</a></p></article>');
   }
@@ -219,11 +228,11 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    const article=add(openingResults,"article",""),card=item.card;`);
  writeFileSync(dir,source);
  const listing=records.sort((a,b)=>a.place.localeCompare(b.place)||a.label.localeCompare(b.label)).map(renderCard).join('');
- page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section><div class="nn-cards">'+listing+'</div><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
+ page('businesses','North Carolina Business Openings & Development Records | NextNearby','Browse sourced business announcements, proposals, approvals and reported openings across North Carolina.','<section class="hero"><h1>Business opening and development records</h1><p>Browse '+records.length+' source-linked records. Check each listing for its status and verification date.</p></section>'+launches(records.map(r=>evidenceRegistry.get(r.id)),evidenceAsOf,esc)+'<div class="nn-cards">'+listing+'</div><p><a href="/business-verification/">Filter the full business directory</a></p>',[['Home',base+'/'],['Businesses',publicUrl('businesses/')]]);
  // Install business watch buttons on generated detail pages and a separate saved-business panel.
  for(const r of records){
   const file='docs/businesses/'+r.id+'/index.html',html=readFileSync(file,'utf8');
-  writeFileSync(file,html.replace('</main>','<p>'+cards.bookmark(views.get(r.id))+' · <a href="/saved/#business-watchlist">My business watchlist</a></p><script src="/business-watchlist.js" defer></script></main>'));
+  writeFileSync(file,html.replace('</main>',transitions(evidenceRegistry.get(r.id))+badge(evidenceRegistry.get(r.id),esc)+confirm(r.place,'businesses/'+r.id)+'<p>'+cards.bookmark(views.get(r.id))+' · <a href="/saved/#business-watchlist">My business watchlist</a></p><script src="/business-watchlist.js" defer></script></main>'));
  }
  {
   const file='docs/saved/index.html',html=readFileSync(file,'utf8');
@@ -387,6 +396,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  }
  const timelineData=JSON.parse(readFileSync('docs/search/milestones.json','utf8'));
  const observedHistory=JSON.parse(readFileSync('docs/updates/history.json','utf8'));
+ const summaries=JSON.parse(readFileSync('signal-review.json','utf8'));
+ for(const r of projectRows)Object.assign(r,enrich(r,observedHistory,timelineData.months,evidenceAsOf));
+ writeFileSync('docs/search/projects.json',JSON.stringify(projectRows));
  const categories=[['housing','Housing developments','homes'],['commercial','Business and commercial developments','business'],['municipal','Other municipal developments','other'],['restaurants','Restaurant development records','restaurants'],['coffee','Coffee shops and bakeries','coffee'],['grocery','Grocery store development records','grocery'],['retail','Retail and shopping developments','retail'],['health','Healthcare developments','health'],['fitness','Fitness developments','fitness'],['hotels','Hotel developments','hotels'],['auto','Automotive developments','auto'],['services','Local service developments','services'],['industrial','Industrial and office developments','industrial'],['entertainment','Entertainment developments','entertainment']];
  const projectHubs=[];
 
@@ -409,10 +421,13 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
   const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
-  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p><h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p data-nn-description>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported project progress</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original public record</a></li>'+openingLink+'</ul><p>Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town,stage:r.stage,summary:r.plain_summary||r.description,checked:r.checked_date});
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p>'+lead(r,summaries[r.id],esc)+'<h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p data-nn-description>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+confirm(r.town,route)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported project progress</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original public record</a></li>'+openingLink+'</ul><p>Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town,stage:r.stage,summary:r.plain_summary||r.description,checked:r.checked_date});
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
  writeFileSync('docs/community-record-links.json',JSON.stringify({projects:Object.fromEntries(projectDetails),businesses:Object.fromEntries(records.map(r=>[r.id,'businesses/'+r.id]))}));
+ writeFileSync('docs/updates/town-signals.json',JSON.stringify(weekly(projectRows,projectDetails,evidenceAsOf)));
+ const savedPath='docs/saved/index.html',savedView=readFileSync(savedPath,'utf8');
+ if(!savedView.includes('id="nn-weekly"'))writeFileSync(savedPath,savedView.replace('</main>',digestPanel+'</main>'));
  // Enrich only the deployment copy, leaving the observation archive unchanged.
  const updateFile='docs/updates/events.json';
  const updateProjects=new Map(projectRows.map(p=>[p.id,p]));
@@ -937,3 +952,27 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
 
 // Enhance only the generated public homepage, after the existing SEO and town passes.
 await import('./homepage.mjs');
+
+// Store only the map fields used by home. Keep individual JSON endpoints for older browsers.
+{
+ const {gzipSync}=await import('node:zlib');
+ const read=name=>JSON.parse(readFileSync('docs/'+name+'.json','utf8'));
+ const map=read('map/projects');
+ const feed=[read('search/tracking'),read('business-verification/registry'),
+  {places:map.places,records:map.records.map(({id,coordinates})=>({id,coordinates}))},
+  read('transportation-data'),read('community-replacements'),read('community-record-links')];
+ const ids=new Set();
+ for(const b of feed[1].businesses){
+  if(!b.id||ids.has(b.id))throw Error('Missing or duplicate business ID: '+b.id);
+  ids.add(b.id);
+ }
+ const payload=gzipSync(JSON.stringify(feed),{level:9});
+ writeFileSync('docs/home-feed.bin',payload);
+ const search='docs/search/index.html';
+ writeFileSync('docs/search/projects.bin',gzipSync(readFileSync('docs/search/projects.json'),{level:9}));
+ const shell=readFileSync(search,'utf8');
+ if(!shell.includes('data-search-feed='))writeFileSync(search,shell.replace(/<html\b/i,'<html data-search-feed="projects.bin"'));
+ const home=readFileSync('docs/index.html','utf8');
+ if(!home.includes('data-home-feed='))writeFileSync('docs/index.html',home.replace(/<html\b/i,'<html data-home-feed="home-feed.bin"'));
+ console.log('Compressed homepage feed',payload.length);
+}

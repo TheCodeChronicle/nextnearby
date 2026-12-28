@@ -36,6 +36,6 @@ jobs:
           git config user.name "nextnearby"
           git config user.email "actions@users.noreply.github.com"
           git add data/probe
-          git diff --cached --quiet || git commit -m "Probe results for $SLUG"
+          git diff --cached --quiet || git commit -m "[skip render] Probe results for $SLUG"
           git pull -q --rebase origin main
           git push
