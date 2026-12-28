@@ -60,6 +60,7 @@ if(typeof document!=="undefined")(()=>{
   if(!loaded)return;
   const followed=towns(),base=communityFilter(rows,{scope:scope.value,kind:kind.value,towns:followed});
   const matches=activityRows(base,activity.value,previous,reviewed),changes=communityChanges(matches,reviewed),unseen=new Set(changes.map(communityKey));
+  window.dispatchEvent(new CustomEvent("nn-activity",{detail:{count:changes.length,started:reviewed!==null}}));
   const since=previous===null?null:base.filter(r=>!previous.has(communityKey(r))).length;
   out.replaceChildren();
   status.textContent=scope.value==="following"&&!followed.size?"Follow towns to personalize this feed.":matches.length.toLocaleString()+" recorded updates in the last 30 days"+(reviewed!==null?" · "+changes.length+" unreviewed":" · Recent activity");

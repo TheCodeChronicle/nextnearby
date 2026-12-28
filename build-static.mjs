@@ -876,3 +876,6 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
  const performance=performanceReport();writeFileSync('docs/performance-health.json',JSON.stringify(performance));console.log('Performance inventory: '+performance.assets.length+' assets; '+performance.assets.reduce((n,a)=>n+a.savedBytes,0)+' bytes removed by lossless JSON compaction');
 }
 
+
+// Enhance only the generated public homepage, after the existing SEO and town passes.
+await import('./homepage.mjs');

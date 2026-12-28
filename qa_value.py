@@ -41,7 +41,7 @@ def main():
                     response=visit(path)
                     assert response and response.ok,path
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 2"),("compact overflow",width,path)
-            for width in (320, 390, 430, 1440):
+            for width in (320, 360, 390, 430, 1440):
                 page.set_viewport_size({"width":width,"height":844})
                 visit("/")
                 for theme in ("light","dark"):
@@ -54,6 +54,17 @@ def main():
                     assert measurements["top"]==measurements["lower"],(width,theme,measurements)
                     assert measurements["icons"]==4 and measurements["scroll"] and not measurements["overflow"],(width,theme,measurements)
             page.set_viewport_size({"width":390,"height":844})
+            assert page.locator('#nn-modes a[href="/nearby/"]').is_visible()
+            assert page.locator('footer .nn-header-advertise').count()==1
+            for stage in ("coming_soon","approved","under_review","open"):
+                page.locator('#nn-highlights button[value="'+stage+'"]').click()
+                assert page.locator('.nn-picks article').count()>0
+                assert page.locator('.nn-picks small.'+stage).count()==page.locator('.nn-picks article').count()
+            page.locator('#opening-badge summary').click()
+            assert '/open-badges/' in page.locator('#opening-badge textarea').input_value()
+            assert page.locator('#opening-badge img').evaluate('el=>el.naturalWidth')>0
+            page.locator('#nn-town-count').click()
+            assert page.locator('#my-towns').is_visible()
             # NN-UI-06: isolated device-local town dashboard acceptance.
             page.evaluate("""localStorage.setItem('nextnearby-followed-towns-v1',JSON.stringify([{name:'Clayton',slug:'clayton'},{name:'Angier',slug:'angier'}]))""")
             visit("/saved/")

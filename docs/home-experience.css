@@ -1,0 +1,50 @@
+.nn-home .premium-header{position:sticky;top:0;z-index:10;background:var(--bg);gap:8px;padding:8px 0;display:flex;flex-wrap:wrap}
+.nn-home .premium-header #appearance{order:5;margin:0}
+.nn-home .premium-header .wordmark{margin-right:auto}
+.nn-home :is(.nn-hub,#my-towns,#areas,#community-feed,#browse-categories){scroll-margin-top:130px}
+.nn-home .nn-hub{min-width:0;max-width:100%;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.nn-home :is(.nn-hub,.premium-header) :is(a,button,select,summary){display:inline-flex;align-items:center;min-height:44px;padding:8px 11px;font:650 14px/1.35 system-ui;cursor:pointer;max-width:100%}
+.nn-home .nn-hub :is(button,select),.nn-home #nn-town-count,.nn-home #nn-lead,.nn-home #nn-modes a{border:1px solid var(--line);background:var(--panel);border-radius:24px;color:var(--brand)}
+.nn-home .nn-hub button[aria-pressed=true],.nn-home #nn-lead,.nn-home #nn-modes a:first-child{background:#40d9b0;color:#0b1524;border-color:transparent}
+.nn-home #nn-modes,.nn-home #nn-links,.nn-home #nn-highlights>div:first-of-type>div{display:flex;gap:5px;overflow:auto;white-space:nowrap}
+.nn-home #nn-modes{margin-top:14px}
+.nn-home #nn-modes a,.nn-home #nn-highlights button,.nn-home #nn-links a{flex:none}
+.nn-home #nn-radar,.nn-home #nn-highlights>div:first-of-type{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nn-home #nn-radar{padding:16px;margin:18px 0;background:var(--panel);border-radius:18px;border-left:4px solid var(--brand)}
+.nn-home #nn-radar h2{font-size:17px;margin:0}
+.nn-home #nn-radar span{flex:1 1 220px;color:var(--muted);font-size:14px}
+.nn-home #nn-highlights h2{font-size:clamp(21px,3vw,30px);letter-spacing:-.03em;margin:22px 0 12px}
+.nn-home .nn-picks,.nn-home #nn-explore,.nn-home #nn-regions{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:16px 0}
+.nn-home .nn-picks article,.nn-home #nn-explore a{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px}
+.nn-home .nn-picks article{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
+.nn-home .nn-picks h3{margin:0;max-width:100%}
+.nn-home .nn-picks a{padding:0}
+.nn-home .nn-picks h3 a{color:var(--ink);font-size:19px;letter-spacing:-.02em}
+.nn-home .nn-picks small:first-child{background:#ddedff;color:#17477e;border-radius:20px;padding:5px 10px;font-weight:700}
+.nn-home .nn-picks small.open,.nn-home .nn-picks small.approved{background:#c7f8e8;color:#075040}
+.nn-home .nn-picks small.under_review{background:#ffebbf;color:#754300}
+.nn-home #nn-regions{grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.nn-home footer{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;overflow-wrap:anywhere}
+.nn-home footer>*{min-width:0}
+.nn-home #opening-badge{grid-column:1/-1}
+.nn-home #opening-badge :is(img,textarea){max-width:100%;height:auto;display:block;margin:10px 0}
+.nn-home #opening-badge textarea{width:100%;min-height:100px}
+.nn-home #opening-badge [hidden]{display:none}
+.nn-home .mobile-home-shortcuts,.nn-home .location-line,.nn-home .hero>p:has(a[href="/nearby/"]){display:none!important}
+@media(max-width:960px){
+.nn-home #nn-links{order:6;width:100%;justify-content:space-between}
+.nn-home .nn-picks,.nn-home #nn-regions{grid-template-columns:repeat(2,minmax(0,1fr))}
+.nn-home #nn-lead{order:7}
+}
+@media(max-width:700px){
+.nn-home .premium-header{gap:3px}
+.nn-home .premium-header .wordmark{font-size:19px;padding:0}
+.nn-home #nn-links{width:auto;flex:1 1 150px}
+.nn-home .premium-header :is(#nn-lead,#nn-town-count,#appearance),.nn-home #nn-links a{font-size:12px;padding:6px}
+.nn-home .nn-picks,.nn-home footer{grid-template-columns:1fr}
+.nn-home .nn-picks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.nn-home .nn-picks article{flex:0 0 88%;scroll-snap-align:start}
+.nn-home #nn-explore{gap:5px}
+.nn-home #nn-explore a{padding:10px 7px;font-size:13px}
+.nn-home #nn-highlights select{width:100%;font-size:16px}
+}
