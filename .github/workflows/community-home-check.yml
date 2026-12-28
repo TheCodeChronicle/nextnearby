@@ -16,6 +16,17 @@ on:
       - 'test_premium_home.py'
       - 'test_municipal_directory.py'
       - '.github/workflows/community-home-check.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'community_home.py'
+      - 'community-home.spec.mjs'
+      - 'docs/community-home*'
+      - 'es-ui.json'
+      - 'locale-patterns.mjs'
+      - 'language.js'
+      - 'build-static.mjs'
+      - '.github/workflows/community-home-check.yml'
   workflow_dispatch:
 permissions:
   contents: read
