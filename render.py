@@ -798,7 +798,8 @@ def render_index(towns, today):
     cards = "".join(sections)
     from business_categories import CATEGORIES
     categories = "".join(f'<a href="search/?type={key}">{esc(label)} <span aria-hidden="true">›</span></a>' for key, label in CATEGORIES.items())
-    return f"""<!doctype html>
+    from community_home import upgrade_home
+    markup = f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0c192b"><title>NextNearby | Discover what's next</title>
@@ -828,3 +829,4 @@ def render_index(towns, today):
 </main><footer><a href="research-leads/">Research snapshots</a> &middot; <a href="source-health/">Source coverage</a><p>Last checked {fmt(today)}. Public records may be incomplete; verify with the relevant authority.</p></footer></div>
 <nav class="bottom-nav" aria-label="Main navigation"><a href="./" aria-current="page"><span aria-hidden="true">&#8962;</span>Home</a><a href="map/"><span aria-hidden="true">&#9678;</span>Map</a><a href="search/"><span aria-hidden="true">&#9906;</span>Search</a><a href="saved/"><span aria-hidden="true">&#9825;</span>Saved</a><a href="regions/"><span aria-hidden="true">&#9671;</span>Regions</a></nav>
 <script src="my-towns.js" defer></script><script src="premium.js" defer></script><script src="favorites.js" defer></script><script src="update-summary.js" defer></script><script src="home-updates.js" defer></script></body></html>"""
+    return upgrade_home(markup, fmt(today))
