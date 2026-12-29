@@ -10,7 +10,11 @@ import argparse
 from urllib.parse import urlsplit
 from xml.etree import ElementTree
 
-BASE="https://nextnearby.onrender.com"
+import os
+BASE=os.environ.get("NN_PUBLIC_ORIGIN") or "https://nextnearby.onrender.com"
+OWNER=os.environ.get("NN_OWNER_ORIGIN") or "https://nextnearby-traffic.onrender.com"
+if BASE not in ("https://nextnearby.onrender.com","https://explorenextnearby.com") or OWNER not in ("https://nextnearby-traffic.onrender.com","https://owner.explorenextnearby.com"):
+    raise ValueError("Invalid deployment origin")
 CHECKS=[("radar","/radar/","html"),("centers","/centers/","html"),("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml"),("nearby","/nearby/","html"),("real estate","/real-estate/","html"),("business data","/business-verification/registry.json","registry"),("map data","/map/projects.json","map")]
 
 def validate(kind, raw, today):
@@ -99,7 +103,7 @@ def check(name,path,kind,fetch=None,sleep=time.sleep):
 
 def collector_check(request=urlopen):
     # Only the existing no-write CORS check. Never generate traffic to test health.
-    url="https://nextnearby-traffic.onrender.com/check"
+    url=OWNER+"/check"
     probe=Request(url,data=b"check",headers={"Origin":BASE,"Content-Type":"text/plain"})
     try:
         with request(probe,timeout=45) as response:
