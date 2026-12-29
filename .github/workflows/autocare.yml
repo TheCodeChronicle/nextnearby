@@ -42,4 +42,6 @@ jobs:
             traffic
       - name: Check production reports without private access
         if: steps.worker.outputs.confirmed != 'yes'
+        env:
+          NN_PUBLIC_ORIGIN: ${{ vars.NN_PUBLIC_ORIGIN || 'https://nextnearby.onrender.com' }}
         run: node tools/autocare_readonly.mjs
