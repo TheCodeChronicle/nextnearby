@@ -13,7 +13,7 @@
       card.hidden=!normalize(card.dataset.search).includes(query)||(coverage&&coverage.value==="active"&&card.dataset.coverage!=="active");
       if(!card.hidden)count++;
     }
-    document.getElementById("count").textContent=count+" matching locations";
+    document.getElementById("count").textContent=document.documentElement.lang.startsWith("es")?"Localidades encontradas: "+count:count+" matching locations";
   };
   input.addEventListener("input",filter);
   coverage?.addEventListener("change",filter);
