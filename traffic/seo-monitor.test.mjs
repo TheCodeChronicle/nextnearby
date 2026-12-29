@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {dailyPaths,expandedPaths,indexingAction,sitemapPaths,inventoryBatch,mergeInventory,inspect,windowPT,monitor,inventoryHistory} from './seo-monitor.mjs';
+import {snapshot,dailyPaths,expandedPaths,indexingAction,sitemapPaths,inventoryBatch,mergeInventory,inspect,windowPT,monitor,inventoryHistory} from './seo-monitor.mjs';
 test('Pacific day boundary, sitemap matching and unavailable inspections',async()=>{
  const now=Date.parse('2026-12-20T02:00:00Z');
  assert.deepEqual(windowPT(now),{start:'2026-06-23',end:'2026-12-19'});
@@ -84,4 +84,40 @@ test('inventory history records daily last-known coverage without treating faile
  assert.deepEqual(inventoryHistory({...base,urls:[{status:429}]},first),first);
  assert.equal(inventoryHistory({...base,inventory:[{verdict:'PASS'}]},first).length,1);
  const next=inventoryHistory({...base,checked:'2026-12-27T12:00:00Z'},first);assert.equal(next.length,2);assert.equal(next[0].day,'2026-12-27');
+});
+
+test('monitor snapshots and canonical inspection stay isolated by property',async t=>{
+ const old=process.env.NN_SUPABASE_URL;process.env.NN_SUPABASE_URL='https://sample.supabase.co';
+ t.after(()=>{if(old===undefined)delete process.env.NN_SUPABASE_URL;else process.env.NN_SUPABASE_URL=old});
+ const properties=[['https://nextnearby.onrender.com/',1],['sc-domain:explorenextnearby.com',2],['https://explorenextnearby.com/',3]];
+ const rows=new Map();
+ const request=async(url,o={})=>{
+  const u=new URL(url);assert.equal(u.pathname,'/rest/v1/nn_seo_monitor');
+  if(o.method==='POST'){const x=JSON.parse(o.body);rows.set(x.id,x);return new Response('')}
+  const id=Number(u.searchParams.get('id').slice(3));return Response.json(rows.has(id)?[rows.get(id)]:[]);
+ };
+ for(const [property,id] of properties){
+  const summary={checked:'2026-12-29T12:00:00Z',property};
+  await snapshot(request,summary,property);
+  assert.equal(rows.get(id).summary.property,property);
+  assert.deepEqual(await snapshot(request,undefined,property),summary);
+  const origin=id===1?property:'https://explorenextnearby.com/';
+  const out=await inspect('synthetic',async(url,o={})=>{
+   const u=new URL(url);
+   if(u.origin===new URL(origin).origin){assert.equal(o.headers,undefined);if(u.pathname==='/sitemap.xml')return new Response('<urlset><url><loc>'+origin+'</loc></url></urlset>');return Response.json({})}
+   assert.equal(o.headers.Authorization,'Bearer synthetic');
+   if(u.hostname==='searchconsole.googleapis.com'){
+    const body=JSON.parse(o.body);assert.equal(body.siteUrl,property);assert.equal(body.inspectionUrl,origin);
+    return Response.json({inspectionResult:{indexStatusResult:{verdict:'PASS',googleCanonical:origin}}});
+   }
+   assert(u.pathname.startsWith('/webmasters/v3/sites/'+encodeURIComponent(property)));
+   return Response.json({permissionLevel:'siteOwner',sitemap:[{path:origin+'sitemap.xml'}]});
+  },0,[],property);
+  assert.equal(out.sitemap.path,origin+'sitemap.xml');assert.equal(out.urls.length,1);assert.equal(out.urls[0].diagnostic.kind,'indexed');
+ }
+ assert.equal(rows.size,3);
+ let calls=0;const forbidden=()=>{calls++;throw Error('unexpected request')};
+ await assert.rejects(snapshot(forbidden,undefined,'https://unapproved.example/'),/unsupported property/);
+ await assert.rejects(inspect('synthetic',forbidden,0,[],'https://unapproved.example/'),/unsupported property/);
+ assert.equal(calls,0);
 });
