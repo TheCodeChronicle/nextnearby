@@ -95,7 +95,7 @@ async function report(){
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
  result.monitor=selected===property?await monitor(d.access_token,request,counts).catch(()=>null):null;
  // Independent of inspections, so a cached or failed inspection run does not block history.
- result.history=selected===property?await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0})):{status:'migration_pending',saved:0};
+ result.history=await collectHistory(d.access_token,request,Date.now(),process.env,selected).catch(()=>({status:'unavailable',saved:0}));
  return result;
 }
 let collecting=null;
