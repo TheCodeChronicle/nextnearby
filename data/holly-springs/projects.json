@@ -2447,10 +2447,10 @@
   "pn:25-rez-12": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2025-11-26",
       "completed": null,
       "construction_start": null,
-      "proposed": "2025-11-26"
+      "proposed": null
     },
     "description": "Conditional zoning district for 7.95 acres from RR rural residential to BRT-CD business and industrial located at 4917 Friendship Road.",
     "first_seen": "2026-12-02",
@@ -2470,9 +2470,9 @@
     "needs_hearing": "Yes",
     "non_res_sq_ft": null,
     "number": "25-REZ-12",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-29",
     "type": "Commercial"
   },
   "pn:25-rez-13": {

@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-28",
+  "agenda_checked": "2026-12-29",
   "agenda_errors": 0,
   "agenda_result_count": 20,
-  "agenda_success": "2026-12-28",
+  "agenda_success": "2026-12-29",
   "agendas": {
     "cc645": {
       "baseline": true,
@@ -642,10 +642,18 @@
       "time": "19:00",
       "title": "Town Council Business Meeting",
       "url": "https://hollyspringsnc.portal.civicclerk.com/event/832/files"
+    },
+    {
+      "board": "Planning Board",
+      "canceled": false,
+      "date": "2027-04-27",
+      "time": "19:00",
+      "title": "Planning Board",
+      "url": "https://hollyspringsnc.portal.civicclerk.com/event/663/files"
     }
   ],
-  "project_checked": "2026-12-28",
+  "project_checked": "2026-12-29",
   "project_coverage": "available",
-  "project_success": "2026-12-28",
+  "project_success": "2026-12-29",
   "review_conflicts": []
 }
