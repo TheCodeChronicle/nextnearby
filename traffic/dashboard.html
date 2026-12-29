@@ -460,10 +460,10 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <form id="challenge" method="post" hidden>
 <div id="enroll" hidden>
 <img width="200" height="200" id="authQR" alt="Scan with your authenticator">
-<details><summary>Set up on this phone</summary><p>Enter this setup key in your authenticator. Keep it private.</p><code id="manualSetup"></code></details>
+<details open><summary>Set up in Apple Passwords</summary><p>On iPhone, touch and hold the QR code and choose Add Verification in Passwords if offered. Otherwise, select and copy the setup key below. In Passwords, open your NextNearby login, tap Edit, then Set Up Code and use the setup key. Keep it private.</p><code id="manualSetup"></code><p id="setupCopyStatus" role="status"></p></details>
 </div>
 <label>Authenticator code<input id="ownerCode" aria-describedby="codeHelp" enterkeyhint="done" autocomplete="one-time-code" inputmode="numeric" pattern="[0-9]{6}" minlength="6" required></label>
-<button>Verify code</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint" id="codeHelp">Verification starts automatically when you enter six digits.</p><ol class="auth-app-hint"><li>Open Google Authenticator from your Home Screen or App Switcher.</li><li>Copy the NextNearby code.</li><li>Return here and tap Paste verification code.</li></ol><p class="auth-app-hint">If your code is saved in Apple Passwords, use the keyboard’s verification-code suggestion.</p><details><summary>Replacing your phone?</summary><p class="auth-app-hint">Transfer your authenticator account using your authenticator app before erasing your old phone. Verify access on the new phone first. If you have lost access, use the established owner recovery process; password recovery alone does not reset your authenticator.</p></details></form>
+<button>Verify code</button><button type="button" id="copySetupKey" hidden>Copy setup key</button><button type="button" id="pasteAuthenticator" class="auth-app-link">Paste verification code</button><p class="auth-app-hint" id="codeHelp">Verification starts automatically when you enter six digits.</p><ol class="auth-app-hint"><li>Open Apple Passwords or your current authenticator.</li><li>Copy the NextNearby code.</li><li>Return here and tap Paste verification code.</li></ol><p class="auth-app-hint">If your code is saved in Apple Passwords, use the keyboard’s verification-code suggestion.</p><details><summary>Replacing your phone?</summary><p class="auth-app-hint">Transfer your authenticator account using your authenticator app before erasing your old phone. Verify access on the new phone first. If you have lost access, use the established owner recovery process; password recovery alone does not reset your authenticator.</p></details></form>
 <form id="resetPassword" method="post" hidden>
 <label>New password<input type="password" id="newPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
 <label>Confirm new password<input type="password" id="repeatPassword" autocomplete="new-password" minlength="15" maxlength="256" required></label>
@@ -2785,7 +2785,7 @@ function authScreen(mode,heading,hint){
  el('authMessage').textContent='';
 }
 function clearSetup(){
- el('authQR').removeAttribute('src');el('manualSetup').textContent='';el('enroll').hidden=true;
+ el('authQR').removeAttribute('src');el('manualSetup').textContent='';el('enroll').hidden=true;el('copySetupKey').hidden=true;el('setupCopyStatus').textContent='';
  el('ownerCode').value='';
 }
 async function sendAuth(path,body={},proof=attempt||token){
@@ -2928,7 +2928,7 @@ async function submitAuth(path,form,data){
    authScreen('challenge',reply.setup?'Set up two-factor login':'Verify your identity',reply.setup?'Scan this code with your authenticator, then enter the six-digit code.':'Enter the six-digit code from your authenticator.');
    if(reply.setup){
     el('enroll').hidden=false;
-    el('manualSetup').textContent=reply.setup.secret;
+    el('manualSetup').textContent=reply.setup.secret;el('copySetupKey').hidden=false;
     const qr=reply.setup.qr||'';
     el('authQR').hidden=!qr;
     if(qr)el('authQR').src=qr.startsWith('data:image/')?qr:'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(qr);
@@ -2983,6 +2983,17 @@ function submitCompleteCode(){
  form.requestSubmit();
 }
 el('ownerCode').oninput=submitCompleteCode;
+el('copySetupKey').onclick=async()=>{
+ const currentAttempt=attempt;
+ const key=el('manualSetup').textContent;
+ if(!currentAttempt||!key||el('enroll').hidden||el('challenge').hidden)return;
+ try{
+  await navigator.clipboard.writeText(key);
+  if(attempt===currentAttempt&&!el('enroll').hidden)el('setupCopyStatus').textContent='Setup key copied. Paste it into Apple Passwords.';
+ }catch{
+  if(attempt===currentAttempt&&!el('enroll').hidden)el('setupCopyStatus').textContent='Touch and hold the setup key to copy it.';
+ }
+};
 el('pasteAuthenticator').onclick=async()=>{
  const currentAttempt=attempt;
  if(el('challenge').hidden||!currentAttempt||el('challenge').querySelector('button').disabled)return;
