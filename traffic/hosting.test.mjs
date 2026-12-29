@@ -51,3 +51,29 @@ test('Hostinger accepts exact public domains while preserving Google and Render 
   `],{cwd:fileURLToPath(new URL('.',import.meta.url)),env});
  }
 });
+
+test('Google Domain property stays separate from the URLs inspected and fetched',()=>{
+ execFileSync(process.execPath,['--input-type=module','-e',`
+  import assert from 'node:assert/strict';
+  import {inspect} from './seo-monitor.mjs';
+  import {collectHistory} from './seo-history.mjs';
+  const calls=[];
+  const request=async(url,opts={})=>{
+   calls.push({url,opts});
+   if(url.endsWith('/sitemap.xml'))return new Response('<urlset><loc>https://explorenextnearby.com/apex/</loc></urlset>');
+   if(url.startsWith('https://db.example/'))return Response.json([]);
+   return Response.json({});
+  };
+  await inspect('fixture',request);
+  await collectHistory('fixture',request,Date.now(),{NN_SUPABASE_URL:'https://db.example',NN_SUPABASE_SECRET:'fixture'});
+  const api=calls.filter(c=>c.url.startsWith('https://www.googleapis.com/'));
+  assert.ok(api.some(c=>c.url.endsWith('/searchAnalytics/query')));
+  assert.ok(api.every(c=>c.url.includes('/sites/sc-domain%3Aexplorenextnearby.com')));
+  const inspections=calls.filter(c=>c.url.includes('urlInspection')).map(c=>JSON.parse(c.opts.body));
+  assert.equal(inspections.length,1);
+  assert.equal(inspections[0].siteUrl,'sc-domain:explorenextnearby.com');
+  assert.equal(inspections[0].inspectionUrl,'https://explorenextnearby.com/apex/');
+  assert.ok(calls.every(c=>c.url.startsWith('https://')&&!c.url.includes('onrender.com')));
+  assert.ok(calls.filter(c=>c.url.startsWith('https://explorenextnearby.com/')).every(c=>!c.opts.headers));
+ `],{cwd:fileURLToPath(new URL('.',import.meta.url)),env:{...process.env,NN_SEARCH_PROPERTY:'sc-domain:explorenextnearby.com'}});
+});

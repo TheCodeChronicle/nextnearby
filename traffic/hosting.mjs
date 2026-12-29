@@ -15,5 +15,10 @@ if (hostingerOwner || publicOrigin === production) {
   publicOrigins.add('https://www.explorenextnearby.com');
 }
 // Search Console property remains independent of the hosting migration.
-export const searchProperty = httpsOrigin(process.env.NN_SEARCH_PROPERTY, 'https://nextnearby.onrender.com') + '/';
+const selected = process.env.NN_SEARCH_PROPERTY;
+const domainProperty = 'sc-domain:explorenextnearby.com';
+export const searchProperty = selected === domainProperty ? domainProperty
+  : httpsOrigin(selected, 'https://nextnearby.onrender.com') + '/';
+// Google uses a property identifier for API calls and an HTTPS URL for individual pages.
+export const searchBase = searchProperty === domainProperty ? production + '/' : searchProperty;
 export const analyticsOrigins = new Set(['https://thecodechronicle.github.io', 'https://nextnearby.onrender.com', ...publicOrigins]);

@@ -1,4 +1,4 @@
-import {ownerOrigin,searchProperty as property} from './hosting.mjs';
+import {ownerOrigin,searchBase,searchProperty as property} from './hosting.mjs';
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
 import {collectHistory,readHistory} from './seo-history.mjs';
 import {compare,gaps} from './seo-compare.mjs';
@@ -137,7 +137,7 @@ export async function google(req,res){
   const options=await body(req);
   // A failed read is itself reported as an alert.
   const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null),
-   request(property+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+   request(searchBase+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
   return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){

@@ -1,8 +1,8 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
-import {publicOrigin,searchProperty} from './hosting.mjs';
-const base=searchProperty;
-const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
+import {publicOrigin,searchProperty,searchBase} from './hosting.mjs';
+const base=searchBase;
+const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(searchProperty);
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
 const canonical=s=>{try{const u=new URL(s);return u.origin+u.pathname.slice(0,180)}catch{return null}};
@@ -126,7 +126,7 @@ export async function inspect(access,request,now=Date.now(),prior=[]){
  summary.urls=[];
  for(let offset=0;offset<paths.length;offset+=4){
  const batch=await Promise.all(paths.slice(offset,offset+4).map(async path=>{
- const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:base,languageCode:'en-US'});
+ const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:searchProperty,languageCode:'en-US'});
  const x=r.value?.inspectionResult?.indexStatusResult||{};
  return {path:'/'+path,status:r.status,verdict:safe(x.verdict),coverage:safe(x.coverageState),crawl:safe(x.lastCrawlTime),fetch:safe(x.pageFetchState),robots:safe(x.robotsTxtState),indexing:safe(x.indexingState),google:canonical(x.googleCanonical),declared:canonical(x.userCanonical)};
  }));

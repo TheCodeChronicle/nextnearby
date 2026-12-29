@@ -1,6 +1,7 @@
 // NN-SEO-30/31. Alerts and a report from already stored data. Never calls Google.
 import {compare} from './seo-compare.mjs';
-const DAY=86400000,site='https://nextnearby.onrender.com';
+import {searchBase} from './hosting.mjs';
+const DAY=86400000,site=new URL(searchBase).origin;
 const bound=(v,low,high,fallback)=>Number.isFinite(v)?Math.min(high,Math.max(low,v)):fallback;
 // Pages that had an indexed verdict and no longer do; kept until they pass again.
 export function lostPages(prior,urls,checked){

@@ -1,6 +1,7 @@
 // NN-SEO-24. One row per Google reporting day (Pacific), so periods can be added without overlap.
 // Stores bounded aggregate query/page rows only; no visitor identifiers.
-const property=encodeURIComponent('https://nextnearby.onrender.com/');
+import {searchProperty} from './hosting.mjs';
+const property=encodeURIComponent(searchProperty);
 const endpoint='https://www.googleapis.com/webmasters/v3/sites/'+property+'/searchAnalytics/query';
 export const RETAIN_DAYS=180,BACKFILL_DAYS=90,PER_RUN=5,TOP_ROWS=50,SETTLE_DAYS=3,EMPTY_FINAL_DAYS=10,MAX_ATTEMPTS=10;
 export function daysBefore(now,n){
