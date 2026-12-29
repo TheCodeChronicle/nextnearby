@@ -54,3 +54,20 @@ test('reject login or wrong jurisdiction pages',async()=>{
   assert.equal((await checkReference(ref,async()=>new Response(body,{headers:{'Content-Type':'text/html'}}))).valid,valid);
  }
 });
+
+test('owner priorities retain evidence, separate addresses and the original state',async()=>{
+ const {ownerActions}=await import('./autocare.mjs');
+ const rows=[{kind:'source',id:'A',detail:'not_connected'},
+  {kind:'possible_duplicate_location',id:'Shop · Suite 1'},
+  {kind:'possible_duplicate_location',id:'Shop · Suite 2'},
+  {kind:'source',id:'B',detail:'source_error',links:['https://example.org/1']},
+  {kind:'source',id:'B',detail:'HTTP 403',links:['https://example.org/2']},
+  {kind:'project_date_conflict',id:'P'}];
+ const before=structuredClone(rows);
+ const result=ownerActions(rows);
+ assert.deepEqual(rows,before);
+ assert.deepEqual(result.map(r=>r.priority),[0,0,1,1,2]);
+ assert.equal(result[0].links.length,2);
+ assert.match(result[0].detail,/source_error.*403/);
+ assert.deepEqual(ownerActions(),[]);
+});

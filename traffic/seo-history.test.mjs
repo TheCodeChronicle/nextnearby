@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {collectHistory,missingDays,daysBefore,compact,PER_RUN} from './seo-history.mjs';
+import {readHistory,collectHistory,missingDays,daysBefore,compact,PER_RUN} from './seo-history.mjs';
 const env={NN_SUPABASE_URL:'https://sample.supabase.co',NN_SUPABASE_SECRET:'synthetic'};
 const now=Date.parse('2026-12-27T20:00:00Z');
 function fake({table=true,google=200,rows=[{keys:['a'],clicks:1,impressions:4,position:2}],persist=true}={}){
@@ -53,4 +53,39 @@ test('empty detail arrays stay empty even if Google has property totals for that
  await collectHistory('t',request,now,env);
  assert.deepEqual(f.db.get(daysBefore(now,4)).pages,[]);
  assert.deepEqual(f.db.get(daysBefore(now,5)).queries,[]);
+});
+
+test('each supported property uses its own history table and Google endpoint',async()=>{
+ const properties=[
+  ['https://nextnearby.onrender.com/','nn_seo_daily'],
+  ['sc-domain:explorenextnearby.com','nn_seo_daily_domain'],
+  ['https://explorenextnearby.com/','nn_seo_daily_prefix']
+ ];
+ const tables=new Map();
+ for(const [property,table] of properties){
+  const request=async(url,o={})=>{
+   const u=new URL(url);
+   if(u.hostname==='www.googleapis.com'){
+    assert.equal(u.pathname,'/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query');
+    return Response.json({rows:[{keys:[property],clicks:1,impressions:2,position:1}]});
+   }
+   assert.equal(u.hostname,'sample.supabase.co');
+   assert.equal(u.pathname,'/rest/v1/'+table);
+   if(!tables.has(table))tables.set(table,new Map());
+   const rows=tables.get(table);
+   if(o.method==='POST'){const row=JSON.parse(o.body);rows.set(row.day,row);return new Response('')}
+   if(o.method==='DELETE')return new Response('');
+   const day=u.searchParams.get('day')?.slice(3);
+   return Response.json([...rows.values()].filter(x=>!day||x.day===day));
+  };
+  assert.equal((await collectHistory('synthetic',request,now,env,property)).saved,PER_RUN);
+  const rows=await readHistory(request,env,property);
+  assert.equal(rows.length,PER_RUN);
+  assert(rows.every(x=>x.queries[0].name===property&&x.pages[0].name===property));
+ }
+ assert.equal(tables.size,3);
+ let calls=0;const forbidden=()=>{calls++;throw Error('unexpected request')};
+ await assert.rejects(collectHistory('synthetic',forbidden,now,env,'https://unapproved.example/'),/unsupported property/);
+ await assert.rejects(readHistory(forbidden,env,'https://unapproved.example/'),/unsupported property/);
+ assert.equal(calls,0);
 });

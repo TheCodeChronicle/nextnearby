@@ -71,6 +71,14 @@
   const count=el.id==="result-count"&&text.match(/^(\d+) matching records · showing (\d+)$/);
   const watch=el.matches('#watch-list article > p')&&text.match(/^(\d+) matching · (\d+) new or updated$/);
   let translation=watch?watch[1]+" coincidencias · "+watch[2]+" registros nuevos o actualizados":count?count[1]+" registros encontrados · se muestran "+count[2]:null;
+  if(el.closest('.nn-town-local')){
+   translation=text.replace(/^About (.+)$/,'Acerca de $1')
+    .replace(/^([0-9,]+) residents/,'$1 habitantes')
+    .replace(/^(\d+) recorded businesses · (\d+) listed as open$/,'$1 negocios registrados · $2 figuran como abiertos')
+    .replace(/^Past target — confirm:/,'Fecha pasada por confirmar:')
+    .replace(/^Reported target:/,'Fecha prevista:');
+   if(translation===text)translation=null;
+  }
   const stage=text.toLowerCase();
   if(!translation&&Object.hasOwn(ui,text))translation=ui[text];
   if(!translation&&Object.hasOwn(stages,stage))translation=stages[stage];
@@ -147,7 +155,10 @@
   b.style.cssText='font:inherit;border:1px solid currentColor;border-radius:24px;min-width:48px;min-height:44px;padding:4px 10px;cursor:pointer';
   b.onclick=()=>{
    save(code);pref=code;
-   if(paired&&code!==native&&code!==lang){
+   // Translate the current form without persisting private drafts in URLs or storage.
+   const editing=native==='en'&&document.querySelector('#inquiry')&&
+    ['company','site','listing','change','file'].some(id=>document.getElementById(id)?.value);
+   if(paired&&!editing&&code!==native&&code!==lang){
     const query=document.querySelector('#query');
     if(query)try{sessionStorage.setItem('nn-directory-switch',JSON.stringify([location.pathname.replace(/^\/es\//,'/'),query.value,document.querySelector('#county-coverage')?.value]))}catch{}
     const url=new URL(document.querySelector('link[hreflang="'+code+'"]').href);

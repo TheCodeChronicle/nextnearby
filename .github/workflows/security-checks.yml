@@ -26,3 +26,4 @@ jobs:
         run: |
           node build-static.mjs
           python3 verify_discovery.py
+          python3 -m unittest test_release_integrity test_signal_history

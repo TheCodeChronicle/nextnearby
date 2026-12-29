@@ -610,8 +610,19 @@
   more.hidden=limit>=matches.length;
  }
  try{
-  const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
-  rows=await res.json();
+  const feed=document.documentElement.dataset.searchFeed;
+  let packed;
+  if(feed&&window.DecompressionStream){
+   try{
+    const response=await fetch(feed,{cache:'no-cache'});
+    if(response.ok)packed=await new Response(response.body.pipeThrough(new DecompressionStream('gzip'))).json();
+   }catch{ /* Use the standard index below. */ }
+  }
+  if(Array.isArray(packed)&&packed.length)rows=packed;
+  else{
+   const res=await fetch("projects.json");if(!res.ok)throw Error("Unavailable");
+   rows=await res.json();
+  }
   for(const row of rows)row.stage=normalizeStage(row.stage);
   index=rows.map(r=>fold([keywords[r.group],...(r.business_categories||[]).map(k=>keywords[k]),window.nnStageLabels?.[r.stage],r.name,r.description,r.town,r.county,r.stage,r.township?r.township+" Township":"",...(r.businesses||[]).flatMap(b=>[b.name,b.location,b.center,b.site])].join(" ")));
   byId("intel")?.addEventListener("toggle",insights);

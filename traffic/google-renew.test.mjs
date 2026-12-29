@@ -12,6 +12,7 @@ test('only a rejected grant can be replaced, after proving property access',asyn
  let saved=seal('old'),writes=0,reason='temporary',allowed=false;
  const json=(data,status=200)=>Response.json(data,{status});
  t.mock.method(globalThis,'fetch',async(url,opts)=>{
+  if(url.endsWith('/webmasters/v3/sites'))return json({siteEntry:[{siteUrl:'https://nextnearby.onrender.com/',permissionLevel:allowed?'siteOwner':'siteUnverifiedUser'}]});
   if(url.includes('/nn_google_token')){
    if(opts.method==='GET')return json([{payload:saved}]);
    assert.equal(opts.method,'POST');writes++;saved=JSON.parse(opts.body).payload;return json({});
@@ -23,7 +24,7 @@ test('only a rejected grant can be replaced, after proving property access',asyn
   return json({refresh_token:'replacement',access_token:'test',scope:'https://www.googleapis.com/auth/webmasters.readonly'});
  });
  async function call(path,state){
-  const req={url:'/google/'+path,headers:{cookie:'nn_google_state='+state}};
+  const req={url:'/google/'+path,async *[Symbol.asyncIterator](){},headers:{cookie:'nn_google_state='+state}};
   const res={writeHead(status,headers){this.status=status;this.headers=headers},setHeader(){},end(s){this.data=s&&JSON.parse(s)}};
   if(state)await callback(req,res);else await google(req,res);
   return res;

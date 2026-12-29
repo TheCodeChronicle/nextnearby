@@ -8,6 +8,14 @@ import {configured} from './vault.mjs';
 const scope='https://www.googleapis.com/auth/webmasters.readonly';
 const redirect='https://nextnearby-traffic.onrender.com/google/callback';
 const property='https://nextnearby.onrender.com/';
+const primaryProperty='sc-domain:explorenextnearby.com';
+const allowedProperties=[primaryProperty,'https://explorenextnearby.com/',property];
+async function discoverProperties(access){
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites',{headers:{Authorization:'Bearer '+access}});
+ if(!r.ok)throw Error('property discovery');
+ const entries=(await r.json()).siteEntry||[];
+ return allowedProperties.filter(p=>entries.some(e=>e.siteUrl===p&&['siteOwner','siteFullUser','siteRestrictedUser'].includes(e.permissionLevel)));
+}
 const states=new Map();
 let rejectedIV=null;
 let cached=null,inflight=null,busy=false;
@@ -52,16 +60,13 @@ export async function callback(req,res){
  try{const d=await exchange({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:v.verifier});
  if(typeof d.refresh_token!=='string'||!d.scope?.split(' ').includes(scope))throw Error('scope');
  if(v.renewIV){
-  const site=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property),{headers:{Authorization:'Bearer '+d.access_token}});
-  if(!site.ok)throw Error('property');
-  const proof=await site.json();
-  if(proof.siteUrl!==property||!['siteOwner','siteFullUser','siteRestrictedUser'].includes(proof.permissionLevel))throw Error('property');
+  if(!(await discoverProperties(d.access_token)).length)throw Error('property');
   if((await db())?.iv!==v.renewIV||rejectedIV!==v.renewIV)throw Error('changed');
  }
  await db('POST',seal(d.refresh_token));rejectedIV=null;cached=null;finish(true);
  }catch{finish(false)}finally{busy=false}
 }
-async function report(){
+async function report(preferred){
  const payload=await db();if(!payload)return null;
  let d;
  try{
@@ -71,11 +76,14 @@ async function report(){
   if(e.message==='renew'){rejectedIV=payload.iv;cached=null}
   throw e;
  }
- const result={...windowPT(),property,updated:new Date().toISOString(),failures:{}};
+ const available=await discoverProperties(d.access_token);
+ if(!available.length||(preferred&&!available.includes(preferred)))throw Error('property');
+ const selected=preferred||available[0];
+ const result={...windowPT(),property:selected,availableProperties:available,updated:new Date().toISOString(),failures:{}};
  await Promise.all([['dates',['date']],['queries',['query']],['pages',['page']],['queryPages',['query','page']]].map(async ([key,dimensions])=>{
  result[key]=[];
  try{
- const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions,rowLimit:key==='dates'?180:key==='queryPages'?500:250,dataState:'all',type:'web'})});
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(selected)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions,rowLimit:key==='dates'?180:key==='queryPages'?500:250,dataState:'all',type:'web'})});
  if(!r.ok){result.failures[key]=r.status;return}
  const data=await r.json();
  if(key==='dates')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
@@ -83,17 +91,17 @@ async function report(){
  }catch{result.failures[key]='unavailable'}
  }));
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
- result.monitor=await monitor(d.access_token,request,counts).catch(()=>null);
+ result.monitor=await monitor(d.access_token,request,counts,selected).catch(()=>null);
  // Independent of inspections, so a cached or failed inspection run does not block history.
- result.history=await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0}));
+ result.history=await collectHistory(d.access_token,request,Date.now(),process.env,selected).catch(()=>({status:'unavailable',saved:0}));
  return result;
 }
 let collecting=null;
 // Runs on its own token exchange, so history does not wait for the inspection snapshot to expire.
-function history(){
+function history(preferred){
  if(!collecting)collecting=(async()=>{
   const payload=await db();if(!payload)return {status:'disconnected',saved:0};
-  try{return await collectHistory((await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token,request)}
+  try{const access=(await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token;const available=await discoverProperties(access);if(!available.length||(preferred&&!available.includes(preferred)))return {status:'property_unavailable',saved:0};return await collectHistory(access,request,Date.now(),process.env,preferred||available[0])}
   catch(e){if(e.message==='renew'){rejectedIV=payload.iv;cached=null}return {status:e.message==='renew'?'renew':'unavailable',saved:0}}
  })().catch(()=>({status:'unavailable',saved:0})).finally(()=>{collecting=null});
  return collecting;
@@ -106,7 +114,7 @@ export async function checkSEO(){
  if(!ready())return {status:'unconfigured'};
  if(busy||inflight)return {status:'busy'};
  try{
- const previous=await snapshot(request).catch(()=>null);
+ const previous=await snapshot(request,undefined,cached?.data?.property||primaryProperty).catch(()=>null);
  if(busy||inflight)return {status:'busy'};
  if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history()).status};
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
@@ -123,20 +131,25 @@ export async function google(req,res){
  try{
  if(req.url==='/google/status'){
   const saved=await db();
-  return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property});
+  return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property:cached?.data?.property||primaryProperty,availableProperties:cached?.data?.availableProperties||[]});
  }
  if(req.url==='/google/history'){
   const options=await body(req);
-  const collection=options.collect===true?await history():undefined;
-  const rows=await readHistory(request);
+  const selected=options.property||cached?.data?.property||primaryProperty;
+  if(!allowedProperties.includes(selected)||(options.property&&!cached?.data?.availableProperties?.includes(selected)))return reply(403,{error:'Property not authorized'});
+  const collection=options.collect===true?await history(selected):undefined;
+  const rows=await readHistory(request,process.env,selected);
   const empty=rows.filter(r=>!r.queries?.length&&!r.pages?.length).map(r=>r.day).sort();
   return reply(200,{collection,gaps:gaps(rows),empty,...compare(rows,options)});
  }
  if(req.url==='/google/insights'){
   const options=await body(req);
   // A failed read is itself reported as an alert.
-  const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null),
-   request(property+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  const selected=options.property||cached?.data?.property||primaryProperty;
+  if(!allowedProperties.includes(selected)||(options.property&&!cached?.data?.availableProperties?.includes(selected)))return reply(403,{error:'Property not authorized'});
+  const origin=selected===property?property:'https://explorenextnearby.com/';
+  const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request,undefined,selected).catch(()=>null),readHistory(request,process.env,selected).catch(()=>null),
+   request(origin+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
   return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){
@@ -156,12 +169,16 @@ export async function google(req,res){
  try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}rejectedIV=null;cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
  }
  if(req.url==='/google/report'){
+ const options=await body(req);
+ const preferred=options.property||undefined;
+ if(preferred&&!allowedProperties.includes(preferred))return reply(400,{error:'Unsupported property'});
  if(busy)return reply(409,{});
  if(inflight)await inflight;
- if(!cached||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
- if(!inflight)inflight=report().then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
+ if(!cached||(preferred&&cached.data?.property!==preferred)||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
+ if(!inflight)inflight=report(preferred).then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  await inflight;
  }
+ if(preferred&&cached?.data?.property!==preferred)return reply(409,{error:'Property report unavailable'});
  return reply(200,{connected:!!cached.data,report:cached.data});
  }
  return reply(404,{});

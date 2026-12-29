@@ -4,6 +4,13 @@ export const stages=JSON.parse(readFileSync('es-stages.json'));
 export const ui=JSON.parse(readFileSync('es-ui.json'));
 
 export function installLanguages(){
+ const profiles=JSON.parse(readFileSync('town-identity.json')).towns;
+ for(const row of Object.values(profiles)){
+  for(const field of ['history','editorialTagline']){
+   if(!row[field]||!row[field+'Es'])throw new Error('Incomplete town profile: '+row.editorialTagline);
+   ui[row[field]]=row[field+'Es'];
+  }
+ }
  const source=readFileSync('language.js','utf8');
  writeFileSync('docs/nn-language.js',source.replace('/*patterns*/',()=>formatSpanish.toString()).replace('/*catalog*/{}',()=>JSON.stringify({ui,stages})));
 }

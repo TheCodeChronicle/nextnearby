@@ -100,6 +100,7 @@ jobs:
       - run: python qa_search.py
       - run: python qa_portal.py
       - run: node build-static.mjs && python qa_project_desktop.py chromium && python qa_local.py chromium && python qa_value.py chromium
+      - run: python qa_town_release.py
 
   webkit-map:
     runs-on: ubuntu-24.04

@@ -96,7 +96,7 @@ def generate(root=ROOT):
     (folder / "projects.json").write_text(json.dumps(rows, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     # Keep homepage update semantics identical to the full search index.
     tracking_fields = ("id", "name", "town", "county", "slug", "group",
-                       "business_categories", "stage", "description", "opening_source")
+                       "business_categories", "stage", "description", "opening_source", "record_source", "action_source", "opening")
     tracking = [{key: row[key] for key in tracking_fields if key in row} for row in rows]
     (folder / "tracking.json").write_text(json.dumps(tracking, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     options = "".join(f'<option value="{key}">{label}</option>' for key,label in CATEGORIES.items())

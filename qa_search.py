@@ -23,7 +23,7 @@ from pathlib import Path
 os.chdir(Path(__file__).resolve().parent/'docs')
 projects=json.loads(Path('search/projects.json').read_text())
 tracking=json.loads(Path('search/tracking.json').read_text())
-tracking_fields={"id","name","town","county","slug","group","business_categories","stage","description","opening_source"}
+tracking_fields={"id","name","town","county","slug","group","business_categories","stage","description", "opening_source", "record_source", "action_source", "opening"}
 assert tracking==[{k:v for k,v in row.items() if k in tracking_fields} for row in projects]
 assert Path('search/tracking.json').stat().st_size < Path('search/projects.json').stat().st_size
 
@@ -56,7 +56,8 @@ with sync_playwright() as p:
   a.goto(f'http://127.0.0.1:{srv.server_port}/')
   assert a.locator("#home-updates").is_hidden()
   a.locator("#nn-list .nn-home-card").first.wait_for(state="visible",timeout=30000)
-  assert a.evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.endsWith('/search/projects.json')).length") == 1
+  assert a.evaluate("performance.getEntriesByType('resource').filter(r=>new URL(r.name).pathname.endsWith('/search/projects.json')).length") == 0
+  assert a.evaluate("performance.getEntriesByType('resource').some(r=>new URL(r.name).pathname.endsWith(document.documentElement.dataset.homeFeed?'/home-feed.bin':'/search/tracking.json'))")
   assert a.evaluate("document.documentElement.scrollWidth") <= width+1
   base=f"http://127.0.0.1:{srv.server_port}"
   probe=b.new_page(viewport={"width":width,"height":820})
@@ -102,6 +103,8 @@ with sync_playwright() as p:
   probe.locator('#map-list a:text("Great Clips")').first.wait_for()
   assert probe.locator("#map-list .map-actions").count()==0
   probe.goto(base+"/business-verification/?town=Sanford&q=Dutch+Bros")
+  details=probe.locator("#directory article:visible details:not([open])").filter(has=probe.locator("a:text('View map')"))
+  if details.count():details.first.locator(":scope > summary").click()
   probe.locator("#directory article:visible a:text('View map')").click()
   probe.locator('#map-list a:text("Dutch Bros Coffee")').first.wait_for()
   assert "Adams Crossing" in probe.locator("#map-list").inner_text()
@@ -359,6 +362,9 @@ with sync_playwright() as p:
   a.locator("#saved-view").select_option("missing")
   assert a.locator("#saved-results article").count()==1
   assert "does not confirm a closure" in a.locator("#saved-results").inner_text()
+  # Keep layout checks independent of the external tile service.
+  a.route("https://tile.openstreetmap.org/**", lambda route: route.fulfill(
+      content_type="image/svg+xml", body='<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" fill="#cde"/></svg>'))
   # Exercise actual Leaflet layout before testing its network-failure fallback.
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#development-map .leaflet-tile-pane img.leaflet-tile",timeout=20000)
@@ -371,7 +377,7 @@ with sync_playwright() as p:
   a.wait_for_selector("#development-map .leaflet-popup")
   if not a.locator("#map-extra-filters").evaluate("e=>e.open"): a.locator("#map-extra-filters summary").click()
   a.locator("#map-reset").click()
-  a.route("https://unpkg.com/**",lambda route:route.abort())
+  a.route("**/vendor/leaflet-*/leaflet.js",lambda route:route.abort())
   a.goto(f'http://127.0.0.1:{srv.server_port}/map/')
   a.wait_for_selector("#map-list button")
   assert a.locator('#map-list a:text("Project source")').first.get_attribute("href").startswith("https://")

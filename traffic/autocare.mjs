@@ -212,6 +212,25 @@ async function sweep(state,db,manual,now){
  }
  return {action:manual?'manual':'scheduled',at,full,daily,issues:state.issues.length,changes,transitions,sourceChanges,summary:due.daily?state.summary:null};
 }
+// Rank the existing incidents for display only. Never approve or merge evidence here.
+export function ownerActions(issues=[]){
+ const rank=row=>{
+  if(row.kind==='source'&&/source_error|HTTP (401|403|429)/.test(row.detail+' '+row.id))return 0;
+  if(['project_date_conflict','possible_status_conflict','duplicate_business_id','duplicate_project_id','SEO'].includes(row.kind))return 0;
+  if(['business_recheck','possible_duplicate_location','linked_status_review'].includes(row.kind))return 1;
+  return 2;
+ };
+ const byKey=new Map();
+ for(const row of issues){
+  const key=JSON.stringify([row.kind,row.id]);
+  const old=byKey.get(key);
+  const priority=Math.min(old?.priority??2,rank(row));
+  byKey.set(key,{...(old||row),priority,
+   detail:[...new Set([old?.detail,row.detail].filter(Boolean))].join(' · '),
+   links:[...new Set([...(old?.links||[]),...(row.links||[])])]});
+ }
+ return [...byKey.values()].sort((a,b)=>a.priority-b.priority||String(a.id).localeCompare(String(b.id)));
+}
 export function autoCare(db){
  let busy=false;
  async function perform(action,input={}){
@@ -227,7 +246,7 @@ export function autoCare(db){
    if(action==='read'){
     const log=await db('nn_autocare_log?select=recorded_at,event&order=revision.desc&limit=48');
     const {snapshot,...publicState}=state;
-    return {status:200,body:{...publicState,revision,busy,next:new Date((Math.floor(now/hour)+1)*hour).toISOString(),log}};
+    return {status:200,body:{...publicState,issues:ownerActions(publicState.issues),revision,busy,next:new Date((Math.floor(now/hour)+1)*hour).toISOString(),log}};
    }
    if(action==='scheduled'&&state.slot===Math.floor(now/hour))return {status:200,body:{status:'already_checked'}};
    if(action!=='scheduled'&&revision!==input.revision)return {status:409};

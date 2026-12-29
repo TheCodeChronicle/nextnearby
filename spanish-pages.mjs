@@ -33,8 +33,11 @@ export function publishSpanish({base,urls,esc,records,projects}){
  }
  for(const row of projects){
   const route='project/'+row.id;
-  if(!urls.has(base+'/'+route+'/')||!(Object.hasOwn(ui,row.description)||formatSpanish(row.description))||!Object.hasOwn(stages,row.stage))continue;
-  details.set(route,{title:row.name+' en '+row.town+', NC',name:row.name,description:'Consulta el proyecto '+row.name+' en '+row.town+', Carolina del Norte. Estado reportado: '+stages[row.stage]+'. Consulta la documentación municipal.'});
+  if(!urls.has(base+'/'+route+'/')||!Object.hasOwn(stages,row.stage))continue;
+  const original=Object.hasOwn(ui,row.description)||formatSpanish(row.description)?null:row.description;
+  const category={homes:'Vivienda',business:'Desarrollo comercial',other:'Desarrollo municipal'}[row.group]||'Proyecto municipal';
+  const summary=category+' en '+row.town+' · Estado registrado: '+stages[row.stage]+'.'+(row.date_conflict?' Las fechas publicadas son contradictorias. Consulta el documento municipal.':'');
+  details.set(route,{original,summary,title:row.name+' en '+row.town+', NC',name:row.name,description:'Consulta el proyecto '+row.name+' en '+row.town+', Carolina del Norte. Estado reportado: '+stages[row.stage]+'. Consulta la documentación municipal.'});
  }
  const routes=['counties',...[...urls].map(u=>new URL(u).pathname.slice(1,-1)).filter(p=>/^counties\/[a-z-]+$/.test(p)),
   ...details.keys(),...['about','accessibility','disclaimer','editorial-standards','data-sources','terms','privacy','faq','contact','advertise'].filter(p=>urls.has(base+'/'+p+'/'))];
@@ -91,6 +94,13 @@ export function publishSpanish({base,urls,esc,records,projects}){
    .replace('</head>',()=>'<title>'+esc(meta)+'</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+es+'">'+links+
     '<meta property="og:title" content="'+esc(meta)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+es+'"><meta property="og:locale" content="es_US"><meta property="og:locale:alternate" content="en_US"><meta name="twitter:card" content="summary"><meta name="twitter:title" content="'+esc(meta)+'"><meta name="twitter:description" content="'+esc(description)+'"><script type="application/ld+json">'+JSON.stringify(graph).replaceAll('<','\\u003c')+'</script></head>')
    .replace(/<body\b[^>]*>/i,tag=>tag+'<noscript><a lang="en" href="'+en+'">English</a></noscript>');
+  if(record?.summary){
+   // Keep municipal wording in its source language, outside the generated Spanish summary.
+   html=html.replace(/<p class="nn-summary">.*?<\/p>(?:<small>Case .*?<\/small>)?/s,'');
+   if(record.original){
+    html=html.replace(/<p data-nn-description>.*?<\/p>/s,()=>'<p lang="es">'+esc(record.summary)+'</p><details><summary>Descripción original en inglés</summary><p lang="en" translate="no">'+esc(record.original)+'</p></details>');
+   }
+  }
   if(record){
    html=html.replace('<p data-nn-description>','<p lang="es">').replace('<h1>','<h1 translate="no">').replace('<main>','<main><p lang="es">Se conservan los nombres, las direcciones y las fuentes originales. Algunos detalles solo están disponibles en inglés.</p>');
   }

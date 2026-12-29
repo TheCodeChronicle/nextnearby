@@ -210,12 +210,28 @@ FILTERS = """
 </script>"""
 
 
+def track_transitions(rows, previous, today):
+    """Compare published observations by stable location ID, never by chain name."""
+    old = {row["id"]: row for row in previous}
+    for row in rows:
+        prior = old.get(row["id"])
+        history = list(prior.get("status_history", [])) if prior else []
+        if prior and prior["status"] != row["status"]:
+            history.append({"date": today.isoformat(), "previous_stage": prior["status"],
+                            "stage": row["status"], "event": "Recorded status changed"})
+        row["status_history"] = history
+
+
 def generate(root=ROOT):
     from publish_regions import page
     today = datetime.now(ZoneInfo("America/New_York")).date()
     rows, dev = collect(root, today), developments(root, today)
     out = root/"docs"/"business-verification"
     out.mkdir(parents=True, exist_ok=True)
+    registry = out / "registry.json"
+    previous = json.loads(registry.read_text(encoding="utf-8")) if registry.exists() else {}
+    track_transitions(rows, previous.get("businesses", []), today)
+    track_transitions(dev, previous.get("developments", []), today)
     from business_categories import listing_tags
     (out/"categories.json").write_text(json.dumps({r["id"]:listing_tags(r) for r in rows},sort_keys=True,indent=2)+"\n",encoding="utf-8")
     (out/"registry.json").write_text(json.dumps({"businesses": rows, "developments": dev},
