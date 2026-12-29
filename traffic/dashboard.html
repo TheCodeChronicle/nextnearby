@@ -111,7 +111,7 @@ body:has(#authCard:not([hidden])){padding:clamp(20px,7vh,84px) 16px 36px;backgro
 #seoPanel[data-mode="advanced"] .seo-explanation{display:none}
 #seoMeaning{line-height:1.6}
 .seoChartAxis{display:flex;justify-content:space-between;gap:8px}
-.searchBars.reportedBars{gap:4px}
+.searchBars.reportedBars{gap:4px}.searchChartScroll{overflow-x:auto;max-width:100%;padding-bottom:6px}.searchChartGrid{min-width:100%}.searchChartDates{display:grid;gap:4px;margin-top:6px}.searchChartDates small{text-align:center;font-size:11px;white-space:nowrap;line-height:1.4}
 #seoPanel .reportedBars span{background:#40d9b0}
 #seoPanel .reportedBars button:is(:focus,:hover) span{background:#f6b763}
 @media(max-width:900px){
@@ -1760,19 +1760,24 @@ function drawSearchTrend(series,start,end,trend){
  node('h3',label+' · '+series.length+' reported days',trend);
  const read=node('p',start+' – '+end+' · '+(metric==='position'?'Best position '+fmt(lo):'Peak '+fmt(hi)),trend);
  read.setAttribute('role','status');
- const bars=node('div','',trend);bars.className='searchBars';
  const compact=seoMode==='simple';const span=compact?series.length:Math.round((Date.parse(end)-Date.parse(start))/86400000)+1;
  if(span>1000){node('p','Select a shorter date range to draw the chart.',trend);return}
- bars.style.gridTemplateColumns='repeat('+span+',minmax(0,1fr))';
+ const scroll=node('div','',trend);scroll.className='searchChartScroll';
+ const grid=node('div','',scroll);grid.className='searchChartGrid';grid.style.minWidth='max(100%, '+(span*58)+'px)';
+ const bars=node('div','',grid);bars.className='searchBars';
+ const axis=node('div','',grid);axis.className='searchChartDates';
+ const columns='repeat('+span+',minmax(0,1fr))';bars.style.gridTemplateColumns=columns;axis.style.gridTemplateColumns=columns;
  for(const [i,r] of series.entries()){
  const n=value(r);if(!Number.isFinite(n))continue;
- const b=node('button','',bars);b.style.gridColumn=String(compact?i+1:1+(Date.parse(r.name)-Date.parse(start))/86400000);
+ const column=String(compact?i+1:1+(Date.parse(r.name)-Date.parse(start))/86400000);
+ const date=node('small',new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',timeZone:'UTC'}).format(new Date(r.name+'T00:00:00Z')),axis);date.style.gridColumn=column;date.title=r.name;
+ const b=node('button','',bars);b.style.gridColumn=column;
  const detail=r.name+' · '+label+' '+fmt(n);
  b.title=detail;b.setAttribute('aria-label',detail);
  b.onfocus=b.onclick=b.onmouseenter=()=>{read.textContent=detail};
  const fill=node('span','',b);fill.style.height=(n===0?0:100*n/(hi||1))+'%';
  }
- if(compact){bars.classList.add('reportedBars');const axis=node('div','',trend);axis.className='seoChartAxis';node('small',series[0].name,axis);node('small',series.at(-1).name,axis)}
+ if(compact)bars.classList.add('reportedBars');else axis.style.gap='1px';
  node('small', (compact?'Only reported days are displayed, in date order. Missing days are omitted, not treated as zero. Select a bar for its date and value.':'Select a bar for its value. Gaps indicate missing days. A baseline mark means zero.')+(metric==='position'?' Lower position numbers rank higher.':''),trend);
 }
 el('searchMetric').onchange=seoDraw;
@@ -3103,7 +3108,7 @@ async function restoreOwnerTab(){
  }finally{button.disabled=false}
 }
 el('sessionDiagnosticsRefresh').onclick=showSessionEvents;
-el('sessionDiagnostics').addEventListener('toggle',showSessionEvents);
+el('sessionDiagnostics').ontoggle=showSessionEvents;
 sessionEvent('page-open');
 if(!location.search)showLockReason();
 void restoreOwnerTab();
