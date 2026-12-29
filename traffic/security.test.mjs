@@ -76,12 +76,13 @@ test('scheduled municipal route fails closed without dedicated scheduler credent
  t.after(()=>child.kill());
  const base='http://127.0.0.1:'+port;
  for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
- const route=base+'/municipal-sync/scheduled';
+ for(const route of [base+'/municipal-sync/scheduled',base+'/autocare/scheduled']){
  for(const auth of ['', 'Bearer '+ownerKey,'Bearer incorrect']){
   const r=await fetch(route,{method:'POST',headers:{Authorization:auth}});assert.equal(r.status,401);assert.equal(r.headers.get('cache-control'),'no-store');
  }
  assert.equal((await fetch(route)).status,404);
  assert.equal((await fetch(route,{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}})).status,503);
+ }
  const report=await fetch(base+'/report',{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}});assert.equal(report.status,401);
 });
 

@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {healthInputs,loadDataHealth} from './data-health.mjs';
 import {sitemapPaths} from './seo-monitor.mjs';
-import {publicOrigin as origin} from './hosting.mjs';
+import {publicOrigin as origin,searchProperty} from './hosting.mjs';
 const east=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'short'});
 const hour=3600000;
 export function cadence(now,last={}){
@@ -184,6 +184,7 @@ async function sweep(state,db,manual,now){
   state.search=[];
   if(paths.length!==seo.total||seo.total!==seo.canonicalCount||seo.bilingual?.issueCount||seo.issues?.length||paths.length!==(xml.match(/<loc>/g)||[]).length)state.search.push({id:'Sitemap',kind:'SEO',detail:'Review canonical, language and sitemap checks'});
   const g=google[0];
+  if(searchProperty!==origin+'/')state.search.push({id:'Search property',kind:'SEO',detail:'Google checks still use a different address. Verify the new site in Search Console before switching.'});
   if(!g||now-Date.parse(g.checked_at)>24*hour||g.summary.propertyStatus!==200||g.summary.sitemapStatus!==200||g.summary.sitemap?.errors)state.search.push({id:'Search Console',kind:'SEO',detail:'Review saved Google checks'});
   for(const row of g?.summary.inventory||[])if(['blocked','fetch','canonical'].includes(row.kind))state.search.push({id:row.path,kind:'SEO',detail:row.kind});
   if(full){state.coverage=coverage(paths,raw);state.weekly=due.date}

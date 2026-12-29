@@ -213,7 +213,9 @@ async function handle(req,res){
        !timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update(expected).digest())){
       securityEvent('denied');return end(401);
     }
-    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!municipalImportsEnabled()||!configured(process.env))return end(503);
+    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!configured(process.env))return end(503);
+    // Keep municipal imports gated. The existing Node maintenance timer also works without Python.
+    if(!municipalImportsEnabled() && !(req.url==='/autocare/scheduled' && process.env.NN_AUTOCARE_NODE_SCHEDULER==='enabled'))return end(503);
     if(req.url==='/autocare/scheduled'){
       const result=await maintenance('scheduled');
       return end(result.status,JSON.stringify(result.body||{}));

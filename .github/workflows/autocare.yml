@@ -21,10 +21,15 @@ jobs:
         id: worker
         if: vars.NN_MUNICIPAL_SCHEDULER_ENABLED == 'true'
         env:
+          OWNER_TARGET: ${{ vars.NN_AUTOCARE_OWNER }}
           KEY: ${{ secrets.NN_MUNICIPAL_SCHEDULER_KEY }}
         run: |
           set -eu
-          host=https://nextnearby-traffic.onrender.com
+          case "$OWNER_TARGET" in
+            hostinger) host=https://early-olivedrab-koala-24.hostingersite.com ;;
+            render|'') host=https://nextnearby-traffic.onrender.com ;;
+            *) echo 'Unknown owner service. No credential sent.'; exit 1 ;;
+          esac
           if [ "${#KEY}" -ge 32 ] && curl -fsS --max-time 75 "$host/dashboard.html" -o "$RUNNER_TEMP/owner.html" && grep -q 'id="autoCare"' "$RUNNER_TEMP/owner.html"; then
             if curl -fsS --max-time 135 --proto '=https' -H "Authorization: Bearer $KEY" -X POST "$host/autocare/scheduled" -o "$RUNNER_TEMP/result.json" && grep -Eq '"status":"(saved|already_checked)"' "$RUNNER_TEMP/result.json"; then
               echo "confirmed=yes" >> "$GITHUB_OUTPUT"
