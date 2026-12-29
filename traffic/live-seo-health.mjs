@@ -1,6 +1,7 @@
+import {hosting} from '../hosting-config.mjs';
 import {performanceStore,summarizePerformance,incidentChanges} from './performance-store.mjs';
 // Fixed public URLs only; no owner credentials or visitor identifiers.
-const origin='https://nextnearby.onrender.com';
+const origin=hosting().publicOrigin;
 const routes=['/','/robots.txt','/sitemap.xml','/clayton/','/fuquay-varina/','/businesses/','/local/'];
 export async function probeSite(request=fetch,now=Date.now){
  const checked=new Date(now()).toISOString();
@@ -15,7 +16,7 @@ export async function probeSite(request=fetch,now=Date.now){
    const row={path,status:r.status,responseMs,bytes,type:type.slice(0,100)};
    if(r.ok&&(path==='/robots.txt'||path==='/sitemap.xml')){
     const body=await r.text();
-    row.valid=path==='/robots.txt'?/^Sitemap:\s*https:\/\/nextnearby\.onrender\.com\/sitemap\.xml\s*$/mi.test(body):/<urlset\b/.test(body)&&/<\/urlset>/.test(body);
+    row.valid=path==='/robots.txt'?body.split(/\r?\n/).some(line=>line.trim().toLowerCase()==='sitemap: '+origin+'/sitemap.xml'):/<urlset\b/.test(body)&&/<\/urlset>/.test(body);
    }else if(r.body)await r.body.cancel();
    return row;
   }catch{return {path,status:0,responseMs:Math.max(0,now()-start),error:'Request unavailable'}}
