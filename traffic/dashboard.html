@@ -2016,7 +2016,7 @@ async function googleLoad(report=true){
  for(const k of Object.keys(seoData))seoData[k]=Array.isArray(data[k])?data[k]:[];
  googleReportReady=true;presentMonitor(data);el('searchRange').value=seoMode==='simple'?'28':'180';
  el('seoFrom').value=seoMode==='simple'&&data.end?shift(data.end,-27):data.start;el('seoTo').value=data.end;
- reportStatus.textContent='Updated '+ownerEasternStamp(data.updated)+' · Google dates: Pacific time';reportStatus.title=data.start+' – '+data.end+' (Google reporting dates). Recent figures may change. Date filters affect daily metrics only; top lists cover the full loaded period.';seoDraw();
+ reportStatus.textContent='Last updated: '+ownerEasternStamp(data.updated);reportStatus.title=data.start+' – '+data.end+' (Google reporting dates use Pacific time). Recent figures may change. Date filters affect daily metrics only; top lists cover the full loaded period.';seoDraw();
  }catch(e){if(token!==owner)return;if(e.renew)renew=true;
  status.dataset.connected='false';
  status.textContent=renew?'Google reconnection required.':connected?'Google refresh unavailable.':e.message;
