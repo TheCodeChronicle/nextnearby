@@ -26,7 +26,8 @@ subprocess.run(["openssl","req","-x509","-newkey","rsa:2048","-nodes","-days","1
     "-subj","/CN=localhost","-addext","subjectAltName=IP:127.0.0.1",
     "-keyout","key.pem","-out","cert.pem"],cwd=root,check=True,stderr=subprocess.DEVNULL)
 shutil.copytree("traffic",root/"traffic",ignore=shutil.ignore_patterns(".*","*.pem"))
-module = root/"traffic"/"owner-auth.mjs"
+module = root/"hosting-config.mjs"
+shutil.copyfile("hosting-config.mjs",module)
 module.write_text(module.read_text().replace("https://nextnearby-traffic.onrender.com",host))
 app = root/"traffic"/"server.mjs"
 fixture = """
@@ -72,7 +73,7 @@ try:
         except OSError:
             time.sleep(.05)
     with sync_playwright() as pw:
-        browser = getattr(pw, sys.argv[1]).launch()
+        browser = getattr(pw, sys.argv[1]).launch(executable_path=os.getenv("CHROMIUM_PATH") if sys.argv[1]=="chromium" else None)
         page = browser.new_page(ignore_https_errors=True)
         errors = []
         page.on("response",lambda r: print(r.url.split("?")[0].split("/")[-1],r.status) if "/auth/" in r.url or r.url.endswith("/report") else None)
