@@ -8,6 +8,14 @@ import {configured} from './vault.mjs';
 const scope='https://www.googleapis.com/auth/webmasters.readonly';
 const redirect='https://nextnearby-traffic.onrender.com/google/callback';
 const property='https://nextnearby.onrender.com/';
+const primaryProperty='sc-domain:explorenextnearby.com';
+const allowedProperties=[primaryProperty,'https://explorenextnearby.com/',property];
+async function discoverProperties(access){
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites',{headers:{Authorization:'Bearer '+access}});
+ if(!r.ok)throw Error('property discovery');
+ const entries=(await r.json()).siteEntry||[];
+ return allowedProperties.filter(p=>entries.some(e=>e.siteUrl===p&&['siteOwner','siteFullUser','siteRestrictedUser'].includes(e.permissionLevel)));
+}
 const states=new Map();
 let rejectedIV=null;
 let cached=null,inflight=null,busy=false;
@@ -71,11 +79,13 @@ async function report(){
   if(e.message==='renew'){rejectedIV=payload.iv;cached=null}
   throw e;
  }
- const result={...windowPT(),property,updated:new Date().toISOString(),failures:{}};
+ const available=await discoverProperties(d.access_token).catch(()=>[]);
+ const selected=available[0]||property;
+ const result={...windowPT(),property:selected,availableProperties:available,updated:new Date().toISOString(),failures:{}};
  await Promise.all([['dates',['date']],['queries',['query']],['pages',['page']],['queryPages',['query','page']]].map(async ([key,dimensions])=>{
  result[key]=[];
  try{
- const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions,rowLimit:key==='dates'?180:key==='queryPages'?500:250,dataState:'all',type:'web'})});
+ const r=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(selected)+'/searchAnalytics/query',{method:'POST',headers:{Authorization:'Bearer '+d.access_token,'Content-Type':'application/json'},body:JSON.stringify({startDate:result.start,endDate:result.end,dimensions,rowLimit:key==='dates'?180:key==='queryPages'?500:250,dataState:'all',type:'web'})});
  if(!r.ok){result.failures[key]=r.status;return}
  const data=await r.json();
  if(key==='dates')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
@@ -83,9 +93,9 @@ async function report(){
  }catch{result.failures[key]='unavailable'}
  }));
  const counts={start:result.start,end:result.end,days:result.dates.length,queries:result.queries.length,pages:result.pages.length,failures:result.failures,incomplete:result.incomplete};
- result.monitor=await monitor(d.access_token,request,counts).catch(()=>null);
+ result.monitor=selected===property?await monitor(d.access_token,request,counts).catch(()=>null):null;
  // Independent of inspections, so a cached or failed inspection run does not block history.
- result.history=await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0}));
+ result.history=selected===property?await collectHistory(d.access_token,request).catch(()=>({status:'unavailable',saved:0})):{status:'migration_pending',saved:0};
  return result;
 }
 let collecting=null;
