@@ -27,9 +27,9 @@ import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync,existsSync as hasTownFile} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
-if(!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
-const base='https://'+host;
+import {hosting} from './hosting-config.mjs';
+const deployment=hosting();
+const base=deployment.publicOrigin;
 function build(dir){
  for(const file of readdirSync(dir,{withFileTypes:true})){
   const path=join(dir,file.name);
