@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-28T23:52:25.659883+00:00",
+  "checked_at": "2026-12-29T21:21:11.800997+00:00",
   "publication_allowed": false,
-  "observed_unique_sources": 60,
+  "observed_unique_sources": 80,
   "last_observed_status_counts": {
     "redirect_review": 31,
     "reachable": 13,
-    "restricted_or_rate_limited": 16
+    "restricted_or_rate_limited": 36
   },
   "recovered_in_batch": 0
 }
