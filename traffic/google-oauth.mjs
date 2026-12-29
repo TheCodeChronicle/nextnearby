@@ -98,10 +98,10 @@ async function report(preferred){
 }
 let collecting=null;
 // Runs on its own token exchange, so history does not wait for the inspection snapshot to expire.
-function history(){
+function history(preferred){
  if(!collecting)collecting=(async()=>{
   const payload=await db();if(!payload)return {status:'disconnected',saved:0};
-  try{const access=(await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token;const available=await discoverProperties(access);if(!available.length)return {status:'property_unavailable',saved:0};return await collectHistory(access,request,Date.now(),process.env,available[0])}
+  try{const access=(await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token;const available=await discoverProperties(access);if(!available.length||(preferred&&!available.includes(preferred)))return {status:'property_unavailable',saved:0};return await collectHistory(access,request,Date.now(),process.env,preferred||available[0])}
   catch(e){if(e.message==='renew'){rejectedIV=payload.iv;cached=null}return {status:e.message==='renew'?'renew':'unavailable',saved:0}}
  })().catch(()=>({status:'unavailable',saved:0})).finally(()=>{collecting=null});
  return collecting;
@@ -135,8 +135,9 @@ export async function google(req,res){
  }
  if(req.url==='/google/history'){
   const options=await body(req);
-  const collection=options.collect===true?await history():undefined;
-  const selected=cached?.data?.property||primaryProperty;
+  const selected=options.property||cached?.data?.property||primaryProperty;
+  if(!allowedProperties.includes(selected)||(options.property&&!cached?.data?.availableProperties?.includes(selected)))return reply(403,{error:'Property not authorized'});
+  const collection=options.collect===true?await history(selected):undefined;
   const rows=await readHistory(request,process.env,selected);
   const empty=rows.filter(r=>!r.queries?.length&&!r.pages?.length).map(r=>r.day).sort();
   return reply(200,{collection,gaps:gaps(rows),empty,...compare(rows,options)});
@@ -144,7 +145,8 @@ export async function google(req,res){
  if(req.url==='/google/insights'){
   const options=await body(req);
   // A failed read is itself reported as an alert.
-  const selected=cached?.data?.property||primaryProperty;
+  const selected=options.property||cached?.data?.property||primaryProperty;
+  if(!allowedProperties.includes(selected)||(options.property&&!cached?.data?.availableProperties?.includes(selected)))return reply(403,{error:'Property not authorized'});
   const origin=selected===property?property:'https://explorenextnearby.com/';
   const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request,undefined,selected).catch(()=>null),readHistory(request,process.env,selected).catch(()=>null),
    request(origin+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
