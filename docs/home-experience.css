@@ -54,3 +54,34 @@
 .nn-home #nn-meetings a{background:var(--panel);margin:4px;border-radius:12px}
 .nn-home #nn-meetings[hidden]{display:none}
 .nn-home #nn-follow-choice[hidden]{display:none!important}
+
+/* Keep the static navigation available until the interactive links are ready. */
+body.nn-home .premium-header:has(#nn-links a) .nn-home-nav{display:none}
+body.nn-home .premium-header #nn-links{min-width:0;justify-content:flex-start;overflow-x:auto;scroll-padding-inline:6px}
+body.nn-home .premium-header #nn-links a{flex:0 0 auto}
+body.nn-home .premium-header :is(#nn-lead,#nn-town-count,#appearance){flex:none;white-space:nowrap}
+body.nn-home input[type=search]{background:var(--panel);color:var(--ink);border:1px solid var(--line);font-size:16px;min-width:0}
+body.nn-home input[type=search]::placeholder{color:currentColor;opacity:.75}
+@media(max-width:1024px){
+ body.nn-home .premium-header.nn-home-header{flex-wrap:wrap;gap:4px;padding:4px 0}
+ body.nn-home .premium-header #nn-links{flex:1 0 100%;order:10;gap:2px}
+ body.nn-home .premium-header #nn-links a,body.nn-home .premium-header :is(#nn-town-count,#appearance,#nn-lead){font-size:12px;padding:5px 7px;min-height:36px;box-sizing:border-box}
+ body.nn-home .premium-header .wordmark{font-size:19px;min-height:36px;padding:0}
+ body.nn-home .nn-languages{padding:2px 0!important;font-size:13px!important}
+ body.nn-home .nn-languages :is(button,a){padding:4px 8px!important;min-height:36px!important}
+}
+@media(max-width:700px){
+ body.nn-home .premium-header.nn-home-header:has(#nn-links a){display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px}
+ body.nn-home .premium-header .wordmark{grid-area:1/1}
+ body.nn-home .premium-header #nn-town-count{grid-area:1/2;max-width:26vw;white-space:normal;line-height:1.15}
+ body.nn-home .premium-header #appearance{grid-area:1/3}
+ body.nn-home .premium-header #nn-links{grid-area:2/1/3/3;width:100%;max-width:100%}
+ body.nn-home .premium-header #nn-lead{grid-area:2/3;justify-self:end}
+}
+body.nn-home #nn-links .nn-account-actions{display:flex;flex:none;gap:4px}
+body.nn-home #nn-links .nn-account-actions button{min-height:36px;font-size:13px;padding:5px 9px}
+@media(max-width:700px){
+ body.nn-home .premium-header #nn-town-count{padding:3px 4px}
+ body.nn-home .premium-header #appearance{justify-self:end}
+ body.nn-home .premium-header #nn-links{scrollbar-width:thin}
+}

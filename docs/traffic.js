@@ -20,7 +20,7 @@
   if(base==='https://explorenextnearby.com/'&&location.origin==='https://www.explorenextnearby.com')base=location.origin+'/';
   function route(url){
     if(!url.href.startsWith(base))return null;
-    const slug=url.pathname.slice(new URL(base).pathname.length).replace(/index\.html$/,'').replace(/\/$/,'')||'home';
+    const slug=url.pathname.slice(new URL(base).pathname.length).replace(/^es\//,'').replace(/index\.html$/,'').replace(/\/$/,'')||'home';
     if(allowed.has(slug))return slug;
     if(/^centers\/[a-z0-9-]+$/.test(slug))return 'center-detail';
     if(/^project\/[a-f0-9]{32}$/.test(slug))return 'project-detail';
@@ -67,21 +67,22 @@
     function showBanner(expanded=false){
       if(openBanner){if(expanded)openBanner.nnExpand?.();return;}
       const box=document.createElement('aside');
+      const t=(en,es)=>document.documentElement?.lang?.startsWith('es')?es:en;
       box.className='nn-cookie-banner';
-      box.setAttribute('aria-label','Your privacy choices');
+      box.setAttribute('aria-label',t('Your privacy choices','Tu privacidad'));
       const style=document.createElement('style');
       style.textContent=`
 .nn-cookie-banner{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));z-index:10000;width:min(390px,calc(100vw - 32px));box-sizing:border-box;padding:20px;border:1px solid var(--line,#dce4eb);border-radius:18px;background:var(--panel,#fff);color:var(--ink,#12243a);box-shadow:0 12px 40px #0004;font:14px/1.5 system-ui,-apple-system,sans-serif;max-height:calc(100dvh - 32px);overflow:auto;text-align:left}
 .nn-cookie-banner h2{font-size:18px;line-height:1.3;margin:0 0 8px;color:inherit}.nn-cookie-banner p{margin:0 0 14px;color:inherit}.nn-cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.nn-cookie-banner button{font:inherit;font-weight:700;border:1px solid #40d9b0;background:#40d9b0;color:#0b1524;border-radius:10px;min-height:44px;padding:9px 8px;cursor:pointer}.nn-cookie-banner a{color:var(--brand,#08745f);text-decoration:underline}.nn-cookie-banner .nn-cookie-manage{display:block;text-align:center;margin-top:12px;padding:8px;min-height:44px;box-sizing:border-box}.nn-cookie-banner button:focus-visible,.nn-cookie-banner a:focus-visible{outline:3px solid var(--brand,#08745f);outline-offset:3px}
 body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body[data-theme=dark] .nn-cookie-banner a{color:#40d9b0}
 @media(prefers-color-scheme:dark){body:not([data-theme=light]) .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-color:#304256}body:not([data-theme=light]) .nn-cookie-banner a{color:#40d9b0}}
-@media(max-width:767px){.nn-cookie-banner{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;padding:16px;max-height:calc(100dvh - 100px)}}`;
+@media(max-width:767px){.nn-cookie-banner{left:12px;right:12px;bottom:calc(76px + env(safe-area-inset-bottom));width:auto;padding:12px;font:13px/1.4 system-ui;max-height:calc(100dvh - 100px)}.nn-cookie-banner h2{font-size:16px;margin-bottom:4px}.nn-cookie-banner p{margin-bottom:8px}.nn-cookie-banner .nn-cookie-manage{margin-top:6px}}`;
       openBanner=box;
       function close(){box.remove();openBanner=null;}
-      const title=document.createElement('h2');title.textContent='Your privacy choices';
+      const title=document.createElement('h2');title.textContent=t('Your privacy choices','Tu privacidad');
       const note=document.createElement('p');
-      note.append('We use cookies and similar technologies to improve your browsing experience and understand how our website is used. You can accept, reject, or manage your preferences at any time. Learn more in our ');
-      const policy=document.createElement('a');policy.href=base+'privacy/';policy.textContent='Privacy Policy';note.append(policy,'.');
+      note.append(t('Optional analytics help us improve this site. ','Las estadísticas opcionales nos ayudan a mejorar el sitio. '));
+      const policy=document.createElement('a');policy.href=base+'privacy/';policy.textContent=t('Privacy Policy','Política de privacidad');note.append(policy,'.');
       const actions=document.createElement('div');actions.className='nn-cookie-actions';
       function save(accept){
         try{
@@ -90,28 +91,31 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
           if(!accept){localStorage.removeItem(dayKey);update();}
           close();
           if(accept)start(false);
-        }catch{note.textContent='Unable to save preferences. Check your browser storage settings.'}
+        }catch{note.textContent=t('Unable to save preferences. Check your browser storage settings.','No se pudieron guardar las preferencias. Revisa el almacenamiento del navegador.')}
       }
       for(const accept of [true,false]){
-        const button=document.createElement('button');button.type='button';button.textContent=accept?'Accept all':'Essential only';
+        const button=document.createElement('button');button.type='button';button.textContent=accept?t('Accept all','Aceptar todo'):t('Essential only','Solo esenciales');
         button.disabled=accept&&!!blocked();
         button.onclick=()=>save(accept);
         actions.append(button);
       }
-      const manage=document.createElement('button');manage.type='button';manage.className='nn-cookie-manage';manage.textContent='Manage preferences';
+      const manage=document.createElement('button');manage.type='button';manage.className='nn-cookie-manage';manage.textContent=t('Manage preferences','Ajustar preferencias');
       manage.style.cssText='width:100%;background:transparent;color:inherit;border:1px solid currentColor;';
       const settings=document.createElement('div');settings.hidden=true;
-      const detail=document.createElement('p');detail.textContent='Essential storage is always active for necessary website functions. You can choose whether to allow optional analytics.';
+      const detail=document.createElement('p');detail.textContent=t('Essential storage is always active for necessary website functions. You can choose whether to allow optional analytics.','El almacenamiento esencial siempre está activo. Puedes permitir o rechazar las estadísticas opcionales.');
       const label=document.createElement('label');label.style.cssText='display:flex;align-items:center;gap:10px;padding:12px 0;';
       const optional=document.createElement('input');optional.type='checkbox';optional.checked=permitted();optional.disabled=!!blocked();
-      label.append(optional,'Performance and analytics');
-      const saveButton=document.createElement('button');saveButton.type='button';saveButton.textContent='Save preferences';saveButton.style.width='100%';saveButton.onclick=()=>save(optional.checked);
-      const back=document.createElement('button');back.type='button';back.textContent='Back';back.style.cssText='width:100%;margin-top:8px;background:transparent;color:inherit;border:1px solid currentColor;';
-      function changeView(show){settings.hidden=!show;actions.hidden=show;actions.style.display=show?'none':'grid';manage.hidden=show;manage.style.display=show?'none':'block';note.hidden=show;title.textContent=show?'Privacy preferences':'Your privacy choices';}
+      label.append(optional,t('Performance and analytics','Rendimiento y estadísticas'));
+      const saveButton=document.createElement('button');saveButton.type='button';saveButton.textContent=t('Save preferences','Guardar preferencias');saveButton.style.width='100%';saveButton.onclick=()=>save(optional.checked);
+      const back=document.createElement('button');back.type='button';back.textContent=t('Back','Volver');back.style.cssText='width:100%;margin-top:8px;background:transparent;color:inherit;border:1px solid currentColor;';
+      function changeView(show){settings.hidden=!show;actions.hidden=show;actions.style.display=show?'none':'grid';manage.hidden=show;manage.style.display=show?'none':'block';note.hidden=show;title.textContent=show?t('Privacy preferences','Preferencias de privacidad'):t('Your privacy choices','Tu privacidad');}
       box.nnExpand=()=>{optional.checked=permitted();changeView(true);};
       manage.onclick=box.nnExpand;
       back.onclick=()=>changeView(false);
-      settings.append(detail,label,saveButton,back);
+      const reject=document.createElement('button');
+      reject.type='button';reject.style.cssText=back.style.cssText;
+      reject.textContent=t('Reject all','Rechazar todo');reject.onclick=()=>save(false);
+      settings.append(detail,label,saveButton,reject,back);
       box.append(style,title,note,actions,manage,settings);document.body.append(box);
       if(expanded)changeView(true);
     }

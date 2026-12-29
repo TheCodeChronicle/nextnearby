@@ -116,10 +116,11 @@ export async function checkSEO(){
  if(!ready())return {status:'unconfigured'};
  if(busy||inflight)return {status:'busy'};
  try{
- const previous=await snapshot(request,undefined,cached?.data?.property||primaryProperty).catch(()=>null);
+ const scheduledProperty=deployment.publicOrigin==='https://explorenextnearby.com'?primaryProperty:property;
+ const previous=await snapshot(request,undefined,scheduledProperty).catch(()=>null);
  if(busy||inflight)return {status:'busy'};
- if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history()).status};
- inflight=report().then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
+ if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history(scheduledProperty)).status};
+ inflight=report(scheduledProperty).then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  const data=await inflight;
  if(!data)return {status:'disconnected'};
  const m=data.monitor;

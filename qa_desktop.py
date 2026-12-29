@@ -37,7 +37,7 @@ try:
                     if path=="/":
                         page.locator("#nn-list .nn-home-card").first.wait_for(state="visible", timeout=30000)
                         assert page.locator("#my-towns").is_visible()
-                        assert page.locator(".nn-home-nav").is_visible()
+                        assert page.locator("#nn-links:visible, .nn-home-nav:visible").count()==1
                         directory=page.locator(".nn-home-directory")
                         assert directory.count()==1
                         if not directory.evaluate("e=>e.open"):

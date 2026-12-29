@@ -173,6 +173,7 @@ async function record(body,geo,privacyBlocked=false){
 let tipMinute=0,tipUsed=0,tipPending=0;
 async function handle(req,res){
   res.setHeader('Cache-Control','no-store');
+  res.setHeader('X-Robots-Tag','noindex, nofollow, noarchive');
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('Referrer-Policy','no-referrer');
   res.setHeader('X-Frame-Options','DENY');
@@ -497,6 +498,7 @@ async function handle(req,res){
   if(req.method!=='POST'||!['/check','/event'].includes(req.url))return end(404);
   if(!origins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
   res.setHeader('Access-Control-Allow-Origin',req.headers.origin);
+  res.setHeader('Vary','Origin');
   if(req.url==='/check')return end(204);
   const now=Math.floor(Date.now()/60000);
   if(now!==minute){minute=now;used=0}
@@ -537,8 +539,11 @@ if(process.env.RENDER==='true'||process.env.NN_STARTUP_CHECKS==='enabled'){
 }
 
 // Free instances may sleep. Also check on owner report load.
-setTimeout(checkSEO,8000).unref();
-setInterval(checkSEO,21600000).unref();
+const independent=process.env.NN_INDEPENDENT_SCHEDULER==='enabled';
+if(!independent&&process.env.NN_GOOGLE_SCHEDULER!=='disabled'){
+ setTimeout(checkSEO,8000).unref();
+ setInterval(checkSEO,21600000).unref();
+}
 // Best effort on free hosting: sleeping instances do not run scheduled probes.
 const checkLiveSEO=()=>liveHealth().catch(()=>console.warn('NN_SEO_PERFORMANCE probe unavailable'));
 setTimeout(checkLiveSEO,20000).unref();
@@ -546,7 +551,7 @@ setInterval(checkLiveSEO,1800000).unref();
 
 
 // Catch up on a cold start, including delayed Eastern reports. No keep-alive requests.
-if(configured(process.env)&&process.env.NN_MUNICIPAL_SCHEDULER==='enabled'){
+if(!independent&&configured(process.env)&&process.env.NN_MUNICIPAL_SCHEDULER==='enabled'){
  const tick=()=>maintenance('scheduled').then(r=>{if(r.status>=500)console.warn('AutoCare check unavailable')});
  setTimeout(tick,15000).unref();
  setInterval(tick,15*60000).unref();

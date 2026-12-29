@@ -54,7 +54,7 @@ try{
   if(banner){
    assert.deepEqual(payloads,[]);
    const buttons=created.filter(n=>n.tag==='button');
-   assert.equal(buttons.length,5);
+   assert.equal(buttons.length,6);
    assert.equal(buttons[0].textContent,'Accept all');assert.equal(buttons[1].textContent,'Essential only');
    const before=payloads.length;
    buttons[2].onclick();
