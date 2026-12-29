@@ -1,3 +1,4 @@
+import {hosting} from '../hosting-config.mjs';
 import {createHash} from 'node:crypto';
 export const tipKinds=['announcement','opening','closure','construction','replacement','correction','event','offer'];
 export function normalizeTip(raw,towns){
@@ -35,7 +36,7 @@ export function observation(raw,towns,photos=false,day=new Date().toISOString().
     typeof observation!=='string'||!Object.hasOwn(labels,observation)||typeof route!=='string'||
     !/^\/(businesses|project|developments)\/[a-z0-9-]{1,120}\/$/.test(route))return null;
  if(photo_rgb!==undefined&&(!photos||typeof photo_rgb!=='string'||photo_rgb.length!==76800||!/^[A-Za-z0-9+/]+$/.test(photo_rgb)))return null;
- const tip=normalizeTip({town,kind:observation,subject:'Unverified sighting · '+labels[observation]+' · '+day,source:'https://nextnearby.onrender.com'+route},{...towns,...observationCounties});
+ const tip=normalizeTip({town,kind:observation,subject:'Unverified sighting · '+labels[observation]+' · '+day,source:hosting().publicOrigin+route},{...towns,...observationCounties});
  if(tip&&photo_rgb)tip.photo_rgb=photo_rgb;
  return tip;
 }

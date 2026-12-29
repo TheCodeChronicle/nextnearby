@@ -6,6 +6,7 @@ store idempotently and answer with the digest it read back from the database.
 import argparse
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.parse
@@ -81,6 +82,22 @@ def sync(archive, endpoint, token, opener=send, attempts=4, sleep=time.sleep):
     return result["status"]
 
 
+def sync_credentials(env, endpoint):
+    mode = env.get("NN_WAYNE_AUTH_MODE", "github")
+    if mode == "github":
+        return oidc_token(env)
+    if mode != "independent":
+        raise SyncError("Unsupported authentication mode")
+    if env.get("NN_INDEPENDENT_WAYNE_SYNC") != "enabled":
+        raise SyncError("Independent synchronization disabled")
+    if endpoint != "https://owner.explorenextnearby.com/research-sync/wayne":
+        raise SyncError("Independent sync requires approved owner endpoint")
+    key = env.get("NN_WAYNE_SYNC_KEY", "")
+    if not re.fullmatch(r"[a-f0-9]{64}", key):
+        raise SyncError("Dedicated synchronization credential unavailable")
+    return key
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--archive", type=Path, required=True)
@@ -92,7 +109,7 @@ def main():
         if args.archive.stat().st_size > MAX_BYTES + 1000:
             raise SyncError("Archive too large")
         archive = json.loads(args.archive.read_text(encoding="utf-8"))
-        status = sync(archive, endpoint, oidc_token(os.environ))
+        status = sync(archive, endpoint, sync_credentials(os.environ, endpoint))
     except (SyncError, ValueError, KeyError, OSError) as error:
         raise SystemExit(f"Research sync failed: {error}")
     print("Research sync:", status, archive["sha256"])

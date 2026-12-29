@@ -1,5 +1,5 @@
 // Receives research archives from one GitHub workflow, authenticated by its OIDC token.
-import {createHash,createPublicKey,verify} from 'node:crypto';
+import {createHash,createPublicKey,verify,timingSafeEqual} from 'node:crypto';
 
 const ISSUER='https://token.actions.githubusercontent.com';
 const REPO='TheCodeChronicle/nextnearby';
@@ -22,6 +22,15 @@ export function researchSync({env=process.env,request=fetch,now=Date.now}={}){
  }
  async function authorize(header){
   if(typeof header!=='string'||header.length>8192||!header.startsWith('Bearer '))throw fail(401);
+  if(env.NN_WAYNE_AUTH_MODE==='independent'){
+   if(env.NN_OWNER_ORIGIN!=='https://owner.explorenextnearby.com')throw fail(503);
+   const secret=env.NN_WAYNE_SYNC_KEY||'';
+   if(!/^[a-f0-9]{64}$/.test(secret))throw fail(503);
+   const hash=s=>createHash('sha256').update(s).digest();
+   if(!timingSafeEqual(hash(header),hash('Bearer '+secret)))throw fail(401);
+   return;
+  }
+  if(env.NN_WAYNE_AUTH_MODE&&env.NN_WAYNE_AUTH_MODE!=='github')throw fail(503);
   const parts=header.slice(7).split('.');
   if(parts.length!==3)throw fail(401);
   let head,claims;

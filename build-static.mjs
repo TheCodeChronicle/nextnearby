@@ -27,9 +27,9 @@ import {projectTimeline} from './project-timeline.mjs';
 import {readFileSync,writeFileSync,readdirSync,existsSync as hasTownFile} from 'node:fs';
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
-const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
-if(!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
-const base='https://'+host;
+import {hosting} from './hosting-config.mjs';
+const deployment=hosting();
+const base=deployment.publicOrigin;
 function build(dir){
  for(const file of readdirSync(dir,{withFileTypes:true})){
   const path=join(dir,file.name);
@@ -39,6 +39,8 @@ function build(dir){
   const source=path==='docs/fuquay-varina/index.html'
     ?before.replaceAll('href="/common/modules/iCalendar/iCalendar.aspx?feed=calendar&amp;catID=14"','href="https://www.fuquay-varina.org/calendar.aspx"'):before;
   const after=source.replace("let base='https://nextnearby.onrender.com/';",()=>"let base='"+base+"/';").replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
+    .replaceAll('https://nextnearby.onrender.com',base)
+    .replaceAll('https://nextnearby-traffic.onrender.com',deployment.ownerOrigin)
     .replaceAll('/wake-watch/','/')
     .replaceAll("'https://thecodechronicle.github.io'","'"+base+"'")
     .replace(/\/\* legacy-start \*\/[\s\S]*?\/\* legacy-end \*\//g,'');
