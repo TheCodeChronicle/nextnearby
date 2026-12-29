@@ -2746,6 +2746,9 @@ let ownerRefreshPending=false,ownerLastRefresh=0;
 async function live(){if(!token||locking||ownerRefreshPending)return;const proof=token;ownerRefreshPending=true;el('ownerRefreshNow').disabled=true;el('refresh').disabled=true;el('ownerRefreshStatus').textContent='Refreshing…';try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();if(token!==proof||locking)return;show(d.rows,(d.persistence==='durable'?'Stored analytics · up to 90 days':'Temporary analytics')+' · '+ownerEasternStamp(Date.now(),true),d.listings,d);await office(d.partners,d.cloud);if(token!==proof||locking)return;ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0){ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+ownerEasternStamp()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad();ownerLastRefresh=Date.now();el('ownerRefreshStatus').textContent='Analytics updated '+ownerEasternStamp(ownerLastRefresh,true);}catch(e){if(token===proof&&!locking){el('notice').textContent=e.message;el('ownerRefreshStatus').textContent='Refresh failed'+(ownerLastRefresh?' · last success '+ownerEasternStamp(ownerLastRefresh,true):'')+'. Try again.';}}finally{ownerRefreshPending=false;el('ownerRefreshNow').disabled=false;el('refresh').disabled=false;}}
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
 const idle=15*60*1000;
+const tabProofKey='nn-owner-tab-proof';
+function rememberTab(proof){try{sessionStorage.setItem(tabProofKey,proof)}catch{}}
+function clearTab(){try{sessionStorage.removeItem(tabProofKey)}catch{}}
 function authScreen(mode,heading,hint){
  for(const name of ['login','recover','challenge','resetPassword'])el(name).hidden=name!==mode;
  el('authTitle').textContent=heading;el('authHint').textContent=hint;
@@ -2803,6 +2806,7 @@ async function lockOwner(reason){
  locking=true;
  monthlyRequest++;monthlyData.clear();el('monthlyMetrics').replaceChildren();el('monthlyRows').replaceChildren();el('monthlyPeriod').replaceChildren();el('monthlyHistory').hidden=true;
  const proof=token||attempt;
+ clearTab();
  token='';attempt='';officeKey=null;el('autoCare').replaceChildren();
  el('developmentReviewRows').replaceChildren();
  wayneRequest++;el("wayneStatus").textContent="";
@@ -2915,6 +2919,7 @@ async function submitAuth(path,form,data){
   officeKey=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
   bytes.fill(0);
   expiresAt=reply.expires;lastInput=lastPing=Date.now();token=attempt;attempt='';
+  if(path==='verify')rememberTab(token);else clearTab();
   noteActivity();
   await live();
   if(!ownerWorkspaceReady)throw Error('Unable to open the dashboard. Sign in again.');
@@ -3023,4 +3028,28 @@ el('read').onclick=()=>{
  rows=rows.filter(r=>Array.isArray(r)&&r.slice(0,4).every(x=>typeof x==='string')&&/^\d{4}-\d\d-\d\d(T\d\d)?$/.test(r[0])&&Number.isFinite(Date.parse(r[0].length===10?r[0]:r[0]+':00:00Z'))&&Number.isSafeInteger(r[4])&&r[4]>0&&(!r[6]||typeof r[6]==='string'));
  if(rows.length){el('logs').value='';show(rows,'Imported report · separate from live totals',{...names,...labels})}else el('notice').textContent='No matching report rows or log lines found.';
 };
+async function restoreOwnerTab(){
+ if(token||locking||location.search.includes('logout=')||location.search.includes('login='))return;
+ let proof;try{proof=sessionStorage.getItem(tabProofKey)}catch{return}
+ if(!proof||!/^[A-Za-z0-9_-]{43}$/.test(proof))return;
+ const button=el('login').querySelector('button');
+ button.disabled=true;el('authMessage').textContent='Restoring your secure session…';
+ try{
+  const reply=await sendAuth('resume',{},proof);
+  if(reply.stage!=='active'||reply.csrf!==proof||!reply.material||!Number.isFinite(reply.expires)||!Number.isFinite(reply.idleUntil)||Math.min(reply.expires,reply.idleUntil)<=Date.now())throw Object.assign(Error('Session expired'),{status:401});
+  const bytes=Uint8Array.from(atob(reply.material),c=>c.charCodeAt(0));
+  delete reply.material;
+  try{officeKey=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt'])}finally{bytes.fill(0)}
+  expiresAt=reply.expires;lastInput=reply.idleUntil-idle;lastPing=0;token=proof;
+  scheduleOwnerLock();
+  await live();
+  if(!ownerWorkspaceReady||locking||token!==proof)throw Error('Dashboard unavailable');
+  el('authCard').hidden=true;el('ownerHeading').hidden=false;
+ }catch(e){
+  token='';officeKey=null;clearTimeout(authTimer);
+  if(e.status===401)clearTab();
+  el('authMessage').textContent=e.status===401?'Session expired. Sign in again.':'Could not restore your session. Reload to retry or sign in.';
+ }finally{button.disabled=false}
+}
+void restoreOwnerTab();
 </script></html>
