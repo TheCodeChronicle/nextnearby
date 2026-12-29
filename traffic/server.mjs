@@ -20,7 +20,7 @@ const owner=ownerAuth();
 const research=researchSync();
 const deployment=hosting();
 const origins=new Set(deployment.publicOrigins);
-const dashboardSource=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+const dashboardSource=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replaceAll('__NN_PUBLIC_ORIGIN__',deployment.publicOrigin).replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const ownerBuild=createHash('sha256').update(dashboardSource).digest('hex').slice(0,20);
 const dashboard=Buffer.from(dashboardSource.toString().replace('</head>','<meta name="nn-owner-build" content="'+ownerBuild+'"></head>'));
 const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
