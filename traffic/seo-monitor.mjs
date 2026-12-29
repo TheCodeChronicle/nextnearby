@@ -1,7 +1,7 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
 const base='https://nextnearby.onrender.com/';
-const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
+const config=p=>{if(![base,'sc-domain:explorenextnearby.com','https://explorenextnearby.com/'].includes(p))throw Error('unsupported property');return {base:p===base?base:'https://explorenextnearby.com/',id:p===base?1:p.startsWith('sc-domain:')?2:3}};
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
 const canonical=s=>{try{const u=new URL(s);return u.origin+u.pathname.slice(0,180)}catch{return null}};
@@ -43,21 +43,21 @@ export function expandedPaths(inventory,now){
  }
  return [...paths].slice(0,48);
 }
-export function indexingAction(x){
+export function indexingAction(x,origin=base){
  if(x.status!==200||!x.verdict)return {kind:'unavailable',action:'Retry inspection; check API quota or access. No indexing verdict is available.'};
  if(x.robots==='DISALLOWED'||x.indexing?.startsWith('BLOCKED'))return {kind:'blocked',action:'Review robots.txt, HTTP headers and meta robots. Remove unintended restrictions only.'};
  if(x.fetch&&x.fetch!=='SUCCESSFUL'&&!x.fetch.includes('UNSPECIFIED'))return {kind:'fetch',action:'Check the live URL response, redirects and server errors before requesting indexing.'};
- if((x.google&&x.google!==base+x.path.slice(1))||(x.declared&&x.declared!==base+x.path.slice(1)))return {kind:'canonical',action:'Compare declared and Google-selected canonicals; align sitemap and internal links.'};
+ if((x.google&&x.google!==origin+x.path.slice(1))||(x.declared&&x.declared!==origin+x.path.slice(1)))return {kind:'canonical',action:'Compare declared and Google-selected canonicals; align sitemap and internal links.'};
  if(x.verdict==='PASS')return {kind:'indexed',action:'Keep the page accessible and its source-linked content current.'};
  if(/unknown to google|discovered.*not indexed/i.test(x.coverage||''))return {kind:'discovery',action:'Verify the URL is in the production sitemap and linked from relevant hubs; request indexing in Search Console for priority pages.'};
  if(/crawled.*not indexed/i.test(x.coverage||''))return {kind:'quality',action:'Review distinct useful content, duplication and internal links; indexing is not guaranteed.'};
  return {kind:'review',action:'Open URL Inspection in Search Console and review the specific coverage reason.'};
 }
-export function sitemapPaths(xml){
+export function sitemapPaths(xml,origin=base){
  if(typeof xml!=='string'||xml.length>2000000||!/<urlset\b/.test(xml)||!/<\/urlset>/.test(xml))return [];
  const paths=new Set();
  for(const [,raw] of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)){
-  try{const u=new URL(raw.trim());if(u.origin===new URL(base).origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
+  try{const u=new URL(raw.trim());if(u.origin===new URL(origin).origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
  }
  return [...paths].sort().slice(0,5000);
 }
@@ -93,13 +93,14 @@ export function inventoryBatch(paths,prior,limit=48){
  fill(available.filter(p=>known.has(p)&&!selected.includes(p)).sort((a,b)=>(known.get(a)?.checked||'').localeCompare(known.get(b)?.checked||'')||a.localeCompare(b)));
  return selected.map(p=>p.slice(1));
 }
-export function mergeInventory(paths,prior,rows,checked){
+export function mergeInventory(paths,prior,rows,checked,origin=base){
  const valid=new Set(paths),entries=new Map();
  for(const x of Array.isArray(prior)?prior:[])if(valid.has(x.path)&&x.checked&&x.verdict)entries.set(x.path,x);
- for(const x of rows)if(valid.has(x.path)&&x.status===200&&x.verdict)entries.set(x.path,{path:x.path,checked,verdict:x.verdict,kind:indexingAction(x).kind});
+ for(const x of rows)if(valid.has(x.path)&&x.status===200&&x.verdict)entries.set(x.path,{path:x.path,checked,verdict:x.verdict,kind:indexingAction(x,origin).kind});
  return [...entries.values()].sort((a,b)=>a.path.localeCompare(b.path));
 }
-export async function inspect(access,request,now=Date.now(),prior=[]){
+export async function inspect(access,request,now=Date.now(),prior=[],property=base){
+ const {base:origin}=config(property),site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property);
  async function call(url,body){
   try{
    const r=await request(url,{headers:{Authorization:'Bearer '+access,'Content-Type':'application/json'},...(body?{method:'POST',body:JSON.stringify(body)}:{})});
@@ -107,44 +108,45 @@ export async function inspect(access,request,now=Date.now(),prior=[]){
   }catch{return {status:0}}
  }
  const [prop,feed]=await Promise.all([call(site),call(site+'/sitemaps')]);
- const map=feed.value?.sitemap?.find(m=>m.path===base+'sitemap.xml');
- const summary={propertyStatus:prop.status,permission:safe(prop.value?.permissionLevel),sitemapStatus:feed.status,sitemap:map?{path:base+'sitemap.xml',submitted:safe(map.lastSubmitted),read:safe(map.lastDownloaded),pending:!!map.isPending,errors:Number(map.errors||0),warnings:Number(map.warnings||0),reported:(map.contents||[]).reduce((s,c)=>s+Number(c.submitted||0),0)}:null};
+ const map=feed.value?.sitemap?.find(m=>m.path===origin+'sitemap.xml');
+ const summary={propertyStatus:prop.status,permission:safe(prop.value?.permissionLevel),sitemapStatus:feed.status,sitemap:map?{path:origin+'sitemap.xml',submitted:safe(map.lastSubmitted),read:safe(map.lastDownloaded),pending:!!map.isPending,errors:Number(map.errors||0),warnings:Number(map.warnings||0),reported:(map.contents||[]).reduce((s,c)=>s+Number(c.submitted||0),0)}:null};
  let inventory;
  try{
   // Never forward a Google bearer token to the public site.
-  const response=await request(base+'discovery-sample.json',{method:'GET'});
+  const response=await request(origin+'discovery-sample.json',{method:'GET'});
   if(response.ok)inventory=await response.json();
  }catch{}
  let sitemap=[];
  try{
-  const r=await request(base+'sitemap.xml',{method:'GET',redirect:'error'});
-  if(r.ok)sitemap=sitemapPaths(await r.text());
+  const r=await request(origin+'sitemap.xml',{method:'GET',redirect:'error'});
+  if(r.ok)sitemap=sitemapPaths(await r.text(),origin);
  }catch{}
  const paths=sitemap.length?inventoryBatch(sitemap,prior):expandedPaths(inventory,now);
  summary.expanded=paths.length>=11;
  summary.urls=[];
  for(let offset=0;offset<paths.length;offset+=4){
  const batch=await Promise.all(paths.slice(offset,offset+4).map(async path=>{
- const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:base,languageCode:'en-US'});
+ const url=origin+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:property,languageCode:'en-US'});
  const x=r.value?.inspectionResult?.indexStatusResult||{};
  return {path:'/'+path,status:r.status,verdict:safe(x.verdict),coverage:safe(x.coverageState),crawl:safe(x.lastCrawlTime),fetch:safe(x.pageFetchState),robots:safe(x.robotsTxtState),indexing:safe(x.indexingState),google:canonical(x.googleCanonical),declared:canonical(x.userCanonical)};
  }));
- summary.urls.push(...batch.map(x=>({...x,diagnostic:indexingAction(x)})));
+ summary.urls.push(...batch.map(x=>({...x,diagnostic:indexingAction(x,origin)})));
  if(batch.some(x=>x.status===429))break;
  }
  summary.planned=paths.length;
  if(sitemap.length){
-  summary.inventory=mergeInventory(sitemap,prior,summary.urls,new Date(now).toISOString());
+  summary.inventory=mergeInventory(sitemap,prior,summary.urls,new Date(now).toISOString(),origin);
   summary.inventoryTotal=sitemap.length;
  }else if(Array.isArray(prior)&&prior.length){
   summary.inventory=prior;summary.inventoryStale=true;
  }
  return summary;
 }
-export async function snapshot(request,summary){
+export async function snapshot(request,summary,property=base){
+ const {id}=config(property);
  const url=process.env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_seo_monitor';
  const headers={apikey:process.env.NN_SUPABASE_SECRET,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'};
- const r=await request(url+(summary?'?on_conflict=id':'?id=eq.1&select=summary'),{headers,method:summary?'POST':'GET',...(summary?{body:JSON.stringify({id:1,checked_at:summary.checked,summary})}:{})});
+ const r=await request(url+(summary?'?on_conflict=id':'?id=eq.'+id+'&select=summary'),{headers,method:summary?'POST':'GET',...(summary?{body:JSON.stringify({id,checked_at:summary.checked,summary})}:{})});
  if(!r.ok){console.warn('NN_SEO snapshot storage '+(summary?'write':'read')+' HTTP '+r.status);throw Error('monitor storage')}
  if(!summary)return (await r.json())[0]?.summary;
 }
@@ -156,11 +158,11 @@ export function inventoryHistory(summary,prior=[]){
  const row={day,total:summary.inventoryTotal,checked:summary.inventory.length,indexed:summary.inventory.filter(x=>x.verdict==='PASS').length};
  return [row,...previous.filter(x=>x.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,90);
 }
-export async function monitor(access,request,performance){
+export async function monitor(access,request,performance,property=base){
  // Never replace durable inspection history when the previous snapshot cannot be read.
- const prior=await snapshot(request);
+ const prior=await snapshot(request,undefined,property);
  if(prior?.version===14&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
- const summary={version:14,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[]),performance};
+ const summary={version:14,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[],property),performance};
  if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
@@ -173,6 +175,6 @@ export async function monitor(access,request,performance){
  summary.history=[{day,checked:summary.urls.length,indexed:summary.urls.filter(x=>x.verdict==='PASS').length,unavailable:summary.urls.filter(x=>!x.verdict).length},...days.filter(x=>x.day!==day)].slice(0,14);
  summary.inventoryHistory=inventoryHistory(summary,prior?.inventoryHistory);
  if(!summary.urls?.some(x=>x.status===200&&x.verdict)){console.warn('NN_SEO no successful inspections; preserving durable history');return {...summary,unsaved:true}}
- try{await snapshot(request,summary);const saved=await snapshot(request);if(saved?.checked!==summary.checked)throw Error('monitor verification')}catch{console.warn('NN_SEO snapshot not verified');summary.unsaved=true}
+ try{await snapshot(request,summary,property);const saved=await snapshot(request,undefined,property);if(saved?.checked!==summary.checked)throw Error('monitor verification')}catch{console.warn('NN_SEO snapshot not verified');summary.unsaved=true}
  return summary;
 }
