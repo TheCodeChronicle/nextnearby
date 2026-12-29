@@ -120,6 +120,11 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    try{await forget(id)}catch{return reply(503)}
    setCookie(res,'');return reply(200);
   }
+  if(path==='resume'){
+   // Require both the HttpOnly cookie and tab-scoped proof; never resume a recovery or legacy session.
+   if(!s||s.stage!=='active'||s.mfa!==true||s.recovery!==false||!await valid(req))return reply(401);
+   return reply(200,{stage:'active',csrf:s.csrf,material:vaultBytes(env.REPORT_KEY),expires:s.hard,idleUntil:s.until});
+  }
   if(path==='touch'){
    if(!await valid(req))return reply(401);
    const until=Math.min(s.hard,now()+15*minute);
