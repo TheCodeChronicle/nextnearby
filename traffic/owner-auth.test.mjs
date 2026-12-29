@@ -10,9 +10,9 @@ const email='example@example.invalid',password=randomBytes(24).toString('hex');
 const key=randomBytes(40).toString('hex');
 function harness(opts={}){
  let t=Date.now(),cookie='',proof='',enrolled=!!opts.enrolled;
- const calls=[];
+ const calls=[];let newFactor=false,newVerified=false,oldRemoved=false;
  const user=()=>({id:opts.wrong?'different':'expected',email,email_confirmed_at:opts.unconfirmed?null:'confirmed',
-  factors:enrolled?[{id:'factor',factor_type:'totp',status:'verified'}]:[]});
+  factors:[...(enrolled&&!oldRemoved?[{id:'factor',factor_type:'totp',status:'verified'}]:[]),...(newFactor?[{id:'new-factor',factor_type:'totp',status:newVerified?'verified':'unverified',friendly_name:'NextNearby replacement'}]:[])]});
  const env={NN_LEGACY_LOGIN:opts.mode,NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
  async function request(url,init){
   const path=url.split('/auth/v1/')[1];
@@ -23,6 +23,16 @@ function harness(opts={}){
   if(path==='admin/generate_link')return ok({...user(),hashed_token:'recovery'});
   if(path==='verify'&&body.token_hash==='recovery')return ok({access_token:'first',user:user()});
   if(path==='user')return opts.revoked?{ok:false}:ok(user());
+  if(path==='factors'&&body.friendly_name==='NextNearby replacement'){newFactor=true;return ok({id:'new-factor',totp:{secret:'new-setup',qr_code:'qr'}})}
+  if(path==='factors/new-factor'&&init.method==='DELETE'){assert.equal(newVerified,false);newFactor=false;return {ok:true,status:204};}
+  if(path==='factors/new-factor/challenge')return ok({id:'new-challenge'});
+  if(path==='factors/new-factor/verify'&&body.code==='654321'&&body.challenge_id==='new-challenge'){
+   newVerified=true;const claims={aal:'aal2',sub:'expected',exp:Math.floor(t/1000)+3600};
+   return ok({access_token:'a.'+Buffer.from(JSON.stringify(claims)).toString('base64url')+'.b'});
+  }
+  if(path==='factors/factor'&&init.method==='DELETE'){
+   assert.ok(newVerified);if(opts.deleteFails)return {ok:false};oldRemoved=true;return {ok:true,status:204};
+  }
   if(path==='factors')return ok({id:'factor',totp:{secret:'setup',qr_code:'qr'}});
   if(path==='factors/factor/challenge')return ok({id:'challenge'});
   if(path==='factors/factor/verify'&&body.challenge_id==='challenge'&&body.code==='123456'){
@@ -161,6 +171,47 @@ test('expired verification challenge cannot grant access',async()=>{
  assert.equal(await h.valid(),false);
  assert.equal((await h.login()).stage,'challenge');
  assert.equal((await h.verify()).stage,'active');
+});
+
+test('authenticator replacement requires an MFA session and both valid codes',async()=>{
+ const h=harness({enrolled:true});
+ assert.equal((await h.send('authenticator-start',{code:'123456'})).status,401);
+ await h.login();await h.verify();
+ assert.equal((await h.send('authenticator-start',{code:'999999'})).status,401);
+ assert.equal((await h.send('authenticator-start',{code:'123456'})).setup.secret,'new-setup');
+ assert.equal((await h.send('authenticator-finish',{code:'111111'})).status,401);
+ assert.ok(!h.calls.includes('factors/factor'));
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).stage,'authenticator-changed');
+ assert.equal(await h.valid(),false);
+});
+test('authenticator replacement never claims success if old factor removal fails',async()=>{
+ const h=harness({enrolled:true,deleteFails:true});await h.login();await h.verify();
+ await h.send('authenticator-start',{code:'123456'});
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).status,409);
+ assert.equal(await h.valid(),true);
+});
+test('legacy owner access cannot enroll a replacement',async()=>{
+ const h=harness({enrolled:true});await h.send('legacy',{key});
+ assert.equal((await h.send('authenticator-start',{code:'123456'})).status,401);
+ assert.ok(!h.calls.includes('factors'));
+});
+
+test('cancelled replacement can restart without removing the old factor',async()=>{
+ const h=harness({enrolled:true});await h.login();await h.verify();
+ await h.send('authenticator-start',{code:'123456'});
+ assert.equal((await h.send('authenticator-cancel')).stage,'cancelled');
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).status,401);
+ assert.equal((await h.send('authenticator-start',{code:'123456'})).setup.secret,'new-setup');
+ assert.ok(!h.calls.includes('factors/factor'));
+ assert.equal(await h.valid(),true);
+});
+test('successful replacement revokes other in-memory owner sessions',async()=>{
+ const h=harness({enrolled:true});await h.login();await h.verify();const first=h.headers();
+ await h.login();await h.verify();
+ await h.send('authenticator-start',{code:'123456'});
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).stage,'authenticator-changed');
+ assert.equal(await h.valid(first),false);
+ assert.ok(h.calls.includes('logout?scope=global'));
 });
 
 
