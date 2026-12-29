@@ -113,7 +113,7 @@ export async function checkSEO(){
  if(!ready())return {status:'unconfigured'};
  if(busy||inflight)return {status:'busy'};
  try{
- const previous=await snapshot(request).catch(()=>null);
+ const previous=await snapshot(request,undefined,cached?.data?.property||primaryProperty).catch(()=>null);
  if(busy||inflight)return {status:'busy'};
  if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history()).status};
  inflight=report().then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
@@ -130,20 +130,23 @@ export async function google(req,res){
  try{
  if(req.url==='/google/status'){
   const saved=await db();
-  return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property});
+  return reply(200,{configured:true,connected:!!saved,renew:!!rejectedIV&&saved?.iv===rejectedIV,property:cached?.data?.property||primaryProperty,availableProperties:cached?.data?.availableProperties||[]});
  }
  if(req.url==='/google/history'){
   const options=await body(req);
   const collection=options.collect===true?await history():undefined;
-  const rows=await readHistory(request);
+  const selected=cached?.data?.property||primaryProperty;
+  const rows=await readHistory(request,process.env,selected);
   const empty=rows.filter(r=>!r.queries?.length&&!r.pages?.length).map(r=>r.day).sort();
   return reply(200,{collection,gaps:gaps(rows),empty,...compare(rows,options)});
  }
  if(req.url==='/google/insights'){
   const options=await body(req);
   // A failed read is itself reported as an alert.
-  const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null),
-   request(property+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+  const selected=cached?.data?.property||primaryProperty;
+  const origin=selected===property?property:'https://explorenextnearby.com/';
+  const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request,undefined,selected).catch(()=>null),readHistory(request,process.env,selected).catch(()=>null),
+   request(origin+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
   return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){
