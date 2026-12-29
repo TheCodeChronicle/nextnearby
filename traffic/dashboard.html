@@ -2033,7 +2033,7 @@ async function historyLoad(options){
  const owner=token,mine=++historyRequest,status=el('historyStatus'),root=el('historyResults');
  status.textContent=options.collect?'Collecting up to five days…':'Loading history…';
  try{
-  const r=await ownerFetch('/google/history',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(options),cache:'no-store'});
+  const r=await ownerFetch('/google/history',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({...options,property:el('googleProperty').value||undefined}),cache:'no-store'});
   if(!r.ok)throw Error('History is unavailable (HTTP '+r.status+').');
   const d=await r.json();if(owner!==token||mine!==historyRequest)return;
   root.replaceChildren();
@@ -2077,7 +2077,7 @@ async function insightsLoad(){
  if(!token)return;
  const owner=token;insightsClear();el('insightsStatus').textContent='Loading…';
  try{
-  const r=await ownerFetch('/google/insights',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({days:Number(el('insightsDays').value),drop:Number(el('insightsDrop').value)}),cache:'no-store'});
+  const r=await ownerFetch('/google/insights',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({days:Number(el('insightsDays').value),drop:Number(el('insightsDrop').value),property:el('googleProperty').value||undefined}),cache:'no-store'});
   if(!r.ok)throw Error('Alerts are unavailable (HTTP '+r.status+').');
   const d=await r.json();if(owner!==token)return;
   el('insightsResults').replaceChildren();
@@ -2090,7 +2090,7 @@ el('insightsShow').onclick=insightsLoad;
 el('insightsDownload').onclick=()=>{if(!insightsText)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([insightsText],{type:'text/markdown'}));a.download='nextnearby-seo-report.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 el('googleCheck').onclick=()=>{googleLoad();historyLoad({days:7})};
 el('googleRefresh').onclick=()=>googleLoad();
-el('googleProperty').onchange=async()=>{if(googleLoading)return;for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();el('historyResults').replaceChildren();seoDraw();await googleLoad();};
+el('googleProperty').onchange=async()=>{if(googleLoading)return;const selected=el('googleProperty').value;el('seoClear').click();await googleLoad();if(googleReportReady&&el('googleProperty').value===selected){await historyLoad({days:7});await insightsLoad();}};
 el('googleDisconnect').onclick=async()=>{if(!confirm('Disconnect Google Search Console and revoke access?'))return;try{await googleCall('disconnect');for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();actionMonitor=null;searchWindow=null;searchFailure=false;seoDraw();await googleLoad(false)}catch(e){el('googleStatus').textContent=e.message}};
 
 let careSpanish=false,carePending=false;
