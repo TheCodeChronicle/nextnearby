@@ -58,6 +58,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(remote&&s?.access)void api('logout?scope=local',{},s.access).catch(()=>{});
  }
  function sweep(){
+  if(replacement&&!replacementBusy&&replacement.until<=now())replacement=null;
   for(const [id,s] of sessions)if(s.until<=now()||s.hard<=now())void forget(id).catch(()=>{});
  }
  const timer=setInterval(sweep,30000);timer.unref();
@@ -127,7 +128,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
   }
   const start=['login','legacy','recover'].includes(path);
-  const changing=['authenticator-start','authenticator-finish'].includes(path);
+  const changing=['authenticator-start','authenticator-finish','authenticator-cancel'].includes(path);
   if(!start&&!changing&&path!=='verify'&&path!=='reset')return reply(404);
   if(start&&!allow(path==='legacy'?'legacy':'password',8,5*minute)){
    res.setHeader('Retry-After','300');return reply(429);
@@ -178,7 +179,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    if(changing){
     requireTrue(s?.stage==='active'&&s.mfa===true&&!s.recovery&&s.access&&await valid(req));
     if(!allow('authenticator-change',12,5*minute))return reply(429);
-    requireTrue(typeof data.code==='string'&&/^\d{6}$/.test(data.code)&&!replacementBusy);
+    requireTrue(!replacementBusy&&(path==='authenticator-cancel'||(typeof data.code==='string'&&/^\d{6}$/.test(data.code))));
     replacementBusy=true;
     try{
      const check=async(access,factor,code)=>{
@@ -194,12 +195,17 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
       requireTrue(currentSession?.stage==='active'&&equal(currentSession.csrf,s.csrf));
       return {access:next,user};
      };
+     if(path==='authenticator-cancel'){
+      if(replacement?.id===id)replacement=null;
+      return reply(200,{stage:'cancelled'});
+     }
      if(path==='authenticator-start'){
       requireTrue(!replacement||replacement.until<=now());
       const checked=await check(s.access,s.factor,data.code);
       const factors=checked.user.factors||[];
       // Do not remove any verified factor during setup.
-      requireTrue(factors.filter(f=>f.status==='verified').length===1);
+      const verifiedFactors=factors.filter(f=>f.status==='verified');
+      if(verifiedFactors.length!==1)return reply(409,{reason:'multiple-factors'});
       for(const f of factors.filter(f=>f.status==='unverified'&&f.friendly_name==='NextNearby replacement')){
        await api('factors/'+encodeURIComponent(f.id),null,checked.access,'DELETE');
       }
@@ -220,8 +226,15 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
       return reply(409,{reason:'replacement-not-confirmed'});
      }
      replacement=null;
-     await forget(id,false);
+     // Invalidate all local owner sessions and fence outstanding durable challenges.
+     // The verified replacement remains available even if session cleanup fails.
+     sessions.clear();
      setCookie(res,'');
+     try{
+      const generation=store?await store.beginReset():undefined;
+      await api('logout?scope=global',{},checked.access);
+      if(store)await store.finishReset(generation);
+     }catch{return reply(503,{reason:'replacement-session-cleanup-unconfirmed'})}
      return reply(200,{stage:'authenticator-changed'});
     }finally{replacementBusy=false}
    }

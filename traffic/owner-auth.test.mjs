@@ -24,6 +24,7 @@ function harness(opts={}){
   if(path==='verify'&&body.token_hash==='recovery')return ok({access_token:'first',user:user()});
   if(path==='user')return opts.revoked?{ok:false}:ok(user());
   if(path==='factors'&&body.friendly_name==='NextNearby replacement'){newFactor=true;return ok({id:'new-factor',totp:{secret:'new-setup',qr_code:'qr'}})}
+  if(path==='factors/new-factor'&&init.method==='DELETE'){assert.equal(newVerified,false);newFactor=false;return {ok:true,status:204};}
   if(path==='factors/new-factor/challenge')return ok({id:'new-challenge'});
   if(path==='factors/new-factor/verify'&&body.code==='654321'&&body.challenge_id==='new-challenge'){
    newVerified=true;const claims={aal:'aal2',sub:'expected',exp:Math.floor(t/1000)+3600};
@@ -193,4 +194,22 @@ test('legacy owner access cannot enroll a replacement',async()=>{
  const h=harness({enrolled:true});await h.send('legacy',{key});
  assert.equal((await h.send('authenticator-start',{code:'123456'})).status,401);
  assert.ok(!h.calls.includes('factors'));
+});
+
+test('cancelled replacement can restart without removing the old factor',async()=>{
+ const h=harness({enrolled:true});await h.login();await h.verify();
+ await h.send('authenticator-start',{code:'123456'});
+ assert.equal((await h.send('authenticator-cancel')).stage,'cancelled');
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).status,401);
+ assert.equal((await h.send('authenticator-start',{code:'123456'})).setup.secret,'new-setup');
+ assert.ok(!h.calls.includes('factors/factor'));
+ assert.equal(await h.valid(),true);
+});
+test('successful replacement revokes other in-memory owner sessions',async()=>{
+ const h=harness({enrolled:true});await h.login();await h.verify();const first=h.headers();
+ await h.login();await h.verify();
+ await h.send('authenticator-start',{code:'123456'});
+ assert.equal((await h.send('authenticator-finish',{code:'654321'})).stage,'authenticator-changed');
+ assert.equal(await h.valid(first),false);
+ assert.ok(h.calls.includes('logout?scope=global'));
 });
