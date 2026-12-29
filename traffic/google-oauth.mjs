@@ -66,7 +66,7 @@ export async function callback(req,res){
  await db('POST',seal(d.refresh_token));rejectedIV=null;cached=null;finish(true);
  }catch{finish(false)}finally{busy=false}
 }
-async function report(){
+async function report(preferred){
  const payload=await db();if(!payload)return null;
  let d;
  try{
@@ -76,8 +76,9 @@ async function report(){
   if(e.message==='renew'){rejectedIV=payload.iv;cached=null}
   throw e;
  }
- const available=await discoverProperties(d.access_token).catch(()=>[]);
- const selected=available[0]||property;
+ const available=await discoverProperties(d.access_token);
+ if(!available.length||(preferred&&!available.includes(preferred)))throw Error('property');
+ const selected=preferred||available[0];
  const result={...windowPT(),property:selected,availableProperties:available,updated:new Date().toISOString(),failures:{}};
  await Promise.all([['dates',['date']],['queries',['query']],['pages',['page']],['queryPages',['query','page']]].map(async ([key,dimensions])=>{
  result[key]=[];
@@ -166,12 +167,16 @@ export async function google(req,res){
  try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}rejectedIV=null;cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
  }
  if(req.url==='/google/report'){
+ const options=await body(req);
+ const preferred=options.property||undefined;
+ if(preferred&&!allowedProperties.includes(preferred))return reply(400,{error:'Unsupported property'});
  if(busy)return reply(409,{});
  if(inflight)await inflight;
- if(!cached||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
- if(!inflight)inflight=report().then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
+ if(!cached||(preferred&&cached.data?.property!==preferred)||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
+ if(!inflight)inflight=report(preferred).then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  await inflight;
  }
+ if(preferred&&cached?.data?.property!==preferred)return reply(409,{error:'Property report unavailable'});
  return reply(200,{connected:!!cached.data,report:cached.data});
  }
  return reply(404,{});
