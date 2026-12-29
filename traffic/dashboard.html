@@ -1617,7 +1617,7 @@ async function seoLoad(){
  if(d.guides){
   seoMetric(cards,'Local guides',d.guides.towns);
   seoMetric(cards,'With highlighted sources',d.guides.withHighlights);
-  const link=node('a','Browse local guides ↗',issues);link.href='https://nextnearby.onrender.com/local/';link.target='_blank';link.rel='noreferrer';
+  const link=node('a','Browse local guides ↗',issues);link.href=publicSiteOrigin+'/local/';link.target='_blank';link.rel='noreferrer';
   if(d.guides.withoutHighlights.length)node('p','Prioritize additional sourced records for '+d.guides.withoutHighlights.join(', '),issues);
  }
  if(d.discovery){
@@ -1832,7 +1832,7 @@ function drawCommunitySearch(){
   const card=node('article','',grid);node('h4',townName(t.slug),card);
   node('p',t.clicks.toLocaleString()+' Google clicks · '+t.impressions.toLocaleString()+' appearances',card);
   node('p','Click rate: '+(t.impressions?(100*t.clicks/t.impressions).toFixed(2)+'%':'Not measured')+' · '+t.pages+' reported pages',card);
-  const a=node('a','Review town page',card);a.href='https://nextnearby.onrender.com/'+t.slug+'/';a.target='_blank';a.rel='noreferrer';
+  const a=node('a','Review town page',card);a.href=activeSearchOrigin+'/'+t.slug+'/';a.target='_blank';a.rel='noreferrer';
  }
  if(rows.length>30)node('p','Showing 30 communities in the selected order.',root);
 }
@@ -1978,7 +1978,7 @@ for(const [id,key] of [['seoDates','dates'],['seoQueries','queries'],['seoPages'
  }catch(err){el('seoImportStatus').textContent=err.message||'CSV import failed.'}
 };
 el('seoFrom').onchange=el('seoTo').onchange=()=>{el('searchRange').value='';seoDraw()};
-el('seoClear').onclick=()=>{insightsClear();historyRequest++;el('historyResults').replaceChildren();el('historyStatus').textContent='Choose a period.';for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();actionMonitor=null;searchWindow=null;searchFailure=false;el('googleReportStatus').textContent='Displayed data cleared. Refresh Google report to reload.';el('seoImportStatus').textContent='Displayed reports cleared.';seoDraw()};
+el('seoClear').onclick=()=>{activeSearchOrigin=publicSiteOrigin;insightsClear();historyRequest++;el('historyResults').replaceChildren();el('historyStatus').textContent='Choose a period.';for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();actionMonitor=null;searchWindow=null;searchFailure=false;el('googleReportStatus').textContent='Displayed data cleared. Refresh Google report to reload.';el('seoImportStatus').textContent='Displayed reports cleared.';seoDraw()};
 async function googleCall(path){
  const r=await ownerFetch('/google/'+path,{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(path==='report'?{property:el('googleProperty').value||undefined}:{}),cache:'no-store'});
  const d=await r.json().catch(()=>({}));
