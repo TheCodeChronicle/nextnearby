@@ -2768,7 +2768,7 @@ function clearAuthenticatorChange(){
  el('changeAuthenticatorFinish').hidden=true;el('changeAuthenticatorStart').hidden=false;
 }
 for(const [formId,path,inputId] of [['changeAuthenticatorStart','authenticator-start','currentAuthenticatorCode'],['changeAuthenticatorFinish','authenticator-finish','newAuthenticatorCode']]){
- el(formId).addEventListener('submit',async event=>{
+ el(formId).onsubmit=async event=>{
   event.preventDefault();if(!token||locking)return;
   const proof=token,button=el(formId).querySelector('button'),status=el('authenticatorChangeStatus');
   if(button.disabled)return;button.disabled=true;status.textContent='Checking code…';
@@ -2788,7 +2788,7 @@ for(const [formId,path,inputId] of [['changeAuthenticatorStart','authenticator-s
    if(token!==proof||locking)return;
    status.textContent=e.status===409?'Both authenticators are still registered. Keep both apps. Replacement was not completed.':e.status===429?'Too many attempts. Wait five minutes and sign in again.':'Unable to complete this step. Keep your current authenticator and try a fresh code.';
   }finally{el(inputId).value='';button.disabled=false}
- });
+ };
 }
 if(location.search==='?login=authenticator-changed')el('authMessage').textContent='Authenticator changed. Sign in with your new verification code.';
 if(location.search==='?login=verification-expired')el('authMessage').textContent='Your verification session expired. Sign in again, then enter a fresh authenticator code.';
