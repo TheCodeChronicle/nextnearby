@@ -217,7 +217,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
       await api('factors/'+encodeURIComponent(pending.old),null,checked.access,'DELETE');
      }catch{
       replacement=null;
-      return reply(409,{status:'both-factors-retained'});
+      return reply(409,{reason:'replacement-not-confirmed'});
      }
      replacement=null;
      await forget(id,false);
