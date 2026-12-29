@@ -1,6 +1,7 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
-const base='https://nextnearby.onrender.com/';
+import {publicOrigin} from './hosting.mjs';
+const base=publicOrigin+'/';
 const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
