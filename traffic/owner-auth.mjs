@@ -1,3 +1,4 @@
+import {hosting} from '../hosting-config.mjs';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {boundedJson} from './community-tips.mjs';
 import {configured} from './vault.mjs';
@@ -6,7 +7,6 @@ import {sessionStore,SessionStorageError} from './owner-sessions.mjs';
 // Identity pins are not credentials. A re-created account with the same email fails closed.
 const identity='2fe0e3fc39b89b9cffaa4d0a7127da64895996f5512a5bf25f7f66c03174dc36';
 const mailbox='e56ab6c61b25bb82ea58823d94d41b5ac96868e64d360234e1bfa6e950352cde';
-const origin='https://nextnearby-traffic.onrender.com';
 const cookie='__Host-nn-owner';
 const minute=60000;
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -19,6 +19,7 @@ export function vaultBytes(secret){
 }
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
+ const origin=hosting(env).ownerOrigin;
  const sessions=new Map(), limits=new Map();
  // Opt-in until ops/nn_owner_sessions_v1.sql is applied. Only MFA-complete
  // (active) sessions persist; challenges and resets stay in process memory.
