@@ -103,7 +103,7 @@ let collecting=null;
 function history(){
  if(!collecting)collecting=(async()=>{
   const payload=await db();if(!payload)return {status:'disconnected',saved:0};
-  try{return await collectHistory((await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token,request)}
+  try{const access=(await exchange({grant_type:'refresh_token',refresh_token:unseal(payload)})).access_token;const available=await discoverProperties(access);if(!available.length)return {status:'property_unavailable',saved:0};return await collectHistory(access,request,Date.now(),process.env,available[0])}
   catch(e){if(e.message==='renew'){rejectedIV=payload.iv;cached=null}return {status:e.message==='renew'?'renew':'unavailable',saved:0}}
  })().catch(()=>({status:'unavailable',saved:0})).finally(()=>{collecting=null});
  return collecting;
