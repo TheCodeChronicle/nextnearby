@@ -38,7 +38,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const r=await request(env.NN_SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/'+path,{
    method,headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)
   });
-  if(!r.ok)throw Error('Authentication unavailable');
+  if(!r.ok)throw Object.assign(Error('Authentication unavailable'),{upstreamStatus:r.status});
   return r.status===204?{}:r.json();
  }
  function allow(bucket,count,period){
@@ -86,15 +86,18 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(s.until<=now()||s.hard<=now()){await forget(id).catch(()=>{});return null}
   return s;
  }
- async function valid(req){
+ async function validity(req){
   try{
    const id=current(req),s=await session(req);
    if(!s||s.stage!=='active')return false;
    if(s.access && now()-s.checked>=30000){
     try{
      if(!s.check)s.check=api('user',null,s.access).then(user=>owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'&&f.factor_type==='totp'));
-     requireTrue(await s.check);
-    }catch{await forget(id);return false}finally{s.check=null}
+     if(!await s.check){await forget(id);return false}
+    }catch(e){
+     if([400,401,403].includes(e.upstreamStatus)){await forget(id);return false}
+     return null; // unavailable: deny access without revoking a potentially valid session
+    }finally{s.check=null}
     s.checked=now();
     // Conditional update: a session revoked meanwhile is never recreated.
     if(stored(s)&&!await store.update(id,{checked:s.checked}))return false;
@@ -107,8 +110,9 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
     return stored(currentSession)&&equal(currentSession.csrf,s.csrf)&&equal(digest(currentSession.access),digest(s.access));
    }
    return sessions.get(id)===s;
-  }catch{return false}
+  }catch{return null}
  }
+ async function valid(req){return await validity(req)===true}
  async function route(req,res,end){
   res.setHeader('Content-Type','application/json');
   const reply=(status,body={})=>end(status,JSON.stringify(body));
@@ -124,11 +128,12 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   }
   if(path==='resume'){
    // Require both the HttpOnly cookie and tab-scoped proof; never resume a recovery or legacy session.
-   if(!s||s.stage!=='active'||s.mfa!==true||s.recovery!==false||!await valid(req))return reply(401);
+   if(!s||s.stage!=='active'||s.mfa!==true||s.recovery!==false)return reply(401);
+   const state=await validity(req);if(state!==true)return reply(state===null?503:401);
    return reply(200,{stage:'active',csrf:s.csrf,material:vaultBytes(env.REPORT_KEY),expires:s.hard,idleUntil:s.until});
   }
   if(path==='touch'){
-   if(!await valid(req))return reply(401);
+   const state=await validity(req);if(state!==true)return reply(state===null?503:401);
    const until=Math.min(s.hard,now()+15*minute);
    if(!stored(s)){s.until=until;return reply(200)}
    try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
@@ -291,6 +296,6 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const data=await api('admin/users?page=1&per_page=100');
   return data.users?.some(owner)===true;
  }
- return {route,valid,legacyEnabled,readiness};
+ return {route,valid,validity,legacyEnabled,readiness};
 }
 
