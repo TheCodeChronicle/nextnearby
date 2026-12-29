@@ -60,10 +60,7 @@ export async function callback(req,res){
  try{const d=await exchange({grant_type:'authorization_code',code:q.get('code'),redirect_uri:redirect,code_verifier:v.verifier});
  if(typeof d.refresh_token!=='string'||!d.scope?.split(' ').includes(scope))throw Error('scope');
  if(v.renewIV){
-  const site=await request('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property),{headers:{Authorization:'Bearer '+d.access_token}});
-  if(!site.ok)throw Error('property');
-  const proof=await site.json();
-  if(proof.siteUrl!==property||!['siteOwner','siteFullUser','siteRestrictedUser'].includes(proof.permissionLevel))throw Error('property');
+  if(!(await discoverProperties(d.access_token)).length)throw Error('property');
   if((await db())?.iv!==v.renewIV||rejectedIV!==v.renewIV)throw Error('changed');
  }
  await db('POST',seal(d.refresh_token));rejectedIV=null;cached=null;finish(true);
