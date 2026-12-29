@@ -111,7 +111,8 @@ export function recoveryOverview(raw,now=Date.now()){
   return {status:"available",checkedAt:new Date(checked).toISOString(),stale:now-checked>48*3600000,observedSources:d.observed_unique_sources,recoveredInBatch:d.recovered_in_batch,statuses,publicationAllowed:false};
  }catch{return {status:"unavailable"}}
 }
-const origin="https://nextnearby.onrender.com";
+import {hosting} from '../hosting-config.mjs';
+const origin=hosting().publicOrigin;
 const inputs=new WeakMap();
 export const healthInputs=report=>inputs.get(report);
 let cached=null,pending=null;

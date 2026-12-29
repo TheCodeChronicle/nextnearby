@@ -1,7 +1,8 @@
 import {readFileSync} from 'node:fs';
 import {healthInputs,loadDataHealth} from './data-health.mjs';
 import {sitemapPaths} from './seo-monitor.mjs';
-const origin='https://nextnearby.onrender.com';
+import {hosting} from '../hosting-config.mjs';
+const origin=hosting().publicOrigin;
 const east=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'short'});
 const hour=3600000;
 export function cadence(now,last={}){
@@ -175,13 +176,13 @@ async function sweep(state,db,manual,now){
  const daily=manual||due.daily||full||!state.snapshot;
  let transitions=[];
  if(daily){
-  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id=eq.1').catch(()=>[])]);
-  const paths=sitemapPaths(xml);
+  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://explorenextnearby.com'?'in.(2,3)':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>[])]);
+  const paths=sitemapPaths(xml,origin);
   if(!paths.length||!seo.total)throw Error('Invalid sitemap');
   state.search=[];
   if(paths.length!==seo.total||seo.total!==seo.canonicalCount||seo.bilingual?.issueCount||seo.issues?.length||paths.length!==(xml.match(/<loc>/g)||[]).length)state.search.push({id:'Sitemap',kind:'SEO',detail:'Review canonical, language and sitemap checks'});
   const g=google[0];
-  if(!g||now-Date.parse(g.checked_at)>24*hour||g.summary.propertyStatus!==200||g.summary.sitemapStatus!==200||g.summary.sitemap?.errors)state.search.push({id:'Search Console',kind:'SEO',detail:'Review saved Google checks'});
+  if(!g||!Number.isFinite(Date.parse(g.checked_at))||now-Date.parse(g.checked_at)>24*hour||g.summary?.propertyStatus!==200||g.summary?.sitemapStatus!==200||g.summary?.sitemap?.path!==origin+'/sitemap.xml'||g.summary.sitemap.errors||g.summary.sitemap.pending)state.search.push({id:'Search Console',kind:'SEO',detail:'Review saved Google checks'});
   for(const row of g?.summary.inventory||[])if(['blocked','fetch','canonical'].includes(row.kind))state.search.push({id:row.path,kind:'SEO',detail:row.kind});
   if(full){state.coverage=coverage(paths,raw);state.weekly=due.date}
   const diff=compare(raw,state);state.snapshot=diff.snapshot;transitions=diff.changes;

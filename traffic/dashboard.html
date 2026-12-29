@@ -443,7 +443,8 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 #autoCare .careRows p{white-space:pre-line}
 #autoCare .careRows a{display:block;margin:8px 0}
 </style>
-<section id="authCard" aria-labelledby="authTitle">
+<div id="sessionNotice" hidden role="alert" style="position:fixed;bottom:max(12px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(90vw,440px);box-sizing:border-box;z-index:10000;padding:14px 18px;border-radius:14px;background:#102338;color:white;box-shadow:0 6px 20px #0004;font-size:15px"></div>
+<section id="authCard"  aria-labelledby="authTitle">
 <div class="signature"><svg aria-hidden="true" viewBox="0 0 40 40" width="38" height="38"><rect width="40" height="40" rx="13" fill="#41dfb3"/><path d="M20 32S10 22 10 15.5a10 10 0 1 1 20 0C30 22 20 32 20 32Z" fill="#0c2730"/><circle cx="20" cy="16" r="4.2" fill="#41dfb3"/></svg>NextNearby</div>
 <h1 id="authTitle">Owner sign in</h1>
 <p id="authHint">Sign in to your private Command Center.</p>
@@ -472,7 +473,7 @@ body{max-width:1440px;padding:clamp(16px,3vw,44px) clamp(12px,3vw,36px)}
 <p role="status" id="authMessage"></p>
 <details id="legacyLogin"><summary>Use a Render recovery key</summary>
 <form id="legacyForm" method="post"><label>Render REPORT_KEY<input type="password" id="secret" required maxlength="2048" autocomplete="off"></label><button>Unlock with recovery key</button></form></details>
-<p class="authFoot">Private access · Locks after 15 minutes of inactivity</p>
+<p class="authFoot">Private access · Locks automatically when idle</p>
 </section>
 <details id="lockedImport"><summary>View a saved visitor report without signing in</summary><button type="button" id="openOffline">Open offline report tools</button><p>Only imported reports are displayed without an owner session.</p></details>
 <div hidden id="ownerHeading"><header>NextNearby / Private access</header><div class="owner-refresh-row"><h1>Command Center</h1><button id="ownerRefreshNow" type="button" aria-label="Refresh dashboard data">↻ Refresh</button></div><div id="ownerRefreshStatus" role="status" aria-live="polite"></div><div id="ownerVersionNotice" hidden><span>New dashboard version available.</span><button type="button" id="ownerReloadVersion">Load update</button></div></div><p id="notice" role="status"></p>
@@ -2776,7 +2777,7 @@ el('tipsRefresh').onclick=tipsLoad;
 let ownerRefreshPending=false,ownerLastRefresh=0;
 async function live(){if(!token||locking||ownerRefreshPending)return;const proof=token;ownerRefreshPending=true;el('ownerRefreshNow').disabled=true;el('refresh').disabled=true;el('ownerRefreshStatus').textContent='Refreshing…';try{const r=await ownerFetch('/report',{method:'POST',headers:{Authorization:'Bearer '+token}});if(!r.ok)throw Error('Unable to load the private report.');const d=await r.json();if(token!==proof||locking)return;show(d.rows,(d.persistence==='durable'?'Stored analytics · up to 90 days':'Temporary analytics')+' · '+ownerEasternStamp(Date.now(),true),d.listings,d);await office(d.partners,d.cloud);if(token!==proof||locking)return;ownerWorkspaceReady=true;offlineWorkspace=false;el('workspaceNav').hidden=false;el('lockedImport').hidden=true;updateOverview(d.rows,d);overviewIssue('quality','Checking data accuracy…','quality');overviewIssue('tips','Checking community reports…','moderation');chooseWorkspace(workspace);if(location.hash==='#googleControls'&&workspace==='seo'&&ownerTaskIndex<0){ownerShowTask(0);if(typeof history!=='undefined')history.replaceState(null,'',location.pathname+location.search);}el('commandHealth').textContent='Analytics report loaded · '+(d.persistence==='durable'?'persistent storage':'temporary storage')+' · '+ownerEasternStamp()+'. Individual panels report their own connection status.';seoLoad();securityLoad();dataHealthLoad();googleLoad();tipsLoad();developmentReviewLoad();municipalSyncLoad();municipalControlLoad();municipalAlertsLoad();ownerLastRefresh=Date.now();el('ownerRefreshStatus').textContent='Analytics updated '+ownerEasternStamp(ownerLastRefresh,true);}catch(e){if(token===proof&&!locking){el('notice').textContent=e.message;el('ownerRefreshStatus').textContent='Refresh failed'+(ownerLastRefresh?' · last success '+ownerEasternStamp(ownerLastRefresh,true):'')+'. Try again.';}}finally{ownerRefreshPending=false;el('ownerRefreshNow').disabled=false;el('refresh').disabled=false;}}
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
-const idle=15*60*1000;
+let idle=15*60*1000;
 function authScreen(mode,heading,hint){
  for(const name of ['login','recover','challenge','resetPassword'])el(name).hidden=name!==mode;
  el('authTitle').textContent=heading;el('authHint').textContent=hint;
@@ -2874,8 +2875,15 @@ function scheduleOwnerLock(){
  clearTimeout(authTimer);
  if(!token||locking)return;
  const remaining=Math.min(expiresAt-Date.now(),idle-(Date.now()-lastInput));
+ const notice=document.getElementById('sessionNotice');
+ const warning=remaining<=60000;
+ notice.hidden=!warning||remaining<=0;
  if(remaining<=0)return lockOwner();
- authTimer=setTimeout(()=>{if(token&&!locking){if(deadlineReached())lockOwner();else scheduleOwnerLock()}},remaining);
+ if(warning){
+  const message=expiresAt-Date.now()<=60000?'Session ends within a minute. Save your work and sign in again.':'Locking within a minute. Tap or type to stay signed in.';
+  if(notice.textContent!==message)notice.textContent=message;
+ }
+ authTimer=setTimeout(()=>{if(token&&!locking){if(deadlineReached())lockOwner();else scheduleOwnerLock()}},warning?remaining:remaining-60000);
 }
 async function checkOwnerSession(){
  if(!token||locking||touchPending||document.visibilityState==='hidden')return;
@@ -2945,6 +2953,7 @@ async function submitAuth(path,form,data){
   delete reply.material;
   officeKey=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['encrypt','decrypt']);
   bytes.fill(0);
+  idle=(Number.isInteger(reply.idleMinutes)&&reply.idleMinutes>=5&&reply.idleMinutes<=15?reply.idleMinutes:15)*60000;
   expiresAt=reply.expires;lastInput=lastPing=Date.now();token=attempt;attempt='';
   noteActivity();
   await live();

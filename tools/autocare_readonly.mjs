@@ -9,7 +9,7 @@ const get=(url,config={})=>retry(()=>fetch(url,{...config,redirect:'error',signa
 const report=await loadDataHealth(get),raw=healthInputs(report);
 const [audit,map]=await Promise.all([get(base+'/seo-health.json'),get(base+'/sitemap.xml')]);
 if(!audit.ok||!map.ok)throw Error('Live SEO reports unavailable');
-const seo=await audit.json(),xml=await map.text(),paths=sitemapPaths(xml);
+const seo=await audit.json(),xml=await map.text(),paths=sitemapPaths(xml,base);
 if(!raw.source.sources.length||!paths.length||!raw.projects.length)throw Error('Incomplete reports');
 const groups=sourceFindings(report,raw.source),gaps=coverage(paths,raw);
 const {date}=cadence(Date.now());
