@@ -2747,6 +2747,10 @@ async function live(){if(!token||locking||ownerRefreshPending)return;const proof
 let officeKey=null,attempt='',expiresAt=0,locking=false,lastInput=0,lastPing=0,authTimer,touchPending=false;
 const idle=15*60*1000;
 const tabProofKey='nn-owner-tab-proof';
+const lockReasons={'idle':'15-minute inactivity limit','absolute':'Maximum session duration reached','request-rejected':'Server rejected a private request','touch-rejected':'Server rejected the session check','verification-expired':'Verification timed out','manual':'Signed out manually','reload':'Dashboard update requested'};
+function saveLockReason(reason){try{localStorage.setItem('nn-owner-last-lock',JSON.stringify({reason:Object.hasOwn(lockReasons,reason)?reason:'manual',at:new Date().toISOString()}))}catch{}}
+function showLockReason(){try{const d=JSON.parse(localStorage.getItem('nn-owner-last-lock')||'null');if(d&&Object.hasOwn(lockReasons,d.reason)&&Number.isFinite(Date.parse(d.at))){el('authMessage').textContent='Last sign-out: '+lockReasons[d.reason]+' · '+ownerEasternStamp(d.at)+'.';}}catch{}}
+
 function rememberTab(proof){try{sessionStorage.setItem(tabProofKey,proof)}catch{}}
 function clearTab(){try{sessionStorage.removeItem(tabProofKey)}catch{}}
 function authScreen(mode,heading,hint){
@@ -2841,6 +2845,7 @@ async function lockOwner(reason){
  el('ownerSubnav').hidden=true;document.body?.classList.remove('owner-report-active');ownerTaskWorkspace='';ownerTaskIndex=-1;for(const n of document.querySelectorAll('.owner-task-hidden'))n.classList.remove('owner-task-hidden');
  if(locking)return;
  locking=true;
+ saveLockReason(reason);
  clearAuthenticatorChange();
  monthlyRequest++;monthlyData.clear();el('monthlyMetrics').replaceChildren();el('monthlyRows').replaceChildren();el('monthlyPeriod').replaceChildren();el('monthlyHistory').hidden=true;
  const proof=token||attempt;
@@ -2875,7 +2880,7 @@ async function lockOwner(reason){
 async function ownerFetch(path,options){
  const proof=token;
  const result=await fetch(path,options);
- if(result.status===401&&proof&&token===proof)lockOwner();
+ if(result.status===401&&proof&&token===proof)lockOwner('request-rejected');
  return result;
 }
 function deadlineReached(t=Date.now()){
@@ -2885,19 +2890,19 @@ function scheduleOwnerLock(){
  clearTimeout(authTimer);
  if(!token||locking)return;
  const remaining=Math.min(expiresAt-Date.now(),idle-(Date.now()-lastInput));
- if(remaining<=0)return lockOwner();
- authTimer=setTimeout(()=>{if(token&&!locking){if(deadlineReached())lockOwner();else scheduleOwnerLock()}},remaining);
+ if(remaining<=0)return lockOwner(Date.now()>=expiresAt?'absolute':'idle');
+ authTimer=setTimeout(()=>{if(token&&!locking){if(deadlineReached())lockOwner(Date.now()>=expiresAt?'absolute':'idle');else scheduleOwnerLock()}},remaining);
 }
 async function checkOwnerSession(){
  if(!token||locking||touchPending||document.visibilityState==='hidden')return;
- if(deadlineReached())return lockOwner();
+ if(deadlineReached())return lockOwner(Date.now()>=expiresAt?'absolute':'idle');
  const proof=token;
  touchPending=true;
  try{
   await sendAuth('touch',{},proof);
   if(token===proof)lastPing=Date.now();
  }catch(e){
-  if(token===proof&&e.status===401)lockOwner();
+  if(token===proof&&e.status===401)lockOwner('touch-rejected');
   // Safari may cancel fetches during an app switch. Never interpret a
   // transport interruption as revocation; retry on foreground activity.
  }finally{touchPending=false}
@@ -2905,14 +2910,14 @@ async function checkOwnerSession(){
 function noteActivity(){
  if(!token||locking||document.visibilityState==='hidden')return;
  const t=Date.now();
- if(deadlineReached(t))return lockOwner();
+ if(deadlineReached(t))return lockOwner(t>=expiresAt?'absolute':'idle');
  lastInput=t;
  scheduleOwnerLock();
  if(t-lastPing>30000)void checkOwnerSession();
 }
 function resumeOwner(){
  if(!token||locking||document.visibilityState==='hidden')return;
- if(deadlineReached())return lockOwner();
+ if(deadlineReached())return lockOwner(Date.now()>=expiresAt?'absolute':'idle');
  noteActivity();
  void checkOwnerSession();
 }
@@ -3018,7 +3023,7 @@ el('forgot').onclick=()=>{
 el('backLogin').onclick=lockOwner;
 async function requestOwnerRefresh(){
  if(!token||locking||ownerRefreshPending)return;
- if(deadlineReached())return lockOwner();
+ if(deadlineReached())return lockOwner(Date.now()>=expiresAt?'absolute':'idle');
  // Refreshing rerenders review cards; do not discard a typed review note silently.
  const active=document.querySelector('[data-workspace]:not([hidden]):not(.owner-task-hidden)');
  const hasDraft=active&&[...active.querySelectorAll('textarea,input[type="text"],input:not([type])')].some(n=>n.value.trim()&&n.closest('#editor,#developmentReviewRows,#municipalAlertRows,#entries'));
@@ -3089,5 +3094,6 @@ async function restoreOwnerTab(){
   el('authMessage').textContent=e.status===401?'Session expired. Sign in again.':'Could not restore your session. Reload to retry or sign in.';
  }finally{button.disabled=false}
 }
+if(!location.search)showLockReason();
 void restoreOwnerTab();
 </script></html>
