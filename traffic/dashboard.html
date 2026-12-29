@@ -1989,7 +1989,7 @@ function googleControls(configured,connected,renew=false){
  el('googleRefresh').disabled=!configured||!connected||renew;
  el('googleDisconnect').disabled=!configured||!connected;
 }
-async function googleLoad(report=true){
+async function googleLoad(report=true,showResults=false){
  if(!token||googleLoading)return;
  googleLoading=true;
  const owner=token;
@@ -2017,6 +2017,8 @@ async function googleLoad(report=true){
  googleReportReady=true;presentMonitor(data);el('searchRange').value=seoMode==='simple'?'28':'180';
  el('seoFrom').value=seoMode==='simple'&&data.end?shift(data.end,-27):data.start;el('seoTo').value=data.end;
  reportStatus.textContent='Last updated: '+ownerEasternStamp(data.updated);reportStatus.title=data.start+' – '+data.end+' (Google reporting dates use Pacific time). Recent figures may change. Date filters affect daily metrics only; top lists cover the full loaded period.';seoDraw();
+ if(showResults&&workspace==='seo'&&ownerTaskIndex===0){ownerShowTask(2,true);}
+
  }catch(e){if(token!==owner)return;if(e.renew)renew=true;
  status.dataset.connected='false';
  status.textContent=renew?'Google reconnection required.':connected?'Google refresh unavailable.':e.message;
@@ -2088,7 +2090,7 @@ async function insightsLoad(){
 el('insightsShow').onclick=insightsLoad;
 el('insightsDownload').onclick=()=>{if(!insightsText)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([insightsText],{type:'text/markdown'}));a.download='nextnearby-seo-report.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
 el('googleCheck').onclick=()=>{googleLoad();historyLoad({days:7})};
-el('googleRefresh').onclick=()=>googleLoad();
+el('googleRefresh').onclick=()=>googleLoad(true,true);
 el('googleDisconnect').onclick=async()=>{if(!confirm('Disconnect Google Search Console and revoke access?'))return;try{await googleCall('disconnect');for(const k of Object.keys(seoData))seoData[k]=[];googleReportReady=false;el('indexReport').replaceChildren();actionMonitor=null;searchWindow=null;searchFailure=false;seoDraw();await googleLoad(false)}catch(e){el('googleStatus').textContent=e.message}};
 
 let careSpanish=false,carePending=false;
