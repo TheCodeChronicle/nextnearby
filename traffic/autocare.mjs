@@ -19,10 +19,12 @@ export async function retry(fn,sleep=ms=>new Promise(r=>setTimeout(r,ms))){
   await sleep(1000*2**i);
  }
 }
+class MaintenanceError extends Error{constructor(code){super(code);this.code=code}}
 async function published(url,options){
- const r=await retry(()=>fetch(url,{...options,signal:AbortSignal.timeout(8000),redirect:'error'}));
- if(!r.ok)throw Error('Publication unavailable');
+ try{const r=await retry(()=>fetch(url,{...options,signal:AbortSignal.timeout(8000),redirect:'error'}));
+ if(!r.ok)throw new MaintenanceError('publication');
  return r;
+ }catch{throw new MaintenanceError('publication')}
 }
 const key=r=>r.area+' · '+r.source;
 export function sourceFindings(report,raw){
@@ -152,8 +154,9 @@ async function discover(state,report,at){
 }
 async function sweep(state,db,manual,now){
  const at=new Date(now).toISOString(),due=cadence(now,state);
- const report=await loadDataHealth(published),raw=healthInputs(report);
- if(!raw?.source.sources.length||!raw.projects.length||!raw.registry.businesses.length)throw Error('Incomplete snapshot');
+ let report;try{report=await loadDataHealth(published)}catch(e){throw new MaintenanceError(e instanceof MaintenanceError?e.code:'snapshot')}
+ const raw=healthInputs(report);
+ if(!raw?.source.sources.length||!raw.projects.length||!raw.registry.businesses.length)throw new MaintenanceError('snapshot');
  const issues=sourceFindings(report,raw.source);
  for(const x of report.quality.findings){
   if(['coverage_gap','tenant_evidence_checked'].includes(x.kind))continue;
@@ -177,7 +180,7 @@ async function sweep(state,db,manual,now){
  if(daily){
   const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id=eq.1').catch(()=>[])]);
   const paths=sitemapPaths(xml);
-  if(!paths.length||!seo.total)throw Error('Invalid sitemap');
+  if(!paths.length||!seo.total)throw new MaintenanceError('sitemap');
   state.search=[];
   if(paths.length!==seo.total||seo.total!==seo.canonicalCount||seo.bilingual?.issueCount||seo.issues?.length||paths.length!==(xml.match(/<loc>/g)||[]).length)state.search.push({id:'Sitemap',kind:'SEO',detail:'Review canonical, language and sitemap checks'});
   const g=google[0];
@@ -234,10 +237,11 @@ export function autoCare(db){
    if(action==='run'&&now-Date.parse(state.last)<60000)return {status:429};
    let entry;
    if(['scheduled','run'].includes(action)){
-    try{entry=await sweep(state,db,action==='run',now);delete state.failed}
-    catch{
+    try{entry=await sweep(state,db,action==='run',now);delete state.failed;delete state.failureCode}
+    catch(error){
+     const failureCode=error instanceof MaintenanceError?error.code:'unknown';
      const clean=(await db('nn_autocare?id=eq.1'))[0].state;
-     await db('rpc/nn_autocare_commit',{expected:revision,snapshot:{...clean,failed:at},entry:{action:'failed',at}});
+     await db('rpc/nn_autocare_commit',{expected:revision,snapshot:{...clean,failed:at,failureCode},entry:{action:'failed',at,failureCode}});
      return {status:502};
     }
    }else{
