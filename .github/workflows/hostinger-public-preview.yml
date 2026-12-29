@@ -1,0 +1,52 @@
+name: Hostinger public preview package
+on:
+  push:
+    branches: [nn-host-01-hostinger]
+    paths:
+      - 'build-static.mjs'
+      - 'docs/**'
+      - '.github/workflows/hostinger-public-preview.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: nn-hostinger-public-preview
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.ref == 'refs/heads/nn-host-01-hostinger'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NN_PUBLIC_ORIGIN: https://robust-sienna-dogfish-58.hostingersite.com
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node build-static.mjs
+      - name: Verify generated public maintenance reports
+        run: |
+          node --input-type=module <<'EOF'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const read=p=>JSON.parse(readFileSync('docs/'+p,'utf8'));
+          const town=read('town-health.json'),seo=read('seo-health.json');
+          assert.ok(Array.isArray(town.checks)&&town.checks.length);
+          assert.ok(seo.total>0);
+          assert.ok(read('source-health/status.json').sources.length);
+          assert.ok(read('business-verification/registry.json').businesses.length);
+          const xml=readFileSync('docs/sitemap.xml','utf8');
+          const urls=[...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+          assert.ok(urls.length&&urls.every(u=>u.startsWith(process.env.NN_PUBLIC_ORIGIN+'/')));
+          assert.equal(urls.length,seo.total);
+          console.log('Public reports verified:',town.checks.length,'town checks;',seo.total,'sitemap entries');
+          EOF
+      - uses: actions/upload-artifact@v4
+        with:
+          name: nextnearby-hostinger-public
+          path: docs/
+          if-no-files-found: error
+          retention-days: 7
