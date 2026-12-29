@@ -2,7 +2,6 @@
   "name": "nextnearby-owner",
   "version": "1.0.0",
   "private": true,
-  "type": "module",
   "main": "traffic/server.mjs",
   "engines": {
     "node": ">=22"
