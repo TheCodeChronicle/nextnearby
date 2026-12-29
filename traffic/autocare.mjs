@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {healthInputs,loadDataHealth} from './data-health.mjs';
 import {sitemapPaths} from './seo-monitor.mjs';
-const origin='https://nextnearby.onrender.com';
+import {publicOrigin as origin} from './hosting.mjs';
 const east=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'short'});
 const hour=3600000;
 export function cadence(now,last={}){
