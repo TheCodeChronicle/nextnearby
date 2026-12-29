@@ -162,3 +162,41 @@ test('expired verification challenge cannot grant access',async()=>{
  assert.equal((await h.login()).stage,'challenge');
  assert.equal((await h.verify()).stage,'active');
 });
+
+
+test('resume requires an existing MFA session, matching proof and trusted origin',async()=>{
+ const h=harness();
+ await h.login();
+ assert.equal((await h.send('resume')).status,401);
+ await h.verify();
+ const valid=await h.send('resume');
+ assert.equal(valid.status,200);
+ assert.equal(valid.stage,'active');
+ assert.equal(valid.material,vaultBytes(key));
+ assert.equal(valid.idleUntil<=valid.expires,true);
+ for(const headers of [{cookie:''},{authorization:''},{origin:'https://example.org'}]){
+  assert.notEqual((await h.send('resume',{},headers)).status,200);
+ }
+ const original=h.headers();
+ await h.send('logout');
+ assert.equal((await h.send('resume',{},original)).status,401);
+});
+test('resume never extends the idle deadline or restores legacy access',async()=>{
+ const h=harness();
+ await h.login();await h.verify();
+ const first=await h.send('resume');
+ h.tick(60000);
+ const second=await h.send('resume');
+ assert.equal(second.idleUntil,first.idleUntil);
+ assert.equal(second.expires,first.expires);
+ h.tick(840000);
+ assert.equal((await h.send('resume')).status,401);
+ const legacy=harness();await legacy.send('legacy',{key});
+ assert.equal((await legacy.send('resume')).status,401);
+});
+test('revoked upstream authorization cannot resume',async()=>{
+ const config={};const h=harness(config);
+ await h.login();await h.verify();
+ config.revoked=true;h.tick(31000);
+ assert.equal((await h.send('resume')).status,401);
+});
