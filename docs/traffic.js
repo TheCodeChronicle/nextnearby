@@ -10,6 +10,7 @@
   let base='https://nextnearby.onrender.com/';
   /* legacy-start */
   const sourceURL=new URL(location.href);
+  if(sourceURL.origin==='https://robust-sienna-dogfish-58.hostingersite.com')base=sourceURL.origin+'/';
   if(sourceURL.origin==='https://thecodechronicle.github.io'){
     const prefix=['/nextnearby/','/wake-watch/'].find(p=>sourceURL.pathname.startsWith(p));
     if(!prefix)return;
@@ -134,7 +135,7 @@ body[data-theme=dark] .nn-cookie-banner{background:#17273a;color:#f2f7fc;border-
     try{
       // Fresh random key per consented event only; not stored in browser storage.
       const eventKey=typeof globalThis.crypto?.randomUUID==='function'?globalThis.crypto.randomUUID():undefined;
-      fetch('https://nextnearby-traffic.onrender.com/event',{
+      fetch(new URL(base).origin==='https://robust-sienna-dogfish-58.hostingersite.com'?'https://sporty-rosybrown-aardvark-30.hostingersite.com/event':'https://nextnearby-traffic.onrender.com/event',{
         method:'POST',body:JSON.stringify({event,page,via,screen,item,consent:1,eventKey,...(event.startsWith("sponsor_")?{sponsorConsent:1,screen:"unknown"}:{})}),keepalive:true,
         credentials:'omit',referrerPolicy:'no-referrer',cache:'no-store'
       }).catch(()=>{});
