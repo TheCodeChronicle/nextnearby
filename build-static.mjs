@@ -52,6 +52,12 @@ if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"'))
  if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"'))throw Error('Community homepage generation failed');
 }
 build('docs');
+if(['https://explorenextnearby.com','https://robust-sienna-dogfish-58.hostingersite.com'].includes(base)){
+  for(const file of ['docs/traffic-check.html','docs/community-tip.js']){
+    const source=readFileSync(file,'utf8');
+    writeFileSync(file,source.replaceAll('https://nextnearby-traffic.onrender.com/','https://early-olivedrab-koala-24.hostingersite.com/'));
+  }
+}
 installLanguages();
 publishWilson();
 publishWayne();

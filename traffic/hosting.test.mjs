@@ -33,3 +33,21 @@ test('preview maintenance and Google inspection use independent sites',()=>{
   assert.equal(inspections[0].siteUrl,'https://verified.example/');
  `],{cwd:fileURLToPath(new URL('.',import.meta.url)),env:{...process.env,NN_PUBLIC_ORIGIN:'https://preview.example',NN_SEARCH_PROPERTY:'https://verified.example'}});
 });
+
+test('Hostinger accepts exact public domains while preserving Google and Render defaults',()=>{
+ for(const [owner,configured] of [['https://early-olivedrab-koala-24.hostingersite.com',true],['https://nextnearby-traffic.onrender.com',false]]){
+  const env={...process.env,NN_OWNER_ORIGIN:owner};
+  delete env.NN_PUBLIC_ORIGIN;
+  delete env.NN_SEARCH_PROPERTY;
+  execFileSync(process.execPath,['--input-type=module','-e',`
+   import assert from 'node:assert/strict';
+   import {analyticsOrigins,publicOrigins,publicOrigin,searchProperty} from './hosting.mjs';
+   assert.equal(searchProperty,'https://nextnearby.onrender.com/');
+   assert.equal(publicOrigin,${configured}?'https://explorenextnearby.com':'https://nextnearby.onrender.com');
+   for(const set of [publicOrigins,analyticsOrigins]){
+    for(const prefix of ['','www.'])assert.equal(set.has('https://'+prefix+'explorenextnearby.com'),${configured});
+    for(const bad of ['http://explorenextnearby.com','https://explorenextnearby.com.invalid','https://random.explorenextnearby.com','null'])assert.equal(set.has(bad),false);
+   }
+  `],{cwd:fileURLToPath(new URL('.',import.meta.url)),env});
+ }
+});

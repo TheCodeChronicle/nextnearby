@@ -5,7 +5,7 @@
  const scripts=await Promise.all(['premium.js','premium-town.js','traffic.js'].map(async name=>(await fetch(name,{cache:'reload'})).text()));
  if(!scripts[0].includes('nnTrafficLoading')||!scripts[1].includes('nnTrafficLoading')||!scripts[2].includes('nnTrafficActive'))throw Error('The public site is still missing at least one tracker file.');
  const r=await fetch('https://nextnearby-traffic.onrender.com/check',{method:'POST',body:'check',credentials:'omit',referrerPolicy:'no-referrer'});
- result.textContent=r.status===204?'Tracker files are published and Render accepted this browser’s connection.':'Render returned HTTP '+r.status;
+ result.textContent=r.status===204?'Tracker files are published and the analytics service accepted this browser’s connection.':'The analytics service returned HTTP '+r.status;
  if(navigator.globalPrivacyControl||navigator.doNotTrack==='1')result.textContent+=' This browser has opted out of tracking.';
  }catch(e){result.textContent='Check incomplete. '+e.message}
 })();

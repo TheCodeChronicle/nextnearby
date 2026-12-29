@@ -34,7 +34,6 @@ jobs:
             fi
           fi
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
-        if: steps.worker.outputs.confirmed != 'yes'
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -43,5 +42,13 @@ jobs:
       - name: Check production reports without private access
         if: steps.worker.outputs.confirmed != 'yes'
         env:
-          NN_PUBLIC_ORIGIN: ${{ vars.NN_PUBLIC_ORIGIN || 'https://nextnearby.onrender.com' }}
+          NN_PUBLIC_ORIGIN: ${{ vars.NN_PUBLIC_ORIGIN || 'https://explorenextnearby.com' }}
         run: node tools/autocare_readonly.mjs
+
+      - name: Verify live analytics without counting a visit
+        if: ${{ !cancelled() }}
+        run: |
+          node --input-type=module <<'EOF'
+          import {checkAnalytics} from './tools/check-analytics.mjs';
+          await checkAnalytics('https://early-olivedrab-koala-24.hostingersite.com');
+          EOF

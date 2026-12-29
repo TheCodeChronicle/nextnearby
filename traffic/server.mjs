@@ -1,4 +1,4 @@
-import {ownerOrigin,publicOrigin,analyticsOrigins as origins} from './hosting.mjs';
+import {ownerOrigin,publicOrigin,publicOrigins,analyticsOrigins as origins} from './hosting.mjs';
 import {autoCare} from './autocare.mjs';
 import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
@@ -249,7 +249,7 @@ async function handle(req,res){
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
   if(req.method==='POST'&&req.url==='/community-tip'){
-    if(req.headers.origin!==publicOrigin||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
+    if(!publicOrigins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
     res.setHeader('Access-Control-Allow-Origin',req.headers.origin);res.setHeader('Vary','Origin');
     const now=Math.floor(Date.now()/60000);if(now!==tipMinute){tipMinute=now;tipUsed=0}
     if(++tipUsed>12||tipPending>=3){res.setHeader('Retry-After','60');return end(429)}
