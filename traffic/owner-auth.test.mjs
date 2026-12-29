@@ -22,7 +22,7 @@ function harness(opts={}){
   if(path==='token?grant_type=password'&&body.password===password)return ok({access_token:'first',user:user()});
   if(path==='admin/generate_link')return ok({...user(),hashed_token:'recovery'});
   if(path==='verify'&&body.token_hash==='recovery')return ok({access_token:'first',user:user()});
-  if(path==='user')return opts.revoked?{ok:false}:ok(user());
+  if(path==='user')return opts.revoked?{ok:false,status:401}:ok(user());
   if(path==='factors'&&body.friendly_name==='NextNearby replacement'){newFactor=true;return ok({id:'new-factor',totp:{secret:'new-setup',qr_code:'qr'}})}
   if(path==='factors/new-factor'&&init.method==='DELETE'){assert.equal(newVerified,false);newFactor=false;return {ok:true,status:204};}
   if(path==='factors/new-factor/challenge')return ok({id:'new-challenge'});
