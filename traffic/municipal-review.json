@@ -4,13 +4,13 @@
     {
       "area": "Durham",
       "source": "Meeting agendas",
-      "note": "Four board indexes unavailable. Agenda requests recorded HTTP 403. Keep council coverage separate and retain existing records.",
+      "note": "Dec 29 recheck passed for four board indexes and 32 agenda listings. Nine council links matched by meeting type and date.",
       "url": "https://www.durhamnc.gov/AgendaCenter/Planning-Commission-PC-15"
     },
     {
       "area": "Durham",
       "source": "Meeting minutes index",
-      "note": "The minutes index depends on the same board pages as the agenda check. When those pages are blocked, retain cached minutes and review each board separately.",
+      "note": "Dec 29 recheck passed. The archive retains 41 minutes entries.",
       "url": "https://www.durhamnc.gov/AgendaCenter/Board-of-Adjustment-BOA-10"
     },
     {

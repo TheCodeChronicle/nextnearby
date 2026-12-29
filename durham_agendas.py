@@ -195,3 +195,35 @@ def cases(text, council_document=False):
             add(m[1],address[1] if address else m[2]+" adjustment request","Board of Adjustment · "+m[2],
                 address[1] if address else None)
     return list(found.values())
+
+
+def linked_council(row, raw, fetch, text_fn):
+    """Resolve a CivicPlus pointer sheet using only a single official OnBase meeting ID."""
+    import subprocess
+    import tempfile
+    from pathlib import Path
+    day = date.fromisoformat(row["meeting_date"])
+    boards = {"Durham City Council Work Session": "Work Session Agenda",
+              "Durham City Council Meeting": "Durham City Council Action Agenda"}
+    board = row.get("board")
+    if (board not in boards or not re.fullmatch(r"rss\d+", row["id"])
+            or row["url"] != CENTER + f"/ViewFile/Agenda/_{day:%m%d%Y}-{row['id'][3:]}"
+            or not raw.startswith(b"%PDF-") or len(raw) > 500000):
+        raise ValueError("Unsupported council pointer sheet")
+    with tempfile.TemporaryDirectory() as folder:
+        pdf = Path(folder) / "pointer.pdf"
+        pdf.write_bytes(raw)
+        links = subprocess.run(["pdfinfo", "-url", str(pdf)], capture_output=True,
+                               text=True, timeout=10, check=True).stdout
+    ids = set(re.findall(r"(?m)^\s*1\s+Annotation\s+" + re.escape(ONBASE)
+                         + r"Meetings/ViewMeeting\?id=([1-9][0-9]{0,7})&doctype=1[ \t]*$", links))
+    if len(ids) != 1:
+        raise ValueError("No unambiguous council link")
+    mid = ids.pop()
+    document = ONBASE + f"Documents/ViewAgenda?meetingId={mid}&type=agenda&doctype=1"
+    text = text_fn(fetch(document))
+    expected = f"{boards[board]} {day:%A, %B} {day.day}, {day.year} - "
+    if not " ".join(text.split()).startswith(expected):
+        raise ValueError("Council agenda identity mismatch")
+    return dict(row, format="durham_council", file_url=document, pointer_url=row["url"],
+                url=ONBASE + f"Meetings/ViewMeeting?doctype=1&id={mid}"), text

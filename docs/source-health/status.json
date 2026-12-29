@@ -1,10 +1,10 @@
 {
-  "generated": "2026-12-28",
+  "generated": "2026-12-29",
   "counts": {
-    "review": 1,
-    "available": 98,
+    "review": 2,
+    "available": 99,
     "empty_source": 4,
-    "source_error": 2,
+    "source_error": 0,
     "not_connected": 55,
     "unknown": 0
   },
@@ -455,34 +455,26 @@
     {
       "area": "Durham",
       "source": "Meeting agendas",
-      "status": "source_error",
+      "status": "available",
       "url": "../durham/#agendas",
-      "checked": "2026-12-28",
-      "last_success": "2026-12-28",
-      "count": 25,
-      "failures": 15,
-      "indexes": [
-        "Board-of-Adjustment-BOA-10",
-        "Historic-Preservation-Commission-HPC-5",
-        "Joint-CityCounty-Planning-Committee-13",
-        "Planning-Commission-PC-15",
-        "Agenda Center"
-      ],
+      "checked": "2026-12-29",
+      "last_success": "2026-12-29",
+      "count": 32,
+      "failures": 0,
+      "indexes": [],
       "archive_gaps": [],
-      "access_denials": {
-        "www.durhamnc.gov": 403
-      },
+      "access_denials": {},
       "durham_coverage": {
         "boards": {
-          "board of adjustment": "unavailable",
-          "historic preservation commission": "unavailable",
-          "joint city-county planning committee": "unavailable",
-          "planning commission": "unavailable"
+          "board of adjustment": "available",
+          "historic preservation commission": "available",
+          "joint city-county planning committee": "available",
+          "planning commission": "available"
         },
         "cached_minutes": 41,
-        "checked": "2026-12-28",
+        "checked": "2026-12-29",
         "council": "available",
-        "minutes": "source_error"
+        "minutes": "available"
       }
     },
     {
@@ -496,16 +488,10 @@
     {
       "area": "Durham",
       "source": "Meeting minutes index",
-      "status": "source_error",
+      "status": "available",
       "url": "../durham/",
-      "issues": [
-        "One or more board indexes unavailable. Saved minutes retained."
-      ],
-      "access_denials": {
-        "www.durhamnc.gov": 403
-      },
-      "checked": "2026-12-28",
-      "last_success": "2026-12-19"
+      "checked": "2026-12-29",
+      "last_success": "2026-12-29"
     },
     {
       "area": "Eastover",
@@ -514,13 +500,7 @@
       "url": "../eastover/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Eastover",
@@ -580,13 +560,7 @@
       "url": "../falcon/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Falcon",
@@ -738,13 +712,7 @@
       "url": "../godwin/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Goldston",
@@ -880,13 +848,7 @@
       "url": "../hope-mills/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Kenly",
@@ -1043,13 +1005,7 @@
       "url": "../linden/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Mebane",
@@ -1513,13 +1469,7 @@
       "url": "../spring-lake/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Stedman",
@@ -1541,13 +1491,7 @@
       "url": "../stedman/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Stedman",
@@ -1608,13 +1552,7 @@
       "url": "../wade/",
       "checked": "2026-12-28",
       "last_success": null,
-      "alternatives": [
-        {
-          "label": "County permit application counts by jurisdiction",
-          "url": "../county-leads/cumberland/",
-          "status": "available"
-        }
-      ]
+      "alternatives": []
     },
     {
       "area": "Wade",
@@ -1812,7 +1750,7 @@
     {
       "area": "Cumberland County",
       "source": "Permit application counts",
-      "status": "available",
+      "status": "review",
       "url": "../county-leads/cumberland/",
       "checked": "2026-12-28",
       "last_success": "2026-12-28"

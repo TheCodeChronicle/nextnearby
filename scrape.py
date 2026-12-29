@@ -535,6 +535,9 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                         raise ValueError("Pinebluff agenda identity not confirmed")
                 else:
                     text = text_fn(raw)
+                if a.get("format") == "durham_board" and not text.strip() and "City Council" in a["board"]:
+                    import durham_agendas
+                    a, text = durham_agendas.linked_council(a,raw,fetch_fn,text_fn)
                 if a.get("format") in ("durham_council","durham_board") and not re.search(r"\bagenda\b",text,re.I):
                     raise ValueError("Unexpected Durham agenda content")
                 if a["id"].startswith(("rss", "cc")) and not text.strip():
@@ -556,6 +559,15 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         if a.get("format") in ("durham_board","durham_council"):
             import durham_agendas
             a["items"] = durham_agendas.cases(text,a["format"] == "durham_council")
+            if a.get("pointer_url"):
+                for prior_id, prior in state["agendas"].items():
+                    if (prior_id != a["id"] and prior.get("file_url") == a["file_url"]
+                            and prior.get("meeting_date") == a["meeting_date"] and prior.get("board") == a["board"]
+                            and prior.get("web_checked") and prior.get("items") == a["items"]
+                            and not prior.get("same_document_as")):
+                        a["same_document_as"] = prior_id
+                        a["items"] = []
+                        break
         elif a.get("format") in ("erwin_archive","harnett_planning"):
             a["items"] = pdflist.planning_refs(text,a["format"]=="harnett_planning")
         else:
