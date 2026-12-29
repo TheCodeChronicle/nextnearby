@@ -50,3 +50,21 @@ test('reports missing function and bad readback',async()=>{
  assert.equal((await handler(()=>new Response('',{status:404})).handle(req())).status,503);
  assert.equal((await handler(()=>Response.json({status:'stored'})).handle(req())).status,502);
 });
+
+test('independent credential is scoped to new host and retains archive validation',async()=>{
+ const key='a'.repeat(64), calls=[];
+ const config={...env,NN_WAYNE_AUTH_MODE:'independent',NN_OWNER_ORIGIN:'https://owner.explorenextnearby.com',NN_WAYNE_SYNC_KEY:key};
+ const request=async(url,opts)=>{calls.push(url);const p=JSON.parse(opts.body);return Response.json({sha256:p.p_sha256,bytes:Buffer.byteLength(p.p_payload),status:'stored'})};
+ const handle=researchSync({env:config,request,now});
+ assert.equal((await handle(req({token:'b'.repeat(64)}))).status,401);
+ assert.equal((await handle(req({token:key,sha:'0'.repeat(64)}))).status,400);
+ assert.equal((await handle(req({token:key,body:{...payload,publication_allowed:true}}))).status,400);
+ assert.equal(calls.length,0);
+ assert.equal((await handle(req({token:key}))).status,200);
+ assert.equal(calls.length,1);
+ for(const overrides of [{NN_OWNER_ORIGIN:'https://nextnearby-traffic.onrender.com'},{NN_WAYNE_SYNC_KEY:''},{NN_WAYNE_AUTH_MODE:'unknown'}]){
+  const h=researchSync({env:{...config,...overrides},request,now});
+  assert.equal((await h(req({token:key}))).status,503);
+ }
+ assert.equal(calls.length,1);
+});
