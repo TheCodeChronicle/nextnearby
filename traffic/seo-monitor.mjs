@@ -1,7 +1,7 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
-import {publicOrigin} from './hosting.mjs';
-const base=publicOrigin+'/';
+import {publicOrigin,searchProperty} from './hosting.mjs';
+const base=searchProperty;
 const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
@@ -54,11 +54,11 @@ export function indexingAction(x){
  if(/crawled.*not indexed/i.test(x.coverage||''))return {kind:'quality',action:'Review distinct useful content, duplication and internal links; indexing is not guaranteed.'};
  return {kind:'review',action:'Open URL Inspection in Search Console and review the specific coverage reason.'};
 }
-export function sitemapPaths(xml){
+export function sitemapPaths(xml,origin=publicOrigin){
  if(typeof xml!=='string'||xml.length>2000000||!/<urlset\b/.test(xml)||!/<\/urlset>/.test(xml))return [];
  const paths=new Set();
  for(const [,raw] of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)){
-  try{const u=new URL(raw.trim());if(u.origin===new URL(base).origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
+  try{const u=new URL(raw.trim());if(u.origin===origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
  }
  return [...paths].sort().slice(0,5000);
 }
@@ -119,7 +119,7 @@ export async function inspect(access,request,now=Date.now(),prior=[]){
  let sitemap=[];
  try{
   const r=await request(base+'sitemap.xml',{method:'GET',redirect:'error'});
-  if(r.ok)sitemap=sitemapPaths(await r.text());
+  if(r.ok)sitemap=sitemapPaths(await r.text(),new URL(base).origin);
  }catch{}
  const paths=sitemap.length?inventoryBatch(sitemap,prior):expandedPaths(inventory,now);
  summary.expanded=paths.length>=11;
