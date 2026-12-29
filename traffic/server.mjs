@@ -266,7 +266,9 @@ async function handle(req,res){
   if(req.method==='POST'&&['/autocare','/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/google/history','/google/insights','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import','/research-sync/summary'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
-    if(!recovery&&!await owner.valid(req)){
+    const ownerState=recovery?true:await owner.validity(req);
+    if(ownerState===null){securityEvent('authUnavailable');return end(503)}
+    if(!ownerState){
       const window=Math.floor(Date.now()/60000);
       if(window!==authWindow){authWindow=window;authFailures=0}
       securityEvent('denied');
@@ -299,7 +301,8 @@ async function handle(req,res){
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/development-review/decision'||req.url==='/development-review/history'){
       // Review mutations and audit history require a current owner session, not the legacy recovery key.
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       if(!configured(process.env))return end(503);
       try{
         const x=await boundedJson(req,12000);
@@ -440,7 +443,8 @@ async function handle(req,res){
       }catch{return end(502)}
     }
     if(req.url==='/monthly-history'){
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       if(!configured(process.env))return end(503);
       try{
         const r=await fetch(dbBase()+'rpc/nn_monthly_history',{method:'POST',headers:dbHeaders(),body:'{}',redirect:'error',signal:AbortSignal.timeout(5000)});
@@ -448,14 +452,15 @@ async function handle(req,res){
         const rows=await r.json();
         const events=new Set(['view','entry','internal','outbound','leave']);
         if(!Array.isArray(rows)||rows.length>180||rows.some(x=>!x||typeof x.month_start!=='string'||!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(x.month_start)||!events.has(x.event_type)||typeof x.total!=='number'||!Number.isSafeInteger(x.total)||x.total<0))throw Error('Invalid archive report');
-        if(!await owner.valid(req))return end(401);
+        {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify({rows,period:'UTC calendar months',retentionDeletion:false}));
       }catch{return end(503)}
     }
     if(req.url==='/infrastructure-health'){
       // Require the current owner session; recovery key alone cannot access readiness.
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       const result=await infrastructureReadiness({env:process.env,ownerReady:()=>owner.readiness(),writes,started});
       res.setHeader('Content-Type','application/json');
       return end(200,JSON.stringify(result));
