@@ -1,4 +1,5 @@
-const site='https://nextnearby.onrender.com';
+import {hosting} from '../hosting-config.mjs';
+const site=hosting().publicOrigin;
 let pending,cache,expires=0;
 async function registry(){
  if(Date.now()<expires)return cache;
