@@ -38,3 +38,14 @@ On the private workstation, with separate secure directories and a new archive f
     python recovery_checksum_gate.py "$NEW_ARCHIVE" "$OFFLINE_KEY" "$INDEPENDENT_DIGEST" --current
 
 Treat reported counts as archive verification only. Before cutover, test a restore in a separate disposable database with the matching schema, constraints and roles. Compare record counts and canonical row data for each table. Keep session state excluded. Arrange separate recovery for schema, Auth, role permissions, encrypted vault and Google decryption keys, external files and provider configuration. Never insert the exported data into production as a test. The application export is limited to 64 MiB and does not replace provider disaster recovery.
+
+## Owner application ZIP
+
+Use Node 22 and Python 3.11+. Run from the repository root with a private destination outside the repository and all public web roots. The builder reads committed HEAD only. Check the printed digest against the transferred ZIP. Run the smoke test only on a trusted archive you built.
+
+    python3 ops/hostinger/owner_package.py /private/release
+    python3 ops/hostinger/check_owner_package.py /private/release/NextNearby-owner-REVISION.zip
+
+Hostinger settings for the owner subdomain only are Node 22.x, root ./, entry server.js, npm install, no build command or output directory. Use the Node app upload interface. Never extract into the public website. The launcher supplies permanent origin defaults. Verify existing overrides, OAuth callback and private settings without printing them. Verify Hostinger isolates the source directory from public file serving. Keep the existing scheduler mode until external job ownership and Python support are verified. The ZIP does not install cron jobs or move secrets or data.
+
+Before release retain the prior private ZIP, configuration backup and deployment ID. Confirm the previous version can be restored and check database recovery separately. After deployment compare the dashboard build identifier, no-store and noindex headers, /health, and plain text POST /check from both production origins. Then check owner login, saved reports and persistence. If critical checks fail, restore the previous private version and matching settings, verify health and owner access again, and reconcile job claims before any retry. Never roll the database back just to change application code.
