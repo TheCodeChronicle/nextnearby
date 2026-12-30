@@ -53,7 +53,7 @@ with sync_playwright() as pw:
             page.locator(".nn-cookie-actions button").first.click()
         page.wait_for_function("()=>localStorage.getItem('nn-analytics-v1')>0")
         assert len([e for h,e in events if e["event"]=="view"])==1,events
-        assert all(h=="early-olivedrab-koala-24.hostingersite.com" for h,e in events)
+        assert all(h=="owner.explorenextnearby.com" for h,e in events)
         assert "private" not in str(events)
         page.close()
     browser.close()
