@@ -25,7 +25,13 @@ for slug in guides:
     spanish = unescape(Path(f'docs/es/{slug}/index.html').read_text())
     assert row['editorialTaglineEs'] in spanish and row['historyEs'] in spanish, slug
     assert row['historySource'] in spanish and 'src="/premium-town.js"' in spanish, slug
+    assert row.get('highlight') and row['highlightSource'].startswith('https://'), slug
+    if row.get('registerEntry'):
+        assert row['highlightChecked'] and '(PDF)' in spanish, slug
+        if row.get('regionalHighlight'):
+            assert 'Regional landmark' in page and 'Lugar histórico de la región' in spanish, slug
     for version in [page, spanish]:
+        assert row['highlightSource'] in version and row['highlight'] in version, slug
         for code in ['en', 'es', 'x-default']:
             assert version.count(f'hreflang="{code}"') == 1, slug
 assert Path('docs/index.html').read_text().count('data-nn-tagline-notice') == 1

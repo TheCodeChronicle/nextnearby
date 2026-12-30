@@ -32,11 +32,11 @@ export function publishTownPairs({base,urls,esc,towns,townIdentity}){
    .replace(/<p class="kicker">[^<]*<\/p>/,()=>'<p class="kicker">'+esc(name)+', Carolina del Norte · Proyectos locales</p>')
    .replace(/<(script|style)\b[^>]*>.*?<\/\1>|<[^>]+>/gs,tag=>
     tag.replace(/^([^>]* )(src|href)="\.\.\//,'$1$2="/'))
-   .replace(/(<(?:h2|summary|small|button|label|option|p|a)\b[^>]*>)([^<>]+)(?=<\/)/g,(part,opening,text)=>{
+   .replace(/(<(?:span|h2|summary|small|button|label|option|p|a)\b[^>]*>)([^<>]+)(?=<\/)/g,(part,opening,text)=>{
     const key=text.trim().replaceAll('&amp;','&').replaceAll('&#39;',"'").replaceAll('&rsquo;','’');
     const story=key===row.history||key===row.editorialTagline;
     const control=/^<(?:h2|summary|button|label|option)\b/.test(opening);
-    const shared=/^(The story behind|An original NextNearby|Explore local history|Official town website|No associated centers|No qualifying opening announcements)/.test(key);
+    const shared=/^(Regional landmark|Historic site|Nearby landmark|Town water system|Board meeting minutes|Parks and recreation|Town charter records|Meetings and agendas|Public reference pages for manual review|The story behind|An original NextNearby|Explore local history|Official town website|No associated centers|No qualifying opening announcements)/.test(key);
     if(!story&&!control&&!shared)return part;
     const label=Object.hasOwn(ui,key)?ui[key]:formatSpanish(key);
     return label?opening+esc(label):part;

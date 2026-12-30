@@ -333,7 +333,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(identity){
    const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p>':'';
    const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a><small class="nn-town-tagline-credit">An original NextNearby tagline, not an official municipal slogan or endorsement.</small></details>':'';
-   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a>':''].filter(Boolean).join(' · ');
+   const context=identity.regionalHighlight?'Regional landmark':identity.registerEntry?.includes(' vicinity)')?'Nearby landmark':'Historic site';
+   const prefix=identity.registerEntry?'<span>'+context+'</span> · ':'';
+   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?prefix+'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+(identity.registerEntry?' (PDF)':'')+'</a>':''].filter(Boolean).join(' · ');
    const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+history+(resources?'<p class="nn-town-resources">'+resources+'</p>':'')+'</div><!-- nn-town-identity-end -->';
    html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
   }
