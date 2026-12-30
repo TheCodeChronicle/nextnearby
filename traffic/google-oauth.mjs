@@ -53,7 +53,7 @@ function prune(){for(const [k,v] of states)if(v.expires<Date.now())states.delete
 function cookie(value,age){return 'nn_google_state='+value+'; Path=/google/callback; Secure; HttpOnly; SameSite=Lax; Max-Age='+age}
 export async function callback(req,res){
  const finish=(ok)=>{res.setHeader('Set-Cookie',cookie('',0));res.writeHead(303,{Location:'/dashboard.html?google='+(ok?'connected':'failed')});res.end()};
- if(!ready()||busy||inflight)return finish(false);
+ if(!ready()||busy||inflight||collecting)return finish(false);
  prune();const q=new URL(req.url,deployment.ownerOrigin).searchParams;
  const state=q.get('state'),v=states.get(state);
  const supplied=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('nn_google_state='))?.slice('nn_google_state='.length);
@@ -89,6 +89,11 @@ async function report(preferred){
  if(!r.ok){result.failures[key]=r.status;return}
  const data=await r.json();
  if(key==='dates')result.incomplete=data.metadata?.first_incomplete_date||data.metadata?.firstIncompleteDate||null;
+ if(!data||typeof data!=='object'||Array.isArray(data)||('rows' in data&&(!Array.isArray(data.rows)||!data.rows.every(row=>
+  typeof row?.keys?.[0]==='string'&&row.keys[0].trim()&&
+  [row.clicks,row.impressions,row.position].every(n=>Number.isFinite(n)&&n>=0)&&row.clicks<=row.impressions)))){
+  result.failures[key]='unavailable';return;
+ }
  result[key]=(data.rows||[]).map(x=>({name:String(x.keys[0]),...(key==='queryPages'?{page:String(x.keys[1]||'')}:{}),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}));
  }catch{result.failures[key]='unavailable'}
  }));
@@ -114,11 +119,11 @@ async function body(req){
 }
 export async function checkSEO(){
  if(!ready())return {status:'unconfigured'};
- if(busy||inflight)return {status:'busy'};
+ if(busy||inflight||collecting)return {status:'busy'};
  try{
  const scheduledProperty=deployment.publicOrigin==='https://explorenextnearby.com'?primaryProperty:property;
  const previous=await snapshot(request,undefined,scheduledProperty).catch(()=>null);
- if(busy||inflight)return {status:'busy'};
+ if(busy||inflight||collecting)return {status:'busy'};
  if(previous?.version===14&&Date.now()-Date.parse(previous.checked)<21600000)return {status:'not_due',lastCheck:previous.checked,history:(await history(scheduledProperty)).status};
  inflight=report(scheduledProperty).then(data=>{if(data)cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
  const data=await inflight;
@@ -140,6 +145,7 @@ export async function google(req,res){
   const options=await body(req);
   const selected=options.property||cached?.data?.property||primaryProperty;
   if(!allowedProperties.includes(selected)||(options.property&&!cached?.data?.availableProperties?.includes(selected)))return reply(403,{error:'Property not authorized'});
+  if(options.collect===true&&(busy||inflight||collecting))return reply(409,{error:'A Google update is in progress'});
   const collection=options.collect===true?await history(selected):undefined;
   const rows=await readHistory(request,process.env,selected);
   const empty=rows.filter(r=>!r.queries?.length&&!r.pages?.length).map(r=>r.day).sort();
@@ -156,7 +162,7 @@ export async function google(req,res){
   return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){
- if(busy||inflight)return reply(409,{});
+ if(busy||inflight||collecting)return reply(409,{});
  const saved=await db();
  if(saved&&(!rejectedIV||saved.iv!==rejectedIV))return reply(409,{});
  prune();if(states.size>=32)return reply(429,{});
@@ -167,7 +173,7 @@ export async function google(req,res){
  return reply(200,{url:'https://accounts.google.com/o/oauth2/v2/auth?'+q});
  }
  if(req.url==='/google/disconnect'){
- if(busy||inflight)return reply(409,{});
+ if(busy||inflight||collecting)return reply(409,{});
  busy=true;
  try{const p=await db();if(p){const r=await request('https://oauth2.googleapis.com/revoke',{method:'POST',body:new URLSearchParams({token:unseal(p)})});if(!r.ok&&r.status!==400)throw Error('revoke');await db('DELETE')}rejectedIV=null;cached=null;states.clear();return reply(200,{connected:false})}finally{busy=false}
  }
@@ -175,7 +181,7 @@ export async function google(req,res){
  const options=await body(req);
  const preferred=options.property||undefined;
  if(preferred&&!allowedProperties.includes(preferred))return reply(400,{error:'Unsupported property'});
- if(busy)return reply(409,{});
+ if(busy||collecting)return reply(409,{});
  if(inflight)await inflight;
  if(!cached||(preferred&&cached.data?.property!==preferred)||cached.data?.monitor?.unsaved||Date.now()-cached.at>3600000){
  if(!inflight)inflight=report(preferred).then(data=>{cached={at:Date.now(),data};return data}).finally(()=>{inflight=null});
