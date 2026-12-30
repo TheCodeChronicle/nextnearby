@@ -118,7 +118,7 @@ export function compare(raw,state){
  return {snapshot,changes};
 }
 export async function checkReference(ref,request=fetch){
- const r=await retry(()=>request(ref.url,{redirect:'manual',signal:AbortSignal.timeout(5000),headers:{'User-Agent':'NextNearby source review (+https://nextnearby.onrender.com/about/)'}}));
+ const r=await retry(()=>request(ref.url,{redirect:'manual',signal:AbortSignal.timeout(5000),headers:{'User-Agent':'NextNearby source review (+'+origin+'/about/)'}}));
  const status=r.status;
  if(status!==200||!r.headers.get('content-type')?.includes('text/html')){
   await r.body?.cancel();return {status,valid:false};

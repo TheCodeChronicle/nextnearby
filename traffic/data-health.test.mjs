@@ -49,7 +49,7 @@ test('county totals leave the direct map open and separate from meeting coverage
  assert.equal(result.counts.not_connected,2);
  assert.deepEqual(result.sourceQueue.map(x=>x.priority),[2,4]);
  assert.match(result.sourceQueue[1].action,/totals only/);
- assert.equal(result.sourceQueue[1].backups[0].url,'https://nextnearby.onrender.com/county-leads/cumberland/');
+ assert.equal(result.sourceQueue[1].backups[0].url,(process.env.NN_PUBLIC_ORIGIN||'https://nextnearby.onrender.com')+'/county-leads/cumberland/');
 });
 
 test('townQuality handles complete evidence and unavailable map data',()=>{

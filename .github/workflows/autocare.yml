@@ -42,4 +42,7 @@ jobs:
             traffic
       - name: Check production reports without private access
         if: steps.worker.outputs.confirmed != 'yes'
+        env:
+          NN_PUBLIC_ORIGIN: https://explorenextnearby.com
+          NN_OWNER_ORIGIN: https://owner.explorenextnearby.com
         run: node tools/autocare_readonly.mjs

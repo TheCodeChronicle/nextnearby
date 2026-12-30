@@ -21,8 +21,10 @@ const summary=[
  'Unconnected: '+report.counts.not_connected+' · county context only: '+report.summary.countyBacked+' · no backup: '+report.summary.withoutAlternative,
  'Conflicting timelines: '+report.summary.dateConflicts+' · overdue business reviews: '+report.summary.reviewDue,
  'Sitemap: '+paths.length+' · matching canonicals: '+seo.canonicalCount+' · missing coverage checks: '+gaps.length,
- 'Last published source report: '+raw.source.generated
+ 'Public site checked: '+base,
+ 'Last published source report: '+raw.source.generated+(report.freshness.sourceReportStale?' (stale or unavailable)':''),
+ 'Town report: '+(report.freshness.townReportStale?'stale or unavailable':'within freshness window')
 ].join('\n\n');
 console.log(summary);
 if(process.env.GITHUB_STEP_SUMMARY)appendFileSync(process.env.GITHUB_STEP_SUMMARY,summary+'\n');
-if(report.freshness.sourceReportStale||report.freshness.townReportStale||gaps.length||paths.length!==seo.total||paths.length!==(xml.match(/<loc>/g)||[]).length||seo.canonicalCount!==seo.total||seo.issues?.length||seo.bilingual?.issueCount)throw Error('Published data needs investigation');
+if(seo.host!==base||report.freshness.sourceReportStale||report.freshness.townReportStale||gaps.length||paths.length!==seo.total||paths.length!==(xml.match(/<loc>/g)||[]).length||seo.canonicalCount!==seo.total||seo.issues?.length||seo.bilingual?.issueCount)throw Error('Published data needs investigation');
