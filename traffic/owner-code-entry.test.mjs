@@ -6,13 +6,12 @@ const html=readFileSync(new URL('./dashboard.html',import.meta.url),'utf8');
 const start=html.indexOf('function submitCompleteCode()');
 const end=html.indexOf("bindAuth('resetPassword'",start);
 assert.ok(start>=0&&end>start);
-function harness(clip=''){
- const button={disabled:false},submits=[];
+function harness(clip='', setupKey=''){
+ const button={disabled:false},submits=[],copied=[];
  const field={value:'',focus(){}};
- const copied=[];
- const els={copySetupKey:{},manualSetup:{textContent:""},enroll:{hidden:true},setupCopyStatus:{},ownerCode:field,authMessage:{textContent:''},pasteAuthenticator:{},challenge:{hidden:false,querySelector:()=>button,requestSubmit(){submits.push(field.value);button.disabled=true}}};
- vm.runInNewContext(html.slice(start,end),{attempt:'a',el:id=>els[id],navigator:{clipboard:{readText:async()=>clip,writeText:async text=>copied.push(text)}}});
- return {copied,submits,els,field,type(v){field.value=v;field.oninput()}};
+ const els={ownerCode:field,authMessage:{textContent:''},pasteAuthenticator:{},copySetupKey:{},manualSetup:{textContent:setupKey},enroll:{hidden:!setupKey},setupCopyStatus:{textContent:''},challenge:{hidden:false,querySelector:()=>button,requestSubmit(){submits.push(field.value);button.disabled=true}}};
+ vm.runInNewContext(html.slice(start,end),{attempt:'a',el:id=>els[id],navigator:{clipboard:{readText:async()=>clip,writeText:async value=>{copied.push(value)}}}});
+ return {submits,copied,els,field,type(v){field.value=v;field.oninput()}};
 }
 test('formatted exact codes submit once',()=>{
  for(const v of ['123456','123 456','123-456',' 123456\n']){
@@ -28,15 +27,10 @@ test('clipboard formatting and rejection',async()=>{
  const bad=harness('code 123456');await bad.els.pasteAuthenticator.onclick();assert.equal(bad.submits.length,0);
 });
 
-test('copy setup key only during a visible enrollment challenge',async()=>{
- const {els,copied}=harness();
- els.manualSetup.textContent='fixture';
- await els.copySetupKey.onclick();
- els.enroll.hidden=false;els.challenge.hidden=true;
- await els.copySetupKey.onclick();
- assert.deepEqual(copied,[]);
- els.challenge.hidden=false;
- await els.copySetupKey.onclick();
- assert.deepEqual(copied,['fixture']);
- assert.doesNotMatch(els.setupCopyStatus.textContent,/fixture/);
+test('setup key copy requires active enrollment and visible challenge',async()=>{
+ const h=harness('', 'TEST-ONLY-KEY');await h.els.copySetupKey.onclick();assert.deepEqual(h.copied,['TEST-ONLY-KEY']);
+ assert.doesNotMatch(h.els.setupCopyStatus.textContent,/TEST-ONLY-KEY/);
+ h.els.enroll.hidden=true;await h.els.copySetupKey.onclick();assert.equal(h.copied.length,1);
+ h.els.enroll.hidden=false;h.els.challenge.hidden=true;await h.els.copySetupKey.onclick();assert.equal(h.copied.length,1);
+ const empty=harness();await empty.els.copySetupKey.onclick();assert.equal(empty.copied.length,0);
 });
