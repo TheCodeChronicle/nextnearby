@@ -1522,6 +1522,53 @@ function drawSeoActions(){
   const a=node('a','View details',card);a.href='#'+t.target;a.onclick=e=>{e.preventDefault();if(!ownerWorkspaceReady)return;const index=({googleControls:0,seoRefresh:1,seoIssues:1,indexReport:5,organicGrowth:6})[t.target];if(index!==undefined){chooseWorkspace('seo',true);ownerShowTask(index,true);}};
  }
 }
+function townCoverageReview(root,coverage){
+ const panel=node('section','',root);
+ panel.id='townCoverageReview';
+ node('h3','Town coverage',panel);
+ const rows=coverage?.rows;
+ const fields=['total','homes','business','other','unclassified'];
+ const valid=r=>r&&typeof r.slug==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(r.slug)&&
+  typeof r.name==='string'&&r.name.trim()&&fields.every(k=>Number.isSafeInteger(r[k])&&r[k]>=0)&&
+  r.total===r.homes+r.business+r.other+r.unclassified;
+ if(!Array.isArray(rows)||!rows.length||rows.length!==coverage.locations||!rows.every(valid)||
+    new Set(rows.map(r=>r.slug)).size!==rows.length){
+  node('p','Town totals unavailable. Refresh after the next website update.',panel);return;
+ }
+ const sorted=[...rows].sort((a,b)=>a.total-b.total||a.name.localeCompare(b.name));
+ const total=rows.reduce((sum,r)=>sum+r.total,0);
+ node('p',total.toLocaleString('en-US')+' records across '+rows.length+' town guides. County records are counted separately. A gap means we need to check the sources. It does not mean development has stopped.',panel);
+ const groups=[['No records',r=>!r.total],['Only 1–5 records',r=>r.total>0&&r.total<=5],
+  ['No housing records',r=>!r.homes],['No commercial records',r=>!r.business],['All towns',()=>true]];
+ const review=new Map();
+ for(const [label,test] of groups){
+  const matches=sorted.filter(test);
+  const details=node('details','',panel);
+  node('summary',label+' · '+matches.length,details);
+  if(!matches.length){node('p','No towns in this group.',details);continue}
+  const list=node('ul','',details);
+  for(const r of matches){
+   const item=node('li','',list),link=node('a',r.name,item);
+   link.href=publicSiteOrigin+'/'+r.slug+'/';link.target='_blank';link.rel='noopener noreferrer';
+   const counts=r.total+' total · '+r.homes+' housing · '+r.business+' commercial · '+r.other+' other · '+r.unclassified+' unclassified';
+   node('small',' — '+counts,item);
+   if(label!=='All towns')review.set(r.slug,r.name+' — '+counts+' '+link.href);
+  }
+ }
+ if(!review.size)return;
+ const copy=node('button','Copy towns to review ('+review.size+')',panel);
+ copy.type='button';
+ const status=node('p','',panel);status.setAttribute('role','status');
+ const report=[...review.values()].join('\n');
+ copy.onclick=async()=>{
+  try{await navigator.clipboard.writeText(report);status.textContent='Copied each town once.'}
+  catch{
+   status.textContent='Select and copy this list.';
+   const field=node('textarea','',status);field.readOnly=true;field.value=report;
+   field.setAttribute('aria-label','Towns to review');field.select();
+  }
+ };
+}
 async function seoLoad(){
  if(!token)return;
  el('seoPanel').hidden=false;el('seoStatus').textContent='Loading technical report…';
@@ -1534,6 +1581,7 @@ async function seoLoad(){
  for(const [label,value] of [['Sitemap targets',d.total],['Generated pages',d.generated],['Matching canonicals',d.canonicalCount??'—'],['Structured pages',d.structuredPages??'—'],['No inbound links',d.unlinked?.length??'—'],['Technical issues',d.issues.length],['Duplicate title groups',d.duplicateTitles.length]])seoMetric(cards,label,value.toLocaleString());
  el('seoStatus').textContent='Build audit · '+ownerEasternStamp(d.built)+' · not Google indexing data.';
  const issues=el('seoIssues');issues.replaceChildren();
+ townCoverageReview(issues,d.municipalCoverage);
  if(d.bilingual){
   const b=d.bilingual,panel=node('section','',issues);node('h3','English and Spanish search coverage',panel);
   const grid=node('div','',panel);grid.className='indexCards';
