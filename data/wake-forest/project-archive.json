@@ -1,0 +1,247 @@
+{
+  "ad:13": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2021-11-10"
+        },
+        "description": "65 single-family lots (Ph.3&4) on approx. 24.8 acres. Location: Stephens Taylor Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 13,
+        "key": "ad:13",
+        "kind": "Homes",
+        "lat": 36.008977,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=346356",
+        "link_label": "Town project file",
+        "lon": -78.498349,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Everly Ph. 4",
+        "non_res_sq_ft": null,
+        "number": "SD-19-09",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:4": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2021-11-10"
+        },
+        "description": "160 single family residential lots (all phases) on approx. 55.92 acres. Location: Stephen Taylor Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 4,
+        "key": "ad:4",
+        "kind": "Homes",
+        "lat": 36.009281,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=599266",
+        "link_label": "Town project file",
+        "lon": -78.50047,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Everly",
+        "non_res_sq_ft": null,
+        "number": "SD-16-12",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:44": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2022-02-09"
+        },
+        "description": "276 single-famly residential and townhome lots. Location: Friendship Chapel Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 44,
+        "key": "ad:44",
+        "kind": "Homes",
+        "lat": 35.959599,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=697871",
+        "link_label": "Town project file",
+        "lon": -78.512048,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Holding Village - Ph. 7",
+        "non_res_sq_ft": null,
+        "number": "SD-19-07",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:47": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2022-02-09"
+        },
+        "description": "276 single-famly residential and townhome lots. Location: Friendship Chapel Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 47,
+        "key": "ad:47",
+        "kind": "Homes",
+        "lat": 35.963539,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=633353",
+        "link_label": "Town project file",
+        "lon": -78.508621,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Holding Village - Ph. 6",
+        "non_res_sq_ft": null,
+        "number": "SD-19-07",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:48": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2023-01-20",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2022-02-09"
+        },
+        "description": "Phase 8 of Holding Village North Lake being 34 single-family dwellings. Location: Friendship Chapel Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 48,
+        "key": "ad:48",
+        "kind": "Homes",
+        "lat": 35.962684,
+        "link": null,
+        "link_label": "Town project file",
+        "lon": -78.512165,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Holding Village North Lake Ph. 8",
+        "non_res_sq_ft": null,
+        "number": "SD-19-07",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:53": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2022-02-09"
+        },
+        "description": "276 single-famly residential and townhome lots. Location: Friendship Chapel Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 53,
+        "key": "ad:53",
+        "kind": "Homes",
+        "lat": 35.958438,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=335229",
+        "link_label": "Town project file",
+        "lon": -78.510319,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Holding Village - Ph. 5-7",
+        "non_res_sq_ft": null,
+        "number": "SD-19-07",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ],
+  "ad:7": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2026-02-07",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2021-11-10"
+        },
+        "description": "276 single-famly residential and townhome lots. Location: Friendship Chapel Rd..",
+        "first_seen": "2026-12-03",
+        "group": "homes",
+        "hearing_date": null,
+        "id": 7,
+        "key": "ad:7",
+        "kind": "Homes",
+        "lat": 35.961023,
+        "link": "https://wakeforest.geocivix.com/secure/project/?projectid=633351",
+        "link_label": "Town project file",
+        "lon": -78.506283,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Holding Village - Ph. 5",
+        "non_res_sq_ft": null,
+        "number": "SD-19-07",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Homes"
+      }
+    }
+  ]
+}

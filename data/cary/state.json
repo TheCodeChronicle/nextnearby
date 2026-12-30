@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-29",
+  "agenda_checked": "2026-12-30",
   "agenda_errors": 0,
   "agenda_result_count": 32,
-  "agenda_success": "2026-12-29",
+  "agenda_success": "2026-12-30",
   "agendas": {
     "iq6048": {
       "alt_url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6048",
@@ -729,6 +729,15 @@
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6237"
     },
     {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "category": "Zoning Board of Adjustment",
+      "date": "2027-02-01",
+      "time": "18:30",
+      "title": "Zoning Board of Adjustment",
+      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6322"
+    },
+    {
       "board": "Town Council",
       "canceled": false,
       "category": "Town Council",
@@ -772,6 +781,15 @@
       "time": "18:30",
       "title": "Planning and Zoning Board",
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6299"
+    },
+    {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "category": "Zoning Board of Adjustment",
+      "date": "2027-03-01",
+      "time": "18:30",
+      "title": "Zoning Board of Adjustment",
+      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6323"
     },
     {
       "board": "Town Council",
@@ -819,6 +837,15 @@
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6245"
     },
     {
+      "board": "Board of Adjustment",
+      "canceled": false,
+      "category": "Zoning Board of Adjustment",
+      "date": "2027-04-05",
+      "time": "18:30",
+      "title": "Zoning Board of Adjustment",
+      "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6324"
+    },
+    {
       "board": "Planning & Zoning Board",
       "canceled": false,
       "category": "Planning and Zoning Board",
@@ -828,10 +855,10 @@
       "url": "https://carync.iqm2.com/Citizens/Detail_Meeting.aspx?ID=6301"
     }
   ],
-  "project_checked": "2026-12-29",
+  "project_checked": "2026-12-30",
   "project_coverage": "available",
-  "project_success": "2026-12-29",
+  "project_success": "2026-12-30",
   "review_conflicts": [],
   "supplement_coverage": "available",
-  "supplement_success": "2026-12-29"
+  "supplement_success": "2026-12-30"
 }

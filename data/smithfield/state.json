@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-29",
+  "agenda_checked": "2026-12-30",
   "agenda_errors": 0,
-  "agenda_result_count": 3,
-  "agenda_success": "2026-12-29",
+  "agenda_result_count": 4,
+  "agenda_success": "2026-12-30",
   "agendas": {
     "bb775515": {
       "baseline": true,
@@ -58,11 +58,42 @@
       "title": "Town Council 2026-12-15",
       "url": "https://meetings.boardbook.org/Public/Agenda/3901?meeting=782051",
       "web_checked": true
+    },
+    "bb784648": {
+      "baseline": false,
+      "board": "Town Council",
+      "canceled": false,
+      "first_seen": "2026-12-30",
+      "id": "bb784648",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "CZ-26-04",
+          "context": "Conditional Rezoning Request - CZ-26-04 Holt Lake Commercial Speaker(s): Planning Director Brent Reck Description: Two Magnolias, LLC is requ",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-05",
+      "ti": true,
+      "time": null,
+      "title": "Town Council 2027-01-05",
+      "url": "https://meetings.boardbook.org/Public/Agenda/3901?meeting=784648",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": [],
-  "project_checked": "2026-12-29",
+  "meetings": [
+    {
+      "board": "Town Council",
+      "canceled": false,
+      "date": "2027-01-05",
+      "time": null,
+      "title": "Town Council",
+      "url": "https://meetings.boardbook.org/Public/Agenda/3901?meeting=784648"
+    }
+  ],
+  "project_checked": "2026-12-30",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

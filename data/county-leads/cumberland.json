@@ -1,18 +1,18 @@
 {
-  "checked": "2026-12-29",
+  "checked": "2026-12-30",
   "counts": {
-    "Eastover": 197,
+    "Eastover": 195,
     "Falcon": 11,
     "Godwin": 9,
-    "Hope Mills": 69,
+    "Hope Mills": 68,
     "Linden": 5,
     "Spring Lake": 55,
     "Stedman": 61,
     "Wade": 39
   },
   "coverage": "available",
-  "end": "2026-12-28",
-  "last_success": "2026-12-29",
+  "end": "2026-12-29",
+  "last_success": "2026-12-30",
   "projects": {},
-  "start": "2025-12-29"
+  "start": "2025-12-30"
 }

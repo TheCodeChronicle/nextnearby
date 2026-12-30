@@ -1,0 +1,33 @@
+{
+  "stuarbucks - north main street": [
+    {
+      "absent_on": "2026-12-30",
+      "project": {
+        "baseline": false,
+        "dates": {
+          "approved": null,
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2026-12-14"
+        },
+        "description": "A site plan is in review for Starbucks, located at 1380 N Main Street. The project includes renovating the Starbucks drive-thru by replacing the existing asphalt and concrete, along with new curbing and road markings.",
+        "first_seen": "2026-12-24",
+        "group": "business",
+        "id": 375,
+        "lat": 35.59178475,
+        "link": "https://www.fuquay-varina.org/1950/Starbucks---North-Main-Street",
+        "link_label": "Town project page",
+        "lon": -78.77523409,
+        "lots": "1",
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Stuarbucks - North Main Street",
+        "non_res_sq_ft": null,
+        "previous_status": null,
+        "status": "Proposed",
+        "status_changed": null,
+        "type": "Business & Expansion"
+      }
+    }
+  ]
+}

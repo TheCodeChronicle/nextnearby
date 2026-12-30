@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-29",
+  "agenda_checked": "2026-12-30",
   "agenda_errors": 0,
   "agenda_result_count": 20,
-  "agenda_success": "2026-12-29",
+  "agenda_success": "2026-12-30",
   "agendas": {
     "cw183": {
       "baseline": true,
@@ -831,11 +831,265 @@
       "title": "Special Meeting - 26 Oct 2026 - Strategic Plan",
       "url": "https://townofarcherlodge.civicweb.net/Portal/MeetingInformation.aspx?Id=2420",
       "web_checked": true
+    },
+    "cw2421": {
+      "baseline": false,
+      "board": "Regular Council",
+      "file_url": "https://townofarcherlodge.civicweb.net/document/72652/Regular%20Council%20-%2004%20Jan%202027.pdf?handle=16F1FB0F241E430DA96F706139A74552",
+      "first_seen": "2026-12-30",
+      "id": "cw2421",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Clarifies town-initiated rezoning or text amendments may not create nonconformities on non",
+          "context": "Clarifies town-initiated rezoning or text amendments may not create nonconformities on non-residential lots",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Establishes a 120-day delay on processing of rezonings of land in a VAD",
+          "context": "Establishes a 120-day delay on processing of rezonings of land in a VAD",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ Replaces the planned development procedure and district with a new conditional rezoning pr",
+          "context": "Replaces the planned development procedure and district with a new conditional rezoning procedure and district",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP A copy of the most recent deed to the property for which the permit is requested. A copy c",
+          "context": "A copy of the most recent deed to the property for which the permit is requested. A copy can be obtained ?\u2018om the Johnston County Register of Deeds Of?ce. A copy of the property survey plat. If leasehold property, provide copy of lease and, if applicable, access easement to leasehold property. All s",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Concept plan only; sealed site plan to follow if required by the Town. Schematic only. Att",
+          "context": "Concept plan only; sealed site plan to follow if required by the Town. Schematic only. Attach Johnston Co. MapClick vicinity map. [NEAREST CROSS STREET: ___] STATE OF NORTH CAROLINA COUNTY OF JOHNSTON TOWN OF ARCHER LODGE",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP Mayor - Call for a vote on the site plan. Public Hearing Notice 1.04.2027 Item 6.a. Memo",
+          "context": "Mayor - Call for a vote on the site plan. Public Hearing Notice 1.04.2027 Item 6.a. Memo",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SP One page highlight of site plans Page 110 of 116 Page 111 of 116 \"155.2:\u2018 \\\\\\\u2018 \u201c\u2018x\u2018 Town A",
+          "context": "One page highlight of site plans Page 110 of 116 Page 111 of 116 \"155.2:\u2018 \\\\\\\u2018 \u201c\u2018x\u2018 Town Administrator\u2019s Report January 4, 2027 Project Status",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB If any subdivision, development, or land use is found to be in violation of \u00a7 30-4502 Wate",
+          "context": "If any subdivision, development, or land use is found to be in violation of \u00a7 30-4502 Water Supply Watershed Protection Overlay (WSWOD) District, the Town Council may, in addition to all other remedies available either in law or in equity, institute a civil penalty in the amount of up to $500, or in",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUB The term \"competent evidence\" shall not preclude reliance by the review authority on evide",
+          "context": "The term \"competent evidence\" shall not preclude reliance by the review authority on evidence that would not be admissible under the rules of evidence as applied in the trial division of the North Carolina Courts (i) except for items noted in sub-subdivisions (a), (b), and (c) of this sub-section be",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "5293 Covered Bridge Road",
+          "case": "SUP Discussion and Consideration of a Special Use Permit Application submitted by Jeannine Ann",
+          "context": "Discussion and Consideration of a Special Use Permit Application submitted by Jeannine Ann Swinyer of Archer Lodge Labradors for a Special Use of Dog Boarding, on a 1-acre lot within the 150-acre property at 5293 Covered Bridge Road, Archer Lodge, NC. This property is owned by David",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP EXHIBITS 5.1. Special Use Permit Application 5.2. Zoning Map 5.3. Orthographic Map 5.4. Si",
+          "context": "EXHIBITS 5.1. Special Use Permit Application 5.2. Zoning Map 5.3. Orthographic Map 5.4. Site Plan & Maps 5.5. Lease Agreement 7 Page 87 of 116 EXHIBIT 5.1 Page 88 of 116 EXHIBIT 5.1 Page 89 of 116 EXHIBIT 5.1",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP FINDINGS 3.1. Guidance In order to issue a special use permit, the Town Council shall cons",
+          "context": "FINDINGS 3.1. Guidance In order to issue a special use permit, the Town Council shall consider each of the following conditions, and based on the evidence presented at the hearing, make ?ndings in regard to each and must ?nd that the issuance of the special use permit promotes the public health, saf",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Mayor - Call for a vote on each finding of fact/conclusion for the special use permit",
+          "context": "Mayor - Call for a vote on each finding of fact/conclusion for the special use permit",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Mayor - Call for a vote on each finding of fact/conclusion for the special use permit. DEC",
+          "context": "Mayor - Call for a vote on each finding of fact/conclusion for the special use permit. DECEMBER 7, 2026 REGULAR COUNCIL MEETING Page 10 of 116 Page 5 of 67 Draft",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Mayor - Call for a vote on the site plan. Moved by Council Member Echols Seconded by Counc",
+          "context": "Mayor - Call for a vote on the site plan. Moved by Council Member Echols Seconded by Council Member Jackson Motion to Table the Quasi-Judicial Public Hearing on the Special Use Permit Application to the January 4, 2027 Regular Meeting at Town Hall at the Regularly Scheduled Time",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Mayor - Call for a vote on the special use permit. Council decides or recesses the case to",
+          "context": "Mayor - Call for a vote on the special use permit. Council decides or recesses the case to the next regular quasi-judicial meeting or a publicly stated date, time, and location",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "5293 Covered Bridge Road",
+          "case": "SUP QUASI-JUDICIAL PUBLIC HEARING: 12 - 34 a) Quasi-Judicial Public Hearing on a Special Use P",
+          "context": "QUASI-JUDICIAL PUBLIC HEARING: 12 - 34 a) Quasi-Judicial Public Hearing on a Special Use Permit Application submitted by Jeannine Ann Swinyer of Archer Lodge Labradors for a Special Use of Dog Boarding, on a 1-acre lot within the 150-acre property at 5293 Covered Bridge Road, Archer Lodge, NC. This",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Removes the RMF district from the UDO and requires multi-family to obtain a special use pe",
+          "context": "Removes the RMF district from the UDO and requires multi-family to obtain a special use permit in the OI district",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP STAFF ANALYSIS 2.1. Staff Guidance Staff have determined that the UDO directs an applicant",
+          "context": "STAFF ANALYSIS 2.1. Staff Guidance Staff have determined that the UDO directs an applicant seeking to start an Animal Boarding/Raising operation on a property zoned for AR to acquire approval of the use through a Special Use Permit. Staff advised the applicant the process to apply for a Special Use ",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Sec. 30-5207 Principal Use Table PRINCIPAL USE TABLE 'P\" = Pen'nitted with a Zoning Compli",
+          "context": "Sec. 30-5207 Principal Use Table PRINCIPAL USE TABLE 'P\" = Pen'nitted with a Zoning Compliance Permit. subjett to applicable use standards '5\" = Permitted with a Special Use Permit. subject to applicable use standards \"A' = Allowed provided the use is listed in the PD Terms and Conditions Statement.",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Special Use Permits: The Archer Lodge Town Council does not have unlimited discretion in d",
+          "context": "Special Use Permits: The Archer Lodge Town Council does not have unlimited discretion in deciding whether to grant a special use permit. NC State Laws with be adheredto in the conduct of quasi-judicialpublic hearing. Moreover, findings of fact will be made in accordance with ordinance provisions ref",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Submittal Information: The items listed below are needed to verify compliance with the Tow",
+          "context": "Submittal Information: The items listed below are needed to verify compliance with the Town of Archer Lodge, Code of Ordinances, NC State/Locallaws and must accompany the special use permit application. Please note that additional information may be needed upon review of the submittedmaterial",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP Town Council is asked to make a decision on the application to either deny or approve the",
+          "context": "Town Council is asked to make a decision on the application to either deny or approve the request for a Special Use Permit",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "SUP-27-11",
+          "context": "r at 919-359-9727. Sarah Bunn Town Clerk Page 17 of 116 Page 12 of 67 TOWN OF ARCHER LODGE PLANNING AND ZONING DEPARTMENT STAFF REPORT SPECIAL USE PERMIT SUP-27-11 .A DECEMBER 7TH, 2026 OVERVIEW & BACKGROUND STAFF ANALYSIS FINDINGS STAFF RECOMMENDATION",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Buildings within multiple-building developments shall be clustered in order to define open",
+          "context": "Buildings within multiple-building developments shall be clustered in order to define open space recreation areas and development entry points. TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 68 of 116 171",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA DISCUSSION AND POSSIBLE ACTION ITEMS: 45 - 67 a) Discussion and Possible Adoption of the A",
+          "context": "DISCUSSION AND POSSIBLE ACTION ITEMS: 45 - 67 a) Discussion and Possible Adoption of the Amended Unified Development Ordinance Mayor Mulhollem asked whether Planner Kress or the Planning Board representatives had additional information. Council had no questions or",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Matters about which only expert testimony would generally be admissible under the rules of",
+          "context": "Matters about which only expert testimony would generally be admissible under the rules of evidence. 6 Revised in accordance with Session Law 2026-41. TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 59 of 116",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA PUBLIC HEARING: 35 - 44 a) Public Hearing on Amendments to the Unified Development Ordinan",
+          "context": "PUBLIC HEARING: 35 - 44 a) Public Hearing on Amendments to the Unified Development Ordinance Town Planner Kress explained that the amendments continue the Town's work to bring its ordinances into compliance with recent General Assembly legislation. He said th",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Post new UDO Page 44 of 67 Page 50 of 116 Page 45 of 67 Town of ARCHER LODGE UNIFIED DEVEL",
+          "context": "Post new UDO Page 44 of 67 Page 50 of 116 Page 45 of 67 Town of ARCHER LODGE UNIFIED DEVELOPMENT ORDINANCE Effective Date: June 7, 2021 Amended: September 8December 7, 2026 Page 51 of 116 Page 46 of 67 TABLE OF UDO AMENDMENTS ORDINANCE ADOPTION",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Prevent any illegal act, conduct, business, or use in or about the premises. TOWN OF ARCHE",
+          "context": "Prevent any illegal act, conduct, business, or use in or about the premises. TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 72 of 116 253 September 8, 2026",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Requirements for applicants proposing private roadways to request NCDOT acceptance TOWN OF",
+          "context": "Requirements for applicants proposing private roadways to request NCDOT acceptance TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 52 of 116 4 September 8, 2026",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA The Town Planner shall maintain a record of written interpretations and determinations tha",
+          "context": "The Town Planner shall maintain a record of written interpretations and determinations that shall be available in the Planning Department for public inspection, on reasonable request, during normal business hours. TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 63",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA The type, size, and nature of buildings and structures associated with the use; TOWN OF AR",
+          "context": "The type, size, and nature of buildings and structures associated with the use; TOWN OF ARCHER LODGE LAST AMENDED Unified Development Ordinance Page 62 of 116 48 September 8, 2026",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Regular Council - 04 Jan 2027",
+      "url": "https://townofarcherlodge.civicweb.net/Portal/MeetingInformation.aspx?Id=2421",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": [],
-  "project_checked": "2026-12-29",
+  "meetings": [
+    {
+      "board": "Regular Council",
+      "canceled": false,
+      "date": "2027-01-04",
+      "time": null,
+      "title": "Regular Council",
+      "url": "https://townofarcherlodge.civicweb.net/Portal/MeetingInformation.aspx?Id=2421"
+    }
+  ],
+  "project_checked": "2026-12-30",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

@@ -80,12 +80,12 @@
   "academy village apartments": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-23",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-07-14"
     },
-    "description": "A preliminary plan is in review for Academy Village Apartments, to be located at 801 Old Honeycutt Road. This multi-family residential development proposes 299 total dwelling units in seven apartment buildings, with 472 parking spaces (including 14 ADA accessible spaces) on 18.84 acres.",
+    "description": "A preliminary plan has been approved for Academy Village Apartments, to be located at 801 Old Honeycutt Road. This multi-family residential development proposes 299 total dwelling units in seven apartment buildings, with 472 parking spaces (including 14 ADA accessible spaces) on 18.84 acres.",
     "first_seen": "2026-12-02",
     "group": "homes",
     "id": 287,
@@ -98,9 +98,9 @@
     "mf_units": null,
     "name": "Academy Village Apartments",
     "non_res_sq_ft": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-30",
     "type": "Residential"
   },
   "academy village bank": {
@@ -2131,6 +2131,32 @@
     "status_changed": null,
     "type": "Business & Expansion"
   },
+  "rogers road industrial": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-21"
+    },
+    "description": "A site plan is in review for Rogers Road Industrial, to be located at 1212 Rogers Road. The proposed site includes a 40,583 square foot industrial building and two outlot spaces with 18 total parking spots (including 1 ADA compliant space) on 11.25 acres.",
+    "first_seen": "2026-12-30",
+    "group": "business",
+    "id": 376,
+    "lat": 35.55141178,
+    "link": "https://www.fuquay-varina.org/1951/Rogers-Road-Industrial",
+    "link_label": "Town project page",
+    "lon": -78.78605456,
+    "lots": "1",
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Rogers Road Industrial",
+    "non_res_sq_ft": null,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Non-Residential"
+  },
   "rowland's grant": {
     "baseline": true,
     "dates": {
@@ -2521,6 +2547,32 @@
     "status_changed": null,
     "type": "Business & Expansion"
   },
+  "starbucks - north main street": {
+    "baseline": false,
+    "dates": {
+      "approved": null,
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-12-14"
+    },
+    "description": "A site plan is in review for Starbucks, located at 1380 N Main Street. The project includes renovating the Starbucks drive-thru by replacing the existing asphalt and concrete, along with new curbing and road markings.",
+    "first_seen": "2026-12-30",
+    "group": "business",
+    "id": 375,
+    "lat": 35.59178475,
+    "link": "https://www.fuquay-varina.org/1950/Starbucks---North-Main-Street",
+    "link_label": "Town project page",
+    "lon": -78.77523409,
+    "lots": "1",
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Starbucks - North Main Street",
+    "non_res_sq_ft": null,
+    "previous_status": null,
+    "status": "Proposed",
+    "status_changed": null,
+    "type": "Business & Expansion"
+  },
   "storage king": {
     "baseline": true,
     "dates": {
@@ -2572,32 +2624,6 @@
     "status": "Under Construction",
     "status_changed": null,
     "type": "Non-Residential"
-  },
-  "stuarbucks - north main street": {
-    "baseline": false,
-    "dates": {
-      "approved": null,
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2026-12-14"
-    },
-    "description": "A site plan is in review for Starbucks, located at 1380 N Main Street. The project includes renovating the Starbucks drive-thru by replacing the existing asphalt and concrete, along with new curbing and road markings.",
-    "first_seen": "2026-12-24",
-    "group": "business",
-    "id": 375,
-    "lat": 35.59178475,
-    "link": "https://www.fuquay-varina.org/1950/Starbucks---North-Main-Street",
-    "link_label": "Town project page",
-    "lon": -78.77523409,
-    "lots": "1",
-    "master_plan": null,
-    "mf_units": null,
-    "name": "Stuarbucks - North Main Street",
-    "non_res_sq_ft": null,
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
-    "type": "Business & Expansion"
   },
   "summerdale ii": {
     "baseline": true,

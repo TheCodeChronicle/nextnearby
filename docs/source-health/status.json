@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-29",
+  "generated": "2026-12-30",
   "counts": {
     "review": 1,
     "available": 97,
@@ -14,8 +14,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../aberdeen/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 23,
       "failures": 0,
       "indexes": [],
@@ -27,7 +27,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../aberdeen/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -36,8 +36,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../angier/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 26,
       "failures": 0,
       "indexes": [],
@@ -49,7 +49,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../angier/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -69,8 +69,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../angier/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -79,8 +79,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../apex/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 1,
       "failures": 0,
       "indexes": [],
@@ -92,8 +92,8 @@
       "source": "Development map",
       "status": "available",
       "url": "../apex/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Apex",
@@ -101,15 +101,15 @@
       "status": "available",
       "url": "../apex/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Archer Lodge",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../archer-lodge/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 20,
       "failures": 0,
       "indexes": [],
@@ -121,7 +121,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../archer-lodge/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -136,8 +136,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../benson/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 322,
       "failures": 0,
       "indexes": [],
@@ -149,7 +149,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../benson/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -164,8 +164,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../broadway/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 12,
       "failures": 0,
       "indexes": [],
@@ -177,7 +177,7 @@
       "source": "Development map",
       "status": "empty_source",
       "url": "../broadway/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null
     },
     {
@@ -185,7 +185,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../cameron/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -198,7 +198,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../cameron/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -207,7 +207,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../candor/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -220,7 +220,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../candor/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -229,8 +229,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../carrboro/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 5,
       "failures": 0,
       "indexes": [],
@@ -242,16 +242,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../carrboro/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Carthage",
       "source": "Agenda links",
       "status": "available",
       "url": "../carthage/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 28,
       "failures": 0,
       "indexes": [],
@@ -263,7 +263,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../carthage/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -272,8 +272,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../cary/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 32,
       "failures": 0,
       "indexes": [],
@@ -285,8 +285,8 @@
       "source": "Development map",
       "status": "available",
       "url": "../cary/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Cary",
@@ -294,15 +294,15 @@
       "status": "available",
       "url": "../cary/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Chapel Hill",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../chapel-hill/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 33,
       "failures": 0,
       "indexes": [],
@@ -314,16 +314,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../chapel-hill/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Clayton",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../clayton/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 17,
       "failures": 0,
       "indexes": [],
@@ -335,16 +335,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../clayton/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Coats",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../coats/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 70,
       "failures": 0,
       "indexes": [],
@@ -356,7 +356,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../coats/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -376,8 +376,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../coats/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -386,8 +386,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../dunn/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 132,
       "failures": 0,
       "indexes": [],
@@ -399,7 +399,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../dunn/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -419,8 +419,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../dunn/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -429,8 +429,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../durham-county/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 11,
       "failures": 0,
       "indexes": [],
@@ -442,7 +442,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../durham-county/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -457,10 +457,10 @@
       "source": "Meeting agendas",
       "status": "source_error",
       "url": "../durham/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
-      "count": 25,
-      "failures": 15,
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
+      "count": 27,
+      "failures": 16,
       "indexes": [
         "Board-of-Adjustment-BOA-10",
         "Historic-Preservation-Commission-HPC-5",
@@ -480,7 +480,7 @@
           "planning commission": "unavailable"
         },
         "cached_minutes": 41,
-        "checked": "2026-12-29",
+        "checked": "2026-12-30",
         "council": "available",
         "minutes": "source_error"
       }
@@ -490,8 +490,8 @@
       "source": "Development map",
       "status": "available",
       "url": "../durham/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Durham",
@@ -504,7 +504,7 @@
       "access_denials": {
         "www.durhamnc.gov": 403
       },
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": "2026-12-19"
     },
     {
@@ -512,7 +512,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../eastover/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -528,15 +528,15 @@
       "status": "available",
       "url": "../eastover/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Erwin",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../erwin/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 21,
       "failures": 0,
       "indexes": [],
@@ -548,7 +548,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../erwin/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -568,8 +568,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../erwin/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -578,7 +578,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../falcon/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -594,16 +594,16 @@
       "status": "available",
       "url": "../falcon/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Fayetteville",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../fayetteville/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
-      "count": 15,
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
+      "count": 16,
       "failures": 0,
       "indexes": [],
       "archive_gaps": [],
@@ -614,7 +614,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../fayetteville/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -623,8 +623,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../four-oaks/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 47,
       "failures": 0,
       "indexes": [],
@@ -636,7 +636,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../four-oaks/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -651,8 +651,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../foxfire/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 40,
       "failures": 0,
       "indexes": [],
@@ -664,7 +664,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../foxfire/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -673,8 +673,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../fuquay-varina/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 80,
       "failures": 0,
       "indexes": [],
@@ -686,15 +686,15 @@
       "source": "Development map",
       "status": "available",
       "url": "../fuquay-varina/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Fuquay-Varina",
       "source": "Permit supplement",
       "status": "empty_source",
       "url": "../fuquay-varina/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null
     },
     {
@@ -702,8 +702,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../garner/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 18,
       "failures": 0,
       "indexes": [],
@@ -715,15 +715,15 @@
       "source": "Development map",
       "status": "available",
       "url": "../garner/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Godwin",
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../godwin/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -736,7 +736,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../godwin/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -751,7 +751,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../goldston/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -764,7 +764,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../goldston/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -773,8 +773,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../harnett-county/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 1,
       "failures": 0,
       "indexes": [],
@@ -786,7 +786,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../harnett-county/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -806,8 +806,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../harnett-county/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -816,8 +816,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../hillsborough/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 50,
       "failures": 0,
       "indexes": [],
@@ -829,7 +829,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../hillsborough/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -844,8 +844,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../holly-springs/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 20,
       "failures": 0,
       "indexes": [],
@@ -857,16 +857,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../holly-springs/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Hope Mills",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../hope-mills/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 48,
       "failures": 0,
       "indexes": [],
@@ -878,7 +878,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../hope-mills/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -893,8 +893,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../kenly/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 38,
       "failures": 0,
       "indexes": [],
@@ -912,7 +912,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../kenly/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -928,15 +928,15 @@
       "status": "available",
       "url": "../kenly/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Knightdale",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../knightdale/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 10,
       "failures": 0,
       "indexes": [],
@@ -948,23 +948,23 @@
       "source": "Development map",
       "status": "available",
       "url": "../knightdale/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Knightdale",
       "source": "Permit supplement",
       "status": "available",
       "url": "../knightdale/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Lee County",
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../lee-county/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -977,16 +977,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../lee-county/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Lillington",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../lillington/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 18,
       "failures": 0,
       "indexes": [],
@@ -998,7 +998,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../lillington/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1018,8 +1018,8 @@
       "source": "County application status and boundaries",
       "status": "available",
       "url": "../lillington/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "pending_review_count": 0,
       "pending_case_ids": []
     },
@@ -1028,7 +1028,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../linden/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1041,7 +1041,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../linden/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1056,7 +1056,7 @@
       "source": "Meeting agendas",
       "status": "empty_source",
       "url": "../mebane/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": "2026-12-28",
       "count": 0,
       "failures": 0,
@@ -1069,16 +1069,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../mebane/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Micro",
       "source": "Agenda links",
       "status": "available",
       "url": "../micro/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 16,
       "failures": 0,
       "indexes": [],
@@ -1090,7 +1090,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../micro/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1106,15 +1106,15 @@
       "status": "available",
       "url": "../micro/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Morrisville",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../morrisville/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 6,
       "failures": 0,
       "indexes": [],
@@ -1129,7 +1129,7 @@
       "issues": [
         "quantum park north"
       ],
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": "2026-12-20"
     },
     {
@@ -1137,7 +1137,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../pine-level/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1153,15 +1153,15 @@
       "status": "available",
       "url": "../pine-level/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Pinebluff",
       "source": "Agenda links",
       "status": "available",
       "url": "../pinebluff/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 9,
       "failures": 0,
       "indexes": [],
@@ -1173,7 +1173,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../pinebluff/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1182,8 +1182,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../pinehurst/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 13,
       "failures": 0,
       "indexes": [],
@@ -1195,7 +1195,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../pinehurst/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1204,8 +1204,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../pittsboro/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 31,
       "failures": 0,
       "indexes": [],
@@ -1217,15 +1217,15 @@
       "source": "Development map",
       "status": "available",
       "url": "../pittsboro/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Princeton",
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../princeton/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1238,7 +1238,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../princeton/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1253,7 +1253,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../raeford/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1266,7 +1266,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../raeford/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1275,8 +1275,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../raleigh/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 36,
       "failures": 0,
       "indexes": [],
@@ -1288,8 +1288,8 @@
       "source": "Development map",
       "status": "available",
       "url": "../raleigh/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Raleigh",
@@ -1297,15 +1297,15 @@
       "status": "available",
       "url": "../raleigh/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Red Springs",
       "source": "Agenda links",
       "status": "available",
       "url": "../red-springs/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 12,
       "failures": 0,
       "indexes": [],
@@ -1317,7 +1317,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../red-springs/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1326,8 +1326,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../robbins/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 4,
       "failures": 0,
       "indexes": [],
@@ -1339,7 +1339,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../robbins/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1348,8 +1348,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../rolesville/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 10,
       "failures": 0,
       "indexes": [],
@@ -1361,24 +1361,24 @@
       "source": "Development map",
       "status": "available",
       "url": "../rolesville/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Rolesville",
       "source": "Permit supplement",
       "status": "available",
       "url": "../rolesville/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Sanford",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../sanford/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 63,
       "failures": 0,
       "indexes": [],
@@ -1390,16 +1390,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../sanford/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Selma",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../selma/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 21,
       "failures": 0,
       "indexes": [],
@@ -1411,7 +1411,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../selma/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1426,8 +1426,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../siler-city/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 41,
       "failures": 0,
       "indexes": [],
@@ -1439,7 +1439,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../siler-city/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1448,9 +1448,9 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../smithfield/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
-      "count": 3,
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
+      "count": 4,
       "failures": 0,
       "indexes": [],
       "archive_gaps": [],
@@ -1461,7 +1461,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../smithfield/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1476,8 +1476,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../southern-pines/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 27,
       "failures": 0,
       "indexes": [],
@@ -1489,7 +1489,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../southern-pines/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1498,8 +1498,8 @@
       "source": "Meeting agendas",
       "status": "available",
       "url": "../spring-lake/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 1,
       "failures": 0,
       "indexes": [],
@@ -1511,7 +1511,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../spring-lake/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1526,7 +1526,7 @@
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../stedman/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1539,7 +1539,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../stedman/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1554,15 +1554,15 @@
       "source": "Meeting minutes index",
       "status": "available",
       "url": "../stedman/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Taylortown",
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../taylortown/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1575,7 +1575,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../taylortown/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1584,8 +1584,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../vass/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 12,
       "failures": 0,
       "indexes": [],
@@ -1597,7 +1597,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../vass/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1606,7 +1606,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../wade/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1622,15 +1622,15 @@
       "status": "available",
       "url": "../wade/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Wake Forest",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../wake-forest/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 10,
       "failures": 0,
       "indexes": [],
@@ -1642,16 +1642,16 @@
       "source": "Development map",
       "status": "available",
       "url": "../wake-forest/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Wendell",
       "source": "Meeting agendas",
       "status": "available",
       "url": "../wendell/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 17,
       "failures": 0,
       "indexes": [],
@@ -1663,24 +1663,24 @@
       "source": "Development map",
       "status": "available",
       "url": "../wendell/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Wendell",
       "source": "Permit supplement",
       "status": "available",
       "url": "../wendell/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Whispering Pines",
       "source": "Agenda links",
       "status": "available",
       "url": "../whispering-pines/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 9,
       "failures": 0,
       "indexes": [],
@@ -1692,7 +1692,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../whispering-pines/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": []
     },
@@ -1701,8 +1701,8 @@
       "source": "Agenda links",
       "status": "available",
       "url": "../wilsons-mills/#agendas",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "count": 13,
       "failures": 0,
       "indexes": [],
@@ -1714,7 +1714,7 @@
       "source": "Development map",
       "status": "not_connected",
       "url": "../wilsons-mills/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "alternatives": [
         {
@@ -1730,14 +1730,14 @@
       "status": "available",
       "url": "../wilsons-mills/",
       "checked": null,
-      "last_success": "2026-12-29"
+      "last_success": "2026-12-30"
     },
     {
       "area": "Zebulon",
       "source": "Meeting agendas",
       "status": "not_connected",
       "url": "../zebulon/#agendas",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "last_success": null,
       "count": 0,
       "failures": 0,
@@ -1750,63 +1750,63 @@
       "source": "Development map",
       "status": "available",
       "url": "../zebulon/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Zebulon",
       "source": "Permit supplement",
       "status": "available",
       "url": "../zebulon/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "Wake County permits",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/wake/"
     },
     {
       "area": "Harnett County permits",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/harnett/"
     },
     {
       "area": "Harnett County planning projects",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/harnett-projects/"
     },
     {
       "area": "Orange County",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/orange/"
     },
     {
       "area": "Durham City and County",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/durham-region/"
     },
     {
       "area": "Johnston County",
       "source": "County development leads",
       "status": "available",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29",
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30",
       "url": "../county-leads/johnston/"
     },
     {
@@ -1814,8 +1814,8 @@
       "source": "Permit application counts",
       "status": "available",
       "url": "../county-leads/cumberland/",
-      "checked": "2026-12-29",
-      "last_success": "2026-12-29"
+      "checked": "2026-12-30",
+      "last_success": "2026-12-30"
     },
     {
       "area": "NC Commerce",
@@ -1861,10 +1861,10 @@
       "area": "AddressNC",
       "source": "Reviewed map locations",
       "url": "../map/",
-      "checked": "2026-12-29",
+      "checked": "2026-12-30",
       "count": 14,
       "issues": [],
-      "last_success": "2026-12-29",
+      "last_success": "2026-12-30",
       "status": "available"
     }
   ]

@@ -2729,36 +2729,6 @@
     "status_changed": null,
     "type": "Site plan"
   },
-  "case:D2500162": {
-    "baseline": true,
-    "dates": {
-      "approved": "2025-12-29",
-      "completed": null,
-      "construction_start": null,
-      "proposed": "2025-07-01"
-    },
-    "description": "Proposed asphalt and concrete trail from the entrance of Long Meadow Park to the northwest corner of East End Park. Level 4 - Administrative Site Plan; planner PEYTON BLANCHARD.",
-    "first_seen": "2026-12-05",
-    "group": "other",
-    "hearing_date": null,
-    "id": 21450,
-    "key": "case:D2500162",
-    "kind": "Site plan",
-    "lat": 35.993525758907296,
-    "link": null,
-    "link_label": "Town project page",
-    "lon": -78.88382156689073,
-    "lots": null,
-    "master_plan": null,
-    "mf_units": null,
-    "name": "R Kelly Bryant Bridge",
-    "non_res_sq_ft": null,
-    "number": "D2500162",
-    "previous_status": null,
-    "status": "Approved",
-    "status_changed": null,
-    "type": "Site plan"
-  },
   "case:D2500164": {
     "baseline": true,
     "dates": {
