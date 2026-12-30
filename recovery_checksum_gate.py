@@ -49,10 +49,14 @@ def main():
     parser.add_argument("archive", type=Path)
     parser.add_argument("key", type=Path)
     parser.add_argument("expected_sha256", help="Digest from separate trusted recovery records")
+    scope = parser.add_mutually_exclusive_group()
+    scope.add_argument("--expanded", action="store_true")
+    scope.add_argument("--current", action="store_true")
     args = parser.parse_args()
     try:
         result = verify_recorded_archive(safe_path(args.archive), safe_path(args.key),
-                                         args.expected_sha256, verify)
+                                         args.expected_sha256, lambda source, key: verify(
+                                             source,key,expanded=args.expanded,current=args.current))
         print(json.dumps(result, indent=2))
     except Exception:
         raise SystemExit("Recovery verification failed; check local archive, trusted checksum and key.")

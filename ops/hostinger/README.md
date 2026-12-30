@@ -23,3 +23,18 @@ The production owner URL is https://owner.explorenextnearby.com. Keep Google aut
 Once ready, set NN_INDEPENDENT_SCHEDULER=enabled in both backend and cron environments, enable the corresponding service flags and invoke python3 ops/hostinger/daily.py every 15 minutes. It checks Eastern time internally. The first tick in the 3 AM hour runs municipal research, 4 AM maintenance, 5 AM Google collection and 6 AM source bundle verification. The 7 AM traffic archive is separate. Source verification requires a fresh bundle and checksum from source_backup.py. It does not validate the database or replace an isolated restore. Keep the existing half-hour availability probe on only one running backend.
 
 The private state directory holds one marker per Eastern date and job. Overlap skips a tick. If a started or unconfirmed marker remains after interruption, check server and database results before authorizing retry. An HTTP success alone does not confirm completion. A full missed hour needs owner review. Retain prior markers when moving hosts. Roll back by disabling the cron entry and checking in-flight writes before reactivating a single former scheduler.
+
+## Independent application recovery
+
+Use offline_recovery.py on a trusted private workstation outside hosting. Do not put keys, archives, credentials or this source tree in the public web directory. Use separate protected storage for keys and archives. Keep a separately authenticated copy of the SHA-256 digest.
+
+The default scope is the five-table original snapshot. Use --expanded for the existing twelve-table snapshots and thirteen-table snapshots containing legacy daily SEO. Use --current for an independent read-only consistent export of 17 durable public application tables, including AutoCare state and log plus the domain and URL-prefix daily SEO tables. Do not treat an older scope as a complete current export. The export reads only the explicit table set using a preconfigured certificate-verified nextnearby_backup libpq service. It fails if row security would filter results. Never grant extra privileges to a public web role.
+
+On the private workstation, with separate secure directories and a new archive filename for each run, use the following commands. Reuse the correct existing offline archive key if available. The keygen operation is for first setup only and refuses to overwrite an existing file.
+
+    python offline_recovery.py keygen "$OFFLINE_KEY"
+    python offline_recovery.py export "$OFFLINE_KEY" "$NEW_ARCHIVE" --current
+    sha256sum "$NEW_ARCHIVE"
+    python recovery_checksum_gate.py "$NEW_ARCHIVE" "$OFFLINE_KEY" "$INDEPENDENT_DIGEST" --current
+
+Treat reported counts as archive verification only. Before cutover, test a restore in a separate disposable database with the matching schema, constraints and roles. Compare record counts and canonical row data for each table. Keep session state excluded. Arrange separate recovery for schema, Auth, role permissions, encrypted vault and Google decryption keys, external files and provider configuration. Never insert the exported data into production as a test. The application export is limited to 64 MiB and does not replace provider disaster recovery.
