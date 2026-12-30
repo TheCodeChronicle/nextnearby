@@ -2113,20 +2113,22 @@ async function historyLoad(options){
   }
   if(d.current&&!el('historyFrom').value&&!el('historyTo').value){el('historyFrom').value=d.current.from;el('historyTo').value=d.current.to}
   if(!d.current){node('p','Choose a period. A comparison needs twice that many saved days, for example 60 for 30 days.',root);return}
-  node('p','Showing '+d.current.from+' to '+d.current.to+' ('+d.current.stored+' of '+d.current.length+' days saved). '+(d.comparable?'Compared with '+d.previous.from+' to '+d.previous.to+'.':'No comparison: the earlier period is not fully saved.'),root);
+  node('p','Showing '+d.current.from+' to '+d.current.to+' ('+d.current.stored+' of '+d.current.length+' days saved). '+(d.comparable&&(d.canCompare?.queries||d.canCompare?.pages)?'Comparison period '+d.previous.from+' to '+d.previous.to+'.':'No comparison available. Both periods need daily details.'),root);
   node('p','Only the top 50 searches and pages per day are kept. An item not listed may still have had traffic.',root);
   for(const [key,title] of [['queries','Keywords'],['pages','Pages']]){
    node('h3',title,root);
-   if(!d[key].length)node('p','Google reported no rows for these days.',root);
+   const count=d.current[key==='queries'?'queryDays':'pageDays'];
+   if(Number.isInteger(count))node('p',count+' of '+d.current.length+' days have details.'+(d.canCompare?.[key]?'':' Trends unavailable for this section.'),root);
+   if(!d[key].length)node('p','No details available. Search activity is unknown.',root);
    for(const x of d[key]){
     const card=node('details','',root);
     node('summary',(x.status?historyLabels[x.status]+' · ':'')+x.name,card);
     node('p','Now: '+historyFigures(x.current),card);
-    if(d.comparable)node('p','Before: '+historyFigures(x.previous),card);
-    if(x.current)node('p','Best daily position '+x.current.best.toFixed(1)+' · latest '+x.current.latest.toFixed(1)+' (lower is better)',card);
+    if(d.canCompare?.[key])node('p','Before: '+historyFigures(x.previous),card);
+    if(x.current?.best!=null&&x.current.latest!=null)node('p','Best daily position '+x.current.best.toFixed(1)+' · latest '+x.current.latest.toFixed(1)+' (lower is better)',card);
     if(x.advice)node('p','Suggested: '+x.advice,card);
     if(key==='queries'){const pages=(seoData.queryPages||[]).filter(p=>p.name===x.name).slice(0,3).map(p=>p.page);if(pages.length)node('p','Related pages (from the loaded Google report): '+pages.join(', '),card)}
-    for(const day of (x.current||x.previous).series)node('small',day[0]+': '+day[1]+' clicks, '+day[2]+' impressions, position '+day[3].toFixed(1),node('div','',card));
+    for(const day of (x.current||x.previous).series)node('small',day[0]+': '+day[1]+' clicks, '+day[2]+' impressions, position '+(day[2]?day[3].toFixed(1):'unavailable'),node('div','',card));
    }
   }
  }catch(e){if(owner===token&&mine===historyRequest){root.replaceChildren();status.textContent=e.message}}

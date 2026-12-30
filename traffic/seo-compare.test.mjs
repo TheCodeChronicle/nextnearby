@@ -49,3 +49,18 @@ test('gaps are grouped and explained',()=>{
  assert.equal(out.length,1);assert.equal(out[0].days,60);assert.equal(out[0].reason,'not collected yet');
  assert.match(gaps([],now).at(-1).reason,/^recent/);
 });
+
+test('missing page details suppress only page comparisons',()=>{
+ const sample=rows.map((r,i)=>({...r,pages:i===13?[]:[q('p',100,3)]}));
+ const result=compare(sample,{days:7});
+ assert.deepEqual(result.canCompare,{queries:true,pages:false});
+ assert.equal(result.current.pageDays,6);
+ assert.equal(result.pages[0].status,null);
+ assert.equal(result.pages[0].previous,null);
+ assert.equal(result.queries.find(x=>x.name==='a').status,'rising');
+});
+test('no impressions means no measured daily position',()=>{
+ const result=compare([{day:day(1),queries:[q('a',0,0)]}],{from:day(1),to:day(1)});
+ assert.equal(result.queries[0].current.best,null);
+ assert.equal(result.queries[0].current.latest,null);
+});

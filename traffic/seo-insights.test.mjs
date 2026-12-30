@@ -32,3 +32,19 @@ test('metadata alerts cover both languages',()=>{
  assert(!ids.includes('language'));
  assert(insights({snapshot:null,history:[],audit:null}).alerts.some(a=>a.id==='audit'));
 });
+
+test('empty daily details never become zero totals or decline alerts',()=>{
+ for(const n of [1,7,30]){
+  const samples=Array.from({length:n*2},(_,i)=>({...history[0],day:day(15+i-2*n),pages:i===2*n-1?[]:history[0].pages}));
+  const out=insights({snapshot,history:samples,scheduled:true,now},{days:n});
+  assert.equal(out.report.current,null);
+  assert.equal(out.report.previous,null);
+  assert.deepEqual(out.alerts.map(x=>x.id),['pageCoverage']);
+  assert.match(out.text,/Unavailable/);
+ }
+});
+test('reported zero clicks remain valid when Google supplies page impressions',()=>{
+ const out=insights({snapshot,history:[{day:day(14),pages:[{name:'p',clicks:0,impressions:2,position:3}]}],scheduled:true,now},{days:1});
+ assert.equal(out.report.current.clicks,0);
+ assert.equal(out.report.current.impressions,2);
+});

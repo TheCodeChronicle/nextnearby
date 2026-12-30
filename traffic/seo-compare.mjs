@@ -4,7 +4,9 @@ const shift=(day,n)=>new Date(Date.parse(day)+n*DAY).toISOString().slice(0,10);
 const valid=d=>typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(Date.parse(d))&&shift(d,0)===d;
 function span(rows,from,to){
  const inside=rows.filter(r=>r.day>=from&&r.day<=to).sort((a,b)=>a.day.localeCompare(b.day));
- return {from,to,length:(Date.parse(to)-Date.parse(from))/DAY+1,stored:inside.length,rows:inside};
+ return {from,to,length:(Date.parse(to)-Date.parse(from))/DAY+1,stored:inside.length,
+  pageDays:inside.filter(r=>r.pages?.length).length,
+  queryDays:inside.filter(r=>r.queries?.length).length,rows:inside};
 }
 function totals(rows,key){
  const out=new Map();
@@ -14,7 +16,7 @@ function totals(rows,key){
   if(x.impressions){t.best=t.best===null?x.position:Math.min(t.best,x.position);t.latest=x.position}
   t.series.push([row.day,x.clicks,x.impressions,x.position]);out.set(x.name,t);
  }
- for(const t of out.values()){t.ctr=t.impressions?100*t.clicks/t.impressions:null;t.position=t.impressions?t.weighted/t.impressions:null;delete t.weighted;t.best??=0;t.latest??=0}
+ for(const t of out.values()){t.ctr=t.impressions?100*t.clicks/t.impressions:null;t.position=t.impressions?t.weighted/t.impressions:null;delete t.weighted;}
  return out;
 }
 import {daysBefore,BACKFILL_DAYS,SETTLE_DAYS,EMPTY_FINAL_DAYS} from './seo-history.mjs';
@@ -60,10 +62,15 @@ export function compare(stored,options={}){
  else return out;
  const now=span(rows,from,to),before=span(rows,shift(from,-now.length),shift(from,-1));
  out.comparable=now.stored===now.length&&before.stored===before.length;
+ // A stored date may have totals but no publishable search terms, or vice versa.
+ out.canCompare={};
  for(const kind of ['queries','pages']){
-  const a=totals(now.rows,kind),b=out.comparable?totals(before.rows,kind):new Map();
+  const field=kind==='pages'?'pageDays':'queryDays';
+  const ready=out.comparable&&now[field]===now.length&&before[field]===before.length;
+  out.canCompare[kind]=ready;
+  const a=totals(now.rows,kind),b=ready?totals(before.rows,kind):new Map();
   out[kind]=[...new Set([...a.keys(),...b.keys()])].map(name=>{
-   const current=a.get(name)||null,previous=b.get(name)||null,state=out.comparable?status(current,previous):null;
+   const current=a.get(name)||null,previous=b.get(name)||null,state=ready?status(current,previous):null;
    return {name,current,previous,status:state,advice:advice(kind,current,state)};
   }).sort((x,y)=>(y.current?.impressions||0)-(x.current?.impressions||0)||(y.previous?.impressions||0)-(x.previous?.impressions||0)).slice(0,50);
  }
