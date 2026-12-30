@@ -228,7 +228,7 @@ async function handle(req,res){
         if(!r.ok)throw Error('Scheduler database request failed');
         const value=await r.json();if(typeof value!=='boolean')throw Error('Invalid scheduler database response');return value;
       };
-      const result=await scheduledImport({enabled:true,ready:true,
+      const result=await scheduledImport({enabled:true,ready:true,independent,
         claim:day=>rpc('nn_claim_municipal_schedule',{p_day:day}),
         execute:()=>executeMunicipalCheck({write:true}),
         finish:async(day,status)=>{if(!await rpc('nn_finish_municipal_schedule',{p_day:day,p_status:status}))throw Error('Schedule completion unconfirmed')}

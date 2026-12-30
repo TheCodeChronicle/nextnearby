@@ -1,0 +1,25 @@
+from datetime import datetime
+import tempfile
+import unittest
+from ops.hostinger.daily import tick
+
+
+class Schedule(unittest.TestCase):
+    def test_window_and_restart(self):
+        with tempfile.TemporaryDirectory() as d:
+            calls=[]
+            def run(job,now):
+                calls.append(job)
+                self.assertEqual(tick(d,now,run),"busy")
+            for time in ("2026-03-08T07:00Z","2026-11-01T08:00Z","2026-11-01T09:00Z","2026-11-01T10:00Z","2026-11-01T11:00Z","2026-11-01T12:00Z"):
+                for _ in range(2):
+                    tick(d,datetime.fromisoformat(time),run)
+            self.assertEqual(calls,["municipal","municipal","maintenance","google","backup"])
+
+    def test_uncertain_attempt_cannot_replay(self):
+        with tempfile.TemporaryDirectory() as d:
+            now=datetime.fromisoformat("2026-11-01T08:00Z")
+            with self.assertRaises(RuntimeError):
+                tick(d,now,lambda *_:1/0)
+            with self.assertRaises(RuntimeError):
+                tick(d,now,lambda *_:self.fail())

@@ -903,12 +903,21 @@ function updateOverview(data,info){
 }
 el('overviewOpenTraffic').onclick=()=>{chooseWorkspace('traffic',true);ownerShowTask(0);selectDay('1');};
 
+function storageSummary(rows,info){
+ if(info.persistence!=='durable')return 'Saved history unavailable. Showing temporary records only.';
+ const views=rows.filter(r=>r[1]==='view');
+ const total=views.reduce((n,r)=>n+r[4],0);
+ const days=new Set(views.map(dayOf)).size;
+ return (total?'Saved history · '+total.toLocaleString()+' page views across '+days+(days===1?' day':' days')+' with views.':'No saved views returned. Coverage unknown.')+
+  (info.truncated?' Partial report.':'')+' Saved records survive restarts.';
+}
 function show(data,label,labels={},liveInfo=null){
  const firstLive=!liveTraffic&&!!liveInfo;
  liveTraffic=!!liveInfo;checkedAt=liveInfo?.checkedAt||Date.now();
  el('trafficFreshness').hidden=!liveTraffic;
  if(liveTraffic){
   const today=easternDate(checkedAt),latest=data.map(dayOf).sort().at(-1);
+  const latestHour=data.map(r=>r[0]).filter(h=>h.length===13).sort().at(-1);
   const views=data.filter(r=>r[1]==='view'&&dayOf(r)===today).reduce((n,r)=>n+r[4],0);
   el('trafficPolicy').textContent=liveInfo.basicMode==='off'
    ? 'Basic page counts are off. Only opted-in activity can appear for new visits.'
@@ -916,14 +925,14 @@ function show(data,label,labels={},liveInfo=null){
     ? 'Basic counts require a US country match. Visits without a match require opt-in. Basic counts exclude screen size and referral details.'
     : 'Basic collection settings unavailable.';
   el('trafficDay').textContent='Today · '+today+' ET · '+(views?views.toLocaleString()+' recorded views':'No views recorded yet');
-  el('trafficLatest').textContent=(latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+ownerEasternStamp(checkedAt,true);
+  el('trafficLatest').textContent=(latestHour?'Latest recorded hour · '+latest+' · '+ownerEasternStamp(latestHour+':00:00Z',true):latest?'Latest recorded activity · '+latest+' ET':'No recorded activity available')+' · Checked '+ownerEasternStamp(checkedAt,true);
   el('trafficNote').textContent=(liveInfo.persistence==='durable'?'':'Temporary data only. Stored totals could not be loaded. ')+(liveInfo.truncated?'Older records are left out: report row limit reached. ':'')+'Consenting page views only. Missing events do not mean zero visits.';
   const w=liveInfo.writes;
   const writeTime=t=>ownerEasternStamp(t);
-  el('trafficWrites').textContent=!w?'Storage diagnostics unavailable.':
-   'Since server start · '+w.stored+' confirmed writes · '+w.unconfirmed+' unconfirmed · '+w.temporary+' memory only.'+
+  el('trafficWrites').textContent=storageSummary(data,liveInfo)+' '+(!w?'Session counters unavailable.':
+   'Since server start'+(liveInfo.started?' ('+writeTime(liveInfo.started)+')':'')+' · '+w.stored+' confirmed writes · '+w.unconfirmed+' unconfirmed · '+w.temporary+' memory only.'+
    (w.lastStored?' Last confirmed '+writeTime(w.lastStored)+'.':'')+
-   (w.lastUnconfirmed?' Last unconfirmed '+writeTime(w.lastUnconfirmed)+'. Stored reports may be incomplete.':'');
+   (w.lastUnconfirmed?' Last unconfirmed '+writeTime(w.lastUnconfirmed)+'. Stored reports may be incomplete.':'')+' These counters reset on restart.');
   el('viewLast').disabled=!latest;
  }
  if(firstLive||!liveTraffic){
@@ -2456,6 +2465,7 @@ async function infrastructureLoad(){
   if(locking||token!==proof||id!==infraRequest)return;
   const states={ready:'Ready',reachable:'Reachable',empty:'Reachable — no records returned',unavailable:'Unavailable',not_configured:'Not configured',not_verified:'Not verified'};
   for(const [label,key] of [['Owner identity','identity'],['Encrypted vault','vault'],['Analytics database','traffic'],['Google token storage','google']])seoMetric(root,label,states[d[key]]||'Unknown');
+  node('p','These write counts reset when the server restarts. See Traffic for saved history.',root);
   for(const [label,key] of [['Confirmed writes','stored'],['Unconfirmed writes','unconfirmed'],['Temporary writes','temporary']])seoMetric(root,label,Number.isSafeInteger(d.analytics?.[key])?String(d.analytics[key]):'Unknown');
   seoMetric(root,'Analytics policy',d.privacy?.collectionPolicy==='consent_only'?'Opt-in only — all regions':'Unknown');
   seoMetric(root,'Basic analytics',d.privacy?.aggregatePolicy==='off'?'Disabled':'Unknown');

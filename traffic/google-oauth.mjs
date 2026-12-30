@@ -125,7 +125,7 @@ export async function checkSEO(){
  if(!data)return {status:'disconnected'};
  const m=data.monitor;
  if(!m||m.unsaved||!m.urls?.some(x=>x.status===200&&x.verdict))return {status:'failed'};
- return {status:'success',lastCheck:m.checked};
+ return {status:'success',lastCheck:m.checked,history:data.history?.status};
  }catch(e){const code=['renew','client','authorization','storage'].includes(e.message)?e.message:'temporary';console.warn('NN_SEO scheduled check unavailable '+code);return {status:code==='renew'?'renew':'failed'}}
 }
 export async function google(req,res){

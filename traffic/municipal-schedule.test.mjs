@@ -30,3 +30,10 @@ test('partial confirmation and execution failure record failure',async()=>{
   assert.equal(r.status,'failed');assert.equal(status,'failed');
  }
 });
+test('independent service opens at 3 Eastern on both DST transitions',()=>{
+ for(const [before,due] of [['2026-03-08T06:59Z','2026-03-08T07:00Z'],['2026-11-01T07:59Z','2026-11-01T08:00Z']]){
+  assert.equal(scheduleWindow(new Date(before),true).due,false);
+  assert.equal(scheduleWindow(new Date(due),true).due,true);
+  assert.equal(scheduleWindow(new Date(due)).due,false);
+ }
+});
