@@ -10,6 +10,18 @@ from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[2]
 
+def run_health(run, output, destination):
+    """Keep the diagnostic report even when the probe exits with an alarm."""
+    try:
+        run([sys.executable, "production_health.py", "--output", str(output)])
+    except subprocess.CalledProcessError:
+        if output.is_file():
+            data = json.loads(output.read_text())
+            if data.get("summary", {}).get("public_service_status") == "failed" and data.get("automatic_writes") is False:
+                os.replace(output, destination)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("job", choices=["health", "sources", "municipal", "autocare", "recovery"])
@@ -43,7 +55,7 @@ def main():
             tmp = Path(tmp)
             output = tmp / "report.json"
             if args.job == "health":
-                run([sys.executable, "production_health.py", "--output", str(output)])
+                run_health(run, output, reports / ("health-" + stamp + ".json"))
             elif args.job == "sources":
                 state = tmp / "state.json"
                 previous = reports / "source-state.json"

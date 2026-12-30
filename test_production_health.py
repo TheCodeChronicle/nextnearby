@@ -44,10 +44,11 @@ class ProductionHealthTest(unittest.TestCase):
     def test_canonical_sitemap(self):
         prefix='<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         suffix='</urlset>'
-        home='<url><loc>https://nextnearby.onrender.com/</loc></url>'
+        from production_health import BASE
+        home=f'<url><loc>{BASE}/</loc></url>'
         def xml(body): return (prefix+body+suffix).encode()
         self.assertEqual(validate("xml",xml(home),date.today()),{"sitemap_urls":1})
-        for body in ("",home+home,home+'<url/>',home+'<url><loc>https://example.com/</loc></url>',home+'<url><loc>https://nextnearby.onrender.com/search/?q=x</loc></url>',home+'<url><loc>https://nextnearby.onrender.com/search</loc></url>'):
+        for body in ("",home+home,home+'<url/>',home+'<url><loc>https://example.com/</loc></url>',home+f'<url><loc>{BASE}/search/?q=x</loc></url>',home+f'<url><loc>{BASE}/search</loc></url>'):
             with self.subTest(body=body),self.assertRaises(ValueError):
                 validate("xml",xml(body),date.today())
         self.assertEqual(check("sitemap","/sitemap.xml","xml",lambda _:b"<urlset>",lambda _:None)["status"],"failed")
@@ -108,3 +109,28 @@ class HealthSummaryTest(unittest.TestCase):
         result = summarize(rows)
         self.assertEqual(result["public_service_status"],"failed")
         self.assertEqual(result["failed_checks"],["search"])
+
+class HostingerDiagnostics(unittest.TestCase):
+    def test_report_identity(self):
+        import json
+        from production_health import BASE, OWNER
+        for kind,raw in [('traffic',(OWNER+'/event').encode()),('town',b'{"checks":[{"town":"apex"}]}'),
+                         ('seo',json.dumps(dict(host=BASE,total=4032)).encode())]:
+            validate(kind,raw,date.today())
+            for bad in [b'<html>missing</html>', b'{}',b'{"host":"https://example.org","total":1}']:
+                with self.assertRaises(ValueError):
+                    validate(kind,bad,date.today())
+
+    def test_failed_report_survives_cleanup(self):
+        import json, subprocess, tempfile
+        from pathlib import Path
+        from ops.hostinger.monitor import run_health
+        with tempfile.TemporaryDirectory() as d:
+            output, dest = Path(d)/'temp', Path(d)/'archive'
+            def failure(cmd):
+                output.write_text(json.dumps(dict(summary=dict(public_service_status='failed'),automatic_writes=False)))
+                raise subprocess.CalledProcessError(1,cmd)
+            with self.assertRaises(subprocess.CalledProcessError):
+                run_health(failure,output,dest)
+            self.assertTrue(dest.is_file())
+            self.assertFalse(output.exists())

@@ -17,7 +17,29 @@ if BASE not in ("https://nextnearby.onrender.com","https://explorenextnearby.com
     raise ValueError("Invalid deployment origin")
 CHECKS=[("radar","/radar/","html"),("centers","/centers/","html"),("homepage","/","html"),("search","/search/","html"),("map","/map/","html"),("business directory","/business-discovery/","html"),("source coverage","/source-health/status.json","source"),("search data","/search/projects.json","projects"),("sitemap","/sitemap.xml","xml"),("nearby","/nearby/","html"),("real estate","/real-estate/","html"),("business data","/business-verification/registry.json","registry"),("map data","/map/projects.json","map")]
 
+if BASE == "https://explorenextnearby.com":
+    CHECKS.extend([("traffic script","/traffic.js","traffic"),
+                   ("town report","/town-health.json","town"),
+                   ("SEO report","/seo-health.json","seo")])
+
 def validate(kind, raw, today):
+    if kind == "traffic":
+        if (OWNER + "/event").encode() not in raw or b"<html" in raw.lower():
+            raise ValueError("Unexpected collector destination")
+        return {}
+    if kind in ("town","seo"):
+        data = json.loads(raw)
+        if not isinstance(data,dict):
+            raise ValueError("Invalid report")
+        if kind == "town":
+            rows = data.get("checks")
+            if not isinstance(rows,list) or not rows or not all(isinstance(r,dict) and isinstance(r.get("town"),str) and r["town"] for r in rows):
+                raise ValueError("Missing town checks")
+            return {"towns":len(rows)}
+        if data.get("host") != BASE or type(data.get("total")) is not int or data["total"] <= 0:
+            raise ValueError("Invalid SEO host or count")
+        return {"reported_urls":data["total"]}
+
     if kind=="html":
         if b"<html" not in raw.lower(): raise ValueError("HTML missing")
     elif kind=="xml":
@@ -101,17 +123,18 @@ def check(name,path,kind,fetch=None,sleep=time.sleep):
         if attempt<3: sleep(5*attempt)
     return {"check":name,"status":"failed","attempts":attempt,"reason":reason}
 
-def collector_check(request=urlopen):
+def collector_check(request=urlopen, origin=None):
+    origin = origin or BASE
     # Only the existing no-write CORS check. Never generate traffic to test health.
     url=OWNER+"/check"
-    probe=Request(url,data=b"check",headers={"Origin":BASE,"Content-Type":"text/plain"})
+    probe=Request(url,data=b"check",headers={"Origin":origin,"Content-Type":"text/plain"})
     try:
         with request(probe,timeout=45) as response:
             healthy=(response.geturl()==url and response.status==204
-                     and response.headers.get("Access-Control-Allow-Origin")==BASE)
+                     and response.headers.get("Access-Control-Allow-Origin")==origin)
     except (OSError,TimeoutError,ValueError):
         healthy=False
-    return {"check":"collector origin check","attempts":1,"status":"healthy" if healthy else "failed",
+    return {"check":"collector origin check" if origin == BASE else "www collector origin check","attempts":1,"status":"healthy" if healthy else "failed",
             "reason":"" if healthy else "Origin or collector unavailable"}
 
 def summarize(rows):
@@ -152,6 +175,8 @@ def main():
     args=p.parse_args()
     rows=[check(*item) for item in CHECKS]
     rows.append(collector_check())
+    if BASE == "https://explorenextnearby.com":
+        rows.append(collector_check(origin="https://www.explorenextnearby.com"))
     for row in rows:
         if row.get("source_errors"):
             print(f"::warning title=Municipal source errors::{row['source_errors']} failed source checks. Review the owner queue.")
