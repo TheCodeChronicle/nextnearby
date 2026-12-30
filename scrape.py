@@ -629,10 +629,17 @@ def run_town(slug, today):
     state["agenda_checked"] = today.isoformat()
     state["agenda_errors"] = 0
     if ag["type"] == "dated_municipal_links":
-        from town_agenda_links import collect
+        from town_agenda_links import collect, reconcile, DateConflict
+        failures=state["agenda_index_failures"]=[]
         try:
-            listings=collect(slug,today)
+            listings=reconcile(collect(slug,today,failures=failures),state["agendas"])
+            state["agenda_errors"]=len(failures)
             print(f"{slug}: {len(listings)} dated public agenda links")
+        except DateConflict as exc:
+            key,previous,observed=exc.args
+            state.setdefault("agenda_date_reviews",{}).setdefault(key+"|"+previous+"|"+observed,
+                dict(id=key,previous=previous,observed=observed,checked=today.isoformat()))
+            print(f"{slug}: conflicting agenda dates, saved records retained",file=sys.stderr)
         except Exception as exc:
             state["agenda_errors"] += 1
             print(f"{slug}: agenda index unavailable ({type(exc).__name__})",file=sys.stderr)

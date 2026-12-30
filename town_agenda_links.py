@@ -38,9 +38,22 @@ def links(page,url):
         if u.scheme!='https' or u.netloc!=urlsplit(url).netloc or u.fragment:continue
         yield u,' '.join(label.split())
 
+class DateConflict(ValueError):
+    """One official link carries incompatible meeting dates."""
+
+def reconcile(rows, saved=None):
+    unique={}
+    for row in rows:
+        key=row['id']
+        prior=unique.get(key) or (saved or {}).get(key)
+        if prior and prior['meeting_date']!=row['meeting_date']:
+            raise DateConflict(key,prior['meeting_date'],row['meeting_date'])
+        unique[key]=row
+    return sorted(unique.values(),key=lambda r:r['meeting_date'],reverse=True)
+
 def parse(page,slug,today):
     base=BASE[slug]
-    rows={}
+    rows=[]
     for u,label in links(page,base):
         path=unquote(u.path)
         if re.search('cancel|reschedul|postpon',path+' '+label,re.I):continue
@@ -73,27 +86,46 @@ def parse(page,slug,today):
         if not -60<=(today-day).days<=365:continue
         row=agenda(board,day.isoformat(),u.geturl())
         row['id']=slug+'-'+hashlib.sha256(row['url'].encode()).hexdigest()[:20]
-        rows[row['id']]=row
-    return sorted(rows.values(),key=lambda r:r['meeting_date'],reverse=True)
+        rows.append(row)
+    return reconcile(rows)
 
-def collect(slug,today,get=checked):
+def collect(slug,today,get=checked,*,failures=None):
     base=BASE[slug]
     def read(url):
         raw,mime=get(url)
         if mime!='text/html' or len(raw)>=2000000:raise ValueError('Unexpected index')
         return raw.decode('utf8','replace')
+    def january(current,archive):
+        rows=parse(current,slug,today)
+        try:
+            previous=read(archive)
+        except (OSError,ValueError):
+            if failures is None:raise
+            failures.append('Previous year meeting archive')
+            return rows
+        return reconcile(rows+parse(previous,slug,today))
     if slug in BOARDS:
         page=read(base+BOARDS[slug][0])
     elif slug=='red-springs':
         url=base+'/Agendas-Minutes'
-        pages=[u.geturl() for u,label in links(read(url),url) if u.path.lower()=='/index.asp'
+        index=list(links(read(url),url))
+        def annual(year):
+            return {u.geturl() for u,label in index if u.path.lower()=='/index.asp'
                and re.fullmatch(r'(?:DE=[0-9A-F-]{36}&SEC=[0-9A-F-]{36}|SEC=[0-9A-F-]{36}&DE=[0-9A-F-]{36})',u.query,re.I)
-               and re.fullmatch(str(today.year)+r' Agendas (?:and|&) Minutes',label,re.I)]
-        if len(set(pages))!=1:raise ValueError('Annual index not identified')
-        page=read(pages[0])
+               and re.fullmatch(str(year)+r' Agendas (?:and|&) Minutes',label,re.I)}
+        pages=annual(today.year)
+        if len(pages)!=1:raise ValueError('Annual index not identified')
+        page=read(next(iter(pages)))
+        if today.month==1:
+            prior=annual(today.year-1)-pages
+            if len(prior)==1:
+                return january(page,next(iter(prior)))
     else:
         param='board=65&' if slug=='foxfire' else ''
-        page=read(base+'/apps/boards/meetings/all.aspx?'+param+'year='+str(today.year))
+        listing=base+'/apps/boards/meetings/all.aspx?'+param+'year='
+        page=read(listing+str(today.year))
+        if today.month==1:
+            return january(page,listing+str(today.year-1))
     return parse(page,slug,today)
 
 if __name__=='__main__':

@@ -21,6 +21,8 @@ def main():
                 outcome = "not_connected"
             elif state.get("agenda_errors"):
                 outcome = "source_error"
+            elif state.get("agenda_date_reviews"):
+                outcome = "review"
             elif state.get("agenda_result_count"):
                 outcome = "available"
             else:
@@ -31,6 +33,8 @@ def main():
                              failures=state.get("agenda_errors",0),indexes=state.get("agenda_index_failures",[]),
                              archive_gaps=state.get("agenda_archive_gaps",[]),
                              access_denials=state.get("agenda_access_denials",{})))
+            if state.get("agenda_date_reviews"):
+                rows[-1]["issues"] = [f'{len(state["agenda_date_reviews"])} agenda date discrepancies need review. Saved dates retained.']
         if slug == "durham" and ag["type"] != "minutes_archive":
             coverage = state.get("durham_source_coverage")
             if isinstance(coverage, dict):
