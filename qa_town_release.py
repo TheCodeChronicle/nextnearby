@@ -22,6 +22,12 @@ for slug in guides:
     assert row['editorialTagline'] in page and row['historySource'] in page, slug
     for key in ['nn-town-story', 'town-about', 'town-calendar', 'town-centers']:
         assert f'"{key}"' in page, (slug, key)
+    spanish = unescape(Path(f'docs/es/{slug}/index.html').read_text())
+    assert row['editorialTaglineEs'] in spanish and row['historyEs'] in spanish, slug
+    assert row['historySource'] in spanish and 'src="/premium-town.js"' in spanish, slug
+    for version in [page, spanish]:
+        for code in ['en', 'es', 'x-default']:
+            assert version.count(f'hreflang="{code}"') == 1, slug
 assert Path('docs/index.html').read_text().count('data-nn-tagline-notice') == 1
 
 class Quiet(SimpleHTTPRequestHandler):
@@ -36,7 +42,7 @@ with sync_playwright() as pw:
     for width, lang, theme in [(360, 'es', 'dark'), (1280, 'en', 'light')]:
         p = browser.new_page(viewport={'width': width, 'height': 840})
         p.set_default_timeout(10000)
-        p.add_init_script(f"localStorage.setItem('nextnearby-language','{lang}');localStorage.setItem('nextnearby-theme','{theme}')")
+        p.add_init_script(f"if(!localStorage.getItem('nextnearby-language'))localStorage.setItem('nextnearby-language','{lang}');localStorage.setItem('nextnearby-theme','{theme}')")
         errors = []
         p.on('pageerror', lambda e: errors.append(str(e)))
         for slug in ['fuquay-varina', 'mebane', 'coats']:
@@ -47,6 +53,15 @@ with sync_playwright() as pw:
             p.click('.nn-town-story summary')
             assert profiles['towns'][slug]['history'+suffix] in p.inner_text('.nn-town-story')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        p.goto(base+'/es/apex/?view=local#town-calendar', wait_until='domcontentloaded')
+        assert p.inner_text('.nn-town-tagline') == profiles['towns']['apex']['editorialTaglineEs']
+        assert p.locator('.nn-town-actions a').first.evaluate('a=>a.pathname') == '/map/'
+        assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
+        for target, path in [('en', '/apex/'), ('es', '/es/apex/')]:
+            p.locator(f'.nn-languages button[lang="{target}"]').click()
+            p.wait_for_url(base+path+'?view=local#town-calendar')
+            assert p.evaluate("localStorage.getItem('nextnearby-language')") == target
+        p.evaluate(f"localStorage.setItem('nextnearby-language','{lang}')")
         p.goto(base+'/real-estate/?town=Aberdeen&compare=Apex')
         p.wait_for_selector('#re-counts table')
         p.click('#studio summary')

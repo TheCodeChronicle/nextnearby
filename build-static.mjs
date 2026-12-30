@@ -1,3 +1,4 @@
+import {publishTownPairs} from './spanish-towns.mjs';
 import {observationCounties} from './traffic/community-tips.mjs';
 import {ground,badge,launches,enrich,lead,weekly,digestPanel} from './signals.mjs';
 import {checkCountyPages} from './county-parity.mjs';
@@ -800,6 +801,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    linkList([...related,[businessRoute,'Business records in '+name]]));
  }
  publishSpanish({base,urls,esc,records,projects:projectRows});
+ publishTownPairs({base,urls,esc,towns,townIdentity});
  connectWilson();
  connectWayne();
  console.log('Bilingual county roster',checkCountyPages());

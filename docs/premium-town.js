@@ -91,7 +91,7 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
  if(!header||!nav||header.querySelector('.nn-town-actions'))return;
  const es=document.documentElement.lang.toLowerCase().startsWith('es');
  const t=(en,sp)=>es?sp:en;
- const root=new URL('../',new URL(location.pathname,location.origin));
+ const root=new URL('/',location.origin);
  const actions=document.createElement('div');actions.className='nn-town-actions';
  const town=decodeURIComponent(location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'').split('/').pop()||'');
  const name=town.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');
