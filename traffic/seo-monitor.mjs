@@ -1,7 +1,7 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
 const base='https://nextnearby.onrender.com/';
-const config=p=>{if(![base,'sc-domain:explorenextnearby.com','https://explorenextnearby.com/'].includes(p))throw Error('unsupported property');return {base:p===base?base:'https://explorenextnearby.com/',id:p===base?1:p.startsWith('sc-domain:')?2:3}};
+const config=p=>{if(![base,'sc-domain:explorenextnearby.com','https://explorenextnearby.com/'].includes(p))throw Error('unsupported property');return {base:p.startsWith('sc-domain:')?'https://www.explorenextnearby.com/':p,id:p===base?1:p.startsWith('sc-domain:')?2:3}};
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
 const canonical=s=>{try{const u=new URL(s);return u.origin+u.pathname.slice(0,180)}catch{return null}};

@@ -4,7 +4,7 @@ import {appendFileSync} from 'node:fs';
 import {loadDataHealth,healthInputs} from '../traffic/data-health.mjs';
 import {retry,sourceFindings,coverage,cadence} from '../traffic/autocare.mjs';
 import {sitemapPaths} from '../traffic/seo-monitor.mjs';
-const base=hosting().publicOrigin;
+const base=hosting().reportOrigin;
 const get=(url,config={})=>retry(()=>fetch(url,{...config,redirect:'error',signal:AbortSignal.timeout(12000)}));
 const report=await loadDataHealth(get),raw=healthInputs(report);
 const [audit,map]=await Promise.all([get(base+'/seo-health.json'),get(base+'/sitemap.xml')]);

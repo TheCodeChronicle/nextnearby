@@ -1803,7 +1803,7 @@ function presentMonitor(data){
  node('h3','What should I work on next?',box);const list=node('ul','',box);
  const add=t=>node('li',t,list);
  if(monitor.propertyStatus!==200||failed.length)add('Check Search Console access, API quota and property permissions. An unavailable inspection is not an indexing verdict.');
- if(monitor.sitemapStatus===200&&!m)add('Verify the URL-prefix property and submit '+activeSearchOrigin+'/sitemap.xml in Search Console.');
+ if(monitor.sitemapStatus===200&&!m)add('Verify the selected property and submit '+activeSearchOrigin+'/sitemap.xml in Search Console.');
  if(m?.errors||m?.warnings)add('Review the sitemap errors and warnings in Search Console before resubmitting.');
  if(unknown.length)add('Link undiscovered pages from indexed town and directory pages. Inspect priority URLs in Search Console and request indexing there after checking the live pages.');
  if(urls.some(x=>x.google&&x.google!==activeSearchOrigin+x.path))add('Review Google-selected canonical differences. Align redirects, internal links and sitemap URLs.');
@@ -2074,7 +2074,7 @@ async function googleLoad(report=true){
  reportStatus.textContent='Retrieving Google search performance…';
  const data=(await googleCall('report')).report;if(token!==owner)return;
  if(!data)throw Error('No report returned. Check the connection and retry.');
- activeSearchOrigin=data.property===legacyPublicOrigin+'/'?legacyPublicOrigin:'https://explorenextnearby.com';
+ activeSearchOrigin=data.property==='sc-domain:explorenextnearby.com'?'https://www.explorenextnearby.com':data.property===legacyPublicOrigin+'/'?legacyPublicOrigin:'https://explorenextnearby.com';
  renew=false;status.dataset.connected='true';status.textContent='Connected · read-only · '+data.property;
  const selector=el('googleProperty');selector.replaceChildren();for(const p of data.availableProperties||[]){const o=document.createElement('option');o.value=p;o.textContent=p==='sc-domain:explorenextnearby.com'?'ExploreNextNearby.com':p==='https://nextnearby.onrender.com/'?'Original website (historical)':'ExploreNextNearby HTTPS';selector.append(o)}selector.value=data.property;selector.disabled=selector.options.length<2;
  for(const k of Object.keys(seoData))seoData[k]=Array.isArray(data[k])?data[k]:[];

@@ -112,7 +112,7 @@ export function recoveryOverview(raw,now=Date.now()){
  }catch{return {status:"unavailable"}}
 }
 import {hosting} from '../hosting-config.mjs';
-const origin=hosting().publicOrigin;
+const origin=hosting().reportOrigin;
 const inputs=new WeakMap();
 export const healthInputs=report=>inputs.get(report);
 let cached=null,pending=null;

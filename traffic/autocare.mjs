@@ -2,7 +2,7 @@ import {readFileSync} from 'node:fs';
 import {healthInputs,loadDataHealth} from './data-health.mjs';
 import {sitemapPaths} from './seo-monitor.mjs';
 import {hosting} from '../hosting-config.mjs';
-const origin=hosting().publicOrigin;
+const origin=hosting().reportOrigin;
 const east=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/New_York',dateStyle:'short',timeStyle:'short'});
 const hour=3600000;
 export function cadence(now,last={}){
@@ -193,7 +193,7 @@ async function sweep(state,db,manual,now,progress){
  let transitions=[];
  if(daily){
   progress.stage='search';
-  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://explorenextnearby.com'?'in.(2,3)':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>null)]);
+  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://www.explorenextnearby.com'?'eq.2':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>null)]);
   const paths=sitemapPaths(xml,origin);
   if(!paths.length||!seo.total)throw Error('Invalid sitemap');
   state.search=[];

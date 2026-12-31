@@ -101,7 +101,7 @@ test('monitor snapshots and canonical inspection stay isolated by property',asyn
   await snapshot(request,summary,property);
   assert.equal(rows.get(id).summary.property,property);
   assert.deepEqual(await snapshot(request,undefined,property),summary);
-  const origin=id===1?property:'https://explorenextnearby.com/';
+  const origin=id===2?'https://www.explorenextnearby.com/':property;
   const out=await inspect('synthetic',async(url,o={})=>{
    const u=new URL(url);
    if(u.origin===new URL(origin).origin){assert.equal(o.headers,undefined);if(u.pathname==='/sitemap.xml')return new Response('<urlset><url><loc>'+origin+'</loc></url></urlset>');return Response.json({})}
@@ -111,7 +111,7 @@ test('monitor snapshots and canonical inspection stay isolated by property',asyn
     return Response.json({inspectionResult:{indexStatusResult:{verdict:'PASS',googleCanonical:origin}}});
    }
    assert(u.pathname.startsWith('/webmasters/v3/sites/'+encodeURIComponent(property)));
-   return Response.json({permissionLevel:'siteOwner',sitemap:[{path:origin+'sitemap.xml'}]});
+   return Response.json({permissionLevel:'siteOwner',sitemap:[{path:'https://explorenextnearby.com/sitemap.xml'},{path:origin+'sitemap.xml'}]});
   },0,[],property);
   assert.equal(out.sitemap.path,origin+'sitemap.xml');assert.equal(out.urls.length,1);assert.equal(out.urls[0].diagnostic.kind,'indexed');
  }
