@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 import os
+from playwright.sync_api import expect
 
 def verify_cards(browser,base):
     page=browser.new_page(viewport={"width":390,"height":844},has_touch=True)
@@ -80,7 +81,8 @@ def verify_cards(browser,base):
             page.locator("#opening-calendar > summary").click()
             page.locator("#opening-results .nn-card").first.wait_for()
             page.locator("#opening-calendar > summary").click()
-        assert card.locator(".nn-symbol svg").count()==1
+        # A filter change can replace the visible card between browser calls.
+        expect(card.locator(".nn-symbol svg"), f"Missing or duplicate category icon on {path}").to_have_count(1)
         assert card.locator(".nn-facts").is_hidden(),path
         card.locator("summary").click()
         assert card.locator(".nn-facts a").first.is_visible(),path
