@@ -1,5 +1,6 @@
 """Smoke-test a locally built owner ZIP without production credentials."""
 import argparse
+import hashlib
 import http.client
 import json
 from pathlib import Path
@@ -24,15 +25,16 @@ def check(package):
         require(len(set(z.namelist())) == len(z.namelist()), 'Duplicate file')
         for name in z.namelist():
             require('..' not in Path(name).parts and
-                    (include(name) or name in {'package.json','server.js'}), 'Unexpected file')
+                    (include(name) or name in {'package.json','server.js','hostinger-bootstrap.mjs'}), 'Unexpected file')
         z.extractall(folder)
         rev = json.loads(z.read('package.json'))['revision']
-        for _ in range(2):
+        for command in (['node','server.js'],['node','-e',"require('./server.js')"]):
             with socket.socket() as s:
                 s.bind(('127.0.0.1',0))
                 port = s.getsockname()[1]
             env = dict(PORT=str(port),PATH=os.environ['PATH'],NN_INDEPENDENT_SCHEDULER='enabled')
-            worker = subprocess.Popen(['node','server.js'], cwd=folder, env=env)
+            env.update(NN_PUBLIC_ORIGIN='https://invalid.example',NN_OWNER_ORIGIN='https://invalid.example')
+            worker = subprocess.Popen(command, cwd=folder, env=env)
             try:
                 def request(path, origin=None):
                     conn = http.client.HTTPConnection('127.0.0.1', port, timeout=3)
@@ -57,6 +59,7 @@ def check(package):
                 require(status == 200 and body == b'ok','Health failed')
                 status,headers,body = request('/dashboard.html')
                 require(status == 200 and b'nn-owner-build' in body,'Dashboard failed')
+                print('Dashboard SHA256', hashlib.sha256(body).hexdigest())
                 require('noindex' in headers.get('X-Robots-Tag','') and
                         'no-store' in headers.get('Cache-Control',''),'Private headers missing')
                 for host in ['explorenextnearby.com','www.explorenextnearby.com','example.org']:

@@ -43,10 +43,8 @@ def build(folder):
     files['package.json'] = json.dumps(dict(name='nextnearby-owner',private=True,
         version='1.0.0',type='module',engines={'node':'22.x'},scripts={'start':'node server.js'},
         revision=rev)).encode()
-    files['server.js'] = b"""process.env.NN_PUBLIC_ORIGIN ||= 'https://explorenextnearby.com';
-process.env.NN_OWNER_ORIGIN ||= 'https://owner.explorenextnearby.com';
-await import('./traffic/server.mjs');
-"""
+    for entrypoint in ('server.js','hostinger-bootstrap.mjs'):
+        files[entrypoint] = git('show', rev + ':ops/hostinger/' + entrypoint)
     target = folder / ('NextNearby-owner-' + rev[:8] + '.zip')
     with target.open('xb') as out:
         os.fchmod(out.fileno(), 0o600)
