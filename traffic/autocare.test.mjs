@@ -88,3 +88,17 @@ test('failed first sweep records a safe stage without losing prior evidence or o
   assert(!JSON.stringify(saved).includes('private error'));
  }
 });
+
+test('Google checks distinguish unavailable storage, stale data, processing and confirmed errors',async()=>{
+ const {searchCheck}=await import('./autocare.mjs');
+ const base='https://explorenextnearby.com',now=Date.parse('2026-12-31T00:52Z');
+ const row={checked_at:'2026-12-31T00:51Z',summary:{propertyStatus:200,sitemapStatus:200,sitemap:{path:base+'/sitemap.xml',errors:0,pending:false}}};
+ assert.equal(searchCheck([row],base,now),null);
+ assert.match(searchCheck(null,base,now),/Could not load/);
+ assert.match(searchCheck([],base,now),/No Google report/);
+ assert.match(searchCheck([row],base,now+86400000),/fresh check/);
+ row.summary.sitemap.pending=true;
+ assert.match(searchCheck([row],base,now),/processing/);
+ row.summary.sitemap.errors=1;
+ assert.match(searchCheck([row],base,now),/reported sitemap errors/);
+});

@@ -23,3 +23,13 @@ class Schedule(unittest.TestCase):
                 tick(d,now,lambda *_:1/0)
             with self.assertRaises(RuntimeError):
                 tick(d,now,lambda *_:self.fail())
+
+    def test_hourly_care_shares_daily_slot_and_handles_repeated_eastern_hour(self):
+        with tempfile.TemporaryDirectory() as d:
+            calls=[]
+            for hour in range(5,12):
+                for minute in (0,15,30,45):
+                    now=datetime.fromisoformat(f"2026-11-01T{hour:02d}:{minute:02d}Z")
+                    tick(d,now,lambda job,t: calls.append((job,t.hour)),hourly=True)
+            self.assertEqual([h for job,h in calls if job=="maintenance"],list(range(5,12)))
+            self.assertEqual([job for job,h in calls if job!="maintenance"],["municipal","google","backup"])

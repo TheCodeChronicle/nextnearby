@@ -43,10 +43,14 @@ def execute(job, now):
     subprocess.run(["node",str(HERE/"schedule.mjs"),job],timeout=145,check=True)
 
 
-def tick(folder, now, run=execute):
+def tick(folder, now, run=execute, *, hourly=False):
     folder = private(folder)
     local = now.astimezone(EAST)
     job = JOBS.get(local.hour)
+    # The normal 04:00 run covers that hour. Use a separate slot for other hours.
+    extra = hourly and job != "maintenance" and (not job or 15 <= local.minute < 45)
+    if extra:
+        job = "maintenance"
     if not job:
         return "idle"
     with (folder/"schedule.lock").open("a") as lock:
@@ -55,6 +59,8 @@ def tick(folder, now, run=execute):
         except BlockingIOError:
             return "busy"
         marker=folder/f"{local.date()}-{job}"
+        if extra:
+            marker = folder / f"{int(now.timestamp()) // 3600}-maintenance-hour"
         if marker.exists():
             if marker.read_text().startswith("ok "):
                 return "already completed"
@@ -76,4 +82,5 @@ if __name__=="__main__":
     os.umask(0o077)
     if os.getenv("NN_INDEPENDENT_SCHEDULER")!="enabled":
         sys.exit("Scheduling disabled")
-    print(tick(os.environ["NN_JOB_STATE"],dt.datetime.now(dt.timezone.utc)))
+    print(tick(os.environ["NN_JOB_STATE"],dt.datetime.now(dt.timezone.utc),
+               hourly=os.getenv("NN_AUTOCARE_SCHEDULER")=="enabled"))

@@ -151,6 +151,20 @@ async function discover(state,report,at){
    [{id:key(r),field:'reference',value:r.url,evidence:probe.at}]:[];
  });
 }
+export function searchCheck(rows,base,now){
+ if(!Array.isArray(rows))return 'Could not load the saved Google report. Refresh Google and retry.';
+ const g=rows[0];
+ if(!g)return 'No Google report saved for this site. Open Google and check the connection.';
+ const age=now-Date.parse(g.checked_at);
+ if(!Number.isFinite(age)||age < -300000||age>24*hour)return 'Google report needs a fresh check. Open Google and refresh.';
+ const data=g.summary;
+ if(data?.propertyStatus!==200)return 'Check access to the Google property for this site.';
+ if(data.sitemapStatus!==200||data.sitemap?.path!==base+'/sitemap.xml')return 'Check the sitemap address in Search Console.';
+ if(data.sitemap.errors)return 'Google reported sitemap errors. Review the sitemap in Search Console.';
+ if(data.sitemap.pending)return 'Google is processing the sitemap. Check again later.';
+ if(data.sitemap.errors!==0||data.sitemap.pending!==false)return 'Sitemap processing details are unavailable.';
+ return null;
+}
 async function sweep(state,db,manual,now,progress){
  const at=new Date(now).toISOString(),due=cadence(now,state);
  progress.stage="reports";
@@ -179,14 +193,14 @@ async function sweep(state,db,manual,now,progress){
  let transitions=[];
  if(daily){
   progress.stage='search';
-  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://explorenextnearby.com'?'in.(2,3)':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>[])]);
+  const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://explorenextnearby.com'?'in.(2,3)':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>null)]);
   const paths=sitemapPaths(xml,origin);
   if(!paths.length||!seo.total)throw Error('Invalid sitemap');
   state.search=[];
   if(paths.length!==seo.total||seo.total!==seo.canonicalCount||seo.bilingual?.issueCount||seo.issues?.length||paths.length!==(xml.match(/<loc>/g)||[]).length)state.search.push({id:'Sitemap',kind:'SEO',detail:'Review canonical, language and sitemap checks'});
-  const g=google[0];
-  if(!g||!Number.isFinite(Date.parse(g.checked_at))||now-Date.parse(g.checked_at)>24*hour||g.summary?.propertyStatus!==200||g.summary?.sitemapStatus!==200||g.summary?.sitemap?.path!==origin+'/sitemap.xml'||g.summary.sitemap.errors||g.summary.sitemap.pending)state.search.push({id:'Search Console',kind:'SEO',detail:'Review saved Google checks'});
-  for(const row of g?.summary.inventory||[])if(['blocked','fetch','canonical'].includes(row.kind))state.search.push({id:row.path,kind:'SEO',detail:row.kind});
+  const detail=searchCheck(google,origin,now);
+  if(detail)state.search.push({id:'Search Console',kind:'SEO',detail});
+  for(const row of google?.[0]?.summary?.inventory||[])if(['blocked','fetch','canonical'].includes(row.kind))state.search.push({id:row.path,kind:'SEO',detail:row.kind});
   progress.stage='coverage';
   if(full){state.coverage=coverage(paths,raw);state.weekly=due.date}
   const diff=compare(raw,state);state.snapshot=diff.snapshot;transitions=diff.changes;

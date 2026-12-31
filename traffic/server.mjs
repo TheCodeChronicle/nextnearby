@@ -209,14 +209,18 @@ async function handle(req,res){
   }
   if(['/municipal-sync/scheduled','/autocare/scheduled'].includes(req.url)){
     if(req.method!=='POST')return end(404);
-    const secret=process.env.NN_MUNICIPAL_SCHEDULER_KEY||'';
+    const care=req.url==='/autocare/scheduled';
+    const dedicated=care&&process.env.NN_AUTOCARE_SCHEDULER!==undefined;
+    const secret=(dedicated?process.env.NN_AUTOCARE_SCHEDULER_KEY:process.env.NN_MUNICIPAL_SCHEDULER_KEY)||'';
     const supplied=req.headers.authorization||'';
     const expected='Bearer '+secret;
     if(secret.length<32||typeof supplied!=='string'||supplied.length>512||
        !timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update(expected).digest())){
       securityEvent('denied');return end(401);
     }
-    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!municipalImportsEnabled()||!configured(process.env))return end(503);
+    const enabled=dedicated?process.env.NN_AUTOCARE_SCHEDULER==='enabled'&&secret!==process.env.NN_MUNICIPAL_SCHEDULER_KEY:
+      process.env.NN_MUNICIPAL_SCHEDULER==='enabled'&&municipalImportsEnabled();
+    if(!enabled||!configured(process.env))return end(503);
     if(req.url==='/autocare/scheduled'){
       const result=await maintenance('scheduled');
       return end(result.status,JSON.stringify(result.body||{}));
@@ -551,7 +555,7 @@ setInterval(checkLiveSEO,1800000).unref();
 
 
 // Catch up on a cold start, including delayed Eastern reports. No keep-alive requests.
-if(!independent&&configured(process.env)&&process.env.NN_MUNICIPAL_SCHEDULER==='enabled'){
+if(!independent&&configured(process.env)&&process.env.NN_AUTOCARE_SCHEDULER===undefined&&process.env.NN_MUNICIPAL_SCHEDULER==='enabled'){
  const tick=()=>maintenance('scheduled').then(r=>{if(r.status>=500)console.warn('AutoCare check unavailable')});
  setTimeout(tick,15000).unref();
  setInterval(tick,15*60000).unref();

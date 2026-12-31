@@ -3,7 +3,7 @@ import {hosting} from '../../hosting-config.mjs';
 const jobs={
  google:{path:'/google/scheduled',key:'NN_GOOGLE_SCHEDULER_KEY',flag:'NN_GOOGLE_SCHEDULER'},
  municipal:{path:'/municipal-sync/scheduled',key:'NN_MUNICIPAL_SCHEDULER_KEY',flag:'NN_MUNICIPAL_SCHEDULER'},
- maintenance:{path:'/autocare/scheduled',key:'NN_MUNICIPAL_SCHEDULER_KEY',flag:'NN_MUNICIPAL_SCHEDULER'}
+ maintenance:{path:'/autocare/scheduled',key:'NN_AUTOCARE_SCHEDULER_KEY',flag:'NN_AUTOCARE_SCHEDULER'}
 };
 const name=process.argv[2];
 if(!Object.hasOwn(jobs,name))throw Error('Choose google, municipal or maintenance');
