@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-30",
+  "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
-  "agenda_result_count": 17,
-  "agenda_success": "2026-12-30",
+  "agenda_result_count": 19,
+  "agenda_success": "2026-12-31",
   "agendas": {
     "cc1067": {
       "baseline": true,
@@ -346,6 +346,28 @@
       "url": "https://claytonnc.portal.civicclerk.com/event/2279/files/agenda/7470",
       "web_checked": true
     },
+    "cc2345": {
+      "baseline": false,
+      "board": "Town Council",
+      "file_id": 7825,
+      "file_url": "https://claytonnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7825,plainText=false)",
+      "first_seen": "2026-12-31",
+      "id": "cc2345",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA 2026-TXA-1100001 - UDO Text Amendments 1-27",
+          "context": "2026-TXA-1100001 - UDO Text Amendments 1-27",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Town Council January 4, 2027 Regular Meeting",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2345/files/agenda/7825",
+      "web_checked": true
+    },
     "cc2375": {
       "baseline": true,
       "board": "Town Council",
@@ -358,6 +380,20 @@
       "ti": true,
       "title": "October 21, 2026 Council Retreat",
       "url": "https://claytonnc.portal.civicclerk.com/event/2375/files/agenda/7604",
+      "web_checked": true
+    },
+    "cc2439": {
+      "baseline": false,
+      "board": "Town Council",
+      "file_id": 7828,
+      "file_url": "https://claytonnc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=7828,plainText=false)",
+      "first_seen": "2026-12-31",
+      "id": "cc2439",
+      "items": [],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Town Council January 4, 2027 Work Session",
+      "url": "https://claytonnc.portal.civicclerk.com/event/2439/files/agenda/7828",
       "web_checked": true
     }
   },
@@ -540,8 +576,8 @@
       "url": "https://claytonnc.portal.civicclerk.com/event/2457/files"
     }
   ],
-  "project_checked": "2026-12-30",
+  "project_checked": "2026-12-31",
   "project_coverage": "available",
-  "project_success": "2026-12-30",
+  "project_success": "2026-12-31",
   "review_conflicts": []
 }

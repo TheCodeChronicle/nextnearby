@@ -1,11 +1,11 @@
 {
   "slug": "wendell",
   "name": "Wendell",
-  "business": 66,
-  "building": 16,
-  "meetings": 0,
-  "agenda_items": 20,
+  "business": 64,
+  "building": 15,
+  "meetings": 2,
+  "agenda_items": 22,
   "commercial_leads": 3,
   "project_coverage": "available",
-  "project_total": 180
+  "project_total": 173
 }

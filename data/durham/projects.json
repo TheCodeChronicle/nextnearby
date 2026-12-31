@@ -6509,6 +6509,36 @@
     "status_changed": null,
     "type": "Site plan"
   },
+  "case:D2600092": {
+    "baseline": false,
+    "dates": {
+      "approved": "2026-12-30",
+      "completed": null,
+      "construction_start": null,
+      "proposed": "2026-04-21"
+    },
+    "description": "Bunkers and greens updates, retaining walls, trails and restrooms added. Level 4 - Administrative Site Plan; planner JALISA HARRIS.",
+    "first_seen": "2026-12-31",
+    "group": "other",
+    "hearing_date": null,
+    "id": 22276,
+    "key": "case:D2600092",
+    "kind": "Site plan",
+    "lat": 35.94552269940049,
+    "link": null,
+    "link_label": "Town project page",
+    "lon": -78.94782725406402,
+    "lots": null,
+    "master_plan": null,
+    "mf_units": null,
+    "name": "Hope Valley Country Club - Golf Course Renovation",
+    "non_res_sq_ft": null,
+    "number": "D2600092",
+    "previous_status": null,
+    "status": "Approved",
+    "status_changed": null,
+    "type": "Site plan"
+  },
   "case:D2600094": {
     "baseline": true,
     "dates": {
@@ -6752,7 +6782,7 @@
   "case:D2600109": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-30",
       "completed": null,
       "construction_start": null,
       "proposed": "2026-05-11"
@@ -6774,9 +6804,9 @@
     "name": "Imperial Center",
     "non_res_sq_ft": null,
     "number": "D2600109",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2026-12-31",
     "type": "Site plan"
   },
   "case:D2600110": {
@@ -9801,7 +9831,7 @@
     "lots": null,
     "master_plan": null,
     "mf_units": null,
-    "name": "2626 Lift Station Upgrades - Falcon Bridge",
+    "name": "2026 Lift Station Upgrades - Falcon Bridge",
     "non_res_sq_ft": null,
     "number": "D2600310",
     "previous_status": null,

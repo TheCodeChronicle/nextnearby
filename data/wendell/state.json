@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-30",
+  "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
-  "agenda_result_count": 17,
-  "agenda_success": "2026-12-30",
+  "agenda_result_count": 19,
+  "agenda_success": "2026-12-31",
   "agendas": {
     "wd174": {
       "baseline": true,
@@ -417,6 +417,33 @@
       "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=192",
       "web_checked": true
     },
+    "wd193": {
+      "baseline": false,
+      "board": "Planning Board",
+      "first_seen": "2026-12-31",
+      "id": "wd193",
+      "items": [
+        {
+          "acres": "33.99",
+          "address": null,
+          "case": "CD 26-02",
+          "context": "CD26-02 - Request to Rezone Approximately +/- 33.99 Acres from Residential 3 (R3) and Rural Agricultural (RA) Zoning Districts to Residential 4 Conditional District (R4-CD) to Create Cedar Run Reside",
+          "pins": []
+        },
+        {
+          "acres": "33.99",
+          "address": null,
+          "case": "REZ NEW BUSINESS 3.a CD26-02 - Request to Rezone Approximately +/- 33.99 Acres from Residentia",
+          "context": "NEW BUSINESS 3.a CD26-02 - Request to Rezone Approximately +/- 33.99 Acres from Residential 3 (R3) and Rural Agricultural (RA) Zoning Districts to Residential 4 Conditional District (R4-CD) to Create Cedar Run Residential Community Staff Contact: Bryan Coates Planning Director bcoates@townofwendelln",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2026-12-31",
+      "ti": true,
+      "title": "Planning Board 2026-12-31",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=193",
+      "web_checked": true
+    },
     "wd2026-12-14": {
       "baseline": false,
       "board": "Board of Commissioners",
@@ -482,15 +509,44 @@
       "title": "Planning Board 2026-12-16",
       "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&event_id=469",
       "web_checked": true
+    },
+    "wd2027-01-04": {
+      "baseline": false,
+      "board": "Appearance Commission",
+      "first_seen": "2026-12-31",
+      "id": "wd2027-01-04",
+      "items": [],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "Appearance Commission 2027-01-04",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&event_id=456",
+      "web_checked": true
     }
   },
   "baseline": false,
-  "meetings": [],
-  "permit_checked": "2026-12-30",
+  "meetings": [
+    {
+      "board": "Planning Board",
+      "canceled": false,
+      "date": "2026-12-31",
+      "time": null,
+      "title": "Planning Board",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&clip_id=193"
+    },
+    {
+      "board": "Appearance Commission",
+      "canceled": false,
+      "date": "2027-01-04",
+      "time": null,
+      "title": "Appearance Commission",
+      "url": "https://townofwendellnc.granicus.com/AgendaViewer.php?view_id=2&event_id=456"
+    }
+  ],
+  "permit_checked": "2026-12-31",
   "permit_coverage": "available",
-  "permit_success": "2026-12-30",
-  "project_checked": "2026-12-30",
+  "permit_success": "2026-12-31",
+  "project_checked": "2026-12-31",
   "project_coverage": "available",
-  "project_success": "2026-12-30",
+  "project_success": "2026-12-31",
   "review_conflicts": []
 }

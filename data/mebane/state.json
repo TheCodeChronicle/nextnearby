@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-30",
+  "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
-  "agenda_result_count": 0,
-  "agenda_success": "2026-12-28",
+  "agenda_result_count": 1,
+  "agenda_success": "2026-12-31",
   "agendas": {
     "meb-20776": {
       "baseline": true,
@@ -210,6 +210,76 @@
       "ti": true,
       "title": "City Council Meeting: December 7, 2026",
       "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-december-7-2026/",
+      "web_checked": true
+    },
+    "meb-city-council-meeting-january-4-2027": {
+      "baseline": false,
+      "board": "City Council",
+      "file_url": "https://storage.googleapis.com/proudcity/mebanenc/2026/12/agenda-january-4-2027-bf121805.pdf",
+      "first_seen": "2026-12-31",
+      "id": "meb-city-council-meeting-january-4-2027",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Ordinance to Extend the Corporate Limits-Voluntary Contiguous Annexation- County of Orange",
+          "context": "Ordinance to Extend the Corporate Limits-Voluntary Contiguous Annexation- County of Orange .............................Lawson Brown, City Attorney",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Petition for Voluntary Contiguous Annexation- Orange County New Elementary School",
+          "context": "Petition for Voluntary Contiguous Annexation- Orange County New Elementary School",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "ANX Petition for Voluntary Non-Contiguous Annexation- Seven-Mile Farm, LLC",
+          "context": "Petition for Voluntary Non-Contiguous Annexation- Seven-Mile Farm, LLC",
+          "pins": []
+        },
+        {
+          "acres": "3.506",
+          "address": null,
+          "case": "REZ Conditional Rezoning- Euliss Properties, LLC +/- 3.506 acres South Fifth Street and Foust",
+          "context": "Conditional Rezoning- Euliss Properties, LLC +/- 3.506 acres South Fifth Street and Foust Road from R-20, Residential District, B-2, General Business District, and O&I, Office & Institutional District to R-6 (CD), Residential Conditional District, to allow for a multifamily development with 49 apart",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "4801 West Ten Road",
+          "case": "REZ General Rezoning- County of Orange- to establish R-20 zoning +/- 65.5-acre property- 4801",
+          "context": "General Rezoning- County of Orange- to establish R-20 zoning +/- 65.5-acre property- 4801 West Ten Road and the +/- 34.09-acre property 4701 and 4717 West Ten Road located outside of the Mebane Extraterritorial Jurisdiction (ETJ) ......................................................................",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "4801 West Ten Road",
+          "case": "SUP Quasi-judicial Board of Adjustment Special Use Permit- County of Orange- Gravelly Hill Mid",
+          "context": "Quasi-judicial Board of Adjustment Special Use Permit- County of Orange- Gravelly Hill Middle School +/- 65.5-acre 4801 West Ten Road ....................... Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": "4717 West Ten Road",
+          "case": "SUP Quasi-judicial Special Use Permit- County of Orange- Soccer.com +/- 34.09-acre property- 4",
+          "context": "Quasi-judicial Special Use Permit- County of Orange- Soccer.com +/- 34.09-acre property- 4701 and 4717 West Ten Road .................................. Ms. Ownbey",
+          "pins": []
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "TCA Mandatory UDO Text Amendments- Session Laws 2026-39 and 2026-51...........................",
+          "context": "Mandatory UDO Text Amendments- Session Laws 2026-39 and 2026-51................................................................... Ms. Ownbey",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-04",
+      "ti": true,
+      "title": "City Council Meeting: January 4, 2027",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-january-4-2027/",
       "web_checked": true
     },
     "meb-city-council-meeting-july-6-2026": {
@@ -451,9 +521,18 @@
     }
   },
   "baseline": false,
-  "meetings": [],
-  "project_checked": "2026-12-30",
+  "meetings": [
+    {
+      "board": "City Council",
+      "canceled": false,
+      "date": "2027-01-04",
+      "time": null,
+      "title": "City Council",
+      "url": "https://cityofmebanenc.gov/meetings/city-council-meeting-january-4-2027/"
+    }
+  ],
+  "project_checked": "2026-12-31",
   "project_coverage": "available",
-  "project_success": "2026-12-30",
+  "project_success": "2026-12-31",
   "review_conflicts": []
 }

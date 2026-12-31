@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-30",
+  "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
   "agenda_result_count": 10,
-  "agenda_success": "2026-12-30",
+  "agenda_success": "2026-12-31",
   "agendas": {
     "cc100": {
       "baseline": true,
@@ -149,6 +149,20 @@
       "meeting_date": "2026-12-01",
       "title": "December 1, 2026",
       "url": "https://rolesvillenc.portal.civicclerk.com/event/51/files/agenda/5077",
+      "web_checked": true
+    },
+    "cc526": {
+      "baseline": false,
+      "board": "Board of Commissioners",
+      "file_id": 5092,
+      "file_url": "https://rolesvillenc.api.civicclerk.com/v1/Meetings/GetMeetingFileStream(fileId=5092,plainText=false)",
+      "first_seen": "2026-12-31",
+      "id": "cc526",
+      "items": [],
+      "meeting_date": "2027-01-05",
+      "ti": true,
+      "title": "Board of Commissioners",
+      "url": "https://rolesvillenc.portal.civicclerk.com/event/526/files/agenda/5092",
       "web_checked": true
     },
     "cc83": {
@@ -340,11 +354,11 @@
       "url": "https://rolesvillenc.portal.civicclerk.com/event/598/files"
     }
   ],
-  "permit_checked": "2026-12-30",
+  "permit_checked": "2026-12-31",
   "permit_coverage": "available",
-  "permit_success": "2026-12-30",
-  "project_checked": "2026-12-30",
+  "permit_success": "2026-12-31",
+  "project_checked": "2026-12-31",
   "project_coverage": "available",
-  "project_success": "2026-12-30",
+  "project_success": "2026-12-31",
   "review_conflicts": []
 }

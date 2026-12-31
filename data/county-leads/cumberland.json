@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "counts": {
     "Eastover": 195,
     "Falcon": 11,
@@ -11,8 +11,8 @@
     "Wade": 39
   },
   "coverage": "available",
-  "end": "2026-12-29",
-  "last_success": "2026-12-30",
+  "end": "2026-12-30",
+  "last_success": "2026-12-31",
   "projects": {},
-  "start": "2025-12-30"
+  "start": "2025-12-31"
 }

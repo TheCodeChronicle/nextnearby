@@ -1,8 +1,8 @@
 {
   "attempts": 1,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "coverage": "available",
-  "last_success": "2026-12-30",
+  "last_success": "2026-12-31",
   "projects": {
     "johnston:235870": {
       "baseline": true,
@@ -216,6 +216,54 @@
       "previous_status": null,
       "source_adapter": "johnston_permits",
       "source_id": "236373",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial permit"
+    },
+    "johnston:236375": {
+      "baseline": false,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Fit Up For Existing Commercial. Permit date: 2026-12-11. Reported township: AVE. Tenant, municipal jurisdiction and opening not verified.",
+      "first_seen": "2026-12-31",
+      "group": "other",
+      "key": "johnston:236375",
+      "kind": "Commercial permit lead",
+      "link": "https://www.johnstonnc.gov/insp/Worktypelookup.cfm",
+      "link_label": "Official county permit search",
+      "name": "Commercial permit 236375",
+      "number": "236375",
+      "previous_status": null,
+      "source_adapter": "johnston_permits",
+      "source_id": "236375",
+      "status": "Status unknown",
+      "status_changed": null,
+      "type": "Commercial permit"
+    },
+    "johnston:236376": {
+      "baseline": false,
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": null
+      },
+      "description": "Fit Up For Existing Commercial. Permit date: 2026-12-11. Reported township: PINE LEVEL. Tenant, municipal jurisdiction and opening not verified.",
+      "first_seen": "2026-12-31",
+      "group": "other",
+      "key": "johnston:236376",
+      "kind": "Commercial permit lead",
+      "link": "https://www.johnstonnc.gov/insp/Worktypelookup.cfm",
+      "link_label": "Official county permit search",
+      "name": "Commercial permit 236376",
+      "number": "236376",
+      "previous_status": null,
+      "source_adapter": "johnston_permits",
+      "source_id": "236376",
       "status": "Status unknown",
       "status_changed": null,
       "type": "Commercial permit"

@@ -1,8 +1,8 @@
 {
   "attempts": 1,
-  "checked": "2026-12-30",
+  "checked": "2026-12-31",
   "coverage": "available",
-  "last_success": "2026-12-30",
+  "last_success": "2026-12-31",
   "projects": {
     "permit:wake:cbpr-162629-2026": {
       "baseline": false,
@@ -810,6 +810,33 @@
       "previous_status": null,
       "source_adapter": "wake_permits",
       "source_id": "CBPR-185229-2026",
+      "status": "proposed",
+      "status_changed": null,
+      "type": "Commercial permit"
+    },
+    "permit:wake:cbpr-186394-2026": {
+      "baseline": false,
+      "coordinate_source": "ArcGIS point",
+      "dates": {
+        "approved": null,
+        "completed": null,
+        "construction_start": null,
+        "proposed": "2026-12-30"
+      },
+      "description": "County permit district: Wake County. Commercial construction permit; business identity and opening not verified.",
+      "first_seen": "2026-12-31",
+      "group": "other",
+      "key": "permit:wake:cbpr-186394-2026",
+      "kind": "Commercial permit",
+      "lat": 35.8606872587514,
+      "link": "https://services1.arcgis.com/a7CWfuGP5ZnLYE7I/arcgis/rest/services/BuildingPermits/FeatureServer/0",
+      "link_label": "Official county permit data",
+      "lon": -78.86831642245355,
+      "name": "Commercial permit CBPR-186394-2026",
+      "number": "CBPR-186394-2026",
+      "previous_status": null,
+      "source_adapter": "wake_permits",
+      "source_id": "CBPR-186394-2026",
       "status": "proposed",
       "status_changed": null,
       "type": "Commercial permit"
