@@ -724,6 +724,7 @@ def run_town(slug, today):
             state["agenda_errors"] += 1
             print(f"! municode failed: {e}", file=sys.stderr)
     elif ag["type"] == "board_index":
+        state["minutes_checked"] = today.isoformat()
         import municipal_packets
         try:
             page = fetch(ag["page"]).decode("utf-8","replace")
@@ -745,6 +746,7 @@ def run_town(slug, today):
             state["minutes_coverage"] = "source_error"
             print(f"Board index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "minutes_archive":
+        state["minutes_checked"] = today.isoformat()
         try:
             page_url = ag["page"]
             if slug == "eastover":
@@ -768,6 +770,8 @@ def run_town(slug, today):
             state["minutes_coverage"] = "source_error"
             print(f"Minutes index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "pdflist":
+        if slug == "kenly":
+            state["minutes_checked"] = today.isoformat()
         for source in [ag]+ag.get("additional_pages",[]):
             try:
                 if source.get("format") == "harnett_packets":

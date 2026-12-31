@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-TESTS = """test_apex_source_links test_source_records test_source_retry test_publication_guard test_source_recovery test_town_agenda_links test_county_permit_summary test_municipal_packets test_moore test_municipal_directory test_harnett test_cumberland_towns test_coverage_audit test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history test_verified_tenants test_business_registry""".split()
+TESTS = """test_apex_source_links test_source_records test_source_retry test_source_check_dates test_publication_guard test_source_recovery test_town_agenda_links test_county_permit_summary test_municipal_packets test_moore test_municipal_directory test_harnett test_cumberland_towns test_coverage_audit test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history test_verified_tenants test_business_registry""".split()
 STEPS = ["scrape.py", "harnett.py", "rebuild_cached.py", "publish_county_leads.py", "announcement_leads.py", "addressnc.py", "source_health.py", "publish_research.py", "publish_regions.py", "publish_search.py", "publish_map.py", "publish_business_registry.py", "rebuild_cached.py", "publish_saved.py", "publish_discovery.py", "publish_history.py", "publish_seo.py"]
 
 def main():

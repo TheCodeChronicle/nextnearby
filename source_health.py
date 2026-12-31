@@ -89,7 +89,7 @@ def main():
     if announcement_path.exists():
         announcement = json.loads(announcement_path.read_text())
         for name, outcome in announcement.get("sources",{}).items():
-            rows.append({"area":name,"source":"Announcement RSS","status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url"),"count":outcome.get("count")})
+            rows.append({"area":name,"source":"Announcement RSS","checked":outcome.get("checked"),"last_success":outcome.get("last_success"),"status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url"),"count":outcome.get("count")})
     addresses = ROOT/"data"/"addressnc-health.json"
     if addresses.exists():
         report = json.loads(addresses.read_text())
