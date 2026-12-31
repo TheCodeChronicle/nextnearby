@@ -26,6 +26,14 @@ def build(source, destination):
             assert not name.startswith('/') and '..' not in Path(name).parts
             data = src.read(name).replace(apex.encode(),www.encode())
             if name=='index.html':
+                def town_link(match):
+                    town = match[1].decode()
+                    if f'businesses/locations/{town}/index.html' in src.NameToInfo:
+                        return match[0]
+                    if b'id="businesses"' not in src.read(f'{town}/index.html'):
+                        raise ValueError(f'Missing business section for {town}')
+                    return f'href="/{town}/#businesses"'.encode()
+                data = re.sub(rb'href="/businesses/locations/([a-z0-9-]+)/"', town_link, data)
                 assert data.count(b'</head>')==1
                 data=data.replace(b'</head>',b'<link rel="stylesheet" href="/desktop-www.css"></head>')
             if name.endswith('.html'):

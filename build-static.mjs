@@ -765,7 +765,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const project=projects.find(r=>r.group==='homes')||projects[0];
   const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const featuredRow=(kind,route,name,status)=>'<div class="nn-town-feature"><span class="nn-town-kind">'+kind+'</span><a href="/'+esc(route)+'/">'+esc(name)+'</a><span class="nn-town-status">'+esc(status)+'</span></div>';
-  return '<article class="nn-town-card" data-town-slug="'+esc(id)+'"><h3>'+pin+'<a href="/'+esc(id)+'/">'+esc(towns[id])+'</a></h3><div class="nn-town-stats"><a href="/businesses/locations/'+esc(id)+'/"><strong>'+business.length+'</strong><span>Business records</span></a><a href="/project-index/'+esc(id)+'/"><strong>'+projects.length+'</strong><span>Project records</span></a></div>'+
+  const directory='businesses/locations/'+id;
+  const businessHref=extraRoutes.has(directory)?'/'+directory+'/':'/'+id+'/#businesses';
+  return '<article class="nn-town-card" data-town-slug="'+esc(id)+'"><h3>'+pin+'<a href="/'+esc(id)+'/">'+esc(towns[id])+'</a></h3><div class="nn-town-stats"><a href="'+esc(businessHref)+'"><strong>'+business.length+'</strong><span>Business records</span></a><a href="/project-index/'+esc(id)+'/"><strong>'+projects.length+'</strong><span>Project records</span></a></div>'+
    (featured?featuredRow('Business','businesses/'+featured.id,featured.label,featured.state):'')+
    (project&&projectDetails.get(project.id)?featuredRow('Development',projectDetails.get(project.id),project.name,project.stage):'')+
    '<a class="nn-town-cta" href="/'+esc(id)+'/">Explore '+esc(towns[id])+' <span aria-hidden="true">→</span></a></article>';
