@@ -71,3 +71,20 @@ test('owner priorities retain evidence, separate addresses and the original stat
  assert.match(result[0].detail,/source_error.*403/);
  assert.deepEqual(ownerActions(),[]);
 });
+test('failed first sweep records a safe stage without losing prior evidence or overwriting a newer revision',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>new Response('private error',{status:404}));
+ for(const accepted of [true,false]){
+  let saved;
+  const run=autoCare(async(path,body)=>{
+   if(path==='rpc/nn_autocare_commit'){saved=body;return accepted}
+   return [{revision:4,state:{paused:true,repairs:{existing:true}}}];
+  });
+  assert.equal((await run('run',{revision:4})).status,accepted?502:409);
+  assert.equal(saved.expected,4);
+  assert.equal(saved.snapshot.failureStage,'reports');
+  assert.equal(saved.entry.stage,'reports');
+  assert.deepEqual(saved.snapshot.repairs,{existing:true});
+  assert.equal(saved.snapshot.last,undefined);
+  assert(!JSON.stringify(saved).includes('private error'));
+ }
+});

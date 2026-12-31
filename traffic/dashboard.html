@@ -2176,12 +2176,30 @@ async function showCare(action='read',id='',revision){
   return r.json();
  };
  try{
-  if(action!=='read')await request(action);
+  let sweepFailed=false;
+  if(action!=='read'){
+   try{await request(action)}
+   catch(error){if(error.message!=='502')throw error;sweepFailed=true}
+  }
   if(token!==proof)return;
   const d=await request('read');if(token!==proof)return;
   const date=v=>v?new Date(v).toLocaleString(careSpanish?'es-US':'en-US',{timeZone:'America/New_York'}):'—';
-  status.textContent=d.failed?t('Last check failed. Showing saved results.','Falló la última revisión. Se muestran datos guardados.'):d.paused?t('Checks active. Automatic repairs paused.','Revisiones activas. Reparaciones en pausa.'):d.last?t('Automatic checks active','Revisiones automáticas activas'):t('Waiting for the first check','Esperando la primera revisión');
-  node('p',t('Last success','Última revisión correcta')+' · '+date(d.last)+' ET  /  '+t('Next target','Próxima revisión')+' · '+date(d.next)+' ET',root);
+  if(sweepFailed&&!d.failed)throw Error('Unconfirmed');
+  const recent=d.last&&Date.now()-Date.parse(d.last)>=0&&Date.now()-Date.parse(d.last)<7200000;
+  const stage={
+   reports:t('Check the public data reports.','Revisa los informes de datos públicos.'),
+   sources:t('Review the source list.','Revisa la lista de fuentes.'),
+   search:t('Check the sitemap and SEO report.','Revisa el mapa del sitio y el informe de SEO.'),
+   coverage:t('Check town coverage and record changes.','Revisa la cobertura municipal y los cambios de registros.')
+  };
+  status.textContent=d.failed?t('Last check failed','Falló la última revisión')+' · '+date(d.failed)+' ET. '+(stage[d.failureStage]||t('Run maintenance again.','Vuelve a ejecutar el mantenimiento.')):
+   !d.last?t('Waiting for the first check','Esperando la primera revisión'):
+   recent?t('Recent check succeeded','Revisión reciente completada'):
+   t('Hourly check overdue. Review the schedule.','Revisión pendiente. Revisa la programación.');
+  if(d.paused)node('p',t('Automatic repairs paused.','Reparaciones automáticas en pausa.'),root);
+  if(d.last)node('p',t('Last success','Última revisión correcta')+' · '+date(d.last)+' ET',root);
+  else node('p',t('No successful check yet. Issue counts are unavailable.','Aún no hay revisiones correctas. No hay conteos disponibles.'),root);
+  if(recent&&!d.failed&&d.next)node('p',t('Next target','Próxima revisión prevista')+' · '+date(d.next)+' ET',root);
   const actions=node('div','',root);
   button(actions,careSpanish?'English':'Español',()=>{careSpanish=!careSpanish;showCare()});
   button(actions,t('Run maintenance now','Revisar ahora'),()=>showCare('run','',d.revision),'search');

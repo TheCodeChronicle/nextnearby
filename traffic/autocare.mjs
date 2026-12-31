@@ -151,10 +151,12 @@ async function discover(state,report,at){
    [{id:key(r),field:'reference',value:r.url,evidence:probe.at}]:[];
  });
 }
-async function sweep(state,db,manual,now){
+async function sweep(state,db,manual,now,progress){
  const at=new Date(now).toISOString(),due=cadence(now,state);
+ progress.stage="reports";
  const report=await loadDataHealth(published),raw=healthInputs(report);
  if(!raw?.source.sources.length||!raw.projects.length||!raw.registry.businesses.length)throw Error('Incomplete snapshot');
+ progress.stage="sources";
  const issues=sourceFindings(report,raw.source);
  for(const x of report.quality.findings){
   if(['coverage_gap','tenant_evidence_checked'].includes(x.kind))continue;
@@ -176,6 +178,7 @@ async function sweep(state,db,manual,now){
  const daily=manual||due.daily||full||!state.snapshot;
  let transitions=[];
  if(daily){
+  progress.stage='search';
   const [seo,xml,google]=await Promise.all([published(origin+'/seo-health.json').then(r=>r.json()),published(origin+'/sitemap.xml').then(r=>r.text()),db('nn_seo_monitor?select=summary,checked_at&id='+(origin==='https://explorenextnearby.com'?'in.(2,3)':'eq.1')+'&order=checked_at.desc&limit=1').catch(()=>[])]);
   const paths=sitemapPaths(xml,origin);
   if(!paths.length||!seo.total)throw Error('Invalid sitemap');
@@ -184,6 +187,7 @@ async function sweep(state,db,manual,now){
   const g=google[0];
   if(!g||!Number.isFinite(Date.parse(g.checked_at))||now-Date.parse(g.checked_at)>24*hour||g.summary?.propertyStatus!==200||g.summary?.sitemapStatus!==200||g.summary?.sitemap?.path!==origin+'/sitemap.xml'||g.summary.sitemap.errors||g.summary.sitemap.pending)state.search.push({id:'Search Console',kind:'SEO',detail:'Review saved Google checks'});
   for(const row of g?.summary.inventory||[])if(['blocked','fetch','canonical'].includes(row.kind))state.search.push({id:row.path,kind:'SEO',detail:row.kind});
+  progress.stage='coverage';
   if(full){state.coverage=coverage(paths,raw);state.weekly=due.date}
   const diff=compare(raw,state);state.snapshot=diff.snapshot;transitions=diff.changes;
   if(transitions.length)state.recent=[...transitions,...(state.recent||[])].slice(0,100);
@@ -254,10 +258,11 @@ export function autoCare(db){
    if(action==='run'&&now-Date.parse(state.last)<60000)return {status:429};
    let entry;
    if(['scheduled','run'].includes(action)){
-    try{entry=await sweep(state,db,action==='run',now);delete state.failed}
+    const progress={stage:'reports'};
+    try{entry=await sweep(state,db,action==='run',now,progress);delete state.failed;delete state.failureStage}
     catch{
      const clean=(await db('nn_autocare?id=eq.1'))[0].state;
-     await db('rpc/nn_autocare_commit',{expected:revision,snapshot:{...clean,failed:at},entry:{action:'failed',at}});
+     if(await db('rpc/nn_autocare_commit',{expected:revision,snapshot:{...clean,failed:at,failureStage:progress.stage},entry:{action:'failed',at,stage:progress.stage}})!==true)return {status:409};
      return {status:502};
     }
    }else{
