@@ -2515,6 +2515,8 @@ async function infrastructureLoad(){
   if(locking||token!==proof||id!==infraRequest)return;
   const states={ready:'Ready',reachable:'Reachable',empty:'Reachable — no records returned',unavailable:'Unavailable',not_configured:'Not configured',not_verified:'Not verified'};
   for(const [label,key] of [['Owner identity','identity'],['Encrypted vault','vault'],['Analytics database','traffic'],['Google token storage','google']])seoMetric(root,label,states[d[key]]||'Unknown');
+  seoMetric(root,'Latest saved traffic hour',d.analytics?.latestSavedHour?ownerEasternStamp(d.analytics.latestSavedHour):d.traffic==='empty'?'No saved activity':'Unavailable');
+  node('p','Only visits with analytics consent appear here. A gap alone does not mean tracking stopped.',root);
   node('p','These write counts reset when the server restarts. See Traffic for saved history.',root);
   for(const [label,key] of [['Confirmed writes','stored'],['Unconfirmed writes','unconfirmed'],['Temporary writes','temporary']])seoMetric(root,label,Number.isSafeInteger(d.analytics?.[key])?String(d.analytics[key]):'Unknown');
   seoMetric(root,'Analytics policy',d.privacy?.collectionPolicy==='consent_only'?'Opt-in only — all regions':'Unknown');

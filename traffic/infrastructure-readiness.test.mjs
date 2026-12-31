@@ -49,3 +49,21 @@ test('snapshot dates and temp restore status are separate from disaster recovery
   assert(!JSON.stringify(d).includes('private fixture'));
  }
 });
+
+test('latest saved hour survives a counter reset without returning visitor details',async()=>{
+ for(const [rows,expected] of [
+  [[{hour:'2026-12-30T12:00:00-05:00',page:'private-path'}],'2026-12-30T17:00:00.000Z'],
+  [[],null],[[{hour:'invalid'}],null],[[{hour:'2099-01-01T00:00:00Z'}],null]
+ ]){
+  let probe;
+  const d=await infrastructureReadiness({env,now:()=>Date.parse('2026-12-31T00:00Z'),writes:{stored:0},request:async url=>{
+   if(url.includes('nn_traffic_hourly'))probe=new URL(url);
+   return {ok:true,json:async()=>rows};
+  }});
+  assert.equal(probe.searchParams.get('select'),'hour');
+  assert.equal(probe.searchParams.get('order'),'hour.desc.nullslast');
+  assert.equal(d.analytics.latestSavedHour,expected);
+  assert.equal(d.analytics.stored,0);
+  assert(!JSON.stringify(d).includes('private-path'));
+ }
+});
