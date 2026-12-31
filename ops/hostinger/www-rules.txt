@@ -1,0 +1,31 @@
+# BEGIN NextNearby public
+RewriteEngine On
+
+# Protect repository content without affecting the separate owner application.
+RewriteRule ^(?:\.(?!well-known(?:/|$))|(?:data|legal|ops|research|supabase|tools|towns|traffic|Restore|PublicSite)(?:/|$)) - [F,NC]
+RewriteRule ^(?:language\.js|[^/]+\.(?:py|md|cjs|mjs|sql|zip|bak|bundle|env|log))(?:/|$) - [F,NC]
+RewriteRule ^(?:addressnc|apex-references|development_evidence|es-stages|es-ui|expansion_api_sources|harnett-cases|independent_businesses|local-events-reviewed|monetization|municipal-opening-reports|nc-municipalities|opening-reviews|regional-reviews|regions|verified_tenants)\.json(?:/|$) - [F,NC]
+
+# Retire the nested copy. Only redirect pages with a corresponding homepage.
+RewriteRule ^docs(?:/|/index\.html)?$ https://www.explorenextnearby.com/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+RewriteRule ^docs/([a-z0-9_-]+(?:/[a-z0-9_-]+)*)(?:/|/index\.html)?$ https://www.explorenextnearby.com/$1/ [R=301,L]
+RewriteRule ^docs/(sitemap\.xml|robots\.txt)$ https://www.explorenextnearby.com/$1 [R=301,L]
+RewriteRule ^docs(?:/|$) - [F,NC]
+
+# Keep the monitoring service's original sitemap and JSON inputs available.
+RewriteCond %{HTTP_HOST} ^explorenextnearby\.com(:[0-9]+)?$ [NC]
+RewriteRule ^(?:sitemap\.xml|(?:seo-health|town-health|source-health/status|business-verification/registry|search/projects|map/projects)\.json)$ - [L]
+RewriteCond %{HTTP_HOST} ^explorenextnearby\.com(:[0-9]+)?$ [NC]
+RewriteRule ^ https://www.explorenextnearby.com%{REQUEST_URI} [R=301,L,NE]
+
+# Serve the release at the original paths. Never advertise the staging folder.
+RewriteCond %{THE_REQUEST} "\s/+NNwww32[/\s?]" [NC]
+RewriteRule ^NNwww32(?:/|$) - [F,NC]
+RewriteRule ^NNwww32/ - [L]
+RewriteRule ^$ NNwww32/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/NNwww32/$1/index.html -f
+RewriteRule ^(.+)/$ NNwww32/$1/index.html [L]
+RewriteCond %{DOCUMENT_ROOT}/NNwww32/$1 -f
+RewriteRule ^(.+\.html|robots\.txt|sitemap\.xml|seo-health\.json|desktop-www\.css)$ NNwww32/$1 [L]
+# END NextNearby public
