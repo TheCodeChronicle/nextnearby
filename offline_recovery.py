@@ -106,19 +106,26 @@ def export(archive,key,reader=None,expanded=False,current=False):
         raise ValueError("Archive verification failed")
     return actual
 
+def export_saved_current(archive,key):
+    # Read the latest encrypted v2 snapshot, requiring all current tables.
+    return export(archive,key,reader=lambda:read_latest(expanded=True),current=True)
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser()
     parser.add_argument("action",choices=["keygen","export","verify"])
     parser.add_argument("key",type=Path)
     parser.add_argument("archive",nargs="?",type=Path)
     scope=parser.add_mutually_exclusive_group()
+    scope.add_argument("--saved-current",action="store_true",help="Use a saved 17-table encrypted snapshot")
     scope.add_argument("--expanded",action="store_true",help="Use a 12- or 13-table v2 snapshot")
     scope.add_argument("--current",action="store_true",help="Use the 17-table live application scope")
     args=parser.parse_args()
     try:
         if args.action=="keygen":
             generate_key(private_destination(args.key))
+        elif args.saved_current and args.action=="export":
+            print(json.dumps(export_saved_current(args.archive,args.key)))
         else:
-            print(json.dumps((export if args.action=="export" else verify)(args.archive,args.key,expanded=args.expanded,current=args.current)))
+            print(json.dumps((export if args.action=="export" else verify)(args.archive,args.key,expanded=args.expanded,current=args.current or args.saved_current)))
     except Exception:
         raise SystemExit("Recovery operation failed. Check local permissions, snapshot age, database service and key.")

@@ -120,3 +120,31 @@ class OfflineRecoveryTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 export(self.archive.parent/name/"backup.enc",self.key,
                        reader=lambda:self.fail("Unexpected data read"),current=True)
+
+class ScheduledCoverage(unittest.TestCase):
+    def test_sql_and_offline_scope_match(self):
+        import re
+        from offline_recovery import TABLES_CURRENT
+        sql=(Path(__file__).parent/'supabase/migrations/20261231042004_expand_recovery_history.sql').read_text()
+        pairs=re.findall(r"'(nn_\w+)',\(select .*? from public\.(nn_\w+) t\)",sql)
+        self.assertEqual(sorted(pairs),sorted((name,name) for name in TABLES_CURRENT))
+
+    def test_saved_current_requires_all_tables_and_never_reads_live_fallback(self):
+        from unittest.mock import patch
+        from offline_recovery import TABLES_CURRENT, TABLES_V2_SEO, export_saved_current
+        with TemporaryDirectory() as tmp:
+            root=Path(tmp)
+            (root/'keys').mkdir()
+            key=root/'keys/k'
+            generate_key(key)
+            target=root/'snapshot.bin'
+            for scope in (TABLES_V2_SEO,TABLES_CURRENT):
+                doc={'captured':datetime.now(timezone.utc).isoformat(),'tables':{name:[{}] for name in scope}}
+                with patch('offline_recovery.read_latest',return_value=json.dumps(doc).encode()) as read:
+                    if scope==TABLES_CURRENT:
+                        self.assertEqual(export_saved_current(target,key),verify(target,key,current=True))
+                    else:
+                        with self.assertRaises(ValueError):
+                            export_saved_current(target,key)
+                        self.assertFalse(target.exists())
+                    read.assert_called_once_with(expanded=True)
