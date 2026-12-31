@@ -121,3 +121,25 @@ test('monitor snapshots and canonical inspection stay isolated by property',asyn
  await assert.rejects(inspect('synthetic',forbidden,0,[],'https://unapproved.example/'),/unsupported property/);
  assert.equal(calls,0);
 });
+
+test('missing sitemap fields stay unavailable and explicit zeros remain measurable',async()=>{
+ const {sitemapDetails}=await import('./seo-monitor.mjs');
+ const partial=sitemapDetails({contents:[{submitted:'40'},{}]});
+ for(const key of ['errors','warnings','pending','reported'])assert.equal(partial[key],null);
+ for(const contents of [[],undefined,[{submitted:''}],[{submitted:-1}]])assert.equal(sitemapDetails({contents}).reported,null);
+ const known=sitemapDetails({errors:'0',warnings:0,isPending:false,contents:[{submitted:'0'}]});
+ assert.equal(known.pending,false);
+ for(const key of ['errors','warnings','reported'])assert.equal(known[key],0);
+});
+
+test('domain migration preserves prior results without reusing apex verdicts on www',async()=>{
+ const {splitHostHistory}=await import('./seo-monitor.mjs');
+ const property='sc-domain:explorenextnearby.com';
+ const old={sitemap:{path:'https://explorenextnearby.com/sitemap.xml'},inventory:[{path:'/apex/',verdict:'PASS'}]};
+ const {prior,previousHost}=splitHostHistory(old,property);
+ assert.equal(prior,undefined);
+ assert.deepEqual(previousHost.inventory,old.inventory);
+ const current={inspectionOrigin:'https://www.explorenextnearby.com/',previousHost};
+ assert.deepEqual(splitHostHistory(current,property),{prior:current,previousHost});
+ assert.equal(splitHostHistory(old,'https://explorenextnearby.com/').prior,old);
+});

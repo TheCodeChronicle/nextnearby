@@ -1716,7 +1716,7 @@ function presentMonitor(data){
  const checkedAt=Date.parse(monitor.checked),validCheck=Number.isFinite(checkedAt),due=validCheck?checkedAt+21600000:null;
  const sync=node('article','',box);
  node('h3','Google synchronization',sync);
- node('p',monitor.unsaved?'Latest attempt was not saved':!validCheck?'Last successful check unavailable':Date.now()>=due?'A new check is due':'Saved report is up to date',sync);
+ node('p',monitor.unsaved?'Latest attempt was not saved':m?.path&&m.path!==activeSearchOrigin+'/sitemap.xml'?'Previous website address · refresh Google':!validCheck?'Last successful check unavailable':Date.now()>=due?'A new check is due':'Saved report is up to date',sync);
  node('p',(monitor.unsaved?'Attempted check: ':'Last saved check: ')+when(monitor.checked),sync);
  if(!monitor.unsaved&&validCheck)node('p','Next eligible check: '+when(due),sync);
  node('p','Checks are eligible every six hours. Hosting inactivity or service failures may delay them. Eligibility is not a guaranteed execution time.',sync);
@@ -1787,7 +1787,15 @@ function presentMonitor(data){
  }
  if(review.length>12)node('p','Showing 12 priority pages. Full current sample is available below.',priority);
  node('h3','Website page list sent to Google',box);
- node('p',monitor.sitemapStatus!==200?'Sitemap list unavailable · '+monitor.sitemapStatus:m?m.reported+' submitted URLs · '+m.errors+' errors · '+m.warnings+' warnings · '+(m.pending?'pending':'processed')+' · submitted '+when(m.submitted)+' · last read '+when(m.read):'The production sitemap was absent from the returned list.',box);
+ if(monitor.sitemapStatus!==200)node('p','Google sitemap report unavailable.',box);
+ else if(!m)node('p','Google did not list '+activeSearchOrigin+'/sitemap.xml in this report.',box);
+ else{
+  const metric=(label,value)=>label+' · '+(Number.isSafeInteger(value)?value.toLocaleString():'Unavailable');
+  node('p',m.path||'Sitemap address unavailable',box);
+  if(m.path&&m.path!==activeSearchOrigin+'/sitemap.xml')node('p','This saved report covers a different address. Refresh Google to check '+activeSearchOrigin+'/sitemap.xml.',box);
+  node('p',[metric('Submitted URLs',m.reported),metric('Errors',m.errors),metric('Warnings',m.warnings)].join('   /   '),box);
+  node('p',(m.pending===true?'Pending':m.pending===false?'Processed':'Processing status unavailable')+' · Submitted '+when(m.submitted)+' · Last read '+when(m.read),box);
+ }
  if(monitor.planned>urls.length)node('p','Inspection stopped early (for example, API rate limiting). '+urls.length+' of '+monitor.planned+' planned requests completed.',box);
  const details=node('details','',box);node('summary','Inspect URL results and recommended fixes',details);
  for(const x of urls){

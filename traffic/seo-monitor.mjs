@@ -99,6 +99,18 @@ export function mergeInventory(paths,prior,rows,checked,origin=base){
  for(const x of rows)if(valid.has(x.path)&&x.status===200&&x.verdict)entries.set(x.path,{path:x.path,checked,verdict:x.verdict,kind:indexingAction(x,origin).kind});
  return [...entries.values()].sort((a,b)=>a.path.localeCompare(b.path));
 }
+// Search Console can omit fields while processing a submitted sitemap.
+function count(value){
+ if(typeof value==='string'&&/^\d+$/.test(value))value=Number(value);
+ return Number.isSafeInteger(value)&&value>=0?value:null;
+}
+export function sitemapDetails(map){
+ const totals=Array.isArray(map.contents)?map.contents.map(x=>count(x?.submitted)):[];
+ return {path:map.path,submitted:safe(map.lastSubmitted),read:safe(map.lastDownloaded),
+  pending:typeof map.isPending==='boolean'?map.isPending:null,
+  errors:count(map.errors),warnings:count(map.warnings),
+  reported:totals.length&&totals.every(x=>x!==null)?count(totals.reduce((a,b)=>a+b,0)):null};
+}
 export async function inspect(access,request,now=Date.now(),prior=[],property=base){
  const {base:origin}=config(property),site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property);
  async function call(url,body){
@@ -109,7 +121,7 @@ export async function inspect(access,request,now=Date.now(),prior=[],property=ba
  }
  const [prop,feed]=await Promise.all([call(site),call(site+'/sitemaps')]);
  const map=feed.value?.sitemap?.find(m=>m.path===origin+'sitemap.xml');
- const summary={propertyStatus:prop.status,permission:safe(prop.value?.permissionLevel),sitemapStatus:feed.status,sitemap:map?{path:origin+'sitemap.xml',submitted:safe(map.lastSubmitted),read:safe(map.lastDownloaded),pending:!!map.isPending,errors:Number(map.errors||0),warnings:Number(map.warnings||0),reported:(map.contents||[]).reduce((s,c)=>s+Number(c.submitted||0),0)}:null};
+ const summary={propertyStatus:prop.status,permission:safe(prop.value?.permissionLevel),sitemapStatus:feed.status,sitemap:map?sitemapDetails(map):null,inspectionOrigin:origin};
  let inventory;
  try{
   // Never forward a Google bearer token to the public site.
@@ -158,11 +170,23 @@ export function inventoryHistory(summary,prior=[]){
  const row={day,total:summary.inventoryTotal,checked:summary.inventory.length,indexed:summary.inventory.filter(x=>x.verdict==='PASS').length};
  return [row,...previous.filter(x=>x.day!==day)].sort((a,b)=>b.day.localeCompare(a.day)).slice(0,90);
 }
+// Path-only inspection results belong to one host. Preserve the earlier
+// inventory separately so a migration cannot generate false lost-page alerts.
+export function splitHostHistory(saved,property){
+ if(!saved||property!=='sc-domain:explorenextnearby.com')return {prior:saved};
+ const current=config(property).base;
+ if(saved.inspectionOrigin===current||(!saved.inspectionOrigin&&saved.sitemap?.path===current+'sitemap.xml'))
+  return {prior:saved,previousHost:saved.previousHost};
+ const {checked,sitemap,urls,inventory,inventoryTotal,history,inventoryHistory,lost}=saved;
+ return {previousHost:{checked,sitemap,urls,inventory,inventoryTotal,history,inventoryHistory,lost}};
+}
 export async function monitor(access,request,performance,property=base){
  // Never replace durable inspection history when the previous snapshot cannot be read.
- const prior=await snapshot(request,undefined,property);
+ const savedReport=await snapshot(request,undefined,property);
+ const {prior,previousHost}=splitHostHistory(savedReport,property);
  if(prior?.version===14&&prior?.urls&&Date.now()-Date.parse(prior.checked)<pause)return prior;
  const summary={version:14,checked:new Date().toISOString(),...await inspect(access,request,Date.now(),prior?.inventory||[],property),performance};
+ if(previousHost)summary.previousHost=previousHost;
  if(summary.inventoryStale)summary.inventoryTotal=prior?.inventoryTotal;
  const previous=new Map((prior?.urls||[]).map(x=>[x.path,x]));
  for(const x of summary.urls){
