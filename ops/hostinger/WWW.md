@@ -9,3 +9,7 @@ The original apex sitemap and specific JSON reports remain accessible for compat
 Rollback by restoring the prior .htaccess from the sibling public_html copy. The previous public files remain in place. During rollback first serve both hosts without opposing redirects until previous 301 caches expire. Confirm both hosts and the owner health endpoint before restoring any reverse redirect.
 
 Run python ops/hostinger/restore_public.py NextNearby-public-00556370.zip NNwww32-repaired.zip in private storage. The base SHA256 is 94e157b8394fe2988667bd649476ef475f82883148b1138a6a1daf488fa74b8b. Compare both hashes with trusted records before using these files. This drill checks file recovery and reproducibility. Test www-rules.txt separately on the host.
+
+### Current homepage release
+
+The December 31 coverage refresh and responsive homepage supersede the original pair above. Restore NextNearby-base31.zip (SHA256 68eff2c25176f830c408cdae9c5d7539e53bc366eefff174c9c991d05d8a83ce) and NextNearby-ui31.zip (SHA256 763e54cc18d85d6b08ad1a0623330421ab3cb403fdf4b6b4b5f2a5bdc814c214). Run check_home_layout.py with these ZIPs in order using Python Playwright and system Chromium. For a stylesheet-only rollback use desktop-www.css from NextNearby-www31.zip in NNwww32.

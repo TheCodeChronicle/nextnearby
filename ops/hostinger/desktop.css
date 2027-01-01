@@ -32,3 +32,82 @@
  body.nn-home .premium-header #nn-links{order:6!important;flex-basis:100%!important}
  body.nn-home .premium-header #nn-links a{min-height:36px!important}
 }
+
+/* Keep permanent actions outside the horizontally scrollable navigation. */
+body.nn-home .premium-header #nn-links{min-width:0!important;align-items:center!important}
+body.nn-home .premium-header #nn-links>*{flex:none!important}
+body.nn-home .premium-header #nn-links .nn-account-actions{display:flex;gap:6px}
+body.nn-home .nn-languages button{min-width:38px!important;min-height:36px!important;padding:4px 8px!important;font-size:12px!important}
+body.nn-home :is(.premium-header,.hero,.nn-languages) :focus-visible{outline:3px solid #e7ac25!important;outline-offset:2px}
+body.nn-home .hero #global-query{min-width:0!important;font-size:16px!important}
+body.nn-home[data-theme=dark] main.nn-home>.hero #global-query{
+ background:#0c2033!important;color:#f1f7ff!important;border:1px solid #628196!important;color-scheme:dark
+}
+body.nn-home[data-theme=dark] .hero #global-query::placeholder{color:#c4d5e2!important;opacity:1}
+body.nn-home .nn-cookie-banner{padding:14px!important;line-height:1.35!important}
+body.nn-home .nn-cookie-banner h2{font-size:16px!important;margin:0 0 4px!important}
+body.nn-home .nn-cookie-banner p{margin:0 0 8px!important}
+body.nn-home .nn-cookie-actions{gap:6px!important}
+@media(max-width:999px){
+ body.nn-home header.premium-header.nn-home-header{display:grid!important;grid-template-columns:minmax(0,1fr) max-content auto!important;gap:4px 6px!important;padding:6px 0!important;align-items:center}
+ body.nn-home .premium-header .wordmark{min-width:max-content!important;grid-area:1/1!important;font-size:clamp(16px,4.8vw,21px)!important}
+ body.nn-home .premium-header #nn-town-count{grid-area:1/2!important}
+ body.nn-home .premium-header #appearance{grid-area:1/3!important;justify-self:end}
+ body.nn-home .premium-header #nn-lead{grid-area:2/3!important;position:static!important;justify-self:end}
+ body.nn-home .premium-header :is(#appearance,#nn-town-count,#nn-lead){padding:6px 9px!important;font-size:12px!important;min-height:36px!important;white-space:nowrap}
+ body.nn-home header.premium-header #nn-links{
+  grid-area:2/1/3/3!important;overflow-x:auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;gap:4px!important;
+  padding:2px 0!important;scroll-padding:8px;scroll-snap-type:x proximity;mask-image:linear-gradient(to right,#000 92%,transparent)
+ }
+ body.nn-home .premium-header #nn-links a{font-size:13px!important;padding:6px!important;scroll-snap-align:start}
+ body.nn-home .premium-header #nn-links>:last-child{margin-right:18px}
+ body.nn-home .nn-languages{float:right;position:relative;z-index:2;padding:0!important;margin:8px 0}
+ body.nn-home .location-line{margin:6px 86px 10px 0!important;min-height:40px;gap:6px!important;flex-wrap:wrap}
+ body.nn-home .location-line select{min-width:0!important;max-width:100%!important;flex:1;min-height:38px!important}
+ body.nn-home main.nn-home>.hero{clear:both;padding:clamp(16px,4vw,28px)!important}
+ body.nn-home main.nn-home>.hero #nn-modes{display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:4px 0!important}
+ body.nn-home .hero #nn-modes a{flex:1 0 auto!important;text-align:center;justify-content:center;min-height:40px!important}
+ body.nn-home .hero .nn-home-actions{flex-wrap:wrap!important;gap:6px!important}
+ body.nn-home .hero #nn-town-shortcut{display:inline-flex;align-items:center;min-height:40px}
+}
+@media(max-width:540px){
+ body.nn-home .location-line{font-size:0!important}
+ body.nn-home .location-line :is(a,select){font-size:12px!important}
+ body.nn-home .hero #nn-modes a{flex:1 1 calc(50% - 6px)!important;min-width:0!important;padding-inline:4px!important;font-size:13px!important}
+ body.nn-home .nn-cookie-banner{font-size:13px!important;padding:12px!important;max-height:calc(100dvh - 100px)!important}
+ body.nn-home .nn-cookie-banner button{min-height:38px!important;padding:6px!important}
+}
+body.nn-home .hero .global-search button{white-space:nowrap!important;min-width:max-content!important;flex-shrink:0!important}
+body.nn-home .nn-languages:has(span:not([hidden])){float:none!important;width:100%!important;display:flex!important;gap:6px!important;margin:6px 0!important}
+body.nn-home .nn-languages span:not([hidden]){font-size:12px!important;flex:1 1 145px!important}
+body.nn-home .nn-languages:has(span:not([hidden]))~.location-line{margin-right:0!important;clear:both}
+body.nn-home .location-line a{white-space:nowrap!important;flex-shrink:0!important}
+body.nn-home .nn-cookie-banner{bottom:calc(14px + env(safe-area-inset-bottom))!important}
+@media(max-width:999px){
+ body.nn-home .nn-cookie-banner{bottom:calc(78px + env(safe-area-inset-bottom))!important}
+ body.nn-home header.premium-header #nn-town-count{width:max-content!important;min-width:max-content!important}
+ body.nn-home .location-line{clear:both!important;margin:4px 0 10px!important}
+ body.nn-home .nn-languages{float:none!important;margin:4px 0!important}
+ body.nn-home .nn-languages:not(:has(span:not([hidden]))){float:right!important}
+ body.nn-home .nn-languages:not(:has(span:not([hidden])))~.location-line{clear:none!important;margin-right:90px!important}
+}
+@media(max-width:370px){
+ body.nn-home header.premium-header :is(#nn-town-count,#appearance){font-size:11px!important;padding-inline:6px!important}
+ body.nn-home .location-line select{width:110px!important}
+}
+@media(max-width:380px){
+ body.nn-home header.premium-header.nn-home-header{grid-template-columns:auto 1fr auto!important}
+ body.nn-home header.premium-header #nn-town-count{justify-self:end!important}
+ body.nn-home header.premium-header #nn-lead{padding-inline:6px!important;font-size:11px!important}
+ body.nn-home .premium-header .wordmark{font-size:15px!important}
+}
+@media(min-width:1000px){
+ body.nn-home main.nn-home>.hero .global-search{display:flex!important;gap:10px}
+ body.nn-home main.nn-home>.hero .global-search input{flex:1!important}
+ body.nn-home main.nn-home>.hero .nn-home-actions{padding:14px!important;box-shadow:0 8px 20px #03142422}
+ body.nn-home main.nn-home>.hero .nn-home-actions button{white-space:nowrap!important}
+}
+@media(max-width:999px){
+ body.nn-home main .section-head{flex-wrap:wrap!important;gap:8px!important;align-items:center}
+ body.nn-home main .section-head>a{white-space:normal!important;max-width:100%!important;overflow-wrap:anywhere;line-height:1.4}
+}
