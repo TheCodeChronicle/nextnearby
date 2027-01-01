@@ -792,6 +792,8 @@ def run_town(slug, today):
                         state["agenda_errors"] += failures
                         if source.get("full_ocr"):
                             for entry in found:
+                                if entry.get("session_kind") == "work_session":
+                                    continue
                                 entry.pop("metadata_only", None)
                                 entry["format"] = "pinebluff_ocr"
                     elif source.get("format") == "carthage_packets":
@@ -883,7 +885,10 @@ def run_town(slug, today):
     state["agenda_result_count"] = len(listings)
     if listings:
         state["agenda_success"] = today.isoformat()
-    new = update(state, listings, today)
+    if slug == "durham" and ag["type"] == "civicplus_rss":
+        new = update(state, listings, today, fetch_fn=durham_agendas.document_reader(state, fetch))
+    else:
+        new = update(state, listings, today)
     state["baseline"] = False
 
     # --- upcoming meetings

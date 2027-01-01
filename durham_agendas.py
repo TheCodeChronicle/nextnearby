@@ -227,3 +227,23 @@ def linked_council(row, raw, fetch, text_fn):
         raise ValueError("Council agenda identity mismatch")
     return dict(row, format="durham_council", file_url=document, pointer_url=row["url"],
                 url=ONBASE + f"Meetings/ViewMeeting?doctype=1&id={mid}"), text
+
+
+def document_reader(state, fetch):
+    """Share index access restrictions with document retrieval for this run only."""
+    denied = state.setdefault("agenda_access_denials", {})
+    state["agenda_deferred_requests"] = 0
+
+    def read_document(url):
+        host = urlsplit(url).hostname
+        if host in denied:
+            state["agenda_deferred_requests"] += 1
+            raise PermissionError("Document deferred after host access restriction")
+        try:
+            return fetch(url)
+        except HTTPError as exc:
+            if host and exc.code in (401, 403, 429):
+                denied[host] = exc.code
+            raise
+
+    return read_document
