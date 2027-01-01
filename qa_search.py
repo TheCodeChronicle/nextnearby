@@ -103,6 +103,8 @@ with sync_playwright() as p:
   probe.locator('#map-list a:text("Great Clips")').first.wait_for()
   assert probe.locator("#map-list .map-actions").count()==0
   probe.goto(base+"/business-verification/?town=Sanford&q=Dutch+Bros")
+  details=probe.locator("#directory article:visible details:not([open])").filter(has=probe.locator("a:text('View map')"))
+  if details.count():details.first.locator(":scope > summary").click()
   probe.locator("#directory article:visible a:text('View map')").click()
   probe.locator('#map-list a:text("Dutch Bros Coffee")').first.wait_for()
   assert "Adams Crossing" in probe.locator("#map-list").inner_text()
