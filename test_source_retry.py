@@ -60,3 +60,47 @@ class SourceRetryTests(unittest.TestCase):
         with self.assertRaises(HTTPError):
             hollymap.query(0,denied)
         self.assertEqual(denied.call_count,1)
+
+class MunicipalRecovery(unittest.TestCase):
+    url = "https://example.org/meetings/"
+
+    def setUp(self):
+        from unittest.mock import patch
+        for key in ("policies", "last"):
+            self.enterContext(patch("municipal_check."+key, {}))
+        self.raw = self.enterContext(patch("municipal_check.raw"))
+        self.sleep = self.enterContext(patch("municipal_check.time.sleep"))
+        self.policy = (b"User-agent: *\nAllow: /", "text/plain")
+
+    def test_retry_preserves_policy_and_backoff(self):
+        import municipal_check as m
+        self.raw.side_effect = [TimeoutError(), self.policy, ConnectionError(), (b"ok","text/html")]
+        self.assertEqual(m.checked(self.url)[0], b"ok")
+        self.assertEqual(self.raw.call_count,4)
+        self.assertEqual([c.args[0] for c in self.sleep.call_args_list if c.args[0]>=2],[2,4])
+
+    def test_no_retries_when_server_requests_delay(self):
+        import municipal_check as m
+        self.raw.side_effect = [self.policy, HTTPError(self.url,503,"busy",{"Retry-After":"120"},None)]
+        self.assertEqual(m.status(self.url),"503")
+        self.assertEqual(m.status(self.url),"access-restricted")
+        self.assertEqual(self.raw.call_count,2)
+
+    def test_unknown_policy_stays_unknown(self):
+        import municipal_check as m
+        self.raw.return_value = (b"unavailable","text/html")
+        for _ in range(2):
+            self.assertEqual(m.status(self.url),"policy-unavailable")
+        self.raw.assert_called_once()
+
+    def test_dynamic_index(self):
+        import municipal_check as m
+        self.raw.side_effect = [self.policy,(b'<div id="juniperMeetings">Loading agendas and minutes...</div>',"text/html")]
+        self.assertEqual(m.status(self.url),"dynamic-index-review")
+
+    def test_denied_host_is_not_retried(self):
+        import municipal_check as m
+        self.raw.side_effect = [self.policy,HTTPError(self.url,403,"restricted",{},None)]
+        self.assertEqual(m.status(self.url),"403")
+        self.assertEqual(m.status(self.url),"access-restricted")
+        self.assertEqual(self.raw.call_count,2)
