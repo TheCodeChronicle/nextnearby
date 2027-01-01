@@ -13,7 +13,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
-TESTS = """test_apex_source_links test_source_records test_source_retry test_source_check_dates test_publication_guard test_source_recovery test_town_agenda_links test_county_permit_summary test_municipal_packets test_moore test_municipal_directory test_harnett test_cumberland_towns test_coverage_audit test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history test_verified_tenants test_business_registry""".split()
+TESTS = """test_runner_recovery test_apex_source_links test_source_records test_source_retry test_source_check_dates test_publication_guard test_source_recovery test_town_agenda_links test_county_permit_summary test_municipal_packets test_moore test_municipal_directory test_harnett test_cumberland_towns test_coverage_audit test_scrape test_public_api test_publish_map test_directory_labels test_premium_home test_premium_explore test_business_categories test_saved test_my_towns test_publish_discovery test_publish_history test_verified_tenants test_business_registry""".split()
 STEPS = ["scrape.py", "harnett.py", "rebuild_cached.py", "publish_county_leads.py", "announcement_leads.py", "addressnc.py", "source_health.py", "publish_research.py", "publish_regions.py", "publish_search.py", "publish_map.py", "publish_business_registry.py", "rebuild_cached.py", "publish_saved.py", "publish_discovery.py", "publish_history.py", "publish_seo.py"]
 
 def main():
@@ -33,15 +33,16 @@ def main():
     # Preserve the installed Python executable and Node location without passing runtime secrets.
     env["PATH"] = os.environ.get("PATH", os.defpath)
     def run(cmd, cwd=ROOT, capture=False):
-        return subprocess.run(cmd, cwd=cwd, env=env, check=True, text=True, capture_output=capture, timeout=1800).stdout
-    if run(["git","status","--porcelain"], capture=True).strip():
-        raise SystemExit("Source tree must be clean")
-    baseline = run(["git","rev-parse","HEAD"], capture=True).strip()
+        return subprocess.run(cmd, pass_fds=(fd,), cwd=cwd, env=env, check=True, text=True, capture_output=capture, timeout=1800).stdout
     lock = stage / "collection.lock"
-    fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    os.close(fd)
-    work = None
-    try:
+    if __package__:
+        from .job_lock import job_lock
+    else:
+        from job_lock import job_lock
+    with job_lock(lock) as fd:
+        if run(["git","status","--porcelain"], capture=True).strip():
+            raise SystemExit("Source tree must be clean")
+        baseline = run(["git","rev-parse","HEAD"], capture=True).strip()
         stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
         work = Path(tempfile.mkdtemp(prefix="candidate-"+stamp+"-", dir=stage))
         run(["git","clone","--no-hardlinks","--no-local","--no-checkout",str(ROOT),str(work)])
@@ -59,9 +60,6 @@ def main():
             raise RuntimeError("Source changed; candidate must not be published")
         (work/"candidate-status.json").write_text(json.dumps({"baseline":baseline,"validated_at":stamp,"published":False,"scope":"local candidate; static build and release acceptance still required"},indent=2))
         print("Validated private candidate:", work)
-    finally:
-        lock.unlink()
-        # Failed candidates are retained for private diagnostics, never published.
 
 if __name__ == "__main__":
     main()

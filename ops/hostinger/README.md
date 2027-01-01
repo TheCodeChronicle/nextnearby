@@ -59,3 +59,9 @@ To reproduce locally, use an isolated Apache document root with mod_rewrite and 
 ### Separate maintenance from municipal imports
 
 After verifying the old writer is off, configure a unique NN_AUTOCARE_SCHEDULER_KEY (at least 32 random bytes) in the private runner and backend. Set NN_AUTOCARE_SCHEDULER=enabled on both and NN_INDEPENDENT_SCHEDULER=enabled on the runner. Use the existing daily.py coordinator every 15 minutes. It schedules one maintenance run per hour and reuses the 4 AM Eastern run. Keep the previous runner disabled. Check the saved revision and Eastern timestamp. To stop, disable the flag on both sides. Leaving the new flag unset on legacy servers retains their previous behavior.
+
+### Private runner restart recovery
+
+Use the same local Linux report directory for each invocation of a given job. Collection, Wayne research and monitoring use advisory locks retained by active workers. The marker file stays in place after exit. Never unlink it while a runner or worker may be active. An empty lock left by an earlier version blocks migration until an operator verifies all earlier processes have stopped and archives the old lock. Before reverting the runner, stop all jobs and move the new markers aside. Locks do not coordinate separate machines or GitHub Actions.
+
+The health monitor checks www, both analytics origins and the permanent apex redirect. It makes no production writes.

@@ -134,3 +134,15 @@ class HostingerDiagnostics(unittest.TestCase):
                 run_health(failure,output,dest)
             self.assertTrue(dest.is_file())
             self.assertFalse(output.exists())
+
+class DomainRedirect(unittest.TestCase):
+    def test_redirect_requires_exact_permanent_destination(self):
+        from production_health import redirect_check, WWW
+        from urllib.error import HTTPError
+        from unittest.mock import patch
+        target = WWW + "/apex/?from=route-check"
+        for code, dest, expected in [(301,target,"healthy"), (302,target,"failed"),
+                                     (301,WWW+"/","failed"),(301,target.split("?")[0],"failed")]:
+            with self.subTest(code=code, dest=dest), patch("urllib.request.build_opener") as opener:
+                opener.return_value.open.side_effect = HTTPError("https://explorenextnearby.com",code,"redirect",{"Location":dest},None)
+                self.assertEqual(redirect_check()["status"], expected)

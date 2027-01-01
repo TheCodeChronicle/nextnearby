@@ -29,7 +29,7 @@ def main():
     args = parser.parse_args()
     if os.environ.get("NN_INDEPENDENT_MONITORING") != "enabled":
         raise SystemExit("Independent monitoring disabled")
-    if os.environ.get("NN_PUBLIC_ORIGIN") != "https://explorenextnearby.com" or os.environ.get("NN_OWNER_ORIGIN") != "https://owner.explorenextnearby.com":
+    if os.environ.get("NN_PUBLIC_ORIGIN") not in ("https://explorenextnearby.com","https://www.explorenextnearby.com") or os.environ.get("NN_OWNER_ORIGIN") != "https://owner.explorenextnearby.com":
         raise SystemExit("New deployment origins required")
     os.umask(0o077)
     reports = args.reports.resolve()
@@ -42,15 +42,14 @@ def main():
     for k in ("REPORT_KEY", "STRIPE_TEST_SECRET", "GITHUB_TOKEN", "GH_TOKEN", "DATABASE_URL"):
         env.pop(k, None)
     def run(cmd):
-        return subprocess.run(cmd, cwd=ROOT, env=env, check=True, capture_output=True, text=True, timeout=600).stdout
+        return subprocess.run(cmd, pass_fds=(fd,), cwd=ROOT, env=env, check=True, capture_output=True, text=True, timeout=600).stdout
     stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     lock = reports / (args.job + ".lock")
-    try:
-        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-    except FileExistsError:
-        raise SystemExit("Job already locked; investigate interrupted run before clearing")
-    os.close(fd)
-    try:
+    if __package__:
+        from .job_lock import job_lock
+    else:
+        from job_lock import job_lock
+    with job_lock(lock) as fd:
         with tempfile.TemporaryDirectory(dir=reports) as tmp:
             tmp = Path(tmp)
             output = tmp / "report.json"
@@ -81,8 +80,6 @@ def main():
             json.loads(output.read_text())
             os.replace(output, reports / (args.job + "-" + stamp + ".json"))
         print(stamp, args.job, "completed")
-    finally:
-        lock.unlink()
 
 if __name__ == "__main__":
     main()
