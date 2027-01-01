@@ -1,7 +1,7 @@
 {
   "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
-  "agenda_result_count": 35,
+  "agenda_result_count": 36,
   "agenda_success": "2026-12-31",
   "agendas": {
     "es0367982d-ebe0-4cb1-b782-8f000ccbaa09": {
@@ -9943,10 +9943,40 @@
       "title": "Design Review Commission 2026-09-17",
       "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=17299",
       "web_checked": true
+    },
+    "esffa99ad2-1f38-4fc4-af51-55a4f4903d0b": {
+      "alt_url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=ffa99ad2-1f38-4fc4-af51-55a4f4903d0b&Agenda=Agenda&lang=English",
+      "baseline": false,
+      "board": "City Council Meeting - First Tuesday - Afternoon & Evening Sessions",
+      "first_seen": "2026-12-31",
+      "id": "esffa99ad2-1f38-4fc4-af51-55a4f4903d0b",
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "REZ MATTERS SCHEDULED FOR PUBLIC HEARING (AFTERNOON SESSION) F.1 Rezoning Z-25-26: Ashe Avenue",
+          "context": "MATTERS SCHEDULED FOR PUBLIC HEARING (AFTERNOON SESSION) F.1 Rezoning Z-25-26: Ashe Avenue and Wakefield Avenue, Southwestern corner at the intersection of Ashe Avenue and Wakefield Avenue (District D)",
+          "pins": []
+        }
+      ],
+      "meeting_date": "2027-01-05",
+      "ti": true,
+      "title": "City Council Meeting - First Tuesday - Afternoon & Evening Sessions 2027-01-05",
+      "url": "https://pub-raleighnc.escribemeetings.com/FileStream.ashx?DocumentId=21140",
+      "web_checked": true
     }
   },
   "baseline": false,
   "meetings": [
+    {
+      "board": "City Council",
+      "canceled": false,
+      "category": "City Council Meeting - First Tuesday - Afternoon & Evening Sessions",
+      "date": "2027-01-05",
+      "time": "13:00",
+      "title": "City Council Meeting - First Tuesday - Afternoon & Evening Sessions",
+      "url": "https://pub-raleighnc.escribemeetings.com/Meeting.aspx?Id=ffa99ad2-1f38-4fc4-af51-55a4f4903d0b&lang=English"
+    },
     {
       "board": "Design Review Commission",
       "canceled": false,

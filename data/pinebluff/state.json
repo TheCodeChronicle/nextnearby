@@ -1,9 +1,22 @@
 {
   "agenda_checked": "2026-12-31",
-  "agenda_errors": 1,
-  "agenda_result_count": 9,
+  "agenda_errors": 0,
+  "agenda_result_count": 10,
   "agenda_success": "2026-12-31",
   "agendas": {
+    "pinebluff-0f5c05d05d43eb7b6df4": {
+      "baseline": false,
+      "board": "Town of Pinebluff",
+      "first_seen": "2026-12-31",
+      "id": "pinebluff-0f5c05d05d43eb7b6df4",
+      "items": [],
+      "meeting_date": "2026-01-07",
+      "metadata_only": true,
+      "session_kind": "work_session",
+      "ti": true,
+      "title": "Work session 2026-01-07",
+      "url": "https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/downloads/efee2b62-027c-4a51-b22e-8bce69c7f399/work%20session%20agenda.pdf?ver=1798741898588"
+    },
     "pinebluff-1be1e8a31dd2093fc681": {
       "baseline": true,
       "board": "Board of Commissioners",

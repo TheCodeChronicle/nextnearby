@@ -3,6 +3,7 @@
     "www.durhamnc.gov": 403
   },
   "agenda_checked": "2026-12-31",
+  "agenda_deferred_requests": 12,
   "agenda_errors": 17,
   "agenda_index_failures": [
     "Board-of-Adjustment-BOA-10",

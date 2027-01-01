@@ -1,7 +1,7 @@
 {
   "agenda_checked": "2026-12-31",
   "agenda_errors": 0,
-  "agenda_result_count": 16,
+  "agenda_result_count": 17,
   "agenda_success": "2026-12-31",
   "agendas": {
     "lg1610": {
@@ -362,6 +362,20 @@
       "title": "City Council Work Session 2027-01-04",
       "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1664&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
       "web_checked": true
+    },
+    "lg1665": {
+      "baseline": false,
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "first_seen": "2026-12-31",
+      "id": "lg1665",
+      "items": [],
+      "meeting_date": "2027-01-11",
+      "ti": true,
+      "time": "18:30",
+      "title": "City Council Regular Meeting 2027-01-11",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1665&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA",
+      "web_checked": true
     }
   },
   "baseline": false,
@@ -373,6 +387,14 @@
       "time": "14:00",
       "title": "City Council Work Session",
       "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1664&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA"
+    },
+    {
+      "board": "City Council Regular Meeting",
+      "canceled": false,
+      "date": "2027-01-11",
+      "time": "18:30",
+      "title": "City Council Regular Meeting",
+      "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1665&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA"
     }
   ],
   "project_checked": "2026-12-31",
