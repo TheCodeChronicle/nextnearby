@@ -212,3 +212,39 @@ class SourceRecovery(unittest.TestCase):
         with self.assertRaises(HTTPError):
             addressnc.fetch(["1"], denied, delays.append)
         self.assertEqual(len(attempts), 1)
+
+
+class DocumentRecovery(unittest.TestCase):
+    def test_work_session_is_metadata_only(self):
+        import pdflist
+        url = ("https://img1.wsimg.com/blobby/go/6b36e31f-9195-45ee-b869-44ca81650be6/"
+               "downloads/efee2b62-027c-4a51-b22e-8bce69c7f399/work%20session%20agenda.pdf")
+        page = f'<a href="{url}">Agenda</a>' * 2
+        header = "Town of Pinebluff\nWork Session\n11:30 A.M.\nJanuary 7, 2026\nAGENDA"
+        def parse(text):
+            return pdflist.pinebluff_agendas(page, {}, lambda u:b"pdf", lambda pdf:text)
+        rows, errors = parse(header)
+        self.assertEqual((len(rows),errors),(1,0))
+        self.assertEqual(rows[0]["meeting_date"],"2026-01-07")
+        self.assertTrue(rows[0]["metadata_only"])
+        self.assertEqual(rows[0]["session_kind"],"work_session")
+        for bad in ("Minutes "+header, header.replace("7,", "32,"),
+                    header.replace("AGENDA","CANCELLED"), header.replace("Pinebluff","Other")):
+            self.assertEqual(parse(bad),([],1))
+
+    def test_document_denials_are_host_specific(self):
+        import durham_agendas
+        from urllib.error import HTTPError
+        from unittest.mock import Mock
+        state = {"agenda_access_denials":{"www.durhamnc.gov":403}}
+        fetch = Mock(side_effect=[b"agenda", HTTPError("https://example.org",429,"busy",{},None)])
+        read = durham_agendas.document_reader(state,fetch)
+        with self.assertRaises(PermissionError):
+            read("https://www.durhamnc.gov/AgendaCenter/")
+        self.assertEqual(read(durham_agendas.ONBASE),b"agenda")
+        with self.assertRaises(HTTPError):
+            read("https://example.org/a")
+        with self.assertRaises(PermissionError):
+            read("https://example.org/b")
+        self.assertEqual(fetch.call_count,2)
+        self.assertEqual(state["agenda_deferred_requests"],2)

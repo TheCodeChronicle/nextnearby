@@ -21,6 +21,8 @@ def main():
                 outcome = "not_connected"
             elif state.get("agenda_errors"):
                 outcome = "source_error"
+            elif state.get("agenda_date_reviews"):
+                outcome = "review"
             elif state.get("agenda_result_count"):
                 outcome = "available"
             else:
@@ -31,7 +33,10 @@ def main():
                              failures=state.get("agenda_errors",0),indexes=state.get("agenda_index_failures",[]),
                              archive_gaps=state.get("agenda_archive_gaps",[]),
                              access_denials=state.get("agenda_access_denials",{})))
+            if state.get("agenda_date_reviews"):
+                rows[-1]["issues"] = [f'{len(state["agenda_date_reviews"])} agenda date discrepancies need review. Saved dates retained.']
         if slug == "durham" and ag["type"] != "minutes_archive":
+            rows[-1]["deferred_requests"] = state.get("agenda_deferred_requests", 0)
             coverage = state.get("durham_source_coverage")
             if isinstance(coverage, dict):
                 rows[-1]["durham_coverage"] = coverage
@@ -85,7 +90,7 @@ def main():
     if announcement_path.exists():
         announcement = json.loads(announcement_path.read_text())
         for name, outcome in announcement.get("sources",{}).items():
-            rows.append({"area":name,"source":"Announcement RSS","status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url"),"count":outcome.get("count")})
+            rows.append({"area":name,"source":"Announcement RSS","checked":outcome.get("checked"),"last_success":outcome.get("last_success"),"status":outcome.get("status","unknown"),"url":"../announcement-leads/","manual_url":outcome.get("manual_url"),"count":outcome.get("count")})
     addresses = ROOT/"data"/"addressnc-health.json"
     if addresses.exists():
         report = json.loads(addresses.read_text())
@@ -114,6 +119,8 @@ def main():
             if coverage.get("council") == "available" and any(v == "unavailable" for v in coverage.get("boards", {}).values()):
                 manual += '<p class="sub">Partial coverage: City Council remains available; some planning board indexes could not be checked. Existing records are retained.</p>'
             manual += '<p class="sub"><a href="https://www.durhamnc.gov/AgendaCenter">Official agenda and minutes archive (manual review)</a> · <a href="https://www.durhamnc.gov/411/Planning-Public-Notification-Service">Official planning notifications</a>. These links do not establish automated access or complete coverage.</p>'
+        if r.get("deferred_requests"):
+            manual += '<p class="sub">Requests skipped after an access restriction · '+str(int(r["deferred_requests"]))+'</p>'
         if r.get("indexes"):
             manual += '<p class="sub">Unavailable indexes · '+render.esc(", ".join(r["indexes"]))+'</p>'
         for gap in r.get("archive_gaps",[]):

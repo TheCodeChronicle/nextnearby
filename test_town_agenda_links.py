@@ -29,3 +29,35 @@ class AgendaChecks(unittest.TestCase):
             reverse=link.replace('docid=11981&amp;doctype=agendaDoc','doctype=agendaDoc&amp;docid=11981')
             self.assertEqual(parse(label+reverse,slug,DAY)[0]['meeting_date'],day)
             self.assertFalse(parse(label+link.replace('agendaDoc','agendaDoc&amp;next=1'),slug,DAY))
+    def test_new_year(self):
+        calls=[]
+        def get(url):
+            calls.append(url)
+            stamp='January 9, 2027' if url.endswith('2027') else 'December 9, 2026'
+            return f'<a href="/apps/boards/meetings/viewdoc/agenda.ashx?meetingid={url[-4:]}">{stamp}</a>'.encode(),'text/html'
+        for slug in ('foxfire','vass'):
+            calls.clear()
+            rows=collect(slug,date(2027,1,2),get)
+            self.assertEqual([x['meeting_date'] for x in rows],['2027-01-09','2026-12-09'])
+            self.assertEqual(len(calls),2)
+            collect(slug,date(2027,2,1),get)
+            self.assertEqual(len(calls),3)
+
+    def test_conflicting_links(self):
+        from town_agenda_links import DateConflict,reconcile
+        a='<a href="/apps/boards/meetings/viewdoc/agenda.ashx?meetingid=123">December 9, 2026</a>'
+        b=a.replace('December 9','December 10')
+        with self.assertRaises(DateConflict):parse(a+b,'vass',DAY)
+        original=parse(a,'vass',DAY)[0]
+        with self.assertRaises(DateConflict):reconcile(parse(b,'vass',DAY),{original['id']:original})
+        self.assertEqual(original['meeting_date'],'2026-12-09')
+        self.assertEqual(reconcile([original,original]),[original])
+
+    def test_failed_archive_retains_current_links(self):
+        def get(url):
+            if url.endswith('2026'):raise TimeoutError()
+            return b'<a href="/apps/boards/meetings/viewdoc/agenda.ashx?meetingid=77">January 8, 2027</a>', 'text/html'
+        failures=[]
+        rows=collect('vass',date(2027,1,1),get,failures=failures)
+        self.assertEqual([row['meeting_date'] for row in rows],['2027-01-08'])
+        self.assertEqual(len(failures),1)
