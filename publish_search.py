@@ -30,6 +30,11 @@ def milestone_months(project, today):
     return result
 
 
+def tracking_id(slug, key):
+    """Preserve the historical separator used by saved searches and archives."""
+    return hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32]
+
+
 def collect(root, timeline=None, today=None):
     today = today or date.today()
     rows = []
@@ -48,7 +53,7 @@ def collect(root, timeline=None, today=None):
             group = render.project_group(p)
             if group not in {"business", "homes", "other"}:
                 continue
-            rows.append(dict(id=hashlib.sha256((slug+"\\0"+str(key)).encode()).hexdigest()[:32], name=p["name"], town=town["name"], county=town.get("county", ""),
+            rows.append(dict(id=tracking_id(slug, key), name=p["name"], town=town["name"], county=town.get("county", ""),
                              slug=slug, group=group, business_categories=tags(p, group), stage=render.effective_status(p) or "unknown",
                              description=p.get("description") or "",
                              opening=opening_label(p) if group == "business" else "",
