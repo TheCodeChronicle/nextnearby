@@ -63,10 +63,12 @@ def verify_cards(browser,base):
             # Healthy homepages display live highlights. Exercise the saved card layout
             # on the real fallback path by simulating a temporary dataset outage.
             page.locator("#nn-list .nn-home-card").first.wait_for()
+            page.route("**/search/tracking.json",lambda route:route.fulfill(status=503,body="Unavailable"))
             page.route("**/search/projects.json",lambda route:route.fulfill(status=503,body="Unavailable"))
             visit("/")
             page.locator("#nn-fallback .nn-card").first.wait_for()
             page.unroute("**/search/projects.json")
+            page.unroute("**/search/tracking.json")
         card=page.locator(".nn-card:visible").first
         card.wait_for()
         if path=="/saved/":

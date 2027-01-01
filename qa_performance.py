@@ -1,4 +1,5 @@
 """Repeatable synthetic browser measurements against a local public build."""
+import os
 import functools
 import json
 import statistics
@@ -20,11 +21,11 @@ def main():
     args=parser.parse_args()
     server = ThreadingHTTPServer(("127.0.0.1",0),functools.partial(Quiet,directory=str(ROOT/"docs")))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    base = "https://nextnearby.onrender.com" if args.production else "http://127.0.0.1:"+str(server.server_port)
+    base = "https://www.explorenextnearby.com" if args.production else "http://127.0.0.1:"+str(server.server_port)
     samples=[]
     try:
         with sync_playwright() as p:
-            browser=p.chromium.launch()
+            browser=p.chromium.launch(executable_path=os.getenv("NN_CHROMIUM"))
             for width in (390,1440):
                 for route,selector in (("/","h1"),("/search/","#results article")):
                     runs=[]
@@ -51,7 +52,7 @@ def main():
                             # Playwright routing disables HTTP caching; block analytics via CDP instead.
                             session=context.new_cdp_session(page)
                             session.send("Network.enable")
-                            session.send("Network.setBlockedURLs",{"urls":["https://nextnearby-traffic.onrender.com/*"]})
+                            session.send("Network.setBlockedURLs",{"urls":["https://nextnearby-traffic.onrender.com/*","https://owner.explorenextnearby.com/*"]})
                             response=page.goto(base+route,wait_until="domcontentloaded",timeout=60000)
                             if response is None or not response.ok:
                                 raise AssertionError("Benchmark URL unavailable: "+route)
