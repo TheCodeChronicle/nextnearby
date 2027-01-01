@@ -20,6 +20,7 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
  const json=(body,status=200)=>new Response(JSON.stringify(body),{status});
  t.mock.method(globalThis,'fetch',async(url,o)=>{
   assert.equal(o.redirect,'error');
+  if(url.endsWith('/webmasters/v3/sites'))return json({siteEntry:[{siteUrl:'https://nextnearby.onrender.com/',permissionLevel:'siteOwner'}]});
   if(url.includes('/nn_seo_monitor')){if(o.method==='POST'){monitorRow=JSON.parse(o.body);return json({})}return json(monitorRow?[monitorRow]:[])}
   if(url.includes('/nn_seo_daily'))return json({},404);
   if(url.includes('.supabase.co/rest/v1/nn_google_token')){
@@ -38,7 +39,7 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
   if(url.includes('webmasters/v3/sites/'))return json({permissionLevel:'siteOwner'});
   throw Error('unexpected URL');
  });
- async function call(path){const res=response();await google({url:'/google/'+path},res);return res}
+ async function call(path){const res=response();await google({url:'/google/'+path,async *[Symbol.asyncIterator](){}},res);return res}
  let res=await call('connect');assert.equal(res.status,200);
  const u=new URL(res.body.url),state=u.searchParams.get('state'),cookie=res.headers['Set-Cookie'].split(';')[0];
  assert.equal(u.searchParams.get('scope'),scope);assert.equal(u.searchParams.get('code_challenge_method'),'S256');assert.match(res.headers['Set-Cookie'],/HttpOnly; SameSite=Lax/);

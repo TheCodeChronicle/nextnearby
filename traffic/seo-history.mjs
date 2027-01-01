@@ -1,7 +1,11 @@
 // NN-SEO-24. One row per Google reporting day (Pacific), so periods can be added without overlap.
 // Stores bounded aggregate query/page rows only; no visitor identifiers.
-const property=encodeURIComponent('https://nextnearby.onrender.com/');
-const endpoint='https://www.googleapis.com/webmasters/v3/sites/'+property+'/searchAnalytics/query';
+const legacy='https://nextnearby.onrender.com/';
+const supported=new Set([legacy,'sc-domain:explorenextnearby.com','https://explorenextnearby.com/']);
+function storage(property){
+ if(!supported.has(property))throw Error('unsupported property');
+ return property===legacy?'nn_seo_daily':property.startsWith('sc-domain:')?'nn_seo_daily_domain':'nn_seo_daily_prefix';
+}
 export const RETAIN_DAYS=180,BACKFILL_DAYS=90,PER_RUN=5,TOP_ROWS=50,SETTLE_DAYS=3,EMPTY_FINAL_DAYS=10,MAX_ATTEMPTS=10;
 export function daysBefore(now,n){
  const today=new Intl.DateTimeFormat('sv-SE',{timeZone:'America/Los_Angeles'}).format(new Date(now));
@@ -18,8 +22,9 @@ export function compact(rows){
   .filter(x=>x.name&&Number.isFinite(x.clicks)&&Number.isFinite(x.impressions)&&Number.isFinite(x.position)&&x.clicks>=0&&x.impressions>=x.clicks&&x.position>=0)
   .sort((a,b)=>b.impressions-a.impressions).slice(0,TOP_ROWS);
 }
-export async function collectHistory(access,request,now=Date.now(),env=process.env){
- const table=env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_seo_daily';
+export async function collectHistory(access,request,now=Date.now(),env=process.env,property=legacy){
+ const table=env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+storage(property);
+ const endpoint='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(property)+'/searchAnalytics/query';
  const headers={apikey:env.NN_SUPABASE_SECRET,'Content-Type':'application/json'};
  const list=await request(table+'?select=day&order=day.desc&limit='+RETAIN_DAYS,{headers});
  // Missing table or storage outage: spend no Google quota.
@@ -71,8 +76,8 @@ export async function collectHistory(access,request,now=Date.now(),env=process.e
 }
 // Status codes and counts only: never tokens, queries or response bodies.
 function report(result){console.warn('NN_SEO_HISTORY '+JSON.stringify(result));return result}
-export async function readHistory(request,env=process.env){
- const url=env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/nn_seo_daily?select=day,collected_at,queries,pages&order=day.desc&limit='+RETAIN_DAYS;
+export async function readHistory(request,env=process.env,property=legacy){
+ const url=env.NN_SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/'+storage(property)+'?select=day,collected_at,queries,pages&order=day.desc&limit='+RETAIN_DAYS;
  const r=await request(url,{headers:{apikey:env.NN_SUPABASE_SECRET}});
  if(!r.ok)throw Error('storage');
  return r.json();
