@@ -29,11 +29,13 @@ def main():
         raise SystemExit("Poppler pdftotext is required")
     env = {"PATH":os.environ.get("PATH",os.defpath),"LANG":"C.UTF-8","TZ":"America/New_York"}
     def run(*args):
-        subprocess.run([sys.executable,*map(str,args)],cwd=ROOT,env=env,check=True,timeout=600)
+        subprocess.run([sys.executable,*map(str,args)],pass_fds=(fd,),cwd=ROOT,env=env,check=True,timeout=600)
     lock = reports / "wayne.lock"
-    fd = os.open(lock,os.O_CREAT|os.O_EXCL|os.O_WRONLY,0o600)
-    os.close(fd)
-    try:
+    if __package__:
+        from .job_lock import job_lock
+    else:
+        from job_lock import job_lock
+    with job_lock(lock) as fd:
         prior = args.previous.resolve() if args.previous else None
         marker = reports / "latest.json"
         if prior is None and marker.exists():
@@ -74,8 +76,6 @@ def main():
             os.replace(pending,marker)
             print("Private evidence archive prepared:",name)
             print("No public publication or cloud synchronization performed.")
-    finally:
-        lock.unlink()
 
 if __name__=="__main__":
     main()

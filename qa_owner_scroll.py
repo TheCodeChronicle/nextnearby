@@ -38,6 +38,23 @@ try:
                 for(const id of ['office','tipsPanel','dataHealthPanel','securityPanel','seoPanel','filters','visitorGeography','municipalSyncPanel','developmentReviewPanel','trafficFreshness','monthlyHistory'])el(id).hidden=false;
                 chooseWorkspace('overview');
             }""")
+            page.evaluate("""()=>{
+                chooseWorkspace('seo',true);ownerShowTask(1,true);
+                const root=el('seoIssues');
+                const row={name:'Linden',slug:'linden',total:1,homes:0,business:0,other:1,unclassified:0};
+                for(const bad of [null,{locations:2,rows:[row]},{locations:1,rows:[{...row,slug:'../bad'}]}]){
+                    townCoverageReview(root,bad);
+                    if(!root.textContent.includes('unavailable')||root.querySelector('a'))throw Error('Invalid coverage');
+                    root.replaceChildren();
+                }
+                townCoverageReview(root,{locations:1,rows:[row]});
+            }""")
+            panel=page.locator('#townCoverageReview')
+            panel.locator('summary').nth(1).click()
+            assert panel.locator('a').first.get_attribute('href').endswith('/linden/')
+            assert panel.locator('button').inner_text()=='Copy towns to review (1)'
+            assert panel.evaluate('n=>n.scrollWidth<=n.clientWidth+1')
+            page.evaluate("chooseWorkspace('overview')")
             page.evaluate("googleControls(true,true,true)")
             page.locator("#overviewIssues button").filter(has_text="Reconnect Google in Search").click()
             reconnect=page.locator("#googleConnect")

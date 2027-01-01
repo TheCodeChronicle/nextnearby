@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'qa_value.py'
+      - 'qa_cards.py'
       - 'docs/premium.js'
       - 'docs/community-feed.js'
       - 'docs/community-feed.css'

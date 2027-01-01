@@ -29,6 +29,7 @@ test('clipboard formatting and rejection',async()=>{
 
 test('setup key copy requires active enrollment and visible challenge',async()=>{
  const h=harness('', 'TEST-ONLY-KEY');await h.els.copySetupKey.onclick();assert.deepEqual(h.copied,['TEST-ONLY-KEY']);
+ assert.doesNotMatch(h.els.setupCopyStatus.textContent,/TEST-ONLY-KEY/);
  h.els.enroll.hidden=true;await h.els.copySetupKey.onclick();assert.equal(h.copied.length,1);
  h.els.enroll.hidden=false;h.els.challenge.hidden=true;await h.els.copySetupKey.onclick();assert.equal(h.copied.length,1);
  const empty=harness();await empty.els.copySetupKey.onclick();assert.equal(empty.copied.length,0);

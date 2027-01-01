@@ -89,3 +89,8 @@ test('each supported property uses its own history table and Google endpoint',as
  await assert.rejects(readHistory(forbidden,env,'https://unapproved.example/'),/unsupported property/);
  assert.equal(calls,0);
 });
+test('null fields do not become measured zeros',()=>{
+ const good={keys:['example'],clicks:0,impressions:10,position:2};
+ for(const field of ['clicks','impressions','position'])assert.deepEqual(compact([{...good,[field]:null}]),[]);
+ assert.equal(compact([good])[0].clicks,0);
+});

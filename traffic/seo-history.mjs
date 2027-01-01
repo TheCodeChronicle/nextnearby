@@ -18,7 +18,7 @@ export function missingDays(stored,now,limit=PER_RUN){
  return out;
 }
 export function compact(rows){
- return (Array.isArray(rows)?rows:[]).map(x=>({name:String(x.keys?.[0]??'').slice(0,512),clicks:Number(x.clicks),impressions:Number(x.impressions),position:Number(x.position)}))
+ return (Array.isArray(rows)?rows:[]).map(x=>({name:String(x.keys?.[0]??'').slice(0,512),clicks:Number(x.clicks??NaN),impressions:Number(x.impressions??NaN),position:Number(x.position??NaN)}))
   .filter(x=>x.name&&Number.isFinite(x.clicks)&&Number.isFinite(x.impressions)&&Number.isFinite(x.position)&&x.clicks>=0&&x.impressions>=x.clicks&&x.position>=0)
   .sort((a,b)=>b.impressions-a.impressions).slice(0,TOP_ROWS);
 }

@@ -241,6 +241,19 @@ def parse_chamber(raw,now):
     return rows
 
 
+def record_checks(health, previous, now):
+    """Keep the last positive result separate from the latest collection attempt."""
+    from zoneinfo import ZoneInfo
+    day = now.astimezone(ZoneInfo("America/New_York")).date().isoformat()
+    for name, result in health.items():
+        result["checked"] = day
+        prior = previous.get(name, {}).get("last_success")
+        if result["status"] == "available" and result["count"] > 0:
+            result["last_success"] = day
+        elif prior:
+            result["last_success"] = prior
+
+
 def main():
     now=datetime.now(timezone.utc)
     path=ROOT/"data"/"announcement-leads.json"
@@ -283,6 +296,7 @@ def main():
                 health[name]["manual_url"]="https://trianglefoodblog.com/"
                 health[name]["note"]="Weekly article index accessible for manual review; RSS extraction failed."
             print(name,type(e).__name__,str(e)[:150])
+    record_checks(health, previous.get("sources", {}), now)
     result={"generated":now.isoformat(),"sources":health,"items":sorted(items.values(),key=lambda x:x["published"],reverse=True)}
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(result,indent=2))

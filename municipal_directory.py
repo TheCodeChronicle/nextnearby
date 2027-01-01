@@ -163,5 +163,5 @@ def publish(root, catalog, towns, page):
     body = (f'<div class="nn-county-overview"><div><strong>{len(index)}</strong><span>NC counties</span></div><div><strong>{len(places)}</strong><span>Municipalities</span></div><div><strong>{len(active)}</strong><span>Counties with upcoming records</span></div></div><p>'
             'Browse every county. Coverage varies; a town page does not guarantee current development records.</p>'
             '<label for="query">Find a county or municipality</label><input id="query" type="search">'
-            '<div class="nn-county-filter" hidden><label for="county-coverage">Coverage</label><select id="county-coverage"><option value="all">All counties</option><option value="active">Counties with upcoming records</option></select></div><p id="count" role="status"></p><div class="grid nn-county-grid">' + "".join(index) + '</div>')
+            '<div class="nn-county-filter" hidden><label for="county-coverage">Coverage</label><select id="county-coverage"><option value="all">All counties</option><option value="active" selected>Counties with upcoming records</option></select></div><p id="count" role="status"></p><div class="grid nn-county-grid">' + "".join(index) + '</div>')
     (output / "index.html").write_text(page("North Carolina counties", body, "../"), encoding="utf-8")

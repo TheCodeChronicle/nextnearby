@@ -1,3 +1,4 @@
+import {publishTownPairs} from './spanish-towns.mjs';
 import {observationCounties} from './traffic/community-tips.mjs';
 import {ground,badge,launches,enrich,lead,weekly,digestPanel} from './signals.mjs';
 import {checkCountyPages} from './county-parity.mjs';
@@ -332,7 +333,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(identity){
    const slogan=identity.editorialTagline?'<p class="nn-town-tagline">'+esc(identity.editorialTagline)+'</p>':'';
    const history=identity.history&&identity.historySource?'<details class="nn-town-story"><summary>The story behind the tagline</summary><p>'+esc(identity.history)+'</p><a href="'+esc(identity.historySource)+'">Explore local history</a><small class="nn-town-tagline-credit">An original NextNearby tagline, not an official municipal slogan or endorsement.</small></details>':'';
-   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+'</a>':''].filter(Boolean).join(' · ');
+   const context=identity.regionalHighlight?'Regional landmark':identity.registerEntry?.includes(' vicinity)')?'Nearby landmark':'Historic site';
+   const prefix=identity.registerEntry?'<span>'+context+'</span> · ':'';
+   const resources=[identity.website?'<a href="'+esc(identity.website)+'">Official town website</a>':'',identity.highlight&&identity.highlightSource?prefix+'<a href="'+esc(identity.highlightSource)+'">'+esc(identity.highlight)+(identity.registerEntry?' (PDF)':'')+'</a>':''].filter(Boolean).join(' · ');
    const identityBlock='<!-- nn-town-identity-start --><div class="nn-town-identity">'+slogan+history+(resources?'<p class="nn-town-resources">'+resources+'</p>':'')+'</div><!-- nn-town-identity-end -->';
    html=html.replace(/(<h1\b[^>]*>[\s\S]*?<\/h1>)/,(_,heading)=>heading+identityBlock);
   }
@@ -418,12 +421,14 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   if(r.date_conflict)continue;
   if(records.some(b=>normalizeName(b.place)===normalizeName(r.town)&&normalizeName(b.label)===normalizeName(r.name)))continue;
   const route='project/'+r.id;
+  const summary=String(r.plain_summary||r.description||'').trim();
+  const preview=summary&&!summary.toLowerCase().startsWith(r.name.toLowerCase())?r.name+' — '+summary:summary;
   const groupLabel={homes:'Housing',business:'Commercial',other:'Other municipal development'}[r.group]||'Municipal development';
   const opening=r.opening?'<p><strong>Business opening information:</strong> '+esc(r.opening)+'</p>':'';
   const openingLink=validSource(r.opening_source)?'<li><a href="'+esc(r.opening_source)+'" rel="noopener noreferrer">Opening report source</a></li>':'';
   const location=towns[r.slug]?'<a href="/'+r.slug+'/">More local development records</a>':'<a href="/counties/">Browse county directories</a>';
   const category={homes:'housing',business:'commercial',other:'municipal'}[r.group];
-  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p>'+lead(r,summaries[r.id],esc)+'<h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p data-nn-description>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+confirm(r.town,route)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported project progress</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original public record</a></li>'+openingLink+'</ul><p>Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town,stage:r.stage,summary:r.plain_summary||r.description,checked:r.checked_date});
+  page(route,r.name+' — '+r.town+', NC | NextNearby','Read the reported '+groupLabel.toLowerCase()+' project status and source for '+r.name+' in '+r.town+', North Carolina.','<section class="hero"><p class="eyebrow">MUNICIPAL DEVELOPMENT RECORD</p>'+lead(r,summaries[r.id],esc)+'<h1>'+esc(r.name)+'</h1><p>'+esc(r.town)+(r.county?' · '+esc(r.county)+' County':'')+', North Carolina</p></section><div class="nn-project-workspace"><article class="nn-project-main"><h2>Project description</h2><p data-nn-description>'+esc(r.description)+'</p>'+opening+projectTimeline(r.id,timelineData.months,observedHistory,{asOf:timelineData.as_of,esc})+projectEvidence(r,esc)+confirm(r.town,route)+'</article><aside class="nn-project-sidebar" aria-label="Project status and sources"><article><h2>Reported project progress</h2><p class="nn-project-stage"><strong>'+esc(r.stage)+'</strong></p><p>'+esc(groupLabel)+'</p><h2>Sources</h2><ul><li><a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Original public record</a></li>'+openingLink+'</ul><p>Public records may change or describe the same project. Approval does not mean construction has started or a business has opened.</p><div class="nn-project-actions">'+location+'<a href="/search/#project='+r.id+'">View in development search</a></div></article></aside></div>',[['Home',base+'/'],['Project categories',publicUrl('projects/')],[r.name,publicUrl(route+'/')]],{name:r.name,town:r.town,stage:r.stage,summary:preview,checked:r.checked_date});
   projectDetails.set(r.id,route);detailRoutes.add(route);extraRoutes.add(route);
  }
  writeFileSync('docs/community-record-links.json',JSON.stringify({projects:Object.fromEntries(projectDetails),businesses:Object.fromEntries(records.map(r=>[r.id,'businesses/'+r.id]))}));
@@ -760,7 +765,9 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
   const project=projects.find(r=>r.group==='homes')||projects[0];
   const pin='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0z"/><circle cx="12" cy="10" r="2.5"/></svg>';
   const featuredRow=(kind,route,name,status)=>'<div class="nn-town-feature"><span class="nn-town-kind">'+kind+'</span><a href="/'+esc(route)+'/">'+esc(name)+'</a><span class="nn-town-status">'+esc(status)+'</span></div>';
-  return '<article class="nn-town-card" data-town-slug="'+esc(id)+'"><h3>'+pin+'<a href="/'+esc(id)+'/">'+esc(towns[id])+'</a></h3><div class="nn-town-stats"><a href="/businesses/locations/'+esc(id)+'/"><strong>'+business.length+'</strong><span>Business records</span></a><a href="/project-index/'+esc(id)+'/"><strong>'+projects.length+'</strong><span>Project records</span></a></div>'+
+  const directory='businesses/locations/'+id;
+  const businessHref=extraRoutes.has(directory)?'/'+directory+'/':'/'+id+'/#businesses';
+  return '<article class="nn-town-card" data-town-slug="'+esc(id)+'"><h3>'+pin+'<a href="/'+esc(id)+'/">'+esc(towns[id])+'</a></h3><div class="nn-town-stats"><a href="'+esc(businessHref)+'"><strong>'+business.length+'</strong><span>Business records</span></a><a href="/project-index/'+esc(id)+'/"><strong>'+projects.length+'</strong><span>Project records</span></a></div>'+
    (featured?featuredRow('Business','businesses/'+featured.id,featured.label,featured.state):'')+
    (project&&projectDetails.get(project.id)?featuredRow('Development',projectDetails.get(project.id),project.name,project.stage):'')+
    '<a class="nn-town-cta" href="/'+esc(id)+'/">Explore '+esc(towns[id])+' <span aria-hidden="true">→</span></a></article>';
@@ -798,6 +805,7 @@ writeFileSync(client,readFileSync(client,'utf8').replace('/*CONFIG*/null',()=>JS
    linkList([...related,[businessRoute,'Business records in '+name]]));
  }
  publishSpanish({base,urls,esc,records,projects:projectRows});
+ publishTownPairs({base,urls,esc,towns,townIdentity});
  connectWilson();
  connectWayne();
  console.log('Bilingual county roster',checkCountyPages());

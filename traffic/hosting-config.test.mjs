@@ -8,7 +8,7 @@ test('legacy deployments retain their configured addresses',()=>{
 });
 test('new deployment uses only the approved public origin',()=>{
  const h=hosting({NN_PUBLIC_ORIGIN:'https://explorenextnearby.com',NN_OWNER_ORIGIN:'https://owner.explorenextnearby.com'});
- assert.deepEqual(h.publicOrigins,['https://explorenextnearby.com']);
+ assert.deepEqual(h.publicOrigins,['https://explorenextnearby.com','https://www.explorenextnearby.com']);
  assert.equal(h.googleCallback,'https://owner.explorenextnearby.com/google/callback');
 });
 test('unapproved origins fail closed',()=>{

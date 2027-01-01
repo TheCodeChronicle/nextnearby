@@ -111,8 +111,10 @@ function links(parent,items){
  parent.replaceChildren();
  for(const [href,en,sp] of items)node(parent,'a',tr(en,sp),href);
 }
+const accounts=header.querySelector('.nn-account-actions');
 function language(){
- links(nav,[['#nn-explore','Explore','Explorar'],['/business-discovery/','Businesses','Negocios'],['/search/','Developments','Proyectos'],['/regions/','Regions','Regiones']]);
+ links(nav,[['#nn-explore','Explore','Explorar'],['/business-discovery/','Businesses','Negocios'],['/search/','Developments','Proyectos'],['/regions/','Regions','Regiones'],['/map/','Map','Mapa']]);
+ if(accounts)nav.append(accounts);
  lead.textContent=tr('Submit lead','Enviar pista');
  links(modes,[['/nearby/','◎ Near me','◎ Cerca de mí'],['#areas','Choose town','Elegir municipio'],['#browse-categories','Categories','Categorías'],['/opening-calendar/','Openings','Aperturas']]);
  title.textContent=tr('My Towns','Mis municipios');choose.textContent=tr('Find towns','Buscar municipios');labelActivity();

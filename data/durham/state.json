@@ -1,18 +1,10 @@
 {
-  "agenda_access_denials": {
-    "www.durhamnc.gov": 403
-  },
-  "agenda_checked": "2026-12-28",
-  "agenda_errors": 15,
-  "agenda_index_failures": [
-    "Board-of-Adjustment-BOA-10",
-    "Historic-Preservation-Commission-HPC-5",
-    "Joint-CityCounty-Planning-Committee-13",
-    "Planning-Commission-PC-15",
-    "Agenda Center"
-  ],
-  "agenda_result_count": 25,
-  "agenda_success": "2026-12-28",
+  "agenda_access_denials": {},
+  "agenda_checked": "2026-12-29",
+  "agenda_errors": 0,
+  "agenda_index_failures": [],
+  "agenda_result_count": 32,
+  "agenda_success": "2026-12-29",
   "agendas": {
     "onbase762": {
       "baseline": false,
@@ -302,72 +294,183 @@
     "rss3513": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=753&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3513",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20005",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Andrews Chapel Road Townhouses"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20006",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Leesville Storage Two"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20009",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "2106 Hinesley"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3513",
       "meeting_date": "2026-08-03",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_08032026-3513",
+      "ti": true,
       "title": "Durham City Council Work Session 2026-08-03",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3513"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=753",
+      "web_checked": true
     },
     "rss3528": {
       "baseline": false,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=754&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3528",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20005",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Andrews Chapel Road Townhouses"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20006",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Leesville Storage Two"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20009",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "2106 Hinesley"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3528",
       "meeting_date": "2026-08-03",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_08032026-3528",
+      "ti": true,
       "title": "Durham City Council Meeting 2026-08-03",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3528"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=754",
+      "web_checked": true
     },
     "rss3533": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=755&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3533",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20069",
+          "context": "Zoning Map Change",
+          "pins": [],
+          "title": "505 West Chapel Hill"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3533",
       "meeting_date": "2026-08-06",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_08062026-3533",
+      "ti": true,
       "title": "Durham City Council Work Session 2026-08-06",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3533"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=755",
+      "web_checked": true
     },
     "rss3553": {
       "baseline": false,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=756&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3553",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20069",
+          "context": "Zoning Map Change",
+          "pins": [],
+          "title": "505 West Chapel Hill"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3553",
       "meeting_date": "2026-08-17",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_08172026-3553",
+      "ti": true,
       "title": "Durham City Council Meeting 2026-08-17",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3553"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=756",
+      "web_checked": true
     },
     "rss3554": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=757&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3554",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20219",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "822 Doc Nichols"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20220",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Avalon Place Phase 9"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20221",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Page Road Townhouses"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20222",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Oak Grove Landing"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3554",
       "meeting_date": "2026-08-20",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_08202026-3554",
+      "ti": true,
       "title": "Durham City Council Work Session 2026-08-20",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3554"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=757",
+      "web_checked": true
     },
     "rss3568": {
       "baseline": false,
@@ -427,58 +530,100 @@
     "rss3569": {
       "baseline": false,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=758&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3569",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20219",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "822 Doc Nichols"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20220",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Avalon Place Phase 9"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20221",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Page Road Townhouses"
+        },
+        {
+          "acres": null,
+          "address": null,
+          "case": "PR 20222",
+          "context": "Consolidated Annexation",
+          "pins": [],
+          "title": "Oak Grove Landing"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3569",
       "meeting_date": "2026-09-08",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09082026-3569",
+      "ti": true,
       "title": "Durham City Council Meeting 2026-09-08",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3569"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=758",
+      "web_checked": true
     },
     "rss3570": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=759&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3570",
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3570",
       "meeting_date": "2026-09-10",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09102026-3570",
+      "ti": true,
       "title": "Durham City Council Work Session 2026-09-10",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3570"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=759",
+      "web_checked": true
     },
     "rss3575": {
       "baseline": false,
       "board": "Durham City Council Meeting",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=761&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3575",
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3575",
       "meeting_date": "2026-09-17",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09172026-3575",
+      "ti": true,
       "title": "Durham City Council Meeting 2026-09-17",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3575"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=761",
+      "web_checked": true
     },
     "rss3581": {
       "baseline": false,
       "board": "Durham City Council Work Session",
+      "file_url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Documents/ViewAgenda?meetingId=762&type=agenda&doctype=1",
       "first_seen": "2026-12-24",
-      "format": "durham_board",
+      "format": "durham_council",
       "id": "rss3581",
       "items": [],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3581",
       "meeting_date": "2026-09-24",
-      "metadata_only": true,
-      "retry_document": true,
+      "pointer_url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_09242026-3581",
+      "same_document_as": "onbase762",
+      "ti": true,
       "title": "Durham City Council Work Session 2026-09-24",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3581"
+      "url": "https://cityordinances.durhamnc.gov/OnBaseAgendaOnline/Meetings/ViewMeeting?doctype=1&id=762",
+      "web_checked": true
     },
     "rss3582": {
       "baseline": true,
@@ -1016,27 +1161,36 @@
       "first_seen": "2026-12-24",
       "format": "durham_board",
       "id": "rss3667",
-      "items": [],
+      "items": [
+        {
+          "acres": null,
+          "address": "1102 Arnette Avenue",
+          "case": "COA2600067",
+          "context": "Historic preservation review",
+          "pins": [],
+          "title": "1102 Arnette Avenue"
+        }
+      ],
       "listing_url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3667",
       "meeting_date": "2027-01-05",
-      "metadata_only": true,
-      "retry_document": true,
+      "ti": true,
       "title": "Durham Historic Preservation Commission 2027-01-05",
-      "url": "https://www.durhamnc.gov/AgendaCenter/PreviousVersions/3667"
+      "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Agenda/_01052027-3667",
+      "web_checked": true
     }
   },
   "baseline": false,
   "durham_source_coverage": {
     "boards": {
-      "board of adjustment": "unavailable",
-      "historic preservation commission": "unavailable",
-      "joint city-county planning committee": "unavailable",
-      "planning commission": "unavailable"
+      "board of adjustment": "available",
+      "historic preservation commission": "available",
+      "joint city-county planning committee": "available",
+      "planning commission": "available"
     },
     "cached_minutes": 41,
-    "checked": "2026-12-28",
+    "checked": "2026-12-29",
     "council": "available",
-    "minutes": "source_error"
+    "minutes": "available"
   },
   "meetings": [
     {
@@ -1263,9 +1417,9 @@
       "url": "https://www.durhamnc.gov/AgendaCenter/ViewFile/Minutes/_01062026-3247"
     }
   ],
-  "minutes_checked": "2026-12-28",
-  "minutes_coverage": "source_error",
-  "minutes_success": "2026-12-19",
+  "minutes_checked": "2026-12-29",
+  "minutes_coverage": "available",
+  "minutes_success": "2026-12-29",
   "project_checked": "2026-12-28",
   "project_coverage": "available",
   "project_success": "2026-12-28",

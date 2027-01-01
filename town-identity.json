@@ -184,7 +184,10 @@
       "history": "Old South Mebane Historic District (Mebane) entered the National Register of Historic Places in 2011.",
       "historyEs": "En 2011, Old South Mebane Historic District (Mebane) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Old South Mebane Historic District (Mebane) AM1508 12/22/2011"
+      "registerEntry": "Old South Mebane Historic District (Mebane) AM1508 12/22/2011",
+      "highlight": "Old South Mebane Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/AM1508.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "goldston": {
       "editorialTagline": "Main Street in a Minor Key.",
@@ -192,7 +195,10 @@
       "history": "Goldston Commercial Historic District (Goldston) entered the National Register of Historic Places in 1987.",
       "historyEs": "En 1987, Goldston Commercial Historic District (Goldston) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Goldston Commercial Historic District (Goldston) CH0538 11/25/1987"
+      "registerEntry": "Goldston Commercial Historic District (Goldston) CH0538 11/25/1987",
+      "highlight": "Goldston Commercial Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CH0538.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "siler-city": {
       "editorialTagline": "Meet Me on Third.",
@@ -200,7 +206,10 @@
       "history": "North Third Avenue Historic District (Siler City) entered the National Register of Historic Places in 2000.",
       "historyEs": "En 2000, North Third Avenue Historic District (Siler City) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "North Third Avenue Historic District (Siler City) CH0654 7/20/2000"
+      "registerEntry": "North Third Avenue Historic District (Siler City) CH0654 7/20/2000",
+      "highlight": "North Third Avenue Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CH0654.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "eastover": {
       "editorialTagline": "East of the City, Close to Home.",
@@ -208,7 +217,10 @@
       "history": "Robert Williams House (near Eastover) entered the National Register of Historic Places in 1983.",
       "historyEs": "En 1983, Robert Williams House (cerca de Eastover) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Robert Williams House (Eastover vicinity) CD0144 7/21/1983"
+      "registerEntry": "Robert Williams House (Eastover vicinity) CD0144 7/21/1983",
+      "highlight": "Robert Williams House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0144.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "falcon": {
       "editorialTagline": "A Small Town with a Soaring Name.",
@@ -216,7 +228,10 @@
       "history": "Falcon Tabernacle (Falcon) entered the National Register of Historic Places in 1983.",
       "historyEs": "En 1983, Falcon Tabernacle (Falcon) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Falcon Tabernacle (Falcon) CD0138 10/11/1983"
+      "registerEntry": "Falcon Tabernacle (Falcon) CD0138 10/11/1983",
+      "highlight": "Falcon Tabernacle",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0138.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "fayetteville": {
       "editorialTagline": "From Haymount to the Horizon.",
@@ -224,7 +239,10 @@
       "history": "Haymount Historic District (Fayetteville) entered the National Register of Historic Places in 1983.",
       "historyEs": "En 1983, Haymount Historic District (Fayetteville) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Haymount Historic District (Fayetteville) CD0179 8/25/1983"
+      "registerEntry": "Haymount Historic District (Fayetteville) CD0179 8/25/1983",
+      "highlight": "Haymount Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0179.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "godwin": {
       "editorialTagline": "A Quiet Corner of Cumberland.",
@@ -234,7 +252,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Broadell Historic District (Fayetteville) CD1521 9/8/2026",
       "highlight": "Broadell Historic District (Fayetteville)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://www.hpo.nc.gov/nr-nominations/CD1521/open",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "hope-mills": {
       "editorialTagline": "Old Mill Roots, Fresh Currents.",
@@ -242,15 +262,21 @@
       "history": "Hope Mills Historic District (Hope Mills) entered the National Register of Historic Places in 1985.",
       "historyEs": "En 1985, Hope Mills Historic District (Hope Mills) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Hope Mills Historic District (Hope Mills) CD0141 7/9/1985"
+      "registerEntry": "Hope Mills Historic District (Hope Mills) CD0141 7/9/1985",
+      "highlight": "Hope Mills Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0141.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "linden": {
       "editorialTagline": "In the Shade of a Familiar Name.",
       "editorialTaglineEs": "A la sombra de un nombre conocido.",
-      "history": "Ellerslie (near Linden) entered the National Register of Historic Places in 1974.",
-      "historyEs": "En 1974, Ellerslie (cerca de Linden) se incorporó al Registro Nacional de Lugares Históricos.",
+      "history": "Built around 1790, Ellerslie is a late Georgian plantation house near Linden in the upper Cape Fear River valley. It entered the National Register of Historic Places in 1974.",
+      "historyEs": "Ellerslie, una casa de plantación de estilo georgiano tardío, se construyó hacia 1790 cerca de Linden, en el valle alto del río Cape Fear. Se incorporó al Registro Nacional de Lugares Históricos en 1974.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Ellerslie (Linden vicinity) CD0007 8/7/1974"
+      "registerEntry": "Ellerslie (Linden vicinity) CD0007 8/7/1974",
+      "highlight": "Ellerslie",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0007.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "spring-lake": {
       "editorialTagline": "A Valley Full of Possibilities.",
@@ -258,7 +284,10 @@
       "history": "Long Valley Farm (near Spring Lake) entered the National Register of Historic Places in 1994.",
       "historyEs": "En 1994, Long Valley Farm (cerca de Spring Lake) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Long Valley Farm (Spring Lake vicinity) CD0200 6/6/1994"
+      "registerEntry": "Long Valley Farm (Spring Lake vicinity) CD0200 6/6/1994",
+      "highlight": "Long Valley Farm",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0200.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "stedman": {
       "editorialTagline": "Room to Grow East of Fayetteville.",
@@ -266,7 +295,10 @@
       "history": "Maxwell House (near Stedman) entered the National Register of Historic Places in 1985.",
       "historyEs": "En 1985, Maxwell House (cerca de Stedman) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Maxwell House (Stedman vicinity) CD0133 2/28/1985"
+      "registerEntry": "Maxwell House (Stedman vicinity) CD0133 2/28/1985",
+      "highlight": "Maxwell House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0133.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "wade": {
       "editorialTagline": "A Pause Along the Cape Fear.",
@@ -274,7 +306,10 @@
       "history": "Old Bluff Presbyterian Church (near Wade) entered the National Register of Historic Places in 1974.",
       "historyEs": "En 1974, Old Bluff Presbyterian Church (cerca de Wade) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Old Bluff Presbyterian Church (Wade vicinity) CD0012 8/7/1974"
+      "registerEntry": "Old Bluff Presbyterian Church (Wade vicinity) CD0012 8/7/1974",
+      "highlight": "Old Bluff Presbyterian Church",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/CD0012.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "chapel-hill": {
       "editorialTagline": "Ideas Beyond the Hill.",
@@ -282,7 +317,10 @@
       "history": "Coker Hills Historic District (Chapel Hill) entered the National Register of Historic Places in 2026.",
       "historyEs": "En 2026, Coker Hills Historic District (Chapel Hill) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Coker Hills Historic District (Chapel Hill) OR1573 6/10/2026"
+      "registerEntry": "Coker Hills Historic District (Chapel Hill) OR1573 6/10/2026",
+      "highlight": "Coker Hills Historic District",
+      "highlightSource": "https://www.hpo.nc.gov/nr-nominations/OR1573/open",
+      "highlightChecked": "2026-12-30"
     },
     "morrisville": {
       "editorialTagline": "Old Doors, New Neighbors.",
@@ -290,7 +328,10 @@
       "history": "Pugh House (Morrisville) entered the National Register of Historic Places in 2014.",
       "historyEs": "En 2014, Pugh House (Morrisville) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Pugh House (Morrisville) WA4868 6/19/2014"
+      "registerEntry": "Pugh House (Morrisville) WA4868 6/19/2014",
+      "highlight": "Pugh House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/WA4868.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "benson": {
       "editorialTagline": "A Downtown Worth a Detour.",
@@ -298,7 +339,10 @@
       "history": "Benson Historic District (Benson) entered the National Register of Historic Places in 1985.",
       "historyEs": "En 1985, Benson Historic District (Benson) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Benson Historic District (Benson) JT0473 5/9/1985"
+      "registerEntry": "Benson Historic District (Benson) JT0473 5/9/1985",
+      "highlight": "Benson Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT0473.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "broadway": {
       "editorialTagline": "A Small Stage in Lee County.",
@@ -308,7 +352,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Lee Avenue Historic District (Sanford) LE0794 9/6/2002",
       "highlight": "Lee Avenue Historic District (Sanford)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/LE0794.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "coats": {
       "editorialTagline": "A Harnett Town with Layers.",
@@ -318,7 +364,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Erwin Commercial Historic District (Erwin) HT1169 4/27/2015",
       "highlight": "Erwin Commercial Historic District (Erwin)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/HT1169.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "erwin": {
       "editorialTagline": "New Threads on Familiar Streets.",
@@ -326,7 +374,10 @@
       "history": "Erwin Commercial Historic District (Erwin) entered the National Register of Historic Places in 2015.",
       "historyEs": "En 2015, Erwin Commercial Historic District (Erwin) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Erwin Commercial Historic District (Erwin) HT1169 4/27/2015"
+      "registerEntry": "Erwin Commercial Historic District (Erwin) HT1169 4/27/2015",
+      "highlight": "Erwin Commercial Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/HT1169.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "raeford": {
       "editorialTagline": "Hoke County at Heart.",
@@ -334,7 +385,10 @@
       "history": "Raeford Historic District (Raeford) entered the National Register of Historic Places in 2006.",
       "historyEs": "En 2006, Raeford Historic District (Raeford) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Raeford Historic District (Raeford) HK0027 8/9/2006"
+      "registerEntry": "Raeford Historic District (Raeford) HK0027 8/9/2006",
+      "highlight": "Raeford Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/HK0027.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "red-springs": {
       "editorialTagline": "College Memories, Community Spirit.",
@@ -342,7 +396,10 @@
       "history": "Flora MacDonald College (Red Springs) entered the National Register of Historic Places in 1976.",
       "historyEs": "En 1976, Flora MacDonald College (Red Springs) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Flora MacDonald College (Red Springs) RB0003 4/3/1976"
+      "registerEntry": "Flora MacDonald College (Red Springs) RB0003 4/3/1976",
+      "highlight": "Flora MacDonald College",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/RB0003.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "archer-lodge": {
       "editorialTagline": "A Place to Land in Johnston.",
@@ -352,7 +409,9 @@
       "historySource": "https://www.archerlodgenc.gov/history",
       "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
       "highlight": "Brooklyn Historic District (Smithfield)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1256.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "four-oaks": {
       "editorialTagline": "Four Oaks, Many Storefronts.",
@@ -360,7 +419,10 @@
       "history": "Four Oaks Commercial Historic District (Four Oaks) entered the National Register of Historic Places in 2006.",
       "historyEs": "En 2006, Four Oaks Commercial Historic District (Four Oaks) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Four Oaks Commercial Historic District (Four Oaks) JT1343 8/9/2006"
+      "registerEntry": "Four Oaks Commercial Historic District (Four Oaks) JT1343 8/9/2006",
+      "highlight": "Four Oaks Commercial Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1343.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "kenly": {
       "editorialTagline": "A Johnston County Welcome.",
@@ -368,7 +430,10 @@
       "history": "Boyette Slave House (near Kenly) entered the National Register of Historic Places in 1979.",
       "historyEs": "En 1979, Boyette Slave House (cerca de Kenly) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Boyette Slave House (Kenly vicinity) JT0003 9/20/1979"
+      "registerEntry": "Boyette Slave House (Kenly vicinity) JT0003 9/20/1979",
+      "highlight": "Boyette Slave House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT0003.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "micro": {
       "editorialTagline": "Small Name, Big Hello.",
@@ -378,7 +443,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
       "highlight": "Brooklyn Historic District (Smithfield)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1256.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "pine-level": {
       "editorialTagline": "Pine Country at Eye Level.",
@@ -388,7 +455,9 @@
       "historySource": "https://pinelevel.org/town-history/",
       "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
       "highlight": "Brooklyn Historic District (Smithfield)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1256.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "princeton": {
       "editorialTagline": "A House, a Street, a Story.",
@@ -396,7 +465,10 @@
       "history": "Hastings-McKinnie House (Princeton) entered the National Register of Historic Places in 1983.",
       "historyEs": "En 1983, Hastings-McKinnie House (Princeton) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Hastings-McKinnie House (Princeton) JT0622 9/8/1983"
+      "registerEntry": "Hastings-McKinnie House (Princeton) JT0622 9/8/1983",
+      "highlight": "Hastings-McKinnie House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT0622.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "selma": {
       "editorialTagline": "A New Turn on the West Side.",
@@ -404,7 +476,10 @@
       "history": "West Selma Historic District (Selma) entered the National Register of Historic Places in 2011.",
       "historyEs": "En 2011, West Selma Historic District (Selma) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "West Selma Historic District (Selma) JT1514 12/30/2011"
+      "registerEntry": "West Selma Historic District (Selma) JT1514 12/30/2011",
+      "highlight": "West Selma Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1514.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "wilsons-mills": {
       "editorialTagline": "A Name That Keeps Turning.",
@@ -414,7 +489,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Brooklyn Historic District (Smithfield) JT1256 5/5/2000",
       "highlight": "Brooklyn Historic District (Smithfield)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/JT1256.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "zebulon": {
       "editorialTagline": "Wake’s Eastern Welcome.",
@@ -422,7 +499,10 @@
       "history": "Zebulon Historic District (Zebulon) entered the National Register of Historic Places in 2022.",
       "historyEs": "En 2022, Zebulon Historic District (Zebulon) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Zebulon Historic District (Zebulon) WA8680 8/22/2022"
+      "registerEntry": "Zebulon Historic District (Zebulon) WA8680 8/22/2022",
+      "highlight": "Zebulon Historic District",
+      "highlightSource": "https://www.hpo.nc.gov/nr-nominations/wa8680/open",
+      "highlightChecked": "2026-12-30"
     },
     "candor": {
       "editorialTagline": "A Sweet Spot in Montgomery.",
@@ -432,7 +512,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Troy Residential Historic District (Troy) MG0059 8/23/2006",
       "highlight": "Troy Residential Historic District (Troy)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MG0059.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "aberdeen": {
       "editorialTagline": "A Sandhills Story in Every Block.",
@@ -440,7 +522,10 @@
       "history": "Aberdeen Historic District (Aberdeen) entered the National Register of Historic Places in 1989.",
       "historyEs": "En 1989, Aberdeen Historic District (Aberdeen) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Aberdeen Historic District (Aberdeen) MR0141 6/28/1989"
+      "registerEntry": "Aberdeen Historic District (Aberdeen) MR0141 6/28/1989",
+      "highlight": "Aberdeen Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0141.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "cameron": {
       "editorialTagline": "Take a Walk Through Time.",
@@ -448,7 +533,10 @@
       "history": "Cameron Historic District (Cameron) entered the National Register of Historic Places in 1983.",
       "historyEs": "En 1983, Cameron Historic District (Cameron) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Cameron Historic District (Cameron) MR0014 3/17/1983"
+      "registerEntry": "Cameron Historic District (Cameron) MR0014 3/17/1983",
+      "highlight": "Cameron Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0014.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "carthage": {
       "editorialTagline": "Moore County, Block by Block.",
@@ -456,7 +544,10 @@
       "history": "Carthage Historic District (Carthage) entered the National Register of Historic Places in 1992.",
       "historyEs": "En 1992, Carthage Historic District (Carthage) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992"
+      "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
+      "highlight": "Carthage Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0143.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "foxfire": {
       "editorialTagline": "A Little Spark in the Sandhills.",
@@ -466,15 +557,20 @@
       "historySource": "https://www.foxfirenc.gov/56436/village-history",
       "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
       "highlight": "Carthage Historic District (Carthage)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0143.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "pinebluff": {
       "editorialTagline": "Lessons Among the Pines.",
       "editorialTaglineEs": "Lecciones entre los pinos.",
-      "history": "Lincoln Park School (near Pinebluff) entered the National Register of Historic Places in 1997.",
-      "historyEs": "En 1997, Lincoln Park School (cerca de Pinebluff) se incorporó al Registro Nacional de Lugares Históricos.",
+      "history": "In 1922, public funds and contributions from the Black community and the Rosenwald Fund helped build Lincoln Park School near Pinebluff. It served Black students in the Addor area until 1949 and entered the National Register of Historic Places in 1997.",
+      "historyEs": "En 1922, fondos públicos y aportes de la comunidad afroamericana y del Fondo Rosenwald ayudaron a construir Lincoln Park School cerca de Pinebluff. La escuela atendió a estudiantes afroamericanos de la zona de Addor hasta 1949 e ingresó en el Registro Nacional de Lugares Históricos en 1997.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Lincoln Park School (Pinebluff vicinity) MR0513 2/27/1997"
+      "registerEntry": "Lincoln Park School (Pinebluff vicinity) MR0513 2/27/1997",
+      "highlight": "Lincoln Park School",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0513.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "pinehurst": {
       "editorialTagline": "Village Paths, Long Memories.",
@@ -482,7 +578,10 @@
       "history": "Pinehurst Historic District (Pinehurst) entered the National Register of Historic Places in 1973.",
       "historyEs": "En 1973, Pinehurst Historic District (Pinehurst) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Pinehurst Historic District (Pinehurst) MR0006 8/14/1973"
+      "registerEntry": "Pinehurst Historic District (Pinehurst) MR0006 8/14/1973",
+      "highlight": "Pinehurst Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0006.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "robbins": {
       "editorialTagline": "A Northern Corner of Moore.",
@@ -492,7 +591,9 @@
       "historySource": "https://www.townofrobbins.com/history",
       "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
       "highlight": "Carthage Historic District (Carthage)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0143.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "southern-pines": {
       "editorialTagline": "Southern Roots, Pine Canopies.",
@@ -500,7 +601,10 @@
       "history": "Southern Pines Historic District (Southern Pines) entered the National Register of Historic Places in 1991.",
       "historyEs": "En 1991, Southern Pines Historic District (Southern Pines) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Southern Pines Historic District (Southern Pines) MR0142 12/27/1991"
+      "registerEntry": "Southern Pines Historic District (Southern Pines) MR0142 12/27/1991",
+      "highlight": "Southern Pines Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0142.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "taylortown": {
       "editorialTagline": "A Town of Its Own in the Sandhills.",
@@ -510,7 +614,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
       "highlight": "Carthage Historic District (Carthage)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0143.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "vass": {
       "editorialTagline": "Cotton Threads, Local Ties.",
@@ -518,7 +624,10 @@
       "history": "Vass Cotton Mill (Vass) entered the National Register of Historic Places in 2025.",
       "historyEs": "En 2025, Vass Cotton Mill (Vass) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Vass Cotton Mill (Vass) MR1438 8/12/2025"
+      "registerEntry": "Vass Cotton Mill (Vass) MR1438 8/12/2025",
+      "highlight": "Vass Cotton Mill",
+      "highlightSource": "https://www.hpo.nc.gov/nr-nominations/MR1438/open",
+      "highlightChecked": "2026-12-30"
     },
     "whispering-pines": {
       "editorialTagline": "Where the Pines Speak Softly.",
@@ -528,7 +637,9 @@
       "historySource": "https://www2.census.gov/programs-surveys/popest/datasets/2020-2024/cities/totals/sub-est2024_37.csv",
       "registerEntry": "Carthage Historic District (Carthage) MR0143 3/19/1992",
       "highlight": "Carthage Historic District (Carthage)",
-      "highlightSource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places"
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/MR0143.pdf",
+      "highlightChecked": "2026-12-30",
+      "regionalHighlight": true
     },
     "carrboro": {
       "editorialTagline": "Local Rhythm, Historic Streets.",
@@ -536,7 +647,10 @@
       "history": "Thomas F. Lloyd Historic District (Carrboro) entered the National Register of Historic Places in 1986.",
       "historyEs": "En 1986, Thomas F. Lloyd Historic District (Carrboro) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Thomas F. Lloyd Historic District (Carrboro) OR0033 8/14/1986"
+      "registerEntry": "Thomas F. Lloyd Historic District (Carrboro) OR0033 8/14/1986",
+      "highlight": "Thomas F. Lloyd Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/OR0033.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "hillsborough": {
       "editorialTagline": "History Around the Bend.",
@@ -544,7 +658,10 @@
       "history": "Hillsborough Historic District (Hillsborough) entered the National Register of Historic Places in 1973.",
       "historyEs": "En 1973, Hillsborough Historic District (Hillsborough) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Hillsborough Historic District (Hillsborough) OR0077 10/15/1973"
+      "registerEntry": "Hillsborough Historic District (Hillsborough) OR0077 10/15/1973",
+      "highlight": "Hillsborough Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/OR0077.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "rolesville": {
       "editorialTagline": "A Wake County House Story.",
@@ -552,7 +669,10 @@
       "history": "Dr. Lawrence Branch Young House (Rolesville) entered the National Register of Historic Places in 2003.",
       "historyEs": "En 2003, Dr. Lawrence Branch Young House (Rolesville) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Dr. Lawrence Branch Young House (Rolesville) WA1777 9/25/2003"
+      "registerEntry": "Dr. Lawrence Branch Young House (Rolesville) WA1777 9/25/2003",
+      "highlight": "Dr. Lawrence Branch Young House",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/WA1777.pdf",
+      "highlightChecked": "2026-12-30"
     },
     "wendell": {
       "editorialTagline": "See You on the Boulevard.",
@@ -560,7 +680,10 @@
       "history": "Wendell Boulevard Historic District (Wendell) entered the National Register of Historic Places in 2009.",
       "historyEs": "En 2009, Wendell Boulevard Historic District (Wendell) se incorporó al Registro Nacional de Lugares Históricos.",
       "historySource": "https://www.hpo.nc.gov/historic-preservation/nc-national-register-historic-places/nc-listings-national-register-historic-places",
-      "registerEntry": "Wendell Boulevard Historic District (Wendell) WA4069 6/3/2009"
+      "registerEntry": "Wendell Boulevard Historic District (Wendell) WA4069 6/3/2009",
+      "highlight": "Wendell Boulevard Historic District",
+      "highlightSource": "https://files.nc.gov/historic-preservation/nr/WA4069.pdf",
+      "highlightChecked": "2026-12-30"
     }
   },
   "editorialCandidates": {

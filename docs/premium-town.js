@@ -22,7 +22,9 @@
 })();
 /* legacy-end */
 
-;(()=>{if(location.origin!=='https://thecodechronicle.github.io'||window.nnTrafficLoading)return;
+;(()=>{const expectedOrigin='https://thecodechronicle.github.io';
+if(window.nnTrafficLoading||!(location.origin===expectedOrigin||
+  (expectedOrigin==='https://explorenextnearby.com'&&location.origin==='https://www.explorenextnearby.com')))return;
 window.nnTrafficLoading=true;
 const script=document.createElement('script');
 script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-referrer';document.head.append(script);
@@ -89,7 +91,7 @@ script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-ref
  if(!header||!nav||header.querySelector('.nn-town-actions'))return;
  const es=document.documentElement.lang.toLowerCase().startsWith('es');
  const t=(en,sp)=>es?sp:en;
- const root=new URL('../',new URL(location.pathname,location.origin));
+ const root=new URL('/',location.origin);
  const actions=document.createElement('div');actions.className='nn-town-actions';
  const town=decodeURIComponent(location.pathname.replace(/\/index\.html$/,'').replace(/\/$/,'').split('/').pop()||'');
  const name=town.split('-').map(s=>s.charAt(0).toUpperCase()+s.slice(1)).join(' ');

@@ -61,7 +61,7 @@ export function dataHealth({source,town,registry,projects,mapRecords=null},asOf)
   }
   return [{area:String(s.area||"Unknown"),source:String(s.source||"Unnamed source"),status,priority,action,alternative,
    review:review.rows.find(x=>x.area===s.area&&x.source===s.source)||null,
-   backups:(Array.isArray(s.alternatives)?s.alternatives:[]).filter(x=>x.status==='available'&&/^\.\.\/county-leads\/[a-z-]+\/$/.test(x.url)).map(x=>({note:x.label,url:'https://nextnearby.onrender.com/'+x.url.slice(3)})),
+   backups:(Array.isArray(s.alternatives)?s.alternatives:[]).filter(x=>x.status==='available'&&/^\.\.\/county-leads\/[a-z-]+\/$/.test(x.url)).map(x=>({note:x.label,url:origin+'/'+x.url.slice(3)})),
    issues:Array.isArray(s.issues)?s.issues.filter(x=>typeof x==="string"&&x.length<=200).slice(0,100):[],
    pendingCaseIds:Array.isArray(s.pending_case_ids)?s.pending_case_ids.filter(v=>typeof v==="string"&&/^[A-Z0-9-]{3,40}$/.test(v)):[],lastSuccess:s.last_success||null,checked:s.checked||null}];
  }).sort((a,b)=>a.priority-b.priority||a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
@@ -111,7 +111,8 @@ export function recoveryOverview(raw,now=Date.now()){
   return {status:"available",checkedAt:new Date(checked).toISOString(),stale:now-checked>48*3600000,observedSources:d.observed_unique_sources,recoveredInBatch:d.recovered_in_batch,statuses,publicationAllowed:false};
  }catch{return {status:"unavailable"}}
 }
-const origin="https://nextnearby.onrender.com";
+import {hosting} from '../hosting-config.mjs';
+const origin=hosting().reportOrigin;
 const inputs=new WeakMap();
 export const healthInputs=report=>inputs.get(report);
 let cached=null,pending=null;

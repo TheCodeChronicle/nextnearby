@@ -71,3 +71,34 @@ test('owner priorities retain evidence, separate addresses and the original stat
  assert.match(result[0].detail,/source_error.*403/);
  assert.deepEqual(ownerActions(),[]);
 });
+test('failed first sweep records a safe stage without losing prior evidence or overwriting a newer revision',async t=>{
+ t.mock.method(globalThis,'fetch',async()=>new Response('private error',{status:404}));
+ for(const accepted of [true,false]){
+  let saved;
+  const run=autoCare(async(path,body)=>{
+   if(path==='rpc/nn_autocare_commit'){saved=body;return accepted}
+   return [{revision:4,state:{paused:true,repairs:{existing:true}}}];
+  });
+  assert.equal((await run('run',{revision:4})).status,accepted?502:409);
+  assert.equal(saved.expected,4);
+  assert.equal(saved.snapshot.failureStage,'reports');
+  assert.equal(saved.entry.stage,'reports');
+  assert.deepEqual(saved.snapshot.repairs,{existing:true});
+  assert.equal(saved.snapshot.last,undefined);
+  assert(!JSON.stringify(saved).includes('private error'));
+ }
+});
+
+test('Google checks distinguish unavailable storage, stale data, processing and confirmed errors',async()=>{
+ const {searchCheck}=await import('./autocare.mjs');
+ const base='https://explorenextnearby.com',now=Date.parse('2026-12-31T00:52Z');
+ const row={checked_at:'2026-12-31T00:51Z',summary:{propertyStatus:200,sitemapStatus:200,sitemap:{path:base+'/sitemap.xml',errors:0,pending:false}}};
+ assert.equal(searchCheck([row],base,now),null);
+ assert.match(searchCheck(null,base,now),/Could not load/);
+ assert.match(searchCheck([],base,now),/No Google report/);
+ assert.match(searchCheck([row],base,now+86400000),/fresh check/);
+ row.summary.sitemap.pending=true;
+ assert.match(searchCheck([row],base,now),/processing/);
+ row.summary.sitemap.errors=1;
+ assert.match(searchCheck([row],base,now),/reported sitemap errors/);
+});

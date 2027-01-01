@@ -25,7 +25,7 @@ export function spanishIndex({route,label,rows,page,base,esc,validSource}){
   const source=validSource(r.record_source)?'<a href="'+esc(r.record_source)+'" rel="noopener noreferrer">Consultar la fuente original</a>':'';
   return '<article class="nn-development-card"><p class="nn-development-kind">'+group+'</p><h2><a lang="en" href="/project/'+esc(r.id)+'/">'+esc(r.name)+'</a></h2><p class="nn-development-status">Estado del proyecto: '+status+'</p>'+source+'</article>';
  }).join('');
- page(es,title+', NC | NextNearby','Consulta '+rows.length+' registros de proyectos en '+label+', Carolina del Norte, con las etapas reportadas y enlaces a las fuentes originales.',
+ page(es,title+', NC | NextNearby',(rows.length===1?'Consulta el registro del proyecto en ':'Consulta '+rows.length+' registros de proyectos en ')+label+', Carolina del Norte, con las etapas reportadas y enlaces a las fuentes originales.',
   '<section class="hero"><h1>'+esc(title)+'</h1><p>Consulta la etapa de cada proyecto según los registros municipales. Los detalles se muestran en inglés. Un registro no garantiza una apertura.</p></section><div class="grid nn-development-grid">'+cards+'</div>',
   [['Inicio',base+'/'],[label,esUrl]]);
  const links='<link rel="alternate" hreflang="en" href="'+enUrl+'"><link rel="alternate" hreflang="es" href="'+esUrl+'"><link rel="alternate" hreflang="x-default" href="'+enUrl+'">';

@@ -33,7 +33,7 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
    assert.equal(o.body.get('refresh_token'),'synthetic-refresh');return json({access_token:'synthetic-access'});
   }
   if(url==='https://oauth2.googleapis.com/revoke')return json({});
-  if(url.includes('/searchAnalytics/query')){reports++;assert.equal(o.headers.Authorization,'Bearer synthetic-access');return json({rows:[{keys:['sample'],clicks:2,impressions:10,position:3}]})}
+  if(url.includes('/searchAnalytics/query')){reports++;assert.equal(o.headers.Authorization,'Bearer synthetic-access');return json({rows:[{keys:['sample'],clicks:JSON.parse(o.body).dimensions[0]==='page'?null:2,impressions:10,position:3}]})}
   if(url.includes('urlInspection/index:inspect'))return json({inspectionResult:{indexStatusResult:{verdict:'PASS'}}});
   if(url.endsWith('/sitemaps'))return json({sitemap:[]});
   if(url.includes('webmasters/v3/sites/'))return json({permissionLevel:'siteOwner'});
@@ -52,7 +52,17 @@ test('OAuth lifecycle using synthetic credentials and mocked external APIs',asyn
  assert.equal((await call('status')).body.connected,true);
  assert.equal((await call('connect')).status,409);
  res=await call('report');assert.equal(res.status,200);assert.equal(res.body.report.dates[0].clicks,2);assert.equal(res.body.report.monitor.urls.length,6);assert.equal(res.body.report.monitor.permission,'siteOwner');assert.equal(unseal(stored,env),'synthetic-refresh');assert.equal(reports,4);
+ assert.deepEqual(res.body.report.pages,[]);
+ assert.equal(res.body.report.failures.pages,'unavailable');
  await call('report');assert.equal(reports,4);
+ const collect=async()=>{
+  const res=response();
+  await google({url:'/google/history',async *[Symbol.asyncIterator](){yield '{"collect":true}'}},res);
+  return res.status;
+ };
+ const attempts=await Promise.all([collect(),collect()]);
+ assert.equal(attempts.filter(status=>status===409).length,1);
+
  assert.equal((await call('disconnect')).body.connected,false);assert.equal(stored,null);
  assert.equal((await call('status')).body.connected,false);
 });

@@ -13,7 +13,7 @@ function harness(opts={}){
  const calls=[];
  const user=()=>({id:opts.wrong?'different':'expected',email,email_confirmed_at:opts.unconfirmed?null:'confirmed',
   factors:enrolled?[{id:'factor',factor_type:'totp',status:'verified'}]:[]});
- const env={NN_LEGACY_LOGIN:opts.mode,NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
+ const env={NN_OWNER_IDLE_MINUTES:opts.idleMinutes,NN_OWNER_SESSION_MINUTES:opts.absoluteMinutes,NN_LEGACY_LOGIN:opts.mode,NN_SUPABASE_URL:'https://abcdefghijklmnopqrst.supabase.co',NN_SUPABASE_SECRET:'sb_secret_'+randomBytes(18).toString('hex'),REPORT_KEY:key};
  async function request(url,init){
   const path=url.split('/auth/v1/')[1];
   const body=JSON.parse(init.body||'{}');
@@ -161,4 +161,14 @@ test('expired verification challenge cannot grant access',async()=>{
  assert.equal(await h.valid(),false);
  assert.equal((await h.login()).stage,'challenge');
  assert.equal((await h.verify()).stage,'active');
+});
+
+test('configured idle and absolute timeouts never exceed storage limits',async()=>{
+ const h=harness({idleMinutes:'5',absoluteMinutes:'15'});await h.login();
+ const active=await h.verify();assert.equal(active.idleMinutes,5);
+ assert.ok(active.expires<=Date.now()+900000);
+ h.tick(300000);assert.equal(await h.valid(),false);
+ const k=harness({idleMinutes:'400',absoluteMinutes:'400'});await k.login();
+ const defaults=await k.verify();assert.equal(defaults.idleMinutes,15);
+ assert.ok(defaults.expires<=Date.now()+3300000);
 });

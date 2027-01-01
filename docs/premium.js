@@ -22,7 +22,9 @@
 })();
 /* legacy-end */
 
-;(()=>{if(location.origin!=='https://thecodechronicle.github.io'||window.nnTrafficLoading)return;
+;(()=>{const expectedOrigin='https://thecodechronicle.github.io';
+if(window.nnTrafficLoading||!(location.origin===expectedOrigin||
+  (expectedOrigin==='https://explorenextnearby.com'&&location.origin==='https://www.explorenextnearby.com')))return;
 window.nnTrafficLoading=true;
 const script=document.createElement('script');
 script.src=(window.nnLegacyRoot||'/')+'traffic.js';script.referrerPolicy='no-referrer';document.head.append(script);

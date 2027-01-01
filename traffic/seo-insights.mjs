@@ -46,8 +46,10 @@ export function insights({snapshot,history,renew=false,scheduled=false,audit,now
   const view=compare(history,days===1?{from:last,to:last}:{days});
   if(view.current){
    const {from,to}=view.current;
-   report.current={from,to,...sum(history,from,to)};
-   if(view.comparable){
+   const pageDays=view.current.pageDays;
+   if(pageDays===view.current.length)report.current={from,to,...sum(history,from,to)};
+   else add('pageCoverage','medium','Page totals unavailable',pageDays+' of '+view.current.length+' days have page details. Check the selected property and dates in Search Console.');
+   if(view.canCompare.pages){
     const p={from:view.previous.from,to:view.previous.to,...sum(history,view.previous.from,view.previous.to)};
     report.previous=p;
     const c=report.current;
@@ -82,7 +84,7 @@ function metadataAlerts(audit,add){
  if(untranslated>0)add('untranslated','low','English pages without a Spanish page',untranslated+' of '+audit.bilingual.english+' English sitemap pages.');
 }
 function markdown(r,alerts){
- const figures=x=>x?x.from+' to '+x.to+': '+x.clicks+' clicks, '+x.impressions+' impressions, '+(x.ctr===null?'no':x.ctr.toFixed(1)+'%')+' CTR, average position '+(x.position===null?'unavailable':x.position.toFixed(1)):'Not enough saved days';
+ const figures=x=>x?x.from+' to '+x.to+': '+x.clicks+' clicks, '+x.impressions+' impressions, '+(x.ctr===null?'no':x.ctr.toFixed(1)+'%')+' CTR, average position '+(x.position===null?'unavailable':x.position.toFixed(1)):'Unavailable — incomplete daily page data';
  const rows=list=>list.length?list.map(x=>'- '+String(x.name).replace(/[\r\n<>\[\]]/g,' ')+': '+x.clicks+' clicks, '+x.impressions+' impressions'):['- None saved'];
  return ['# NextNearby '+({1:'daily',7:'weekly',30:'monthly'})[r.days]+' SEO report','','Totals cover only the top 50 pages saved per day, not the whole site.','',
   '## Performance','Current: '+figures(r.current),'Previous: '+figures(r.previous),'',

@@ -6,6 +6,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/recovery-drill.yml'
+      - 'supabase/migrations/*recovery*.sql'
       - 'offline_recovery.py'
       - 'test_offline_recovery.py'
       - 'protected_backup.py'
@@ -19,6 +20,7 @@ on:
       - 'protected_backup.py'
       - 'test_commercial_backup.py'
       - 'test_protected_backup.py'
+      - 'supabase/migrations/*recovery*.sql'
       - 'offline_recovery.py'
       - 'test_offline_recovery.py'
       - 'recovery_drill.py'

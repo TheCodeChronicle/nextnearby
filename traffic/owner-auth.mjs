@@ -20,6 +20,10 @@ export function vaultBytes(secret){
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
  const origin=hosting(env).ownerOrigin;
+ // Keep both limits within the database session constraints and upstream token lifetime.
+ const minutes=(value,min,max)=>Number.isInteger(Number(value))&&Number(value)>=min&&Number(value)<=max?Number(value):max;
+ const idleMinutes=minutes(env.NN_OWNER_IDLE_MINUTES,5,15);
+ const absoluteMinutes=minutes(env.NN_OWNER_SESSION_MINUTES,15,55);
  const sessions=new Map(), limits=new Map();
  // Opt-in until ops/nn_owner_sessions_v1.sql is applied. Only MFA-complete
  // (active) sessions persist; challenges and resets stay in process memory.
@@ -69,12 +73,12 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
  async function issue(res,stage,access,extra={},expiry=Infinity){
   sweep();requireTrue(sessions.size<64);
   const id=nonce(),csrf=nonce(),active=stage==='active';
-  const hard=Math.min(expiry,now()+(active?55:5)*minute);
-  const entry={...extra,csrf,stage,access,until:Math.min(hard,now()+(active?15:5)*minute),hard};
+  const hard=Math.min(expiry,now()+(active?absoluteMinutes:5)*minute);
+  const entry={...extra,csrf,stage,access,until:Math.min(hard,now()+(active?idleMinutes:5)*minute),hard};
   requireTrue(hard>now());
   if(stored(entry))requireTrue(await store.create(id,entry));else sessions.set(id,entry);
   setCookie(res,id);
-  return {stage,csrf,...(active?{material:vaultBytes(env.REPORT_KEY),expires:entry.hard}:{})};
+  return {stage,csrf,...(active?{material:vaultBytes(env.REPORT_KEY),expires:entry.hard,idleMinutes}:{})};
  }
  async function session(req){
   sweep();
@@ -122,7 +126,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   }
   if(path==='touch'){
    if(!await valid(req))return reply(401);
-   const until=Math.min(s.hard,now()+15*minute);
+   const until=Math.min(s.hard,now()+idleMinutes*minute);
    if(!stored(s)){s.until=until;return reply(200)}
    try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
   }

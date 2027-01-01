@@ -7,6 +7,7 @@ function origin(value,allowed,label){
 }
 export function hosting(env=process.env){
  const publicOrigin=origin(env.NN_PUBLIC_ORIGIN||legacyPublic,[legacyPublic,'https://explorenextnearby.com'],'public origin');
- const ownerOrigin=origin(env.NN_OWNER_ORIGIN||legacyOwner,[legacyOwner,'https://owner.explorenextnearby.com'],'owner origin');
- return Object.freeze({publicOrigin,ownerOrigin,googleCallback:ownerOrigin+'/google/callback',publicOrigins:publicOrigin===legacyPublic?[legacyPublic,'https://thecodechronicle.github.io']:[publicOrigin]});
+ const ownerOrigin=origin(env.NN_OWNER_ORIGIN||legacyOwner,[legacyOwner,'https://owner.explorenextnearby.com','https://early-olivedrab-koala-24.hostingersite.com'],'owner origin');
+ const reportOrigin=publicOrigin===legacyPublic?legacyPublic:'https://www.explorenextnearby.com';
+ return Object.freeze({publicOrigin,reportOrigin,ownerOrigin,googleCallback:ownerOrigin+'/google/callback',publicOrigins:publicOrigin===legacyPublic?[legacyPublic,'https://thecodechronicle.github.io']:[publicOrigin,'https://www.explorenextnearby.com']});
 }

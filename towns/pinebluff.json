@@ -20,7 +20,7 @@
   "display": {
     "agenda_center": "https://townofpinebluffnc.org/meeting-agendas",
     "map_page": "https://townofpinebluffnc.org/pinebluff-water-system",
-    "map_label": "Local planning and project information",
+    "map_label": "Town water system",
     "contact": "the Pinebluff municipal office",
     "meeting_place": "the venue listed in the official notice",
     "governing": "Board of Commissioners",
@@ -58,12 +58,24 @@
     "agenda_note": "Scanned agenda references are preliminary leads; confirm wording and meeting decisions in the official document.",
     "research_links": [
       [
-        "Local planning and project information",
+        "Town water system",
         "https://townofpinebluffnc.org/pinebluff-water-system"
       ],
       [
         "Meetings and agendas",
         "https://townofpinebluffnc.org/meeting-agendas"
+      ],
+      [
+        "Board meeting minutes",
+        "https://townofpinebluffnc.org/board-meeting-minutes"
+      ],
+      [
+        "Parks and recreation",
+        "https://townofpinebluffnc.org/parks-and-recreation"
+      ],
+      [
+        "Town charter records",
+        "https://townofpinebluffnc.org/history-of-pinebluff"
       ]
     ],
     "meeting_label": "Meetings and agendas",
