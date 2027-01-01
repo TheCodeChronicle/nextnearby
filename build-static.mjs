@@ -26,8 +26,10 @@ import {readFileSync,writeFileSync,readdirSync,existsSync as hasTownFile} from '
 import {join} from 'node:path';
 import {execFileSync} from 'node:child_process';
 const host=process.env.RENDER_EXTERNAL_HOSTNAME||'nextnearby.onrender.com';
-if(!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
-const base='https://'+host;
+if(!process.env.NN_PUBLIC_ORIGIN&&!/^[a-z0-9-]+\.onrender\.com$/.test(host))throw Error('Invalid host');
+const publicURL=new URL(process.env.NN_PUBLIC_ORIGIN||'https://'+host);
+if(publicURL.protocol!=='https:'||publicURL.username||publicURL.password||publicURL.pathname!=='/'||publicURL.search||publicURL.hash||publicURL.port)throw Error('Invalid public origin');
+const base=publicURL.origin;
 function build(dir){
  for(const file of readdirSync(dir,{withFileTypes:true})){
   const path=join(dir,file.name);
@@ -37,6 +39,7 @@ function build(dir){
   const source=path==='docs/fuquay-varina/index.html'
     ?before.replaceAll('href="/common/modules/iCalendar/iCalendar.aspx?feed=calendar&amp;catID=14"','href="https://www.fuquay-varina.org/calendar.aspx"'):before;
   const after=source.replace("let base='https://nextnearby.onrender.com/';",()=>"let base='"+base+"/';").replaceAll('https://thecodechronicle.github.io/wake-watch/',base+'/')
+    .replaceAll('https://nextnearby.onrender.com/',base+'/')
     .replaceAll('/wake-watch/','/')
     .replaceAll("'https://thecodechronicle.github.io'","'"+base+"'")
     .replace(/\/\* legacy-start \*\/[\s\S]*?\/\* legacy-end \*\//g,'');
@@ -49,6 +52,12 @@ if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"'))
  if(!readFileSync('docs/index.html','utf8').includes('data-design="premium-v5"'))throw Error('Community homepage generation failed');
 }
 build('docs');
+if(['https://explorenextnearby.com','https://robust-sienna-dogfish-58.hostingersite.com'].includes(base)){
+  for(const file of ['docs/traffic-check.html','docs/community-tip.js']){
+    const source=readFileSync(file,'utf8');
+    writeFileSync(file,source.replaceAll('https://nextnearby-traffic.onrender.com/','https://early-olivedrab-koala-24.hostingersite.com/'));
+  }
+}
 installLanguages();
 publishWilson();
 publishWayne();

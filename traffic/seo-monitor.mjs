@@ -1,7 +1,8 @@
 // NN-SEO-10. Fixed property and paths only. Store no query strings, credentials or raw responses.
 import {lostPages} from './seo-insights.mjs';
-const base='https://nextnearby.onrender.com/';
-const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(base);
+import {publicOrigin,searchProperty,searchBase} from './hosting.mjs';
+const base=searchBase;
+const site='https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(searchProperty);
 const pause=6*3600000;
 const safe=(s,n=120)=>typeof s==='string'?s.slice(0,n):null;
 const canonical=s=>{try{const u=new URL(s);return u.origin+u.pathname.slice(0,180)}catch{return null}};
@@ -53,11 +54,11 @@ export function indexingAction(x){
  if(/crawled.*not indexed/i.test(x.coverage||''))return {kind:'quality',action:'Review distinct useful content, duplication and internal links; indexing is not guaranteed.'};
  return {kind:'review',action:'Open URL Inspection in Search Console and review the specific coverage reason.'};
 }
-export function sitemapPaths(xml){
+export function sitemapPaths(xml,origin=publicOrigin){
  if(typeof xml!=='string'||xml.length>2000000||!/<urlset\b/.test(xml)||!/<\/urlset>/.test(xml))return [];
  const paths=new Set();
  for(const [,raw] of xml.matchAll(/<loc>\s*([^<]+)\s*<\/loc>/g)){
-  try{const u=new URL(raw.trim());if(u.origin===new URL(base).origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
+  try{const u=new URL(raw.trim());if(u.origin===origin&&!u.search&&!u.hash&&!u.username&&!u.password&&/^\/(?:[a-z0-9-]+\/)*$/.test(u.pathname)&&u.pathname.length<=180)paths.add(u.pathname)}catch{}
  }
  return [...paths].sort().slice(0,5000);
 }
@@ -118,14 +119,14 @@ export async function inspect(access,request,now=Date.now(),prior=[]){
  let sitemap=[];
  try{
   const r=await request(base+'sitemap.xml',{method:'GET',redirect:'error'});
-  if(r.ok)sitemap=sitemapPaths(await r.text());
+  if(r.ok)sitemap=sitemapPaths(await r.text(),new URL(base).origin);
  }catch{}
  const paths=sitemap.length?inventoryBatch(sitemap,prior):expandedPaths(inventory,now);
  summary.expanded=paths.length>=11;
  summary.urls=[];
  for(let offset=0;offset<paths.length;offset+=4){
  const batch=await Promise.all(paths.slice(offset,offset+4).map(async path=>{
- const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:base,languageCode:'en-US'});
+ const url=base+path,r=await call('https://searchconsole.googleapis.com/v1/urlInspection/index:inspect',{inspectionUrl:url,siteUrl:searchProperty,languageCode:'en-US'});
  const x=r.value?.inspectionResult?.indexStatusResult||{};
  return {path:'/'+path,status:r.status,verdict:safe(x.verdict),coverage:safe(x.coverageState),crawl:safe(x.lastCrawlTime),fetch:safe(x.pageFetchState),robots:safe(x.robotsTxtState),indexing:safe(x.indexingState),google:canonical(x.googleCanonical),declared:canonical(x.userCanonical)};
  }));

@@ -3,7 +3,7 @@ import {appendFileSync} from 'node:fs';
 import {loadDataHealth,healthInputs} from '../traffic/data-health.mjs';
 import {retry,sourceFindings,coverage,cadence} from '../traffic/autocare.mjs';
 import {sitemapPaths} from '../traffic/seo-monitor.mjs';
-const base='https://nextnearby.onrender.com';
+import {publicOrigin as base} from '../traffic/hosting.mjs';
 const get=(url,config={})=>retry(()=>fetch(url,{...config,redirect:'error',signal:AbortSignal.timeout(12000)}));
 const report=await loadDataHealth(get),raw=healthInputs(report);
 const [audit,map]=await Promise.all([get(base+'/seo-health.json'),get(base+'/sitemap.xml')]);
@@ -14,6 +14,7 @@ const groups=sourceFindings(report,raw.source),gaps=coverage(paths,raw);
 const {date}=cadence(Date.now());
 const time=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'2-digit',hourCycle:'h23'}).format(new Date());
 const summary=[
+ 'Public reports · '+base,
  '# NextNearby AutoCare · '+date+' · '+(time==='07'?'7 AM Eastern summary':'Hourly check'),
  'Read-only fallback. The owner worker did not confirm this run. No repairs or Google requests were made.',
  'Source rows checked: '+raw.source.sources.length+' · attention: '+report.sourceQueue.length+' · grouped incidents: '+groups.length,

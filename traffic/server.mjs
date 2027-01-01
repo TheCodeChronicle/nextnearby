@@ -1,3 +1,4 @@
+import {ownerOrigin,searchBase,publicOrigin,publicOrigins,analyticsOrigins as origins} from './hosting.mjs';
 import {autoCare} from './autocare.mjs';
 import {wayneSummary} from './wayne-summary.mjs';
 import {ownerAuth} from './owner-auth.mjs';
@@ -16,8 +17,11 @@ import {readFileSync} from 'node:fs';
 
 const owner=ownerAuth();
 const research=researchSync();
-const origins=new Set(['https://thecodechronicle.github.io','https://nextnearby.onrender.com']);
-const dashboardSource=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8').replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
+
+const dashboardSource=Buffer.from(readFileSync(new URL('./dashboard.html',import.meta.url),'utf8')
+ .replaceAll('https://nextnearby.onrender.com',searchBase==='https://explorenextnearby.com/' ? 'https://explorenextnearby.com' : 'https://nextnearby.onrender.com')
+ .replaceAll('URL-prefix property','Search Console property')
+ .replace('Live counts reset when the server restarts.','Persistent totals exclude older archives until imported. If storage is unavailable, the report explicitly identifies temporary totals.').replace("'Live totals since '+new Date(d.started).toLocaleString()","(d.persistence==='durable'?'Stored analytics (up to 90 days; older archives separate)': 'Temporary totals since '+new Date(d.started).toLocaleString())"));
 const ownerBuild=createHash('sha256').update(dashboardSource).digest('hex').slice(0,20);
 const dashboard=Buffer.from(dashboardSource.toString().replace('</head>','<meta name="nn-owner-build" content="'+ownerBuild+'"></head>'));
 const ownerIcon=readFileSync(new URL('./owner-icon-v1.png',import.meta.url));
@@ -41,7 +45,7 @@ async function sandbox(req,res){
  const fail=s=>{res.writeHead(s);res.end()};
  if(!/^sk_test_[a-zA-Z0-9]+$/.test(secret))return fail(503);
  try{
- const body=new URLSearchParams({mode:'payment',success_url:'https://nextnearby-traffic.onrender.com/?sandbox=returned',cancel_url:'https://nextnearby-traffic.onrender.com/?sandbox=cancelled',
+ const body=new URLSearchParams({mode:'payment',success_url:ownerOrigin+'/?sandbox=returned',cancel_url:ownerOrigin+'/?sandbox=cancelled',
  'line_items[0][price_data][currency]':'usd','line_items[0][price_data][product_data][name]':'TEST ONLY · NextNearby founding sponsor month','line_items[0][price_data][unit_amount]':'7900','line_items[0][quantity]':'1'});
  const result=await fetch('https://api.stripe.com/v1/checkout/sessions',{method:'POST',headers:{Authorization:'Bearer '+secret},body,redirect:'error',signal:AbortSignal.timeout(8000)});
  const data=await result.json();
@@ -212,7 +216,9 @@ async function handle(req,res){
        !timingSafeEqual(createHash('sha256').update(supplied).digest(),createHash('sha256').update(expected).digest())){
       securityEvent('denied');return end(401);
     }
-    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!municipalImportsEnabled()||!configured(process.env))return end(503);
+    if(process.env.NN_MUNICIPAL_SCHEDULER!=='enabled'||!configured(process.env))return end(503);
+    // Keep municipal imports gated. The existing Node maintenance timer also works without Python.
+    if(!municipalImportsEnabled() && !(req.url==='/autocare/scheduled' && process.env.NN_AUTOCARE_NODE_SCHEDULER==='enabled'))return end(503);
     if(req.url==='/autocare/scheduled'){
       const result=await maintenance('scheduled');
       return end(result.status,JSON.stringify(result.body||{}));
@@ -248,7 +254,7 @@ async function handle(req,res){
     return res.end(req.method==='HEAD'?undefined:dashboard);
   }
   if(req.method==='POST'&&req.url==='/community-tip'){
-    if(req.headers.origin!=='https://nextnearby.onrender.com'||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
+    if(!publicOrigins.has(req.headers.origin)||!/^text\/plain(?:;|$)/i.test(req.headers['content-type']||''))return end(403);
     res.setHeader('Access-Control-Allow-Origin',req.headers.origin);res.setHeader('Vary','Origin');
     const now=Math.floor(Date.now()/60000);if(now!==tipMinute){tipMinute=now;tipUsed=0}
     if(++tipUsed>12||tipPending>=3){res.setHeader('Retry-After','60');return end(429)}
@@ -265,7 +271,9 @@ async function handle(req,res){
   if(req.method==='POST'&&['/autocare','/report','/sandbox','/town-health','/data-health','/seo-health','/performance-report','/vault','/security-health','/infrastructure-health','/monthly-history','/google/status','/google/connect','/google/disconnect','/google/report','/google/history','/google/insights','/tips/list','/tips/review','/development-review/list','/development-review/decision','/development-review/history','/municipal-sync/history','/municipal-sync/status','/municipal-sync/check','/municipal-sync/alerts','/municipal-sync/alert-review','/municipal-sync/alert-history','/municipal-sync/import','/research-sync/summary'].includes(req.url)){
     const supplied=Buffer.from((req.headers.authorization||'').replace(/^Bearer /,''));
     const recovery=owner.legacyEnabled&&key.length>=32&&supplied.length===key.length&&timingSafeEqual(key,supplied);
-    if(!recovery&&!await owner.valid(req)){
+    const ownerState=recovery?true:await owner.validity(req);
+    if(ownerState===null){securityEvent('authUnavailable');return end(503)}
+    if(!ownerState){
       const window=Math.floor(Date.now()/60000);
       if(window!==authWindow){authWindow=window;authFailures=0}
       securityEvent('denied');
@@ -298,7 +306,8 @@ async function handle(req,res){
     if(req.url.startsWith('/google/'))return google(req,res);
     if(req.url==='/development-review/decision'||req.url==='/development-review/history'){
       // Review mutations and audit history require a current owner session, not the legacy recovery key.
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       if(!configured(process.env))return end(503);
       try{
         const x=await boundedJson(req,12000);
@@ -439,7 +448,8 @@ async function handle(req,res){
       }catch{return end(502)}
     }
     if(req.url==='/monthly-history'){
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       if(!configured(process.env))return end(503);
       try{
         const r=await fetch(dbBase()+'rpc/nn_monthly_history',{method:'POST',headers:dbHeaders(),body:'{}',redirect:'error',signal:AbortSignal.timeout(5000)});
@@ -447,14 +457,15 @@ async function handle(req,res){
         const rows=await r.json();
         const events=new Set(['view','entry','internal','outbound','leave']);
         if(!Array.isArray(rows)||rows.length>180||rows.some(x=>!x||typeof x.month_start!=='string'||!/^\d{4}-(0[1-9]|1[0-2])-01$/.test(x.month_start)||!events.has(x.event_type)||typeof x.total!=='number'||!Number.isSafeInteger(x.total)||x.total<0))throw Error('Invalid archive report');
-        if(!await owner.valid(req))return end(401);
+        {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
         res.setHeader('Content-Type','application/json');
         return end(200,JSON.stringify({rows,period:'UTC calendar months',retentionDeletion:false}));
       }catch{return end(503)}
     }
     if(req.url==='/infrastructure-health'){
       // Require the current owner session; recovery key alone cannot access readiness.
-      if(recovery||!await owner.valid(req))return end(401);
+      if(recovery)return end(401);
+      {const state=await owner.validity(req);if(state!==true)return end(state===null?503:401);}
       const result=await infrastructureReadiness({env:process.env,ownerReady:()=>owner.readiness(),writes,started});
       res.setHeader('Content-Type','application/json');
       return end(200,JSON.stringify(result));
@@ -474,11 +485,11 @@ async function handle(req,res){
       }catch(error){return end(error.code==='ENOENT'?404:502)}
     }
     if(req.url==='/seo-health'){
-      try{const response=await fetch('https://nextnearby.onrender.com/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();data.live=await liveHealth().catch(()=>null);res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
+      try{const response=await fetch(publicOrigin+'/seo-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'});if(!response.ok)throw Error();const data=await response.json();if(!Number.isSafeInteger(data.total)||!Array.isArray(data.issues)||!Array.isArray(data.duplicateTitles))throw Error();data.live=await liveHealth().catch(()=>null);res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}
     }
     if(req.url==='/data-health'){try{const data=await loadDataHealth();res.setHeader('Content-Type','application/json');return end(200,JSON.stringify(data));}catch{return end(502)}}
     if(req.url==='/town-health'){
-      fetch('https://nextnearby.onrender.com/town-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'})
+      fetch(publicOrigin+'/town-health.json',{signal:AbortSignal.timeout(8000),redirect:'error'})
         .then(async r=>{if(!r.ok)throw Error();const data=await r.json();res.setHeader('Content-Type','application/json');end(200,JSON.stringify(data))})
         .catch(()=>end(502));
       return;

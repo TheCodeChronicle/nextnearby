@@ -1,3 +1,4 @@
+import {ownerOrigin,searchBase,searchProperty as property} from './hosting.mjs';
 import {monitor,snapshot,windowPT} from './seo-monitor.mjs';
 import {collectHistory,readHistory} from './seo-history.mjs';
 import {compare,gaps} from './seo-compare.mjs';
@@ -6,8 +7,8 @@ import {randomBytes} from 'node:crypto';
 import {seal,unseal,challenge} from './google-crypto.mjs';
 import {configured} from './vault.mjs';
 const scope='https://www.googleapis.com/auth/webmasters.readonly';
-const redirect='https://nextnearby-traffic.onrender.com/google/callback';
-const property='https://nextnearby.onrender.com/';
+const redirect=ownerOrigin+'/google/callback';
+
 const states=new Map();
 let rejectedIV=null;
 let cached=null,inflight=null,busy=false;
@@ -44,7 +45,7 @@ function cookie(value,age){return 'nn_google_state='+value+'; Path=/google/callb
 export async function callback(req,res){
  const finish=(ok)=>{res.setHeader('Set-Cookie',cookie('',0));res.writeHead(303,{Location:'/dashboard.html?google='+(ok?'connected':'failed')});res.end()};
  if(!ready()||busy||inflight)return finish(false);
- prune();const q=new URL(req.url,'https://nextnearby-traffic.onrender.com').searchParams;
+ prune();const q=new URL(req.url,ownerOrigin).searchParams;
  const state=q.get('state'),v=states.get(state);
  const supplied=(req.headers.cookie||'').split(';').map(s=>s.trim()).find(s=>s.startsWith('nn_google_state='))?.slice('nn_google_state='.length);
  if(!v||supplied!==state||!q.get('code')||q.has('error'))return finish(false);
@@ -136,7 +137,7 @@ export async function google(req,res){
   const options=await body(req);
   // A failed read is itself reported as an alert.
   const [saved,summary,rows,audit]=await Promise.all([db().catch(()=>null),snapshot(request).catch(()=>null),readHistory(request).catch(()=>null),
-   request(property+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
+   request(searchBase+'seo-health.json').then(r=>r.ok?r.json():null).catch(()=>null)]);
   return reply(200,insights({snapshot:summary,history:rows,audit,renew:!!rejectedIV&&saved?.iv===rejectedIV,scheduled:process.env.NN_GOOGLE_SCHEDULER==='enabled'},options));
  }
  if(req.url==='/google/connect'){

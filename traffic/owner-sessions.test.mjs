@@ -57,7 +57,8 @@ function world(){
   if(path==='user'){
    if(init.method==='PUT')return w.failReset?{ok:false}:ok(user);
    if(w.userGate)await w.userGate();
-   return w.revoked?{ok:false}:ok(user);
+   if(w.authDown)return {ok:false,status:503};
+   return w.revoked?{ok:false,status:401}:ok(user);
   }
   if(path==='factors/factor/challenge')return ok({id:'challenge'});
   if(path==='factors/factor/verify'&&JSON.parse(init.body).code==='123456')return ok({access_token:'a.'+Buffer.from(JSON.stringify({aal:'aal2',sub:'expected',exp:Math.floor(w.t/1000)+3600})).toString('base64url')+'.b'});
@@ -192,4 +193,19 @@ test('interrupted password recovery keeps persisted admission fenced until bound
 test('corrupt ciphertext and invalid deadline metadata fail closed',async()=>{
  const a=await signedIn();const row=[...a.w.rows.values()][0];row.sealed='broken';a.restart();assert.equal(await a.c.valid(),false);
  const b=await signedIn();[...b.w.rows.values()][0].hard_at=new Date(b.w.t+36000000).toISOString();b.restart();assert.equal(await b.c.valid(),false);
+});
+
+test('temporary upstream outage denies access without deleting a valid session',async()=>{
+ const {w,c,restart}=await signedIn();w.t+=31000;w.authDown=true;restart();
+ assert.equal(await c.valid(),false);assert.equal(w.rows.size,1);
+ assert.equal((await c.send('touch')).status,503);
+ assert.equal((await c.send('resume')).status,503);
+ w.authDown=false;assert.equal((await c.send('resume')).status,200);
+ assert.equal(await c.valid(),true);
+});
+test('temporary session storage outage returns 503 and permits recovery',async()=>{
+ const {w,c}=await signedIn();w.down=true;
+ assert.equal((await c.send('touch')).status,503);
+ assert.equal((await c.send('resume')).status,503);
+ w.down=false;assert.equal((await c.send('resume')).status,200);
 });

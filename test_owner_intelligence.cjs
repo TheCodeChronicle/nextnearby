@@ -2,8 +2,8 @@ const assert=require('node:assert/strict'),vm=require('node:vm');
 const els={};class E{constructor(t,v=''){this.value=v;this.style={};this.dataset={};this.classList={add(){},remove(){}};this.items=[]}append(n){this.items.push(n)}add(n){this.append(n)}replaceChildren(...items){this.items=items}focus(){}reset(){}querySelector(){return new E()}get childElementCount(){return this.items.length}setAttribute(){}}
 const getElementById=k=>els[k]??=new E();
 getElementById('rank').value='view';
-let cipher=null;
-const ctx={window:{addEventListener(){}},location:{search:'',pathname:'/dashboard.html'},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:k=>k==='nn-seo-mode'?null:cipher,setItem:(k,v)=>{if(k!=='nn-seo-mode')cipher=v}},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[],visibilityState:'visible',addEventListener(){}},Option:E};
+let cipher=null;const preferences=new Map();
+const ctx={window:{addEventListener(){}},location:{search:'',pathname:'/dashboard.html'},crypto:require('node:crypto').webcrypto,TextEncoder,TextDecoder,structuredClone,URL,clearTimeout,setTimeout(){},localStorage:{getItem:k=>k==='nn-office-v1'?cipher:preferences.get(k)??null,setItem:(k,v)=>{if(k==='nn-office-v1')cipher=v;else preferences.set(k,v)}},document:{getElementById,createElement:()=>new E(),querySelectorAll:()=>[],visibilityState:'visible',addEventListener(){}},Option:E};
 const code=require('fs').readFileSync('traffic/dashboard.html','utf8').split('<script>')[1].split('</script>')[0];
 vm.runInNewContext(code,ctx);
 // Exercise the logout warning in an isolated browser context, without real credentials.
@@ -14,6 +14,8 @@ assert.match(warningEls.authMessage.textContent,/Remote logout could not be conf
 getElementById('searchMetric').value='impressions';
 vm.runInNewContext("seoData.dates=[{name:'2026-12-01',clicks:0,impressions:3,position:2}];seoDraw()",ctx);
 assert.match(JSON.stringify(els.googleTrend),/Peak 3/);
+assert.match(JSON.stringify(els.googleTrend),/Dec 1/);
+assert.equal(cipher,null,'session diagnostics must not overwrite encrypted office storage');
 els.searchMetric.value='clicks';ctx.seoDraw();assert.match(JSON.stringify(els.googleTrend),/Peak 0/);
 els.searchRange.value='7';els.searchRange.onchange();assert.equal(els.seoFrom.value,'2026-11-25');
 els.seoFrom.value='2026-12-03';ctx.seoDraw();assert.match(JSON.stringify(els.googleTrend),/Choose an end/);

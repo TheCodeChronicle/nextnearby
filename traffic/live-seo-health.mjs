@@ -1,6 +1,6 @@
 import {performanceStore,summarizePerformance,incidentChanges} from './performance-store.mjs';
 // Fixed public URLs only; no owner credentials or visitor identifiers.
-const origin='https://nextnearby.onrender.com';
+import {publicOrigin as origin} from './hosting.mjs';
 const routes=['/','/robots.txt','/sitemap.xml','/clayton/','/fuquay-varina/','/businesses/','/local/'];
 export async function probeSite(request=fetch,now=Date.now){
  const checked=new Date(now()).toISOString();

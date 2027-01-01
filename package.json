@@ -1,0 +1,14 @@
+{
+  "name": "nextnearby-owner",
+  "version": "1.0.0",
+  "private": true,
+  "main": "traffic/server.mjs",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node traffic/server.mjs",
+    "build": "node --check traffic/server.mjs",
+    "test": "node --test traffic/*.test.mjs"
+  }
+}

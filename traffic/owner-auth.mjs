@@ -1,3 +1,4 @@
+import {ownerOrigin as origin} from './hosting.mjs';
 import {createHash,randomBytes,timingSafeEqual} from 'node:crypto';
 import {boundedJson} from './community-tips.mjs';
 import {configured} from './vault.mjs';
@@ -6,7 +7,7 @@ import {sessionStore,SessionStorageError} from './owner-sessions.mjs';
 // Identity pins are not credentials. A re-created account with the same email fails closed.
 const identity='2fe0e3fc39b89b9cffaa4d0a7127da64895996f5512a5bf25f7f66c03174dc36';
 const mailbox='e56ab6c61b25bb82ea58823d94d41b5ac96868e64d360234e1bfa6e950352cde';
-const origin='https://nextnearby-traffic.onrender.com';
+
 const cookie='__Host-nn-owner';
 const minute=60000;
 const digest=value=>createHash('sha256').update(value).digest('hex');
@@ -20,6 +21,7 @@ export function vaultBytes(secret){
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
  const sessions=new Map(), limits=new Map();
+ let replacement=null,replacementBusy=false;
  // Opt-in until ops/nn_owner_sessions_v1.sql is applied. Only MFA-complete
  // (active) sessions persist; challenges and resets stay in process memory.
  const store=env.NN_PERSISTENT_SESSIONS==='enabled'?sessionStore({env,request,now}):null;
@@ -36,7 +38,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const r=await request(env.NN_SUPABASE_URL.replace(/\/$/,'')+'/auth/v1/'+path,{
    method,headers,body:body?JSON.stringify(body):undefined,redirect:'error',signal:AbortSignal.timeout(8000)
   });
-  if(!r.ok)throw Error('Authentication unavailable');
+  if(!r.ok)throw Object.assign(Error('Authentication unavailable'),{upstreamStatus:r.status});
   return r.status===204?{}:r.json();
  }
  function allow(bucket,count,period){
@@ -57,6 +59,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(remote&&s?.access)void api('logout?scope=local',{},s.access).catch(()=>{});
  }
  function sweep(){
+  if(replacement&&!replacementBusy&&replacement.until<=now())replacement=null;
   for(const [id,s] of sessions)if(s.until<=now()||s.hard<=now())void forget(id).catch(()=>{});
  }
  const timer=setInterval(sweep,30000);timer.unref();
@@ -83,15 +86,18 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(s.until<=now()||s.hard<=now()){await forget(id).catch(()=>{});return null}
   return s;
  }
- async function valid(req){
+ async function validity(req){
   try{
    const id=current(req),s=await session(req);
    if(!s||s.stage!=='active')return false;
    if(s.access && now()-s.checked>=30000){
     try{
      if(!s.check)s.check=api('user',null,s.access).then(user=>owner(user)&&user.factors?.some(f=>f.id===s.factor&&f.status==='verified'&&f.factor_type==='totp'));
-     requireTrue(await s.check);
-    }catch{await forget(id);return false}finally{s.check=null}
+     if(!await s.check){await forget(id);return false}
+    }catch(e){
+     if([400,401,403].includes(e.upstreamStatus)){await forget(id);return false}
+     return null; // unavailable: deny access without revoking a potentially valid session
+    }finally{s.check=null}
     s.checked=now();
     // Conditional update: a session revoked meanwhile is never recreated.
     if(stored(s)&&!await store.update(id,{checked:s.checked}))return false;
@@ -104,8 +110,9 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
     return stored(currentSession)&&equal(currentSession.csrf,s.csrf)&&equal(digest(currentSession.access),digest(s.access));
    }
    return sessions.get(id)===s;
-  }catch{return false}
+  }catch{return null}
  }
+ async function valid(req){return await validity(req)===true}
  async function route(req,res,end){
   res.setHeader('Content-Type','application/json');
   const reply=(status,body={})=>end(status,JSON.stringify(body));
@@ -119,14 +126,21 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    try{await forget(id)}catch{return reply(503)}
    setCookie(res,'');return reply(200);
   }
+  if(path==='resume'){
+   // Require both the HttpOnly cookie and tab-scoped proof; never resume a recovery or legacy session.
+   if(!s||s.stage!=='active'||s.mfa!==true||s.recovery!==false)return reply(401);
+   const state=await validity(req);if(state!==true)return reply(state===null?503:401);
+   return reply(200,{stage:'active',csrf:s.csrf,material:vaultBytes(env.REPORT_KEY),expires:s.hard,idleUntil:s.until});
+  }
   if(path==='touch'){
-   if(!await valid(req))return reply(401);
+   const state=await validity(req);if(state!==true)return reply(state===null?503:401);
    const until=Math.min(s.hard,now()+15*minute);
    if(!stored(s)){s.until=until;return reply(200)}
    try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
   }
   const start=['login','legacy','recover'].includes(path);
-  if(!start&&path!=='verify'&&path!=='reset')return reply(404);
+  const changing=['authenticator-start','authenticator-finish','authenticator-cancel'].includes(path);
+  if(!start&&!changing&&path!=='verify'&&path!=='reset')return reply(404);
   if(start&&!allow(path==='legacy'?'legacy':'password',8,5*minute)){
    res.setHeader('Retry-After','300');return reply(429);
   }
@@ -172,6 +186,68 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
     }
     requireTrue(factor.id);await forget(id);
     return reply(200,{...await issue(res,'challenge',access,{factor:factor.id,attempts:0,recovery,generation}),setup});
+   }
+   if(changing){
+    requireTrue(s?.stage==='active'&&s.mfa===true&&!s.recovery&&s.access&&await valid(req));
+    if(!allow('authenticator-change',12,5*minute))return reply(429);
+    requireTrue(!replacementBusy&&(path==='authenticator-cancel'||(typeof data.code==='string'&&/^\d{6}$/.test(data.code))));
+    replacementBusy=true;
+    try{
+     const check=async(access,factor,code)=>{
+      const prefix='factors/'+encodeURIComponent(factor);
+      const challenge=await api(prefix+'/challenge',{},access);
+      requireTrue(challenge.id);
+      const verified=await api(prefix+'/verify',{challenge_id:challenge.id,code},access);
+      const next=verified.access_token;requireTrue(next);
+      const user=await api('user',null,next);
+      const claims=JSON.parse(Buffer.from(next.split('.')[1],'base64url').toString());
+      requireTrue(owner(user)&&claims.aal==='aal2'&&claims.sub===user.id&&claims.exp*1000>now()&&user.factors?.some(f=>f.id===factor&&f.status==='verified'&&f.factor_type==='totp'));
+      const currentSession=await session(req);
+      requireTrue(currentSession?.stage==='active'&&equal(currentSession.csrf,s.csrf));
+      return {access:next,user};
+     };
+     if(path==='authenticator-cancel'){
+      if(replacement?.id===id)replacement=null;
+      return reply(200,{stage:'cancelled'});
+     }
+     if(path==='authenticator-start'){
+      requireTrue(!replacement||replacement.until<=now());
+      const checked=await check(s.access,s.factor,data.code);
+      const factors=checked.user.factors||[];
+      // Do not remove any verified factor during setup.
+      const verifiedFactors=factors.filter(f=>f.status==='verified');
+      if(verifiedFactors.length!==1)return reply(409,{reason:'multiple-factors'});
+      for(const f of factors.filter(f=>f.status==='unverified'&&f.friendly_name==='NextNearby replacement')){
+       await api('factors/'+encodeURIComponent(f.id),null,checked.access,'DELETE');
+      }
+      const next=await api('factors',{factor_type:'totp',friendly_name:'NextNearby replacement',issuer:'NextNearby'},checked.access);
+      requireTrue(next.id&&next.id!==s.factor&&next.totp?.secret);
+      replacement={id,old:s.factor,next:next.id,access:checked.access,until:Math.min(now()+5*minute,s.hard),attempts:0};
+      return reply(200,{setup:{secret:next.totp.secret,qr:next.totp.qr_code}});
+     }
+     const pending=replacement;
+     requireTrue(pending&&pending.id===id&&pending.old===s.factor&&pending.until>now());
+     if(++pending.attempts>5){replacement=null;return reply(429)}
+     const checked=await check(pending.access,pending.next,data.code);
+     // A verified new factor must exist before removing the old one.
+     try{
+      await api('factors/'+encodeURIComponent(pending.old),null,checked.access,'DELETE');
+     }catch{
+      replacement=null;
+      return reply(409,{reason:'replacement-not-confirmed'});
+     }
+     replacement=null;
+     // Invalidate all local owner sessions and fence outstanding durable challenges.
+     // The verified replacement remains available even if session cleanup fails.
+     sessions.clear();
+     setCookie(res,'');
+     try{
+      const generation=store?await store.beginReset():undefined;
+      await api('logout?scope=global',{},checked.access);
+      if(store)await store.finishReset(generation);
+     }catch{return reply(503,{reason:'replacement-session-cleanup-unconfirmed'})}
+     return reply(200,{stage:'authenticator-changed'});
+    }finally{replacementBusy=false}
    }
    requireTrue(s&&!s.busy);
    if(path==='verify'){
@@ -220,6 +296,6 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   const data=await api('admin/users?page=1&per_page=100');
   return data.users?.some(owner)===true;
  }
- return {route,valid,legacyEnabled,readiness};
+ return {route,valid,validity,legacyEnabled,readiness};
 }
 

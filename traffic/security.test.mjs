@@ -76,11 +76,36 @@ test('scheduled municipal route fails closed without dedicated scheduler credent
  t.after(()=>child.kill());
  const base='http://127.0.0.1:'+port;
  for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
- const route=base+'/municipal-sync/scheduled';
+ for(const route of [base+'/municipal-sync/scheduled',base+'/autocare/scheduled']){
  for(const auth of ['', 'Bearer '+ownerKey,'Bearer incorrect']){
   const r=await fetch(route,{method:'POST',headers:{Authorization:auth}});assert.equal(r.status,401);assert.equal(r.headers.get('cache-control'),'no-store');
  }
  assert.equal((await fetch(route)).status,404);
  assert.equal((await fetch(route,{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}})).status,503);
+ }
  const report=await fetch(base+'/report',{method:'POST',headers:{Authorization:'Bearer '+schedulerKey}});assert.equal(report.status,401);
+});
+
+test('live analytics diagnostic works for Hostinger, rejects unrelated sites and records no event',async t=>{
+ const {checkAnalytics}=await import('../tools/check-analytics.mjs');
+ const server=net.createServer();
+ server.listen(0,'127.0.0.1');
+ await once(server,'listening');
+ const port=server.address().port;
+ await new Promise(resolve=>server.close(resolve));
+ const child=spawn(process.execPath,[new URL('./server.mjs',import.meta.url).pathname],{env:{
+  PATH:process.env.PATH,PORT:String(port),REPORT_KEY:randomBytes(32).toString('hex'),
+  NN_PUBLIC_ORIGIN:'https://explorenextnearby.com',NN_OWNER_ORIGIN:'https://early-olivedrab-koala-24.hostingersite.com'
+ },stdio:'ignore'});
+ t.after(()=>child.kill());
+ const base='http://127.0.0.1:'+port;
+ for(let i=0;i<100;i++){try{if((await fetch(base+'/health')).ok)break}catch{}await new Promise(r=>setTimeout(r,50))}
+ await checkAnalytics(base,(url,options)=>{
+  assert.equal(url,base+'/check');
+  return fetch(url,options);
+ });
+ const denied=await fetch(base+'/check',{method:'POST',headers:{Origin:'https://explorenextnearby.com.invalid'},body:'check'});
+ assert.equal(denied.status,403);
+ assert.equal(denied.headers.get('access-control-allow-origin'),null);
+ await assert.rejects(checkAnalytics(base,async()=>new Response(null,{status:204})),/rejected/);
 });
