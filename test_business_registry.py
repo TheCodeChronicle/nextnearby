@@ -1,5 +1,5 @@
 import unittest
-from datetime import date
+from datetime import date, timedelta
 from publish_business_registry import collect,developments
 class RegistryTests(unittest.TestCase):
     def test_independent_without_application(self):
@@ -10,7 +10,16 @@ class RegistryTests(unittest.TestCase):
         rows=developments(today=date(2026,12,16))
         self.assertIsNone(next(r for r in rows if r["id"]=="sweetwater-town-center")["application"])
     def test_stale(self):
-        self.assertTrue(all(r["review_due"] for r in collect(today=date(2027,4,1))))
+        sample = collect(today=date(2027,4,1))
+        self.assertTrue(sample)
+        latest = max(date.fromisoformat(row["verified"]) for row in sample)
+        for days in (90, 91):
+            today = latest + timedelta(days=days)
+            rows = collect(today=today)
+            self.assertTrue(any(date.fromisoformat(r["verified"]) == latest for r in rows))
+            for row in rows:
+                checked = date.fromisoformat(row["verified"])
+                self.assertEqual(row["review_due"], (today - checked).days > 90, row["id"])
     def test_town_preview(self):
         from publish_business_registry import business_preview
         preview = business_preview(date(2026,12,17), "Wendell")
