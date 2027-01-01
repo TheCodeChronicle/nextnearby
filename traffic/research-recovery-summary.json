@@ -1,13 +1,14 @@
 {
   "schema_version": 1,
-  "checked_at": "2026-12-31T20:58:52.658936+00:00",
+  "checked_at": "2027-01-01T21:24:10.256978+00:00",
   "publication_allowed": false,
-  "observed_unique_sources": 120,
+  "observed_unique_sources": 140,
   "last_observed_status_counts": {
-    "redirect_review": 31,
-    "reachable": 20,
-    "restricted_or_rate_limited": 63,
-    "network_error": 6
+    "redirect_review": 38,
+    "reachable": 26,
+    "restricted_or_rate_limited": 69,
+    "network_error": 6,
+    "not_found": 1
   },
   "recovered_in_batch": 0
 }
