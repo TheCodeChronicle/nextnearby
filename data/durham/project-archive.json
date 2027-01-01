@@ -69,6 +69,41 @@
       }
     }
   ],
+  "case:D2500223": [
+    {
+      "absent_on": "2027-01-01",
+      "project": {
+        "baseline": true,
+        "dates": {
+          "approved": "2025-12-31",
+          "completed": null,
+          "construction_start": null,
+          "proposed": "2025-09-08"
+        },
+        "description": "New Durham County EOC and 911 Backup Center facility to be constructed north of the existing EOC building. Once the new facility is complete, the existing EOC building will be demolished. Level 4 - Administrative Site Plan; planner PEYTON BLANCHARD.",
+        "first_seen": "2026-12-05",
+        "group": "other",
+        "hearing_date": null,
+        "id": 21644,
+        "key": "case:D2500223",
+        "kind": "Site plan",
+        "lat": 36.03288598405277,
+        "link": null,
+        "link_label": "Town project page",
+        "lon": -78.90980876382419,
+        "lots": null,
+        "master_plan": null,
+        "mf_units": null,
+        "name": "Durham EOC and 911 Backup Center",
+        "non_res_sq_ft": null,
+        "number": "D2500223",
+        "previous_status": null,
+        "status": "Approved",
+        "status_changed": null,
+        "type": "Site plan"
+      }
+    }
+  ],
   "case:D2600092": [
     {
       "absent_on": "2026-12-18",

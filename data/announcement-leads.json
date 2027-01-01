@@ -1,35 +1,35 @@
 {
-  "generated": "2027-01-01T04:12:17.635370+00:00",
+  "generated": "2027-01-01T14:28:34.039145+00:00",
   "sources": {
     "NC Commerce": {
       "status": "available",
       "count": 3,
       "manual_url": "https://www.commerce.nc.gov/news/press-releases",
-      "checked": "2026-12-31",
-      "last_success": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_success": "2027-01-01"
     },
     "Fuquay-Varina Chamber": {
       "status": "available",
       "count": 2,
       "manual_url": "https://members.fuquay-varina.com/events",
-      "checked": "2026-12-31",
-      "last_success": "2026-12-31"
+      "checked": "2027-01-01",
+      "last_success": "2027-01-01"
     },
     "Triangle Food Blog": {
       "status": "empty_source",
       "count": 0,
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "JoCo Report": {
       "status": "not_connected",
       "count": 0,
       "note": "Publisher robots policy disallows retrieval.",
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     },
     "QSR Magazine": {
       "status": "empty_source",
       "count": 0,
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     }
   },
   "items": [

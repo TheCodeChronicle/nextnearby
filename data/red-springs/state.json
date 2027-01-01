@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
-  "agenda_errors": 0,
+  "agenda_checked": "2027-01-01",
+  "agenda_errors": 1,
   "agenda_index_failures": [],
-  "agenda_result_count": 12,
+  "agenda_result_count": 0,
   "agenda_success": "2026-12-31",
   "agendas": {
     "red-springs-0c9c615e5d8b1d0771cc": {
@@ -152,7 +152,7 @@
   },
   "baseline": false,
   "meetings": [],
-  "project_checked": "2026-12-31",
+  "project_checked": "2027-01-01",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

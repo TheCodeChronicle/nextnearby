@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
+  "agenda_checked": "2027-01-01",
   "agenda_errors": 0,
   "agenda_result_count": 17,
-  "agenda_success": "2026-12-31",
+  "agenda_success": "2027-01-01",
   "agendas": {
     "lg1610": {
       "baseline": true,
@@ -397,7 +397,7 @@
       "url": "https://cityoffayetteville.legistar.com/MeetingDetail.aspx?LEGID=1665&GID=323&G=209512A3-4DD9-4DD1-A5FC-9CEA7B2794AA"
     }
   ],
-  "project_checked": "2026-12-31",
+  "project_checked": "2027-01-01",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }
