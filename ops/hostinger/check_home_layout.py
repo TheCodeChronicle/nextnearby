@@ -18,7 +18,7 @@ with sync_playwright() as pw:
   p.goto('https://www.explorenextnearby.com/')
   for lang in ['en','es']:
    if lang=='es':p.locator('.nn-languages button[lang=es]').click(timeout=3000)
-   for w in [320,375,390,430,768,1024,1280,1440]:
+   for w in [320,360,375,390,393,414,430,540,768,999,1000,1024,1280,1366,1440]:
     p.set_viewport_size({'width':w,'height':844})
     p.wait_for_timeout(150)
     assert p.locator(".nn-languages button[lang="+lang+"]").get_attribute("aria-pressed")=="true"
@@ -26,11 +26,24 @@ with sync_playwright() as pw:
     errors=p.evaluate('''() => {
     const q=s=>document.querySelector(s).getBoundingClientRect(),errors=[];
     if(document.documentElement.scrollWidth>innerWidth)errors.push("overflow");
-    for(const [a,b] of [['.wordmark','#nn-town-count'],['#nn-links','#nn-lead'],['.location-line a','.nn-languages button'],['#global-query','.global-search button']]){
+    for(const [a,b] of [['.wordmark','#nn-town-count'],['.location-line a','.nn-languages button'],['#global-query','.global-search button']]){
       let x=q(a),y=q(b);if(Math.min(x.right,y.right)-Math.max(x.left,y.left)>1 && Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1)errors.push(a)
     }
+    const controls = [...document.querySelectorAll('.premium-header :is(a,button)')].filter(e=>e.offsetWidth);
+    for(const e of controls){
+      const r=e.getBoundingClientRect();
+      if(r.left<0 || r.right>innerWidth+1 || e.scrollWidth>e.clientWidth+2 ||
+        !e.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2)))errors.push(e.innerText);
+      for(const other of controls){
+        if(e===other)continue;
+        const o=other.getBoundingClientRect();
+        if(Math.min(r.right,o.right)-Math.max(r.left,o.left)>1 && Math.min(r.bottom,o.bottom)-Math.max(r.top,o.top)>1)errors.push(e.innerText+' overlaps '+other.innerText);
+      }
+    }
+    if(!q('#nn-links a[href="/regions/"]').width) errors.push('missing regions');
+    if(innerWidth<1000 && document.querySelector('section#nn-explore #nn-meetings:empty') && q('section#nn-explore h3').height)errors.push('empty meetings');
     if(q('.location-line').height>100)errors.push('location');
     return errors}''')
     if errors:raise AssertionError((w,lang,mode,errors))
   p.close()
- print('Passed 32 homepage layouts')
+ print('Passed 60 homepage layouts')

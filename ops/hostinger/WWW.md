@@ -13,3 +13,5 @@ Run python ops/hostinger/restore_public.py NextNearby-public-00556370.zip NNwww3
 ### Current homepage release
 
 The December 31 coverage refresh and responsive homepage supersede the original pair above. Restore NextNearby-base31.zip (SHA256 68eff2c25176f830c408cdae9c5d7539e53bc366eefff174c9c991d05d8a83ce) and NextNearby-ui31.zip (SHA256 763e54cc18d85d6b08ad1a0623330421ab3cb403fdf4b6b4b5f2a5bdc814c214). Run check_home_layout.py with these ZIPs in order using Python Playwright and system Chromium. For a stylesheet-only rollback use desktop-www.css from NextNearby-www31.zip in NNwww32.
+
+The mobile navigation release replaces NextNearby-ui31.zip with NextNearby-nav.zip (SHA256 fe656e1710603edbc0c82266b498b917954eb4e1e4e817cba407d6c404f96551). Use the same base31 package. Restore desktop-www.css from NextNearby-ui31.zip to reverse this change.
