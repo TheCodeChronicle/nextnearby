@@ -20,6 +20,7 @@ export function vaultBytes(secret){
 
 export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identity,emailHash=mailbox}={}){
  const sessions=new Map(), limits=new Map();
+ let replacement=null,replacementBusy=false;
  // Opt-in until ops/nn_owner_sessions_v1.sql is applied. Only MFA-complete
  // (active) sessions persist; challenges and resets stay in process memory.
  const store=env.NN_PERSISTENT_SESSIONS==='enabled'?sessionStore({env,request,now}):null;
@@ -57,6 +58,7 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
   if(remote&&s?.access)void api('logout?scope=local',{},s.access).catch(()=>{});
  }
  function sweep(){
+  if(replacement&&!replacementBusy&&replacement.until<=now())replacement=null;
   for(const [id,s] of sessions)if(s.until<=now()||s.hard<=now())void forget(id).catch(()=>{});
  }
  const timer=setInterval(sweep,30000);timer.unref();
@@ -126,7 +128,8 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
    try{return reply(await store.update(id,{until})?200:401)}catch{return reply(503)}
   }
   const start=['login','legacy','recover'].includes(path);
-  if(!start&&path!=='verify'&&path!=='reset')return reply(404);
+  const changing=['authenticator-start','authenticator-finish','authenticator-cancel'].includes(path);
+  if(!start&&!changing&&path!=='verify'&&path!=='reset')return reply(404);
   if(start&&!allow(path==='legacy'?'legacy':'password',8,5*minute)){
    res.setHeader('Retry-After','300');return reply(429);
   }
@@ -172,6 +175,68 @@ export function ownerAuth({env=process.env,request=fetch,now=Date.now,pin=identi
     }
     requireTrue(factor.id);await forget(id);
     return reply(200,{...await issue(res,'challenge',access,{factor:factor.id,attempts:0,recovery,generation}),setup});
+   }
+   if(changing){
+    requireTrue(s?.stage==='active'&&s.mfa===true&&!s.recovery&&s.access&&await valid(req));
+    if(!allow('authenticator-change',12,5*minute))return reply(429);
+    requireTrue(!replacementBusy&&(path==='authenticator-cancel'||(typeof data.code==='string'&&/^\d{6}$/.test(data.code))));
+    replacementBusy=true;
+    try{
+     const check=async(access,factor,code)=>{
+      const prefix='factors/'+encodeURIComponent(factor);
+      const challenge=await api(prefix+'/challenge',{},access);
+      requireTrue(challenge.id);
+      const verified=await api(prefix+'/verify',{challenge_id:challenge.id,code},access);
+      const next=verified.access_token;requireTrue(next);
+      const user=await api('user',null,next);
+      const claims=JSON.parse(Buffer.from(next.split('.')[1],'base64url').toString());
+      requireTrue(owner(user)&&claims.aal==='aal2'&&claims.sub===user.id&&claims.exp*1000>now()&&user.factors?.some(f=>f.id===factor&&f.status==='verified'&&f.factor_type==='totp'));
+      const currentSession=await session(req);
+      requireTrue(currentSession?.stage==='active'&&equal(currentSession.csrf,s.csrf));
+      return {access:next,user};
+     };
+     if(path==='authenticator-cancel'){
+      if(replacement?.id===id)replacement=null;
+      return reply(200,{stage:'cancelled'});
+     }
+     if(path==='authenticator-start'){
+      requireTrue(!replacement||replacement.until<=now());
+      const checked=await check(s.access,s.factor,data.code);
+      const factors=checked.user.factors||[];
+      // Do not remove any verified factor during setup.
+      const verifiedFactors=factors.filter(f=>f.status==='verified');
+      if(verifiedFactors.length!==1)return reply(409,{reason:'multiple-factors'});
+      for(const f of factors.filter(f=>f.status==='unverified'&&f.friendly_name==='NextNearby replacement')){
+       await api('factors/'+encodeURIComponent(f.id),null,checked.access,'DELETE');
+      }
+      const next=await api('factors',{factor_type:'totp',friendly_name:'NextNearby replacement',issuer:'NextNearby'},checked.access);
+      requireTrue(next.id&&next.id!==s.factor&&next.totp?.secret);
+      replacement={id,old:s.factor,next:next.id,access:checked.access,until:Math.min(now()+5*minute,s.hard),attempts:0};
+      return reply(200,{setup:{secret:next.totp.secret,qr:next.totp.qr_code}});
+     }
+     const pending=replacement;
+     requireTrue(pending&&pending.id===id&&pending.old===s.factor&&pending.until>now());
+     if(++pending.attempts>5){replacement=null;return reply(429)}
+     const checked=await check(pending.access,pending.next,data.code);
+     // A verified new factor must exist before removing the old one.
+     try{
+      await api('factors/'+encodeURIComponent(pending.old),null,checked.access,'DELETE');
+     }catch{
+      replacement=null;
+      return reply(409,{reason:'replacement-not-confirmed'});
+     }
+     replacement=null;
+     // Invalidate all local owner sessions and fence outstanding durable challenges.
+     // The verified replacement remains available even if session cleanup fails.
+     sessions.clear();
+     setCookie(res,'');
+     try{
+      const generation=store?await store.beginReset():undefined;
+      await api('logout?scope=global',{},checked.access);
+      if(store)await store.finishReset(generation);
+     }catch{return reply(503,{reason:'replacement-session-cleanup-unconfirmed'})}
+     return reply(200,{stage:'authenticator-changed'});
+    }finally{replacementBusy=false}
    }
    requireTrue(s&&!s.busy);
    if(path==='verify'){
