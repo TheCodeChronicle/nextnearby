@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
+  "agenda_checked": "2027-01-01",
   "agenda_errors": 0,
   "agenda_result_count": 1,
-  "agenda_success": "2026-12-31",
+  "agenda_success": "2027-01-01",
   "agendas": {
     "board-b629737aa162b98f0d08": {
       "baseline": true,
@@ -842,10 +842,11 @@
       "url": "https://www.apexnc.org/DocumentCenter/View/42411/010923-Minutes"
     }
   ],
+  "minutes_checked": "2027-01-01",
   "minutes_coverage": "available",
-  "minutes_success": "2026-12-31",
-  "project_checked": "2026-12-31",
+  "minutes_success": "2027-01-01",
+  "project_checked": "2027-01-01",
   "project_coverage": "available",
-  "project_success": "2026-12-31",
+  "project_success": "2027-01-01",
   "review_conflicts": []
 }

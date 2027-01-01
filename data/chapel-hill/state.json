@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
+  "agenda_checked": "2027-01-01",
   "agenda_errors": 0,
-  "agenda_result_count": 32,
-  "agenda_success": "2026-12-31",
+  "agenda_result_count": 33,
+  "agenda_success": "2027-01-01",
   "agendas": {
     "lg2285": {
       "baseline": true,
@@ -679,6 +679,21 @@
       "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2444&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188",
       "web_checked": true
     },
+    "lg2450": {
+      "baseline": false,
+      "board": "Town Council",
+      "canceled": false,
+      "file_url": "https://chapelhill.legistar1.com/chapelhill/meetings/2027/1/2450_A_Town_Council_27-01-06_Council_Meeting_Agenda.pdf",
+      "first_seen": "2027-01-01",
+      "id": "lg2450",
+      "items": [],
+      "meeting_date": "2027-01-06",
+      "ti": true,
+      "time": "18:00",
+      "title": "Town Council 2027-01-06",
+      "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2450&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188",
+      "web_checked": true
+    },
     "lg2497": {
       "baseline": false,
       "board": "Historic District Commission",
@@ -698,6 +713,14 @@
   "baseline": false,
   "meetings": [
     {
+      "board": "Town Council",
+      "canceled": false,
+      "date": "2027-01-06",
+      "time": "18:00",
+      "title": "Town Council",
+      "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2450&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188"
+    },
+    {
       "board": "Historic District Commission",
       "canceled": false,
       "date": "2027-01-12",
@@ -706,8 +729,8 @@
       "url": "https://chapelhill.legistar.com/MeetingDetail.aspx?LEGID=2497&GID=695&G=B2734B8A-E6A5-4A62-BE5B-2E714AA20188"
     }
   ],
-  "project_checked": "2026-12-31",
+  "project_checked": "2027-01-01",
   "project_coverage": "available",
-  "project_success": "2026-12-31",
+  "project_success": "2027-01-01",
   "review_conflicts": []
 }

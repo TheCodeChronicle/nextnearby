@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
+  "agenda_checked": "2027-01-01",
   "agenda_errors": 0,
   "agenda_result_count": 12,
-  "agenda_success": "2026-12-31",
+  "agenda_success": "2027-01-01",
   "agendas": {
     "lg1466": {
       "baseline": true,
@@ -256,7 +256,7 @@
       "url": "https://durhamcounty.legistar.com/MeetingDetail.aspx?LEGID=1484&GID=499&G=BD976FD9-4C28-4A4F-B79E-6E39676A59CF"
     }
   ],
-  "project_checked": "2026-12-31",
+  "project_checked": "2027-01-01",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }

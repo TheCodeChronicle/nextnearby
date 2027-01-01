@@ -1,8 +1,8 @@
 {
-  "agenda_checked": "2026-12-31",
+  "agenda_checked": "2027-01-01",
   "agenda_errors": 0,
   "agenda_result_count": 4,
-  "agenda_success": "2026-12-31",
+  "agenda_success": "2027-01-01",
   "agendas": {
     "bb775515": {
       "baseline": true,
@@ -93,7 +93,7 @@
       "url": "https://meetings.boardbook.org/Public/Agenda/3901?meeting=784648"
     }
   ],
-  "project_checked": "2026-12-31",
+  "project_checked": "2027-01-01",
   "project_coverage": "not_connected",
   "review_conflicts": []
 }
