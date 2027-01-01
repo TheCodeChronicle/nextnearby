@@ -535,6 +535,9 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
                         raise ValueError("Pinebluff agenda identity not confirmed")
                 else:
                     text = text_fn(raw)
+                if a.get("format") == "durham_board" and not text.strip() and "City Council" in a["board"]:
+                    import durham_agendas
+                    a, text = durham_agendas.linked_council(a,raw,fetch_fn,text_fn)
                 if a.get("format") in ("durham_council","durham_board") and not re.search(r"\bagenda\b",text,re.I):
                     raise ValueError("Unexpected Durham agenda content")
                 if a["id"].startswith(("rss", "cc")) and not text.strip():
@@ -556,6 +559,15 @@ def update(state, listings, today, fetch_fn=fetch, text_fn=pdf_text):
         if a.get("format") in ("durham_board","durham_council"):
             import durham_agendas
             a["items"] = durham_agendas.cases(text,a["format"] == "durham_council")
+            if a.get("pointer_url"):
+                for prior_id, prior in state["agendas"].items():
+                    if (prior_id != a["id"] and prior.get("file_url") == a["file_url"]
+                            and prior.get("meeting_date") == a["meeting_date"] and prior.get("board") == a["board"]
+                            and prior.get("web_checked") and prior.get("items") == a["items"]
+                            and not prior.get("same_document_as")):
+                        a["same_document_as"] = prior_id
+                        a["items"] = []
+                        break
         elif a.get("format") in ("erwin_archive","harnett_planning"):
             a["items"] = pdflist.planning_refs(text,a["format"]=="harnett_planning")
         else:
@@ -617,10 +629,17 @@ def run_town(slug, today):
     state["agenda_checked"] = today.isoformat()
     state["agenda_errors"] = 0
     if ag["type"] == "dated_municipal_links":
-        from town_agenda_links import collect
+        from town_agenda_links import collect, reconcile, DateConflict
+        failures=state["agenda_index_failures"]=[]
         try:
-            listings=collect(slug,today)
+            listings=reconcile(collect(slug,today,failures=failures),state["agendas"])
+            state["agenda_errors"]=len(failures)
             print(f"{slug}: {len(listings)} dated public agenda links")
+        except DateConflict as exc:
+            key,previous,observed=exc.args
+            state.setdefault("agenda_date_reviews",{}).setdefault(key+"|"+previous+"|"+observed,
+                dict(id=key,previous=previous,observed=observed,checked=today.isoformat()))
+            print(f"{slug}: conflicting agenda dates, saved records retained",file=sys.stderr)
         except Exception as exc:
             state["agenda_errors"] += 1
             print(f"{slug}: agenda index unavailable ({type(exc).__name__})",file=sys.stderr)
@@ -705,6 +724,7 @@ def run_town(slug, today):
             state["agenda_errors"] += 1
             print(f"! municode failed: {e}", file=sys.stderr)
     elif ag["type"] == "board_index":
+        state["minutes_checked"] = today.isoformat()
         import municipal_packets
         try:
             page = fetch(ag["page"]).decode("utf-8","replace")
@@ -726,6 +746,7 @@ def run_town(slug, today):
             state["minutes_coverage"] = "source_error"
             print(f"Board index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "minutes_archive":
+        state["minutes_checked"] = today.isoformat()
         try:
             page_url = ag["page"]
             if slug == "eastover":
@@ -749,6 +770,8 @@ def run_town(slug, today):
             state["minutes_coverage"] = "source_error"
             print(f"Minutes index unavailable for {slug}: {exc}", file=sys.stderr)
     elif ag["type"] == "pdflist":
+        if slug == "kenly":
+            state["minutes_checked"] = today.isoformat()
         for source in [ag]+ag.get("additional_pages",[]):
             try:
                 if source.get("format") == "harnett_packets":
@@ -769,6 +792,8 @@ def run_town(slug, today):
                         state["agenda_errors"] += failures
                         if source.get("full_ocr"):
                             for entry in found:
+                                if entry.get("session_kind") == "work_session":
+                                    continue
                                 entry.pop("metadata_only", None)
                                 entry["format"] = "pinebluff_ocr"
                     elif source.get("format") == "carthage_packets":
@@ -860,7 +885,10 @@ def run_town(slug, today):
     state["agenda_result_count"] = len(listings)
     if listings:
         state["agenda_success"] = today.isoformat()
-    new = update(state, listings, today)
+    if slug == "durham" and ag["type"] == "civicplus_rss":
+        new = update(state, listings, today, fetch_fn=durham_agendas.document_reader(state, fetch))
+    else:
+        new = update(state, listings, today)
     state["baseline"] = False
 
     # --- upcoming meetings

@@ -279,7 +279,18 @@ def pinebluff_agendas(page, known, fetch, read=pinebluff_header):
             out.append(dict(known[key], url=url))
             continue
         try:
-            day = pinebluff_meeting_date(read(fetch(url)))
+            header = read(fetch(url))
+            work = re.match(
+                r"TOWN OF PINEBLUFF WORK SESSION (?:1[0-2]|0?[1-9]):[0-5]\d [AP]\.?M\.? "
+                r"(JANUARY|FEBRUARY|MARCH|APRIL|MAY|JUNE|JULY|AUGUST|SEPTEMBER|OCTOBER|NOVEMBER|DECEMBER) "
+                r"(\d{1,2}), (20\d\d) AGENDA\b",
+                " ".join(header.upper().split())[:240])
+            if work:
+                day = date(int(work[3]), MONTHS[work[1][:3].lower()], int(work[2])).isoformat()
+                out.append(dict(id=key, board="Town of Pinebluff", title="Work session "+day,
+                                meeting_date=day, url=url, metadata_only=True, session_kind="work_session"))
+                continue
+            day = pinebluff_meeting_date(header)
             if not day:
                 errors += 1
                 continue
