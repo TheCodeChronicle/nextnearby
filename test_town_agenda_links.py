@@ -18,6 +18,27 @@ class AgendaChecks(unittest.TestCase):
             return b'<a href="/index.asp?DE=8E771B75-C5DB-46DE-8F87-9BB83DFD546C&amp;SEC=FEA03E57-6599-476A-96D7-CA29DEFDA259">2026 Agendas and Minutes</a>','text/html'
         self.assertEqual([r['meeting_date'] for r in collect('red-springs',DAY,get)],['2026-03-03'])
         with self.assertRaises(ValueError):collect('red-springs',date(2027,1,1),get)
+        review = []
+        self.assertEqual(collect('red-springs',date(2027,1,1),get,archive_review=review),[])
+        self.assertIn("2027",review[0])
+        with self.assertRaises(ValueError):
+            collect('red-springs',date(2027,2,1),get,archive_review=[])
+        with self.assertRaises(ValueError):
+            collect('red-springs',date(2027,1,1),lambda url: (b'empty','text/html') if 'index.asp' in url else get(url),archive_review=[])
+
+    def test_eastover_rollover(self):
+        from town_agenda_links import eastover_index
+        base = "https://www.eastovernc.com"
+        old = '<a href="/2026-town-council-meeting-minutes/">2026 Town Council Meeting Minutes</a>'
+        current = old.replace("2026","2027")
+        day = date(2027,1,1)
+        self.assertEqual(eastover_index(old,base,day)[1],2026)
+        self.assertEqual(eastover_index(old+current,base,day)[1],2027)
+        with self.assertRaises(ValueError):
+            eastover_index(old,base,date(2027,2,1))
+        with self.assertRaises(ValueError):
+            eastover_index(current.replace('href="/','href="https://example.org/'),base,day)
+
     def test_board_document_type_and_date(self):
         link='<a href="docview.aspx?docid=11981&amp;doctype=agendaDoc">Agenda</a>'
         for slug,label,day in [('aberdeen','Board Meeting - December 14, 2026','2026-12-14'),('whispering-pines','8/17/26 Special Council Meeting','2026-08-17')]:

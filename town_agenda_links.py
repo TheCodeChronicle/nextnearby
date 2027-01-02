@@ -89,7 +89,20 @@ def parse(page,slug,today):
         rows.append(row)
     return reconcile(rows)
 
-def collect(slug,today,get=checked,*,failures=None):
+def eastover_index(page, base, today):
+    """Select a listed council archive only, with a January rollover check."""
+    listed = list(links(page, base))
+    for year in (today.year, today.year-1):
+        if year != today.year and today.month != 1:
+            break
+        for u, label in listed:
+            if (u.path == f"/{year}-town-council-meeting-minutes/" and not u.query
+                    and label.casefold() == f"{year} town council meeting minutes"):
+                return u.geturl(), year
+    raise ValueError("Council minutes index not identified")
+
+
+def collect(slug,today,get=checked,*,failures=None,archive_review=None):
     base=BASE[slug]
     def read(url):
         raw,mime=get(url)
@@ -114,6 +127,13 @@ def collect(slug,today,get=checked,*,failures=None):
                and re.fullmatch(r'(?:DE=[0-9A-F-]{36}&SEC=[0-9A-F-]{36}|SEC=[0-9A-F-]{36}&DE=[0-9A-F-]{36})',u.query,re.I)
                and re.fullmatch(str(year)+r' Agendas (?:and|&) Minutes',label,re.I)}
         pages=annual(today.year)
+        if not pages and today.month == 1 and archive_review is not None:
+            previous = annual(today.year-1)
+            if len(previous) == 1:
+                records = parse(read(next(iter(previous))),slug,today)
+                if any(row["meeting_date"].startswith(str(today.year-1)+"-") for row in records):
+                    archive_review.append(f"{today.year} agenda index not listed. Prior archive checked.")
+                    return []
         if len(pages)!=1:raise ValueError('Annual index not identified')
         page=read(next(iter(pages)))
         if today.month==1:
