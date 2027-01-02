@@ -21,7 +21,7 @@ def main():
                 outcome = "not_connected"
             elif state.get("agenda_errors"):
                 outcome = "source_error"
-            elif state.get("agenda_date_reviews"):
+            elif state.get("agenda_date_reviews") or state.get("agenda_archive_review"):
                 outcome = "review"
             elif state.get("agenda_result_count"):
                 outcome = "available"
@@ -35,6 +35,8 @@ def main():
                              access_denials=state.get("agenda_access_denials",{})))
             if state.get("agenda_date_reviews"):
                 rows[-1]["issues"] = [f'{len(state["agenda_date_reviews"])} agenda date discrepancies need review. Saved dates retained.']
+            if state.get("agenda_archive_review"):
+                rows[-1].setdefault("issues", []).extend(state["agenda_archive_review"])
         if slug == "durham" and ag["type"] != "minutes_archive":
             rows[-1]["deferred_requests"] = state.get("agenda_deferred_requests", 0)
             coverage = state.get("durham_source_coverage")
@@ -51,6 +53,8 @@ def main():
                 row["issues"]=["One or more board indexes unavailable. Saved minutes retained."]
                 if state.get("minutes_checked")==state.get("agenda_checked") and state.get("agenda_access_denials"):
                     row["access_denials"]=state["agenda_access_denials"]
+            if key=="minutes_coverage" and state.get("minutes_archive_review"):
+                row["issues"] = state["minutes_archive_review"]
             if key=="project_coverage" and state.get("project_conflicts"):
                 row["issues"]=state["project_conflicts"]
             prefix=key.removesuffix("_coverage")

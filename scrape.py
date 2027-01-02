@@ -632,7 +632,11 @@ def run_town(slug, today):
         from town_agenda_links import collect, reconcile, DateConflict
         failures=state["agenda_index_failures"]=[]
         try:
-            listings=reconcile(collect(slug,today,failures=failures),state["agendas"])
+            state.pop("agenda_archive_review", None)
+            review = []
+            listings=reconcile(collect(slug,today,failures=failures,archive_review=review),state["agendas"])
+            if review:
+                state["agenda_archive_review"] = review
             state["agenda_errors"]=len(failures)
             print(f"{slug}: {len(listings)} dated public agenda links")
         except DateConflict as exc:
@@ -749,8 +753,12 @@ def run_town(slug, today):
         state["minutes_checked"] = today.isoformat()
         try:
             page_url = ag["page"]
+            state.pop("minutes_archive_review", None)
+            archive_year = today.year
             if slug == "eastover":
-                page_url = page_url.replace("/2026-", f"/{today.year}-")
+                from town_agenda_links import eastover_index
+                page_url, archive_year = eastover_index(
+                    fetch(town["base"]+"/").decode("utf-8", "replace"),town["base"],today)
             if slug == "wade":
                 raw, _ = retry_source(fetch, page_url)
             else:
@@ -761,11 +769,18 @@ def run_town(slug, today):
                 _, documents = municipal_packets.dated_links(page, town["base"], slug, today)
             else:
                 documents = pdflist.minutes_archive(page, town["base"], slug, today)
+            if archive_year != today.year:
+                if not any(d["date"].startswith(str(archive_year)+"-") for d in documents):
+                    raise ValueError("Prior minutes archive did not verify")
+                state["minutes_archive_review"] = [f"{today.year} minutes index not listed. Prior archive checked."]
+                documents = []
             if documents:
                 known = {r["url"]:r for r in state.get("minutes", []) + documents}
                 state["minutes"] = sorted(known.values(),key=lambda r:r["date"],reverse=True)
                 state["minutes_success"] = today.isoformat()
             state["minutes_coverage"] = "available" if documents else "empty_source"
+            if state.get("minutes_archive_review"):
+                state["minutes_coverage"] = "review"
         except Exception as exc:
             state["minutes_coverage"] = "source_error"
             print(f"Minutes index unavailable for {slug}: {exc}", file=sys.stderr)
