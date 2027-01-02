@@ -6044,7 +6044,7 @@
   "pl:asr-0081-2025": {
     "baseline": true,
     "dates": {
-      "approved": null,
+      "approved": "2026-12-31",
       "completed": null,
       "construction_start": null,
       "proposed": "2025-11-24"
@@ -6066,9 +6066,9 @@
     "name": "Dslc - Leith Toyota",
     "non_res_sq_ft": null,
     "number": "ASR-0081-2025",
-    "previous_status": null,
-    "status": "Proposed",
-    "status_changed": null,
+    "previous_status": "Proposed",
+    "status": "Approved",
+    "status_changed": "2027-01-01",
     "type": "Other development"
   },
   "pl:asr-0081-2026": {
